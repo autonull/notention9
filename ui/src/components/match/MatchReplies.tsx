@@ -13,20 +13,20 @@ export function MatchReplies({matches, onMatchClick, onMatchRespond}: MatchRepli
     if (!matches || matches.length === 0) return null;
 
     return (
-        <div className="mt-8 border-t border-neutral-800 pt-6" data-testid="match-replies">
-            <div className="flex items-center gap-2 mb-4 text-neutral-400">
-                <SparklesIcon className="w-4 h-4 text-blue-400"/>
+        <div className="mt-8 border-t border-[var(--app-line-strong)] pt-6" data-testid="match-replies">
+            <div className="flex items-center gap-2 mb-4 text-[var(--app-muted)]">
+                <SparklesIcon className="w-4 h-4 text-[var(--color-info-text)]"/>
  <h3 className="text-sm font-semibold tracking-wider">Semantic Matches</h3>
-                <span className="text-xs bg-blue-900/30 text-blue-300 px-2 py-0.5 rounded-full border border-blue-800/50">
+                <span className="text-xs bg-[var(--color-info-bg)] text-[var(--color-info-text)] px-2 py-0.5 rounded-full border border-[var(--color-info-line)]">
                     {matches.length}
                 </span>
             </div>
 
             <div className="space-y-4">
                 {matches.map((match) => (
-                    <div key={match.note.id} className="relative pl-6 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-0.5 before:bg-neutral-800">
+                    <div key={match.note.id} className="relative pl-6 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-0.5 before:bg-[var(--app-line-strong)]">
                         {/* Avatar / Line Connector Placeholder */}
-                        <div className="absolute left-[-5px] top-4 w-2.5 h-2.5 rounded-full bg-neutral-700 border-2 border-neutral-900"></div>
+                        <div className="absolute left-[-5px] top-4 w-2.5 h-2.5 rounded-full bg-[var(--app-line)] border-2 border-[var(--app-bg)]"></div>
 
                         <MatchItem
                             match={match}
