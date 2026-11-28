@@ -24,9 +24,9 @@ export function ExtractionStatusBadge() {
 
     const badgeClass = cn(
         'inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium transition-colors',
-        isHeuristic && 'bg-amber-900/30 text-amber-300 border border-amber-800',
-        isLocalModel && 'bg-green-900/30 text-green-300 border border-green-800',
-        isRemote && 'bg-blue-900/30 text-blue-300 border border-blue-800'
+        isHeuristic && 'bg-[var(--color-warning-bg)] text-[var(--color-warning-text)] border border-[var(--color-warning-line)]',
+        isLocalModel && 'bg-[var(--color-success-bg)] text-[var(--color-success-text)] border border-[var(--color-success-line)]',
+        isRemote && 'bg-[var(--color-info-bg)] text-[var(--color-info-text)] border border-[var(--color-info-line)]'
     );
 
     return (
@@ -47,12 +47,12 @@ export function ExtractionStatusIndicator() {
     const isRemote = providerKind === 'remote';
 
     const colorClass = isHeuristic
-        ? 'bg-amber-500'
+        ? 'bg-[var(--color-warning)]'
         : isLocalModel
-        ? 'bg-green-500'
+        ? 'bg-[var(--color-success)]'
         : isRemote
-        ? 'bg-blue-500'
-        : 'bg-neutral-500';
+        ? 'bg-[var(--color-info)]'
+        : 'bg-[var(--app-hover)]';
 
     const label = isHeuristic
         ? 'Local extraction (AI unavailable)'
@@ -65,7 +65,7 @@ export function ExtractionStatusIndicator() {
     return (
         <div className="flex items-center gap-1.5 px-2" title={label}>
             <div className={`w-1.5 h-1.5 rounded-full ${colorClass}`}/>
- <span className="text-xs font-bold text-neutral-400 tracking-tighter hidden sm:inline">
+ <span className="text-xs font-bold text-[var(--app-muted)] tracking-tighter hidden sm:inline">
                 {providerName}
             </span>
         </div>

@@ -4,20 +4,20 @@ import {useAgentStatus} from '../../hooks/useAgentStatus';
 export function ConnectionStatus() {
     const {status, queueSize, connected} = useAgentStatus();
 
-    let colorClass = 'bg-neutral-500';
+    let colorClass = 'bg-[var(--app-hover)]';
     let title = 'Disconnected';
 
     if (connected && status === 'connected') {
-        colorClass = 'bg-green-500';
+        colorClass = 'bg-[var(--color-success)]';
         title = 'Online';
     } else if (status === 'connecting' || status === 'reconnecting') {
-        colorClass = 'bg-yellow-500 animate-pulse';
+        colorClass = 'bg-[var(--color-warning)] animate-pulse';
         title = 'Connecting...';
     } else if (status === 'offline') {
-        colorClass = 'bg-neutral-400';
+        colorClass = 'bg-[var(--app-muted)]';
         title = 'Offline Mode';
     } else if (!connected) {
-        colorClass = 'bg-neutral-500';
+        colorClass = 'bg-[var(--app-hover)]';
         title = 'Disconnected';
     }
 
@@ -25,7 +25,7 @@ export function ConnectionStatus() {
         <div className="flex items-center gap-1.5 px-2" title={title}>
             <div className={`w-1.5 h-1.5 rounded-full ${colorClass}`}/>
             {queueSize > 0 && (
- <span className="text-xs font-bold text-neutral-400 tracking-tighter">
+ <span className="text-xs font-bold text-[var(--app-muted)] tracking-tighter">
                     {queueSize}
                 </span>
             )}

@@ -55,9 +55,9 @@ export function PropertyChip({node}: PropertyViewProps) {
     const displayValue = formatPropertyValue(value);
 
     const stateClasses = !validation.isValid && !customValue
-        ? "border-red-500/30 bg-red-500/10 text-red-200 hover:border-red-400/50"
+        ? "border-[var(--color-error)]/30 bg-[var(--color-error-bg)] text-[var(--color-error-text)] hover:border-[var(--color-error-line)]/50"
         : customValue
-        ? "border-amber-500/30 bg-amber-500/10 text-amber-200 hover:border-amber-400/50"
+        ? "border-[var(--color-warning)]/30 bg-[var(--color-warning-bg)] text-[var(--color-warning-text)] hover:border-[var(--color-warning-line)]/50"
         : "border-[var(--app-line)] bg-[var(--app-raised)] text-[var(--app-muted)] hover:border-[var(--app-line-strong)] hover:text-[var(--app-text-secondary)]";
 
     const openEditor = (event: React.SyntheticEvent) => {

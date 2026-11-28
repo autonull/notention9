@@ -28,31 +28,31 @@ export function AgentStatusIndicator() {
         if (agentStatus.status === 'offline') {
             if (!agentService.isEnabled()) {
                 return {
-                    bg: 'bg-neutral-700', text: 'text-white', opacity: 'opacity-75 hover:opacity-100',
-                    dot: 'bg-neutral-400', label: 'Local Mode (Agent Disabled)'
+                    bg: 'bg-[var(--app-raised)]', text: 'text-[var(--app-text)]', opacity: 'opacity-75 hover:opacity-100',
+                    dot: 'bg-[var(--app-muted)]', label: 'Local Mode (Agent Disabled)'
                 };
             }
             return {
-                bg: 'bg-yellow-500', text: 'text-black', animate: 'animate-pulse',
-                dot: 'bg-black', label: 'Offline Mode - Working locally'
+                bg: 'bg-[var(--color-warning)]', text: 'text-[var(--app-bg)]', animate: 'animate-pulse',
+                dot: 'bg-[var(--app-bg)]', label: 'Offline Mode - Working locally'
             };
         }
         if (['connecting', 'reconnecting'].includes(agentStatus.status)) {
             return {
-                bg: 'bg-blue-500', text: 'text-white',
-                dot: 'bg-white animate-pulse',
+                bg: 'bg-[var(--color-info)]', text: 'text-[var(--color-info-text)]',
+                dot: 'bg-[var(--color-info-text)] animate-pulse',
                 label: agentStatus.status === 'connecting' ? 'Connecting...' : 'Reconnecting...'
             };
         }
         if (agentStatus.status === 'connected') {
             return {
-                bg: 'bg-green-500', text: 'text-white',
-                dot: 'bg-white', label: 'Connected to Agent'
+                bg: 'bg-[var(--color-success)]', text: 'text-[var(--color-success-text)]',
+                dot: 'bg-[var(--color-success-text)]', label: 'Connected to Agent'
             };
         }
         return {
-            bg: 'bg-neutral-500', text: 'text-white', opacity: 'opacity-50',
-            dot: 'bg-neutral-300', label: agentStatus.status.charAt(0).toUpperCase() + agentStatus.status.slice(1)
+            bg: 'bg-[var(--app-hover)]', text: 'text-[var(--app-text)]', opacity: 'opacity-50',
+            dot: 'bg-[var(--app-muted)]', label: agentStatus.status.charAt(0).toUpperCase() + agentStatus.status.slice(1)
         };
     };
 
@@ -74,7 +74,7 @@ export function AgentStatusIndicator() {
     let errorDisplay = null;
     if (agentStatus.lastError) {
         errorDisplay = (
-            <div className="fixed top-16 right-4 bg-red-500 text-white px-4 py-2 rounded shadow-lg z-50 max-w-xs">
+            <div className="fixed top-16 right-4 bg-[var(--color-error)] text-[var(--color-error-text)] px-4 py-2 rounded shadow-lg z-50 max-w-xs">
                 <div className="text-sm">Agent Error: {agentStatus.lastError}</div>
                 <button
                     onClick={() => agentService.reconnect()}

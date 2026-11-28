@@ -67,7 +67,7 @@ export function AgentStatus() {
             <div className="p-4 border-b border-[var(--app-line)] flex items-center justify-between bg-[var(--app-panel)]">
                 <div className="flex items-center gap-3">
                     <div
-                        className={`w-3 h-3 rounded-full ${isRunning ? 'bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]' : 'bg-red-500'}`}/>
+                        className={`w-3 h-3 rounded-full ${isRunning ? 'bg-[var(--color-success)] shadow-[0_0_8px_rgba(34,197,94,0.6)]' : 'bg-[var(--color-error)]'}`}/>
                     <h3 className="text-lg font-bold text-[var(--app-text)] tracking-wide">{status.state.toUpperCase()}</h3>
                 </div>
                 <Badge variant="outline" size="sm" className="font-mono">v{status.version}</Badge>
@@ -88,11 +88,11 @@ export function AgentStatus() {
                     </div>
                     <div className="bg-[var(--app-raised)] p-3 rounded-lg border border-[var(--app-line)]">
                         <div className="text-xs text-[var(--app-muted)] font-semibold mb-1">Active Tools</div>
-                        <div className="text-xl font-mono text-green-400">{status.health.activeTools}</div>
+                        <div className="text-xl font-mono text-[var(--color-success-text)]">{status.health.activeTools}</div>
                     </div>
                     <div className="bg-[var(--app-raised)] p-3 rounded-lg border border-[var(--app-line)]">
                         <div className="text-xs text-[var(--app-muted)] font-semibold mb-1">Memory Usage</div>
-                        <div className="text-xl font-mono text-yellow-400">
+                        <div className="text-xl font-mono text-[var(--color-warning-text)]">
                             {formatMemory(status.health.memory.used)} / {formatMemory(status.health.memory.available)}
                         </div>
                     </div>

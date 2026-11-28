@@ -34,7 +34,11 @@ const BubbleButton = ({
     </button>
 );
 
-const BubbleMenu = BubbleMenuComponent as any;
+const BubbleMenu = BubbleMenuComponent;
+
+function chain(editor: Editor) {
+    return editor.chain().focus() as any;
+}
 
 export function EditorBubbleMenu({editor}: EditorBubbleMenuProps) {
     if (!editor) return null;
@@ -45,32 +49,32 @@ export function EditorBubbleMenu({editor}: EditorBubbleMenuProps) {
             className="flex items-center gap-0.5 overflow-hidden rounded-lg border border-[var(--app-line)] bg-[var(--app-raised)] p-1 shadow-[var(--app-shadow)]"
         >
             <BubbleButton
-                onClick={() => editor.chain().focus().toggleBold().run()}
+                onClick={() => chain(editor).toggleBold().run()}
                 isActive={editor.isActive('bold')}
                 icon={BoldIcon}
                 title="Bold"
             />
             <BubbleButton
-                onClick={() => editor.chain().focus().toggleItalic().run()}
+                onClick={() => chain(editor).toggleItalic().run()}
                 isActive={editor.isActive('italic')}
                 icon={ItalicIcon}
                 title="Italic"
             />
             <BubbleButton
-                onClick={() => editor.chain().focus().toggleStrike().run()}
+                onClick={() => chain(editor).toggleStrike().run()}
                 isActive={editor.isActive('strike')}
                 icon={StrikethroughIcon}
                 title="Strikethrough"
             />
             <div className="mx-0.5 h-4 w-px bg-[var(--app-line)]"/>
             <BubbleButton
-                onClick={() => editor.chain().focus().toggleCode().run()}
+                onClick={() => chain(editor).toggleCode().run()}
                 isActive={editor.isActive('code')}
                 icon={CodeBracketsIcon}
                 title="Code"
             />
             <BubbleButton
-                onClick={() => editor.chain().focus().toggleBlockquote().run()}
+                onClick={() => chain(editor).toggleBlockquote().run()}
                 isActive={editor.isActive('blockquote')}
                 icon={QuoteIcon}
                 title="Blockquote"
@@ -87,12 +91,12 @@ export function EditorBubbleMenu({editor}: EditorBubbleMenuProps) {
 
                     // empty
                     if (url === '') {
-                        editor.chain().focus().extendMarkRange('link').unsetLink().run();
+                        chain(editor).extendMarkRange('link').unsetLink().run();
                         return;
                     }
 
                     // update
-                    editor.chain().focus().extendMarkRange('link').setLink({href: url}).run();
+                    chain(editor).extendMarkRange('link').setLink({href: url}).run();
                 }}
                 isActive={editor.isActive('link')}
                 icon={LinkIcon}
