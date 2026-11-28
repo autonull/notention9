@@ -1,4 +1,4 @@
-import { BaseCommand, type CommandContext } from './command.js';
+import { BaseCommand, type CommandContext, type ParsedArgs } from './command.js';
 import { parseOptimizeIntent } from '@notention/optimize/intent';
 import { spawnSync } from 'node:child_process';
 import { join } from 'path';
@@ -11,7 +11,7 @@ export const OptimizeCommand = BaseCommand.create({
         { name: 'allow-draft', type: 'boolean', description: 'Allow running draft journeys' },
         { name: 'json', type: 'boolean', description: 'Output as JSON' }
     ],
-    execute: async function(this: BaseCommand, parsed, _context: CommandContext) {
+    execute: async function(this: BaseCommand, parsed: ParsedArgs, _context: CommandContext) {
         const journeyId = parsed.positional[0];
         if (!journeyId) {
             this.printError('Journey ID required');

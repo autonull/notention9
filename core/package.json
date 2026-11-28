@@ -126,6 +126,12 @@
       "browser": "./dist/browser/utils/piiRedaction.js",
       "types": "./dist/utils/piiRedaction.d.ts"
     },
+    "./utils/flagParsing": {
+      "import": "./dist/utils/flagParsing.js",
+      "node": "./dist/utils/flagParsing.js",
+      "browser": "./dist/browser/utils/flagParsing.js",
+      "types": "./dist/utils/flagParsing.d.ts"
+    },
     "./prompts": {
       "import": "./dist/prompts/index.js",
       "node": "./dist/prompts/index.js",

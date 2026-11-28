@@ -1,4 +1,4 @@
-import { BaseCommand, type CommandContext } from './command.js';
+import { BaseCommand, type CommandContext, type ParsedArgs } from './command.js';
 import { getEvidenceDir } from '@notention/core/constants/paths';
 import { readFileSync, existsSync, readdirSync } from 'fs';
 import { join } from 'path';
@@ -12,7 +12,7 @@ export const FindingsCommand = BaseCommand.create({
         { name: 'a11y', type: 'boolean', description: 'Show only accessibility findings' },
         { name: 'status', type: 'string', description: 'Filter by status (open|fixed|verified)' }
     ],
-    execute: async function(this: BaseCommand, parsed, _context: CommandContext) {
+    execute: async function(this: BaseCommand, parsed: ParsedArgs, _context: CommandContext) {
         const evidenceDir = await getEvidenceDir();
 
         if (!existsSync(evidenceDir)) {

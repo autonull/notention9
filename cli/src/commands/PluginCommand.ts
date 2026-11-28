@@ -1,4 +1,4 @@
-import { BaseCommand, type CommandContext } from './command.js';
+import { BaseCommand, type CommandContext, type ParsedArgs } from './command.js';
 
 /** Plugin management command */
 export const PluginCommand = BaseCommand.create({
@@ -23,7 +23,7 @@ export const PluginCommand = BaseCommand.create({
         'plugin --info automation-plugin',
         'plugin --features',
     ],
-    execute: async function(this: BaseCommand, parsed, _context: CommandContext) {
+    execute: async function(this: BaseCommand, parsed: ParsedArgs, _context: CommandContext) {
         // In a real implementation, this would interact with the plugin manager
         // For now, show help
         if (this.getBooleanFlag(parsed, 'list')) {
@@ -63,7 +63,7 @@ export const PluginCommand = BaseCommand.create({
         return false;
     },
     
-    validate: (args) => {
+    validate: (args: string[]) => {
         // At least one flag required
         return args.some(a => a.startsWith('-'));
     },

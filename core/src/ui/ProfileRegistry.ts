@@ -50,7 +50,7 @@ export class ProfileRegistry extends BaseProfileRegistry {
 
     // --- Observability-wrapped methods ---
     
-    registerProfile(profile: StrategyProfile): void {
+    override registerProfile(profile: StrategyProfile): void {
         this.observe.wrap('registerProfile', { 'strategysystem.profile': profile.id }, () => {
             super.registerProfile(profile);
         });
@@ -60,7 +60,7 @@ export class ProfileRegistry extends BaseProfileRegistry {
         this.profiles.delete(profileId);
     }
 
-    registerPolicy(policy: ProfilePolicy): void {
+    override registerPolicy(policy: ProfilePolicy): void {
         this.observe.wrap('registerPolicy', { 'strategysystem.profile': policy.id }, () => {
             this.policies.set(policy.id, { ...policy, updatedAt: new Date().toISOString() });
         });
@@ -70,7 +70,7 @@ export class ProfileRegistry extends BaseProfileRegistry {
         this.policies.delete(policyId);
     }
 
-    registerExperiment(experiment: StrategyExperiment): void {
+    override registerExperiment(experiment: StrategyExperiment): void {
         this.observe.wrap('registerExperiment', { 'strategysystem.profile': experiment.id }, () => {
             this.experiments.set(experiment.id, { ...experiment, updatedAt: new Date().toISOString() });
         });

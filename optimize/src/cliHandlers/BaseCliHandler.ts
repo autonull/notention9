@@ -2,7 +2,7 @@
  * BaseCliHandler - Shared functionality for optimize CLI handlers
  * 
  * Provides:
- * - Common flag parsing (using BaseCommand's parseArgs)
+ * - Common flag parsing (using shared flagParsing module)
  * - JSON output support
  * - Error handling with context
  * - Consistent return codes (0 = success, 1 = failure)
@@ -23,100 +23,17 @@
  * }
  * ```
  */
-export interface ParsedArgs {
-    positional: string[];
-    flags: Record<string, boolean | string | number>;
-}
+import { buildFlagMaps, parseArgs, getBooleanFlag, getStringFlag, getNumberFlag, getFlag, type FlagDefinition, type ParsedArgs } from '@notention/core/utils/flagParsing';
 
-export interface FlagDefinition {
-    name: string;
-    alias?: string;
-    type: 'boolean' | 'string' | 'number';
-    description: string;
-    default?: boolean | string | number;
-}
+export type { ParsedArgs, FlagDefinition };
 
 export class BaseCliHandler {
     /**
-     * Parse command line arguments using the same logic as BaseCommand
+     * Parse command line arguments using shared flag parsing logic
      */
     static parseArgs(rawArgs: string[], flagDefinitions: FlagDefinition[]): ParsedArgs {
-        const flagMap = new Map<string, { type: 'boolean' | 'string' | 'number'; default?: boolean | string | number }>();
-        const aliasMap = new Map<string, string>();
-
-        for (const flag of flagDefinitions) {
-            flagMap.set(flag.name, { type: flag.type, default: flag.default });
-            if (flag.alias) {
-                aliasMap.set(flag.alias, flag.name);
-            }
-        }
-
-        const positional: string[] = [];
-        const flags: Record<string, boolean | string | number> = {};
-
-        for (let i = 0; i < rawArgs.length; i++) {
-            const arg = rawArgs[i];
-
-            if (arg.startsWith('--')) {
-                const flagName = arg.slice(2);
-                const flagDef = flagMap.get(flagName);
-                if (!flagDef) {
-                    positional.push(arg);
-                    continue;
-                }
-
-                if (flagDef.type === 'boolean') {
-                    flags[flagName] = true;
-                } else if (i + 1 < rawArgs.length && !rawArgs[i + 1].startsWith('-')) {
-                    const value = rawArgs[++i];
-                    flags[flagName] = this.parseFlagValue(value, flagDef.type);
-                } else if (flagDef.default !== undefined) {
-                    flags[flagName] = flagDef.default;
-                } else {
-                    throw new Error(`Flag --${flagName} requires a value`);
-                }
-            } else if (arg.startsWith('-') && arg.length === 2) {
-                const alias = arg[1];
-                const flagName = aliasMap.get(alias);
-                if (!flagName) {
-                    positional.push(arg);
-                    continue;
-                }
-                const flagDef = flagMap.get(flagName)!;
-                if (flagDef.type === 'boolean') {
-                    flags[flagName] = true;
-                } else if (i + 1 < rawArgs.length && !rawArgs[i + 1].startsWith('-')) {
-                    const value = rawArgs[++i];
-                    flags[flagName] = this.parseFlagValue(value, flagDef.type);
-                } else if (flagDef.default !== undefined) {
-                    flags[flagName] = flagDef.default;
-                } else {
-                    throw new Error(`Flag -${alias} (--${flagName}) requires a value`);
-                }
-            } else {
-                positional.push(arg);
-            }
-        }
-
-        // Apply defaults for boolean flags not explicitly set
-        for (const [name, def] of flagMap) {
-            if (def.type === 'boolean' && !(name in flags)) {
-                flags[name] = def.default ?? false;
-            }
-        }
-
-        return { positional, flags };
-    }
-
-    private static parseFlagValue(value: string, type: 'string' | 'number'): string | number {
-        if (type === 'number') {
-            const num = Number(value);
-            if (isNaN(num)) {
-                throw new Error(`Expected number, got: ${value}`);
-            }
-            return num;
-        }
-        return value;
+        const { flagMap, aliasMap } = buildFlagMaps(flagDefinitions);
+        return parseArgs(rawArgs, { flagMap, aliasMap });
     }
 
     /**

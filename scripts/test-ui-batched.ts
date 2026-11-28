@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // scripts/test-ui-batched.ts - Run UI tests in batches to avoid OOM
 import {execSync} from 'node:child_process';
-import {globSync} from 'glob';
+import {glob} from 'glob';
 import path from 'path';
 import {fileURLToPath} from 'url';
 
@@ -10,7 +10,7 @@ const TEST_DIR = path.join(ROOT, 'ui', 'src', 'tests');
 
 // Auto-discover all test files (paths relative to the ui package, where vitest runs)
 function discoverTestFiles(): string[] {
-    const files = globSync('**/*.test.{ts,tsx}', {cwd: TEST_DIR, absolute: false});
+    const files = glob.sync('**/*.test.{ts,tsx}', {cwd: TEST_DIR, absolute: false});
     return files.sort().map(file => path.join('src', 'tests', file));
 }
 

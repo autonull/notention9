@@ -1,13 +1,8 @@
 import type { CommandContext } from './command.js';
 import { observeBaseCommand, type BaseCommandEventAttributes, EventSeverity, createObservabilityWrapper, type ObservabilityWrapper } from '@notention/core';
+import { buildFlagMaps, parseArgs, getBooleanFlag, getStringFlag, getNumberFlag, getFlag, type FlagDefinition, type ParsedArgs, type FlagMaps } from '@notention/core/utils/flagParsing';
 
-export interface FlagDefinition {
-    name: string;
-    alias?: string;
-    type: 'boolean' | 'string' | 'number';
-    description: string;
-    default?: boolean | string | number;
-}
+export type { FlagDefinition, ParsedArgs };
 
 export interface CommandOptions {
     name: string;
@@ -16,11 +11,6 @@ export interface CommandOptions {
     usage?: string;
     flags?: FlagDefinition[];
     examples?: string[];
-}
-
-export interface ParsedArgs {
-    positional: string[];
-    flags: Record<string, boolean | string | number>;
 }
 
 /**
@@ -54,13 +44,12 @@ export interface ParsedArgs {
  */
 export abstract class BaseCommand {
     protected readonly options: CommandOptions;
-    protected readonly flagMap: Map<string, FlagDefinition> = new Map();
-    protected readonly aliasMap: Map<string, string> = new Map();
+    protected readonly flagMaps: FlagMaps;
     protected readonly observe: ObservabilityWrapper<BaseCommandEventAttributes>;
 
     protected constructor(options: CommandOptions) {
         this.options = options;
-        this.initializeFlagMaps();
+        this.flagMaps = buildFlagMaps(options.flags ?? []);
         
         this.observe = createObservabilityWrapper<BaseCommandEventAttributes>({
             observeFn: observeBaseCommand,
@@ -71,130 +60,41 @@ export abstract class BaseCommand {
         });
     }
 
-    private initializeFlagMaps(): void {
-        for (const flag of this.options.flags ?? []) {
-            this.flagMap.set(flag.name, flag);
-            if (flag.alias) {
-                this.aliasMap.set(flag.alias, flag.name);
-            }
-        }
-    }
-
     /**
      * Parse raw command line arguments into positional args and flags
      */
     parseArgs(rawArgs: string[]): ParsedArgs {
         return this.observe.wrap('parseArgs', {}, () => {
-            const positional: string[] = [];
-            const flags: Record<string, boolean | string | number> = {};
-
-            for (let i = 0; i < rawArgs.length; i++) {
-                const arg = rawArgs[i];
-
-                if (arg.startsWith('--')) {
-                    const flagName = arg.slice(2);
-                    const flagDef = this.flagMap.get(flagName);
-                    if (!flagDef) {
-                        // Unknown flag - treat as positional
-                        positional.push(arg);
-                        continue;
-                    }
-
-                    if (flagDef.type === 'boolean') {
-                        flags[flagName] = true;
-                    } else if (i + 1 < rawArgs.length && !rawArgs[i + 1].startsWith('-')) {
-                        const value = rawArgs[++i];
-                        flags[flagName] = this.parseFlagValue(value, flagDef.type);
-                    } else if (flagDef.default !== undefined) {
-                        flags[flagName] = flagDef.default;
-                    } else {
-                        throw new Error(`Flag --${flagName} requires a value`);
-                    }
-                } else if (arg.startsWith('-') && arg.length === 2) {
-                    // Short flag
-                    const alias = arg[1];
-                    const flagName = this.aliasMap.get(alias);
-                    if (!flagName) {
-                        positional.push(arg);
-                        continue;
-                    }
-                    const flagDef = this.flagMap.get(flagName)!;
-                    if (flagDef.type === 'boolean') {
-                        flags[flagName] = true;
-                    } else if (i + 1 < rawArgs.length && !rawArgs[i + 1].startsWith('-')) {
-                        const value = rawArgs[++i];
-                        flags[flagName] = this.parseFlagValue(value, flagDef.type);
-                    } else if (flagDef.default !== undefined) {
-                        flags[flagName] = flagDef.default;
-                    } else {
-                        throw new Error(`Flag -${alias} (--${flagName}) requires a value`);
-                    }
-                } else {
-                    positional.push(arg);
-                }
-            }
-
-            // Apply defaults for boolean flags not explicitly set
-            for (const [name, def] of this.flagMap) {
-                if (def.type === 'boolean' && !(name in flags)) {
-                    flags[name] = def.default ?? false;
-                }
-            }
-
-            return { positional, flags };
+            return parseArgs(rawArgs, this.flagMaps);
         }, (result: ParsedArgs) => ({ 'command.args.count': result.positional.length, 'command.flags': JSON.stringify(result.flags) }));
-    }
-
-    private parseFlagValue(value: string, type: 'string' | 'number'): string | number {
-        if (type === 'number') {
-            const num = Number(value);
-            if (isNaN(num)) {
-                throw new Error(`Expected number, got: ${value}`);
-            }
-            return num;
-        }
-        return value;
     }
 
     /**
      * Get a boolean flag value
      */
     getBooleanFlag(parsed: ParsedArgs, name: string): boolean {
-        return this.observe.wrap('getFlag', {}, () => {
-            const def = this.flagMap.get(name);
-            const value = parsed.flags[name];
-            return (value as boolean) ?? (def?.default as boolean) ?? false;
-        });
+        return this.observe.wrap('getFlag', {}, () => getBooleanFlag(parsed, name));
     }
 
     /**
      * Get a string flag value
      */
     getStringFlag(parsed: ParsedArgs, name: string): string | undefined {
-        return this.observe.wrap('getFlag', {}, () => {
-            const value = parsed.flags[name];
-            return value === undefined ? undefined : String(value);
-        });
+        return this.observe.wrap('getFlag', {}, () => getStringFlag(parsed, name));
     }
 
     /**
      * Get a number flag value
      */
     getNumberFlag(parsed: ParsedArgs, name: string): number | undefined {
-        return this.observe.wrap('getFlag', {}, () => {
-            const value = parsed.flags[name];
-            return value === undefined ? undefined : Number(value);
-        });
+        return this.observe.wrap('getFlag', {}, () => getNumberFlag(parsed, name));
     }
 
     /**
      * Get a flag value with type inference
      */
     getFlag<T extends boolean | string | number>(parsed: ParsedArgs, name: string): T | undefined {
-        return this.observe.wrap('getFlag', {}, () => {
-            const value = parsed.flags[name];
-            return value as T | undefined;
-        });
+        return this.observe.wrap('getFlag', {}, () => getFlag<T>(parsed, name));
     }
 
     /**

@@ -1,4 +1,4 @@
-import { BaseCommand, type CommandContext } from './command.js';
+import { BaseCommand, type CommandContext, type ParsedArgs } from './command.js';
 import { ProviderFactory } from '../providers/factory.js';
 import { configManager } from '../config-manager.js';
 import { log } from '../utils.js';
@@ -10,7 +10,7 @@ export const ConfigCommand = BaseCommand.create({
     aliases: ['/cfg'],
     description: 'Show current configuration',
     usage: '/config',
-    execute: async (_parsed, context: CommandContext) => {
+    execute: async (_parsed: ParsedArgs, context: CommandContext) => {
         const config = context.session!.getConfig();
         const provider = context.session!.getProvider();
         const caps = provider.getCapabilities();
@@ -29,7 +29,7 @@ export const ProvidersCommand = BaseCommand.create({
     name: '/providers',
     description: 'List available LLM providers',
     usage: '/providers',
-    execute: async (_parsed, context: CommandContext) => {
+    execute: async (_parsed: ParsedArgs, context: CommandContext) => {
         const current = context.session!.getConfig().provider;
         const supported = ProviderFactory.getSupportedProviders();
 
@@ -50,7 +50,7 @@ export const ProviderCommand = BaseCommand.create({
     flags: [
         { name: 'help', alias: 'h', type: 'boolean', description: 'Show help' }
     ],
-    execute: async function(this: BaseCommand, parsed, context: CommandContext) {
+    execute: async function(this: BaseCommand, parsed: ParsedArgs, context: CommandContext) {
         if (this.getBooleanFlag(parsed, 'help') || parsed.positional.length === 0) {
             this.printUsage();
             return true;

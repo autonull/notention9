@@ -1,4 +1,4 @@
-import { BaseCommand, type CommandContext } from './command.js';
+import { BaseCommand, type CommandContext, type ParsedArgs } from './command.js';
 import { log, withSpinner } from '../utils.js';
 import chalk from 'chalk';
 
@@ -13,7 +13,7 @@ export const SecurityCommand = BaseCommand.create({
     name: '/security',
     description: 'Security scan for secrets in notes',
     usage: '/security scan',
-    execute: async (_parsed, context: CommandContext) => {
+    execute: async (_parsed: ParsedArgs, context: CommandContext) => {
         log.info("Starting security scan...");
         try {
             const result = await withSpinner("Scanning notes for secrets...", async () => {

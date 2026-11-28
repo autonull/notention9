@@ -1,4 +1,4 @@
-import { BaseCommand, type CommandContext } from './command.js';
+import { BaseCommand, type CommandContext, type ParsedArgs } from './command.js';
 import { CliClient } from '../client.js';
 import { log, withSpinner } from '../utils.js';
 import chalk from 'chalk';
@@ -7,7 +7,7 @@ export const OpenCommand = BaseCommand.create({
     name: '/open',
     description: 'Set active context to a note',
     usage: '/open <note_id>',
-    execute: async function(this: BaseCommand, parsed, context: CommandContext) {
+    execute: async function(this: BaseCommand, parsed: ParsedArgs, context: CommandContext) {
         const noteId = parsed.positional[0];
         if (!noteId) {
             this.printError('Note ID required');
@@ -39,7 +39,7 @@ export const CloseCommand = BaseCommand.create({
     name: '/close',
     description: 'Clear active context',
     usage: '/close',
-    execute: async (_parsed, context: CommandContext) => {
+    execute: async (_parsed: ParsedArgs, context: CommandContext) => {
         context.session!.setActiveContext(null);
         log.success("Context closed.");
         return true;

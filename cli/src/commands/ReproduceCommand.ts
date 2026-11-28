@@ -1,4 +1,4 @@
-import { BaseCommand, type CommandContext } from './command.js';
+import { BaseCommand, type CommandContext, type ParsedArgs } from './command.js';
 import { parseOptimizeIntent } from '@notention/optimize/intent';
 import { loadBundle, planReplay, verifyReplay } from '@notention/optimize/replay';
 import { getEvidenceDir } from '@notention/core';
@@ -12,7 +12,7 @@ export const ReproduceCommand = BaseCommand.create({
     flags: [
         { name: 'json', type: 'boolean', description: 'Output as JSON' }
     ],
-    execute: async function(this: BaseCommand, parsed, _context: CommandContext) {
+    execute: async function(this: BaseCommand, parsed: ParsedArgs, _context: CommandContext) {
         const target = parsed.positional[0];
         if (!target) {
             this.printError('Finding ID or runId required');

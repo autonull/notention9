@@ -1,4 +1,4 @@
-import { BaseCommand, type CommandContext } from './command.js';
+import { BaseCommand, type CommandContext, type ParsedArgs } from './command.js';
 import { CliClient } from '../client.js';
 import { log, withSpinner } from '../utils.js';
 import chalk from 'chalk';
@@ -7,7 +7,7 @@ export const ToolsCommand = BaseCommand.create({
     name: '/tools',
     description: 'List available MCP tools',
     usage: '/tools',
-    execute: async (_parsed, context: CommandContext) => {
+    execute: async (_parsed: ParsedArgs, context: CommandContext) => {
         log.info(`Tools: ${context.tools.map(t => chalk.cyan(t.name)).join(", ")}`);
         return true;
     }
@@ -17,7 +17,7 @@ export const ExtractCommand = BaseCommand.create({
     name: '/extract',
     description: 'Extract semantic properties from text',
     usage: '/extract <text>',
-    execute: async function(this: BaseCommand, parsed, context: CommandContext) {
+    execute: async function(this: BaseCommand, parsed: ParsedArgs, context: CommandContext) {
         const text = parsed.positional.join(' ');
         if (!text) {
             this.printError('Text required');

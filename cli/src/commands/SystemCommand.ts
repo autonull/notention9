@@ -1,4 +1,4 @@
-import { BaseCommand, type CommandContext } from './command.js';
+import { BaseCommand, type CommandContext, type ParsedArgs } from './command.js';
 import { commandRegistry } from './command.js';
 import chalk from 'chalk';
 import boxen from 'boxen';
@@ -8,7 +8,7 @@ export const StatusCommand = BaseCommand.create({
     name: '/status',
     description: 'Show current system status',
     usage: '/status',
-    execute: async (_parsed, context: CommandContext) => {
+    execute: async (_parsed: ParsedArgs, context: CommandContext) => {
         const mcpUrl = process.env.MCP_URL || 'http://localhost:3000/mcp/sse';
         const enableSim = process.env.SIM_ENABLED === 'true';
         const conf = context.session!.getConfig();
@@ -50,7 +50,7 @@ export const HelpCommand = BaseCommand.create({
     name: '/help',
     description: 'Show help message',
     usage: '/help [command]',
-    execute: async function(this: BaseCommand, parsed) {
+    execute: async function(this: BaseCommand, parsed: ParsedArgs) {
         const commands = commandRegistry.getAll();
         const commandName = parsed.positional[0];
 
@@ -79,7 +79,7 @@ export const ClearCommand = BaseCommand.create({
     name: '/clear',
     description: 'Clear the screen and history',
     usage: '/clear',
-    execute: async (_parsed, context: CommandContext) => {
+    execute: async (_parsed: ParsedArgs, context: CommandContext) => {
         context.session?.clearHistory();
         console.clear();
         return true;
