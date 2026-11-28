@@ -6,7 +6,7 @@
 import { createHash } from 'node:crypto';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { createSingleton } from '../utils/singletonFactory.js';
+import { createSingleton } from '../utils/singleton.js';
 import { logWarn } from '../utils/logging.js';
 import { generateId, getProjectRoot } from '../utils/common.js';
 import type { 

@@ -22,6 +22,17 @@ import type {
     ResolvedStrategy,
     SeamRole
 } from './profileTypes.js';
+export type {
+    StrategyProfile,
+    ProfilePolicy,
+    UserProfileConfig,
+    UserStrategyOverrides,
+    StrategyExperiment,
+    ExperimentAssignment,
+    ResolutionReason,
+    ResolvedStrategy,
+    SeamRole
+} from './profileTypes.js';
 import type { Strategy, StrategyRegistrable, Seam, ParamSpec } from './strategy.js';
 import type { ResolutionStrategy, ResolutionContext, ResolutionStrategyConfig } from './resolutionStrategy.js';
 import { resolveSeamId } from '../constants/seams.js';

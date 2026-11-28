@@ -179,7 +179,7 @@ export class UrlRouter {
                 window.location.hash = canonical;
             }
             this.listeners.forEach(fn => fn(route));
-        }, (route) => this.routeAttrs(route));
+        });
     }
 
     init(): Route {

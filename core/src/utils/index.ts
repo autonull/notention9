@@ -31,5 +31,6 @@ export * from './signals.js';
 export * from './ReactiveStore.js';
 export * from './singleton.js';
 export * from './flagParsing.js';
+export * from './cliOutput.js';
 export { createObservabilityWrapper, type ObservabilityWrapper, type ObservabilityConfig } from './ObservabilityMixin.js';
 export * from '../observability/index.js';

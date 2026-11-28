@@ -5,7 +5,8 @@
  */
 
 import React from 'react';
-import type { PluginDefinition, PluginApi, PluginInstance, FeatureFlagDefinition } from '@notention/core';
+import type { PluginDefinition, PluginApi, PluginInstance, FeatureFlagDefinition, UnifiedMetaphor } from '@notention/core';
+export type { PluginDefinition, PluginApi, PluginInstance, FeatureFlagDefinition, UnifiedMetaphor } from '@notention/core';
 
 // ============================================================================
 // UI Extension Types
@@ -51,10 +52,10 @@ export interface UiPluginManifest {
     settingsPanels?: SettingsPanelConfig[];
 }
 
-/** Complete UI plugin definition */
-export interface UiPluginDefinition extends PluginDefinition {
+/** Complete UI plugin definition - merges core PluginDefinition with UI manifest */
+export type UiPluginDefinition = PluginDefinition & {
     ui?: UiPluginManifest;
-}
+};
 
 /** Plugin context value */
 export interface PluginContextValue {

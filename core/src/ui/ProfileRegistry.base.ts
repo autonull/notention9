@@ -17,8 +17,17 @@ import {
 } from './profileTypes.js';
 import type { Revision } from '../schemas/sharedTypes.js';
 
-// Re-export ResolvedStrategy for subclasses
-export type { ResolvedStrategy } from './profileTypes.js';
+// Re-export types for consumers
+export type {
+    StrategyProfile,
+    ProfilePolicy,
+    UserProfileConfig,
+    UserStrategyOverrides,
+    StrategyExperiment,
+    ExperimentAssignment,
+    ResolutionReason,
+    ResolvedStrategy,
+} from './profileTypes.js';
 import { DEFAULT_PROFILES, DEFAULT_POLICY, DEFAULT_MATCH_DISPLAY_EXPERIMENT } from './profileDefaults.js';
 import { getResolutionStrategyRegistry, ResolutionContext } from './resolutionStrategy.js';
 import { assignToVariant } from '../utils/resolutionUtils.js';

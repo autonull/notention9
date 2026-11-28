@@ -23,9 +23,10 @@
  * }
  * ```
  */
-import { buildFlagMaps, parseArgs, getBooleanFlag, getStringFlag, getNumberFlag, getFlag, type FlagDefinition, type ParsedArgs } from '@notention/core/utils/flagParsing';
+import { buildFlagMaps, parseArgs, getBooleanFlag, getStringFlag, getNumberFlag, getFlag, type FlagDefinition, type ParsedArgs, type FlagMaps } from '@notention/core/utils/flagParsing';
+import { printJson, printError, printSuccess, printWarning, printInfo, printResult, validatePositionalCount } from '@notention/core/utils/cliOutput.js';
 
-export type { ParsedArgs, FlagDefinition };
+export type { ParsedArgs, FlagDefinition, FlagMaps };
 
 export class BaseCliHandler {
     /**
@@ -40,68 +41,77 @@ export class BaseCliHandler {
      * Get a boolean flag value
      */
     static getBooleanFlag(parsed: ParsedArgs, name: string): boolean {
-        return (parsed.flags[name] as boolean) ?? false;
+        return getBooleanFlag(parsed, name);
     }
 
     /**
      * Get a string flag value
      */
     static getStringFlag(parsed: ParsedArgs, name: string): string | undefined {
-        const value = parsed.flags[name];
-        if (value === undefined) return undefined;
-        return String(value);
+        return getStringFlag(parsed, name);
     }
 
     /**
      * Get a number flag value
      */
     static getNumberFlag(parsed: ParsedArgs, name: string): number | undefined {
-        const value = parsed.flags[name];
-        if (value === undefined) return undefined;
-        return Number(value);
+        return getNumberFlag(parsed, name);
+    }
+
+    /**
+     * Get a flag value with type inference
+     */
+    static getFlag<T extends boolean | string | number>(parsed: ParsedArgs, name: string): T | undefined {
+        return getFlag<T>(parsed, name);
     }
 
     /**
      * Print result as JSON
      */
     static printJson(data: unknown): void {
-        console.log(JSON.stringify(data, null, 2));
+        printJson(data);
     }
 
     /**
      * Print error with context
      */
     static printError(message: string, error?: Error | unknown): void {
-        console.error(`❌ ${message}`);
-        if (error instanceof Error) {
-            console.error(`   ${error.message}`);
-            if (error.stack && process.env.DEBUG) {
-                console.error(error.stack);
-            }
-        } else if (error) {
-            console.error(`   ${String(error)}`);
-        }
+        printError(message, error, { debug: !!process.env.DEBUG });
     }
 
     /**
      * Print success message
      */
     static printSuccess(message: string): void {
-        console.log(`✅ ${message}`);
+        printSuccess(message);
     }
 
     /**
      * Print warning message
      */
     static printWarning(message: string): void {
-        console.warn(`⚠️  ${message}`);
+        printWarning(message);
     }
 
     /**
      * Print info message
      */
     static printInfo(message: string): void {
-        console.log(`ℹ️  ${message}`);
+        printInfo(message);
+    }
+
+    /**
+     * Print result - respects --json flag if defined
+     */
+    static printResult(parsed: ParsedArgs, data: unknown, defaultFormatter?: (data: unknown) => void): void {
+        printResult(parsed, data, defaultFormatter);
+    }
+
+    /**
+     * Validate positional arguments count
+     */
+    static validatePositionalCount(parsed: ParsedArgs, min: number, max?: number, printUsage?: () => void): boolean {
+        return validatePositionalCount(parsed, min, max, printUsage);
     }
 
     /**

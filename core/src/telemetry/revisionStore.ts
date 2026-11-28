@@ -257,7 +257,7 @@ export class RevisionStore {
 }
 
 // --- Singleton instance ---
-import { createSingleton } from '../utils/singletonFactory.js';
+import { createSingleton } from '../utils/singleton.js';
 const { get: getRevisionStoreInstance, reset: resetRevisionStoreInstance } = createSingleton(() => new RevisionStore());
 
 export function getRevisionStore(config?: RevisionStoreConfig): RevisionStore {

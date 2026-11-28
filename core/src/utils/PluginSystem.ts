@@ -22,15 +22,14 @@
  */
 
 // Re-export types
-export * from './PluginTypes.js';
+export type * from './PluginTypes.js';
 
 // Re-export manager and API
 export { PluginManager, getPluginManager, resetPluginManager, createPluginDefinition, createPluginFactory, createPluginApi } from './PluginManager.js';
 export { createPluginStorage, getStoredConfig, setStoredConfig, getStoredFeatureFlag, setStoredFeatureFlag } from './PluginStorage.js';
 
 // Re-export base plugin classes
-export { Plugin, AsyncPlugin } from './BasePlugin.js';
-export { BasePlugin } from './BasePlugin.js';
+export type { Plugin, AsyncPlugin, BasePlugin } from './BasePlugin.js';
 
 // ============================================================================
 // React Hook for Plugins (UI layer) - defined separately in ui/src/plugins

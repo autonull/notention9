@@ -85,9 +85,18 @@ export {
     getSingleton,
     resetSingleton,
     createSingleton,
-    createSingletonAccessor,
-    createSingletonReset,
 } from './utils/singleton.js';
+
+// Utils - from utils/cliOutput.js
+export {
+    printJson,
+    printError,
+    printSuccess,
+    printWarning,
+    printInfo,
+    printResult,
+    validatePositionalCount,
+} from './utils/cliOutput.js';
 
 // Utils - from utils/ObservabilityMixin.js
 export {

@@ -6,9 +6,8 @@
  * 
  * @example
  * ```typescript
+ * // Class-based singleton (recommended)
  * class MyService {
- *     private static instance: MyService | null = null;
- *     
  *     static getInstance(): MyService {
  *         return getSingleton(this, () => new MyService());
  *     }
@@ -17,6 +16,9 @@
  *         resetSingleton(this);
  *     }
  * }
+ * 
+ * // Factory-based singleton
+ * const { get, reset } = createSingleton(() => new MyService());
  * ```
  */
 
@@ -30,7 +32,7 @@ interface SingletonHolder<T> {
 const singletonMap = new WeakMap<Function, SingletonHolder<any>>();
 
 /**
- * Get or create a singleton instance.
+ * Get or create a singleton instance using class constructor as key.
  * 
  * @param ctor - The class constructor (used as key)
  * @param factory - Factory function to create the instance
@@ -61,59 +63,19 @@ export function resetSingleton<T>(ctor: new (...args: any[]) => T): void {
 }
 
 /**
- * Create a singleton getter/resetter pair for a class.
+ * Create a singleton getter/resetter pair from a factory function.
+ * Useful when not using a class constructor as the key.
  * 
  * @example
  * ```typescript
- * const { getInstance, resetForTesting } = createSingleton(() => new MyService());
+ * const { get, reset } = createSingleton(() => new MyService());
+ * const instance = get();
  * ```
  */
-export function createSingleton<T>(factory: () => T): { getInstance: () => T; resetForTesting: () => void } {
+export function createSingleton<T>(factory: () => T): { get: () => T; reset: () => void } {
     let instance: T | null = null;
     return {
-        getInstance: () => { if (!instance) instance = factory(); return instance; },
-        resetForTesting: () => { instance = null; },
+        get: () => { if (!instance) instance = factory(); return instance; },
+        reset: () => { instance = null; },
     };
-}
-
-/**
- * Decorator for singleton classes.
- * Usage: @singleton class MyService {}
- */
-export function singleton<T extends new (...args: any[]) => any>(ctor: T): T {
-    const originalNew = ctor;
-    const holder: SingletonHolder<InstanceType<T>> = { instance: null, factory: () => new originalNew() };
-    
-    const wrapped = function (...args: any[]) {
-        if (!holder.instance) {
-            holder.instance = holder.factory();
-        }
-        return holder.instance;
-    } as any;
-    
-    wrapped.prototype = ctor.prototype;
-    Object.setPrototypeOf(wrapped, ctor);
-    
-    return wrapped;
-}
-
-/**
- * Mixin to add singleton pattern to a class.
- * 
- * @example
- * ```typescript
- * class MyService {
- *     static getInstance = createSingletonAccessor(() => new MyService());
- *     static resetForTesting = createSingletonReset();
- * }
- * ```
- */
-export function createSingletonAccessor<T>(factory: () => T): () => T {
-    let instance: T | null = null;
-    return () => { if (!instance) instance = factory(); return instance; };
-}
-
-export function createSingletonReset(): () => void {
-    let instance: any = null;
-    return () => { instance = null; };
 }

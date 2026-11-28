@@ -1,6 +1,7 @@
 import type { CommandContext } from './command.js';
 import { observeBaseCommand, type BaseCommandEventAttributes, EventSeverity, createObservabilityWrapper, type ObservabilityWrapper } from '@notention/core';
 import { buildFlagMaps, parseArgs, getBooleanFlag, getStringFlag, getNumberFlag, getFlag, type FlagDefinition, type ParsedArgs, type FlagMaps } from '@notention/core/utils/flagParsing';
+import { printJson, printError, printSuccess, printWarning, printInfo, printResult, validatePositionalCount } from '@notention/core/utils/cliOutput.js';
 
 export type { FlagDefinition, ParsedArgs };
 
@@ -101,7 +102,7 @@ export abstract class BaseCommand {
      * Print result as JSON
      */
     printJson(data: unknown): void {
-        console.log(JSON.stringify(data, null, 2));
+        printJson(data);
     }
 
     /**
@@ -109,13 +110,7 @@ export abstract class BaseCommand {
      */
     printResult(parsed: ParsedArgs, data: unknown, defaultFormatter?: (data: unknown) => void): void {
         this.observe.wrap('printResult', {}, () => {
-            if (this.getBooleanFlag(parsed, 'json')) {
-                this.printJson(data);
-            } else if (defaultFormatter) {
-                defaultFormatter(data);
-            } else {
-                this.printJson(data);
-            }
+            printResult(parsed, data, defaultFormatter);
         });
     }
 
@@ -123,53 +118,35 @@ export abstract class BaseCommand {
      * Print error with context
      */
     printError(message: string, error?: Error | unknown): void {
-        console.error(`❌ ${message}`);
-        if (error instanceof Error) {
-            console.error(`   ${error.message}`);
-            if (error.stack && process.env.DEBUG) {
-                console.error(error.stack);
-            }
-        } else if (error) {
-            console.error(`   ${String(error)}`);
-        }
+        printError(message, error, { debug: !!process.env.DEBUG });
     }
 
     /**
      * Print success message
      */
     printSuccess(message: string): void {
-        console.log(`✅ ${message}`);
+        printSuccess(message);
     }
 
     /**
      * Print warning message
      */
     printWarning(message: string): void {
-        console.warn(`⚠️  ${message}`);
+        printWarning(message);
     }
 
     /**
      * Print info message
      */
     printInfo(message: string): void {
-        console.log(`ℹ️  ${message}`);
+        printInfo(message);
     }
 
     /**
      * Validate positional arguments count
      */
     validatePositionalCount(parsed: ParsedArgs, min: number, max?: number): boolean {
-        if (parsed.positional.length < min) {
-            this.printError(`Expected at least ${min} positional argument(s), got ${parsed.positional.length}`);
-            this.printUsage();
-            return false;
-        }
-        if (max !== undefined && parsed.positional.length > max) {
-            this.printError(`Expected at most ${max} positional argument(s), got ${parsed.positional.length}`);
-            this.printUsage();
-            return false;
-        }
-        return true;
+        return validatePositionalCount(parsed, min, max, () => this.printUsage());
     }
 
     /**

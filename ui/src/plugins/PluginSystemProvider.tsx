@@ -5,7 +5,7 @@
  */
 
 import React, { createContext, useContext, useEffect, useState, useMemo, useCallback } from 'react';
-import { getPluginManager } from '@notention/core';
+import { getPluginManager, type UnifiedMetaphor } from '@notention/core';
 import { MetaphorViewPlugin, metaphorViewPlugin } from './metaphor/MetaphorViewPlugin.js';
 import { MetaphorPlugin, metaphorPlugin } from './metaphor/MetaphorPlugin.js';
 import type { PluginContextValue, UiPluginDefinition } from './PluginSystemTypes.js';
@@ -112,7 +112,7 @@ async function registerBuiltInPlugins(pluginManager: import('@notention/core').P
 }
 
 /** Load a plugin definition programmatically */
-async function loadPluginDefinition(
+export async function loadPluginDefinition(
     pluginManager: import('@notention/core').PluginManager, 
     definition: UiPluginDefinition
 ): Promise<void> {
@@ -147,10 +147,10 @@ async function loadPluginDefinition(
             }
             
             // UI extensions
-            for (const [name, component] of Object.entries(ui.components ?? {})) {
+            for (const [name, component] of Object.entries(ui.components ?? {}) as [string, React.ComponentType<any>][]) {
                 api.ui.registerComponent(name, component);
             }
-            for (const [metaphorId, view] of Object.entries(ui.metaphorViews ?? [])) {
+            for (const [metaphorId, view] of Object.entries(ui.metaphorViews ?? []) as [string, React.ComponentType<{ note: any; metaphor?: UnifiedMetaphor }>][]) {
                 api.ui.registerComponent(`metaphor-view-${metaphorId}`, view);
                 metaphorViewPlugin.registerView(metaphorId, view);
             }
