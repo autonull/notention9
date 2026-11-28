@@ -24,7 +24,7 @@
  * ```
  */
 import { buildFlagMaps, parseArgs, getBooleanFlag, getStringFlag, getNumberFlag, getFlag, type FlagDefinition, type ParsedArgs, type FlagMaps } from '@notention/core/utils/flagParsing';
-import { printJson, printError, printSuccess, printWarning, printInfo, printResult, validatePositionalCount } from '@notention/core/utils/cliOutput.js';
+import { printJson, printError, printSuccess, printWarning, printInfo, printResult, validatePositionalCount } from '@notention/core';
 
 export type { ParsedArgs, FlagDefinition, FlagMaps };
 

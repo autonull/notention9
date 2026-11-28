@@ -87,7 +87,7 @@ export {
     createSingleton,
 } from './utils/singleton.js';
 
-// Utils - from utils/cliOutput.js
+// Utils - from utils/cliOutput.js (also re-exported from main index)
 export {
     printJson,
     printError,
@@ -96,6 +96,10 @@ export {
     printInfo,
     printResult,
     validatePositionalCount,
+    getBooleanFlag,
+    getStringFlag,
+    getNumberFlag,
+    getFlag,
 } from './utils/cliOutput.js';
 
 // Utils - from utils/ObservabilityMixin.js

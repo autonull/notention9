@@ -27,6 +27,7 @@ export * from './export/index.js';
 export * from './utils/index.js';
 export * from './utils/common.js';
 export * from './utils/PluginSystem.js';
+export * from './utils/cliOutput.js';
 
 // Fixtures
 export * from './fixtures/index.js';

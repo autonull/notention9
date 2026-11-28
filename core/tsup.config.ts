@@ -101,6 +101,7 @@ const browserEntries = {
   // Utils exports
   'utils/csvExport': 'src/utils/csvExport.ts',
   'utils/markdownExport': 'src/utils/markdownExport.ts',
+  'utils/cliOutput': 'src/utils/cliOutput.ts',
 };
 
 const nodeEntries = [

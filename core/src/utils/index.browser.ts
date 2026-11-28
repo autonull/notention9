@@ -32,5 +32,6 @@ export * from './mutex.js';
 export * from './piiRedaction.js';
 export * from './signals.js';
 export * from './singleton.js';
+export * from './cliOutput.js';
 export { createObservabilityWrapper, type ObservabilityWrapper } from './ObservabilityMixin.js';
 export * from '../observability/index.js';
