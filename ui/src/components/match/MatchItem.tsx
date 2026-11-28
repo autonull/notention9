@@ -111,7 +111,7 @@ export function MatchItem({
                         className="inline-flex items-center gap-1 rounded border border-[var(--app-line)] bg-[var(--app-raised)] px-1.5 py-0.5 text-[11px] text-[var(--app-muted)]"
                         title={m.reason}
                     >
-                        <XMarkIcon className="h-2.5 w-2.5 text-red-400/80" />
+                        <XMarkIcon className="h-2.5 w-2.5 text-[var(--color-error-text)]/80" />
                         {m.reason}
                     </span>
                 ))}
@@ -191,7 +191,7 @@ export function MatchItem({
                             {result.conflicts.map((m, i) => (
                                 <div
                                     key={`conflict-detail-${i}`}
-                                    className="rounded border border-red-500/20 bg-red-500/5 p-2 text-[11px] text-red-300"
+                                    className="rounded border border-[var(--color-error)]/20 bg-[var(--color-error-bg)] p-2 text-[11px] text-[var(--color-error-text)]"
                                 >
                                     <div className="flex items-center gap-1">
                                         <XMarkIcon className="h-3 w-3" />
