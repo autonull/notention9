@@ -293,7 +293,7 @@ export function BaseList<T>({
                     itemClassName,
                     isSelected && `bg-[var(--app-accent-soft)] ${selectedItemClassName}`,
                     isFocused && `outline-none ring-2 ring-[var(--app-accent)] ${focusedItemClassName}`,
-                    !isSelected && !isFocused && 'hover:bg-neutral-800/50'
+                    !isSelected && !isFocused && 'hover:bg-[var(--app-hover)]'
                 )}
                 onClick={(e) => handleItemClick(item, e)}
                 onFocus={() => handleItemFocus(item)}
@@ -320,8 +320,8 @@ export function BaseList<T>({
             >
                 {emptyContent || (
                     <>
-                        <div className="text-neutral-400 mb-2">No items found</div>
-                        <div className="text-sm text-neutral-500">The list is currently empty</div>
+                        <div className="text-[var(--app-muted)] mb-2">No items found</div>
+                        <div className="text-sm text-[var(--app-faint)]">The list is currently empty</div>
                     </>
                 )}
             </div>
@@ -348,7 +348,7 @@ export function BaseList<T>({
             {isLoading && hasMore && (
                 <div className="flex items-center justify-center p-4 border-t border-[var(--app-line)]">
                     <div className="animate-spin rounded-full h-5 w-5 border-2 border-[var(--app-accent)] border-t-transparent" />
-                    <span className="ml-2 text-sm text-neutral-400">Loading more...</span>
+                    <span className="ml-2 text-sm text-[var(--app-muted)]">Loading more...</span>
                 </div>
             )}
             {hasMore && !isLoading && items.length > 0 && (
@@ -426,7 +426,7 @@ export function ColumnList<T>({
                 <div
                     className={cn(
                         'flex px-3 py-2 border-b border-[var(--app-line)]',
-                        'bg-neutral-800/50 font-medium text-xs text-neutral-400 uppercase tracking-wider',
+                        'bg-[var(--app-hover)] font-medium text-xs text-[var(--app-muted)] uppercase tracking-wider',
                         headerClassName
                     )}
                     role="row"

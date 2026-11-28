@@ -315,9 +315,9 @@ export function ConfirmationModal({
                     }}
                     disabled={isLoading}
                     className={cn(
-                        'px-4 py-2 text-sm font-medium text-white rounded-lg transition-colors',
+                        'px-4 py-2 text-sm font-medium text-[var(--app-text-on-accent)] rounded-lg transition-colors',
                         confirmVariant === 'danger'
-                            ? 'bg-red-600 hover:bg-red-700'
+                            ? 'bg-[var(--color-error)] hover:bg-[var(--color-error)]/80'
                             : 'bg-[var(--app-accent)] hover:bg-[var(--app-accent-strong)]'
                     )}
                 >

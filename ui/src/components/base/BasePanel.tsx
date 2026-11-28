@@ -453,18 +453,18 @@ export function CollapsiblePanel({
                 onClick={handleToggle}
                 className={cn(
                     'w-full flex items-center gap-3 px-4 py-3 text-left transition-colors',
-                    'hover:bg-neutral-800/50',
+                    'hover:bg-[var(--app-hover)]',
                     titleClassName
                 )}
                 aria-expanded={isOpen}
                 aria-controls={`${title.replace(/\s+/g, '-').toLowerCase()}-content`}
                 id={`${title.replace(/\s+/g, '-').toLowerCase()}-title`}
             >
-                {icon && <span className="flex-shrink-0 w-5 h-5 text-neutral-300" aria-hidden="true">{icon}</span>}
-                <span className="flex-1 font-medium text-neutral-100">{title}</span>
+                {icon && <span className="flex-shrink-0 w-5 h-5 text-[var(--app-muted)]" aria-hidden="true">{icon}</span>}
+                <span className="flex-1 font-medium text-[var(--app-text)]">{title}</span>
                 <svg
                     className={cn(
-                        'flex-shrink-0 w-5 h-5 text-neutral-400 transition-transform duration-200',
+                        'flex-shrink-0 w-5 h-5 text-[var(--app-faint)] transition-transform duration-200',
                         isOpen && 'rotate-180'
                     )}
                     aria-hidden="true"

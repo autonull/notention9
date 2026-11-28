@@ -39,14 +39,14 @@ export interface BasePropertyWidgetState {
 }
 
 const BASE_INPUT_CLASSES = 
-    'w-full bg-neutral-700 border border-neutral-600 rounded px-3 py-1.5 text-sm text-white ' +
-    'placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-blue-500 ' +
+    'w-full bg-[var(--app-raised)] border border-[var(--app-line)] rounded px-3 py-1.5 text-sm text-[var(--app-text)] ' +
+    'placeholder-[var(--app-faint)] focus:outline-none focus:ring-2 focus:ring-[var(--app-accent)] ' +
     'transition-colors duration-150';
 
-const BASE_ERROR_CLASSES = 'border-red-500 focus:ring-red-500';
+const BASE_ERROR_CLASSES = 'border-[var(--color-error)] focus:ring-[var(--color-error)]';
 
-const ERROR_MESSAGE_CLASSES = 'mt-1 text-xs text-red-400';
-const HELPER_TEXT_CLASSES = 'mt-1 text-xs text-neutral-400';
+const ERROR_MESSAGE_CLASSES = 'mt-1 text-xs text-[var(--color-error-text)]';
+const HELPER_TEXT_CLASSES = 'mt-1 text-xs text-[var(--app-muted)]';
 
 /**
  * Hook for shared widget state and validation
@@ -236,7 +236,7 @@ export function HelperText({text, id}: {text?: string; id: string}) {
 export function WidgetLabel({label, required, htmlFor}: {label?: string; required?: boolean; htmlFor: string}) {
     if (!label) return null;
     return (
-        <label htmlFor={htmlFor} className="block text-xs font-medium text-neutral-300 mb-1">
+        <label htmlFor={htmlFor} className="block text-xs font-medium text-[var(--app-text-secondary)] mb-1">
             {label}
             {required && <span className="text-red-400 ml-1" aria-hidden="true">*</span>}
         </label>

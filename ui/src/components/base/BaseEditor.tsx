@@ -432,7 +432,7 @@ export function EditorToolbar<T>({
     return (
         <div className={cn(
             'flex items-center gap-2 p-3 border-b border-[var(--app-line)]',
-            'bg-neutral-800/50',
+            'bg-[var(--app-hover)]',
             className
         )}>
             {showHistory && (
@@ -491,7 +491,7 @@ export function EditorToolbar<T>({
                     onClick={actions.save}
                     disabled={!canSave || state.isSaving}
                     className={cn(
-                        'px-4 py-2 text-sm font-medium text-white rounded-lg transition-colors',
+                        'px-4 py-2 text-sm font-medium text-[var(--app-text-on-accent)] rounded-lg transition-colors',
                         'bg-[var(--app-accent)] hover:bg-[var(--app-accent-strong)]',
                         'disabled:opacity-50 disabled:cursor-not-allowed'
                     )}
@@ -511,11 +511,11 @@ export function EditorToolbar<T>({
             )}
 
             {state.isDirty && !state.isSaving && !state.isEditing && (
-                <span className="text-xs text-neutral-400">Unsaved changes</span>
+                <span className="text-xs text-[var(--app-muted)]">Unsaved changes</span>
             )}
 
             {state.lastSavedAt && (
-                <span className="text-xs text-neutral-500">
+                <span className="text-xs text-[var(--app-faint)]">
                     Saved {state.lastSavedAt.toLocaleTimeString()}
                 </span>
             )}
@@ -555,7 +555,7 @@ export function EditorStatus({state, className = ''}: EditorStatusProps) {
                 </>
             )}
             {state.lastSavedAt && !state.isDirty && !state.isSaving && (
-                <span className="text-neutral-400">
+                <span className="text-[var(--app-muted)]">
                     Saved {state.lastSavedAt.toLocaleTimeString()}
                 </span>
             )}
