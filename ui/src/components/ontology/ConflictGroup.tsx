@@ -26,7 +26,7 @@ export function ConflictGroup({noteId, conflicts, onSelectNote}: ConflictGroupPr
                 </h4>
                 <button
                     onClick={() => onSelectNote(noteId)}
-                    className="text-xs bg-[var(--app-accent)] hover:bg-[color-mix(in_srgb,var(--app-accent)_88%,black)] text-[#ffffff] px-3 py-1.5 rounded flex items-center gap-1 transition-colors"
+                    className="text-xs bg-[var(--app-accent)] hover:bg-[var(--app-accent-strong)] text-[var(--app-text-on-accent)] px-3 py-1.5 rounded flex items-center gap-1 transition-colors"
                 >
                     Edit Note <ArrowRightIcon className="w-3 h-3"/>
                 </button>
@@ -37,7 +37,7 @@ export function ConflictGroup({noteId, conflicts, onSelectNote}: ConflictGroupPr
                          className="p-4 flex items-start justify-between hover:bg-[var(--app-hover)] transition-colors">
                         <div>
                             <div className="flex items-center gap-2 mb-1">
-                                <span className="font-mono text-sm text-red-400 bg-red-900/20 px-1.5 py-0.5 rounded">
+                                <span className="font-mono text-sm text-[var(--color-error-text)] bg-[var(--color-error-bg)] px-1.5 py-0.5 rounded">
                                     [{conflict.propertyKey}]
                                 </span>
                                 <span className="text-sm text-[var(--app-muted)]">
@@ -46,11 +46,11 @@ export function ConflictGroup({noteId, conflicts, onSelectNote}: ConflictGroupPr
                             </div>
                             <div className="text-sm text-[var(--app-text-secondary)]">
                                 Current value: <span
-                                className="text-yellow-300 font-mono bg-yellow-900/20 px-1.5 rounded">&quot;{conflict.actualValue}&quot;</span>
+                                className="text-[var(--color-warning-text)] font-mono bg-[var(--color-warning-bg)] px-1.5 rounded">&quot;{conflict.actualValue}&quot;</span>
                             </div>
                         </div>
                         <div
-                            className="text-xs font-semibold text-red-500 bg-red-900/10 px-2 py-1 rounded border border-red-900/30">
+                            className="text-xs font-semibold text-[var(--color-error-text)] bg-[var(--color-error-bg)] px-2 py-1 rounded border border-[var(--color-error-line)]">
                             {conflict.reason}
                         </div>
                     </div>
