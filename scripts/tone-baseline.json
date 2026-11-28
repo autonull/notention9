@@ -3,7 +3,6 @@
   "ui/src/components/dashboard/QuickCapture.tsx": 3,
   "ui/src/components/layout/NavButton.tsx": 1,
   "ui/src/components/map/MapPickerModal.tsx": 7,
-  "ui/src/components/ontology/OntologyConflicts.tsx": 4,
   "ui/src/components/ontology/OntologySuggestionItem.tsx": 2,
   "ui/src/components/properties/UnifiedSelector.tsx": 6,
   "ui/src/components/sidebar/NoteListItem.tsx": 1,
