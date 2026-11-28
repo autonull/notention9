@@ -5,7 +5,7 @@
  */
 
 import { Registry, createInstanceRegistry, Resolvable } from '../utils/Registry.js';
-import type { ResolutionStrategy, ResolutionContext, ResolutionStrategyConfig } from './resolutionStrategy.js';
+import type { ResolutionStrategy, ResolutionContext, ResolutionStrategyConfig, ResolvedStrategy } from './resolutionStrategy.js';
 import {
     OverrideResolutionStrategy,
     ExperimentResolutionStrategy,
@@ -88,16 +88,20 @@ const observe = createObservabilityWrapper<StrategySystemEventAttributes>({
 });
 
 /** Run all resolution strategies against a context */
-export function runResolutionStrategies(context: ResolutionContext): ResolutionStrategyConfig | undefined {
-    return observe.wrap('runResolutionStrategies', { 'strategysystem.operation': 'resolveStrategy' }, () => {
-        const strategies = resolutionStrategyRegistry.getAll();
-        
-        for (const strategy of strategies) {
-            const result = strategy.resolve(context);
-            if (result) {
-                return result;
+export async function runResolutionStrategies(context: ResolutionContext): Promise<ResolvedStrategy | undefined> {
+    return observe.wrapAsync<ResolvedStrategy | undefined>(
+        'runResolutionStrategies', 
+        { 'strategysystem.operation': 'resolveStrategy' }, 
+        async () => {
+            const strategies = resolutionStrategyRegistry.getAll();
+            
+            for (const strategy of strategies) {
+                const result = await strategy.resolve(context);
+                if (result) {
+                    return result;
+                }
             }
+            return undefined;
         }
-        return undefined;
-    });
+    );
 }

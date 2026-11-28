@@ -5,20 +5,20 @@ import { SEAM_ROLES } from '@notention/core/constants/seams';
 
 describe('ProfileRegistry', () => {
     beforeEach(() => {
-        // Reset to defaults
-        profileRegistry.profiles.clear();
-        profileRegistry.policies.clear();
-        profileRegistry.userConfigs.clear();
-        profileRegistry.experiments.clear();
-        profileRegistry.assignments.clear();
+        // Reset to defaults using public API
+        profileRegistry.clearProfiles();
+        profileRegistry.clearPolicies();
+        profileRegistry.clearUserConfigs();
+        profileRegistry.clearExperiments();
+        profileRegistry.clearAssignments();
         strategyRegistry.clear();
         
         // Re-register defaults
         for (const profile of DEFAULT_PROFILES) {
-            profileRegistry.profiles.set(profile.id, profile);
+            profileRegistry.registerProfile(profile);
         }
-        profileRegistry.policies.set(DEFAULT_POLICY.id, DEFAULT_POLICY);
-        profileRegistry.experiments.set(DEFAULT_MATCH_DISPLAY_EXPERIMENT.id, DEFAULT_MATCH_DISPLAY_EXPERIMENT);
+        profileRegistry.registerPolicy(DEFAULT_POLICY);
+        profileRegistry.registerExperiment(DEFAULT_MATCH_DISPLAY_EXPERIMENT);
     });
 
     it('should have default profiles', () => {

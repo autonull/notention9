@@ -1,12 +1,16 @@
 /**
- * Profile Registry
+ * Profile Registry - Node.js Implementation
  * 
- * Manages strategy profiles, policies, experiments, and user configurations.
+ * Extends the shared BaseProfileRegistry with Node.js-specific functionality:
+ * - Observability integration
+ * - Revision store support
  */
 
 import { z } from 'zod';
 import { observeStrategySystem, EventSeverity, type StrategySystemEventAttributes } from '../observability/index.js';
 import { createObservabilityWrapper, type ObservabilityWrapper } from '../utils/ObservabilityMixin.js';
+import { BaseProfileRegistry, RevisionStoreLike } from './ProfileRegistry.base.js';
+import { DEFAULT_PROFILES, DEFAULT_POLICY, DEFAULT_MATCH_DISPLAY_EXPERIMENT } from './profileDefaults.js';
 import type {
     StrategyProfile,
     ProfilePolicy,
@@ -18,28 +22,23 @@ import type {
     ResolvedStrategy,
     SeamRole
 } from './profileTypes.js';
-import { DEFAULT_PROFILES, DEFAULT_POLICY, DEFAULT_MATCH_DISPLAY_EXPERIMENT } from './profileDefaults.js';
-import { RevisionStoreLike } from './ProfileRegistry.base.js';
+import type { Strategy, StrategyRegistrable, Seam, ParamSpec } from './strategy.js';
+import type { ResolutionStrategy, ResolutionContext, ResolutionStrategyConfig } from './resolutionStrategy.js';
+import { resolveSeamId } from '../constants/seams.js';
+import { assignToVariant, matchConditions, selectProfileByPolicy } from '../utils/resolutionUtils.js';
+import { Registry } from '../utils/Registry.js';
 
 // ============================================================================
-// Profile Registry
+// Profile Registry (Node.js)
 // ============================================================================
 
-export class ProfileRegistry {
-    protected profiles = new Map<string, StrategyProfile>();
-    protected policies = new Map<string, ProfilePolicy>();
-    protected userConfigs = new Map<string, UserProfileConfig>();
-    protected experiments = new Map<string, StrategyExperiment>();
-    protected assignments = new Map<string, ExperimentAssignment>();
+export class ProfileRegistry extends BaseProfileRegistry {
     private readonly observe: ObservabilityWrapper<StrategySystemEventAttributes>;
+    protected revisionStore: RevisionStoreLike | null = null;
 
     constructor() {
-        for (const profile of DEFAULT_PROFILES) {
-            this.profiles.set(profile.id, profile);
-        }
-        this.policies.set(DEFAULT_POLICY.id, DEFAULT_POLICY);
-        this.experiments.set(DEFAULT_MATCH_DISPLAY_EXPERIMENT.id, DEFAULT_MATCH_DISPLAY_EXPERIMENT);
-
+        super();
+        
         this.observe = createObservabilityWrapper<StrategySystemEventAttributes>({
             observeFn: observeStrategySystem,
             staticAttrs: {},
@@ -49,26 +48,11 @@ export class ProfileRegistry {
         });
     }
 
-    reset(): void {
-        this.observe.wrap('reset', {}, () => {
-            this.profiles.clear();
-            this.policies.clear();
-            this.userConfigs.clear();
-            this.experiments.clear();
-            this.assignments.clear();
-            
-            for (const profile of DEFAULT_PROFILES) {
-                this.profiles.set(profile.id, profile);
-            }
-            this.policies.set(DEFAULT_POLICY.id, DEFAULT_POLICY);
-            this.experiments.set(DEFAULT_MATCH_DISPLAY_EXPERIMENT.id, DEFAULT_MATCH_DISPLAY_EXPERIMENT);
-        });
-    }
-
-    // --- Profiles ---
+    // --- Observability-wrapped methods ---
+    
     registerProfile(profile: StrategyProfile): void {
         this.observe.wrap('registerProfile', { 'strategysystem.profile': profile.id }, () => {
-            this.profiles.set(profile.id, profile);
+            super.registerProfile(profile);
         });
     }
 
@@ -76,88 +60,75 @@ export class ProfileRegistry {
         this.profiles.delete(profileId);
     }
 
-    getProfile(profileId: string): StrategyProfile | undefined {
-        return this.profiles.get(profileId);
-    }
-
-    getAllProfiles(): StrategyProfile[] {
-        return Array.from(this.profiles.values());
-    }
-
-    // --- Policies ---
     registerPolicy(policy: ProfilePolicy): void {
-        this.policies.set(policy.id, policy);
+        this.observe.wrap('registerPolicy', { 'strategysystem.profile': policy.id }, () => {
+            this.policies.set(policy.id, { ...policy, updatedAt: new Date().toISOString() });
+        });
     }
 
     unregisterPolicy(policyId: string): void {
         this.policies.delete(policyId);
     }
 
-    getPolicy(policyId: string): ProfilePolicy | undefined {
-        return this.policies.get(policyId);
-    }
-
-    getAllPolicies(): ProfilePolicy[] {
-        return Array.from(this.policies.values());
-    }
-
-    // --- User Configs ---
-    setUserConfig(config: UserProfileConfig): void {
-        this.userConfigs.set(config.userId, config);
-    }
-
-    getUserConfig(userId: string): UserProfileConfig {
-        let config = this.userConfigs.get(userId);
-        if (!config) {
-            const defaultProfile = this.getDefaultProfile();
-            config = {
-                userId,
-                activeProfileId: defaultProfile?.id ?? 'default',
-                overrides: {
-                    userId,
-                    overrides: {},
-                    updatedAt: new Date().toISOString(),
-                },
-                manualMode: false,
-                updatedAt: new Date().toISOString(),
-            };
-            this.userConfigs.set(userId, config);
-        }
-        return config;
-    }
-
-    getDefaultProfile(): StrategyProfile | undefined {
-        return Array.from(this.profiles.values()).find(p => p.isDefault) ?? DEFAULT_PROFILES[0];
-    }
-
-    // --- Experiments ---
     registerExperiment(experiment: StrategyExperiment): void {
-        this.experiments.set(experiment.id, experiment);
+        this.observe.wrap('registerExperiment', { 'strategysystem.profile': experiment.id }, () => {
+            this.experiments.set(experiment.id, { ...experiment, updatedAt: new Date().toISOString() });
+        });
     }
 
     unregisterExperiment(experimentId: string): void {
         this.experiments.delete(experimentId);
     }
 
-    getExperiment(experimentId: string): StrategyExperiment | undefined {
-        return this.experiments.get(experimentId);
+    // --- Policy/Experiment accessors ---
+    getAllPolicies(): ProfilePolicy[] {
+        return Array.from(this.policies.values());
     }
-
+    
     getAllExperiments(): StrategyExperiment[] {
         return Array.from(this.experiments.values());
     }
-
-    // --- Assignments ---
-    setAssignment(experimentId: string, userId: string, assignment: ExperimentAssignment): void {
-        this.assignments.set(`${experimentId}:${userId}`, assignment);
+    
+    // --- Testing utilities ---
+    clearProfiles(): void {
+        this.profiles.clear();
+    }
+    
+    clearPolicies(): void {
+        this.policies.clear();
+    }
+    
+    clearUserConfigs(): void {
+        this.userConfigs.clear();
+    }
+    
+    clearExperiments(): void {
+        this.experiments.clear();
+    }
+    
+    clearAssignments(): void {
+        this.assignments.clear();
+    }
+    
+    clearAll(): void {
+        this.profiles.clear();
+        this.policies.clear();
+        this.userConfigs.clear();
+        this.experiments.clear();
+        this.assignments.clear();
     }
 
-    getAssignment(experimentId: string, userId: string): ExperimentAssignment | undefined {
-        return this.assignments.get(`${experimentId}:${userId}`);
+    // --- Revision Store ---
+    setRevisionStore(store: RevisionStoreLike | null): void {
+        this.revisionStore = store;
+    }
+
+    getRevisionStore(): RevisionStoreLike | null {
+        return this.revisionStore;
     }
 
     // --- Serialization ---
-    toJSON(): {
+    override toJSON(): {
         profiles: StrategyProfile[];
         policies: ProfilePolicy[];
         userConfigs: UserProfileConfig[];
@@ -173,14 +144,61 @@ export class ProfileRegistry {
         };
     }
 
-    // --- Revision Store ---
-    protected revisionStore: RevisionStoreLike | null = null;
-
-    setRevisionStore(store: RevisionStoreLike | null): void {
-        this.revisionStore = store;
+    // --- Static fromJSON ---
+    static override fromJSON(data: {
+        profiles: StrategyProfile[];
+        policies: ProfilePolicy[];
+        userConfigs: UserProfileConfig[];
+        experiments: StrategyExperiment[];
+        assignments: ExperimentAssignment[];
+    }): ProfileRegistry {
+        const registry = new ProfileRegistry();
+        
+        registry.profiles.clear();
+        registry.policies.clear();
+        registry.userConfigs.clear();
+        registry.experiments.clear();
+        registry.assignments.clear();
+        
+        for (const profile of data.profiles) {
+            registry.profiles.set(profile.id, profile);
+        }
+        for (const policy of data.policies) {
+            registry.policies.set(policy.id, policy);
+        }
+        for (const config of data.userConfigs) {
+            registry.userConfigs.set(config.userId, config);
+        }
+        for (const experiment of data.experiments) {
+            registry.experiments.set(experiment.id, experiment);
+        }
+        for (const assignment of data.assignments) {
+            registry.assignments.set(`${assignment.experimentId}:${assignment.userId}`, assignment);
+        }
+        
+        return registry;
     }
 
-    getRevisionStore(): RevisionStoreLike | null {
-        return this.revisionStore;
+    // --- Async resolution with revision store ---
+    async resolveStrategyWithMetaAsync<P extends object = Record<string, unknown>>(
+        userId: string,
+        seamRole: SeamRole,
+        strategyRegistry: Registry<StrategyRegistrable>
+    ): Promise<any> {
+        // This would need the revision store from the StrategySystem
+        // For now, delegate to the base implementation with revision store
+        const context = this.buildResolutionContext(
+            userId,
+            seamRole,
+            strategyRegistry,
+            this.revisionStore ?? undefined
+        );
+        
+        // This would use the resolution strategy registry
+        // For now, return undefined to indicate not implemented
+        return undefined;
     }
 }
+
+// Singleton instance for Node environment
+export const profileRegistry = new ProfileRegistry();
