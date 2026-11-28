@@ -22,6 +22,7 @@
         --app-accent-line: color-mix(in srgb, var(--app-accent) 38%, transparent);
         --app-accent-alt: #a855f7;
         --app-accent-alt-soft: color-mix(in srgb, var(--app-accent-alt) 14%, transparent);
+        --app-accent-alt-text: color-mix(in srgb, var(--app-accent-alt) 58%, white);
         --app-accent-text: color-mix(in srgb, var(--app-accent) 58%, white);
         --app-text-on-accent: #fff;
         --app-radius: var(--theme-radius, 9px);

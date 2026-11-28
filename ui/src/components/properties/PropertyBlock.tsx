@@ -117,13 +117,13 @@ export function PropertyBlock({
     // Provenance display
     const provenance = property.provenance || 'user';
     const provenanceColors: Record<string, string> = {
-        'deterministic': 'text-green-400 bg-green-900/30 border-green-700/50',
-        'pattern': 'text-cyan-400 bg-cyan-900/30 border-cyan-700/50',
-        'ai': 'text-purple-400 bg-purple-900/30 border-purple-700/50',
-        'fuzzy': 'text-orange-400 bg-orange-900/30 border-orange-700/50',
-        'ontology-key': 'text-blue-400 bg-blue-900/30 border-blue-700/50',
-        'user': 'text-neutral-400 bg-neutral-900/30 border-neutral-700/50',
-        'inferred': 'text-yellow-400 bg-yellow-900/30 border-yellow-700/50',
+        'deterministic': 'text-[var(--color-success-text)] bg-[var(--color-success-bg)] border-[var(--color-success-line)]',
+        'pattern': 'text-[var(--color-info-text)] bg-[var(--color-info-bg)] border-[var(--color-info-line)]',
+        'ai': 'text-[var(--app-accent-alt-text)] bg-[var(--app-accent-alt-soft)] border-[var(--app-accent-alt)]',
+        'fuzzy': 'text-[var(--color-warning-text)] bg-[var(--color-warning-bg)] border-[var(--color-warning-line)]',
+        'ontology-key': 'text-[var(--color-info-text)] bg-[var(--color-info-bg)] border-[var(--color-info-line)]',
+        'user': 'text-[var(--app-muted)] bg-[var(--app-raised)] border-[var(--app-line)]',
+        'inferred': 'text-[var(--color-warning-text)] bg-[var(--color-warning-bg)] border-[var(--color-warning-line)]',
     };
     const provenanceColor = provenanceColors[provenance] || provenanceColors['user'];
     
@@ -151,8 +151,8 @@ export function PropertyBlock({
             className={`
                 property-block relative group transition-all duration-200 border rounded-md mb-1.5 overflow-hidden
                 ${isEditing
-                    ? 'bg-neutral-800 border-blue-500/50 shadow-lg z-10 p-3'
-                    : 'bg-neutral-800/30 border-transparent hover:bg-neutral-800 hover:border-neutral-700 cursor-pointer p-2'
+                    ? 'bg-[var(--app-raised)] border-[var(--app-accent)]/50 shadow-lg z-10 p-3'
+                    : 'bg-[var(--app-raised)]/30 border-transparent hover:bg-[var(--app-raised)] hover:border-[var(--app-line)] cursor-pointer p-2'
                 }
             `}
             onClick={(e) => {
@@ -167,18 +167,18 @@ export function PropertyBlock({
                     className="flex items-center gap-3"
                     aria-label={`${property.key} ${property.operator} ${formatValue(property)}. Source ${provenance}. Confidence ${confidenceBucketLabel}.`}
                 >
-                    <div className="flex items-center justify-center w-6 h-6 rounded bg-neutral-700/50 text-neutral-400">
+                    <div className="flex items-center justify-center w-6 h-6 rounded bg-[var(--app-raised)]/50 text-[var(--app-muted)]">
                         <IconComponent className="w-3.5 h-3.5" />
                     </div>
 
                     <div className="flex items-baseline gap-2 min-w-0 flex-1">
-                        <span className="text-sm font-semibold text-neutral-300 truncate" title={property.key}>
+                        <span className="text-sm font-semibold text-[var(--app-text-secondary)] truncate" title={property.key}>
                             {property.key}
                         </span>
-                        <span className="text-xs text-neutral-400 font-mono">
+                        <span className="text-xs text-[var(--app-muted)] font-mono">
                             {property.operator}
                         </span>
-                        <span className={`text-sm truncate ${property.key.match(/rate|price|cost|budget/) ? 'text-green-400 font-mono' : 'text-blue-300'}`}>
+                        <span className={`text-sm truncate ${property.key.match(/rate|price|cost|budget/) ? 'text-[var(--color-success-text)] font-mono' : 'text-[var(--color-info-text)]'}`}>
                             {formatValue(property)}
                         </span>
                     </div>
@@ -199,7 +199,7 @@ export function PropertyBlock({
                         {/* Focus source button */}
                         {hasSourceSpan && (
                             <button
-                                className="p-1 text-neutral-400 hover:text-blue-400 hover:bg-blue-900/20 rounded transition-colors"
+                                className="p-1 text-[var(--app-muted)] hover:text-[var(--color-info-text)] hover:bg-[var(--color-info-bg)] rounded transition-colors"
                                 onClick={handleFocusSource}
                                 title="Focus source text"
                             >
@@ -207,9 +207,9 @@ export function PropertyBlock({
                             </button>
                         )}
                         {/* Feedback controls */}
-                        <div className="flex items-center gap-0.5 ml-1 border-l border-neutral-700/50 pl-1.5">
+                        <div className="flex items-center gap-0.5 ml-1 border-l border-[var(--app-line)]/50 pl-1.5">
                             <button
-                                className="p-1 text-neutral-400 hover:text-green-400 hover:bg-green-900/20 rounded transition-colors"
+                                className="p-1 text-[var(--app-muted)] hover:text-[var(--color-success-text)] hover:bg-[var(--color-success-bg)] rounded transition-colors"
                                 onClick={(e) => {
                                     e.stopPropagation();
                                     recordFriction({ workflow: 'match', seam: 'property', kind: 'match_accepted', count: 1, noteId: property.sourceSpan ? undefined : undefined });
@@ -219,7 +219,7 @@ export function PropertyBlock({
                                 <CheckIcon className="w-3.5 h-3.5" />
                             </button>
                             <button
-                                className="p-1 text-neutral-400 hover:text-yellow-400 hover:bg-yellow-900/20 rounded transition-colors"
+                                className="p-1 text-[var(--app-muted)] hover:text-[var(--color-warning-text)] hover:bg-[var(--color-warning-bg)] rounded transition-colors"
                                 onClick={(e) => {
                                     e.stopPropagation();
                                     setIsEditing(true);
@@ -230,7 +230,7 @@ export function PropertyBlock({
                                 <EditIcon className="w-3.5 h-3.5" />
                             </button>
                             <button
-                                className="p-1 text-neutral-400 hover:text-red-400 hover:bg-red-900/20 rounded transition-colors"
+                                className="p-1 text-[var(--app-muted)] hover:text-[var(--color-error-text)] hover:bg-[var(--color-error-bg)] rounded transition-colors"
                                 onClick={(e) => {
                                     e.stopPropagation();
                                     recordFriction({ workflow: 'match', seam: 'property', kind: 'match_rejected', count: 1 });
@@ -241,9 +241,9 @@ export function PropertyBlock({
                                 <ThumbsDownIcon className="w-3.5 h-3.5" />
                             </button>
                         </div>
-                        {isValid(property) && <div className="w-1.5 h-1.5 rounded-full bg-green-500/50 shadow-[0_0_4px_rgba(34,197,94,0.5)]"></div>}
+                        {isValid(property) && <div className="w-1.5 h-1.5 rounded-full bg-[var(--color-success)]/50 shadow-[0_0_4px_rgba(34,197,94,0.5)]"></div>}
                         <button
-                            className="p-1 text-neutral-400 hover:text-red-400 hover:bg-red-900/20 rounded transition-colors"
+                            className="p-1 text-[var(--app-muted)] hover:text-[var(--color-error-text)] hover:bg-[var(--color-error-bg)] rounded transition-colors"
                             onClick={(e) => {
                                 e.stopPropagation();
                                 onDelete();
@@ -256,10 +256,10 @@ export function PropertyBlock({
                 </div>
             ) : (
                 <div className="space-y-3">
-                    <div className="flex items-center justify-between border-b border-neutral-700/50 pb-2">
+                    <div className="flex items-center justify-between border-b border-[var(--app-line)]/50 pb-2">
                         <div className="flex items-center gap-2">
-                            <IconComponent className="w-4 h-4 text-blue-400" />
-                            <span className="font-bold text-sm text-neutral-200 tracking-wide">{property.key}</span>
+                            <IconComponent className="w-4 h-4 text-[var(--color-info-text)]" />
+                            <span className="font-bold text-sm text-[var(--app-text)] tracking-wide">{property.key}</span>
                             {/* Provenance badge in editing mode */}
                             {property.provenance && (
                                 <span className={`px-1.5 py-0.5 text-xs font-medium rounded border ${provenanceColor}`}>
@@ -275,7 +275,7 @@ export function PropertyBlock({
                             {/* Focus source button in editing mode */}
                             {hasSourceSpan && (
                                 <button
-                                    className="p-1 text-neutral-400 hover:text-blue-400 hover:bg-blue-900/20 rounded transition-colors"
+                                    className="p-1 text-[var(--app-muted)] hover:text-[var(--color-info-text)] hover:bg-[var(--color-info-bg)] rounded transition-colors"
                                     onClick={handleFocusSource}
                                     title="Focus source text"
                                 >
@@ -283,9 +283,9 @@ export function PropertyBlock({
                                 </button>
                             )}
                             {/* Feedback controls in editing mode */}
-                            <div className="flex items-center gap-0.5 ml-1 border-l border-neutral-700/50 pl-1.5">
+                            <div className="flex items-center gap-0.5 ml-1 border-l border-[var(--app-line)]/50 pl-1.5">
                                 <button
-                                    className="p-1 text-neutral-400 hover:text-green-400 hover:bg-green-900/20 rounded transition-colors"
+                                    className="p-1 text-[var(--app-muted)] hover:text-[var(--color-success-text)] hover:bg-[var(--color-success-bg)] rounded transition-colors"
                                     onClick={(e) => {
                                         e.stopPropagation();
                                         recordFriction({ workflow: 'match', seam: 'property', kind: 'match_accepted', count: 1 });
@@ -296,7 +296,7 @@ export function PropertyBlock({
                                     <CheckIcon className="w-3.5 h-3.5" />
                                 </button>
                                 <button
-                                    className="p-1 text-neutral-400 hover:text-yellow-400 hover:bg-yellow-900/20 rounded transition-colors"
+                                    className="p-1 text-[var(--app-muted)] hover:text-[var(--color-warning-text)] hover:bg-[var(--color-warning-bg)] rounded transition-colors"
                                     onClick={(e) => {
                                         e.stopPropagation();
                                         recordFriction({ workflow: 'match', seam: 'property', kind: 'correction', count: 1 });
@@ -306,7 +306,7 @@ export function PropertyBlock({
                                     <EditIcon className="w-3.5 h-3.5" />
                                 </button>
                                 <button
-                                    className="p-1 text-neutral-400 hover:text-red-400 hover:bg-red-900/20 rounded transition-colors"
+                                    className="p-1 text-[var(--app-muted)] hover:text-[var(--color-error-text)] hover:bg-[var(--color-error-bg)] rounded transition-colors"
                                     onClick={(e) => {
                                         e.stopPropagation();
                                         recordFriction({ workflow: 'match', seam: 'property', kind: 'match_rejected', count: 1 });
@@ -323,7 +323,7 @@ export function PropertyBlock({
                                 e.stopPropagation();
                                 onDelete();
                             }}
-                             className="text-xs text-red-400 hover:text-red-300 hover:underline flex items-center gap-1"
+                             className="text-xs text-[var(--color-error-text)] hover:text-[var(--color-error-text)]/70 hover:underline flex items-center gap-1"
                         >
                             <TrashIcon className="w-3 h-3" /> Remove
                         </button>
@@ -344,8 +344,8 @@ export function PropertyBlock({
 
                     {/* Correction Suggestions */}
                     {correctionSuggestions.length > 0 && (
-                        <div className="space-y-2 pt-2 border-t border-neutral-700/50">
-                            <div className="flex items-center gap-2 text-xs text-yellow-400">
+                        <div className="space-y-2 pt-2 border-t border-[var(--app-line)]/50">
+                            <div className="flex items-center gap-2 text-xs text-[var(--color-warning-text)]">
                                 <LightBulbIcon className="w-3.5 h-3.5 flex-shrink-0" />
                                 <span className="font-medium">Suggested fixes:</span>
                             </div>
@@ -361,7 +361,7 @@ export function PropertyBlock({
                                             setLocalValue(correctedProperty.values[0] || '');
                                             setHasChanges(true);
                                         }}
-                                        className="px-2.5 py-1 text-xs text-neutral-100 bg-yellow-900/40 border border-yellow-700/50 rounded hover:bg-yellow-900/60 transition-colors"
+                                        className="px-2.5 py-1 text-xs text-[var(--color-warning-text)] bg-[var(--color-warning-bg)] border border-[var(--color-warning-line)] rounded hover:bg-[var(--color-warning-bg)]/80 transition-colors"
                                         title={`Confidence: ${Math.round(suggestion.confidence * 100)}%`}
                                     >
                                         {suggestion.message}
@@ -373,7 +373,7 @@ export function PropertyBlock({
 
                     <div className="flex justify-end gap-2 pt-1">
                         <button
-                            className="px-3 py-1.5 text-xs font-medium text-neutral-400 hover:text-white hover:bg-neutral-700 rounded transition-colors"
+                            className="px-3 py-1.5 text-xs font-medium text-[var(--app-muted)] hover:text-[var(--app-text)] hover:bg-[var(--app-hover)] rounded transition-colors"
                             onClick={(e) => {
                                 e.stopPropagation();
                                 handleCancel();
@@ -382,7 +382,7 @@ export function PropertyBlock({
                             Cancel
                         </button>
                         <button
-                            className="px-3 py-1.5 text-xs font-medium bg-blue-600 hover:bg-blue-500 text-white rounded shadow-sm shadow-blue-900/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                            className="px-3 py-1.5 text-xs font-medium bg-[var(--app-accent)] hover:bg-[var(--app-accent-strong)] text-[var(--app-text-on-accent)] rounded shadow-sm shadow-[var(--app-accent)]/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
                             onClick={(e) => {
                                 e.stopPropagation();
                                 handleSave();

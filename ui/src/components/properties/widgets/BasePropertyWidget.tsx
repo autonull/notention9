@@ -238,7 +238,7 @@ export function WidgetLabel({label, required, htmlFor}: {label?: string; require
     return (
         <label htmlFor={htmlFor} className="block text-xs font-medium text-[var(--app-text-secondary)] mb-1">
             {label}
-            {required && <span className="text-red-400 ml-1" aria-hidden="true">*</span>}
+            {required && <span className="text-[var(--color-error-text)] ml-1" aria-hidden="true">*</span>}
         </label>
     );
 }

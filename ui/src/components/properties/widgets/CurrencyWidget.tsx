@@ -42,7 +42,7 @@ export function CurrencyWidget({
         <PropertyWidgetWrapper label={label} helperText={helperText} error={baseError} required={required}>
             <div className="space-y-2">
                 <div className="flex items-center gap-2">
-                    <span className="text-neutral-400">$</span>
+                    <span className="text-[var(--app-muted)]">$</span>
                     <BaseInput
                         type="number"
                         value={displayValue}
@@ -60,7 +60,7 @@ export function CurrencyWidget({
                     step="10"
                     value={numValue}
                     onChange={handleSliderChange}
-                    className="w-full h-1 bg-neutral-600 rounded-lg appearance-none cursor-pointer accent-blue-500"
+                    className="w-full h-1 bg-[var(--app-line)] rounded-lg appearance-none cursor-pointer accent-[var(--app-accent)]"
                     disabled={disabled}
                 />
             </div>

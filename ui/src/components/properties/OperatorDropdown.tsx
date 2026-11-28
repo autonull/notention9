@@ -11,7 +11,7 @@ export function OperatorDropdown({value, options, onChange}: OperatorDropdownPro
         <select
             value={value}
             onChange={(e) => onChange(e.target.value)}
-            className="w-full bg-neutral-700 border border-neutral-600 rounded px-2 py-1 text-sm text-neutral-200 focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
+            className="w-full bg-[var(--app-raised)] border border-[var(--app-line)] rounded px-2 py-1 text-sm text-[var(--app-text)] focus:ring-1 focus:ring-[var(--app-accent)] focus:border-[var(--app-accent)]"
         >
             {options.map(op => (
                 <option key={op} value={op}>{op}</option>

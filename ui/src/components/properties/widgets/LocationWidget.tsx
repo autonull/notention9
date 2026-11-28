@@ -52,11 +52,11 @@ export function LocationWidget({
                     disabled={disabled}
                 />
                 {suggestions.length > 0 && (
-                    <div className="absolute top-full left-0 right-0 mt-1 bg-neutral-800 border border-neutral-700 rounded shadow-xl z-20">
+                    <div className="absolute top-full left-0 right-0 mt-1 bg-[var(--app-raised)] border border-[var(--app-line)] rounded shadow-[var(--app-shadow)] z-20">
                         {suggestions.map((s, i) => (
                             <button
                                 key={i}
-                                className="w-full text-left px-3 py-2 text-sm text-neutral-300 hover:bg-neutral-700 hover:text-white"
+                                className="w-full text-left px-3 py-2 text-sm text-[var(--app-text-secondary)] hover:bg-[var(--app-hover)] hover:text-[var(--app-text)]"
                                 onClick={() => {
                                     handleChange(s);
                                     setSuggestions([]);
