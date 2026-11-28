@@ -101,7 +101,7 @@ export function DescribeItComposer({isOpen, onClose, onApply, ontology, placehol
                     </div>
 
                     {error && (
-                        <div data-testid="describe-it-error" className="rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-200">
+                        <div data-testid="describe-it-error" className="rounded-xl border border-[var(--color-error)]/30 bg-[var(--color-error-bg)] p-3 text-sm text-[var(--color-error-text)]">
                             {error}
                         </div>
                     )}
@@ -115,7 +115,7 @@ export function DescribeItComposer({isOpen, onClose, onApply, ontology, placehol
                                     data-testid="describe-it-suggestion"
                                     className={`flex items-center justify-between gap-3 rounded-xl border p-3 ${
                                         proposal.status === 'accepted'
-                                            ? 'border-green-500/40 bg-green-500/10'
+                                            ? 'border-[var(--color-success)]/40 bg-[var(--color-success-bg)]'
                                             : 'border-[var(--app-line)] bg-[var(--app-surface)]'
                                     }`}
                                 >
@@ -135,7 +135,7 @@ export function DescribeItComposer({isOpen, onClose, onApply, ontology, placehol
                                             onClick={() => accept(proposal)}
                                             title={`Accept ${proposal.property.key}`}
                                             aria-label={`Accept ${proposal.property.key}`}
-                                            className="rounded-lg p-1.5 text-green-400 hover:bg-green-900/30 hover:text-green-300"
+                                            className="rounded-lg p-1.5 text-[var(--color-success-text)] hover:bg-[var(--color-success-bg)] hover:text-[var(--color-success-text)]"
                                         >
                                             <CheckIcon className="w-4 h-4"/>
                                         </button>
