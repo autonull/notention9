@@ -87,7 +87,7 @@ export function OntologyNodeItem({
                                     title="Add Child Node"
                                     size="xs"
                                     variant="ghost"
-                                    className="text-green-400 hover:bg-green-900/20"
+                                    className="text-[var(--color-success-text)] hover:bg-[var(--color-success-bg)]"
                                 />
                             )}
                             {onDeleteNode && (
@@ -97,7 +97,7 @@ export function OntologyNodeItem({
                                     title="Delete Node"
                                     size="xs"
                                     variant="ghost"
-                                    className="text-[var(--app-muted)] hover:text-red-400 hover:bg-red-900/20"
+                                    className="text-[var(--app-muted)] hover:text-[var(--color-error-text)] hover:bg-[var(--color-error-bg)]"
                                 />
                             )}
                         </div>
