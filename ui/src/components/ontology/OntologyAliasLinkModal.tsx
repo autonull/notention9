@@ -147,7 +147,7 @@ export function OntologyAliasLinkModal({
                                             </span>
                                             <div className="flex items-center gap-2">
                                                 {attr.score && attr.score > 0.5 && (
-                                                    <span className="text-xs text-green-500">
+                                                    <span className="text-xs text-[var(--color-success-text)]">
                                                         {Math.round(attr.score * 100)}%
                                                     </span>
                                                 )}
