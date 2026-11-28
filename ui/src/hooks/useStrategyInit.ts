@@ -1,5 +1,6 @@
 import {useEffect} from 'react';
 import {initializeStrategySystem} from './useStrategyResolver';
+import {Logger} from '@notention/core';
 
 /**
  * Initialize the strategy system on app startup
@@ -13,10 +14,10 @@ export function useStrategyInit(): void {
             try {
                 await initializeStrategySystem();
                 if (mounted) {
-                    console.log('[StrategySystem] Initialized successfully');
+                    Logger.getInstance().info('[StrategySystem] Initialized successfully');
                 }
             } catch (err) {
-                console.error('[StrategySystem] Initialization failed:', err);
+                Logger.getInstance().error('[StrategySystem] Initialization failed:', err as Error);
             }
         }
         
