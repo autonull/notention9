@@ -402,7 +402,7 @@ export function PropertyEditor({
             {activeDef?.arity && (
                 <div className="text-xs text-[var(--app-muted)] flex items-center gap-1 mb-2">
                     <span className="w-3 h-3" style={{background: `url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2210%22%3E%3C/circle%3E%3Cline x1=%2212%22 y1=%228%22 x2=%2212%22 y2=%2216%22%3E%3C/line%3E%3Cline x1=%228%22 y1=%2212%22 x2=%2216%22 y2=%2212%22%3E%3C/line%3E%3C/svg%22")`}} />
-                    {activeDef.arity.min > 0 && <span className="text-red-400">Required</span>}
+                    {activeDef.arity.min > 0 && <span className="text-[var(--color-error-text)]">Required</span>}
                     {activeDef.arity.max && <span>Max {activeDef.arity.max} values</span>}
                 </div>
             )}
@@ -437,7 +437,7 @@ export function PropertyEditor({
                                 });
                                 setKey(s.key);
                             }}
-                            className="flex items-center gap-1 text-xs px-2 py-1 rounded-full bg-green-900/30 text-green-300 border border-green-800/50 hover:bg-green-900/50 transition-colors"
+                            className="flex items-center gap-1 text-xs px-2 py-1 rounded-full bg-[var(--color-success-bg)] text-[var(--color-success-text)] border border-[var(--color-success-line)] hover:bg-[var(--color-success-bg)]/80 transition-colors"
                             title={`Suggested by pattern: ${s.parentContext}`}
                         >
                             <SparklesIcon className="w-3 h-3" />
