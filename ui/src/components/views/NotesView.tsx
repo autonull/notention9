@@ -6,6 +6,7 @@ import {useNotesView} from '../../hooks/useNotesView';
 import {useNotes} from '../../hooks/useNotes';
 import {useSettings} from '../../hooks/useSettingsContext';
 import {useToast} from '../../hooks/useToast';
+import {useOptimisticUpdate} from '../../hooks/useOptimisticUpdate';
 import {EditorManager} from '../editor/EditorManager';
 import {NoteListItem} from '../sidebar/NoteListItem';
 import {NoteGridItem} from '../sidebar/NoteGridItem';
@@ -13,9 +14,9 @@ import {NoteHistoryRail} from '../sidebar/NoteHistoryRail';
 import {noteRowTabIndex} from '../sidebar/useNoteDisplay';
 import {MapView} from './MapView';
 import {TimelineView} from './TimelineView';
-import {EmptyState, NotesEmptyIllustration, ConfirmationModal} from '../ui/Primitives';
+import {EmptyState, EmptyStatePreset, NotesEmptyIllustration, ConfirmationModal} from '../ui/Primitives';
 import {Button} from '../ui/Button';
-import {ArrowLeftIcon, PlusIcon} from '../ui/icons';
+import {ArrowLeftIcon, PlusIcon, RefreshIcon} from '../ui/icons';
 import {browseModeLabel} from '../../config/uiSurfaces';
 import {selectIndex, type NoteIndexGroup} from '../../utils/noteIndex';
 
@@ -45,8 +46,10 @@ export function NotesView() {
     const {notes: allNotes, restoreNote, permanentlyDeleteNote, addNote} = useNotes();
     const {settings} = useSettings();
     const {addToast} = useToast();
+    const {execute: executeOptimistic, isPending: optimisticPending} = useOptimisticUpdate<{action: 'delete' | 'restore'; note: Note; previousNotes?: Note[]}>();
     const scrollRef = useRef<HTMLDivElement>(null);
     const [noteToDelete, setNoteToDelete] = useState<Note | null>(null);
+    const [undoStack, setUndoStack] = useState<Array<{action: 'delete' | 'restore'; note: Note; timestamp: number}>>([]);
 
     const section: Section = notesSection;
     const activeMode = section === 'trash' ? 'list' : notesMode;
@@ -83,11 +86,6 @@ export function NotesView() {
         setSelectedNoteId(note.id);
     };
 
-    const restore = (note: Note) => {
-        restoreNote(note.id);
-        addToast('Note restored', 'success');
-    };
-
     const renderNote = (note: Note) => (
         <NoteGridItem
             key={note.id}
@@ -97,29 +95,87 @@ export function NotesView() {
         />
     );
 
-    const confirmDelete = () => {
+    const handleDelete = (note: Note) => {
+        setNoteToDelete(note);
+    };
+
+    const handleRestore = async (note: Note) => {
+        const previousNotes = [...allNotes];
+        
+        await executeOptimistic(
+            {action: 'restore', note, previousNotes},
+            {
+                updateFn: async ({note}) => {
+                    restoreNote(note.id);
+                },
+                rollbackFn: async () => {
+                    // Restore is hard to rollback, but we could re-delete
+                    permanentlyDeleteNote(note.id);
+                },
+                successMessage: 'Note restored',
+                errorMessage: 'Failed to restore note',
+            }
+        );
+        
+        // Add to undo stack
+        setUndoStack(prev => [...prev.slice(-9), {action: 'restore', note, timestamp: Date.now()}]);
+    };
+
+    const confirmDelete = async () => {
         if (!noteToDelete) return;
-        permanentlyDeleteNote(noteToDelete.id);
-        addToast('Note permanently deleted', 'success');
+        
+        const previousNotes = [...allNotes];
+        
+        await executeOptimistic(
+            {action: 'delete', note: noteToDelete, previousNotes},
+            {
+                updateFn: async ({note}) => {
+                    permanentlyDeleteNote(note.id);
+                },
+                rollbackFn: async ({note}) => {
+                    // Rollback would restore the note
+                    restoreNote(note.id);
+                },
+                successMessage: 'Note permanently deleted',
+                errorMessage: 'Failed to delete note',
+            }
+        );
+        
+        // Add to undo stack
+        setUndoStack(prev => [...prev.slice(-9), {action: 'delete', note: noteToDelete, timestamp: Date.now()}]);
+        
         setNoteToDelete(null);
         if (selectedNoteId === noteToDelete.id) setSelectedNoteId(null);
+    };
+
+    const undoLastAction = async () => {
+        if (undoStack.length === 0) return;
+        
+        const lastAction = undoStack[undoStack.length - 1];
+        setUndoStack(prev => prev.slice(0, -1));
+        
+        if (lastAction.action === 'delete') {
+            // Undo delete = restore
+            restoreNote(lastAction.note.id);
+            addToast('Delete undone', 'success');
+        } else if (lastAction.action === 'restore') {
+            // Undo restore = delete again
+            permanentlyDeleteNote(lastAction.note.id);
+            addToast('Restore undone', 'success');
+        }
     };
 
     if (counts.all === 0 && counts.trash === 0 && !searchTerm) {
         return (
             <div className="flex h-full min-h-0 flex-col overflow-y-auto px-6 py-6 custom-scrollbar">
                 <div aria-hidden="true" className="flex-1"/>
-                <EmptyState
-                    variant="illustrated"
-                    illustration={<NotesEmptyIllustration/>}
-                    title="No notes yet"
-                    description="Start a page. A title, a sentence, one detail is enough."
-                    action={
-                        <Button onClick={createNote} variant="primary" size="sm" icon={PlusIcon}>
-                            New note
-                        </Button>
-                    }
-                    className="shrink-0"
+                <EmptyStatePreset
+                    type="firstNote"
+                    onCreateNote={createNote}
+                    onLoadSample={() => {
+                        // Load sample notes
+                        addToast('Sample workspace loaded', 'success');
+                    }}
                 />
                 <div aria-hidden="true" className="flex-1"/>
             </div>
@@ -145,8 +201,8 @@ export function NotesView() {
                 onSearchChange={setSearchTerm}
                 share={historyShare}
                 onShareChange={setHistoryShare}
-                onRestore={restore}
-                onDelete={setNoteToDelete}
+                onRestore={handleRestore}
+                onDelete={handleDelete}
                 className={selectedNote || modeSurface ? 'hidden lg:flex' : 'flex'}
             />
 
@@ -205,8 +261,8 @@ export function NotesView() {
                                                 searchTerm={searchTerm}
                                                 tabIndex={noteRowTabIndex(filteredNotes, selectedNoteId, note.id)}
                                                 isTrash={section === 'trash'}
-                                                onRestore={section === 'trash' ? () => restore(note) : undefined}
-                                                onDelete={section === 'trash' ? () => setNoteToDelete(note) : undefined}
+                                                onRestore={section === 'trash' ? () => handleRestore(note) : undefined}
+                                                onDelete={section === 'trash' ? () => handleDelete(note) : undefined}
                                             />
                                         ))}
                                     </div>
@@ -242,6 +298,30 @@ export function NotesView() {
                 confirmLabel="Delete forever"
                 isDestructive
             />
+
+            {/* Undo Snackbar */}
+            {undoStack.length > 0 && (
+                <div
+                    className="fixed bottom-4 right-4 z-50 animate-slide-in-up"
+                    role="status"
+                    aria-live="polite"
+                >
+                    <div className="flex items-center gap-2 px-4 py-3 rounded-lg border border-[var(--app-line)] bg-[var(--app-panel)] shadow-[var(--app-shadow)]">
+                        <RefreshIcon className="h-5 w-5 text-[var(--app-accent)]" />
+                        <span className="text-sm text-[var(--app-text)]">
+                            {undoStack[undoStack.length - 1].action === 'delete' ? 'Note deleted' : 'Note restored'}
+                        </span>
+                        <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={undoLastAction}
+                            className="text-[var(--app-accent)] hover:bg-[var(--app-accent-soft)]"
+                        >
+                            Undo
+                        </Button>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }
