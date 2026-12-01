@@ -49,3 +49,13 @@ export {
 
 // Type re-exports for convenience
 export type { Note, Property, NoteSource, PrivacyLevel, OntologyNode, OntologyAttribute, Seam } from './coreMocks.js';
+
+// Vitest utilities
+export {
+    notentionMatchers,
+    extendExpect,
+    waitFor,
+    createDeferred,
+    retry,
+    setupNotentionTestEnv,
+} from './vitest.js';

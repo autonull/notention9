@@ -7,5 +7,6 @@ packages:
   - 'optimize'
   - 'ui/eval'
   - 'packages/conformance'
+  - 'packages/test-utils'
 allowBuilds:
   node-llama-cpp: true

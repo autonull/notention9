@@ -92,3 +92,6 @@ export function validatePositionalCount(
     }
     return true;
 }
+
+// Re-export flag parsing utilities
+export { getBooleanFlag, getStringFlag, getNumberFlag, getFlag } from './flagParsing.js';

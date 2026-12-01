@@ -1,5 +1,6 @@
 import type { HelpTopic, HelpStep, HelpAction, HelpValidation, HelpTarget, SpotlightConfig } from '../types/help.js';
 import { HelpEngine } from './HelpEngine.js';
+import { TopicLoader } from './TopicLoader.js';
 
 export interface StepExecutionContext {
   currentStepIndex: number;
@@ -21,12 +22,12 @@ export interface StepResult {
 }
 
 export class StepExecutor {
-  private engine: HelpEngine;
+  private engine: HelpEngine | TopicLoader;
   private context: StepExecutionContext;
   private currentTopic: HelpTopic | null = null;
   private abortController: AbortController | null = null;
 
-  constructor(engine: HelpEngine, context: Partial<StepExecutionContext> = {}) {
+  constructor(engine: HelpEngine | TopicLoader, context: Partial<StepExecutionContext> = {}) {
     this.engine = engine;
     this.context = {
       currentStepIndex: 0,
@@ -313,6 +314,6 @@ export class StepExecutor {
   }
 }
 
-export function createStepExecutor(engine: HelpEngine, context?: Partial<StepExecutionContext>): StepExecutor {
-  return new StepExecutor(engine, context);
+export function createStepExecutor(engine: HelpEngine | TopicLoader, context?: Partial<StepExecutionContext>): StepExecutor {
+  return new StepExecutor(engine as any, context);
 }

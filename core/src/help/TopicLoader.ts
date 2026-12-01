@@ -1,4 +1,5 @@
-import type { HelpTopic, HelpEngineConfig } from '../types/help.js';
+import type { HelpTopic, HelpEngineConfig, HelpSearchResult, HelpCategory, ContextualTrigger } from '../types/help.js';
+import { isBrowser } from '../utils/platform.js';
 import { HelpEngine } from './HelpEngine.js';
 
 export interface TopicLoaderOptions {
@@ -7,22 +8,134 @@ export interface TopicLoaderOptions {
 }
 
 export class TopicLoader {
-  private engine: HelpEngine;
+  private engine: HelpEngine | null = null;
   private cache: Map<string, HelpTopic> = new Map();
   private loading: Map<string, Promise<HelpTopic | null>> = new Map();
   private baseUrl: string;
   private locale: string;
+  private topicIndex: Array<{ id: string; title: string; category: string; description: string; tags: string[]; estimatedTimeMinutes: number; difficulty: 'beginner' | 'intermediate' | 'advanced'; relatedTopics: string[]; version: number; locale: string; steps: any[] }> = [];
+  private categories: HelpCategory[] = [];
 
   constructor(options: TopicLoaderOptions) {
-    this.engine = new HelpEngine(options.config);
+    if (!isBrowser) {
+      this.engine = new HelpEngine(options.config);
+    }
     this.baseUrl = options.baseUrl ?? '';
     this.locale = options.config.defaultLocale ?? 'en';
   }
 
   async initialize(): Promise<void> {
-    await this.engine.initialize();
+    if (this.engine) {
+      await this.engine.initialize();
+      this.topicIndex = this.engine.getAllTopics().map(t => ({
+        id: t.id,
+        title: t.title,
+        category: t.category,
+        description: t.description,
+        tags: t.tags || [],
+        estimatedTimeMinutes: t.estimatedTimeMinutes,
+        difficulty: t.difficulty,
+        relatedTopics: t.relatedTopics || [],
+        version: t.version,
+        locale: t.locale,
+        steps: t.steps,
+      }));
+      this.categories = this.engine.getCategories();
+    } else {
+      await this.fetchTopicIndex();
+    }
   }
 
+  private async fetchTopicIndex(): Promise<void> {
+    try {
+      const response = await fetch(`${this.baseUrl}/topics/${this.locale}/index.json`);
+      if (!response.ok) {
+        throw new Error(`Failed to load topic index: ${response.statusText}`);
+      }
+      this.topicIndex = await response.json();
+      
+      const categoryMap = new Map<string, { id: string; name: string; description: string; icon: string; order: number; topicIds: string[] }>();
+      for (const topic of this.topicIndex) {
+        if (!categoryMap.has(topic.category)) {
+          categoryMap.set(topic.category, { 
+            id: topic.category, 
+            name: topic.category, 
+            description: '',
+            icon: '',
+            order: categoryMap.size,
+            topicIds: [] 
+          });
+        }
+        categoryMap.get(topic.category)!.topicIds.push(topic.id);
+      }
+      this.categories = Array.from(categoryMap.values());
+    } catch (error) {
+      console.error('Failed to fetch topic index:', error);
+      this.topicIndex = [];
+      this.categories = [];
+    }
+  }
+
+  // Public API matching HelpEngine
+  getAllTopics(): HelpTopic[] {
+    // Load all topics if not already cached
+    const uncached = this.topicIndex.filter(t => !this.cache.has(t.id));
+    if (uncached.length > 0) {
+      Promise.all(uncached.map(t => this.loadTopic(t.id))).catch(console.error);
+    }
+    return this.topicIndex.map(t => this.cache.get(t.id) || t as HelpTopic);
+  }
+
+  getCategories(): HelpCategory[] {
+    return this.categories;
+  }
+
+  getTopic(topicId: string): HelpTopic | undefined {
+    // Return cached full topic, or index entry as fallback
+    return this.cache.get(topicId) || this.topicIndex.find(t => t.id === topicId);
+  }
+
+  search(query: string, options?: { category?: string; limit?: number }): HelpSearchResult[] {
+    const lowerQuery = query.toLowerCase();
+    let results = this.topicIndex.filter(t => 
+      t.title.toLowerCase().includes(lowerQuery) ||
+      t.description.toLowerCase().includes(lowerQuery) ||
+      t.tags.some(tag => tag.toLowerCase().includes(lowerQuery))
+    );
+
+    if (options?.category) {
+      results = results.filter(t => t.category === options.category);
+    }
+
+    if (options?.limit) {
+      results = results.slice(0, options.limit);
+    }
+
+    return results.map(t => ({
+      topicId: t.id,
+      title: t.title,
+      category: t.category,
+      snippet: t.description,
+      score: 1,
+      matchedTags: t.tags.filter(tag => tag.toLowerCase().includes(lowerQuery)),
+    }));
+  }
+
+  getRelatedTopics(topicId: string, limit = 5): HelpTopic[] {
+    const topic = this.topicIndex.find(t => t.id === topicId);
+    if (!topic) return [];
+    
+    return this.topicIndex
+      .filter(t => t.id !== topicId && t.category === topic.category)
+      .slice(0, limit)
+      .map(t => this.cache.get(t.id) || t as HelpTopic);
+  }
+
+  getAllTriggers(): ContextualTrigger[] {
+    return [];
+  }
+
+  // Load full topic from cache or fetch
   async loadTopic(topicId: string): Promise<HelpTopic | null> {
     const cacheKey = `${this.locale}:${topicId}`;
     
@@ -49,9 +162,11 @@ export class TopicLoader {
   }
 
   private async fetchTopic(topicId: string): Promise<HelpTopic | null> {
-    const topic = this.engine.getTopic(topicId);
-    if (topic) {
-      return topic;
+    if (this.engine) {
+      const topic = this.engine.getTopic(topicId);
+      if (topic) {
+        return topic;
+      }
     }
 
     try {
@@ -73,18 +188,24 @@ export class TopicLoader {
   }
 
   async preloadCategory(categoryId: string): Promise<void> {
-    const topics = this.engine.getTopicsByCategory(categoryId);
-    await this.preloadTopics(topics.map(t => t.id));
+    if (this.engine) {
+      const topics = this.engine.getTopicsByCategory(categoryId);
+      await this.preloadTopics(topics.map(t => t.id));
+    }
   }
 
-  getEngine(): HelpEngine {
+  getEngine(): HelpEngine | null {
     return this.engine;
   }
 
   setLocale(locale: string): void {
-    if (this.engine.config.supportedLocales.includes(locale)) {
+    if (this.engine && this.engine.config.supportedLocales.includes(locale)) {
       this.locale = locale;
       this.cache.clear();
+    } else if (!this.engine) {
+      this.locale = locale;
+      this.cache.clear();
+      this.fetchTopicIndex();
     }
   }
 

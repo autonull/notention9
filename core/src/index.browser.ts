@@ -109,10 +109,46 @@ export {
     type ObservabilityConfig,
 } from './utils/ObservabilityMixin.js';
 
+// Observability - from observability/index.js
+export {
+    initializeObservability,
+    getObservabilityConfig,
+    getTracer,
+    getMeter,
+    observe,
+    onObserve,
+    startSpan,
+    withSpan,
+    observeRegistry,
+    observeStrategySystem,
+    observeUrlRouter,
+    observeBaseCommand,
+    observeBaseStepExecutor,
+    createComponentMetrics,
+    recordOperationDuration,
+    recordOperationResult,
+    timeFn,
+    timeFnAsync,
+    type ObservabilityConfig,
+    type ObservabilityEventAttributes,
+    type RegistryEventAttributes,
+    type StrategySystemEventAttributes,
+    type UrlRouterEventAttributes,
+    type BaseCommandEventAttributes,
+    type BaseStepExecutorEventAttributes,
+    type ObservableTracer,
+    type ObservableMeter,
+    type ObservableSpan,
+    type WithObservabilityOptions,
+} from './observability/index.js';
+
 // Utils - from utils/PluginSystem.js
 export {
     getPluginManager,
     resetPluginManager,
+    createPluginDefinition,
+    createPluginFactory,
+    createPluginApi,
     type PluginDefinition,
     type PluginApi,
     type FeatureFlagDefinition,
@@ -130,6 +166,16 @@ export {
     getTextFromHtml,
     prettyPrintHtml,
 } from './utils/html.js';
+
+// Utils - from utils/platform.js
+export {
+    isBrowser,
+    isNode,
+    isWebWorker,
+    isTest,
+    getPlatform,
+    hasNodeModule,
+} from './utils/platform.js';
 
 // Constants - from constants/index.js
 export {

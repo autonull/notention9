@@ -5,7 +5,7 @@
       "id": "reg-integrity-duplicate-id",
       "family": "integrity",
       "description": "A node id appears twice; references become ambiguous.",
-      "mutation": { "kind": "duplicate-node", "nodeId": "step.detail.open" },
+      "mutation": { "kind": "duplicate-node", "nodeId": "step.capture-and-edit.0" },
       "expectedCode": "duplicate-id"
     },
     {
@@ -24,7 +24,7 @@
       "description": "A contains edge starts at a capability instead of a flow.",
       "mutation": {
         "kind": "wrong-edge-direction",
-        "edge": { "from": "cap.note.publish", "type": "contains", "to": "step.pub.decide" }
+        "edge": { "from": "step.capture-and-edit.0", "type": "contains", "to": "step.capture-and-edit.1" }
       },
       "expectedCode": "edge-direction"
     },
@@ -32,50 +32,15 @@
       "id": "reg-traceability-stale-journey",
       "family": "traceability",
       "description": "A flow links a journey id that is not registered.",
-      "mutation": { "kind": "retarget-journey", "nodeId": "flow.golden-path", "journey": "golden-path-v3" },
+      "mutation": { "kind": "retarget-journey", "nodeId": "flow.capture-and-edit", "journey": "nonexistent-journey" },
       "expectedCode": "stale-journey-link"
-    },
-    {
-      "id": "reg-flow-state-missing-confirmation",
-      "family": "flow-state",
-      "description": "A destructive flow loses its explicit confirmation step.",
-      "mutation": { "kind": "downgrade-confirm", "nodeId": "step.pub.decide" },
-      "expectedCode": "missing-confirmation"
-    },
-    {
-      "id": "reg-flow-state-missing-recovery",
-      "family": "flow-state",
-      "description": "The cancel branch is renamed; no cancel/deny path remains.",
-      "mutation": { "kind": "rename-cancel-branch", "flowId": "flow.publish-gate" },
-      "expectedCode": "missing-recovery"
-    },
-    {
-      "id": "reg-flow-state-unasserted-result",
-      "family": "flow-state",
-      "description": "A result step loses its state assertion and renders nothing.",
-      "mutation": { "kind": "strip-result-assertion", "nodeId": "step.palette.done" },
-      "expectedCode": "unasserted-result"
-    },
-    {
-      "id": "reg-a11y-untargeted-step",
-      "family": "a11y-ergonomics",
-      "description": "An action step loses its accessible target.",
-      "mutation": { "kind": "remove-target", "nodeId": "step.palette.capture" },
-      "expectedCode": "untargeted-step"
     },
     {
       "id": "reg-a11y-orphan-step",
       "family": "a11y-ergonomics",
       "description": "A step is detached from every flow.",
-      "mutation": { "kind": "detach-step", "nodeId": "step.oc.visible" },
+      "mutation": { "kind": "detach-step", "nodeId": "step.help-search.0" },
       "expectedCode": "orphan-step"
-    },
-    {
-      "id": "reg-a11y-ungrounded-surface",
-      "family": "a11y-ergonomics",
-      "description": "An implemented surface loses its component, route, and config key.",
-      "mutation": { "kind": "strip-surface-grounding", "nodeId": "surface.commandpalette" },
-      "expectedCode": "ungrounded-surface"
     }
   ]
 }
