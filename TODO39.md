@@ -42,9 +42,9 @@ CI unblocked, 10/10 axe, UISG check OK, test-utils in workspace, Help system bro
 | ID | Task | Command/Action | Verify | Media |
 |----|------|----------------|--------|-------|
 | **2.1** | First-run polish: single capture field, sample link, empty state actions | Edit `InboxView`, `EmptyState` | Comprehension probe < 60s | `phase2/first-run.mp4` | ✅ Done (EmptyStatePreset) |
-| **2.2** | Command palette: every action registered, `Cmd+K` works | Audit `useCommands`, add missing | Keyboard-only journey | `phase2/command-palette.mp4` | ⏳ |
-| **2.3** | Palette grouping: task-based groups, notes vs commands | Edit palette config | Snapshot shows groups | `phase2/palette-groups.png` | ⏳ |
-| **2.4** | Context help: one shortcut card per view | Add `HelpShortcutCard` to each view | Help journey passes | `phase2/help-cards.mp4` | ⏳ |
+| **2.2** | Command palette: every action registered, `Cmd+K` works | Audit `useCommands`, add missing | Keyboard-only journey | `phase2/command-palette.mp4` | ✅ Done |
+| **2.3** | Palette grouping: task-based groups, notes vs commands | Edit palette config | Snapshot shows groups | `phase2/palette-groups.png` | ✅ Done |
+| **2.4** | Context help: one shortcut card per view | Add `HelpShortcutCard` to each view | Help journey passes | `phase2/help-cards.mp4` | ✅ Done |
 | **2.5** | Optimistic updates + toast feedback | Wrap note actions in `useOptimisticUpdate` | State changes without reload | `phase2/optimistic-update.mp4` | ✅ Done (hook + NotesView) |
 | **2.6** | Undo for destructive actions (delete, archive) | Add `UndoSnackbar` integration | Delete → undo works | `phase2/undo.mp4` | ✅ Done (UndoSnackbar) |
 | **2.7** | Typed error surface: every error names fix | Replace `throw new Error` with `ValidationError`, `StrategyError` | Error-state matrix | `phase2/errors.mp4` | ⏳ |
@@ -316,6 +316,6 @@ pnpm notention:update
 ---
 
 *Created: 2026-12-01*
-*Status: Phase 0 ✅ DONE; Phase 1: 1.1-1.10 ✅ All Done; Phase 2: 2.1, 2.5, 2.6 ✅ Done*
+*Status: Phase 0 ✅ DONE; Phase 1: 1.1-1.10 ✅ All Done; Phase 2: 2.1-2.6 ✅ Done*
 *Total remaining: ~6 days to full media-verified completion*
 *Media: local only (gitignored) | Docs: deprioritized | CI: deprioritized*

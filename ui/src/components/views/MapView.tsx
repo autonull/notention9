@@ -6,6 +6,7 @@ import {useMapView} from '../../hooks/useMapView';
 import {MapPinIcon} from '../ui/icons';
 import {EmptyState} from '../ui/Primitives';
 import {Button} from '../ui/Button';
+import {HelpShortcutCard} from '../help/HelpShortcutCard';
 
 export function MapView() {
     const {mapContainerRef, hasPoints} = useMapView();
@@ -29,7 +30,7 @@ export function MapView() {
     return (
         <div className="relative flex h-full min-h-0 w-full flex-col gap-3 overflow-hidden rounded-lg border border-[var(--app-line)] bg-[var(--app-surface)] p-2">
             {!hasPoints && (
-                <div className="absolute inset-0 z-10 flex items-center justify-center bg-[var(--app-bg)]/85 backdrop-blur-sm">
+                <div className="absolute inset-0 z-10 flex items-center justify-center flex-col bg-[var(--app-bg)]/85 backdrop-blur-sm">
                     <EmptyState
                         icon={MapPinIcon}
                         title="No Location Notes"
@@ -41,6 +42,9 @@ export function MapView() {
                             </>
                         }
                     />
+                    <div className="mt-6 w-full max-w-md" data-testid="map-empty-shortcuts">
+                        <HelpShortcutCard view="map" />
+                    </div>
                 </div>
             )}
             <div 

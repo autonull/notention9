@@ -12,6 +12,7 @@ import {Skeleton} from '../ui/Skeleton';
 import {EmptyState} from '../ui/Primitives';
 import {Button} from '../ui/Button';
 import {useMediaQuery} from '../../hooks/useMediaQuery';
+import {HelpShortcutCard} from '../help/HelpShortcutCard';
 
 const locales = {
     'en-US': enUS,
@@ -229,12 +230,17 @@ export function TimelineView() {
             </div>
 
             {events.length === 0 ? (
-                <EmptyState
-                    variant="minimal"
-                    title="No dated notes yet"
-                    description="Add a start or deadline detail to a note to see it on the calendar."
-                    action={<Button variant="primary" onClick={() => setActiveView('notes')}>Go to capture</Button>}
-                />
+                <div className="flex flex-col items-center">
+                    <EmptyState
+                        variant="minimal"
+                        title="No dated notes yet"
+                        description="Add a start or deadline detail to a note to see it on the calendar."
+                        action={<Button variant="primary" onClick={() => setActiveView('notes')}>Go to capture</Button>}
+                    />
+                    <div className="mt-6 w-full max-w-md" data-testid="timeline-empty-shortcuts">
+                        <HelpShortcutCard view="timeline" />
+                    </div>
+                </div>
             ) : compact && compactView === 'list' ? (
                 <ol className="min-h-0 flex-1 divide-y divide-[var(--app-line)] overflow-y-auto rounded-lg border border-[var(--app-line)] bg-[var(--app-surface)] custom-scrollbar">
                     {[...orderedEvents].reverse().map(event => (

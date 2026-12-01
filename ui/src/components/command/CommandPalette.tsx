@@ -3,7 +3,7 @@ import { actionRegistry } from '@notention/core/ui';
 import type { ActionContext, RegisteredAction } from '@notention/core/ui/actionRegistry';
 import { useActionRegistry } from '../../hooks/useActionRegistry';
 import { Button } from '../ui/Button';
-import { KeyIcon, SearchIcon, SearchSparkleIcon, MenuIcon, NoteIcon, ChevronRightIcon, type LucideIcon } from '../ui/icons';
+import { KeyIcon, SearchIcon, SearchSparkleIcon, MenuIcon, NoteIcon, ChevronRightIcon, type LucideIcon, FolderIcon, ZapIcon, HelpCircleIcon, SettingsIcon, PaletteIcon } from '../ui/icons';
 import { useView } from '../../hooks/useViewContext';
 import { useNotes } from '../../hooks/useNotes';
 import { modShortcut } from '../../utils/platform';
@@ -22,14 +22,17 @@ interface CommandPaletteProps {
     onAction?: (actionId: string) => void;
 }
 
-const CATEGORIES: { id: string; label: string; icon: LucideIcon }[] = [
-    { id: 'Navigation', label: 'Navigation', icon: ChevronRightIcon },
-    { id: 'Capture', label: 'Capture', icon: KeyIcon },
-    { id: 'Note', label: 'Note', icon: MenuIcon },
-    { id: 'Search', label: 'Search', icon: SearchSparkleIcon },
-    { id: 'Match', label: 'Match', icon: MenuIcon },
-    { id: 'Help', label: 'Help', icon: KeyIcon },
-    { id: 'Other', label: 'Other', icon: MenuIcon },
+const CATEGORIES: { id: string; label: string; icon: LucideIcon; order: number }[] = [
+    { id: 'Capture', label: 'Capture', icon: KeyIcon, order: 10 },
+    { id: 'Navigation', label: 'Navigation', icon: ChevronRightIcon, order: 20 },
+    { id: 'Note', label: 'Note Actions', icon: MenuIcon, order: 30 },
+    { id: 'Search', label: 'Search', icon: SearchSparkleIcon, order: 40 },
+    { id: 'Match', label: 'Match', icon: ZapIcon, order: 50 },
+    { id: 'Help', label: 'Help', icon: HelpCircleIcon, order: 60 },
+    { id: 'Settings', label: 'Settings', icon: SettingsIcon, order: 70 },
+    { id: 'Palette', label: 'Palette', icon: PaletteIcon, order: 80 },
+    { id: 'Notes', label: 'Notes', icon: FolderIcon, order: 90 },
+    { id: 'Other', label: 'Other', icon: MenuIcon, order: 100 },
 ];
 
 function getCategoryInfo(category?: string) {
@@ -303,54 +306,87 @@ export function CommandPalette({ isOpen, onClose, onAction }: CommandPaletteProp
                         </div>
                     ) : (
                         <>
-                            {results.map((result, index) => {
-                                const action = result.action;
-                                const categoryInfo = getCategoryInfo(action.category);
-                                const isSelected = index === selectedIndex;
-                                const isNote = action.id.startsWith('note:');
-                                const RowIcon = isNote ? NoteIcon : categoryInfo.icon;
+                            {(() => {
+                                // Group results by category
+                                const grouped = new Map<string, ScoredAction[]>();
+                                for (const result of results) {
+                                    const category = result.action.category || 'Other';
+                                    if (!grouped.has(category)) grouped.set(category, []);
+                                    grouped.get(category)!.push(result);
+                                }
 
-                                return (
-                                    <button
-                                        key={action.id}
-                                        type="button"
-                                        onClick={() => executeAction(action)}
-                                        onMouseEnter={() => setSelectedIndex(index)}
-                                        className={cn(
-                                            'flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left transition-colors',
-                                            isSelected
-                                                ? 'bg-[var(--app-raised)] text-[var(--app-text)]'
-                                                : 'text-[var(--app-text-secondary)] hover:bg-[var(--app-hover)]'
-                                        )}
-                                        role="option"
-                                        aria-selected={isSelected}
-                                    >
-                                        <RowIcon className={cn('h-4 w-4 shrink-0', isSelected ? 'text-[var(--app-accent-text)]' : 'text-[var(--app-faint)]')} aria-hidden="true" />
-                                        <div className="flex-1 min-w-0">
-                                            <div className="flex items-center gap-2 truncate">
-                                                <span className="truncate text-[13px] font-medium">
-                                                    {highlightMatch(action.label, query)}
-                                                </span>
-                                                {action.shortcutDisplay && (
-                                                    <kbd className="ml-auto shrink-0 rounded border border-[var(--app-line)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--app-faint)]">
-                                                        {action.shortcutDisplay}
-                                                    </kbd>
-                                                )}
+                                // Sort categories by their defined order
+                                const sortedCategories = Array.from(grouped.keys()).sort((a, b) => {
+                                    const orderA = getCategoryInfo(a).order;
+                                    const orderB = getCategoryInfo(b).order;
+                                    return orderA - orderB;
+                                });
+
+                                let flatIndex = 0;
+                                return sortedCategories.map(category => {
+                                    const categoryResults = grouped.get(category)!;
+                                    const categoryInfo = getCategoryInfo(category);
+                                    const isNotesCategory = category === 'Notes';
+
+                                    return (
+                                        <div key={category} className="space-y-1">
+                                            <div className="flex items-center gap-2 px-2 py-1.5 text-[11px] font-medium uppercase tracking-wider text-[var(--app-muted)]">
+                                                <categoryInfo.icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                                                <span>{categoryInfo.label}</span>
+                                                <span className="ml-auto text-[var(--app-faint)]">{categoryResults.length}</span>
                                             </div>
-                                            {action.description && (
-                                                <div className="truncate text-[11px] text-[var(--app-muted)]">
-                                                    {highlightMatch(action.description, query)}
-                                                </div>
-                                            )}
+                                            {categoryResults.map((result, localIndex) => {
+                                                const action = result.action;
+                                                const isSelected = flatIndex === selectedIndex;
+                                                const isNote = action.id.startsWith('note:');
+                                                const RowIcon = isNote ? NoteIcon : categoryInfo.icon;
+
+                                                flatIndex++;
+                                                return (
+                                                    <button
+                                                        key={action.id}
+                                                        type="button"
+                                                        onClick={() => executeAction(action)}
+                                                        onMouseEnter={() => setSelectedIndex(flatIndex - 1)}
+                                                        className={cn(
+                                                            'flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left transition-colors',
+                                                            isSelected
+                                                                ? 'bg-[var(--app-raised)] text-[var(--app-text)]'
+                                                                : 'text-[var(--app-text-secondary)] hover:bg-[var(--app-hover)]'
+                                                        )}
+                                                        role="option"
+                                                        aria-selected={isSelected}
+                                                    >
+                                                        <RowIcon className={cn('h-4 w-4 shrink-0', isSelected ? 'text-[var(--app-accent-text)]' : 'text-[var(--app-faint)]')} aria-hidden="true" />
+                                                        <div className="flex-1 min-w-0">
+                                                            <div className="flex items-center gap-2 truncate">
+                                                                <span className="truncate text-[13px] font-medium">
+                                                                    {highlightMatch(action.label, query)}
+                                                                </span>
+                                                                {action.shortcutDisplay && (
+                                                                    <kbd className="ml-auto shrink-0 rounded border border-[var(--app-line)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--app-faint)]">
+                                                                        {action.shortcutDisplay}
+                                                                    </kbd>
+                                                                )}
+                                                            </div>
+                                                            {action.description && (
+                                                                <div className="truncate text-[11px] text-[var(--app-muted)]">
+                                                                    {highlightMatch(action.description, query)}
+                                                                </div>
+                                                            )}
+                                                        </div>
+                                                        {isNote && !isNotesCategory && (
+                                                            <span className="shrink-0 rounded border border-[var(--app-line)] px-1.5 py-0.5 text-[11px] text-[var(--app-faint)]">
+                                                                Note
+                                                            </span>
+                                                        )}
+                                                    </button>
+                                                );
+                                            })}
                                         </div>
-                                        {isNote && results.some(result => !result.action.id.startsWith('note:')) && (
-                                            <span className="shrink-0 rounded border border-[var(--app-line)] px-1.5 py-0.5 text-[11px] text-[var(--app-faint)]">
-                                                Note
-                                            </span>
-                                        )}
-                                    </button>
-                                );
-                            })}
+                                    );
+                                });
+                            })()}
                         </>
                     )}
                 </div>

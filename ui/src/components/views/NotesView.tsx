@@ -19,6 +19,7 @@ import {Button} from '../ui/Button';
 import {ArrowLeftIcon, PlusIcon, RefreshIcon} from '../ui/icons';
 import {browseModeLabel} from '../../config/uiSurfaces';
 import {selectIndex, type NoteIndexGroup} from '../../utils/noteIndex';
+import {HelpShortcutCard} from '../help/HelpShortcutCard';
 
 type Section = NotesSection;
 
@@ -177,6 +178,9 @@ export function NotesView() {
                         addToast('Sample workspace loaded', 'success');
                     }}
                 />
+                <div className="mt-8" data-testid="first-note-shortcuts">
+                    <HelpShortcutCard view="notes" />
+                </div>
                 <div aria-hidden="true" className="flex-1"/>
             </div>
         );
@@ -232,7 +236,7 @@ export function NotesView() {
                         <div ref={scrollRef} className="flex min-h-0 flex-1 flex-col overflow-y-auto custom-scrollbar">
                             <div className="min-h-0 flex-1 px-4 pb-24 pt-4 md:px-6">
                                 {filteredNotes.length === 0 ? (
-                                    <div className="flex min-h-[40vh] items-center justify-center">
+                                    <div className="flex min-h-[40vh] items-center justify-center flex-col">
                                         <EmptyState
                                             variant="illustrated"
                                             illustration={<NotesEmptyIllustration/>}
@@ -243,6 +247,11 @@ export function NotesView() {
                                                 ? 'Deleted notes appear here.'
                                                 : 'Start a page. A title, a sentence, one detail is enough.'}
                                         />
+                                        {searchTerm && (
+                                            <div className="mt-8 w-full max-w-md" data-testid="search-no-results-shortcuts">
+                                                <HelpShortcutCard view="notes" />
+                                            </div>
+                                        )}
                                     </div>
                                 ) : activeMode === 'board' ? (
                                     <Board groups={index.groups} renderNote={renderNote}/>

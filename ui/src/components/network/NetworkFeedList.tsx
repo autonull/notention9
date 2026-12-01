@@ -5,6 +5,7 @@ import {Button} from '../ui/Button';
 import {Skeleton} from '../ui/Skeleton';
 import {EmptyState, NetworkEmptyIllustration} from '../ui/Primitives';
 import {useView} from '../../hooks/useViewContext';
+import {HelpShortcutCard} from '../help/HelpShortcutCard';
 
 interface NetworkFeedListProps {
     isLoading: boolean;
@@ -35,17 +36,22 @@ export function NetworkFeedList({
 
     if (sortedEvents.length === 0) {
         return (
-            <EmptyState
-                variant="illustrated"
-                illustration={<NetworkEmptyIllustration/>}
-                title="No network notes found"
-                description="We couldn't find any notes from your connected relays. Publish a note to share it with the network."
-                action={
-                    <Button variant="ghost" size="sm" onClick={() => setActiveView('notes')}>
-                        Create a note to publish
-                    </Button>
-                }
-            />
+            <div className="flex flex-col items-center">
+                <EmptyState
+                    variant="illustrated"
+                    illustration={<NetworkEmptyIllustration/>}
+                    title="No network notes found"
+                    description="We couldn't find any notes from your connected relays. Publish a note to share it with the network."
+                    action={
+                        <Button variant="ghost" size="sm" onClick={() => setActiveView('notes')}>
+                            Create a note to publish
+                        </Button>
+                    }
+                />
+                <div className="mt-6 w-full max-w-md" data-testid="network-empty-shortcuts">
+                    <HelpShortcutCard view="network" />
+                </div>
+            </div>
         );
     }
 
