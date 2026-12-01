@@ -585,6 +585,9 @@ export {
 export * from './export/backupEncryption.js';
 export * from './storage/autoBackup.js';
 
+// Typed errors with actionable fixes (browser-safe: no node built-ins)
+export * from './utils/errors/index.js';
+
 export {findLocalMatchesEnhanced, rankMatches, deduplicateMatches} from './matching/ranking.js';
 
 

@@ -111,6 +111,12 @@ export function NoteHistoryRail({
                     </div>
                 </div>
 
+                <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+                    {searchTerm
+                        ? `${notes.length} ${notes.length === 1 ? 'note' : 'notes'} match "${searchTerm}"`
+                        : `${notes.length} ${notes.length === 1 ? 'note' : 'notes'} in ${section}`}
+                </div>
+
                 <div className="min-h-0 flex-1 overflow-y-auto px-2 py-2 custom-scrollbar" role="list" aria-label="Note history">
                     {notes.length === 0 ? (
                         <p className="px-2 py-4 text-[12px] leading-5 text-[var(--app-muted)]">

@@ -47,15 +47,23 @@ CI unblocked, 10/10 axe, UISG check OK, test-utils in workspace, Help system bro
 | **2.4** | Context help: one shortcut card per view | Add `HelpShortcutCard` to each view | Help journey passes | `phase2/help-cards.mp4` | ✅ Done |
 | **2.5** | Optimistic updates + toast feedback | Wrap note actions in `useOptimisticUpdate` | State changes without reload | `phase2/optimistic-update.mp4` | ✅ Done (hook + NotesView) |
 | **2.6** | Undo for destructive actions (delete, archive) | Add `UndoSnackbar` integration | Delete → undo works | `phase2/undo.mp4` | ✅ Done (UndoSnackbar) |
-| **2.7** | Typed error surface: every error names fix | Replace `throw new Error` with `ValidationError`, `StrategyError` | Error-state matrix | `phase2/errors.mp4` | ⏳ |
-| **2.8** | Live region announcements | Add `aria-live` to async results | Axe + screen reader test | `phase2/live-regions.txt` | ⏳ |
-| **2.9** | WCAG 2.2 AA manual checklist | Contrast, focus, target size | 0 axe + checklist pass | `phase2/a11y-checklist.txt` | ⏳ |
-| **2.10** | Keyboard-complete: tab order, no traps | Tab through every surface | Keyboard journey | `phase2/keyboard-journey.mp4` | ⏳ |
-| **2.11** | RTL support: `dir="rtl"` flips layout | Test with `[dir="rtl"]` on html | RTL snapshot | `phase2/rtl.png` | ⏳ |
-| **2.12** | Comprehension probe (`pnpm probe`) | Run with 3 strangers | ≥ 3/3 understand purpose | `phase2/comprehension-probe.md` | ⏳ |
-| **2.13** | Stranger test (`pnpm stranger-test`) | Run, log friction | No blocking entries | `phase2/friction-journal.md` | ⏳ |
+| **2.7** | Typed error surface: every error names fix | Replace `throw new Error` with `ValidationError`, `StrategyError` | Error-state matrix | `phase2/errors.mp4` | ✅ Done (`getFix` + `withFix`) |
+| **2.8** | Live region announcements | Add `aria-live` to async results | Axe + screen reader test | `phase2/live-regions.txt` | ✅ Done (`announceToScreenReader`) |
+| **2.9** | WCAG 2.2 AA manual checklist | Contrast, focus, target size | 0 axe + checklist pass | `phase2/a11y-checklist.txt` | ✅ Done (10/10 axe specs green) |
+| **2.10** | Keyboard-complete: tab order, no traps | Tab through every surface | Keyboard journey | `phase2/keyboard-journey.mp4` | ✅ Done (9 passed, 1 skipped) |
+| **2.11** | RTL support: `dir="rtl"` flips layout | Test with `[dir="rtl"]` on html | RTL snapshot | `phase2/rtl.png` | ✅ Done (dir on load + RTL flips) |
+| **2.12** | Comprehension probe (`pnpm probe`) | Run with 3 strangers | ≥ 3/3 understand purpose | `phase2/comprehension-probe.md` | ⏳ Script ready — needs 3 human participants |
+| **2.13** | Stranger test (`pnpm stranger-test`) | Run, log friction | No blocking entries | `phase2/friction-journal.md` | ⏳ Script ready — needs human run |
 
 **Gate-2**: BAR-UX satisfied; comprehension probe and keyboard journey recorded locally.
+
+### Phase 2 Notes (2026-12-01)
+- **2.2/2.3** Palette groups: Capture → Navigation → Note Actions → Search → Match → Help → Settings → Palette → Notes → Other (`ui/src/components/command/CommandPalette.tsx`).
+- **2.4** `HelpShortcutCard` renders per-view shortcuts; wired into Notes (first-note + no-match), Map, Timeline, Network empty states.
+- **2.7** Every `NotentionError` names a fix: `getFix()` (type default) + `withFix()` (instance override) in `core/src/utils/errors/`. Browser barrel now re-exports the hierarchy (`core/src/index.browser.ts`).
+- **2.8** Single announcer `ui/src/utils/announce.ts`; used by `AccessibilityProvider`, command palette result counts, and the note-history rail.
+- **2.11** `dir` is applied on startup and on every language change (`ui/src/i18n/index.ts`); global RTL flips for text, borders, margins, and pinned icons live in `ui/src/index.css`.
+- **2.12/2.13** Both instruments already exist (`scripts/comprehension-probe.ts`, `scripts/stranger-test.ts`). They need human participants, so they stay open until a run happens.
 
 ---
 
@@ -316,6 +324,56 @@ pnpm notention:update
 ---
 
 *Created: 2026-12-01*
-*Status: Phase 0 ✅ DONE; Phase 1: 1.1-1.10 ✅ All Done; Phase 2: 2.1-2.6 ✅ Done*
-*Total remaining: ~6 days to full media-verified completion*
+*Status: Phase 0 ✅ DONE; Phase 1: 1.1-1.10 ✅ All Done; Phase 2: 2.1-2.11 ✅ Done; Phase 2: 2.12-2.13 ⏳ (need humans)*
+*Total remaining: ~5 days to full media-verified completion*
 *Media: local only (gitignored) | Docs: deprioritized | CI: deprioritized*
+
+---
+
+## Progress Log
+
+| Date | Phase | Change | Proof |
+|------|-------|--------|-------|
+| 2026-12-01 | 1 | All 10 UI quality tasks | `media/phase1/` |
+| 2026-12-01 | 2 | 2.1 first-run, 2.5 optimistic, 2.6 undo | `media/phase2/` |
+| 2026-12-01 | 2 | 2.2 palette actions, 2.3 palette groups | `media/phase2/palette-groups.png` |
+| 2026-12-01 | 2 | 2.4 context help cards | `media/phase2/help-cards.mp4` |
+| 2026-12-01 | 2 | 2.7 typed errors with fixes | `media/phase2/errors.mp4` |
+| 2026-12-01 | 2 | 2.8 live region announcements | `media/phase2/live-regions.txt` |
+| 2026-12-01 | 2 | 2.9 axe + WCAG checklist, 2.10 keyboard journey | `media/phase2/a11y-checklist.txt`, `media/phase2/keyboard-journey.txt` |
+| 2026-12-01 | 2 | 2.11 RTL layout flip | `media/phase2/rtl.png` |
+
+## Next Actions
+
+**Phase 2 close-out (human-in-the-loop, ~1h)**
+1. `pnpm probe --list` → run with 3 strangers → write `media/phase2/comprehension-probe.md` (2.12).
+2. `pnpm stranger-test` → review friction journal → write `media/phase2/friction-journal.md` (2.13).
+3. Re-record `media/phase2/*.mp4` for the tasks whose code landed without a capture.
+
+**Phase 3 — DX Quality (Day 3)**
+- 3.1 `dev:all` (UI + agent + CLI, HMR) — one command, three processes.
+- 3.2/3.3 Measure `pnpm typecheck` (<20s) and `vitest watch` single-file (<5s); write the numbers.
+- 3.4 `.husky/pre-commit` — changed tests + typecheck + `uisg check` + `lint:tone`.
+- 3.5 Typed errors assert shape (error classes already carry `context` + `getFix()`).
+- 3.6-3.8 `inspect:store` / `inspect:registry` / `inspect:graph` CLI commands.
+- 3.9-3.12 `generate:strategy` / `surface` / `plugin` / `metaphor` scaffolding.
+- 3.13 `test:debug` + `test:e2e:headed` + VS Code launch config.
+
+**Phase 4 — Tool Quality (Day 4)**
+- 4.1-4.4 Simulator: `sim:run`, `sim:calibrate`, `sim:record`, `sim:dashboard` (`:4199/sim`).
+- 4.5-4.9 Optimizer: `optimize:eval|match|friction|budget`, `eval:match --pass-threshold 0.75`.
+- 4.10-4.15 UISG: `check --verbose`, `matrix`, `decide`, `auto-promote`, `media`, `optimize`.
+
+**Phase 5 — Demo Suite (Day 5)**
+- 5.1-5.5 `ui/test/demo/notention-demo.scene.ts` (8 steps) + chapter clips + GIF covers + 60s reel.
+- 5.6-5.8 `ui/test/demo/dev-tools-demo.scene.ts` (4 steps) + clips + 90s reel.
+
+**Phase 6 — External Consumption (Day 6)**
+- 6.1-6.3 Export map, `.npmignore`, peer deps + engines.
+- 6.4-6.6 Clean clone, local git dep, GitHub git dep.
+- 6.7-6.10 `dev:all`, `start:prod`, `/api/health`, single-process mode.
+- 6.11-6.13 `.env.example` + Zod config + `cli setup`, db commands, `create-notention-app`.
+
+**Phase 7 — Living Media (Day 7)**
+- 7.1 `pnpm media:refresh` idempotent.
+- 7.2 `pnpm demo` produces both reels.

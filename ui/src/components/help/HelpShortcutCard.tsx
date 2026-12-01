@@ -1,6 +1,6 @@
 import React from 'react';
 import { cn } from '../../utils/ui';
-import { KeyIcon, SearchIcon, SparklesIcon, PlusCircleIcon, Heading1Icon, MapPinIcon, TagIcon, ArrowLeftIcon, ArrowRightIcon, ArrowUpIcon, ArrowDownIcon } from '../ui/icons';
+import { KeyIcon, SearchIcon, SparklesIcon, PlusCircleIcon, MapPinIcon, TagIcon, ArrowLeftIcon, ArrowRightIcon, ArrowUpIcon } from '../ui/icons';
 import { modShortcut, altShortcut } from '../../utils/platform';
 
 export interface HelpShortcutCardProps {

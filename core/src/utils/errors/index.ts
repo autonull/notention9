@@ -1,4 +1,5 @@
-export { NotentionError } from './base.js';
+export { NotentionError, isNotentionError, toNotentionError } from './base.js';
+export type { ErrorFix } from './base.js';
 export { ValidationError, PropertyValidationError } from './validation.js';
 export { ExtractionError, PipelineError, OntologyAlignmentError } from './extraction.js';
 export { StrategyError, StrategyNotFoundError, StrategyExecutionError } from './strategy.js';

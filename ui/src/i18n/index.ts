@@ -57,10 +57,21 @@ i18n
         },
     });
 
-export const setLanguage = (lang: SupportedLanguage): void => {
-    i18n.changeLanguage(lang);
+/** Applies `lang` and `dir` to the document root. Safe on the server. */
+const applyDocumentDirection = (lang: SupportedLanguage): void => {
+    if (typeof document === 'undefined') return;
     document.documentElement.lang = lang;
     document.documentElement.dir = isRTL(lang) ? 'rtl' : 'ltr';
+};
+
+// Applied on startup and on every change, so an RTL locale flips the layout
+// even before the user opens the language settings.
+i18n.on('languageChanged', (lng) => applyDocumentDirection(lng as SupportedLanguage));
+applyDocumentDirection((i18n.language as SupportedLanguage) ?? DEFAULT_LANGUAGE);
+
+export const setLanguage = (lang: SupportedLanguage): void => {
+    i18n.changeLanguage(lang);
+    applyDocumentDirection(lang);
 };
 
 export const getCurrentLanguage = (): SupportedLanguage => {

@@ -2,7 +2,7 @@ import {useCallback, useState} from 'react';
 import {finalizeEvent} from 'nostr-tools';
 import {useSettings} from './useSettingsContext.js';
 import type {Note} from '@notention/core';
-import {DEFAULT_RELAYS, hexToBytes, pool, publishNoteToNostr, networkRegistry} from '@notention/core';
+import {DEFAULT_RELAYS, NetworkError, ValidationError, hexToBytes, pool, publishNoteToNostr, networkRegistry} from '@notention/core';
 import {getTextFromHtml} from '../utils/html.js';
 import {createScopedLogger} from './logging.js';
 
@@ -30,7 +30,15 @@ export function usePublish() {
             const publishTasks = providers.map(p => p.sendNote(noteToPublish, settings.ontology));
 
             if (publishTasks.length === 0) {
-                throw new Error('No active network providers for publishing.');
+                throw new NetworkError('No active network providers for publishing.').withFix({
+                    description: 'Enable a network provider to publish',
+                    steps: [
+                        'Open Settings → Network',
+                        'Enable Nostr or Meshtastic',
+                        'Retry publishing',
+                    ],
+                    autoFixable: false,
+                });
             }
 
             const eventIds = await Promise.all(publishTasks);
@@ -46,7 +54,11 @@ export function usePublish() {
 
     const publishProfile = useCallback(async (metadata: { name: string; about: string; picture: string }) => {
         if (!settings.nostr?.privkey) {
-            throw new Error('No private key found.');
+            throw new ValidationError('No private key found.').withFix({
+                description: 'Add a Nostr private key',
+                steps: ['Open Settings → Nostr Keys', 'Generate or import a key', 'Retry publishing'],
+                autoFixable: false,
+            });
         }
 
         setIsPublishing(true);

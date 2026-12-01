@@ -2,22 +2,28 @@ import React, {useEffect, useRef} from 'react';
 import {cn} from '../../utils/ui';
 
 /** Traps focus within a container and restores the previous element on close. */
-export function useFocusTrap(isActive: boolean, onEscape?: () => void) {
-    const contentRef = useRef<HTMLDivElement>(null);
+export function useFocusTrap(
+    isActive: boolean,
+    onEscape?: () => void,
+    options: { autoFocus?: boolean; ref?: React.RefObject<HTMLDivElement | null> } = {}
+) {
+    const internalRef = useRef<HTMLDivElement>(null);
+    const contentRef = options.ref ?? internalRef;
     const previousActiveElement = useRef<HTMLElement | null>(null);
+    const autoFocus = options.autoFocus ?? true;
 
     useEffect(() => {
         if (isActive) {
             previousActiveElement.current = document.activeElement as HTMLElement;
             // Focus the container after a brief delay to ensure it is mounted.
-            setTimeout(() => contentRef.current?.focus(), 0);
+            if (autoFocus) setTimeout(() => contentRef.current?.focus(), 0);
         } else {
             previousActiveElement.current?.focus();
         }
         return () => {
             previousActiveElement.current?.focus();
         };
-    }, [isActive]);
+    }, [isActive, autoFocus, contentRef]);
 
     useEffect(() => {
         if (!isActive) return;

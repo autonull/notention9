@@ -15,6 +15,8 @@ import { ChatPanel } from '../chat/ChatPanel';
 import { NotePreview } from './NotePreview';
 import { PALETTE_SCOPES } from '../../config/uiSurfaces';
 import { scoreMatch } from '../../utils/searchScore';
+import { announceToScreenReader } from '../../utils/announce';
+import { useFocusTrap } from '../ui/Overlay';
 
 interface CommandPaletteProps {
     isOpen: boolean;
@@ -73,6 +75,8 @@ export function CommandPalette({ isOpen, onClose, onAction }: CommandPaletteProp
     const { setActiveView } = useView();
     const { notes } = useNotes();
     const paletteRef = useRef<HTMLDivElement>(null);
+    // Trap Tab inside the dialog; the input keeps its own initial focus.
+    useFocusTrap(isOpen, undefined, { autoFocus: false, ref: paletteRef });
     const inputRef = useRef<HTMLInputElement>(null);
     const listRef = useRef<HTMLDivElement>(null);
     const [query, setQuery] = useState('');
@@ -128,6 +132,20 @@ export function CommandPalette({ isOpen, onClose, onAction }: CommandPaletteProp
         setSelectedIndex(0);
         setIsPreviewOpen(false);
     }, [query, paletteActions, noteActions]);
+
+    // Announce async result counts to assistive tech once the query settles.
+    useEffect(() => {
+        if (!isOpen || scope !== 'search' || !query.trim()) return;
+        const timer = setTimeout(() => {
+            const count = results.length;
+            announceToScreenReader(
+                count === 0
+                    ? `No results for ${query}`
+                    : `${count} ${count === 1 ? 'result' : 'results'} for ${query}`
+            );
+        }, 500);
+        return () => clearTimeout(timer);
+    }, [isOpen, scope, query, results.length]);
 
     // Focus input on open
     useEffect(() => {

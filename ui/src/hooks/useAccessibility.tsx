@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
 import { useLocalForage } from './useLocalForage';
+import { announceToScreenReader } from '../utils/announce';
 
 export interface AccessibilitySettings {
     reducedMotion: boolean;
@@ -97,15 +98,7 @@ export function AccessibilityProvider({ children }: { children: ReactNode }) {
 
     const announce = useCallback((message: string, priority: 'polite' | 'assertive' = 'polite') => {
         if (!settings.announceChanges) return;
-
-        const announcer = document.getElementById('a11y-announcer');
-        if (announcer) {
-            announcer.setAttribute('aria-live', priority);
-            announcer.textContent = '';
-            // Force reflow
-            void announcer.offsetWidth;
-            announcer.textContent = message;
-        }
+        announceToScreenReader(message, priority);
     }, [settings.announceChanges]);
 
     // Create live region announcer if it doesn't exist

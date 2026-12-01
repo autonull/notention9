@@ -2,7 +2,7 @@ import {useCallback, useState} from 'react';
 import type {Note} from '@notention/core';
 import {usePublish} from './usePublish';
 import {useToast} from './useToast';
-import {emitActionTrace} from '@notention/core';
+import {emitActionTrace, isNotentionError} from '@notention/core';
 import {usePendingConfirmations} from './usePendingConfirmations';
 
 interface UseEditorPublishingProps {
@@ -146,9 +146,11 @@ export function useEditorPublishing({
                 });
                 return;
             }
-            setPublishError(msg);
+            const fix = isNotentionError(e) ? e.getFix() : undefined;
+            const detail = fix ? `${msg} — ${fix.description}` : msg;
+            setPublishError(detail);
             addToast(
-                'Failed to publish: ' + msg,
+                'Failed to publish: ' + detail,
                 'error'
             );
 
