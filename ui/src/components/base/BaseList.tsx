@@ -254,7 +254,7 @@ export function BaseList<T>({
     const renderItems = useMemo(() => {
         if (isVirtualized && virtualItems) {
             return (
-                <div style={{height: items.length * itemHeight, position: 'relative'}}>
+                <div style={{height: items.length * itemHeight, position: 'relative'}} data-testid="base-list-items">
                     {virtualItems.map(({index, item, top, height}) => (
                         <div
                             key={getKey(item)}
@@ -272,7 +272,7 @@ export function BaseList<T>({
             );
         }
 
-        return items.map((item, index) => renderListItem(item, index));
+        return <div data-testid="base-list-items">{items.map((item, index) => renderListItem(item, index))}</div>;
     }, [isVirtualized, virtualItems, items, itemHeight, getKey]);
 
     function renderListItem(item: T, index: number) {
@@ -317,6 +317,7 @@ export function BaseList<T>({
                 role="list"
                 aria-label={ariaLabel}
                 aria-labelledby={ariaLabelledby}
+                data-testid="base-list-empty"
             >
                 {emptyContent || (
                     <>
@@ -346,7 +347,7 @@ export function BaseList<T>({
         >
             {renderItems}
             {isLoading && hasMore && (
-                <div className="flex items-center justify-center p-4 border-t border-[var(--app-line)]">
+                <div className="flex items-center justify-center p-4 border-t border-[var(--app-line)]" data-testid="base-list-loading">
                     <div className="animate-spin rounded-full h-5 w-5 border-2 border-[var(--app-accent)] border-t-transparent" />
                     <span className="ml-2 text-sm text-[var(--app-muted)]">Loading more...</span>
                 </div>

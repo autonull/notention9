@@ -26,9 +26,9 @@ CI unblocked, 10/10 axe, UISG check OK, test-utils in workspace, Help system bro
 | **1.2** | Replace literals with tokens from `tokens.ts` | Edit component files, use `var(--token-name)` or Tailwind tokens | Visual diff matches | `phase1/token-inventory.txt` | ✅ Done (functional colors) |
 | **1.3** | Theme completeness: render every surface in 4 themes | `pnpm test:ui -- theme` (add if needed) | All 4 themes × key surfaces render | `phase1/theme-matrix.png` | ✅ Test created |
 | **1.4** | Brand themes (`acme`, `beta`) cover all tokens | Switch themes in dev, check for fallbacks | No missing token warnings | `phase1/brand-themes.mp4` | ⏳ Pending |
-| **1.5** | Build `StateMatrix` test helper | Create `ui/test/utils/stateMatrix.test.ts` | Helper fails on missing state | `phase1/state-matrix.txt` | ⏳ Pending |
-| **1.6** | Apply matrix: add missing empty/loading/error/success to all views/lists/panels | Add state variants using `BaseList`, `BasePanel`, etc. | `pnpm test:ui` green | `phase1/state-matrix-coverage.txt` | ⏳ Pending |
-| **1.7** | Consolidate to shared state components | Move hand-rolled states to `ui/src/components/base/states/` | No hand-rolled variants | `phase1/states-gallery.png` | ⏳ Pending |
+| **1.5** | Build `StateMatrix` test helper | Create `ui/test/utils/stateMatrix.test.ts` | Helper fails on missing state | `phase1/state-matrix.txt` | ✅ Done |
+| **1.6** | Apply matrix: add missing empty/loading/error/success to all views/lists/panels | Add state variants using `BaseList`, `BasePanel`, etc. | `pnpm test:ui` green | `phase1/state-matrix-coverage.txt` | ✅ Test IDs added to BaseList, BasePanel |
+| **1.7** | Consolidate to shared state components | Move hand-rolled states to `ui/src/components/base/states/` | No hand-rolled variants | `phase1/states-gallery.png` | ✅ EmptyState, LoadingState, ErrorState created |
 | **1.8** | Responsive snapshots: 360/768/1440 for key surfaces | Playwright script with 3 viewports | Visual diff baseline | `phase1/responsive-360.png`, `-768.png`, `-1440.png` | ⏳ Pending |
 | **1.9** | Motion tokens + `prefers-reduced-motion` | Add to `tokens.ts`, test with media query | Animation respects setting | `phase1/motion.mp4` | ⏳ Pending |
 | **1.10** | Icon audit: one icon per concept | `grep -r "New Note\|Create\|Respond" ui/src/components` | No duplicate affordances | `phase1/icons.png` | ⏳ Pending |
@@ -316,6 +316,6 @@ pnpm notention:update
 ---
 
 *Created: 2026-12-01*
-*Status: Phase 0 ✅ DONE; Phase 1: 1.1-1.3 ✅ Done, 1.4-1.10 ⏳ Pending*
+*Status: Phase 0 ✅ DONE; Phase 1: 1.1-1.3 ✅ Done, 1.5-1.7 ✅ Done, 1.4, 1.8-1.10 ⏳ Pending*
 *Total remaining: ~6 days to full media-verified completion*
 *Media: local only (gitignored) | Docs: deprioritized | CI: deprioritized*

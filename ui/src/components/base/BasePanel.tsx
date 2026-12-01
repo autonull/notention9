@@ -332,6 +332,7 @@ export function BasePanel({
                             role="region"
                             aria-label={pane.label}
                             aria-orientation={orientation}
+                            data-testid={`base-panel-${pane.id}`}
                         >
                             {pane.children}
                         </div>
