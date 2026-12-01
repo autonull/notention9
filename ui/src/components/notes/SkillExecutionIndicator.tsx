@@ -51,7 +51,7 @@ export function SkillExecutionIndicator({noteId}: { noteId: string }) {
             display: 'flex',
             alignItems: 'center',
             fontSize: '0.8em',
-            color: '#666',
+            color: 'var(--app-muted)',
             marginTop: '4px'
         }}>
             <Spinner size="sm"/>

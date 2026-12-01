@@ -43,7 +43,7 @@ export function Toggle({
             >
                 <span
                     aria-hidden="true"
-                    className={`inline-block h-4 w-4 transform rounded-full bg-[#ffffff] shadow-sm transition-transform ${
+                    className={`inline-block h-4 w-4 transform rounded-full bg-[var(--app-text-on-accent)] shadow-sm transition-transform ${
                         checked && !disabled ? 'translate-x-[1.125rem]' : 'translate-x-0.5'
                     }`}
                 />

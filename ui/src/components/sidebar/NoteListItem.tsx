@@ -62,7 +62,7 @@ export const NoteListItem = React.memo(({
             icon: <PinIcon className="w-5 h-5"/>,
             onClick: () => onPin!(),
             variant: isPinned ? 'default' : 'primary',
-            backgroundColor: isPinned ? '#3b82f6' : '#22c55e',
+            backgroundColor: isPinned ? 'var(--color-info)' : 'var(--color-success)',
         } as const] : []),
         ...(isTrash && onRestore ? [{
             id: 'restore',
@@ -70,7 +70,7 @@ export const NoteListItem = React.memo(({
             icon: <DocumentDuplicateIcon className="w-5 h-5 transform rotate-180"/>,
             onClick: () => onRestore!(),
             variant: 'primary',
-            backgroundColor: '#16a34a',
+            backgroundColor: 'var(--color-success)',
         } as const] : []),
         {
             id: 'delete',
@@ -78,7 +78,7 @@ export const NoteListItem = React.memo(({
             icon: <TrashIcon className="w-5 h-5"/>,
             onClick: () => onDelete?.(),
             variant: 'destructive',
-            backgroundColor: '#dc2626',
+            backgroundColor: 'var(--color-error)',
         } as const,
     ] : [];
 

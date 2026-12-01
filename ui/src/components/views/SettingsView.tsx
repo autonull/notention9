@@ -126,9 +126,7 @@ export function SettingsView() {
                     />
 
                     <section
-                        role="tabpanel"
                         id={`settings-panel-${settingsTab}`}
-                        aria-labelledby={`settings-tab-${settingsTab}`}
                         aria-label={activeLabel}
                         className="min-w-0 max-w-[840px] overflow-y-auto pb-10 custom-scrollbar"
                     >

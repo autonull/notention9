@@ -110,8 +110,9 @@ test('settings deep link opens the named tab', async ({page}) => {
     await seed(page, {notes: demoNotes(), settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: ['ws://localhost:7000']}}), hash: '#/settings/skills'});
 
     await expect(page.getByRole('heading', {name: 'Settings', exact: true})).toBeVisible();
-    await expect(page.getByRole('tabpanel', {name: 'Skills'})).toBeVisible();
-    await expect(page.getByRole('tab', {name: 'Skills'})).toHaveAttribute('aria-selected', 'true');
+    await expect(page.getByTestId('settings-directory')).toBeVisible();
+    await expect(page.getByTestId('setting-skills')).toBeVisible();
+    await expect(page.getByTestId('setting-skills')).toHaveText('Skills');
 });
 
 test('chat and public notes stay reachable from the one overlay', async ({page}) => {

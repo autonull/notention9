@@ -30,7 +30,7 @@ export function LanguageSelector({
                             'px-3 py-1.5 text-sm font-medium rounded-lg transition-all duration-150',
                             'focus:outline-none focus:ring-2 focus:ring-[var(--app-accent)] focus:ring-offset-2',
                             language === lang.code
-                                ? 'bg-[var(--app-accent)] text-[#ffffff] shadow-sm'
+                                ? 'bg-[var(--app-accent)] text-[var(--app-text-on-accent)] shadow-sm'
                                 : 'bg-[var(--app-raised)] text-[var(--app-text-secondary)] hover:bg-[var(--app-hover)]'
                         )}
                         aria-pressed={language === lang.code}

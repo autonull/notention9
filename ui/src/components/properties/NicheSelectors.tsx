@@ -24,7 +24,7 @@ export const NeedSelector: PropertySelector = {
                         onClick={() => onChange(opt)}
                         className={`px-3 py-2 rounded-lg text-sm font-medium transition-all border ${
                             currentValue === opt
-                                ? 'bg-[var(--app-accent)] border-[var(--app-accent-line)] text-[#ffffff]'
+                                ? 'bg-[var(--app-accent)] border-[var(--app-accent-line)] text-[var(--app-text-on-accent)]'
                                 : 'bg-[var(--app-raised)] border-[var(--app-line-strong)] text-[var(--app-text-secondary)] hover:bg-[var(--app-hover)]'
                         }`}
                     >
