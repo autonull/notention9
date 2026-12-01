@@ -150,6 +150,27 @@ export const transitions = {
   slower: 'transition-all duration-500 ease-in-out',
 } as const;
 
+export const motion = {
+  duration: {
+    instant: 'duration-0',
+    fast: 'duration-150',
+    default: 'duration-200',
+    slow: 'duration-300',
+    slower: 'duration-500',
+  },
+  easing: {
+    easeIn: 'ease-in',
+    easeOut: 'ease-out',
+    easeInOut: 'ease-in-out',
+    spring: 'ease-out', // Tailwind doesn't have spring, use ease-out as approximation
+  },
+  // Reduced motion variants - use with prefers-reduced-motion media query
+  reduced: {
+    duration: 'duration-0',
+    transition: 'transition-none',
+  },
+} as const;
+
 export const zIndex = {
   dropdown: 'z-10',
   sticky: 'z-20',
