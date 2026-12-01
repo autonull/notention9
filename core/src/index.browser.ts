@@ -479,6 +479,20 @@ export type {
 // Runtime exports for schema types that are also values (from their actual source files)
 export { MatchingService } from './matching/MatchingService.js';
 export { NetworkGate, PrivacyError } from './network/networkGate.js';
+export {
+    buildDisclosure,
+    createShareRequest,
+    envelopeFor,
+    requiredTransmitScope,
+} from './network/share.js';
+export type {
+    DisclosureField,
+    ShareAudience,
+    ShareDecision,
+    ShareDisclosure,
+    ShareEnvelopeKind,
+    ShareRequest,
+} from './network/share.js';
 
 // Validation - from utils/attributeValidation.js
 export {

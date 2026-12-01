@@ -15,6 +15,7 @@ export type CapabilityType =
     | 'browser:scrape'
     | 'browser:interact' // click, type, fill
     | 'network:fetch'
+    | 'network:transmit'
     | 'filesystem:read'
     | 'filesystem:write'
     | 'system:exec';

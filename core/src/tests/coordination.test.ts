@@ -71,7 +71,23 @@ describe('Phase 2.3: Multi-Instance Coordination', () => {
 
         // 2. Mock NetworkGate
         vi.doMock('../networkGate.js', () => ({
-            NetworkGate: class { canTransmit() { return Promise.resolve(true); } },
+            NetworkGate: class {
+                decideShare() {
+                    return {
+                        allowed: true,
+                        reason: 'mock gate',
+                        requiresConfirmation: false,
+                        disclosure: {
+                            audience: 'public',
+                            envelope: 'public',
+                            body: null,
+                            fields: [],
+                            omitted: [],
+                            contentHash: 'mock',
+                        },
+                    };
+                }
+            },
             PrivacyError: class extends Error { }
         }));
 
@@ -109,7 +125,8 @@ describe('Phase 2.3: Multi-Instance Coordination', () => {
 
     it('Scenario 2: Secret-Secret Match', async () => {
         const aliceNote = roleNote('alice_spy', 'spy');
-        await publishNoteToNostr(aliceNote, DUMMY_PRIVKEY, ['wss://dummy'], undefined, 'private');
+        aliceNote.properties.push({key: 'permission', operator: 'grant', values: ['network:transmit', 'nostr:*']});
+        await publishNoteToNostr(aliceNote, DUMMY_PRIVKEY, ['wss://dummy'], async () => true, 'private');
 
         const bobEngine = new MatchEngine([]);
         const bobDiscovery = new NetworkDiscoveryService(bobEngine, []);
@@ -123,7 +140,8 @@ describe('Phase 2.3: Multi-Instance Coordination', () => {
 
     it('Scenario 3: Eve cannot find Secret note', async () => {
         const aliceNote = roleNote('alice_secret', 'spy');
-        await publishNoteToNostr(aliceNote, DUMMY_PRIVKEY, ['wss://dummy'], undefined, 'private');
+        aliceNote.properties.push({key: 'permission', operator: 'grant', values: ['network:transmit', 'nostr:*']});
+        await publishNoteToNostr(aliceNote, DUMMY_PRIVKEY, ['wss://dummy'], async () => true, 'private');
 
         const eveEngine = new MatchEngine([]);
         const eveDiscovery = new NetworkDiscoveryService(eveEngine, []);

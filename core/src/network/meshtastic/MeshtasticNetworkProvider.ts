@@ -4,6 +4,8 @@ import { ScoredMatch } from '../../matching/bidirectional.js';
 import { encode, decode } from 'cbor-x';
 import { BaseNetworkProvider, type NetworkProviderConfig, type DiscoveryOptions } from '../BaseNetworkProvider.js';
 import { WebSerialTransport, WebBluetoothTransport, MeshBridgeTransport } from '../transports/index.js';
+import { NetworkGate, PrivacyError } from '../networkGate.js';
+import { createShareRequest, type ShareAudience } from '../share.js';
 
 export interface MeshtasticConfig extends NetworkProviderConfig {
     connectionType?: 'webserial' | 'http' | 'server-proxy';
@@ -20,6 +22,7 @@ export class MeshtasticNetworkProvider extends BaseNetworkProvider implements Ne
     private _transport: NetworkTransport | null = null;
     override config: MeshtasticConfig = {};
     private seenNotes = new Map<string, Note>();
+    private networkGate = new NetworkGate();
 
     constructor(config: MeshtasticConfig = {}) {
         super();
@@ -88,12 +91,24 @@ export class MeshtasticNetworkProvider extends BaseNetworkProvider implements Ne
         // Meshtastic uses transport-based push, no explicit unsubscription needed
     }
 
-    async sendNote(note: Note, ontology?: OntologyNode[]): Promise<string | undefined> {
+    async sendNote(note: Note, ontology?: OntologyNode[], audience: ShareAudience = note.privacy === 'public' ? 'public' : 'recipient'): Promise<string | undefined> {
         if (!this.enabled) return undefined;
 
+        const request = createShareRequest(note, {audience, transport: 'meshtastic'});
+        const decision = this.networkGate.decideShare(note, request);
+        if (!decision.allowed) {
+            throw new PrivacyError(decision.reason);
+        }
+
         try {
-            const compactData = this.serializeNote(note);
+            const compactData = this.serializeNote(note, audience === 'public');
             this.logger.info(`Sending compact note to Meshtastic mesh (${compactData.byteLength} bytes)`);
+
+            if (compactData.byteLength > 230) {
+                throw new PrivacyError(
+                    `Meshtastic share is ${compactData.byteLength} bytes; the mesh limit is 230. Reduce the disclosure.`
+                );
+            }
 
             if (this._transport) {
                 await this._transport.send(compactData);
@@ -116,13 +131,15 @@ export class MeshtasticNetworkProvider extends BaseNetworkProvider implements Ne
         );
     }
 
-    serializeNote(note: Note): Uint8Array {
+    serializeNote(note: Note, includeBody = true): Uint8Array {
         const maxProperties = 5;
         const maxContentLength = 100;
 
-        const content = note.content.length > maxContentLength
-            ? note.content.slice(0, maxContentLength - 3) + '...'
-            : note.content;
+        const content = !includeBody
+            ? ''
+            : note.content.length > maxContentLength
+                ? note.content.slice(0, maxContentLength - 3) + '...'
+                : note.content;
 
         const compact = {
             type: 'note',
@@ -134,20 +151,10 @@ export class MeshtasticNetworkProvider extends BaseNetworkProvider implements Ne
         };
 
         try {
-            const encoded = encode(compact);
-            if (encoded.byteLength > 230) {
-                const minimal = {
-                    type: 'note',
-                    i: compact.i,
-                    c: content.slice(0, 50) + '...',
-                    t: compact.t
-                };
-                return encode(minimal);
-            }
-            return encoded;
+            return encode(compact);
         } catch (e) {
             this.logger.error("Failed to serialize note", e as Error);
-            return encode({ type: 'note', i: compact.i, c: 'Error serializing note', t: compact.t });
+            throw e;
         }
     }
 

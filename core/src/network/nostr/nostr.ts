@@ -1,6 +1,7 @@
 import { SimplePool, finalizeEvent, Filter } from 'nostr-tools';
 import type { NostrEvent, Note, Property, PrivacyLevel } from '../../types/index.js';
 import { NetworkGate, PrivacyError } from '../networkGate.js';
+import { createShareRequest, type ShareAudience } from '../share.js';
 import { getPrivacyTags } from './privacy.js';
 import { hexToBytes } from '../../utils/encoding.js';
 import { Logger } from '../../utils/logging.js';
@@ -19,6 +20,16 @@ export const KIND_DELETION = 5;
 export interface PublishOptions {
   /** Mask emails, phones, and SSNs in the event body before signing. */
   redactPII?: boolean;
+  /** Explicit audience. Defaults to the privacy mode; non-public requires a transmit grant. */
+  audience?: ShareAudience;
+  /** Recipient pubkey for a recipient share. */
+  recipient?: string;
+  /** Property keys selected for the share; defaults to all. */
+  fields?: string[];
+  /** Human-readable reason for the share. */
+  purpose?: string;
+  /** ISO timestamp after which relays must treat the share as expired. */
+  expiresAt?: string;
 }
 
 interface NIP07Window extends Window {
@@ -144,18 +155,33 @@ export async function publishNoteToNostr(
   signer?: NostrSigner,
   options: PublishOptions = {}
 ): Promise<string> {
-  const canPublish = await networkGate.canTransmit(
-    note,
-    'Nostr network',
-    promptUserCallback
-  );
+  const audience: ShareAudience = options.audience ?? (privacyMode === 'public' ? 'public' : 'recipient');
+  const request = createShareRequest(note, {
+    audience,
+    transport: 'nostr',
+    purpose: options.purpose ?? 'Publish note to Nostr',
+    fields: options.fields,
+    recipient: options.recipient,
+    expiresAt: options.expiresAt,
+  });
+  const decision = networkGate.decideShare(note, request);
 
-  if (!canPublish) {
-    throw new PrivacyError('Publication cancelled - note is private');
+  if (!decision.allowed) {
+    throw new PrivacyError(decision.reason);
+  }
+
+  if (decision.requiresConfirmation) {
+    const confirmed = promptUserCallback
+      ? await promptUserCallback(`Share "${note.title}" (${decision.disclosure.envelope}) with ${audience}?`)
+      : false;
+
+    if (!confirmed) {
+      throw new PrivacyError('Publication cancelled - share not confirmed');
+    }
   }
 
   const activeSigner = signer ?? DefaultSignerFactory.getSigner(privkeyHex);
-  const signedEvent = await prepareAndSignEvent(note, activeSigner, privacyMode, options);
+  const signedEvent = await prepareAndSignEvent(note, activeSigner, privacyMode, {...options, audience});
 
   await publishEventToRelays(signedEvent, relays);
 
@@ -298,10 +324,11 @@ async function prepareAndSignEvent(
 }
 
 async function prepareEventPayload(note: Note, privacyMode: PrivacyLevel, options: PublishOptions = {}) {
-    // Calculate privacy tags
-    const propertyTags = await getPrivacyTags(note.properties, privacyMode);
+    const audience: ShareAudience = options.audience ?? (privacyMode === 'public' ? 'public' : 'recipient');
+    const publicShare = audience === 'public';
+    const propertyTags = await getPrivacyTags(note.properties, publicShare ? 'public' : 'private');
 
-    const propertyIndexTags = privacyMode === 'private'
+    const propertyIndexTags = !publicShare
         ? []
         : note.properties.flatMap(p => {
              const keyTags = [['t', `prop:${p.key}`]];
@@ -328,7 +355,11 @@ async function prepareEventPayload(note: Note, privacyMode: PrivacyLevel, option
 
     const created_at = Math.floor(Date.now() / 1000);
     const kind = note.properties.length > 0 ? KIND_SEMANTIC_NOTE : KIND_TEXT_NOTE;
-    const content = options.redactPII ? redactPIIForTransport(note.content) : note.content;
+    // A sealed recipient share must never put the body in a signed event. Sealing
+    // (A3) replaces this empty body with a ciphertext; discovery keeps metadata only.
+    const content = publicShare
+        ? (options.redactPII ? redactPIIForTransport(note.content) : note.content)
+        : '';
 
     return { tags: uniqueTags, kind, created_at, content };
 }

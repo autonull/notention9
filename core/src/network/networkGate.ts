@@ -1,9 +1,14 @@
 import type { Note } from '../types/index.js';
 import { CapabilityManager } from '../security/CapabilityManager.js';
-import { logWarn } from '../utils/logging.js';
+import {
+    buildDisclosure,
+    requiredTransmitScope,
+    type ShareDecision,
+    type ShareRequest,
+} from './share.js';
 
 /**
- * Privacy error thrown when attempting to transmit private notes without user consent
+ * Privacy error thrown when a share is denied by the share policy.
  */
 export class PrivacyError extends Error {
     constructor(message: string) {
@@ -13,87 +18,49 @@ export class PrivacyError extends Error {
 }
 
 /**
- * NetworkGate enforces privacy-by-default for note transmission.
- * Prevents accidental leaking of private notes to external networks.
+ * NetworkGate decides whether a note may leave the device for an explicit audience.
+ * It never changes note privacy; promotion to public is a separate operation.
  */
 export class NetworkGate {
     private capabilityManager = new CapabilityManager();
 
-    /**
-     * Check if note can be transmitted over network
-     * @param note - Note to check
-     * @param destination - Destination description (e.g., 'Nostr network', 'API endpoint')
-     * @param promptUser - Optional callback to prompt user for confirmation
-     * @returns Promise<boolean> - true if transmission allowed, false otherwise
-     * @throws {PrivacyError} if note is private and no promptUser callback provided
-     */
-    async canTransmit(
-        note: Note,
-        destination: string,
-        promptUser?: (message: string) => Promise<boolean>
-    ): Promise<boolean> {
-        // Public notes can always be transmitted
-        if (note.privacy === 'public') {
-            return true;
+    decideShare(note: Note, request: ShareRequest): ShareDecision {
+        const disclosure = buildDisclosure(note, request);
+
+        if (request.audience === 'public') {
+            return {
+                allowed: true,
+                reason: 'Explicit public audience',
+                disclosure,
+                requiresConfirmation: note.privacy !== 'public',
+            };
         }
 
-        // Check if note has explicit 'network:transmit' capability
-        // This allows granular overrides without making the whole note public
-        const perms = this.capabilityManager.extractPermissions(note.properties);
-        if (this.capabilityManager.checkPermission('network:fetch', destination, perms)) {
-             return true;
+        if (request.audience !== 'recipient' && request.audience !== 'network') {
+            return {
+                allowed: false,
+                reason: `Unknown audience: ${String(request.audience)}`,
+                disclosure,
+                requiresConfirmation: false,
+            };
         }
 
-        // Private note without user prompt callback - deny
-        if (!promptUser) {
-            throw new PrivacyError(
-                `Cannot transmit ${note.privacy} note ${note.id} to ${destination}. Note is not public.`
-            );
-        }
+        const scope = requiredTransmitScope(request);
+        const permissions = this.capabilityManager.extractPermissions(note.properties);
+        const granted = this.capabilityManager.checkPermission('network:transmit', scope, permissions);
 
-        // Ask user for confirmation
-        const message = `"${note.title}" is currently ${note.privacy}. Make it public to share with ${destination}?`;
-        const confirmed = await promptUser(message);
-
-        if (!confirmed) {
-            return false;
-        }
-
-        // User confirmed - mark as public
-        // Note: This mutates the note. Caller should persist this change.
-        note.privacy = 'public';
-        return true;
-    }
-
-    /**
-     * Batch check for multiple notes
-     * @param notes - Notes to check
-     * @param destination - Destination description
-     * @param promptUser - Optional callback to prompt user for confirmation
-     * @returns Promise<Note[]> - Array of notes that can be transmitted
-     */
-    async filterTransmittable(
-        notes: Note[],
-        destination: string,
-        promptUser?: (message: string) => Promise<boolean>
-    ): Promise<Note[]> {
-        const transmittable: Note[] = [];
-
-        for (const note of notes) {
-            try {
-                const canTransmit = await this.canTransmit(note, destination, promptUser);
-                if (canTransmit) {
-                    transmittable.push(note);
-                }
-            } catch (error) {
-                if (error instanceof PrivacyError) {
-                    logWarn(`Blocked private note: ${note.id}`);
-                    continue;
-                }
-                throw error;
+        return granted
+            ? {
+                allowed: true,
+                reason: `network:transmit grant covers ${scope}`,
+                disclosure,
+                requiresConfirmation: true,
             }
-        }
-
-        return transmittable;
+            : {
+                allowed: false,
+                reason: `No network:transmit grant covers ${scope}`,
+                disclosure,
+                requiresConfirmation: false,
+            };
     }
 }

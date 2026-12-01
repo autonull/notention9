@@ -1,0 +1,29 @@
+# Baseline — 2026-12-01 (TODO40.plan P0.1)
+
+Recorded before the A1/A2 changes. Results are copied from the command output, not
+inferred.
+
+## Commands
+
+| Command | Result | Detail |
+|---|---|---|
+| `pnpm verify` | FAIL | Stopped in `L0+L1: Unit tests` at `@notention/optimize`. 2 pre-existing failures in `optimize/src/uisg/uisg.test.ts`: `seeded regressions > detects every seeded regression` and `covers integrity, traceability, flow-state, and a11y families` (`flow-state` missing). 23 files / 7 suites passed; 238 tests passed, 2 failed, 4 skipped. |
+| `pnpm uisg check --compile` | PASS | findings 0, sync warnings 0, seeded regressions 5/5, round-trip PASS, schemas valid, compile OK, `CHECK OK`. |
+| `pnpm check:ui` | NOT RUN | `pnpm verify` stopped before L2; no Playwright journey result is claimed. |
+
+## Environment caveat
+
+`pnpm verify` and `pnpm uisg check --compile` ran on the default workspace with the
+current `node_modules`. No clean-profile run was performed. The two optimize failures are
+baseline failures, not caused by TODO40 work.
+
+## After M0 + A1/A2 (same day)
+
+| Command | Result |
+|---|---|
+| `pnpm --filter @notention/core exec vitest run src/tests/privacy src/network/nostr/publish.test.ts src/tests/coordination.test.ts src/tests/nostr_enhanced.test.ts` | PASS — 4 files, 18 tests |
+| `pnpm --filter @notention/ui exec vitest run src/tests/utils/networkGate.test.ts` | PASS — 1 file, 5 tests |
+| `pnpm --filter @notention/ui typecheck` | PASS |
+
+The new privacy suites fail on the pre-A1 API (`canTransmit`, implicit promotion) and pass
+after A1/A2. The `optimize` baseline failures are still open.

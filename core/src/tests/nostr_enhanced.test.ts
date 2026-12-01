@@ -29,7 +29,21 @@ vi.mock('../network/nostr/nostr.js', async (importOriginal) => {
 vi.mock('../networkGate.js', () => {
     return {
         NetworkGate: class {
-            canTransmit() { return Promise.resolve(true); }
+            decideShare() {
+                return {
+                    allowed: true,
+                    reason: 'mock gate',
+                    requiresConfirmation: false,
+                    disclosure: {
+                        audience: 'public',
+                        envelope: 'public',
+                        body: null,
+                        fields: [],
+                        omitted: [],
+                        contentHash: 'mock',
+                    },
+                };
+            }
         },
         PrivacyError: class extends Error { }
     };

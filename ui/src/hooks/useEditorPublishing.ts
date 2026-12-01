@@ -1,8 +1,8 @@
 import {useCallback, useState} from 'react';
-import type {Note} from '@notention/core';
+import type {Note, ShareDisclosure} from '@notention/core';
+import {buildDisclosure, createShareRequest, emitActionTrace, isNotentionError} from '@notention/core';
 import {usePublish} from './usePublish';
 import {useToast} from './useToast';
-import {emitActionTrace, isNotentionError} from '@notention/core';
 import {usePendingConfirmations} from './usePendingConfirmations';
 
 interface UseEditorPublishingProps {
@@ -11,6 +11,13 @@ interface UseEditorPublishingProps {
     onSave: (note: Note) => void;
     validationErrors: string[];
     actionLabel: string;
+}
+
+interface PrivacyConfirmationState {
+    isOpen: boolean;
+    disclosure: ShareDisclosure;
+    onClose: () => void;
+    onConfirm: () => void;
 }
 
 export function useEditorPublishing({
@@ -24,17 +31,13 @@ export function useEditorPublishing({
     const {addToast} = useToast();
     const {addPendingConfirmation, removePendingConfirmation} = usePendingConfirmations();
     const [publishError, setPublishError] = useState<string | null>(null);
+    const [privacyConfirmation, setPrivacyConfirmation] = useState<PrivacyConfirmationState | null>(null);
 
-    const [privacyConfirmation, setPrivacyConfirmation] = useState<{
-        isOpen: boolean;
-        onClose: () => void;
-        onConfirm: () => void;
-    } | null>(null);
-
-    const promptUser = useCallback(() => {
+    const reviewShare = useCallback((disclosure: ShareDisclosure) => {
         return new Promise<boolean>((resolve) => {
             setPrivacyConfirmation({
                 isOpen: true,
+                disclosure,
                 onClose: () => {
                     resolve(false);
                     setPrivacyConfirmation(null);
@@ -48,15 +51,11 @@ export function useEditorPublishing({
     }, []);
 
     const handlePrivacyConfirm = useCallback(() => {
-        if (privacyConfirmation) {
-            privacyConfirmation.onConfirm();
-        }
+        privacyConfirmation?.onConfirm();
     }, [privacyConfirmation]);
 
     const handlePrivacyCancel = useCallback(() => {
-        if (privacyConfirmation) {
-            privacyConfirmation.onClose();
-        }
+        privacyConfirmation?.onClose();
     }, [privacyConfirmation]);
 
     const handlePublish = useCallback(async () => {
@@ -69,58 +68,55 @@ export function useEditorPublishing({
             return;
         }
 
-        // Emit action trace immediately when publish is attempted (gate triggered)
-        console.log('[useEditorPublishing] Emitting action trace: requires_confirmation (gate triggered)');
+        const request = createShareRequest(dirtyNote, {
+            audience: 'public',
+            transport: 'nostr',
+            purpose: `Publish to the Nostr network`,
+        });
+        const disclosure = buildDisclosure(dirtyNote, request);
+
         emitActionTrace({
             source: 'ui',
             intent: 'note.publish',
-            confirmations: [{ action: 'publish', outcome: 'requested' }],
+            confirmations: [{action: 'publish', outcome: 'requested'}],
             outcome: 'requires_confirmation',
         });
 
-        // Add pending confirmation for the publish action
         addPendingConfirmation({
             action: 'publish',
-            consequence: `Note will become ${dirtyNote.privacy === 'public' ? 'public' : 'public (was private)'}`,
+            consequence: disclosure.envelope === 'public'
+                ? 'The note body and selected properties will be public'
+                : 'The note body will not be sent in plaintext',
         });
 
-        const confirmed = await promptUser();
-        
-        // Remove pending confirmation after user responds
+        const confirmed = await reviewShare(disclosure);
         removePendingConfirmation('publish');
 
         if (!confirmed) {
-            console.log('[useEditorPublishing] Emitting action trace: cancelled');
             emitActionTrace({
                 source: 'ui',
                 intent: 'note.publish',
-                confirmations: [{ action: 'publish', outcome: 'cancelled' }],
+                confirmations: [{action: 'publish', outcome: 'cancelled'}],
                 outcome: 'requires_confirmation',
             });
             return;
         }
 
-        console.log('[useEditorPublishing] Emitting action trace: granted');
         emitActionTrace({
             source: 'ui',
             intent: 'note.publish',
-            confirmations: [{ action: 'publish', outcome: 'granted' }],
+            confirmations: [{action: 'publish', outcome: 'granted'}],
             outcome: 'requires_confirmation',
         });
 
-        // The disclosure preview is the consent step: publishing transmits the note,
-        // so a private note becomes public before it leaves the device.
-        const publishableNote: Note = dirtyNote.privacy === 'public'
-            ? dirtyNote
-            : {...dirtyNote, privacy: 'public'};
-
         try {
-            const eventId = await publishNote(publishableNote, async () => true);
+            const eventId = await publishNote(dirtyNote, 'public');
             const now = new Date().toISOString();
-            const updatedNote = {
-                ...publishableNote,
-                nostrEventId: eventId ?? publishableNote.id,
+            const updatedNote: Note = {
+                ...dirtyNote,
+                nostrEventId: eventId ?? dirtyNote.id,
                 publishedAt: now,
+                ...(dirtyNote.privacy !== 'public' ? {privacy: 'public' as const} : {}),
             };
             setDirtyNote(updatedNote);
             onSave(updatedNote);
@@ -129,19 +125,19 @@ export function useEditorPublishing({
             emitActionTrace({
                 source: 'ui',
                 intent: 'note.publish',
-                confirmations: [{ action: 'publish', outcome: 'granted' }],
-                stateChanges: [{ path: 'privacy', from: dirtyNote.privacy, to: 'public' }],
+                confirmations: [{action: 'publish', outcome: 'granted'}],
+                stateChanges: dirtyNote.privacy !== 'public'
+                    ? [{path: 'privacy', from: dirtyNote.privacy, to: 'public'}]
+                    : undefined,
                 outcome: 'ok',
             });
         } catch (e) {
-            // If user cancelled privacy modal, it throws 'Publishing cancelled' or similar.
-            // We might want to swallow that error or show it as info.
             const msg = e instanceof Error ? e.message : String(e);
             if (msg.includes('cancelled')) {
                 emitActionTrace({
                     source: 'ui',
                     intent: 'note.publish',
-                    confirmations: [{ action: 'publish', outcome: 'cancelled' }],
+                    confirmations: [{action: 'publish', outcome: 'cancelled'}],
                     outcome: 'requires_confirmation',
                 });
                 return;
@@ -149,10 +145,7 @@ export function useEditorPublishing({
             const fix = isNotentionError(e) ? e.getFix() : undefined;
             const detail = fix ? `${msg} — ${fix.description}` : msg;
             setPublishError(detail);
-            addToast(
-                'Failed to publish: ' + detail,
-                'error'
-            );
+            addToast('Failed to publish: ' + detail, 'error');
 
             emitActionTrace({
                 source: 'ui',
@@ -165,7 +158,7 @@ export function useEditorPublishing({
         validationErrors,
         actionLabel,
         publishNote,
-        promptUser,
+        reviewShare,
         setDirtyNote,
         onSave,
         addToast,

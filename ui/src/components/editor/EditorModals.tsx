@@ -6,8 +6,8 @@ import React from 'react';
 import {SaveTemplateModal} from './SaveTemplateModal';
 import {MapPickerModal} from '../map/MapPickerModal';
 import {TimePickerModal} from '../ui/Primitives';
-import {PrivacyConfirmModal} from '../modals/PrivacyConfirmModal';
-import type {Note} from '@notention/core';
+import {ShareReviewModal} from '../modals/ShareReviewModal';
+import type {Note, ShareDisclosure} from '@notention/core';
 
 interface EditorModalsProps {
     isSaveTemplateModalOpen: boolean;
@@ -22,6 +22,7 @@ interface EditorModalsProps {
     pickingTimeKey: string;
     privacyConfirmation: {
         isOpen: boolean;
+        disclosure: ShareDisclosure;
         onClose: () => void;
         onConfirm: () => void;
     } | null;
@@ -65,13 +66,13 @@ export function EditorModals({
                 title={`Pick Time for ${pickingTimeKey}`}
             />
             {privacyConfirmation && (
-                <PrivacyConfirmModal
+                <ShareReviewModal
                     isOpen={privacyConfirmation.isOpen}
                     onClose={onPrivacyCancel}
                     onConfirm={onPrivacyConfirm}
                     noteTitle={dirtyNote.title}
                     destination="the Nostr network"
-                    note={dirtyNote}
+                    disclosure={privacyConfirmation.disclosure}
                 />
             )}
         </>

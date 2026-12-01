@@ -1,5 +1,6 @@
 import { Note, PrivacyLevel, OntologyNode } from '../types/index.js';
 import { ScoredMatch } from '../matching/bidirectional.js';
+import type { ShareAudience } from './share.js';
 
 export interface NetworkStatus {
     connected: boolean;
@@ -34,10 +35,11 @@ export interface NetworkProvider {
     getStatus(): NetworkStatus;
 
     /**
-     * Send a note over this network
+     * Send a note over this network as an explicit audience.
+     * Non-public audiences never send the body in plaintext.
      * @returns the network event id, when the network assigns one
      */
-    sendNote(note: Note, ontology?: OntologyNode[]): Promise<string | undefined>;
+    sendNote(note: Note, ontology?: OntologyNode[], audience?: ShareAudience): Promise<string | undefined>;
 
     /**
      * Discover potential matches for a note on this network

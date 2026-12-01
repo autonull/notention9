@@ -1,100 +1,78 @@
-import {describe, expect, it, vi} from 'vitest';
-import {createNote, NetworkGate, PrivacyError} from '@notention/core';
+import {describe, expect, it} from 'vitest';
+import {createNote, createShareRequest, NetworkGate} from '@notention/core';
+
+const grant = (scope: string) => ({
+    key: 'permission',
+    operator: 'grant',
+    values: ['network:transmit', scope],
+});
 
 describe('NetworkGate', () => {
-    const networkGate = new NetworkGate();
+    const gate = new NetworkGate();
 
-    describe('canTransmit', () => {
-        it('allows transmission of public notes without prompt', async () => {
-            const note = createNote({
-                title: 'Public Note',
-                privacy: 'public'
-            });
-
-            const canTransmit = await networkGate.canTransmit(note, 'test destination');
-            expect(canTransmit).toBe(true);
+    it('does not let network:fetch authorize a private share', () => {
+        const note = createNote({
+            title: 'Private Note',
+            privacy: 'private',
+            properties: [{key: 'permission', operator: 'grant', values: ['network:fetch', '*']}],
         });
+        const request = createShareRequest(note, {audience: 'recipient', transport: 'nostr', recipient: 'alice'});
 
-        it('throws PrivacyError for private notes without promptUser callback', async () => {
-            const note = createNote({
-                title: 'Private Note',
-                privacy: 'private'
-            });
+        const decision = gate.decideShare(note, request);
 
-            await expect(
-                networkGate.canTransmit(note, 'test destination')
-            ).rejects.toThrow(PrivacyError);
-        });
-
-        it('returns false when user declines to make note public', async () => {
-            const note = createNote({
-                title: 'Private Note',
-                privacy: 'private'
-            });
-
-            const promptUser = vi.fn().mockResolvedValue(false);
-            const canTransmit = await networkGate.canTransmit(note, 'test destination', promptUser);
-
-            expect(canTransmit).toBe(false);
-            expect(promptUser).toHaveBeenCalledWith(
-                expect.stringContaining('Private Note')
-            );
-            expect(note.privacy).toBe('private'); // Should not mutate if user declined
-        });
-
-        it('returns true and makes note public when user confirms', async () => {
-            const note = createNote({
-                title: 'Private Note',
-                privacy: 'private'
-            });
-
-            const promptUser = vi.fn().mockResolvedValue(true);
-            const canTransmit = await networkGate.canTransmit(note, 'Nostr network', promptUser);
-
-            expect(canTransmit).toBe(true);
-            expect(promptUser).toHaveBeenCalledWith(
-                expect.stringContaining('Private Note')
-            );
-            expect(promptUser).toHaveBeenCalledWith(
-                expect.stringContaining('Nostr network')
-            );
-            expect(note.privacy).toBe('public'); // Should mutate to public
-        });
+        expect(decision.allowed).toBe(false);
+        expect(decision.reason).toContain('network:transmit');
     });
 
-    describe('filterTransmittable', () => {
-        it('filters out private notes without prompt', async () => {
-            const notes = [
-                createNote({title: 'Public 1', privacy: 'public'}),
-                createNote({title: 'Private 1', privacy: 'private'}),
-                createNote({title: 'Public 2', privacy: 'public'}),
-                createNote({title: 'Private 2', privacy: 'private'}),
-            ];
-
-            const transmittable = await networkGate.filterTransmittable(notes, 'test');
-
-            expect(transmittable).toHaveLength(2);
-            expect(transmittable[0].title).toBe('Public 1');
-            expect(transmittable[1].title).toBe('Public 2');
+    it('lets network:transmit authorize only the matching recipient scope', () => {
+        const note = createNote({
+            title: 'Private Note',
+            privacy: 'private',
+            properties: [grant('nostr:alice')],
         });
+        const alice = createShareRequest(note, {audience: 'recipient', transport: 'nostr', recipient: 'alice'});
+        const bob = createShareRequest(note, {audience: 'recipient', transport: 'nostr', recipient: 'bob'});
 
-        it('prompts user for each private note', async () => {
-            const notes = [
-                createNote({title: 'Public 1', privacy: 'public'}),
-                createNote({title: 'Private 1', privacy: 'private'}),
-                createNote({title: 'Private 2', privacy: 'private'}),
-            ];
+        expect(gate.decideShare(note, alice).allowed).toBe(true);
+        expect(gate.decideShare(note, bob).allowed).toBe(false);
+    });
 
-            const promptUser = vi.fn()
-                .mockResolvedValueOnce(true)  // First private note - user confirms
-                .mockResolvedValueOnce(false); // Second private note - user declines
+    it('leaves note privacy unchanged when a share is denied', () => {
+        const note = createNote({title: 'Private Note', privacy: 'private'});
+        const request = createShareRequest(note, {audience: 'network', transport: 'nostr'});
 
-            const transmittable = await networkGate.filterTransmittable(notes, 'test', promptUser);
+        const decision = gate.decideShare(note, request);
 
-            expect(transmittable).toHaveLength(2); // Public 1 + Private 1 (confirmed)
-            expect(promptUser).toHaveBeenCalledTimes(2);
-            expect(notes[1].privacy).toBe('public'); // Private 1 should be made public
-            expect(notes[2].privacy).toBe('private'); // Private 2 should stay private
+        expect(decision.allowed).toBe(false);
+        expect(note.privacy).toBe('private');
+    });
+
+    it('requires an explicit public audience instead of promoting a private note', () => {
+        const note = createNote({title: 'Private Note', privacy: 'private'});
+        const request = createShareRequest(note, {audience: 'public', transport: 'nostr'});
+
+        const decision = gate.decideShare(note, request);
+
+        expect(decision.allowed).toBe(true);
+        expect(decision.requiresConfirmation).toBe(true);
+        expect(decision.disclosure.envelope).toBe('public');
+        expect(note.privacy).toBe('private');
+    });
+
+    it('keeps the body and values out of a sealed disclosure preview', () => {
+        const note = createNote({
+            title: 'Private Note',
+            content: 'secret body',
+            privacy: 'private',
+            properties: [{key: 'budget', operator: 'is', values: ['500']}, grant('nostr:alice')],
         });
+        const request = createShareRequest(note, {audience: 'recipient', transport: 'nostr', recipient: 'alice'});
+
+        const decision = gate.decideShare(note, request);
+
+        expect(decision.disclosure.body).toBeNull();
+        expect(decision.disclosure.fields.every(field => field.values.length === 0)).toBe(true);
+        expect(JSON.stringify(decision.disclosure)).not.toContain('secret body');
+        expect(JSON.stringify(decision.disclosure)).not.toContain('500');
     });
 });

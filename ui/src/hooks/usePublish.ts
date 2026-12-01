@@ -1,7 +1,7 @@
 import {useCallback, useState} from 'react';
 import {finalizeEvent} from 'nostr-tools';
 import {useSettings} from './useSettingsContext.js';
-import type {Note} from '@notention/core';
+import type {Note, ShareAudience} from '@notention/core';
 import {DEFAULT_RELAYS, NetworkError, ValidationError, hexToBytes, pool, publishNoteToNostr, networkRegistry} from '@notention/core';
 import {getTextFromHtml} from '../utils/html.js';
 import {createScopedLogger} from './logging.js';
@@ -14,7 +14,7 @@ export function usePublish() {
 
     const relays = settings.nostr?.relays || DEFAULT_RELAYS;
 
-    const publishNote = useCallback(async (note: Note, _promptUser?: (message: string) => Promise<boolean>) => {
+    const publishNote = useCallback(async (note: Note, audience: ShareAudience = note.privacy === 'public' ? 'public' : 'recipient') => {
         setIsPublishing(true);
 
         try {
@@ -27,7 +27,7 @@ export function usePublish() {
             };
 
             const providers = networkRegistry.getActiveProviders();
-            const publishTasks = providers.map(p => p.sendNote(noteToPublish, settings.ontology));
+            const publishTasks = providers.map(p => p.sendNote(noteToPublish, settings.ontology, audience));
 
             if (publishTasks.length === 0) {
                 throw new NetworkError('No active network providers for publishing.').withFix({

@@ -12,6 +12,7 @@ export type ActionKind =
     | 'browser:scrape'
     | 'browser:interact'
     | 'network:fetch'
+    | 'network:transmit'
     | 'filesystem:read'
     | 'filesystem:write'
     | 'system:exec';

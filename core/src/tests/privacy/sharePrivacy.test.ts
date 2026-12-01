@@ -1,0 +1,83 @@
+import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
+import {createNote} from '../../notes/notes.js';
+import {PrivacyError} from '../../network/networkGate.js';
+import {MeshtasticNetworkProvider} from '../../network/meshtastic/MeshtasticNetworkProvider.js';
+import {pool, publishNoteToNostr} from '../../network/nostr/nostr.js';
+import type {NetworkTransport} from '../../network/types.js';
+
+function createSigner() {
+    const payloads: Array<{kind: number; tags: string[][]; content: string; created_at: number}> = [];
+    return {
+        payloads,
+        signer: {
+            signEvent: async (event: typeof payloads[number]) => {
+                payloads.push(event);
+                return {...event, id: `event-${payloads.length}`, pubkey: 'pubkey-hex', sig: 'sig'};
+            },
+        },
+    };
+}
+
+describe('share privacy', () => {
+    beforeEach(() => {
+        vi.spyOn(pool, 'publish').mockReturnValue([Promise.resolve('ok')]);
+    });
+
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
+    it('never puts a private body in a signed Nostr event', async () => {
+        const {payloads, signer} = createSigner();
+        const note = createNote({
+            title: 'Private need',
+            content: 'secret budget is 500',
+            privacy: 'private',
+            properties: [{key: 'permission', operator: 'grant', values: ['network:transmit', 'nostr:alice']}],
+        });
+
+        await publishNoteToNostr(note, 'priv', undefined, async () => true, 'private', signer, {
+            audience: 'recipient',
+            recipient: 'alice',
+        });
+
+        expect(payloads[0].content).toBe('');
+        expect(JSON.stringify(payloads[0])).not.toContain('secret budget');
+        expect(note.privacy).toBe('private');
+    });
+
+    it('keeps a public share body by explicit audience', async () => {
+        const {payloads, signer} = createSigner();
+        const note = createNote({content: 'public need', privacy: 'public'});
+
+        await publishNoteToNostr(note, 'priv', undefined, undefined, 'public', signer, {audience: 'public'});
+
+        expect(payloads[0].content).toBe('public need');
+    });
+
+    it('blocks a private Meshtastic send without a transmit grant', async () => {
+        const send = vi.fn().mockResolvedValue(undefined);
+        const transport: NetworkTransport = {send, onData: vi.fn()};
+        const provider = new MeshtasticNetworkProvider({enabled: true, transport});
+        const note = createNote({content: 'secret body', privacy: 'private'});
+
+        await expect(provider.sendNote(note)).rejects.toBeInstanceOf(PrivacyError);
+        expect(send).not.toHaveBeenCalled();
+    });
+
+    it('sends no Meshtastic body for a non-public audience', async () => {
+        const send = vi.fn().mockResolvedValue(undefined);
+        const transport: NetworkTransport = {send, onData: vi.fn()};
+        const provider = new MeshtasticNetworkProvider({enabled: true, transport});
+        const note = createNote({
+            content: 'secret mesh body',
+            privacy: 'private',
+            properties: [{key: 'permission', operator: 'grant', values: ['network:transmit', 'meshtastic']}],
+        });
+
+        await provider.sendNote(note, undefined, 'network');
+
+        expect(send).toHaveBeenCalledTimes(1);
+        expect(Buffer.from(send.mock.calls[0][0]).toString('utf8')).not.toContain('secret mesh body');
+    });
+});

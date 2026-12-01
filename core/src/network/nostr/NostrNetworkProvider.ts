@@ -1,4 +1,5 @@
 import { NetworkProvider, NetworkStatus } from '../types.js';
+import type { ShareAudience } from '../share.js';
 import { Note, PrivacyLevel, OntologyNode, AppSettings, type NostrEvent } from '../../types/index.js';
 import { getPublicKey } from 'nostr-tools';
 import {
@@ -171,7 +172,7 @@ export class NostrNetworkProvider extends BaseNetworkProvider implements Network
         };
     }
 
-    async sendNote(note: Note, ontology?: OntologyNode[]): Promise<string | undefined> {
+    async sendNote(note: Note, ontology?: OntologyNode[], audience?: ShareAudience): Promise<string | undefined> {
         if (!this.config.privkey) {
             throw new Error('No Nostr private key configured. Add one in Settings → Nostr to publish.');
         }
@@ -189,7 +190,9 @@ export class NostrNetworkProvider extends BaseNetworkProvider implements Network
             propertyTags.forEach(tag => !enhancedNote.tags.includes(tag) && enhancedNote.tags.push(tag));
         }
 
-        return await publishNoteToNostr(enhancedNote, this.config.privkey, this.relays);
+        return await publishNoteToNostr(enhancedNote, this.config.privkey, this.relays, undefined, 'public', undefined, {
+            audience: audience ?? (enhancedNote.privacy === 'public' ? 'public' : 'recipient'),
+        });
     }
 
     async discoverMatches(note: Note, ontology: OntologyNode[], privacyMode: PrivacyLevel): Promise<ScoredMatch[]> {
