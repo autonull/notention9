@@ -56,6 +56,7 @@ full unification refactor.**
 | **A9** Privacy invariants | **Done** | `core/src/tests/privacy/privacyInvariants.test.ts` checks recipient and discovery shares for nostr and meshtastic: no body, title, or selected value; `decideShare` does not mutate. `pnpm test:privacy` adds `scripts/privacy-leak-check.ts`. |
 | **A4, A6–A10, C, D, E, F** | Not started | See section 14. |
 | **DEMO-1** | **Done (local)** | `ui/test/journeys/golden-path.spec.ts` "respond to a match" runs in Playwright: need → match → response → status `matched` and a `respond` timeline entry. |
+| **DEMO-2** | **Done (two profiles)** | `simulator/src/scenarios/SealedRemote.test.ts` runs two isolated simulator profiles against the existing relay. The raw event lacks the body sentinel; the recipient opens the sealed response. This uses agent profiles rather than BrowserManager contexts; the exit criteria hold. |
 | **B2-local** | **Done (local)** | `createResponseNote` + `respond` receipt + `matched` projection; response toast offers View response and Undo. Undo appends `withdraw`, restores the previous status, and keeps the note. |
 | **B2-remote** | **Done** | `useRespondToMatch` builds a recipient `ShareRequest`, reviews a sealed disclosure, publishes through `networkRegistry`, and records the receipt event id. `matchResponseShare` proves the body is NIP-44 sealed and the capability grant is omitted. Failure keeps the response draft; success offers View response. |
 | **B3** | **Done** | `core/src/tests/matching/matchSnapshots.test.ts` locks summary and breakdown for exact, fuzzy, range, conflict, and missing results. `MatchItem` shows the summary; the correction badge records `match_correction`. |
@@ -1449,24 +1450,22 @@ A release is ready for external users only when all of these are true:
 
 ## 14. Remaining work, in order
 
-Done: P0.1–P0.3, A1, A2, A3, A5, A9, B1, B7, B2-local, B2-remote, B3, B6-local, DEMO-1 (local), M0.
+Done: P0.1–P0.3, A1, A2, A3, A5, A9, B1, B7, B2-local, B2-remote, B3, B6-local, DEMO-1 (local), DEMO-2, M0.
 
-M1 and M2 are complete. DEMO-2 is next.
+M1–M3 are complete. C0–C5 is next.
 
 Do these in order.
 
-1. **DEMO-2** Use the existing Simulator `gig-economy`/`--generate` path with multiple
-   browser contexts and the existing relay. No new remote harness.
-2. **C0–C5** Reuse existing registries and the `item` template; generate the match card
+1. **C0–C5** Reuse existing registries and the `item` template; generate the match card
    with `uisg generate`; run DEMO-3 at parity, 0 axe, unpromoted.
-3. **D1–D5** Extend `uisg check` coverage, make missing surfaces/orphans fail, and
+2. **D1–D5** Extend `uisg check` coverage, make missing surfaces/orphans fail, and
    register `golden-path`; run DEMO-4.
-4. **C7, D6** Enforce one resolver order and document the runtime boundary.
-5. **A4, A6–A8** Add local encryption, agent binding/auth, MCP approval routing,
+3. **C7, D6** Enforce one resolver order and document the runtime boundary.
+4. **A4, A6–A8** Add local encryption, agent binding/auth, MCP approval routing,
    and plugin manifests before external release.
-6. **E1–E4** Run human sessions and require evidence for promotion.
-7. **C8, D7** Delete the duplicate UI and graph sources only after the evidence gate.
+5. **E1–E4** Run human sessions and require evidence for promotion.
+6. **C8, D7** Delete the duplicate UI and graph sources only after the evidence gate.
 
 **The order is deliberate:** a working demo first, then trust, then unification. The
-local loop, follow-through, sealed response, and privacy gate exist; prove the
-two-profile demo next, then unify.
+local loop, follow-through, sealed response, and privacy gate exist; generate one
+surface next, then unify.

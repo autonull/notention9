@@ -21,7 +21,7 @@ export const SIMULATION_CONFIG = {
   postSimulationDelay: 2000,
   eventMatchThreshold: 0.5,
   subscriptionLimit: 50,
-  kinds: [1, 35000] as const,
+  kinds: [1, 35000, 35002] as const,
 } as const;
 
 export const SCENARIO_DEFAULTS = {

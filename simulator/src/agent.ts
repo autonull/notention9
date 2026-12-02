@@ -6,9 +6,14 @@ import {
     OntologyNode,
     Note,
     Property,
+    buildDisclosure,
     convertEventToNote,
+    createNote,
+    createShareRequest,
+    formatPropertyTag,
     getPrivacyTags,
-    formatPropertyTag
+    openShare,
+    sealShare
 } from '@notention/core';
 import { finalizeEvent, generateSecretKey, getPublicKey } from 'nostr-tools';
 import { SIMULATION_CONFIG, AGENT_COLORS } from './constants.js';
@@ -23,6 +28,8 @@ export interface AgentProfile {
 }
 
 type PublishType = 'job' | 'offer' | 'chat';
+
+const SEALED_RESPONSE_KIND = 35002;
 
 interface PublishConfig {
     contentPrefix: string;
@@ -53,6 +60,12 @@ export class Agent {
     #runEventSink?: RunEventSink;
     #readyPromise: Promise<void>;
     #readyResolve!: () => void;
+    #lastMatch?: {pubkey: string; note: Note};
+    public readonly receivedSealed: Array<{
+        from: string;
+        body: string | null;
+        fields?: Array<{key: string; values: string[]}>;
+    }> = [];
 
     public get secretKey(): string {
         return this.#privkey;
@@ -60,6 +73,10 @@ export class Agent {
 
     public get ready(): Promise<void> {
         return this.#readyPromise;
+    }
+
+    public get lastMatch(): {pubkey: string; note: Note} | undefined {
+        return this.#lastMatch;
     }
 
     constructor(
@@ -129,6 +146,11 @@ export class Agent {
         if (this.#seenEvents.has(event.id) || event.pubkey === this.pubkey) return;
         this.#seenEvents.add(event.id);
 
+        if (event.kind === SEALED_RESPONSE_KIND) {
+            this.#handleSealedResponse(event);
+            return;
+        }
+
         let note: Note;
         try {
             note = convertEventToNote(event);
@@ -148,6 +170,7 @@ export class Agent {
         const { score, matches } = this.#engine.calculateMatchScore(myInterestsNote, note);
 
         if (score > SIMULATION_CONFIG.eventMatchThreshold) {
+            this.#lastMatch = {pubkey: event.pubkey, note};
             this.#log(`Matched event from ${event.pubkey.slice(0, 8)} (Score: ${score.toFixed(2)})`);
             matches.forEach(m => {
                 this.#log(`  - Matched: ${m.requestProp.key} ${m.requestProp.operator} ${m.offerProp.values.join(', ')}`);
@@ -182,6 +205,63 @@ export class Agent {
     public async sendMessage(targetId: string, message: string) {
         const content = `[@${targetId}] ${message}`;
         await this.#publish(content, [], 'chat');
+    }
+
+    public async sendSealedResponse(body: string, targetPubkey?: string): Promise<{eventId: string; sealed: string} | null> {
+        const target = targetPubkey ?? this.#lastMatch?.pubkey;
+        if (!target) {
+            this.#log('No match to respond to');
+            return null;
+        }
+
+        const response = createNote({
+            title: `Re: ${this.#lastMatch?.note.title ?? 'match'}`,
+            content: body,
+            tags: ['response', 'match'],
+            properties: [
+                {key: 'intent', operator: 'is', values: ['response'], role: 'marker'},
+                {key: 'inResponseTo', operator: 'is', values: [this.#lastMatch?.note.id ?? target], role: 'fact'},
+            ],
+        });
+        const shared = {
+            ...response,
+            properties: [
+                ...response.properties,
+                {key: 'permission', operator: 'grant', values: ['network:transmit', `nostr:${target}`], role: 'marker' as const},
+            ],
+        };
+        const request = createShareRequest(shared, {
+            audience: 'recipient',
+            transport: 'nostr',
+            recipient: target,
+            purpose: 'Sealed response',
+            fields: response.properties.map(property => property.key),
+        });
+        const disclosure = buildDisclosure(shared, request);
+        const sealed = sealShare(shared, disclosure, {
+            senderPrivkey: this.#privkey,
+            recipientPubkey: target,
+        });
+        const event = await this.#createEvent(SEALED_RESPONSE_KIND, sealed, [
+            ['p', target],
+            ['share', 'recipient', disclosure.contentHash],
+        ]);
+        this.#relay.send(JSON.stringify(['EVENT', event]));
+        this.#log('Sent sealed response');
+        return {eventId: event.id, sealed};
+    }
+
+    #handleSealedResponse(event: NostrEvent) {
+        try {
+            const opened = openShare(event.content, {
+                recipientPrivkey: this.#privkey,
+                senderPubkey: event.pubkey,
+            });
+            this.receivedSealed.push({from: event.pubkey, body: opened.body, fields: opened.fields});
+            this.#log('Opened sealed response');
+        } catch (error) {
+            this.#log(`Could not open sealed response: ${error instanceof Error ? error.message : String(error)}`);
+        }
     }
 
     async #publishWithConfig(type: Exclude<PublishType, 'chat'>, inputMethod: string) {
