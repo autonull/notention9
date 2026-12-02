@@ -56,7 +56,7 @@ full unification refactor.**
 | **A4, A6–A10, C, D, E, F** | Not started | See section 14. |
 | **DEMO-1** | **Done (local)** | `ui/test/journeys/golden-path.spec.ts` "respond to a match" runs in Playwright: need → match → response → status `matched` and a `respond` timeline entry. |
 | **B2-local** | **Partial** | `createResponseNote` + `respond` receipt + `matched` projection; no undo toast and no sealed recipient delivery. |
-| **B3** | **Done** | `ScoreBreakdown`/assumptions/unmet/provenance/summary in `MatchEngine`; summary in `MatchItem`; correction badge records `match_correction`. |
+| **B3** | **Partial** | `ScoreBreakdown`/assumptions/unmet/provenance/summary in `MatchEngine`; summary in `MatchItem`; correction badge records `match_correction`. Snapshot coverage for exact/fuzzy/range/conflict is still missing. |
 | **B6-local** | **Partial** | Status chip and receipt timeline in `NoteContextRail`; accept/decline/complete/withdraw actions pending. |
 | **B7** | **Done (existing)** | `pnpm loop latency` reads the journal; scripted fixture events exist. |
 | **M0** | **Done** | Baseline recorded; tests green for A1/A2; ADR accepted. |
@@ -1446,8 +1446,8 @@ A release is ready for external users only when all of these are true:
 
 ## 14. Remaining work, in order
 
-Done: P0.1–P0.3, A1, A2, A3, A5, B1, B3, B7, DEMO-1 (local), M0.
-Partial: B2-local (no undo), B6-local (status chip and timeline only).
+Done: P0.1–P0.3, A1, A2, A3, A5, B1, B7, DEMO-1 (local), M0.
+Partial: B2-local (no undo), B3 (no exact/fuzzy/range/conflict snapshots), B6-local (status chip and timeline only).
 
 M2 is still open for B2-local undo and the B6 follow-through actions.
 
@@ -1456,23 +1456,25 @@ Do these in order.
 1. **B2-local remainder** Add "View response" and "Undo" to the response toast.
    Undo appends a `withdraw` receipt, restores the previous status, and keeps the
    response note. No new state machine.
-2. **B6 remainder** Add accept, decline, complete, and withdraw actions to the
+2. **B3 snapshots** Cover exact, fuzzy, range, conflict, and missing results with
+exact summary/breakdown assertions.
+3. **B6 remainder** Add accept, decline, complete, and withdraw actions to the
    status chip. Each action is one `createReceipt` transition through
    `deriveNoteMatchStates` + `commitmentLifecycle`; show the delivery state from
    `Outbox`/receipt event id. The timeline survives reload.
-3. **B2-remote** Replace the local-only "Respond" draft with a response note, an
+4. **B2-remote** Replace the local-only "Respond" draft with a response note, an
    existing `respond` receipt, and a sealed recipient share. Keep the draft on failure.
-4. **DEMO-2** Use the existing Simulator `gig-economy`/`--generate` path with multiple
+5. **DEMO-2** Use the existing Simulator `gig-economy`/`--generate` path with multiple
    browser contexts and the existing relay. No new remote harness.
-5. **C0–C5** Reuse existing registries and the `item` template; generate the match card
+6. **C0–C5** Reuse existing registries and the `item` template; generate the match card
    with `uisg generate`; run DEMO-3 at parity, 0 axe, unpromoted.
-6. **D1–D5** Extend `uisg check` coverage, make missing surfaces/orphans fail, and
+7. **D1–D5** Extend `uisg check` coverage, make missing surfaces/orphans fail, and
    register `golden-path`; run DEMO-4.
-7. **C7, D6** Enforce one resolver order and document the runtime boundary.
-8. **A4, A6–A8** Add local encryption, agent binding/auth, MCP approval routing, and
+8. **C7, D6** Enforce one resolver order and document the runtime boundary.
+9. **A4, A6–A8** Add local encryption, agent binding/auth, MCP approval routing, and
    plugin manifests before external release.
-9. **E1–E4** Run human sessions and require evidence for promotion.
-10. **C8, D7** Delete the duplicate UI and graph sources only after the evidence gate.
+10. **E1–E4** Run human sessions and require evidence for promotion.
+11. **C8, D7** Delete the duplicate UI and graph sources only after the evidence gate.
 
 **The order is deliberate:** a working demo first, then trust, then unification. The
 trust gate (A1–A3/A5) and DEMO-1 exist; finish the loop's undo/follow-through before
