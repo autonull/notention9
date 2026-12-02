@@ -5,7 +5,8 @@ import {
     NostrNetworkProvider,
     MatchingService,
     DEFAULT_ONTOLOGY,
-    createNote
+    createNote,
+    createShareRequest,
 } from '../../index.js';
 
 // Mocking pool to avoid actual network traffic but keeping the flow
@@ -68,7 +69,7 @@ describe('Golden Path Integration', () => {
             privacy: 'public'
         });
 
-        await nostrProvider.sendNote(requestNote);
+        await nostrProvider.sendShare(requestNote, createShareRequest(requestNote, {audience: 'public', transport: 'nostr'}));
 
         // Wait for loopback
         await new Promise(resolve => setTimeout(resolve, 10));
@@ -87,7 +88,7 @@ describe('Golden Path Integration', () => {
             privacy: 'public'
         });
 
-        await nostrProvider.sendNote(offerNote);
+        await nostrProvider.sendShare(offerNote, createShareRequest(offerNote, {audience: 'public', transport: 'nostr'}));
         await new Promise(resolve => setTimeout(resolve, 10));
         expect(receivedNotes.length).toBe(2);
 

@@ -39,6 +39,18 @@ export interface ShareDecision {
     requiresConfirmation: boolean;
 }
 
+export interface DeliveryReceipt {
+    transport: string;
+    audience: ShareAudience;
+    eventId?: string;
+    expiresAt?: string;
+    /** The transport sent less than the disclosure asked for. */
+    truncated: boolean;
+    /** Delivery failed and the transport queued the payload for retry. */
+    queued: boolean;
+    error?: string;
+}
+
 export interface CreateShareOptions {
     audience: ShareAudience;
     transport: string;

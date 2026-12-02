@@ -1,5 +1,6 @@
 import { NetworkProvider, NetworkStatus } from '../types.js';
-import type { ShareAudience } from '../share.js';
+import { PrivacyError } from '../networkGate.js';
+import type { DeliveryReceipt, ShareRequest } from '../share.js';
 import { Note, PrivacyLevel, OntologyNode, AppSettings, type NostrEvent } from '../../types/index.js';
 import { getPublicKey } from 'nostr-tools';
 import {
@@ -19,6 +20,7 @@ import { MatchEngine } from '../../matching/MatchEngine.js';
 import { relayHealthManager } from './relayHealth.js';
 import { createRelayDiscovery, type RelayDiscoveryService, type DiscoveredRelay } from './relayDiscovery.js';
 import { SyncEngine, createSyncEngine, type DeltaSyncResult, parseRevisionEvent, parseHeadEvent } from './syncProtocol.js';
+import { createOutbox } from './Outbox.js';
 import {
     type SyncBudgetConfig,
     getConfig,
@@ -60,6 +62,7 @@ export class NostrNetworkProvider extends BaseNetworkProvider implements Network
     private syncBudgetConfig: SyncBudgetConfig = getConfig({} as AppSettings);
     private pendingOutboxEvents: NostrEvent[] = [];
     private batchTimeout: ReturnType<typeof setTimeout> | null = null;
+    private outbox = createOutbox();
 
     override config: NostrConfig = {};
 
@@ -172,7 +175,7 @@ export class NostrNetworkProvider extends BaseNetworkProvider implements Network
         };
     }
 
-    async sendNote(note: Note, ontology?: OntologyNode[], audience?: ShareAudience): Promise<string | undefined> {
+    async sendShare(note: Note, request: ShareRequest): Promise<DeliveryReceipt> {
         if (!this.config.privkey) {
             throw new Error('No Nostr private key configured. Add one in Settings → Nostr to publish.');
         }
@@ -180,19 +183,46 @@ export class NostrNetworkProvider extends BaseNetworkProvider implements Network
             throw new Error('Nostr publishing is disabled.');
         }
 
-        const enhancedNote = { ...note, tags: [...note.tags] };
-        if (ontology) {
-            const propertyTags = new Set(
-                note.properties.flatMap(p => [p.key])
-                    .filter(alias => !note.properties.some(p => p.key === alias))
-                    .map(alias => `prop:${alias}`)
-            );
-            propertyTags.forEach(tag => !enhancedNote.tags.includes(tag) && enhancedNote.tags.push(tag));
-        }
+        let signedEvent: NostrEvent | undefined;
 
-        return await publishNoteToNostr(enhancedNote, this.config.privkey, this.relays, undefined, 'public', undefined, {
-            audience: audience ?? (enhancedNote.privacy === 'public' ? 'public' : 'recipient'),
-        });
+        try {
+            const eventId = await publishNoteToNostr(note, this.config.privkey, this.relays, undefined, request.audience === 'public' ? 'public' : 'private', undefined, {
+                audience: request.audience,
+                recipient: request.recipient,
+                expiresAt: request.expiresAt,
+                purpose: request.purpose,
+                fields: request.fields,
+                onSigned: event => {
+                    signedEvent = event;
+                },
+            });
+
+            return {
+                transport: this.id,
+                audience: request.audience,
+                eventId,
+                truncated: false,
+                queued: false,
+                ...(request.expiresAt ? {expiresAt: request.expiresAt} : {}),
+            };
+        } catch (e) {
+            if (!signedEvent || e instanceof PrivacyError) {
+                throw e;
+            }
+
+            await this.outbox.add({...signedEvent, protocolVersion: 1}, this.relays);
+            this.logger.warn('Nostr delivery failed; queued for retry', e as Error);
+
+            return {
+                transport: this.id,
+                audience: request.audience,
+                eventId: signedEvent.id,
+                truncated: false,
+                queued: true,
+                error: e instanceof Error ? e.message : String(e),
+                ...(request.expiresAt ? {expiresAt: request.expiresAt} : {}),
+            };
+        }
     }
 
     async discoverMatches(note: Note, ontology: OntologyNode[], privacyMode: PrivacyLevel): Promise<ScoredMatch[]> {

@@ -2,7 +2,7 @@ import {useCallback, useState} from 'react';
 import {finalizeEvent} from 'nostr-tools';
 import {useSettings} from './useSettingsContext.js';
 import type {Note, ShareAudience} from '@notention/core';
-import {DEFAULT_RELAYS, NetworkError, ValidationError, hexToBytes, pool, publishNoteToNostr, networkRegistry} from '@notention/core';
+import {DEFAULT_RELAYS, NetworkError, ValidationError, createShareRequest, hexToBytes, networkRegistry, pool} from '@notention/core';
 import {getTextFromHtml} from '../utils/html.js';
 import {createScopedLogger} from './logging.js';
 
@@ -19,17 +19,14 @@ export function usePublish() {
 
         try {
             const content = getTextFromHtml(note.content);
-            const formattedContent = `${note.title}\n\n${content}`;
+            const noteToPublish = {...note, content: `${note.title}\n\n${content}`};
+            const request = createShareRequest(noteToPublish, {
+                audience,
+                transport: '*',
+                purpose: 'Publish note',
+            });
 
-            const noteToPublish = {
-                ...note,
-                content: formattedContent
-            };
-
-            const providers = networkRegistry.getActiveProviders();
-            const publishTasks = providers.map(p => p.sendNote(noteToPublish, settings.ontology, audience));
-
-            if (publishTasks.length === 0) {
+            if (networkRegistry.getActiveProviders().length === 0) {
                 throw new NetworkError('No active network providers for publishing.').withFix({
                     description: 'Enable a network provider to publish',
                     steps: [
@@ -41,9 +38,8 @@ export function usePublish() {
                 });
             }
 
-            const eventIds = await Promise.all(publishTasks);
-
-            return eventIds.find(Boolean);
+            const receipts = await networkRegistry.publish(noteToPublish, request);
+            return receipts.find(receipt => receipt.eventId)?.eventId;
         } catch (error) {
             log.error('Failed to publish note', error as Error);
             throw error;

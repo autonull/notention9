@@ -4,8 +4,8 @@ import { ScoredMatch } from '../../matching/bidirectional.js';
 import { encode, decode } from 'cbor-x';
 import { BaseNetworkProvider, type NetworkProviderConfig, type DiscoveryOptions } from '../BaseNetworkProvider.js';
 import { WebSerialTransport, WebBluetoothTransport, MeshBridgeTransport } from '../transports/index.js';
-import { NetworkGate, PrivacyError } from '../networkGate.js';
-import { createShareRequest, type ShareAudience } from '../share.js';
+import { PrivacyError } from '../networkGate.js';
+import type { DeliveryReceipt, ShareRequest } from '../share.js';
 
 export interface MeshtasticConfig extends NetworkProviderConfig {
     connectionType?: 'webserial' | 'http' | 'server-proxy';
@@ -22,7 +22,6 @@ export class MeshtasticNetworkProvider extends BaseNetworkProvider implements Ne
     private _transport: NetworkTransport | null = null;
     override config: MeshtasticConfig = {};
     private seenNotes = new Map<string, Note>();
-    private networkGate = new NetworkGate();
 
     constructor(config: MeshtasticConfig = {}) {
         super();
@@ -91,20 +90,22 @@ export class MeshtasticNetworkProvider extends BaseNetworkProvider implements Ne
         // Meshtastic uses transport-based push, no explicit unsubscription needed
     }
 
-    async sendNote(note: Note, ontology?: OntologyNode[], audience: ShareAudience = note.privacy === 'public' ? 'public' : 'recipient'): Promise<string | undefined> {
-        if (!this.enabled) return undefined;
+    async sendShare(note: Note, request: ShareRequest): Promise<DeliveryReceipt> {
+        if (!this.enabled) {
+            throw new Error('Meshtastic is disabled');
+        }
 
-        const request = createShareRequest(note, {audience, transport: 'meshtastic'});
-        const decision = this.networkGate.decideShare(note, request);
+        const decision = this.canSend(note, request);
         if (!decision.allowed) {
             throw new PrivacyError(decision.reason);
         }
-        if (audience === 'recipient') {
+        if (request.audience === 'recipient') {
             throw new PrivacyError('Meshtastic cannot seal to a recipient; use a public or network share');
         }
 
         try {
-            const compactData = this.serializeNote(note, audience === 'public', audience === 'public');
+            const includeBody = request.audience === 'public';
+            const compactData = this.serializeNote(note, includeBody, includeBody);
             this.logger.info(`Sending compact note to Meshtastic mesh (${compactData.byteLength} bytes)`);
 
             if (compactData.byteLength > 230) {
@@ -119,10 +120,16 @@ export class MeshtasticNetworkProvider extends BaseNetworkProvider implements Ne
                 this.logger.info("Meshtastic: Proxying send to AgentService");
                 await this.config.agentService.meshSendNote(note);
             }
-            return undefined;
+            return {
+                transport: this.id,
+                audience: request.audience,
+                truncated: false,
+                queued: false,
+                ...(request.expiresAt ? {expiresAt: request.expiresAt} : {}),
+            };
         } catch (e) {
             this.logger.error("Failed to send note over Meshtastic", e as Error);
-            this.emit('error', { message: (e as Error).message, action: 'sendNote' });
+            this.emit('error', { message: (e as Error).message, action: 'sendShare' });
             throw e;
         }
     }

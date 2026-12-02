@@ -33,6 +33,8 @@ export interface PublishOptions {
   expiresAt?: string;
   /** @internal Sender key used to seal recipient shares. */
   senderPrivkey?: string;
+  /** @internal Called with the signed event before it is sent to relays. */
+  onSigned?: (event: NostrEvent) => void;
 }
 
 interface NIP07Window extends Window {
@@ -185,6 +187,7 @@ export async function publishNoteToNostr(
 
   const activeSigner = signer ?? DefaultSignerFactory.getSigner(privkeyHex);
   const signedEvent = await prepareAndSignEvent(note, activeSigner, privacyMode, {...options, audience}, privkeyHex);
+  options.onSigned?.(signedEvent);
 
   await publishEventToRelays(signedEvent, relays);
 

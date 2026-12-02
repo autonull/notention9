@@ -1,5 +1,5 @@
 import type { Note, OntologyNode } from '@notention/core';
-import { publishDeletionRequest, networkRegistry } from '@notention/core';
+import { publishDeletionRequest, networkRegistry, createShareRequest } from '@notention/core';
 import { agentService } from '../../services/AgentService';
 import { createScopedLogger } from '../logging.js';
 
@@ -20,16 +20,20 @@ interface PersistenceContext {
  * Consolidated persistence logic for saving notes to agent and publishing to networks.
  * Save and publish are separate operations - save is local, publish is explicit.
  */
-export function createNotePersistence({settingsOntology, settingsNostr, log = createScopedLogger('notePersistence')}: PersistenceContext) {
+export function createNotePersistence({settingsNostr, log = createScopedLogger('notePersistence')}: PersistenceContext) {
     const saveLocal = (note: Note) => {
         agentService.saveNote(note);
     };
 
     const publish = (note: Note) => {
-        networkRegistry.getActiveProviders().forEach((provider) => {
-            provider.sendNote(note, settingsOntology).catch((error) => {
-                log.warn('Background publish failed', error as Error);
-            });
+        const request = createShareRequest(note, {
+            audience: note.privacy === 'public' ? 'public' : 'recipient',
+            transport: '*',
+            purpose: 'Background publish',
+        });
+
+        networkRegistry.publish(note, request).catch((error) => {
+            log.warn('Background publish failed', error as Error);
         });
     };
 

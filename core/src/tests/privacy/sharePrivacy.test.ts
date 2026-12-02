@@ -3,8 +3,10 @@ import {generateSecretKey, getPublicKey} from 'nostr-tools/pure';
 import {createNote} from '../../notes/notes.js';
 import {PrivacyError} from '../../network/networkGate.js';
 import {MeshtasticNetworkProvider} from '../../network/meshtastic/MeshtasticNetworkProvider.js';
+import {NostrNetworkProvider} from '../../network/nostr/NostrNetworkProvider.js';
 import {pool, publishNoteToNostr} from '../../network/nostr/nostr.js';
 import {openShare} from '../../network/shareSeal.js';
+import {createShareRequest} from '../../network/share.js';
 import {bytesToHex} from '../../utils/encoding.js';
 import type {NetworkTransport} from '../../network/types.js';
 
@@ -73,7 +75,7 @@ describe('share privacy', () => {
         const provider = new MeshtasticNetworkProvider({enabled: true, transport});
         const note = createNote({content: 'secret body', privacy: 'private'});
 
-        await expect(provider.sendNote(note)).rejects.toBeInstanceOf(PrivacyError);
+        await expect(provider.sendShare(note, createShareRequest(note, {audience: 'recipient', transport: 'meshtastic'}))).rejects.toBeInstanceOf(PrivacyError);
         expect(send).not.toHaveBeenCalled();
     });
 
@@ -87,9 +89,27 @@ describe('share privacy', () => {
             properties: [{key: 'permission', operator: 'grant', values: ['network:transmit', 'meshtastic']}],
         });
 
-        await provider.sendNote(note, undefined, 'network');
+        await provider.sendShare(note, createShareRequest(note, {audience: 'network', transport: 'meshtastic'}));
 
         expect(send).toHaveBeenCalledTimes(1);
         expect(Buffer.from(send.mock.calls[0][0]).toString('utf8')).not.toContain('secret mesh body');
+    });
+
+    it('queues a failed Nostr delivery in the existing Outbox', async () => {
+        vi.spyOn(pool, 'publish').mockReturnValue([Promise.reject(new Error('relay offline'))]);
+        const senderSecret = generateSecretKey();
+        const provider = new NostrNetworkProvider({
+            privkey: bytesToHex(senderSecret),
+            relays: ['wss://relay.example'],
+            enabled: true,
+        });
+        const note = createNote({content: 'need', privacy: 'public'});
+
+        const receipt = await provider.sendShare(note, createShareRequest(note, {audience: 'public', transport: 'nostr'}));
+
+        expect(receipt.queued).toBe(true);
+        expect(receipt.error).toContain('relay offline');
+        expect(await (provider as unknown as { outbox: { getAll(): Promise<Array<{ envelope: { id: string } }>> } }).outbox.getAll())
+            .toContainEqual(expect.objectContaining({envelope: expect.objectContaining({id: receipt.eventId})}));
     });
 });

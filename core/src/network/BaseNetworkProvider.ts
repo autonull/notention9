@@ -3,6 +3,8 @@ import type { NetworkStatus } from './types.js';
 import type { OntologyNode, Note, PrivacyLevel } from '../types/index.js';
 import type { ScoredMatch } from '../matching/bidirectional.js';
 import { MatchEngine } from '../matching/MatchEngine.js';
+import { NetworkGate } from './networkGate.js';
+import type { ShareDecision, ShareRequest } from './share.js';
 
 export interface NetworkProviderConfig {
     enabled?: boolean;
@@ -19,6 +21,11 @@ export abstract class BaseNetworkProvider {
     protected logger = Logger.getInstance();
     private listeners: Record<string, ((...args: any[]) => void)[]> = {};
     protected config: NetworkProviderConfig = {};
+    protected networkGate = new NetworkGate();
+
+    canSend(note: Note, request: ShareRequest): ShareDecision {
+        return this.networkGate.decideShare(note, request);
+    }
 
     get enabled(): boolean {
         return this.config.enabled ?? false;

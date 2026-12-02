@@ -1,6 +1,6 @@
 import { MeshDevice } from "@meshtastic/core";
 import { TransportNodeSerial } from "@meshtastic/transport-node-serial";
-import { MeshtasticNetworkProvider, Note } from "@notention/core";
+import { MeshtasticNetworkProvider, Note, createShareRequest } from "@notention/core";
 import { log, error } from "../core/utils.js";
 import { PersistenceService } from "../persistence.js";
 
@@ -109,7 +109,10 @@ export class MeshtasticAgentManager {
         log('Mesh', `Sending note ${note.id} to mesh...`);
 
         try {
-            await this.provider.sendNote(note);
+            await this.provider.sendShare(note, createShareRequest(note, {
+                audience: note.privacy === 'public' ? 'public' : 'network',
+                transport: 'meshtastic',
+            }));
             log('Mesh', 'Note packet sent to mesh');
         } catch (e) {
             error('Mesh', 'Failed to send note to mesh', e as Error);

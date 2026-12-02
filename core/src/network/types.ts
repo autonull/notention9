@@ -1,6 +1,6 @@
 import { Note, PrivacyLevel, OntologyNode } from '../types/index.js';
 import { ScoredMatch } from '../matching/bidirectional.js';
-import type { ShareAudience } from './share.js';
+import type { ShareAudience, ShareDecision, ShareRequest, DeliveryReceipt } from './share.js';
 
 export interface NetworkStatus {
     connected: boolean;
@@ -35,11 +35,16 @@ export interface NetworkProvider {
     getStatus(): NetworkStatus;
 
     /**
-     * Send a note over this network as an explicit audience.
-     * Non-public audiences never send the body in plaintext.
-     * @returns the network event id, when the network assigns one
+     * Decide whether this transport may send the requested share.
+     * A fake transport cannot bypass this check.
      */
-    sendNote(note: Note, ontology?: OntologyNode[], audience?: ShareAudience): Promise<string | undefined>;
+    canSend(note: Note, request: ShareRequest): ShareDecision;
+
+    /**
+     * Send a note over this network as the requested share.
+     * Non-public audiences never send the body in plaintext.
+     */
+    sendShare(note: Note, request: ShareRequest): Promise<DeliveryReceipt>;
 
     /**
      * Discover potential matches for a note on this network
@@ -89,4 +94,6 @@ export interface NetworkRegistry {
     getProvider(id: string): NetworkProvider | undefined;
     getAllProviders(): NetworkProvider[];
     getActiveProviders(): NetworkProvider[];
+    /** The only publication entry point. */
+    publish(note: Note, request: ShareRequest): Promise<DeliveryReceipt[]>;
 }
