@@ -1,6 +1,6 @@
 import React, {ReactNode, useCallback, useState} from 'react';
 import {Toast} from '../ui/Toast';
-import {ToastContext, ToastMessage, ToastType} from './ToastContext';
+import {ToastContext, ToastMessage, ToastOptions, ToastType} from './ToastContext';
 
 interface ToastProviderProps {
     children: ReactNode;
@@ -14,10 +14,10 @@ export function ToastProvider({children}: ToastProviderProps) {
     }, []);
 
     const addToast = useCallback(
-        (message: string, type: ToastType = 'info', duration: number = 3000) => {
+        (message: string, type: ToastType = 'info', duration: number = 3000, options: ToastOptions = {}) => {
             const id = crypto.randomUUID();
-            const newToast = {id, message, type, duration};
-            setToasts((prev) => [...prev, newToast]);
+            setToasts((prev) => [...prev, {id, message, type, duration, ...options}]);
+            return id;
         },
         []
     );
@@ -27,16 +27,20 @@ export function ToastProvider({children}: ToastProviderProps) {
             {children}
             <div className="fixed bottom-4 right-4 flex flex-col gap-2 z-50 pointer-events-none">
                 {toasts.map((toast) => (
-                    <Toast
-                        key={toast.id}
-                        id={toast.id}
-                        message={toast.message}
-                        type={toast.type}
-                        duration={toast.duration}
-                        onClose={() => removeToast(toast.id)}
-                    />
+                    <div key={toast.id} className="pointer-events-auto w-full max-w-sm">
+                        <Toast
+                            id={toast.id}
+                            message={toast.message}
+                            type={toast.type}
+                            duration={toast.duration}
+                            actions={toast.actions}
+                            persistent={toast.persistent}
+                            title={toast.title}
+                            onClose={() => removeToast(toast.id)}
+                        />
+                    </div>
                 ))}
             </div>
         </ToastContext.Provider>
     );
-};
+}

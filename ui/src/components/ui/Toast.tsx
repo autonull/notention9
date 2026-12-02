@@ -2,6 +2,7 @@ import React from 'react';
 import { cn } from '../../utils/ui';
 import { componentTokens } from '../../styles/tokens';
 import {tone, type Tone} from '../../styles/tone';
+import type {ToastAction} from '../contexts/ToastContext';
 
 export interface ToastProps {
     id: string;
@@ -9,14 +10,15 @@ export interface ToastProps {
     type?: 'info' | 'success' | 'warning' | 'error';
     duration?: number;
     onClose: (id: string) => void;
-    action?: { label: string; onClick: () => void };
+    action?: ToastAction;
+    actions?: ToastAction[];
     /** If true, toast won't auto-dismiss */
     persistent?: boolean;
     /** Custom title for the toast */
     title?: string;
 }
 
-export function Toast({ id, message, type = 'info', duration = 4000, onClose, action, persistent = false, title }: ToastProps) {
+export function Toast({ id, message, type = 'info', duration = 4000, onClose, action, actions, persistent = false, title }: ToastProps) {
     const [isHovered, setIsHovered] = React.useState(false);
     const [progress, setProgress] = React.useState(100);
 
@@ -77,6 +79,8 @@ export function Toast({ id, message, type = 'info', duration = 4000, onClose, ac
         ),
     };
 
+    const toastActions = actions ?? (action ? [action] : []);
+
     return (
         <div
             className={cn(
@@ -104,9 +108,13 @@ export function Toast({ id, message, type = 'info', duration = 4000, onClose, ac
                 )}
                 <p className="text-sm font-medium">{message}</p>
             </div>
-            {action && (
+            {toastActions.map(({label, onClick}) => (
                 <button
-                    onClick={action.onClick}
+                    key={label}
+                    onClick={() => {
+                        onClick();
+                        onClose(id);
+                    }}
                     className={cn(
                         buttonTokens.base,
                         buttonTokens.sizes.sm,
@@ -114,9 +122,9 @@ export function Toast({ id, message, type = 'info', duration = 4000, onClose, ac
                         'flex-shrink-0'
                     )}
                 >
-                    {action.label}
+                    {label}
                 </button>
-            )}
+            ))}
             <button
                 onClick={() => onClose(id)}
                 className={cn(
@@ -136,7 +144,7 @@ export function Toast({ id, message, type = 'info', duration = 4000, onClose, ac
 }
 
 export interface ToastContainerProps {
-    toasts: Array<{ id: string; message: string; type?: 'info' | 'success' | 'warning' | 'error'; duration?: number; action?: { label: string; onClick: () => void }; persistent?: boolean; title?: string }>;
+    toasts: Array<{ id: string; message: string; type?: 'info' | 'success' | 'warning' | 'error'; duration?: number; action?: ToastAction; actions?: ToastAction[]; persistent?: boolean; title?: string }>;
     onClose: (id: string) => void;
     position?: 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left' | 'top-center' | 'bottom-center';
     /** Maximum number of toasts to show at once */

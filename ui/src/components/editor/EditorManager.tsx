@@ -155,17 +155,38 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
         setIsTemplateSelectorOpen(false);
     };
 
+    const latestNoteRef = useRef(dirtyNote);
+    latestNoteRef.current = dirtyNote;
+
     const handleRespondMatch = useCallback((match: ScoredMatch) => {
         const score = match.result?.score ?? 0;
         const response = createResponseNote(dirtyNote, match.note, score);
         const created = addNote(response);
+        const previousStatus = dirtyNote.status ?? 'open';
 
         const privkey = settings.nostr?.privkey;
         if (privkey) {
             try {
                 const {status} = appendReceipt('respond', dirtyNote.id, match.note.id, privkey, {score});
                 updateNote({...dirtyNote, status});
-                addToast(`Response saved. Request marked ${status}.`, 'success');
+                addToast(`Response saved. Request marked ${status}.`, 'success', 8000, {
+                    actions: [
+                        {label: 'View response', onClick: () => setSelectedNoteId(created.id)},
+                        {
+                            label: 'Undo',
+                            onClick: () => {
+                                try {
+                                    appendReceipt('withdraw', dirtyNote.id, match.note.id, privkey, {score, previousStatus});
+                                    updateNote({...latestNoteRef.current, status: previousStatus});
+                                    addToast('Response undone.', 'info');
+                                } catch (error) {
+                                    addToast('Could not undo the response.', 'warning');
+                                    console.warn('[EditorManager] Respond undo failed', error);
+                                }
+                            },
+                        },
+                    ],
+                });
             } catch (error) {
                 addToast('Response saved, but the status receipt failed.', 'warning');
                 console.warn('[EditorManager] Respond receipt failed', error);

@@ -35,6 +35,22 @@ test('respond to a match from the note context rail', async ({page}) => {
     await open(page, '#/notes/demo-request-react?tab=matches');
     await expect(page.getByTestId('note-status')).toContainText('matched');
     await expect(page.getByTestId('note-timeline')).toContainText('respond');
+    await expect(page.getByRole('button', {name: 'View response'})).toBeVisible();
+
+    await page.getByRole('button', {name: 'Undo'}).click();
+    await expect(page.getByTestId('note-status')).toContainText('open');
+    await expect(page.getByTestId('note-timeline')).toContainText('withdraw');
+});
+
+test('view a response from the toast', async ({page}) => {
+    await seed(page, {notes: demoNotes(), settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: ['ws://localhost:7000']}}), hash: '#/notes/demo-request-react?tab=matches'});
+
+    const rail = page.getByRole('complementary', {name: 'Note context'});
+    if (!(await rail.isVisible())) await page.getByRole('button', {name: /Context/}).click();
+    await rail.getByRole('button', {name: /Respond/}).first().click();
+    await page.getByRole('button', {name: 'View response'}).click();
+
+    await expect(page.locator('#note-title-input')).toHaveValue(/^Re: /);
 });
 
 test('one search overlay finds notes and commands', async ({page}) => {
