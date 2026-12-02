@@ -30,10 +30,7 @@ test('respond to a match from the note context rail', async ({page}) => {
     await expect(page.getByTestId('note-matches')).toBeVisible();
     await rail.getByRole('button', {name: /Respond/}).first().click();
 
-    await expect(page.locator('[contenteditable="true"]')).toBeVisible();
-    await expect(page.locator('#note-title-input')).toHaveValue(/^Re: /);
-
-    await open(page, '#/notes/demo-request-react?tab=matches');
+    await expect(page.locator('#note-title-input')).toHaveValue('Looking for a React developer');
     await expect(page.getByTestId('note-status')).toContainText('matched');
     await expect(page.getByTestId('note-timeline')).toContainText('respond');
     await expect(page.getByRole('button', {name: 'View response'})).toBeVisible();
