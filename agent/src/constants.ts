@@ -20,7 +20,7 @@ export const DATA_PATHS = {
   NOTES_DIR: 'data',
   NOTES_FILE: 'notes.json',
   CONFIG_FILE: 'config/agents.json',
-  SKILLS_DIR: 'src/skills/installed',
+  SKILLS_DIR: 'data/skills',
 } as const;
 
 export const MCP_PATHS = {
