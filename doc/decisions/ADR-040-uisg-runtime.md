@@ -15,6 +15,10 @@
    must not change the default route or the accepted data shape.
 5. `pnpm uisg check --compile` is the only UISG gate. It validates the graph,
    scan, journeys, manifests, skeleton, generated surfaces, and types together.
+6. Promotion goes through one evidence gate. `pnpm uisg decide`, `auto-promote`,
+   and `variants promote` deny promotion unless `privacyInvariants`, `planValid`,
+   `actionEffectsValid`, and `manualA11yReview` pass and at least one human
+   session is recorded. Missing human evidence leaves the variant `candidate`.
 
 ## Consequences
 

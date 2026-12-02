@@ -1,6 +1,6 @@
 # TODO41 — Demo first, then unify
 
-**Status:** Executing, 2026-12-02 — Phase 4 (trust) complete; Phase 5 needs human sessions.
+**Status:** Executing, 2026-12-02 — Phase 4 (trust) complete; Phase 5 gate and report complete, human sessions pending.
 **Supersedes:** `TODO40.plan.md` for execution order only.
 **Keeps:** `TODO40.md` as the architecture assessment and `TODO40.plan.md` as the record of landed work.
 
@@ -74,7 +74,8 @@ generated:   1 candidate surface, not promoted
 - The generated card is not the default.
 - ~~P1.5 has no recorded 60-90 second video yet; only the evidence bundle screenshots exist.~~
   Fixed: `doc/evidence/demo-2026-12-02/demo-2026-12-02.mp4` runs 65 seconds.
-- Phase 3 is complete. Phase 4 code is complete; Phase 5 still needs real sessions.
+- Phase 3 is complete. Phase 4 code is complete. Phase 5's evidence gate and
+  honest report are code-complete; P5.1/P5.2 still need real sessions.
 
 ### 1.2.1 Implementation notes (2026-12-02)
 
@@ -141,6 +142,23 @@ generated:   1 candidate surface, not promoted
   `uisg check --compile` is `CHECK OK`, and `flow.golden-path` plus `flow.publish-gate`
   pass after the trust changes.
 
+### 1.2.3 Implementation notes (Phase 5, 2026-12-02)
+
+- P5.3 adds `optimize/src/uisg/evidenceGate.ts`. `decide`, `auto-promote`, and
+  `variants promote` call the same gate. A required gate that is `false` gives
+  `FAIL`; a missing gate, synthetic evidence, or fewer than one human session
+  gives `CANDIDATE`. Only complete human evidence is promotable.
+- `policy.json` adds `privacyInvariants`, `planValid`, `actionEffectsValid`,
+  `manualA11yReview`, and `humanSessions`. `decide` records evidence class,
+  sample count, run id, and gate reasons per variant; promotions append to
+  `decisions.jsonl`.
+- P5.4 writes `doc/evidence/2026-12-02-status.md`. It separates measured
+  generated-preview and trust results from unmeasured human outcomes. The 25 vs 8
+  step and 995 vs 914 ms result stays a warning, not a win.
+- Verified 2026-12-02: optimize build passes; the evidence, decision, and variant
+  tests pass (15 tests); `pnpm uisg check --compile` is `CHECK OK`. No variant was
+  promoted; `variants promote` requires `--evidence <file>`.
+
 ### 1.3 Why TODO40 stalled
 
 1. It grew the graph before pruning the scan.
@@ -153,14 +171,16 @@ generated:   1 candidate surface, not promoted
 
 | TODO40 | Remaining task | Phase |
 |---|---|---|
-| E1-E4 | Human sessions, real cases, evidence gate, honest report | Phase 5 |
-| C8/D7 | Delete duplicate UI and graph sources | Phase 6 |
-| F1-F4 | Transport-neutral sharing, Nostr, Meshtastic, private groups | Phase 7 |
+| E1-E2 | Human sessions and real cases | Phase 5, blocked on people |
+| E3-E4 | Evidence gate and honest report | Phase 5, code complete |
+| C8/D7 | Delete duplicate UI and graph sources | Phase 6, blocked on evidence |
+| F1-F4 | Transport-neutral sharing, Nostr, Meshtastic, private groups | Phase 7, blocked on Phase 6 |
 | F5 | Defer deeper protocol work | Phase 7 non-goal |
 
 D1, D3, D5, D2, D4, B4, and B5 are done. C0-C5, C6-C7, D6-D7, and DEMO-1 through
 DEMO-4 are done. A4, A6, A7, A8, and A10 are done. Phase 1 closes with the recorded demo.
-Phase 4 closes trust; Phase 5 cannot be completed without five real sessions.
+Phase 4 closes trust. Phase 5's code gate and report are complete; Phase 5 cannot
+be completed without five real sessions.
 
 ## 3. Efficiency rules
 
@@ -181,9 +201,9 @@ Phase 4 closes trust; Phase 5 cannot be completed without five real sessions.
 
 | Area | Now | Target |
 |---|---|---|
-| Non-variant graph surfaces | 57 | <= 45 |
-| Scanned surfaces | 50 | <= 38 |
-| Generated match-card artifacts | 2 | 1 |
+| Non-variant graph surfaces | 44 | <= 45 |
+| Scanned surfaces | 37 | <= 38 |
+| Generated match-card artifacts | 1 | 1 |
 | Navigation proposals | 22 | 0 failing; informational only |
 | Demo flows | 1 | 1 executable; other flows are proposals |
 
@@ -586,6 +606,8 @@ requires hard evidence, and the report separates synthetic from human results.
 
 Run E1/E2 after the demo and alongside Phase 4. Run E3/E4 after Trust.
 
+**Status (2026-12-02):** E3/E4 are code-complete. E1/E2 need five human sessions.
+
 ### P5.1 Human sessions (E1)
 
 **Touch:** `doc/evidence/HUMAN-SESSIONS.md`,
@@ -617,11 +639,18 @@ Steps:
 - Never promote a variant that reduces privacy, accessibility, or action safety.
 - Treat generated-vs-hand-built step/time deltas as warnings, not wins.
 
+**Status (2026-12-02):** Implemented in `optimize/src/uisg/evidenceGate.ts` and
+enforced by `decide`, `auto-promote`, and `variants promote`. Tests cover
+candidate, rejected, and promotable outcomes.
+
 ### P5.4 Honest report (E4)
 
 - Separate generated-preview measurements from user outcomes.
 - Keep “no human feedback” until a session exists.
 - Do not use graph size, generated count, or test count as success.
+
+**Status (2026-12-02):** `doc/evidence/2026-12-02-status.md` records what was
+measured and what was not. It keeps human outcomes unmeasured.
 
 ## 9. Phase 6 — Delete duplicate descriptions
 
@@ -936,8 +965,8 @@ Code-level exit met on 2026-12-02. The proving commands are in
 ### Phase 5
 - [ ] P5.1 Run five human sessions.
 - [ ] P5.2 Add real evaluation cases.
-- [ ] P5.3 Gate promotion on evidence.
-- [ ] P5.4 Report honestly.
+- [x] P5.3 Gate promotion on evidence (code complete).
+- [x] P5.4 Report honestly (2026-12-02 status report).
 
 ### Phase 6
 - [ ] P6.1 Keep one description for the promoted surface.
@@ -952,15 +981,17 @@ Code-level exit met on 2026-12-02. The proving commands are in
 
 ## 19. Immediate next actions
 Phase 1 is complete: the demo is recorded and DEMO-4 is closed. Phases 2, 3, and 4 are
-complete. Phase 5 requires people; Phase 6 is the next code-only task.
+complete. Phase 5's gate and report are code-complete; P5.1/P5.2 need people.
 
 1. Phase 5, P5.1: run five human sessions on the recorded loop. Do not substitute
    synthetic journeys.
 2. Phase 5, P5.2: add consented, anonymized needs and offers to the existing corpus.
-3. Phase 6, P6.1/P6.2: after evidence, keep one description for the promoted surface and
-   retire the duplicate graph source.
+3. Phase 6, P6.1/P6.2: blocked until P5.1/P5.2 produce human evidence. Then keep one
+   description for the promoted surface and retire the duplicate graph source.
 4. Keep `pnpm uisg check --compile` green and do not promote the generated card without
    human evidence.
-3. Phase 6 and Phase 7 stay blocked until Trust and Evidence pass.
+5. Do not pass an evidence file with `evidenceClass: "human"` unless a real session
+   exists. The gate cannot detect a fabricated session.
 
-Known blockers: P5.1 needs five human sessions. The demo video is no longer a blocker.
+Known blockers: P5.1 needs five human sessions; P5.2 needs their consented cases. Phase 6
+and Phase 7 stay blocked until Trust and Evidence pass. The demo video is not a blocker.

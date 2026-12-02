@@ -47,6 +47,7 @@ export function generateABReport(options: ABReportOptions): string {
     markdown += `## Executive Summary\n\n`;
     if (decision) {
         markdown += `**Promoted:** ${decision.promoted.join(', ') || 'none'}  \n`;
+        markdown += `**Candidates (no human evidence):** ${decision.candidates.join(', ') || 'none'}  \n`;
         markdown += `**Rejected:** ${decision.rejected.join(', ') || 'none'}  \n`;
         markdown += `**Flagged for Review:** ${decision.flagged.join(', ') || 'none'}  \n\n`;
     }
@@ -94,6 +95,9 @@ export function generateABReport(options: ABReportOptions): string {
     if (decision) {
         if (decision.promoted.length > 0) {
             markdown += `✅ **Promote** the following variants: ${decision.promoted.join(', ')}\n\n`;
+        }
+        if (decision.candidates.length > 0) {
+            markdown += `⏳ **Keep as candidate** (no human evidence): ${decision.candidates.join(', ')}\n\n`;
         }
         if (decision.flagged.length > 0) {
             markdown += `⚠️ **Review required** for: ${decision.flagged.join(', ')}\n\n`;

@@ -57,6 +57,32 @@ Review:
 
 The raw answers remain in `doc/evidence/comprehension-probe-raw.json`, which is also ignored by Git. Publish only the anonymized report.
 
+## Promotion evidence
+
+A session counts for promotion only when it produces a `VariantEvidence` record:
+
+```json
+{
+  "evidenceClass": "human",
+  "sampleCount": 1,
+  "runId": "probe-P1",
+  "gates": {
+    "privacyInvariants": true,
+    "planValid": true,
+    "actionEffectsValid": true,
+    "manualA11yReview": true
+  }
+}
+```
+
+Keep one record per tested variant and use the participant run id. Do not write
+this record for a rehearsal, seeded run, or synthetic journey. The evidence gate
+cannot detect a fabricated session; the facilitator must.
+
+Promote with `pnpm uisg variants promote <surface> <variant> --evidence <file>`,
+or pass `{ "variants": { "surface/variant": { ... } } }` to
+`pnpm uisg decide --evidence <file>`.
+
 ## Thresholds from TODO.17
 
 | Measure | Threshold |

@@ -65,8 +65,9 @@ Commands:
          [--max-cells N] [--allow-large] [--shard i/N] [--skip-cached] [--affected] [--no-playwright] [--quick]
                                             Run journeys across contexts x themes x viewports x variants; write matrix report
                                             --quick: minimal matrix (1 context, 1 theme, 1 viewport) for fast feedback
-  decide --matrix <runId> [--baseline <runId>] [--policy <file>]  Evaluate variants against policy; promote/reject/flag
-  auto-promote [--decision <runId>]        Auto-promote PASS variants from latest decision (or specified)
+  decide --matrix <runId> [--baseline <runId>] [--policy <file>] [--evidence <file>]
+                                            Evaluate variants against policy; no human evidence stays candidate
+  auto-promote [--decision <runId>]        Promote PASS variants that carry human evidence
   baselines <list|show|update> [journey] [variant] [--matrix <runId>]  Manage per-journey baselines (doc/uisg/baselines/)
   visual-diff --baseline=<runId> --compare=<runId> [--contexts c|all] [--themes t|all] [--threshold=0.99] [--update-baselines]
                                             Visual regression test with pixelmatch
@@ -82,6 +83,7 @@ Commands:
   contexts [--list]                         Manage context profiles (doc/uisg/contexts.json)
   themes <list|show|generate|check> [id]    Manage token themes (doc/uisg/themes.json)
   variants <list|create|promote|archive|rollback|diff|export>  Variant registry CRUD (doc/uisg/variants.json)
+                                            promote requires --evidence <file>
   ai-generate <surfaceId> <variantId> --prompt <text> [--context <id>] [--from <variant>] [--target <t>] [--create]  AI-assisted variant generation
   predict <train|predict|rank|filter> [--journey <id>] [--variant <id>] [--theme <id>] [--viewport <id>] [--context <id>] [--max-task-time <ms>] [--max-bundle <kb>] [--min-f1 <val>]  Predictive quality model
   adopt <flowId> --baseline <runId> --variant <runId> --hypothesis <text> --metric <name> --actor <name>
@@ -755,13 +757,18 @@ async function main(): Promise<number> {
             const matrixResult = loadMatrixResult(matrixRunId);
             const baselineResult = baselineRunId ? loadMatrixResult(baselineRunId) : null;
             if (!matrixResult) { console.error(`Matrix file not found: ${matrixFile}`); return 1; }
-            const decision = decide(matrixResult, baselineResult, policyFile);
+            const evidenceFile = flags.get('evidence');
+            const evidence = evidenceFile
+                ? (await import('./evidenceGate.js')).readEvidenceManifest(evidenceFile)
+                : {};
+            const decision = decide(matrixResult, baselineResult, policyFile, evidence);
             console.log(`Decision: ${decision.runId}`);
             console.log(`Promoted: ${decision.promoted.join(', ') || 'none'}`);
+            console.log(`Candidates: ${decision.candidates.join(', ') || 'none'}`);
             console.log(`Rejected: ${decision.rejected.join(', ') || 'none'}`);
             console.log(`Flagged: ${decision.flagged.join(', ') || 'none'}`);
             for (const d of decision.decisions) {
-                console.log(`  ${d.surface}/${d.variant}: ${d.status} (score: ${d.softScore.toFixed(2)})${d.hardGateFailures.length ? ` — ${d.hardGateFailures.join('; ')}` : ''}`);
+                console.log(`  ${d.surface}/${d.variant}: ${d.status} (score: ${d.softScore.toFixed(2)}, ${d.evidence.evidenceClass} n=${d.evidence.sampleCount})${d.hardGateFailures.length ? ` — ${d.hardGateFailures.join('; ')}` : ''}`);
             }
             return decision.rejected.length > 0 ? 1 : 0;
         }
@@ -834,11 +841,11 @@ const { hasVariant } = await import('./resolve.js');
                     console.warn(`  ⚠️ Surface ${surface} does not have variant ${variant}, skipping`);
                     continue;
                 }
-                // Find the decision entry for this surface/variant to get metrics
+                // Find the decision entry for this surface/variant to get metrics and evidence
                 const decisionEntry = decision.decisions.find((d: any) => d.surface === journeyOrFlow && d.variant === variant);
                 const metrics = decisionEntry?.metrics;
                 try {
-                    const record = promoteVariant(surface, variant, metrics);
+                    const record = promoteVariant(surface, variant, { metrics, evidence: decisionEntry?.evidence });
                     console.log(`  ✅ Promoted ${surface}/${variant} (from ${journeyOrFlow})`);
                     promotedCount++;
                 } catch (e) {
@@ -846,7 +853,7 @@ const { hasVariant } = await import('./resolve.js');
                 }
             }
             console.log(`Auto-promotion complete: ${promotedCount}/${decision.promoted.length} promoted`);
-            return 0;
+            return promotedCount === decision.promoted.length ? 0 : 1;
         }
         case 'baselines': {
             const [action, journey, variant] = positionals;
@@ -1328,8 +1335,12 @@ const { hasVariant } = await import('./resolve.js');
                 }
                 case 'promote': {
                     if (!surfaceId || !variantId) { console.error('variants promote requires <surfaceId> <variantId>'); return 1; }
+                    const evidenceFile = flags.get('evidence');
+                    if (!evidenceFile) { console.error('variants promote requires --evidence <file>'); return 1; }
+                    const { readVariantEvidence } = await import('./evidenceGate.js');
+                    const evidence = readVariantEvidence(evidenceFile);
                     const metrics = flags.get('metrics') ? JSON.parse(flags.get('metrics')!) : undefined;
-                    const record = promoteVariant(surfaceId, variantId, metrics);
+                    const record = promoteVariant(surfaceId, variantId, { metrics, evidence });
                     console.log(`Promoted ${record.surface}/${record.id}`);
                     return 0;
                 }

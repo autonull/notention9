@@ -52,6 +52,9 @@ pnpm uisg rank                            # (impact*confidence)/effort -> priori
 pnpm uisg select capture --context default # constraints -> selection.json + conflicts
 pnpm uisg contexts --list                 # context profiles
 pnpm uisg adopt <flowId> --baseline <run> --variant <run> --hypothesis <text> --metric <name> --actor <name>
+pnpm uisg decide --matrix <file> --evidence <file>  # evidence-gated statuses; no evidence stays candidate
+pnpm uisg auto-promote --decision <run>  # promotes PASS decisions that carry human evidence
+pnpm uisg variants promote <surfaceId> <variantId> --evidence <file>
 pnpm uisg canonicalize --check-roundtrip  # stable hash; unknown-field policy is explicit
 pnpm uisg regressions                     # apply seeded damage; every expected finding fires
 pnpm uisg diff <baseline> <variant> --semantic
@@ -113,5 +116,30 @@ to refresh it. Screenshots and evidence bundles are generated artifacts, not han
 Generated versus hand-built publish gate remains scaffolding, rejected as a production
 replacement until a human session passes.
 
-Known gaps: response steps in `golden-path`; the generated-surface promotion flag;
-manual critical-path a11y review.
+## Promotion evidence
+
+`decide`, `auto-promote`, and `variants promote` share one gate in
+`optimize/src/uisg/evidenceGate.ts`. A variant is promotable only when all four
+hard gates are `true` and at least one human session is recorded:
+
+```json
+{
+  "evidenceClass": "human",
+  "sampleCount": 1,
+  "runId": "probe-2026-12-02",
+  "gates": {
+    "privacyInvariants": true,
+    "planValid": true,
+    "actionEffectsValid": true,
+    "manualA11yReview": true
+  }
+}
+```
+
+`variants promote` reads one record. `decide` reads
+`{ "variants": { "surface.notesview/dense": { ... } } }`. Missing gates or a
+synthetic class produce `CANDIDATE`; a recorded `false` gate produces `FAIL`.
+Promotion appends `variant-promotion` to `decisions.jsonl` with the run id,
+sample count, class, and gate results.
+
+Known gaps: human evidence for promotion; manual critical-path a11y review.

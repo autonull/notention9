@@ -5,7 +5,12 @@
     "zeroTypeErrors": true,
     "zeroAccessibilityViolations": true,
     "toneViolationsBaseline": 0,
-    "bundleSizeDeltaKb": 5
+    "bundleSizeDeltaKb": 5,
+    "privacyInvariants": true,
+    "planValid": true,
+    "actionEffectsValid": true,
+    "manualA11yReview": true,
+    "humanSessions": 1
   },
   "softGates": {
     "taskTimeMs": { "weight": 0.3, "target": 3000 },

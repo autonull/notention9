@@ -65,18 +65,34 @@ describe('variant registry', () => {
     let dir: string;
     let file: string;
     const previous = process.env.NOTENTION_UISG_VARIANTS;
+    const previousDecisions = process.env.NOTENTION_UISG_DECISIONS;
 
     beforeEach(() => {
         dir = mkdtempSync(join(tmpdir(), 'uisg-variants-'));
         file = join(dir, 'variants.json');
         process.env.NOTENTION_UISG_VARIANTS = file;
+        process.env.NOTENTION_UISG_DECISIONS = join(dir, 'decisions.jsonl');
     });
 
     afterEach(() => {
         rmSync(dir, { recursive: true, force: true });
         if (previous === undefined) delete process.env.NOTENTION_UISG_VARIANTS;
         else process.env.NOTENTION_UISG_VARIANTS = previous;
+        if (previousDecisions === undefined) delete process.env.NOTENTION_UISG_DECISIONS;
+        else process.env.NOTENTION_UISG_DECISIONS = previousDecisions;
     });
+
+    const humanEvidence = {
+        evidenceClass: 'human' as const,
+        sampleCount: 1,
+        runId: 'probe-test',
+        gates: {
+            privacyInvariants: true,
+            planValid: true,
+            actionEffectsValid: true,
+            manualA11yReview: true,
+        },
+    };
 
     it('supports create, list, promote, archive, diff, and export', () => {
         createVariant('surface.test', 'dense', { description: 'Dense list', template: 'item-dense' });
@@ -86,7 +102,10 @@ describe('variant registry', () => {
         expect(() => createVariant('surface.test', 'dense')).toThrow(/already exists/);
         expect(createVariant('surface.test', 'dense-copy', {}, 'dense').template).toBe('item-dense');
 
-        const promoted = promoteVariant('surface.test', 'dense', { bundleKb: 12, f1: 0.91, taskTimeMs: 800, visualPass: true });
+        const promoted = promoteVariant('surface.test', 'dense', {
+            metrics: { bundleKb: 12, f1: 0.91, taskTimeMs: 800, visualPass: true },
+            evidence: humanEvidence,
+        });
         expect(promoted).toMatchObject({ status: 'promoted', metrics: { bundleKb: 12, visualPass: true } });
         expect(promoted.promotedAt).toBeDefined();
 
@@ -103,5 +122,17 @@ describe('variant registry', () => {
 
     it('rejects unknown variants', () => {
         expect(() => promoteVariant('surface.test', 'missing')).toThrow(/not found/);
+    });
+
+    it('keeps a variant without human evidence as candidate', () => {
+        createVariant('surface.test', 'guarded', { description: 'Guarded' });
+
+        expect(() => promoteVariant('surface.test', 'guarded')).toThrow(/no human session/);
+        expect(() => promoteVariant('surface.test', 'guarded', {
+            evidence: { ...humanEvidence, evidenceClass: 'synthetic' },
+        })).toThrow(/no human session/);
+        expect(() => promoteVariant('surface.test', 'guarded', {
+            evidence: { ...humanEvidence, gates: { ...humanEvidence.gates, privacyInvariants: false } },
+        })).toThrow(/privacyInvariants failed/);
     });
 });

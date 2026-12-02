@@ -1,9 +1,20 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { ROOT } from './paths.js';
+import {
+    checkPromotionEvidence,
+    type EvidenceRequirements,
+    type PromotionGate,
+    type PromotionStatus,
+    type VariantEvidence,
+} from './evidenceGate.js';
 
 const POLICY_FILE = resolve(ROOT, 'doc/uisg/policy.json');
 const BASELINES_DIR = resolve(ROOT, 'doc/uisg/baselines');
+const DECISIONS_DIR = resolve(ROOT, 'doc/uisg');
+
+const decisionFile = (runId: string): string =>
+    resolve(process.env.NOTENTION_UISG_DECISION_DIR ?? DECISIONS_DIR, `decision-${runId}.json`);
 
 export interface DecisionPolicy {
     hardGates: {
@@ -11,6 +22,11 @@ export interface DecisionPolicy {
         zeroAccessibilityViolations: boolean;
         toneViolationsBaseline: number;
         bundleSizeDeltaKb: number;
+        privacyInvariants: boolean;
+        planValid: boolean;
+        actionEffectsValid: boolean;
+        manualA11yReview: boolean;
+        humanSessions: number;
     };
     softGates: {
         taskTimeMs: { weight: number; target: number };
@@ -25,11 +41,14 @@ export interface DecisionPolicy {
 export interface VariantDecision {
     surface: string;
     variant: string;
-    status: 'PASS' | 'FAIL' | 'REGRESS';
+    status: 'PASS' | 'FAIL' | 'REGRESS' | 'CANDIDATE';
     hardGateFailures: string[];
     softScore: number;
     metrics: CellMetrics;
     baseline?: CellMetrics;
+    evidence: VariantEvidence;
+    evidenceStatus: PromotionStatus;
+    evidenceReasons: string[];
 }
 
 export interface CellMetrics {
@@ -52,6 +71,7 @@ export interface DecisionResult {
     promoted: string[];
     rejected: string[];
     flagged: string[];
+    candidates: string[];
 }
 
 export interface Baseline {
@@ -63,12 +83,17 @@ export interface Baseline {
     updatedAt: string;
 }
 
-const DEFAULT_POLICY: DecisionPolicy = {
+export const DEFAULT_POLICY: DecisionPolicy = {
     hardGates: {
         zeroTypeErrors: true,
         zeroAccessibilityViolations: true,
         toneViolationsBaseline: 0,
         bundleSizeDeltaKb: 5,
+        privacyInvariants: true,
+        planValid: true,
+        actionEffectsValid: true,
+        manualA11yReview: true,
+        humanSessions: 1,
     },
     softGates: {
         taskTimeMs: { weight: 0.3, target: 3000 },
@@ -221,10 +246,21 @@ export function updateBaseline(
     return baseline;
 }
 
+const requirementsFrom = (policy: DecisionPolicy): EvidenceRequirements => ({
+    gates: [
+        policy.hardGates.privacyInvariants !== false && 'privacyInvariants',
+        policy.hardGates.planValid !== false && 'planValid',
+        policy.hardGates.actionEffectsValid !== false && 'actionEffectsValid',
+        policy.hardGates.manualA11yReview !== false && 'manualA11yReview',
+    ].filter((gate): gate is PromotionGate => Boolean(gate)),
+    humanSessions: policy.hardGates.humanSessions ?? 1,
+});
+
 export function decide(
     results: { cells: Array<{ journey: string; variant?: string; metrics: CellMetrics; visualPass?: boolean }> },
     baselineResults: { cells: Array<{ journey: string; variant?: string; metrics: CellMetrics; visualPass?: boolean }> } | null,
-    policyFile?: string
+    policyFile?: string,
+    evidence: Record<string, VariantEvidence> = {}
 ): DecisionResult {
     const policy = loadPolicy(policyFile);
     const runId = `decision-${Date.now()}`;
@@ -265,11 +301,18 @@ export function decide(
         const hardGateFailures = checkHardGates(cell.metrics, baseline, cellPolicy);
         const softScore = calculateSoftScore(cell.metrics, baseline, cellPolicy);
         const visualPass = cell.visualPass ?? visualBaselineMap.get(cell.journey) ?? true;
+        const verdict = checkPromotionEvidence(evidence[`${cell.journey}/${cell.variant}`], requirementsFrom(cellPolicy));
+        const gateFailures = [
+            ...hardGateFailures,
+            ...verdict.failures.map(gate => `Evidence gate failed: ${gate}`),
+        ];
 
-        let status: 'PASS' | 'FAIL' | 'REGRESS' = 'PASS';
+        let status: VariantDecision['status'] = 'PASS';
 
-        if (hardGateFailures.length > 0) {
+        if (gateFailures.length > 0) {
             status = 'FAIL';
+        } else if (verdict.status === 'candidate') {
+            status = 'CANDIDATE';
         } else if (baseline && !visualPass) {
             status = 'REGRESS';
         } else if (softScore < 0.5) {
@@ -280,20 +323,24 @@ export function decide(
             surface: cell.journey,
             variant: cell.variant,
             status,
-            hardGateFailures,
+            hardGateFailures: gateFailures,
             softScore,
             metrics: cell.metrics,
             baseline,
+            evidence: verdict.evidence,
+            evidenceStatus: verdict.status,
+            evidenceReasons: verdict.reasons,
         });
     }
 
     const promoted = decisions.filter(d => d.status === 'PASS').map(d => `${d.surface}/${d.variant}`);
     const rejected = decisions.filter(d => d.status === 'FAIL').map(d => `${d.surface}/${d.variant}`);
     const flagged = decisions.filter(d => d.status === 'REGRESS').map(d => `${d.surface}/${d.variant}`);
+    const candidates = decisions.filter(d => d.status === 'CANDIDATE').map(d => `${d.surface}/${d.variant}`);
 
-    const result: DecisionResult = { runId, decisions, promoted, rejected, flagged };
+    const result: DecisionResult = { runId, decisions, promoted, rejected, flagged, candidates };
 
-    writeFileSync(resolve(ROOT, `doc/uisg/decision-${runId}.json`), JSON.stringify(result, null, 2) + '\n');
+    writeFileSync(decisionFile(runId), JSON.stringify(result, null, 2) + '\n');
 
     return result;
 }

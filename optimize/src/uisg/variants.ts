@@ -1,10 +1,16 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import type { SurfaceVariant, SurfaceVariantStatus, VariantMetrics, UisgSurface } from './types.js';
 import { loadGraph, saveGraph } from './cli.js';
 import { ROOT } from './paths.js';
+import {
+    checkPromotionEvidence,
+    type EvidenceRequirements,
+    type VariantEvidence,
+} from './evidenceGate.js';
 
 const DEFAULT_FILE = resolve(ROOT, 'doc/uisg/variants.json');
+const DEFAULT_DECISIONS_FILE = resolve(ROOT, 'doc/uisg/decisions.jsonl');
 
 export interface VariantRecord extends SurfaceVariant {
     surface: string;
@@ -29,6 +35,7 @@ export interface VariantDiff {
 }
 
 const variantsFile = (): string => process.env.NOTENTION_UISG_VARIANTS ?? DEFAULT_FILE;
+const decisionsFile = (): string => process.env.NOTENTION_UISG_DECISIONS ?? DEFAULT_DECISIONS_FILE;
 
 const empty = (): VariantsData => ({ version: 1, updatedAt: new Date().toISOString(), variants: [] });
 
@@ -111,14 +118,24 @@ export function createVariant(surface: string, id: string, patch: VariantPatch =
     return record;
 }
 
-export function promoteVariant(surface: string, id: string, metrics?: VariantMetrics): VariantRecord {
+export interface PromoteVariantOptions {
+    metrics?: VariantMetrics;
+    evidence?: Partial<VariantEvidence>;
+    requirements?: EvidenceRequirements;
+}
+
+export function promoteVariant(surface: string, id: string, options: PromoteVariantOptions = {}): VariantRecord {
     const data = loadVariants();
     const record = findVariant(data, surface, id);
+    const verdict = checkPromotionEvidence(options.evidence, options.requirements);
+    if (verdict.status !== 'promotable') {
+        throw new Error(`Promotion denied for ${surface}/${id}: ${verdict.reasons.join(', ')}`);
+    }
     const now = new Date().toISOString();
     record.status = 'promoted';
     record.promotedAt = now;
     record.updatedAt = now;
-    if (metrics) record.metrics = metrics;
+    if (options.metrics) record.metrics = options.metrics;
     saveVariants(data);
 
     // Update graph.json
@@ -133,6 +150,18 @@ export function promoteVariant(surface: string, id: string, metrics?: VariantMet
         graph.nodes[surfaceIdx] = { ...surfaceNode, variants, defaultVariant: id };
         saveGraph(graph);
     }
+
+    appendFileSync(decisionsFile(), JSON.stringify({
+        type: 'variant-promotion',
+        surface,
+        variant: id,
+        status: 'promoted',
+        runId: verdict.evidence.runId,
+        sampleCount: verdict.evidence.sampleCount,
+        evidenceClass: verdict.evidence.evidenceClass,
+        gates: verdict.evidence.gates,
+        at: now,
+    }) + '\n');
 
     return record;
 }
