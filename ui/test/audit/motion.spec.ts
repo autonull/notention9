@@ -1,5 +1,6 @@
 import {test, expect} from '@playwright/test';
-import {seed, demoNotes, defaultSettings} from '../fixtures/workspace';
+import {seed} from '../support/seed';
+import {demoNotes, defaultSettings} from '../fixtures/workspace';
 
 test.describe.configure({retries: 0});
 

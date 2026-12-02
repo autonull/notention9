@@ -1,5 +1,6 @@
 import {test, expect} from '@playwright/test';
-import {seed, demoNotes, defaultSettings} from '../fixtures/workspace';
+import {seed} from '../support/seed';
+import {demoNotes, defaultSettings} from '../fixtures/workspace';
 
 const VIEWPORTS = [
     {name: 'mobile', width: 360, height: 640},
