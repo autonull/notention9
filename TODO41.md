@@ -1,6 +1,6 @@
 # TODO41 — Demo first, then unify
 
-**Status:** Draft, 2026-12-02
+**Status:** Executing, 2026-12-02
 **Supersedes:** `TODO40.plan.md` for execution order only.
 **Keeps:** `TODO40.md` as the architecture assessment and `TODO40.plan.md` as the record of landed work.
 
@@ -46,6 +46,7 @@ Resolve open choices now:
 - `surface.match-card` -> `MatchCard` is generated from the existing `item` template.
 - Generated and hand-built cards are compared at `?uisg=1&parity=1`.
 - Golden-path parity passes with 0 serious or critical axe findings.
+- The 65-second demo video and the four screenshots exist for 2026-12-02.
 - `pnpm uisg check --compile` is green.
 - `pnpm verify` fails only the 2 pre-existing `optimize/src/uisg/uisg.test.ts` seeded-regression tests.
 
@@ -68,10 +69,11 @@ generated:   1 candidate surface, not promoted
 - ~~The graph flow for `golden-path` is synthetic. `uisg run` uses the linked registered journey.~~ Fixed in P2.1.
 - ~~D2 has four effects and four predicates but no demo response step or effect links.~~ Fixed in P2.2/P2.3.
 - ~~D4 has no selection flag or trace for the generated surface.~~ Fixed in P2.4.
-- C7/D6 has no enforced resolver order or runtime-boundary document.
+- ~~C7/D6 has no enforced resolver order or runtime-boundary document.~~ Fixed in P3.1/P3.2.
 - A4/A6-A8 and E1-E4 have not started.
 - The generated card is not the default.
-- P1.5 has no recorded 60-90 second video yet; only the evidence bundle screenshots exist.
+- ~~P1.5 has no recorded 60-90 second video yet; only the evidence bundle screenshots exist.~~
+  Fixed: `doc/evidence/demo-2026-12-02/demo-2026-12-02.mp4` runs 65 seconds.
 - Phase 3 has not started.
 
 ### 1.2.1 Implementation notes (2026-12-02)
@@ -98,6 +100,14 @@ generated:   1 candidate surface, not promoted
   trace per seam/strategy pair.
 - P3.2 documents code authority, the dev-preview boundary, and the candidate card in
   the README and `ADR-040-uisg-runtime.md`.
+- P1.5 records through `ui/test/showcase/demo-video.scene.ts`: the showcase project
+  drives the seeded loop, captures frames at 6 fps, and encodes two clips with ffmpeg
+  before concatenating them. It reuses the showcase seed and network isolation.
+  The clip asserts no console errors and 0 serious/critical axe findings.
+- P1.6 records the pre-existing optimize baseline: 2 failures in
+  `optimize/src/uisg/uisg.test.ts` (missing `flow-state` seed family in the catalogue).
+  The `golden-path` "respond to a match" Playwright test now matches P2.2: the request
+  stays selected, the toast offers View response and Undo, and Undo restores `open`.
 - P3.3 keeps one resolver. `resolveGeneratedSurface` adds the final
   `generated-component` step to the existing order, records surface, component, and
   fallback, and returns the hand-built card when the candidate is not requested or
@@ -116,8 +126,6 @@ generated:   1 candidate surface, not promoted
 
 | TODO40 | Remaining task | Phase |
 |---|---|---|
-| P1.5 | Record the 60-90 second demo video | Phase 1 |
-| P1.6 | Close DEMO-4 and update counts | Phase 1 |
 | A4 | Encrypted local storage at rest | Phase 4 |
 | A6 | Loopback-only authenticated agent | Phase 4 |
 | A7 | MCP tools through policy and approval | Phase 4 |
@@ -128,8 +136,8 @@ generated:   1 candidate surface, not promoted
 | F1-F4 | Transport-neutral sharing, Nostr, Meshtastic, private groups | Phase 7 |
 | F5 | Defer deeper protocol work | Phase 7 non-goal |
 
-D1, D3, D5, D2, D4, B4, and B5 are done. C0-C5 and DEMO-1 through DEMO-3 are done.
-DEMO-4 runs; only its recording remains.
+D1, D3, D5, D2, D4, B4, and B5 are done. C0-C5, C6-C7, D6-D7, and DEMO-1 through
+DEMO-4 are done. Phase 1 closes with the recorded demo.
 
 ## 3. Efficiency rules
 
@@ -852,8 +860,8 @@ Do not run full `pnpm verify` as a progress loop.
 - [x] P1.2 Remove the duplicate match-card artifact.
 - [x] P1.3 Apply graph cleanup; regenerate skeleton and README counts.
 - [x] P1.4 Run `pnpm uisg run flow.golden-path`.
-- [ ] P1.5 Record the video and screenshots. *(blocked: the run bundle has screenshots, but no 60-90 second video has been recorded)*
-- [ ] P1.6 Update progress and close DEMO-4. *(P1.1-P1.4 done; close after P1.5)*
+- [x] P1.5 Record the video and screenshots.
+- [x] P1.6 Update progress and close DEMO-4.
 
 ### Phase 2
 - [x] P2.1 Convert registered demo steps to graph steps.
@@ -894,17 +902,11 @@ Do not run full `pnpm verify` as a progress loop.
 - [ ] F5 Defer deeper protocol work.
 
 ## 19. Immediate next actions
-Phase 1 is code-complete through P1.4. Phases 2 and 3 are code-complete.
-Do not start Trust work before DEMO-4 is recorded.
+Phase 1 is complete: the demo is recorded and DEMO-4 is closed. Phases 2 and 3 are
+code-complete. Trust work (Phase 4) and evidence work (Phase 5) are next.
 
-1. Record and save the 60-90 second demo to `doc/evidence/demo-2026-12-02/` (P1.5).
-   This needs a human at the screen: the existing `pnpm showcase -s golden-path`
-   recorder only produces a 12-second dashboard scenario, so it cannot cover the
-   composer, explained match, response, and parity shots. Follow the shot list in
-   P1.5 and save the clip next to the four screenshots.
-2. Close DEMO-4 and update the verified-state counts (P1.6).
-3. After P1.5, run trust work (Phase 4) and evidence work (Phase 5).
-   Phase 6 and Phase 7 stay blocked until those gates pass.
+1. Phase 4, P4.1a: add the encrypted storage adapter over the existing envelope.
+2. In parallel, start Phase 5 P5.1: run five human sessions on the recorded loop.
+3. Phase 6 and Phase 7 stay blocked until Trust and Evidence pass.
 
-Known blockers: P1.5 needs a human screen recording; P5.1 needs five human sessions.
-Everything else in Phase 4-7 is gated behind those, so no code change can close it.
+Known blockers: P5.1 needs five human sessions. The demo video is no longer a blocker.

@@ -56,10 +56,10 @@ full unification refactor.**
 | **A9** Privacy invariants | **Done** | `core/src/tests/privacy/privacyInvariants.test.ts` checks recipient and discovery shares for nostr and meshtastic: no body, title, or selected value; `decideShare` does not mutate. `pnpm test:privacy` adds `scripts/privacy-leak-check.ts`. |
 | **C0–C5** | **Done** | `ui/src/components/items/MatchCard.tsx` is generated from `surface.match-card` with the existing `item` template. `validateAgainstRegistry` rejects duplicate IDs, duplicate component names, and unknown components; `uisg check --compile` runs it and validates registered compositions. |
 | **D1** | **Done** | `syncGraphWithCode` links ready journeys, scanned surfaces, seams, and strategies; `sync --apply` mutates one graph and regenerates README counts. `graph truth` and `README counts` are now gates in `uisg check`. |
-| **D2** | **Partial** | Test and loop predicates and effects exist in the graph. Response steps in `golden-path` and per-step effect links remain. |
+| **D2** | **Done** | `golden-path` has the response step (`Respond` -> `note.status` `matched` -> `response-sent`). Demo actions link to `effect.send-response` and `effect.publish-public`; `uisg run flow.golden-path` passes. |
 | **D3** | **Done** | `EFFECT_ACTIONS` maps graph effects to `ActionKind`; `validateAgainstRegistry` fails an effect with no runtime definition; consequential effects require approval through the existing policy. |
 | **D5** | **Done** | `uisg check` now fails on missing ready journeys, scanned surfaces, stale generated artifacts, invalid compositions, stale skeleton, and stale README counts. |
-| **D4, DEMO-4** | Not started | See section 14. |
+| **D4, DEMO-4** | **Done (recorded)** | `?generated=match-card` selects the generated card through the strategy resolver and records the choice. DEMO-4 runs; `doc/evidence/demo-2026-12-02/demo-2026-12-02.mp4` is the 65-second recording with four screenshots. |
 | **A4, A6–A10, E, F** | Not started | See section 14. |
 | **DEMO-1** | **Done (local)** | `ui/test/journeys/golden-path.spec.ts` "respond to a match" runs in Playwright: need → match → response → status `matched` and a `respond` timeline entry. |
 | **DEMO-2** | **Done (two profiles)** | `simulator/src/scenarios/SealedRemote.test.ts` runs two isolated simulator profiles against the existing relay. The raw event lacks the body sentinel; the recipient opens the sealed response. This uses agent profiles rather than BrowserManager contexts; the exit criteria hold. |
