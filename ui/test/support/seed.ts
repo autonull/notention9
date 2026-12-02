@@ -42,7 +42,8 @@ export async function seed(page: Page, options: SeedOptions) {
     const url = hash ? `${baseURL}/${hash}` : baseURL;
     await page.goto(url);
     await page.waitForSelector('[data-ready]');
-    await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 300)));
+    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
 
     const entries: Record<string, unknown> = {};
     if (options.notes) entries[STORAGE_KEYS.notes] = options.notes;
@@ -55,7 +56,7 @@ export async function seed(page: Page, options: SeedOptions) {
     await page.reload();
     await page.waitForSelector('[data-ready]');
     await page.evaluate(() => document.fonts.ready);
-    await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 250)));
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
 }
 
 export async function clearStorage(page: Page) {

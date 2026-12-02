@@ -95,7 +95,7 @@ test('network no identity', async ({page}) => {
 
 test('settings networks', async ({page}) => {
     await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/settings/network'});
-    await page.getByRole('tabpanel', {name: 'Networks'}).waitFor({timeout: 10_000});
+    await page.locator('#settings-panel-network').waitFor({timeout: 10_000});
     await snap(page, {
         area: 'settings',
         state: 'networks',

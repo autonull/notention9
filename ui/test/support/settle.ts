@@ -9,7 +9,6 @@ export const settle = async (page: Page) => {
     await page.waitForSelector('[data-ready]');
     await page.evaluate(() => document.fonts.ready);
     await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
-    await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 150)));
 
     // Wait for DevBridge to install the bridge (requires __OPTIMIZE_RUN_ID__ to be set)
     // Only wait if __OPTIMIZE_RUN_ID__ is set (optimize runs)

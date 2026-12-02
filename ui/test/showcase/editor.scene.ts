@@ -60,7 +60,7 @@ test('editor publish panel', async ({page}) => {
     await seed(page, {notes: [noteWithDetails()], settings: defaultSettings(), hash: '#notes/scene-editor-note'});
     await page.getByTestId('editor-content').waitFor({timeout: 15_000});
     await page.getByRole('button', {name: 'Publish', exact: true}).click();
-    await page.waitForSelector('text=Review before publishing');
+    await page.getByRole('heading', {name: 'Review this share'}).waitFor({timeout: 5_000});
     await snap(page, {
         area: 'editor',
         state: 'publish-panel',
