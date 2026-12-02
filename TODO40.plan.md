@@ -53,6 +53,7 @@ full unification refactor.**
 | **A3** Seal non-public shares | **Done** | `core/src/network/shareSeal.ts`: NIP-44 recipient payload, discovery hash, expiry; `openShare` rejects wrong recipient and expired envelopes. No semantic values in `t`/`property` tags for sealed shares. |
 | **B1** Loop protocol | **Done** | `projectMatchState`; `core/src/tests/matchProjection.compat.test.ts` proves `commitmentLifecycle` agrees with `deriveChainState` for every demo transition. |
 | **A5** Gate every transport | **Done** | `NetworkRegistry.publish` is the only entry point; providers expose `canSend`/`sendShare` and return `DeliveryReceipt`; Nostr queues failed deliveries in the existing `Outbox`; Meshtastic rejects oversized shares. |
+| **A9** Privacy invariants | **Done** | `core/src/tests/privacy/privacyInvariants.test.ts` checks recipient and discovery shares for nostr and meshtastic: no body, title, or selected value; `decideShare` does not mutate. `pnpm test:privacy` adds `scripts/privacy-leak-check.ts`. |
 | **A4, A6–A10, C, D, E, F** | Not started | See section 14. |
 | **DEMO-1** | **Done (local)** | `ui/test/journeys/golden-path.spec.ts` "respond to a match" runs in Playwright: need → match → response → status `matched` and a `respond` timeline entry. |
 | **B2-local** | **Done (local)** | `createResponseNote` + `respond` receipt + `matched` projection; response toast offers View response and Undo. Undo appends `withdraw`, restores the previous status, and keeps the note. |
@@ -1448,10 +1449,9 @@ A release is ready for external users only when all of these are true:
 
 ## 14. Remaining work, in order
 
-Done: P0.1–P0.3, A1, A2, A3, A5, B1, B7, B2-local, B2-remote, B3, B6-local, DEMO-1 (local), M0.
+Done: P0.1–P0.3, A1, A2, A3, A5, A9, B1, B7, B2-local, B2-remote, B3, B6-local, DEMO-1 (local), M0.
 
-M1 is complete, and the sealed response path exists. A9 still gates DEMO-2: add
-the privacy invariants and leak check before the remote demo.
+M1 and M2 are complete. DEMO-2 is next.
 
 Do these in order.
 
@@ -1462,11 +1462,11 @@ Do these in order.
 3. **D1–D5** Extend `uisg check` coverage, make missing surfaces/orphans fail, and
    register `golden-path`; run DEMO-4.
 4. **C7, D6** Enforce one resolver order and document the runtime boundary.
-5. **A4, A6–A9** Add local encryption, agent binding/auth, MCP approval routing,
-   plugin manifests, and the A9 privacy invariants before external release.
+5. **A4, A6–A8** Add local encryption, agent binding/auth, MCP approval routing,
+   and plugin manifests before external release.
 6. **E1–E4** Run human sessions and require evidence for promotion.
 7. **C8, D7** Delete the duplicate UI and graph sources only after the evidence gate.
 
 **The order is deliberate:** a working demo first, then trust, then unification. The
-local loop, follow-through, and sealed response exist; prove the two-profile demo next,
-then unify.
+local loop, follow-through, sealed response, and privacy gate exist; prove the
+two-profile demo next, then unify.
