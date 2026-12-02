@@ -36,14 +36,9 @@ export async function setupMcpServer(app: Express) {
             description: tool.description,
             inputSchema: tool.schema as any
         }, async (args: any, extra: any) => {
-            const result = await tool.handler(args);
-            if (typeof result === 'string') {
-                return { content: [{ type: 'text', text: result }] };
-            }
-            if (typeof result === 'object' && result !== null && !('content' in result)) {
-                return { content: [{ type: 'text', text: JSON.stringify(result, null, 2) }] };
-            }
-            return result;
+            return registry.execute(tool.name, args, {
+                approvalId: extra?._meta?.approvalId ?? args?.approvalId,
+            });
         });
     });
 

@@ -10,6 +10,7 @@ import { setupMcpServer } from './server/McpServer.js';
 import { Server as HttpServer } from 'http';
 import { NostrRelay } from '@notention/core';
 import { MCP_PATHS } from './constants.js';
+import { AgentAuth, createRateLimit } from './server/Auth.js';
 
 export interface AgentServerOptions {
     relay?: boolean;
@@ -21,6 +22,7 @@ export class AgentServer {
     private wss: WebSocketServer | null = null;
     private socketController: SocketController | null = null;
     private relay: NostrRelay | null = null;
+    private auth: AgentAuth | null = null;
     private port: number = 0;
 
     constructor() {
@@ -34,12 +36,15 @@ export class AgentServer {
     async start(port?: number, options: AgentServerOptions = {}) {
         const config = ConfigManager.getInstance().getConfig();
         const PORT = port !== undefined ? port : config.server.port;
+        const HOST = config.server.host;
 
+        this.auth = await AgentAuth.create({allowedOrigins: config.server.allowedOrigins});
         this.initExpress();
+        this.setupAuthBootstrap();
         await this.setupMcp();
         this.setupStaticServing();
 
-        await this.startHttpServer(PORT);
+        await this.startHttpServer(PORT, HOST);
         this.setupWebsocket();
         if (options.relay) this.setupRelay();
         await this.initAgentSystem();
@@ -59,16 +64,55 @@ export class AgentServer {
     }
 
     private initExpress() {
-        this.app.use(express.json());
+        this.app.disable('x-powered-by');
+        this.app.use(express.json({limit: '1mb'}));
+        this.app.use(createRateLimit(300, 60_000));
+        this.app.use((req, res, next) => {
+            res.setHeader('X-Content-Type-Options', 'nosniff');
+            res.setHeader('Referrer-Policy', 'no-referrer');
+            if (req.path.startsWith('/mcp') && !this.auth!.isOriginAllowed(req.headers.origin, req.headers.host)) {
+                res.status(403).json({error: 'origin_not_allowed'});
+                return;
+            }
+            next();
+        });
+        this.app.use('/mcp', (req, res, next) => this.auth!.requireAuth(req, res, next));
     }
 
-    private startHttpServer(port: number): Promise<void> {
+    private setupAuthBootstrap() {
+        this.app.use((req, res, next) => {
+            const token = req.query.token;
+            if (typeof token === 'string') {
+                if (!this.auth!.isTokenValid(token)) {
+                    res.status(401).json({error: 'unauthorized'});
+                    return;
+                }
+                this.auth!.setSessionCookie(res);
+                const url = new URL(req.originalUrl, `http://${req.headers.host ?? 'localhost'}`);
+                url.searchParams.delete('token');
+                res.redirect(`${url.pathname}${url.search}`);
+                return;
+            }
+            if (
+                req.method === 'GET' &&
+                !req.headers.cookie &&
+                req.accepts('html') &&
+                this.auth!.isOriginAllowed(req.headers.origin, req.headers.host)
+            ) {
+                this.auth!.setSessionCookie(res);
+            }
+            next();
+        });
+    }
+
+    private startHttpServer(port: number, host: string): Promise<void> {
         return new Promise((resolve) => {
-            this.server = this.app.listen(port, () => {
+            this.server = this.app.listen(port, host, () => {
                 const addr = this.server?.address();
                 const realPort = typeof addr === 'object' && addr ? addr.port : port;
+                const address = typeof addr === 'object' && addr ? addr.address : host;
                 this.port = realPort;
-                log('Server', `Notention running on http://localhost:${realPort}`);
+                log('Server', `Notention bound to http://${address}:${realPort}`);
                 resolve();
             });
         });
@@ -101,8 +145,30 @@ export class AgentServer {
             return;
         }
 
-        this.wss = new WebSocketServer({ server: this.server, path: MCP_PATHS.WS_AGENT });
-        this.wss.on('connection', (ws) => this.handleClientConnection(ws));
+        this.wss = new WebSocketServer({noServer: true});
+        this.server.on('upgrade', (request, socket, head) => {
+            let pathname: string;
+            try {
+                pathname = new URL(request.url ?? '/', `http://${request.headers.host ?? 'localhost'}`).pathname;
+            } catch {
+                socket.destroy();
+                return;
+            }
+            if (pathname !== MCP_PATHS.WS_AGENT) return;
+
+            const auth = this.auth;
+            if (
+                !auth ||
+                !auth.isOriginAllowed(request.headers.origin, request.headers.host) ||
+                !auth.isAuthorized(request as never)
+            ) {
+                socket.write('HTTP/1.1 401 Unauthorized\r\nConnection: close\r\n\r\n');
+                socket.destroy();
+                return;
+            }
+
+            this.wss!.handleUpgrade(request, socket, head, ws => this.handleClientConnection(ws));
+        });
     }
 
     private setupRelay() {

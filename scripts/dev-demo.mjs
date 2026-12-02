@@ -1,4 +1,5 @@
 import {spawn} from 'node:child_process';
+import {randomBytes} from 'node:crypto';
 
 const run = (command, args, env = {}) => {
     const child = spawn(command, args, {
@@ -13,10 +14,15 @@ const run = (command, args, env = {}) => {
     return child;
 };
 
+const agentToken = randomBytes(32).toString('hex');
+
 const children = [
-    run('pnpm', ['--filter', '@notention/agent', 'start', '--', '--relay']),
+    run('pnpm', ['--filter', '@notention/agent', 'start', '--', '--relay'], {
+        NOTENTION_AGENT_TOKEN: agentToken,
+    }),
     run('pnpm', ['--filter', '@notention/ui', 'dev'], {
         VITE_ENABLE_AGENT: 'true',
+        VITE_AGENT_TOKEN: agentToken,
     }),
 ];
 

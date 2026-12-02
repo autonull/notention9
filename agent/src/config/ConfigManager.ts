@@ -2,7 +2,9 @@ import { z } from 'zod';
 
 export interface AgentConfig {
     server: {
+        host: string;
         port: number;
+        allowedOrigins: string[];
     };
     mcp: {
         serverName: string;
@@ -41,7 +43,11 @@ export class ConfigManager {
         // Load from environment variables or defaults
         return {
             server: {
-                port: Number(process.env.PORT) || 3000
+                host: process.env.NOTENTION_AGENT_HOST || '127.0.0.1',
+                port: Number(process.env.PORT) || 3000,
+                allowedOrigins: process.env.NOTENTION_ALLOWED_ORIGINS
+                    ? process.env.NOTENTION_ALLOWED_ORIGINS.split(',').map(origin => origin.trim()).filter(Boolean)
+                    : ['http://localhost:5173', 'http://127.0.0.1:5173'],
             },
             mcp: {
                 serverName: process.env.MCP_SERVER_NAME || 'notention-agent',

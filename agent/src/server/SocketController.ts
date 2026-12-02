@@ -1,10 +1,11 @@
 import { WebSocket } from 'ws';
 import { PersistenceService } from '../persistence.js';
 import { FeedbackCollector } from '../feedback/FeedbackCollector.js';
-import { Note, Feedback, SuggestionOrchestrator, SuggestionEvent, NoteSuggestion, createActionApprovalManager, type ActionApprovalManager, type CapabilityType } from '@notention/core';
+import { Note, Feedback, SuggestionOrchestrator, SuggestionEvent, NoteSuggestion, type CapabilityType } from '@notention/core';
 import { error, log } from '../core/utils.js';
 import { MeshtasticAgentManager } from '../network/MeshtasticAgentManager.js';
 import { tryCatch } from '../utils/errorHandling.js';
+import { approvalBroker } from './ApprovalBroker.js';
 
 interface SocketMessage {
   type: string;
@@ -26,7 +27,6 @@ export class SocketController {
   private meshtasticManager: MeshtasticAgentManager;
   private suggestionSubscriptions = new Map<string, Set<WebSocket>>();
   private suggestionOrchestrator: SuggestionOrchestrator;
-  private actionApprovalManager: ActionApprovalManager;
 
   constructor(
     private feedbackCollector: FeedbackCollector
@@ -36,11 +36,10 @@ export class SocketController {
     });
     this.suggestionOrchestrator = SuggestionOrchestrator.getInstance();
     this.setupSuggestionEventForwarding();
-    this.initActionApprovalManager();
-  }
-
-  private initActionApprovalManager(): void {
-    this.actionApprovalManager = createActionApprovalManager();
+    approvalBroker.subscribe(request => this.broadcast({
+      type: 'action_approval_required',
+      payload: request,
+    }));
   }
 
   private setupSuggestionEventForwarding(): void {
@@ -160,59 +159,59 @@ export class SocketController {
 
       // Action execution with approval
       execute_action: async () => {
-        if (!this.actionApprovalManager) {
-          sendResponse(ws, id, false, { message: 'Action approval system not initialized' });
-          return;
-        }
-
         const { action, noteId } = payload as { action: any; noteId?: string };
         if (!action || !action.type) {
           sendResponse(ws, id, false, { message: 'Invalid action: missing type' });
           return;
         }
 
-        // Build capability list from action
-        const capabilities = this.extractCapabilitiesFromAction(action);
-
-        // Request approval
-        const request = await this.actionApprovalManager.requestApproval({
-            kind: action.type,
-            scope: action.scope || '*',
-            preview: this.generateActionPreview(action),
-            capabilities,
-            noteId: payload.noteId,
+        const request = await approvalBroker.create({
+          kind: action.type,
+          scope: action.scope || '*',
+          preview: this.generateActionPreview(action),
+          capabilities: this.extractCapabilitiesFromAction(action),
+          noteId,
         });
 
-        // Send approval request to UI
         sendResponse(ws, id, true, {
-            type: 'action_approval_required',
-            payload: {
-                requestId: request.id,
-                kind: request.kind,
-                scope: request.scope,
-                preview: request.preview,
-                capabilities: request.capabilities,
-                requestedAt: request.requestedAt,
-                expiresAt: request.expiresAt,
-                noteId: request.noteId,
-            }
+          type: 'action_approval_required',
+          payload: request,
         });
 
-        // Wait for approval decision (with timeout)
-        const approvalResult = await this.waitForApproval(request.id, 5 * 60 * 1000);
-        if (!approvalResult || approvalResult.decision !== 'approve') {
-            sendResponse(ws, id, false, { message: 'Action denied or expired', approved: false });
-            return;
+        const approval = await approvalBroker.waitFor(request.id);
+        if (approval.decision !== 'approve') {
+          sendResponse(ws, id, false, { message: 'Action denied or expired', approved: false });
+          return;
         }
 
-        // Execute the approved action
         try {
-            const result = await this.executeActionWithApproval(action, request.id, approvalResult);
-            sendResponse(ws, id, true, { type: 'action_result', payload: result });
+          const result = await this.executeActionWithApproval(action, request.id, approval);
+          sendResponse(ws, id, true, { type: 'action_result', payload: result });
         } catch (e) {
-            error('ActionExecutor', 'Action execution failed', e as Error);
-            sendResponse(ws, id, false, { message: (e as Error).message });
+          error('ActionExecutor', 'Action execution failed', e as Error);
+          sendResponse(ws, id, false, { message: (e as Error).message });
         }
+      },
+
+      action_approval_decision: async () => {
+        const { requestId, decision, reason } = payload as {
+          requestId: string;
+          decision: 'approve' | 'deny';
+          reason?: string;
+        };
+        if (!requestId || (decision !== 'approve' && decision !== 'deny')) {
+          sendResponse(ws, id, false, { message: 'Invalid approval decision' });
+          return;
+        }
+        const resolved = await approvalBroker.decide(requestId, decision, reason);
+        sendResponse(ws, id, true, { type: 'action_approval_resolved', payload: resolved });
+      },
+
+      get_pending_approvals: async () => {
+        sendResponse(ws, id, true, {
+          type: 'pending_approvals',
+          payload: approvalBroker.getPending(),
+        });
       },
 
       // No-op handlers
@@ -304,47 +303,12 @@ export class SocketController {
   }
 
   /**
-   * Wait for approval decision with timeout
-   * In a real implementation, this would listen for a WebSocket message from the UI
-   * For now, we use a polling mechanism with a timeout
-   */
-  private async waitForApproval(requestId: string, timeoutMs: number): Promise<{ decision: 'approve' | 'deny'; scope?: string; undoUntil?: string } | null> {
-    const startTime = Date.now();
-    const checkInterval = 500;
-
-    return new Promise((resolve) => {
-      const checkApproval = () => {
-        const elapsed = Date.now() - startTime;
-        if (elapsed > timeoutMs) {
-          return resolve(null);
-        }
-        
-        // In a real implementation, this would check a decision queue
-        // For now, we simulate by checking if the request has been resolved
-        // The actual approval comes from the UI via WebSocket
-        
-        // This is a placeholder - real implementation would wait for a WebSocket message
-        // from the UI with the approval decision
-        setTimeout(checkApproval, checkInterval);
-      };
-      checkApproval();
-    });
-  }
-
-  /**
-   * Execute an approved action
+   * Execute an approved action through the ledger-backed approval manager.
    */
   private async executeActionWithApproval(action: any, requestId: string, approval: any): Promise<any> {
-    // Log execution start
-    const { log } = await import('../core/utils.js');
-    log('ActionExecutor', `Executing approved action: ${action.type}`, { requestId });
-
-    // Import action executor
+    log('ActionExecutor', `Executing approved action: ${action.type}`, { requestId, approval });
     const { executeAction } = await import('../core/actionExecutor.js');
-    
-    // Execute the action
-    const result = await executeAction(action);
-    
+    const { result } = await approvalBroker.executeApproved(requestId, () => executeAction(action));
     return result;
   }
 }
