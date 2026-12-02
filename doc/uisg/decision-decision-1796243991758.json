@@ -1,0 +1,76 @@
+{
+  "runId": "decision-1796243991758",
+  "decisions": [
+    {
+      "surface": "empty-state-notes-all",
+      "variant": "notes-all",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "empty-state-notes-all",
+      "variant": "network",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "empty-state-notes-all",
+      "variant": "matches",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    }
+  ],
+  "promoted": [],
+  "rejected": [],
+  "flagged": [],
+  "candidates": [
+    "empty-state-notes-all/notes-all",
+    "empty-state-notes-all/network",
+    "empty-state-notes-all/matches"
+  ]
+}
