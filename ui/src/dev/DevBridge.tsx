@@ -6,7 +6,7 @@ import { detectConflicts } from '@notention/core';
 import { useView } from '../hooks/useViewContext';
 import { usePendingConfirmations } from '../hooks/usePendingConfirmations';
 import { installBridge, updateState, addActionTrace, addPromptTrace } from './bridge';
-import { generatedMatchCardChoice } from './generatedMatchCard';
+import { resolveGeneratedSurface } from '../hooks/useStrategyResolver';
 import { setTraceSink } from '@notention/core';
 import type { SemanticState, ActionTrace, PromptTrace } from '@notention/optimize';
 import type { Property } from '@notention/core';
@@ -50,19 +50,10 @@ export function DevBridge() {
 
     useEffect(() => {
         if (generatedSurfaceTraced) return;
-        const choice = generatedMatchCardChoice(false);
-        if (choice.reason === 'flag-off') return;
+        const resolution = resolveGeneratedSurface('surface.match-card', false);
+        if (resolution.fallback === 'not-requested') return;
         generatedSurfaceTraced = true;
-        addActionTrace({
-            source: 'ui',
-            intent: 'select the generated match card',
-            outcome: 'ok',
-            stateChanges: [
-                { path: 'uisg.surface', to: 'surface.match-card' },
-                { path: 'uisg.strategy', to: 'match' },
-                { path: 'uisg.fallback', to: 'hand-built-only-callbacks (per-match receipt)' },
-            ],
-        });
+        addActionTrace(resolution.trace);
     }, []);
 
     useEffect(() => {

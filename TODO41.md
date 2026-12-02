@@ -98,6 +98,11 @@ generated:   1 candidate surface, not promoted
   trace per seam/strategy pair.
 - P3.2 documents code authority, the dev-preview boundary, and the candidate card in
   the README and `ADR-040-uisg-runtime.md`.
+- P3.3 keeps one resolver. `resolveGeneratedSurface` adds the final
+  `generated-component` step to the existing order, records surface, component, and
+  fallback, and returns the hand-built card when the candidate is not requested or
+  the call site needs per-match receipts. `dev/generatedMatchCard.ts` now declares
+  candidates and their flag only; it no longer decides rendering.
 
 ### 1.3 Why TODO40 stalled
 
@@ -113,7 +118,6 @@ generated:   1 candidate surface, not promoted
 |---|---|---|
 | P1.5 | Record the 60-90 second demo video | Phase 1 |
 | P1.6 | Close DEMO-4 and update counts | Phase 1 |
-| P3.3 | Reuse the existing resolver for generated selection | Phase 3 |
 | A4 | Encrypted local storage at rest | Phase 4 |
 | A6 | Loopback-only authenticated agent | Phase 4 |
 | A7 | MCP tools through policy and approval | Phase 4 |
@@ -862,7 +866,7 @@ Do not run full `pnpm verify` as a progress loop.
 ### Phase 3
 - [x] P3.1 Enforce and trace one resolver order.
 - [x] P3.2 Write the runtime boundary.
-- [ ] P3.3 Reuse the resolver for generated selection.
+- [x] P3.3 Reuse the resolver for generated selection.
 
 ### Phase 4
 - [ ] P4.1a Add the encrypted storage adapter.
@@ -890,12 +894,17 @@ Do not run full `pnpm verify` as a progress loop.
 - [ ] F5 Defer deeper protocol work.
 
 ## 19. Immediate next actions
-
-Phase 1 is code-complete through P1.4. Phase 2 is code-complete.
+Phase 1 is code-complete through P1.4. Phases 2 and 3 are code-complete.
 Do not start Trust work before DEMO-4 is recorded.
 
 1. Record and save the 60-90 second demo to `doc/evidence/demo-2026-12-02/` (P1.5).
-   Reuse the existing `golden-path` run bundle screenshots and one existing recorder.
+   This needs a human at the screen: the existing `pnpm showcase -s golden-path`
+   recorder only produces a 12-second dashboard scenario, so it cannot cover the
+   composer, explained match, response, and parity shots. Follow the shot list in
+   P1.5 and save the clip next to the four screenshots.
 2. Close DEMO-4 and update the verified-state counts (P1.6).
-3. Start Phase 3 with P3.3: reuse the resolver for generated selection.
-4. After Phase 3, run trust work (Phase 4) and evidence work (Phase 5).
+3. After P1.5, run trust work (Phase 4) and evidence work (Phase 5).
+   Phase 6 and Phase 7 stay blocked until those gates pass.
+
+Known blockers: P1.5 needs a human screen recording; P5.1 needs five human sessions.
+Everything else in Phase 4-7 is gated behind those, so no code change can close it.

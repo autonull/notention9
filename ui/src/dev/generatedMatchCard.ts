@@ -1,13 +1,14 @@
-export interface GeneratedMatchCardChoice {
-    render: boolean;
-    reason: 'flag-off' | 'flag-on' | 'hand-built-only-callbacks';
-}
+export const GENERATED_SURFACE_CANDIDATES = {
+    'surface.match-card': { component: 'MatchCard', flag: 'match-card' },
+} as const;
 
-export function generatedMatchCardChoice(hasHandBuiltOnlyCallbacks: boolean): GeneratedMatchCardChoice {
-    const params = new URLSearchParams(window.location.search);
-    const requested = params.get('generated') === 'match-card' ||
-        import.meta.env.VITE_UISG_GENERATED_SURFACE === '1';
-    if (!requested) return { render: false, reason: 'flag-off' };
-    if (hasHandBuiltOnlyCallbacks) return { render: false, reason: 'hand-built-only-callbacks' };
-    return { render: true, reason: 'flag-on' };
+export type GeneratedSurfaceId = keyof typeof GENERATED_SURFACE_CANDIDATES;
+
+export function isGeneratedSurfaceRequested(surfaceId: string): boolean {
+    const candidate = GENERATED_SURFACE_CANDIDATES[surfaceId as GeneratedSurfaceId];
+    if (!candidate) return false;
+    const requested =
+        typeof window !== 'undefined' &&
+        new URLSearchParams(window.location.search).get('generated') === candidate.flag;
+    return requested || import.meta.env.VITE_UISG_GENERATED_SURFACE === '1';
 }

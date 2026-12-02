@@ -17,6 +17,11 @@ import { strategyRegistry, type Seam, type Strategy } from '@notention/core/ui/s
 import { JsonStore } from '@notention/core/storage';
 import { SEAM_ROLES, type SeamRole, resolveSeamId } from '../constants/seams';
 import { initializeStrategySystem, persistUserConfig } from './strategyResolverInit';
+import {
+    GENERATED_SURFACE_CANDIDATES,
+    isGeneratedSurfaceRequested,
+    type GeneratedSurfaceId,
+} from '../dev/generatedMatchCard';
 
 // Strategy context for React components
 export const RESOLUTION_ORDER = [
@@ -40,6 +45,47 @@ export function strategyResolutionTrace(
             ...(strategy ? [] : [{ path: 'uisg.fallback', to: 'no strategy for seam role' }]),
         ],
     };
+}
+
+export type GeneratedSurfaceFallback = 'not-requested' | 'hand-built-only-callbacks';
+
+export interface GeneratedSurfaceResolution {
+    component: string | null;
+    fallback?: GeneratedSurfaceFallback;
+    trace: ActionTrace;
+}
+
+const generatedSurfaceResolution = (
+    surfaceId: string,
+    component: string | null,
+    fallback?: GeneratedSurfaceFallback,
+): GeneratedSurfaceResolution => ({
+    component,
+    ...(fallback ? { fallback } : {}),
+    trace: {
+        source: 'ui',
+        intent: `select ${surfaceId}`,
+        outcome: fallback ? 'blocked' : 'ok',
+        stateChanges: [
+            { path: 'uisg.order', to: RESOLUTION_ORDER.join(' -> ') },
+            { path: 'uisg.surface', to: surfaceId },
+            { path: 'uisg.component', to: component ?? 'hand-built' },
+            ...(fallback ? [{ path: 'uisg.fallback', to: fallback }] : []),
+        ],
+    },
+});
+
+export function resolveGeneratedSurface(
+    surfaceId: string,
+    hasHandBuiltOnlyCallbacks: boolean,
+): GeneratedSurfaceResolution {
+    const candidate = GENERATED_SURFACE_CANDIDATES[surfaceId as GeneratedSurfaceId];
+    if (!candidate || !isGeneratedSurfaceRequested(surfaceId)) {
+        return generatedSurfaceResolution(surfaceId, null, 'not-requested');
+    }
+    return hasHandBuiltOnlyCallbacks
+        ? generatedSurfaceResolution(surfaceId, null, 'hand-built-only-callbacks')
+        : generatedSurfaceResolution(surfaceId, candidate.component);
 }
 
 interface StrategyContextValue {

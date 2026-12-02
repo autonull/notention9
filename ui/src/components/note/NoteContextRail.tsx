@@ -19,7 +19,7 @@ import {cn} from '../../utils/ui';
 import {NextStepStrip} from '../next-steps';
 import {MatchItem} from '../match/MatchItem';
 import {MatchCard} from '../items/MatchCard';
-import {generatedMatchCardChoice} from '../../dev/generatedMatchCard';
+import {resolveGeneratedSurface} from '../../hooks/useStrategyResolver';
 import {ChatPanel} from '../chat/ChatPanel';
 import {NOTE_RAIL_TABS} from '../../config/uiSurfaces';
 import {appendReceipt, projectReceiptChain, receiptChainFor, receiptTimelineFor} from '../../services/matchReceipts';
@@ -222,8 +222,8 @@ export function NoteContextRail({
                             </div>
                         ) : matches.map(match => {
                             const chain = receiptChainFor(note.id, match.note.id);
-                            const generated = generatedMatchCardChoice(!!chain);
-                            if (generated.render) {
+                            const generated = resolveGeneratedSurface('surface.match-card', !!chain);
+                            if (generated.component === 'MatchCard') {
                                 return (
                                     <MatchCard
                                         key={match.note.id}

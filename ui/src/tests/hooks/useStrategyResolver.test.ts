@@ -1,6 +1,10 @@
-import {describe, expect, it} from 'vitest';
+import {afterEach, describe, expect, it} from 'vitest';
 import type {Strategy} from '@notention/core/ui/strategy';
-import {RESOLUTION_ORDER, strategyResolutionTrace} from '../../hooks/useStrategyResolver';
+import {
+    RESOLUTION_ORDER,
+    resolveGeneratedSurface,
+    strategyResolutionTrace,
+} from '../../hooks/useStrategyResolver';
 
 const strategy = {
     id: 'strategy.match.hand-built',
@@ -24,5 +28,40 @@ describe('strategyResolutionTrace', () => {
         expect(trace.outcome).toBe('failed');
         expect(paths(trace)['uisg.strategy']).toBe('none');
         expect(paths(trace)['uisg.fallback']).toBe('no strategy for seam role');
+    });
+});
+
+describe('resolveGeneratedSurface', () => {
+    const selectCandidate = (search: string) => window.history.replaceState({}, '', `/${search}`);
+
+    afterEach(() => selectCandidate(''));
+
+    it('selects the generated component through the resolver order', () => {
+        selectCandidate('?generated=match-card');
+        const resolution = resolveGeneratedSurface('surface.match-card', false);
+        expect(resolution.component).toBe('MatchCard');
+        expect(resolution.fallback).toBeUndefined();
+        expect(paths(resolution.trace)['uisg.order']).toBe(RESOLUTION_ORDER.join(' -> '));
+        expect(paths(resolution.trace)['uisg.component']).toBe('MatchCard');
+    });
+
+    it('falls back to the hand-built card when callbacks are hand-built only', () => {
+        selectCandidate('?generated=match-card');
+        const resolution = resolveGeneratedSurface('surface.match-card', true);
+        expect(resolution.component).toBeNull();
+        expect(resolution.fallback).toBe('hand-built-only-callbacks');
+        expect(resolution.trace.outcome).toBe('blocked');
+        expect(paths(resolution.trace)['uisg.component']).toBe('hand-built');
+    });
+
+    it('keeps the hand-built card when no candidate is requested', () => {
+        const resolution = resolveGeneratedSurface('surface.match-card', false);
+        expect(resolution.component).toBeNull();
+        expect(resolution.fallback).toBe('not-requested');
+    });
+
+    it('rejects an unknown surface', () => {
+        selectCandidate('?generated=match-card');
+        expect(resolveGeneratedSurface('surface.unknown', false).component).toBeNull();
     });
 });
