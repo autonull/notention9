@@ -74,6 +74,10 @@ export function useFrictionRecorder(workflow: string, seam: string) {
         record('correction');
     }, [record]);
 
+    const recordMatchCorrection = useCallback((noteId?: string) => {
+        record('match_correction', {noteId});
+    }, [record]);
+
     /**
      * Record match_viewed event
      */
@@ -136,6 +140,7 @@ export function useFrictionRecorder(workflow: string, seam: string) {
         recordCaptureStarted,
         recordCaptureAbandoned,
         recordCorrection,
+        recordMatchCorrection,
         recordMatchViewed,
         recordMatchRejected,
         recordMatchAccepted,

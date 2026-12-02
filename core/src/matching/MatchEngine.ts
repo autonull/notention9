@@ -3,10 +3,24 @@ import { findAttributeDef, getOntology, getEffectiveOperators } from '../ontolog
 import { type PropertyMatch, type MatchResult } from './types.js';
 import { evaluateProperty } from './matchers.js';
 import { applyNeedInference } from './inference.js';
+import { summarizeMatch } from './matchUtils.js';
 
 /** Convert new Map-based ontology to legacy array format for backward compatibility */
 function ontologyMapToArray(nodes: Map<string, OntologyNode>): OntologyNode[] {
   return Array.from(nodes.values());
+}
+
+function normalizeAssumptionSource(
+  provenance?: Property['provenance']
+): 'deterministic' | 'pattern' | 'ai' | 'user' | 'inferred' {
+  switch (provenance) {
+    case 'ai': return 'ai';
+    case 'pattern':
+    case 'fuzzy': return 'pattern';
+    case 'user': return 'user';
+    case 'inferred': return 'inferred';
+    default: return 'deterministic';
+  }
 }
 
 /**
@@ -82,6 +96,19 @@ export class MatchEngine {
       .filter(p => this.isRequiredConstraint(p))
       .filter(p => !matchedKeys.has(p.key) && !conflictKeys.has(p.key));
 
+    const assumptions = missing
+      .filter(p => p.provenance === 'inferred' || (p.confidence !== undefined && p.confidence < 0.5))
+      .map(p => ({
+        key: p.key,
+        value: p.values[0] ?? '',
+        confidence: p.confidence ?? 0.5,
+        source: normalizeAssumptionSource(p.provenance),
+      }));
+    const assumptionKeys = new Set(assumptions.map(a => a.key));
+    const unmet = missing
+      .filter(p => !assumptionKeys.has(p.key))
+      .map(p => ({key: p.key, reason: 'Not satisfied by the offer'}));
+
     const normalizedScore = requiredConstraintCount > 0
       ? Math.max(0, totalScore / requiredConstraintCount)
       : 0;
@@ -89,8 +116,24 @@ export class MatchEngine {
     // Apply priority factor (default to 1.0 if priority is 0 or not set)
     const priority = request.priority > 0 ? request.priority : 1.0;
     const finalScore = normalizedScore * priority;
+    const scoreBreakdown = {
+      matched: matchedKeys.size,
+      required: Math.max(requiredConstraintCount, matchedKeys.size + conflictKeys.size + missing.length),
+      conflicts: conflicts.length,
+      priority,
+    };
 
-    return { score: finalScore, matches, conflicts, missing };
+    return {
+      score: finalScore,
+      matches,
+      conflicts,
+      missing,
+      assumptions,
+      scoreBreakdown,
+      unmet,
+      provenance: 'deterministic',
+      summary: summarizeMatch({matches, missing, assumptions, unmet, scoreBreakdown}),
+    };
   }
 
   private findMatches(request: Note, offer: Note): PropertyMatch[] {

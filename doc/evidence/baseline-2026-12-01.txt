@@ -21,12 +21,13 @@ baseline failures, not caused by TODO40 work.
 
 | Command | Result |
 |---|---|
-| `pnpm --filter @notention/core exec vitest run` | PASS — 84 files, 1102 tests (after A5) |
+| `pnpm --filter @notention/core exec vitest run` | PASS — 85 files, 1105 tests (after DEMO-1/B3) |
 | `pnpm --filter @notention/ui exec vitest run src/tests/utils/networkGate.test.ts` | PASS — 1 file, 5 tests |
 | `pnpm --filter @notention/ui typecheck` | PASS |
 | `pnpm --filter @notention/agent exec vitest run` | PASS — 4 files, 17 tests |
 | `pnpm test:ui` | PASS — all batches |
 | `pnpm lint:type`, `pnpm lint:tone`, `pnpm lint:ui-layers` | PASS |
+| Playwright golden path (`--grep "respond to a match"`) | PASS — need → match → response → `matched` status + timeline |
 
 The new privacy suites fail on the pre-A1 API (`canTransmit`, implicit promotion) and pass
 after A1–A3. The `optimize` baseline failures are still open.

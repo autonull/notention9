@@ -54,14 +54,20 @@ full unification refactor.**
 | **B1** Loop protocol | **Done** | `projectMatchState`; `core/src/tests/matchProjection.compat.test.ts` proves `commitmentLifecycle` agrees with `deriveChainState` for every demo transition. |
 | **A5** Gate every transport | **Done** | `NetworkRegistry.publish` is the only entry point; providers expose `canSend`/`sendShare` and return `DeliveryReceipt`; Nostr queues failed deliveries in the existing `Outbox`; Meshtastic rejects oversized shares. |
 | **A4, A6–A10, C, D, E, F** | Not started | See section 14. |
+| **DEMO-1** | **Done (local)** | `ui/test/journeys/golden-path.spec.ts` "respond to a match" runs in Playwright: need → match → response → status `matched` and a `respond` timeline entry. |
+| **B2-local** | **Partial** | `createResponseNote` + `respond` receipt + `matched` projection; no undo toast and no sealed recipient delivery. |
+| **B3** | **Done** | `ScoreBreakdown`/assumptions/unmet/provenance/summary in `MatchEngine`; summary in `MatchItem`; correction badge records `match_correction`. |
+| **B6-local** | **Partial** | Status chip and receipt timeline in `NoteContextRail`; accept/decline/complete/withdraw actions pending. |
+| **B7** | **Done (existing)** | `pnpm loop latency` reads the journal; scripted fixture events exist. |
 | **M0** | **Done** | Baseline recorded; tests green for A1/A2; ADR accepted. |
-| **M1** DEMO-1 local loop | **Not started** | The golden-path journey still covers UI surfaces, not need → match → response → status. |
+| **M1** DEMO-1 local loop | **Done (local)** | Golden-path journey runs need → explained match → response → `matched` status with a receipt timeline. Absorbed into DEMO-1 row above. |
 
 **Current reality check:** the gate no longer promotes privacy implicitly. Sealed
-recipient shares carry a NIP-44 payload, discovery shares publish only a hash, and
+recipient shares carry a NIP-44 payload, discovery shares publish only a hash,
 every demo transition has a matching local status, and every transport is gated.
-Recipient delivery is still not end-to-end because the UI cannot address a recipient
-yet (B2-remote).
+DEMO-1 now runs locally: a need becomes an explained match, a response, and a
+`matched` status with a receipt timeline. Recipient addressing in the UI is still
+missing (B2-remote), and response undo/follow-through actions are not wired.
 
 ---
 
@@ -1440,38 +1446,34 @@ A release is ready for external users only when all of these are true:
 
 ## 14. Remaining work, in order
 
-Done: P0.1–P0.3, A1, A2, A3, A5, B1, M0.
-M2 remains open for B2-local/B3/B6-local/B7. Recipient addressing in the UI is still missing.
+Done: P0.1–P0.3, A1, A2, A3, A5, B1, B3, B7, DEMO-1 (local), M0.
+Partial: B2-local (no undo), B6-local (status chip and timeline only).
+
+M2 is still open for B2-local undo and the B6 follow-through actions.
 
 Do these in order.
 
-1. **DEMO-1** Extend the existing `golden-path` journey and run it with the existing
-   `ui/test/optimize` harness. Use `ui/test/showcase` for visuals and the existing
-   Simulator `GoldenPathScenario`/`MovieMaker` for the multi-agent capture. Use the
-   existing `BrowserManager` + `RecordingManager` for product UI capture. Wire the
-   existing `matchProtocol` receipts/chain and `Outbox` for the response and delivery.
-   Do not add a new demo harness or state machine. Gate: a need → explained match →
-   response → status change on one device, no network.
-2. **B3** Extend `MatchingService` results with assumptions, score breakdown, unmet
-   reasons, and provenance; add a deterministic summary helper; open the disclosure by
-   default in `MatchItem`; add a correction action that records `match_correction`.
+1. **B2-local remainder** Add "View response" and "Undo" to the response toast.
+   Undo appends a `withdraw` receipt, restores the previous status, and keeps the
+   response note. No new state machine.
+2. **B6 remainder** Add accept, decline, complete, and withdraw actions to the
+   status chip. Each action is one `createReceipt` transition through
+   `deriveNoteMatchStates` + `commitmentLifecycle`; show the delivery state from
+   `Outbox`/receipt event id. The timeline survives reload.
 3. **B2-remote** Replace the local-only "Respond" draft with a response note, an
    existing `respond` receipt, and a sealed recipient share. Keep the draft on failure.
-4. **B6, B7** Add status chips/actions (accept, decline, complete, withdraw), a
-   context-rail timeline, and the `loop latency` instrumentation from the existing
-   journal. Acceptance: every action is one audited transition; timeline survives reload.
-5. **DEMO-2** Use the existing Simulator `gig-economy`/`--generate` path with multiple
+4. **DEMO-2** Use the existing Simulator `gig-economy`/`--generate` path with multiple
    browser contexts and the existing relay. No new remote harness.
-6. **C0–C5** Reuse existing registries and the `item` template; generate the match card
+5. **C0–C5** Reuse existing registries and the `item` template; generate the match card
    with `uisg generate`; run DEMO-3 at parity, 0 axe, unpromoted.
-7. **D1–D5** Extend `uisg check` coverage, make missing surfaces/orphans fail, and
+6. **D1–D5** Extend `uisg check` coverage, make missing surfaces/orphans fail, and
    register `golden-path`; run DEMO-4.
-8. **C7, D6** Enforce one resolver order and document the runtime boundary.
-9. **A4, A6–A8** Add local encryption, agent binding/auth, MCP approval routing, and
+7. **C7, D6** Enforce one resolver order and document the runtime boundary.
+8. **A4, A6–A8** Add local encryption, agent binding/auth, MCP approval routing, and
    plugin manifests before external release.
-10. **E1–E4** Run human sessions and require evidence for promotion.
-11. **C8, D7** Delete the duplicate UI and graph sources only after the evidence gate.
+9. **E1–E4** Run human sessions and require evidence for promotion.
+10. **C8, D7** Delete the duplicate UI and graph sources only after the evidence gate.
 
-**The order is deliberate:** a working demo first, then trust, then unification. The trust
-gate (A1–A3/A5) now exists; DEMO-1 is the next user-visible deliverable. Do not trade the
-demo for an architecture that cannot be shown.
+**The order is deliberate:** a working demo first, then trust, then unification. The
+trust gate (A1–A3/A5) and DEMO-1 exist; finish the loop's undo/follow-through before
+the remote demo, then unify.

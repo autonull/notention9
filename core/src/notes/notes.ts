@@ -226,7 +226,7 @@ export const createResponseNote = (
 
   return {
     id: responseId,
-    title: `Response: ${requestNote.title} ↔ ${offerNote.title}`,
+    title: `Re: ${requestNote.title}`,
     content: `<p>Response to <strong>${requestNote.title}</strong> from <strong>${offerNote.title}</strong></p>
 <p>Match score: ${(matchScore * 100).toFixed(0)}%</p>`,
     tags: ['response', 'match'],

@@ -22,6 +22,7 @@ export const FRICTION_KINDS = [
     'clarification_requested',
     'match_explained',
     'match_dismissed',
+    'match_correction',
     'response_created',
     'response_viewed',
 ] as const;

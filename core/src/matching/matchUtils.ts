@@ -298,3 +298,25 @@ export function calculateSemanticOverlap(
     
     return baseScore * ((priorityA + priorityB) / 2);
 }
+/**
+ * Deterministic one-line match summary. No model runs here.
+ */
+export function summarizeMatch(result: {
+    matches?: Array<unknown>;
+    missing?: Property[];
+    assumptions?: Array<{ key: string; source: string }>;
+    unmet?: Array<{ key: string }>;
+    scoreBreakdown?: { matched: number; required: number };
+}): string {
+    const matched = result.scoreBreakdown?.matched ?? result.matches?.length ?? 0;
+    const required = result.scoreBreakdown?.required ?? matched + (result.missing?.length ?? 0);
+    const missing = (result.unmet?.map(item => item.key) ?? result.missing?.map(prop => prop.key) ?? [])
+        .filter(Boolean);
+    const assumed = result.assumptions ?? [];
+
+    const parts = [`Matched ${matched} of ${required} requirements`];
+    if (missing.length > 0) parts.push(`missing ${missing.slice(0, 2).join(', ')}`);
+    if (assumed.length > 0) parts.push(`assumed ${assumed[0].key} from ${assumed[0].source}`);
+
+    return `${parts.join('; ')}.`;
+}

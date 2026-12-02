@@ -31,6 +31,10 @@ test('respond to a match from the note context rail', async ({page}) => {
 
     await expect(page.locator('[contenteditable="true"]')).toBeVisible();
     await expect(page.locator('#note-title-input')).toHaveValue(/^Re: /);
+
+    await open(page, '#/notes/demo-request-react?tab=matches');
+    await expect(page.getByTestId('note-status')).toContainText('matched');
+    await expect(page.getByTestId('note-timeline')).toContainText('respond');
 });
 
 test('one search overlay finds notes and commands', async ({page}) => {

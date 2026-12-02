@@ -11,9 +11,11 @@ import {SendIcon, SparklesIcon} from '../ui/icons';
 import {Tabs} from '../ui/kit';
 import {cn} from '../../utils/ui';
 import {NextStepStrip} from '../next-steps';
-import {MatchItem} from '../items/MatchItem';
+import {MatchItem} from '../match/MatchItem';
 import {ChatPanel} from '../chat/ChatPanel';
 import {NOTE_RAIL_TABS} from '../../config/uiSurfaces';
+import {receiptTimelineFor} from '../../services/matchReceipts';
+import {useFrictionRecorder} from '../../hooks/useFrictionRecorder';
 
 interface NoteContextRailProps {
     note: Note;
@@ -24,6 +26,7 @@ interface NoteContextRailProps {
     isPublishing?: boolean;
     onNavigateToNote: (noteId: string) => void;
     onRespond: (match: ScoredMatch) => void;
+    onCorrectMatch?: (key: string) => void;
     className?: string;
 }
 
@@ -34,12 +37,15 @@ export function NoteContextRail({
     onOpenDrawer,
     onNavigateToNote,
     onRespond,
+    onCorrectMatch,
     className,
 }: NoteContextRailProps) {
     const {noteTab, setNoteTab} = useView();
     const {notes, addNote} = useNotes();
     const matches = useMatches(note);
     const [reply, setReply] = useState('');
+    const timeline = useMemo(() => receiptTimelineFor(note.id), [note.id, notes]);
+    const {recordMatchExplained, recordMatchCorrection} = useFrictionRecorder('match', 'rail');
 
     const noteContact = useMemo(
         () => note.properties.find(p => ['pubkey', 'contact', 'nostr'].includes(p.key))?.values[0] ?? null,
@@ -48,7 +54,9 @@ export function NoteContextRail({
 
     const replies = useMemo(
         () => notes.filter(candidate =>
-            candidate.properties.some(p => p.key === 'inResponseTo' && p.values.includes(note.id))
+            candidate.properties.some(p =>
+                (p.key === 'inResponseTo' || p.key === 'requestId') && p.values.includes(note.id)
+            )
         ),
         [notes, note.id]
     );
@@ -99,6 +107,29 @@ export function NoteContextRail({
 
                 {noteTab === 'matches' && (
                     <div className="space-y-2" data-testid="note-matches">
+                        <div className="flex items-center justify-between rounded-lg border border-[var(--app-line)] bg-[var(--app-surface)] px-2.5 py-1.5" data-testid="note-status">
+                            <span className="text-[11px] font-medium text-[var(--app-muted)]">Status</span>
+                            <span
+                                data-status={note.status ?? 'open'}
+                                className="rounded-full border border-[var(--app-line)] bg-[var(--app-raised)] px-2 py-0.5 text-[11px] font-medium text-[var(--app-text-secondary)]"
+                            >
+                                {note.status ?? 'open'}
+                            </span>
+                        </div>
+
+                        {timeline.length > 0 && (
+                            <ol className="space-y-1 px-1" data-testid="note-timeline">
+                                {timeline.slice(0, 3).map(entry => (
+                                    <li key={`${entry.matchId}-${entry.timestamp}`} className="flex items-center justify-between text-[11px] text-[var(--app-muted)]">
+                                        <span>{entry.action}</span>
+                                        <time dateTime={new Date(entry.timestamp).toISOString()}>
+                                            {new Date(entry.timestamp).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'})}
+                                        </time>
+                                    </li>
+                                ))}
+                            </ol>
+                        )}
+
                         {matches.length === 0 ? (
                             <div className="flex items-start gap-2 px-1 py-3 text-[12px] leading-5 text-[var(--app-muted)]">
                                 <SparklesIcon className="mt-0.5 h-3.5 w-3.5 shrink-0"/>
@@ -111,6 +142,13 @@ export function NoteContextRail({
                                 isLocal
                                 onClick={() => onNavigateToNote(match.note.id)}
                                 onRespond={() => onRespond(match)}
+                                onExplanation={(action) => {
+                                    if (action === 'explained') recordMatchExplained(match.note.id);
+                                }}
+                                onCorrect={(key) => {
+                                    recordMatchCorrection(note.id);
+                                    onCorrectMatch?.(key);
+                                }}
                             />
                         ))}
                     </div>

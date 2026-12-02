@@ -9,7 +9,8 @@ import {useEditorShortcuts} from '../../hooks/useEditorShortcuts';
 import {useNextSteps} from '../../hooks/useNextSteps';
 
 import type {Note, OntologyNode, Property, ScoredMatch} from '@notention/core';
-import {propertyToHtml} from '@notention/core';
+import {createResponseNote, propertyToHtml} from '@notention/core';
+import {appendReceipt} from '../../services/matchReceipts';
 import {EditorHeader} from './EditorHeader';
 import {TiptapEditorRef} from './TiptapEditor';
 import {EditorContent} from './EditorContent';
@@ -31,7 +32,7 @@ interface EditorManagerProps {
 }
 
 export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
-    const {notes, addNote} = useNotes();
+    const {notes, addNote, updateNote} = useNotes();
     const {
         dirtyNote,
         handleNoteUpdate,
@@ -155,17 +156,26 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
     };
 
     const handleRespondMatch = useCallback((match: ScoredMatch) => {
-        const response = addNote({
-            title: `Re: ${match.note.title || 'Untitled note'}`,
-            content: `<p>I would like to respond to this.</p>`,
-            tags: ['response'],
-            properties: [
-                {key: 'intent', operator: 'is', values: ['response']},
-                {key: 'inResponseTo', operator: 'is', values: [match.note.id]},
-            ],
-        });
-        setSelectedNoteId(response.id);
-    }, [addNote, setSelectedNoteId]);
+        const score = match.result?.score ?? 0;
+        const response = createResponseNote(dirtyNote, match.note, score);
+        const created = addNote(response);
+
+        const privkey = settings.nostr?.privkey;
+        if (privkey) {
+            try {
+                const {status} = appendReceipt('respond', dirtyNote.id, match.note.id, privkey, {score});
+                updateNote({...dirtyNote, status});
+                addToast(`Response saved. Request marked ${status}.`, 'success');
+            } catch (error) {
+                addToast('Response saved, but the status receipt failed.', 'warning');
+                console.warn('[EditorManager] Respond receipt failed', error);
+            }
+        } else {
+            addToast('Response saved as a local draft. Add a Nostr key to record the receipt.', 'info');
+        }
+
+        setSelectedNoteId(created.id);
+    }, [addNote, addToast, dirtyNote, setSelectedNoteId, settings.nostr?.privkey, updateNote]);
 
     // Next Steps drawer state
     const [isNextStepsDrawerOpen, setIsNextStepsDrawerOpen] = useState(false);
@@ -326,6 +336,7 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
                             isPublishing={isPublishing}
                             onNavigateToNote={setSelectedNoteId}
                             onRespond={handleRespondMatch}
+                            onCorrectMatch={(key) => handleOpenPropertyEditor(key, 'is', '')}
                             className="min-h-0 flex-1"
                         />
                     </div>

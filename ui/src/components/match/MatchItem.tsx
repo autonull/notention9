@@ -27,6 +27,7 @@ interface MatchItemProps {
     onRespond?: () => void;
     onView?: () => void;
     onExplanation?: (action: 'explained' | 'dismissed') => void;
+    onCorrect?: (key: string) => void;
 }
 
 function getMatchTypeLabel(details?: MatchDetails): string {
@@ -53,6 +54,7 @@ export function MatchItem({
     onRespond,
     onView,
     onExplanation,
+    onCorrect,
 }: MatchItemProps) {
     const { note, result, direction } = match;
     const score = Math.round(result.score * 100);
@@ -98,6 +100,11 @@ export function MatchItem({
                 <p className="line-clamp-2 text-[12px] font-medium leading-4 text-[var(--app-text-secondary)]">
                     {note.title || note.content}
                 </p>
+                {result.summary && (
+                    <p className="mt-1 text-[11px] leading-4 text-[var(--app-muted)]" data-testid="match-summary">
+                        {result.summary}
+                    </p>
+                )}
             </div>
 
             <div className="flex flex-wrap gap-1" data-testid="match-explanations">
@@ -116,14 +123,28 @@ export function MatchItem({
                     </span>
                 ))}
 
-                {result.missing?.map((p, i) => (
-                    <span
+                {(result.unmet?.length ? result.unmet : result.missing?.map(p => ({key: p.key, reason: `Missing property: ${p.key}`})) ?? []).map((item, i) => (
+                    <button
                         key={`missing-${i}`}
-                        className="inline-flex items-center gap-1 rounded border border-dashed border-[var(--app-line-strong)] px-1.5 py-0.5 text-[11px] text-[var(--app-faint)]"
-                        title={`Missing property: ${p.key}`}
+                        type="button"
+                        onClick={(e) => { e.stopPropagation(); onCorrect?.(item.key); }}
+                        className="inline-flex items-center gap-1 rounded border border-dashed border-[var(--app-line-strong)] px-1.5 py-0.5 text-[11px] text-[var(--app-faint)] hover:text-[var(--app-text)]"
+                        title={item.reason}
+                        data-testid={`match-correct-${item.key}`}
                     >
                         <QuestionMarkCircleIcon className="h-2.5 w-2.5" />
-                        Missing: {p.key}
+                        Missing: {item.key}
+                    </button>
+                ))}
+
+                {result.assumptions?.map((assumption, i) => (
+                    <span
+                        key={`assumption-${i}`}
+                        className="inline-flex items-center gap-1 rounded border border-dashed border-[var(--app-line)] px-1.5 py-0.5 text-[11px] text-[var(--app-muted)]"
+                        title={`${assumption.source} assumption (${Math.round(assumption.confidence * 100)}%)`}
+                    >
+                        <SparklesIcon className="h-2.5 w-2.5"/>
+                        Assumed: {assumption.key}
                     </span>
                 ))}
             </div>

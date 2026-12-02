@@ -274,6 +274,30 @@ export {
     type RelatedReason,
 } from './notes/index.js';
 
+// Match protocol - receipt chain and status projection
+export {
+    actionToKind,
+    buildReceiptChain,
+    createMatchId,
+    createReceipt,
+    deriveChainState,
+    deriveNoteMatchStates,
+    exportReceiptChain,
+    extractReceiptFromEvent,
+    getMatchExpiration,
+    importReceiptChain,
+    isMatchExpired,
+    kindToAction,
+    MATCH_KINDS,
+    projectMatchState,
+    verifyReceiptEvent,
+    type MatchAction,
+    type MatchReceipt,
+    type MatchState,
+    type ReceiptChain,
+    type SignedReceiptEvent,
+} from './matching/matchProtocol.js';
+
 // Status constants - from utils/constants.js
 export {
     NOTE_STATUS,
