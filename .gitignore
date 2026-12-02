@@ -94,7 +94,9 @@ test-*.ts
 tmp-bench/
 data/notes.json
 models/
-data/
+data/*
+!data/skills/
+!data/skills/manifest.json
 optimize/test-*.mjs
 doc/uisg/matrix-*
 core/src/generated/

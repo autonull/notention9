@@ -100,9 +100,9 @@ The practical distinction is between the **real** and the **imaginary**: definit
 
 ### 🤖 Agent automation
 
-- An optional agent server exposes MCP tools over SSE and a WebSocket bridge for the UI.
-- Built-in tools cover note creation, update, deletion, search, batch operations, capability inspection, and LLM-assisted semantic extraction.
-- Skills are declarative translators: they recognize semantic patterns, export notes to browser or API actions, and import results back as notes.
+- An optional agent server exposes MCP tools over SSE and a WebSocket bridge for the UI. It binds `127.0.0.1` by default and requires a per-install token.
+- Built-in tools cover note creation, update, deletion, search, batch operations, capability inspection, and LLM-assisted semantic extraction. Consequential tools require an approved request.
+- Skills are declarative translators: they recognize semantic patterns, export notes to browser or API actions, and import results back as notes. External skill plugins load only from a hash-verified manifest.
 - Browser automation runs through Playwright with guards for localhost access; API actions are explicit and inspectable.
 - Capability flags describe intended browser, file, and API access; browser execution checks its flag at runtime. Skills can require approval, and note-based permission parsing exists for network actions.
 - Config notes and note-defined skills let users extend behavior without rebuilding the application.
@@ -174,9 +174,10 @@ Not every idea in the protocol specification is implemented. The workspace is us
 
 - **Private by default.** New notes start private, and the network gate blocks unconfirmed transmission of non-public notes.
 - **Private is not invisible.** Private publication hashes semantic tags, but the note body is still published. Treat publication as publication and review content before sharing.
-- **Local-first, not encrypted-at-rest by default.** The workspace persists locally; local storage encryption is not provided by default.
+- **Local-first with optional encryption at rest.** The workspace persists locally. Settings → Data → Local encryption wraps a random workspace key with a passphrase and a one-time recovery key; while enabled, stored titles and bodies are ciphertext. An unlocked workspace is not encrypted in memory.
 - **Keys are identity.** Nostr uses a local key or a NIP-07 browser signer. There is no central account or administrator.
-- **Agent access is scoped.** Browser and file capabilities are off unless enabled, and browser execution checks its flag at runtime. Note-based permission parsing and skill approvals exist as additional hooks.
+- **Agent access is scoped.** The agent binds loopback only, requires a token on HTTP, MCP, and WebSocket routes, rejects unknown origins, and requires approval for consequential MCP tools. Browser and file capabilities are off unless enabled, and browser execution checks its flag at runtime.
+- **External plugins are verified.** A skill plugin must be listed in `data/skills/manifest.json` with a matching SHA-256, an author, and explicit permissions. Unlisted files are ignored.
 - **Remote content is untrusted.** Treat fetched content as data, not instructions. Review automated actions before granting broad capability.
 
 ## 🚀 Quick start
@@ -250,6 +251,10 @@ Environment switches:
 | Variable | Effect |
 | :--- | :--- |
 | `VITE_ENABLE_AGENT` | Enable or disable the UI's agent bridge |
+| `VITE_AGENT_TOKEN` | Agent token for the dev UI; `dev:demo` sets it together with the agent |
+| `NOTENTION_AGENT_HOST` | Agent bind address; defaults to `127.0.0.1` |
+| `NOTENTION_AGENT_TOKEN` | Per-install agent token; otherwise generated in `data/agent-token` |
+| `NOTENTION_ALLOWED_ORIGINS` | Comma-separated extra origins allowed by the agent |
 | `VITE_LLM_SOURCE` | Choose `browser`, `server`, or `none` for the UI |
 | `LLM_PROVIDER`, `LLM_API_KEY`, `LLM_MODEL` | Configure the CLI provider |
 | `NOSTR_RELAYS` | Agent relay override (the UI reads `settings.nostr.relays`) |

@@ -1,6 +1,7 @@
 {
   "ui/src/components/assistant/LocalMatchesPanel.tsx": 1,
   "ui/src/components/dashboard/QuickCapture.tsx": 3,
+  "ui/src/components/items/MatchCard.tsx": 1,
   "ui/src/components/layout/NavButton.tsx": 1,
   "ui/src/components/map/MapPickerModal.tsx": 7,
   "ui/src/components/properties/UnifiedSelector.tsx": 6,

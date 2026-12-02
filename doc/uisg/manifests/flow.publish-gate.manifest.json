@@ -3,7 +3,7 @@
   "spec": {
     "id": "publish-gate",
     "version": 1,
-    "intent": "Publish without leaking private content",
+    "intent": "verify publish gate requires confirmation for private notes",
     "journeysTouched": [
       "flow.publish-gate"
     ],
@@ -26,12 +26,12 @@
               ]
             }
           ],
-          "createdAt": "2026-11-24T06:21:30.997Z",
-          "updatedAt": "2026-11-24T06:21:30.997Z",
+          "createdAt": "2026-12-02T20:01:47.303Z",
+          "updatedAt": "2026-12-02T20:01:47.303Z",
           "source": {
             "type": "user",
             "identifier": "user-default",
-            "timestamp": 1795501290997
+            "timestamp": 1796241707303
           },
           "privacy": "private",
           "priority": 1
@@ -74,12 +74,12 @@
                 ]
               }
             ],
-            "createdAt": "2026-11-24T06:21:30.997Z",
-            "updatedAt": "2026-11-24T06:21:30.997Z",
+            "createdAt": "2026-12-02T20:01:47.303Z",
+            "updatedAt": "2026-12-02T20:01:47.303Z",
             "source": {
               "type": "user",
               "identifier": "user-default",
-              "timestamp": 1795501290997
+              "timestamp": 1796241707303
             },
             "privacy": "private",
             "priority": 1
@@ -102,10 +102,6 @@
         }
       },
       {
-        "kind": "navigate",
-        "hash": "#/notes/private-note-for-publish"
-      },
-      {
         "kind": "act",
         "target": {
           "role": "button",
@@ -113,6 +109,11 @@
           "exact": true
         },
         "action": "click"
+      },
+      {
+        "kind": "assertState",
+        "path": "pendingConfirmations.0.action",
+        "equals": "publish"
       },
       {
         "kind": "act",
@@ -134,6 +135,6 @@
   "compilerVersion": "1.0.0",
   "warnings": [],
   "sourceMap": "",
-  "generatedAt": "2026-11-24T06:21:31.026Z",
-  "contentHash": "14da28a6"
+  "generatedAt": "2026-12-02T20:01:47.321Z",
+  "contentHash": "791f56e3"
 }

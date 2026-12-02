@@ -2,6 +2,32 @@
 
 This document describes the pluggable architecture introduced in TODO.13, enabling extension of search algorithms, seam types, statistical models, judges, and storage backends without kernel changes.
 
+## Agent skill plugins
+
+External agent skills are not imported from a free-form directory. `PluginLoader` reads
+`data/skills/manifest.json`, verifies each listed `.js`/`.mjs` file against its SHA-256,
+and requires an author and at least one permission:
+
+```json
+{
+  "version": 1,
+  "plugins": [
+    {
+      "file": "my-skill.mjs",
+      "sha256": "<hex digest of the file>",
+      "author": "Ada",
+      "permissions": ["skills:read"],
+      "capabilities": ["browser:navigate"]
+    }
+  ]
+}
+```
+
+Unlisted files, `.ts` files, hash mismatches, and entries without permissions are denied
+and logged. A plugin must export a default class or a named `Skill` class with `id` and
+`name`. See `doc/decisions/ADR-040-trust.md` for the release gate.
+
+
 ## Overview
 
 The generalization layer extracts interfaces for all core mechanisms, making them swappable plugins:

@@ -1,6 +1,6 @@
 # TODO41 — Demo first, then unify
 
-**Status:** Executing, 2026-12-02
+**Status:** Executing, 2026-12-02 — Phase 4 (trust) complete; Phase 5 needs human sessions.
 **Supersedes:** `TODO40.plan.md` for execution order only.
 **Keeps:** `TODO40.md` as the architecture assessment and `TODO40.plan.md` as the record of landed work.
 
@@ -70,11 +70,11 @@ generated:   1 candidate surface, not promoted
 - ~~D2 has four effects and four predicates but no demo response step or effect links.~~ Fixed in P2.2/P2.3.
 - ~~D4 has no selection flag or trace for the generated surface.~~ Fixed in P2.4.
 - ~~C7/D6 has no enforced resolver order or runtime-boundary document.~~ Fixed in P3.1/P3.2.
-- A4/A6-A8 and E1-E4 have not started.
+- ~~A4/A6-A8 have not started.~~ Fixed in P4.1-P4.4; P4.5 records the threat model.
 - The generated card is not the default.
 - ~~P1.5 has no recorded 60-90 second video yet; only the evidence bundle screenshots exist.~~
   Fixed: `doc/evidence/demo-2026-12-02/demo-2026-12-02.mp4` runs 65 seconds.
-- Phase 3 has not started.
+- Phase 3 is complete. Phase 4 code is complete; Phase 5 still needs real sessions.
 
 ### 1.2.1 Implementation notes (2026-12-02)
 
@@ -114,6 +114,33 @@ generated:   1 candidate surface, not promoted
   the call site needs per-match receipts. `dev/generatedMatchCard.ts` now declares
   candidates and their flag only; it no longer decides rendering.
 
+### 1.2.2 Implementation notes (Phase 4, 2026-12-02)
+
+- P4.1a adds `WorkspaceKeyring` and `EncryptedKeyValueDriver` in
+  `core/src/storage/workspaceEncryption.ts`. The keyring creates a random workspace key,
+  wraps it with a PBKDF2 passphrase key and a random recovery key, and persists only the
+  salt plus the two wrapped keys. AES-GCM helpers are shared with `envelope.ts`.
+- P4.1b wires the driver through `useLocalForage`, adds the unlock gate and auto-lock, and
+  adds Settings → Data → Local encryption. Enabling encryption migrates every localforage
+  value, verifies each read-back, and keeps an encrypted backup. A failed migration
+  restores the legacy plaintext. "Encrypted" is claimed only while a keyring record exists.
+- P4.2 binds `127.0.0.1` by default, creates or reads `data/agent-token` with mode `0600`,
+  and requires a token on HTTP, MCP, and WebSocket routes. Origin checks, a 1 MB JSON
+  limit, and a request rate limit are applied. `dev:demo` shares a generated token with the
+  UI; the UI appends it to the WebSocket URL.
+- P4.3 routes MCP calls through `McpToolRegistry.execute`. Consequential tools create an
+  approval request and return `{status: "pending", code: "approval_required"}`; execution
+  needs an approved request id. `ApprovalBroker` shares requests with `SocketController`,
+  logs decisions and execution to the ledger, and handles expiry and undo.
+- P4.4 replaces free-form plugin imports with `data/skills/manifest.json`. Each plugin
+  needs a SHA-256, author, and non-empty permissions; unlisted files and `.ts` files are
+  ignored.
+- P4.5 records assets, adversaries, guarantees, non-guarantees, proving tests, and the
+  release checklist in `doc/decisions/ADR-040-trust.md`, and aligns the README claims.
+- Verified 2026-12-02: core 1124 tests pass, agent 29 tests pass, UI batches pass,
+  `uisg check --compile` is `CHECK OK`, and `flow.golden-path` plus `flow.publish-gate`
+  pass after the trust changes.
+
 ### 1.3 Why TODO40 stalled
 
 1. It grew the graph before pruning the scan.
@@ -126,18 +153,14 @@ generated:   1 candidate surface, not promoted
 
 | TODO40 | Remaining task | Phase |
 |---|---|---|
-| A4 | Encrypted local storage at rest | Phase 4 |
-| A6 | Loopback-only authenticated agent | Phase 4 |
-| A7 | MCP tools through policy and approval | Phase 4 |
-| A8 | Manifest and hash-verified plugins | Phase 4 |
-| A10 | Threat model and release gate | Phase 4 |
 | E1-E4 | Human sessions, real cases, evidence gate, honest report | Phase 5 |
 | C8/D7 | Delete duplicate UI and graph sources | Phase 6 |
 | F1-F4 | Transport-neutral sharing, Nostr, Meshtastic, private groups | Phase 7 |
 | F5 | Defer deeper protocol work | Phase 7 non-goal |
 
 D1, D3, D5, D2, D4, B4, and B5 are done. C0-C5, C6-C7, D6-D7, and DEMO-1 through
-DEMO-4 are done. Phase 1 closes with the recorded demo.
+DEMO-4 are done. A4, A6, A7, A8, and A10 are done. Phase 1 closes with the recorded demo.
+Phase 4 closes trust; Phase 5 cannot be completed without five real sessions.
 
 ## 3. Efficiency rules
 
@@ -178,7 +201,8 @@ user-visible product surface or an explicit proposal.
 ### 3.3 Parallel tracks
 
 - **Track A — demo and loop:** P1.1-P1.5, then P2.1-P2.6.
-- **Track B — trust:** P4.1a-P4.5 after the demo is recorded.
+- **Track B — trust:** P4.1a-P4.5 after the demo is recorded. Complete; see
+  `doc/decisions/ADR-040-trust.md`.
 - **Track C — evidence:** E1/E2 after the demo, alongside Trust. E3/E4 after Trust.
 - **Track D — release:** P6 only after Evidence and Trust.
 - **Track E — transport:** Phase 7 after release.
@@ -463,6 +487,9 @@ authenticated, MCP tools require approval, plugins are manifest-verified, and th
 is a release gate.
 
 Start after the demo is recorded.
+
+**Status (2026-12-02):** Code complete. The verification commands are listed in
+`doc/decisions/ADR-040-trust.md`.
 
 ### P4.1a Encrypted storage adapter (A4)
 
@@ -788,6 +815,25 @@ Expected:
 - Golden-path parity: pass, 0 serious/critical axe.
 - `pnpm verify`: only the 2 pre-existing seeded-regression failures remain until fixed.
 
+Phase 4 (trust):
+
+```text
+pnpm --filter @notention/core exec vitest run src/storage/workspaceEncryption.test.ts
+pnpm --filter @notention/agent exec vitest run src/tests/server/Auth.test.ts
+pnpm --filter @notention/agent exec vitest run src/tests/server/McpApproval.test.ts
+pnpm --filter @notention/agent exec vitest run src/tests/skills/PluginLoader.test.ts
+pnpm --filter @notention/core build
+pnpm --filter @notention/ui typecheck
+```
+
+Expected:
+
+- Workspace encryption tests prove a dump has no title or body, wrong-passphrase lock,
+  recovery-key unlock, and failed-migration restore.
+- Agent auth tests prove unauthenticated and unknown-origin requests fail.
+- Approval tests prove `delete_note` cannot run without an approved request id.
+- Plugin tests prove unlisted, mismatched, and permissionless plugins are denied.
+
 Do not run full `pnpm verify` as a progress loop.
 
 ## 15. Risks
@@ -816,6 +862,9 @@ Do not run full `pnpm verify` as a progress loop.
 - A 60-90 second video and four screenshots exist.
 
 ### Gate 2 — Trust-complete
+
+Code-level exit met on 2026-12-02. The proving commands are in
+`doc/decisions/ADR-040-trust.md`.
 
 - No plaintext private body or selected field leaves the device.
 - Local storage is encrypted or honestly marked not encrypted.
@@ -877,12 +926,12 @@ Do not run full `pnpm verify` as a progress loop.
 - [x] P3.3 Reuse the resolver for generated selection.
 
 ### Phase 4
-- [ ] P4.1a Add the encrypted storage adapter.
-- [ ] P4.1b Add unlock and migration.
-- [ ] P4.2 Bind and authenticate the agent.
-- [ ] P4.3 Route MCP through policy and approval.
-- [ ] P4.4 Require manifest-loaded plugins.
-- [ ] P4.5 Write the threat model and release gate.
+- [x] P4.1a Add the encrypted storage adapter.
+- [x] P4.1b Add unlock and migration.
+- [x] P4.2 Bind and authenticate the agent.
+- [x] P4.3 Route MCP through policy and approval.
+- [x] P4.4 Require manifest-loaded plugins.
+- [x] P4.5 Write the threat model and release gate.
 
 ### Phase 5
 - [ ] P5.1 Run five human sessions.
@@ -902,11 +951,16 @@ Do not run full `pnpm verify` as a progress loop.
 - [ ] F5 Defer deeper protocol work.
 
 ## 19. Immediate next actions
-Phase 1 is complete: the demo is recorded and DEMO-4 is closed. Phases 2 and 3 are
-code-complete. Trust work (Phase 4) and evidence work (Phase 5) are next.
+Phase 1 is complete: the demo is recorded and DEMO-4 is closed. Phases 2, 3, and 4 are
+complete. Phase 5 requires people; Phase 6 is the next code-only task.
 
-1. Phase 4, P4.1a: add the encrypted storage adapter over the existing envelope.
-2. In parallel, start Phase 5 P5.1: run five human sessions on the recorded loop.
+1. Phase 5, P5.1: run five human sessions on the recorded loop. Do not substitute
+   synthetic journeys.
+2. Phase 5, P5.2: add consented, anonymized needs and offers to the existing corpus.
+3. Phase 6, P6.1/P6.2: after evidence, keep one description for the promoted surface and
+   retire the duplicate graph source.
+4. Keep `pnpm uisg check --compile` green and do not promote the generated card without
+   human evidence.
 3. Phase 6 and Phase 7 stay blocked until Trust and Evidence pass.
 
 Known blockers: P5.1 needs five human sessions. The demo video is no longer a blocker.
