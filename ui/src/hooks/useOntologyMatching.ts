@@ -1,10 +1,18 @@
 import {useMemo} from 'react';
 import type {OntologyNode, Property} from '@notention/core';
+import {isHighRiskProperty, resolvePresentation} from '@notention/core';
 
 interface UseOntologyMatchingProps {
     tags: string[];
     properties: Property[];
     ontology: OntologyNode[];
+}
+
+export function missingDetailKeyFor(missingProperties: string[]): string | null {
+    return missingProperties.find(key => resolvePresentation({
+        confidence: 0.85,
+        risk: isHighRiskProperty(key) ? 'high' : 'low',
+    }) !== 'silent') ?? null;
 }
 
 export function useOntologyMatching({tags, properties, ontology}: UseOntologyMatchingProps) {
@@ -57,10 +65,16 @@ export function useOntologyMatching({tags, properties, ontology}: UseOntologyMat
         [missingProperties]
     );
 
+    const missingDetailKey = useMemo(() =>
+        missingDetailKeyFor(missingProperties),
+        [missingProperties]
+    );
+
     return {
         matchingOntologyNode,
         actionLabel,
         validationErrors,
-        missingProperties
+        missingProperties,
+        missingDetailKey,
     };
 }

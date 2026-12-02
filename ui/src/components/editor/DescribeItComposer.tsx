@@ -38,6 +38,7 @@ export function DescribeItComposer({isOpen, onClose, onApply, ontology, placehol
         declineRemote,
         accept,
         reject,
+        update,
         reset
     } = useDescribeIt(ontology);
 
@@ -109,9 +110,9 @@ export function DescribeItComposer({isOpen, onClose, onApply, ontology, placehol
                     {proposals.length > 0 && (
                         <div className="space-y-2">
  <div className="text-xs font-bold tracking-widest text-[var(--app-muted)]">Suggestions</div>
-                            {proposals.map(proposal => (
+                            {proposals.map((proposal, index) => (
                                 <div
-                                    key={`${proposal.property.key}-${proposal.property.operator}-${proposal.property.values.join(',')}`}
+                                    key={index}
                                     data-testid="describe-it-suggestion"
                                     className={`flex items-center justify-between gap-3 rounded-xl border p-3 ${
                                         proposal.status === 'accepted'
@@ -119,15 +120,53 @@ export function DescribeItComposer({isOpen, onClose, onApply, ontology, placehol
                                             : 'border-[var(--app-line)] bg-[var(--app-surface)]'
                                     }`}
                                 >
-                                    <div className="min-w-0">
+                                    <div className="min-w-0 space-y-2">
                                         <div className="text-sm text-[var(--app-text)]">
                                             <span className="font-semibold">{proposal.property.key}</span>
                                             <span className="text-[var(--app-muted)]"> {proposal.property.operator} </span>
                                             <span className="text-[var(--app-text-secondary)]">{proposal.property.values.join(', ')}</span>
                                         </div>
-                                        <div className="text-xs text-[var(--app-muted)]">
-                                            {Math.round(proposal.confidence * 100)}% confidence
+                                        <div className="flex flex-wrap items-center gap-2 text-xs">
+                                            <div
+                                                role="group"
+                                                aria-label={`Role for ${proposal.property.key}`}
+                                                className="inline-flex overflow-hidden rounded-lg border border-[var(--app-line)]"
+                                            >
+                                                <button
+                                                    data-testid="describe-it-role-fact"
+                                                    aria-pressed={proposal.role === 'fact'}
+                                                    onClick={() => update(proposal, {role: 'fact'})}
+                                                    className={`px-2 py-0.5 ${proposal.role === 'fact' ? 'bg-[var(--app-raised)] text-[var(--app-text)]' : 'text-[var(--app-muted)]'}`}
+                                                >
+                                                    Fact
+                                                </button>
+                                                <button
+                                                    data-testid="describe-it-role-constraint"
+                                                    aria-pressed={proposal.role === 'constraint'}
+                                                    onClick={() => update(proposal, {role: 'constraint'})}
+                                                    className={`px-2 py-0.5 ${proposal.role === 'constraint' ? 'bg-[var(--app-raised)] text-[var(--app-text)]' : 'text-[var(--app-muted)]'}`}
+                                                >
+                                                    Requirement
+                                                </button>
+                                            </div>
+                                            <span data-testid="describe-it-confidence" className="text-[var(--app-muted)]">
+                                                {Math.round(proposal.confidence * 100)}% confidence
+                                            </span>
+                                            {proposal.sourceSpan && (
+                                                <span data-testid="describe-it-span" className="truncate text-[var(--app-muted)]">
+                                                    “{proposal.sourceSpan.text}”
+                                                </span>
+                                            )}
                                         </div>
+                                        <input
+                                            data-testid="describe-it-value"
+                                            aria-label={`Value for ${proposal.property.key}`}
+                                            value={proposal.property.values.join(', ')}
+                                            onChange={event => update(proposal, {
+                                                values: event.target.value.split(',').map(value => value.trim()).filter(Boolean),
+                                            })}
+                                            className="w-full rounded-lg border border-[var(--app-line)] bg-[var(--app-surface)] px-2 py-1 text-xs text-[var(--app-text)] focus:border-[var(--app-accent-line)] focus:outline-none"
+                                        />
                                     </div>
                                     <div className="flex items-center gap-1">
                                         <button

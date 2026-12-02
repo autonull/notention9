@@ -72,7 +72,7 @@ generated:   1 candidate surface, not promoted
 - A4/A6-A8 and E1-E4 have not started.
 - The generated card is not the default.
 - P1.5 has no recorded 60-90 second video yet; only the evidence bundle screenshots exist.
-- P2.5/P2.6 are not started.
+- Phase 3 has not started.
 
 ### 1.2.1 Implementation notes (2026-12-02)
 
@@ -88,6 +88,11 @@ generated:   1 candidate surface, not promoted
 - P2.4 selects the generated card with `?generated=match-card` or
   `VITE_UISG_GENERATED_SURFACE=1`. A per-match receipt chain falls back to the
   hand-built `MatchItem` and records the reason in the action trace.
+- P2.5 derives fact vs requirement from the sentence unless the property already
+  has a role. Each proposal shows role, confidence, and its source span; value and
+  role stay editable; accepted properties carry confidence and provenance.
+- P2.6 shows one missing-detail prompt only when the note has no match and the
+  missing key is actionable through `resolvePresentation`. Dismissal is per note.
 
 ### 1.3 Why TODO40 stalled
 
@@ -101,11 +106,8 @@ generated:   1 candidate surface, not promoted
 
 | TODO40 | Remaining task | Phase |
 |---|---|---|
-| D2 | Response step in `golden-path`; effect links on demo actions | Phase 2 |
-| D4 | Generated-surface selection flag and trace | Phase 2 |
-| B4 | Preserve facts vs constraints in capture | Phase 2 |
-| B5 | Ask for missing detail only when it matters | Phase 2 |
-| DEMO-4 | Run the registered `golden-path` flow | Phase 1 |
+| P1.5 | Record the 60-90 second demo video | Phase 1 |
+| P1.6 | Close DEMO-4 and update counts | Phase 1 |
 | C7/D6 | One resolver order; runtime-boundary document | Phase 3 |
 | C6 | Reuse the existing resolver for generated selection | Phase 3 |
 | A4 | Encrypted local storage at rest | Phase 4 |
@@ -118,7 +120,8 @@ generated:   1 candidate surface, not promoted
 | F1-F4 | Transport-neutral sharing, Nostr, Meshtastic, private groups | Phase 7 |
 | F5 | Defer deeper protocol work | Phase 7 non-goal |
 
-D1, D3, and D5 are done. C0-C5 and DEMO-1 through DEMO-3 are done or candidate.
+D1, D3, D5, D2, D4, B4, and B5 are done. C0-C5 and DEMO-1 through DEMO-3 are done.
+DEMO-4 runs; only its recording remains.
 
 ## 3. Efficiency rules
 
@@ -849,8 +852,8 @@ Do not run full `pnpm verify` as a progress loop.
 - [x] P2.2 Add the response step to `golden-path`.
 - [x] P2.3 Link demo actions to effects.
 - [x] P2.4 Add generated-surface selection and trace.
-- [ ] P2.5 Preserve facts vs constraints.
-- [ ] P2.6 Ask for missing detail only when it matters.
+- [x] P2.5 Preserve facts vs constraints.
+- [x] P2.6 Ask for missing detail only when it matters.
 
 ### Phase 3
 - [ ] P3.1 Enforce and trace one resolver order.
@@ -884,15 +887,13 @@ Do not run full `pnpm verify` as a progress loop.
 
 ## 19. Immediate next actions
 
-Phase 1 is code-complete through P1.4. Phase 2 is code-complete through P2.4.
+Phase 1 is code-complete through P1.4. Phase 2 is code-complete.
 Do not start Trust work before DEMO-4 is recorded.
 
 1. Record and save the 60-90 second demo to `doc/evidence/demo-2026-12-02/` (P1.5).
    Reuse the existing `golden-path` run bundle screenshots and one existing recorder.
 2. Close DEMO-4 and update the verified-state counts (P1.6).
-3. Implement P2.5: keep extracted facts and constraints as proposals with
-   confidence, provenance, and editable role; never apply silently.
-4. Implement P2.6: prompt for missing detail only when it changes a match or
-   unblocks an action; allow dismissal without blocking capture or publish.
-5. Then start Phase 3 with P3.1: enforce and trace one resolver order.
-6. After Phase 3, run trust work (Phase 4) and evidence work (Phase 5).
+3. Start Phase 3 with P3.1: enforce and trace one resolver order.
+4. Write the runtime-boundary document (P3.2) and reuse the resolver for generated
+   selection (P3.3).
+5. After Phase 3, run trust work (Phase 4) and evidence work (Phase 5).

@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest';
-import {confidenceFor, proposeProperties} from '../../../services/ai/proposals';
+import {confidenceFor, proposeProperties, roleFor, sourceSpanFor} from '../../../services/ai/proposals';
 import {LocalAIProvider} from '../../../services/ai/LocalProvider';
-import {OntologyNode} from '@notention/core';
+import type {OntologyNode, Property} from '@notention/core';
 
 describe('proposeProperties', () => {
     const provider = new LocalAIProvider();
@@ -26,6 +26,17 @@ describe('proposeProperties', () => {
             expect(proposal.confidence).toBeGreaterThan(0);
             expect(proposal.confidence).toBeLessThanOrEqual(1);
             expect(proposal.source).toBe('heuristic');
+            expect(proposal.role).toMatch(/^(fact|constraint)$/);
+        });
+        expect(proposals.some(proposal => proposal.sourceSpan)).toBe(true);
+    });
+
+    it('lets the same sentence propose a fact or a requirement', () => {
+        const property: Property = {key: 'role', operator: 'is', values: ['React developer']};
+        expect(roleFor('I am a React developer', property)).toBe('fact');
+        expect(roleFor('I need a React developer', property)).toBe('constraint');
+        expect(sourceSpanFor('I need a React developer', property)).toEqual({
+            start: 9, end: 24, text: 'React developer',
         });
     });
 

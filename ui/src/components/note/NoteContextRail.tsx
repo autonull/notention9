@@ -1,4 +1,4 @@
-import React, {useCallback, useMemo, useState} from 'react';
+import React, {useCallback, useEffect, useMemo, useState} from 'react';
 import type {Note, ScoredMatch} from '@notention/core';
 import {
     getCommitmentLifecycle,
@@ -27,6 +27,7 @@ import {FOLLOW_THROUGH, responseNoteFor, type FollowThroughAction} from '../../s
 import {useFrictionRecorder} from '../../hooks/useFrictionRecorder';
 import {useToast} from '../../hooks/useToast';
 import {useSettings} from '../../hooks/useSettingsContext';
+import {useOntologyMatching} from '../../hooks/useOntologyMatching';
 
 interface NoteContextRailProps {
     note: Note;
@@ -56,6 +57,15 @@ export function NoteContextRail({
     const {addToast} = useToast();
     const {settings} = useSettings();
     const matches = useMatches(note);
+    const {missingDetailKey, actionLabel} = useOntologyMatching({
+        tags: note.tags,
+        properties: note.properties,
+        ontology: settings.ontology ?? [],
+    });
+    const [missingDetailDismissed, setMissingDetailDismissed] = useState(false);
+    useEffect(() => {
+        setMissingDetailDismissed(false);
+    }, [note.id]);
     const [reply, setReply] = useState('');
     const timeline = useMemo(() => receiptTimelineFor(note.id), [note.id, notes]);
     const {recordMatchExplained, recordMatchCorrection} = useFrictionRecorder('match', 'rail');
@@ -172,6 +182,37 @@ export function NoteContextRail({
                                     </li>
                                 ))}
                             </ol>
+                        )}
+
+                        {missingDetailKey && !missingDetailDismissed && matches.length === 0 && (
+                            <div
+                                data-testid="missing-detail-prompt"
+                                className="flex items-start justify-between gap-2 rounded-lg border border-[var(--color-info-line)] bg-[var(--color-info-bg)] px-2.5 py-2 text-[11px] leading-4 text-[var(--color-info-text)]"
+                            >
+                                <span>
+                                    Add <span className="font-semibold">{missingDetailKey}</span> to improve matching
+                                    {actionLabel ? ` or unblock ${actionLabel.toLowerCase()}` : ''}.
+                                </span>
+                                <div className="flex shrink-0 items-center gap-1">
+                                    {onCorrectMatch && (
+                                        <button
+                                            type="button"
+                                            onClick={() => onCorrectMatch(missingDetailKey)}
+                                            className="rounded px-1.5 py-0.5 font-medium hover:bg-[var(--app-hover)]"
+                                        >
+                                            Add detail
+                                        </button>
+                                    )}
+                                    <button
+                                        type="button"
+                                        onClick={() => setMissingDetailDismissed(true)}
+                                        aria-label="Dismiss missing detail"
+                                        className="rounded px-1.5 py-0.5 hover:bg-[var(--app-hover)]"
+                                    >
+                                        Dismiss
+                                    </button>
+                                </div>
+                            </div>
                         )}
 
                         {matches.length === 0 ? (

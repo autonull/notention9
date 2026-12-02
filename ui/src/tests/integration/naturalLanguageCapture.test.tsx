@@ -100,6 +100,9 @@ describe('Natural Language Capture End-to-End (P1)', () => {
                         key: expect.any(String),
                         operator: expect.any(String),
                         values: expect.any(Array),
+                        role: expect.stringMatching(/fact|constraint/),
+                        confidence: expect.any(Number),
+                        provenance: 'deterministic',
                     })
                 ])
             );

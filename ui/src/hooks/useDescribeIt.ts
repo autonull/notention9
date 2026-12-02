@@ -75,6 +75,16 @@ export function useDescribeIt(ontology: OntologyNode[]) {
         setProposals(prev => prev.filter(item => item !== proposal));
     }, []);
 
+    const update = useCallback((proposal: DescribedProperty, patch: {values?: string[]; role?: DescribedProperty['role']}) => {
+        setProposals(prev => prev.map(item => item === proposal
+            ? {
+                ...item,
+                role: patch.role ?? item.role,
+                property: {...item.property, values: patch.values ?? item.property.values},
+            }
+            : item));
+    }, []);
+
     const reset = useCallback(() => {
         setProposals([]);
         setError(null);
@@ -83,7 +93,12 @@ export function useDescribeIt(ontology: OntologyNode[]) {
     }, []);
 
     const accepted = useMemo<Property[]>(
-        () => proposals.filter(item => item.status === 'accepted').map(item => item.property),
+        () => proposals.filter(item => item.status === 'accepted').map(item => ({
+            ...item.property,
+            role: item.role,
+            confidence: item.confidence,
+            provenance: item.source === 'heuristic' ? 'deterministic' : 'ai',
+        })),
         [proposals]
     );
 
@@ -100,6 +115,7 @@ export function useDescribeIt(ontology: OntologyNode[]) {
         declineRemote,
         accept,
         reject,
+        update,
         reset
     };
 }

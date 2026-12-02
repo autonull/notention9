@@ -1,4 +1,4 @@
-import type {Note, OntologyAttribute, OntologyNode, Property} from '@notention/core';
+import type {Note, OntologyAttribute, OntologyNode, Property, PropertyRole} from '@notention/core';
 
 /**
  * Where a provider runs and how much it can be trusted.
@@ -55,6 +55,12 @@ export interface InferredAttribute {
     sampleValues: string[];
 }
 
+export interface PropertySourceSpan {
+    start: number;
+    end: number;
+    text: string;
+}
+
 /**
  * A property a provider proposed, with the confidence of the proposal.
  * The property is structured data; serialization stays with the caller.
@@ -63,4 +69,6 @@ export interface PropertyProposal {
     property: Property;
     confidence: number;
     source: ProviderKind;
+    role: PropertyRole;
+    sourceSpan?: PropertySourceSpan;
 }
