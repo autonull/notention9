@@ -4,6 +4,7 @@ import type {Note} from '../types/index.js';
 import type {ShareAudience, ShareDisclosure, ShareEnvelopeKind} from './share.js';
 
 export const SHARE_SEAL_VERSION = 1;
+export const SHARE_SEAL_PREFIX = 'share:v1:';
 
 export interface SealedSharePayload {
     body: string;
@@ -64,7 +65,7 @@ export function sealShare(note: Note, disclosure: ShareDisclosure, options: Seal
     };
 
     if (disclosure.envelope === 'discovery') {
-        return JSON.stringify(envelope);
+        return `${SHARE_SEAL_PREFIX}${JSON.stringify(envelope)}`;
     }
 
     if (!options.recipientPubkey) {
@@ -80,7 +81,7 @@ export function sealShare(note: Note, disclosure: ShareDisclosure, options: Seal
     };
     const conversationKey = getConversationKey(hexToBytes(options.senderPrivkey), options.recipientPubkey);
 
-    return JSON.stringify({...envelope, payload: encrypt(JSON.stringify(payload), conversationKey)});
+    return `${SHARE_SEAL_PREFIX}${JSON.stringify({...envelope, payload: encrypt(JSON.stringify(payload), conversationKey)})}`;
 }
 
 /**
@@ -94,11 +95,11 @@ export function openShare(content: string, options?: OpenOptions): {
     expiresAt?: string;
     fields?: Array<{key: string; values: string[]}>;
 } {
-    if (!content.startsWith('{')) {
+    if (!content.startsWith(SHARE_SEAL_PREFIX)) {
         return {envelope: 'public', body: content};
     }
 
-    const envelope = JSON.parse(content) as SealedEnvelope;
+    const envelope = JSON.parse(content.slice(SHARE_SEAL_PREFIX.length)) as SealedEnvelope;
 
     if (envelope.v !== SHARE_SEAL_VERSION) {
         throw new Error(`Unsupported share envelope version: ${envelope.v}`);
