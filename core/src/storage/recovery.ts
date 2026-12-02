@@ -2,6 +2,7 @@ import localforage from 'localforage';
 import {STORAGE_KEYS} from '../constants/storageKeys.js';
 import {STORAGE_SCHEMA_VERSION, validateStorageSchema, type StorageSchema} from './migrations.js';
 import {logInfo, logWarn, logError} from '../utils/logging.js';
+import type {KeyValueDriver} from './workspaceEncryption.js';
 
 export interface Snapshot {
     id: string;
@@ -24,10 +25,14 @@ import { DEFAULT_SNAPSHOT_INTERVAL_MS } from '../telemetry/constants.js';
 const SNAPSHOT_INTERVAL_MS = DEFAULT_SNAPSHOT_INTERVAL_MS; // 24 hours
 
 export class StorageRecovery {
-    private storage: LocalForage;
+    private storage: KeyValueDriver;
     private snapshotTimer: ReturnType<typeof setInterval> | null = null;
 
-    constructor(storage: LocalForage = localforage) {
+    constructor(storage: KeyValueDriver = localforage) {
+        this.storage = storage;
+    }
+
+    setDriver(storage: KeyValueDriver): void {
         this.storage = storage;
     }
 

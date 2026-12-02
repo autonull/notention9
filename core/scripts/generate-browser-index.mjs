@@ -26,6 +26,7 @@ export * from './export/index.js';
 // Utils
 export * from './utils/index.js';
 export * from './utils/common.js';
+export * from './utils/html.js';
 export * from './utils/PluginSystem.js';
 export * from './utils/cliOutput.js';
 
@@ -53,6 +54,7 @@ export * from './config/settingsSchema.js';
 // Storage
 export * from './storage/Storage.js';
 export * from './storage/recovery.js';
+export * from './storage/workspaceEncryption.js';
 export * from './storage/autoBackup.js';
 
 // Templates
@@ -63,6 +65,9 @@ export * from './feedback/index.js';
 
 // Security
 export * from './security/index.js';
+
+// Eval
+export * from './eval/commitmentLifecycle.js';
 
 // Validation
 export * from './validation/index.js';

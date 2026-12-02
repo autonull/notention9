@@ -36,6 +36,7 @@ export {
     getRunEvents, 
     exportRun, 
     pruneLedger,
+    getLedger,
     logMatchAccepted,
     logMatchWithdrawn,
     logMatchRejected

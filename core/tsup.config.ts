@@ -49,6 +49,8 @@ const browserEntries = {
   // Utils
   'utils/index': 'src/utils/index.browser.ts',
   'utils/common': 'src/utils/common.browser.ts',
+  'utils/html': 'src/utils/html.ts',
+  'eval/commitmentLifecycle': 'src/eval/commitmentLifecycle.ts',
   'utils/signals': 'src/utils/signals.ts',
   'utils/singleton': 'src/utils/singleton.ts',
   'utils/ObservabilityMixin': 'src/utils/ObservabilityMixin.ts',
@@ -60,6 +62,7 @@ const browserEntries = {
   'config/NoteBasedConfig': 'src/config/NoteBasedConfig.ts',
   'storage/Storage': 'src/storage/Storage.browser.ts',
   'storage/recovery': 'src/storage/recovery.ts',
+  'storage/workspaceEncryption': 'src/storage/workspaceEncryption.ts',
   'storage/autoBackup': 'src/storage/autoBackup.ts',
   'templates/index': 'src/templates/index.ts',
   'fixtures/index': 'src/fixtures/index.ts',

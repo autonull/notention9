@@ -428,6 +428,7 @@ export {
 export {
     storageRecovery,
 } from './storage/recovery.js';
+export * from './storage/workspaceEncryption.js';
 
 // Notes equality - from notes/index.js
 export {

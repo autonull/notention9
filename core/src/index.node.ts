@@ -16,8 +16,10 @@ export {
     queryLedger, 
     getRunEvents, 
     exportRun, 
-    pruneLedger 
+    pruneLedger,
+    getLedger
 } from './telemetry/ledger.js';
+export type {LedgerEvent, LedgerEventType, LedgerPayload} from './telemetry/ledger.js';
 // RevisionStore exports (Node-specific functions only - types already re-exported from index.js)
 export { 
     RevisionStore, 

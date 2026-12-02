@@ -4,3 +4,4 @@ export type * from './ui.js';
 export type * from './metaphor.js';
 export type * from './noteDocument.js';
 export type * from './help.js';
+export type {EventStore} from '../schemas/sharedTypes.js';

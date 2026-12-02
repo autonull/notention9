@@ -34,23 +34,39 @@ function computeChecksum(payload: StorageSchema): string {
     return bytesToHex(hash);
 }
 
-async function deriveKey(passphrase: string, salt: Uint8Array): Promise<Uint8Array> {
+export function randomBytes(length: number): Uint8Array {
+    return crypto.getRandomValues(new Uint8Array(length));
+}
+
+export async function derivePassphraseKey(passphrase: string, salt: Uint8Array): Promise<Uint8Array> {
     const passphraseBytes = new TextEncoder().encode(passphrase);
     return pbkdf2(sha256, passphraseBytes, salt, { c: PBKDF2_ITERATIONS, dkLen: KEY_LENGTH });
 }
 
-async function encryptPayload(payload: StorageSchema, passphrase: string): Promise<EnvelopeCipher> {
-    const plaintext = new TextEncoder().encode(JSON.stringify(payload));
-    const salt = crypto.getRandomValues(new Uint8Array(SALT_LENGTH));
-    const key = await deriveKey(passphrase, salt);
-    const iv = crypto.getRandomValues(new Uint8Array(IV_LENGTH));
+export interface SealedBytes {
+    ciphertext: string;
+    iv: string;
+}
+
+export async function encryptWithKey(plaintext: Uint8Array, key: Uint8Array): Promise<SealedBytes> {
+    const iv = randomBytes(IV_LENGTH);
     const cipher = gcm(key, iv);
-    const ciphertext = cipher.encrypt(plaintext);
+    return { ciphertext: bytesToHex(cipher.encrypt(plaintext)), iv: bytesToHex(iv) };
+}
+
+export async function decryptWithKey(sealed: SealedBytes, key: Uint8Array): Promise<Uint8Array> {
+    const decipher = gcm(key, hexToBytes(sealed.iv));
+    return decipher.decrypt(hexToBytes(sealed.ciphertext));
+}
+
+async function encryptPayload(payload: StorageSchema, passphrase: string): Promise<EnvelopeCipher> {
+    const salt = randomBytes(SALT_LENGTH);
+    const key = await derivePassphraseKey(passphrase, salt);
+    const sealed = await encryptWithKey(new TextEncoder().encode(JSON.stringify(payload)), key);
 
     return {
         version: 1,
-        ciphertext: bytesToHex(ciphertext),
-        iv: bytesToHex(iv),
+        ...sealed,
         salt: bytesToHex(salt),
         algorithm: 'aes-gcm',
     };
@@ -61,15 +77,9 @@ async function decryptPayload(cipher: EnvelopeCipher, passphrase: string): Promi
         throw new Error(`Unsupported cipher version/algorithm: ${cipher.version}/${cipher.algorithm}`);
     }
 
-    const ciphertext = hexToBytes(cipher.ciphertext);
-    const iv = hexToBytes(cipher.iv);
-    const salt = hexToBytes(cipher.salt);
-    const key = await deriveKey(passphrase, salt);
-
-    const decipher = gcm(key, iv);
-    const plaintext = decipher.decrypt(ciphertext);
-    const json = new TextDecoder().decode(plaintext);
-    return JSON.parse(json) as StorageSchema;
+    const key = await derivePassphraseKey(passphrase, hexToBytes(cipher.salt));
+    const plaintext = await decryptWithKey(cipher, key);
+    return JSON.parse(new TextDecoder().decode(plaintext)) as StorageSchema;
 }
 
 export function createEnvelope(payload: StorageSchema, passphrase?: string): StorageEnvelope {
