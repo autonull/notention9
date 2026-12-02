@@ -8,9 +8,9 @@ import {useEditorActions} from '../../hooks/useEditorActions';
 import {useEditorShortcuts} from '../../hooks/useEditorShortcuts';
 import {useNextSteps} from '../../hooks/useNextSteps';
 
-import type {Note, OntologyNode, Property, ScoredMatch} from '@notention/core';
-import {createResponseNote, propertyToHtml} from '@notention/core';
-import {appendReceipt} from '../../services/matchReceipts';
+import type {Note, OntologyNode, Property} from '@notention/core';
+import {propertyToHtml} from '@notention/core';
+import {useRespondToMatch} from '../../hooks/useRespondToMatch';
 import {EditorHeader} from './EditorHeader';
 import {TiptapEditorRef} from './TiptapEditor';
 import {EditorContent} from './EditorContent';
@@ -155,48 +155,12 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
         setIsTemplateSelectorOpen(false);
     };
 
-    const latestNoteRef = useRef(dirtyNote);
-    latestNoteRef.current = dirtyNote;
-
-    const handleRespondMatch = useCallback((match: ScoredMatch) => {
-        const score = match.result?.score ?? 0;
-        const response = createResponseNote(dirtyNote, match.note, score);
-        const created = addNote(response);
-        const previousStatus = dirtyNote.status ?? 'open';
-
-        const privkey = settings.nostr?.privkey;
-        if (privkey) {
-            try {
-                const {status} = appendReceipt('respond', dirtyNote.id, match.note.id, privkey, {score});
-                updateNote({...dirtyNote, status});
-                addToast(`Response saved. Request marked ${status}.`, 'success', 8000, {
-                    actions: [
-                        {label: 'View response', onClick: () => setSelectedNoteId(created.id)},
-                        {
-                            label: 'Undo',
-                            onClick: () => {
-                                try {
-                                    appendReceipt('withdraw', dirtyNote.id, match.note.id, privkey, {score, previousStatus});
-                                    updateNote({...latestNoteRef.current, status: previousStatus});
-                                    addToast('Response undone.', 'info');
-                                } catch (error) {
-                                    addToast('Could not undo the response.', 'warning');
-                                    console.warn('[EditorManager] Respond undo failed', error);
-                                }
-                            },
-                        },
-                    ],
-                });
-            } catch (error) {
-                addToast('Response saved, but the status receipt failed.', 'warning');
-                console.warn('[EditorManager] Respond receipt failed', error);
-            }
-        } else {
-            addToast('Response saved as a local draft. Add a Nostr key to record the receipt.', 'info');
-        }
-
-        setSelectedNoteId(created.id);
-    }, [addNote, addToast, dirtyNote, setSelectedNoteId, settings.nostr?.privkey, updateNote]);
+    const {
+        respondToMatch,
+        confirmation: respondConfirmation,
+        confirm: handleRespondConfirm,
+        cancel: handleRespondCancel,
+    } = useRespondToMatch(dirtyNote);
 
     // Next Steps drawer state
     const [isNextStepsDrawerOpen, setIsNextStepsDrawerOpen] = useState(false);
@@ -356,7 +320,7 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
                             isPublished={isPublished}
                             isPublishing={isPublishing}
                             onNavigateToNote={setSelectedNoteId}
-                            onRespond={handleRespondMatch}
+                            onRespond={respondToMatch}
                             onCorrectMatch={(key) => handleOpenPropertyEditor(key, 'is', '')}
                             className="min-h-0 flex-1"
                         />
@@ -419,6 +383,9 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
                 privacyConfirmation={privacyConfirmation}
                 onPrivacyConfirm={handlePrivacyConfirm}
                 onPrivacyCancel={handlePrivacyCancel}
+                respondConfirmation={respondConfirmation}
+                onRespondConfirm={handleRespondConfirm}
+                onRespondCancel={handleRespondCancel}
                 dirtyNote={dirtyNote}
             />
         </div>

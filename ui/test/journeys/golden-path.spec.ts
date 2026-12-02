@@ -77,6 +77,27 @@ test('decline a response', async ({page}) => {
     await expect(page.getByTestId('note-timeline')).toContainText('cancel');
 });
 
+test('review a sealed response for a remote match', async ({page}) => {
+    const notes = demoNotes().map(note =>
+        note.id === 'demo-offer-react' ? {...note, author: 'a'.repeat(64)} : note
+    );
+    await seed(page, {notes, settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: ['ws://localhost:7000']}}), hash: '#/notes/demo-request-react?tab=matches'});
+
+    const rail = page.getByRole('complementary', {name: 'Note context'});
+    if (!(await rail.isVisible())) await page.getByRole('button', {name: /Context/}).click();
+    await rail.getByRole('button', {name: /Respond/}).first().click();
+
+    const dialog = page.getByRole('dialog', {name: 'Review this share'});
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toContainText('Only an encrypted payload leaves this device for the match author');
+    await expect(dialog).toContainText('Body not sent');
+    await expect(dialog).toContainText('Omitted: permission');
+
+    await dialog.getByRole('button', {name: 'Cancel'}).click();
+    await expect(dialog).toHaveCount(0);
+    await expect(page.locator('#note-title-input')).toHaveValue(/^Re: /);
+});
+
 test('view a response from the toast', async ({page}) => {
     await seed(page, {notes: demoNotes(), settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: ['ws://localhost:7000']}}), hash: '#/notes/demo-request-react?tab=matches'});
 

@@ -28,6 +28,15 @@ interface EditorModalsProps {
     } | null;
     onPrivacyConfirm: () => void;
     onPrivacyCancel: () => void;
+    respondConfirmation: {
+        isOpen: boolean;
+        disclosure: ShareDisclosure;
+        recipient: string;
+        onClose: () => void;
+        onConfirm: () => void;
+    } | null;
+    onRespondConfirm: () => void;
+    onRespondCancel: () => void;
     dirtyNote: Note;
 }
 
@@ -45,6 +54,9 @@ export function EditorModals({
     privacyConfirmation,
     onPrivacyConfirm,
     onPrivacyCancel,
+    respondConfirmation,
+    onRespondConfirm,
+    onRespondCancel,
     dirtyNote,
 }: EditorModalsProps) {
     return (
@@ -73,6 +85,16 @@ export function EditorModals({
                     noteTitle={dirtyNote.title}
                     destination="the Nostr network"
                     disclosure={privacyConfirmation.disclosure}
+                />
+            )}
+            {respondConfirmation && (
+                <ShareReviewModal
+                    isOpen={respondConfirmation.isOpen}
+                    onClose={onRespondCancel}
+                    onConfirm={onRespondConfirm}
+                    noteTitle={dirtyNote.title}
+                    destination="the match author"
+                    disclosure={respondConfirmation.disclosure}
                 />
             )}
         </>

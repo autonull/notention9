@@ -55,7 +55,8 @@ full unification refactor.**
 | **A5** Gate every transport | **Done** | `NetworkRegistry.publish` is the only entry point; providers expose `canSend`/`sendShare` and return `DeliveryReceipt`; Nostr queues failed deliveries in the existing `Outbox`; Meshtastic rejects oversized shares. |
 | **A4, A6–A10, C, D, E, F** | Not started | See section 14. |
 | **DEMO-1** | **Done (local)** | `ui/test/journeys/golden-path.spec.ts` "respond to a match" runs in Playwright: need → match → response → status `matched` and a `respond` timeline entry. |
-| **B2-local** | **Done (local)** | `createResponseNote` + `respond` receipt + `matched` projection; response toast offers View response and Undo. Undo appends `withdraw`, restores the previous status, and keeps the note. Sealed recipient delivery remains B2-remote. |
+| **B2-local** | **Done (local)** | `createResponseNote` + `respond` receipt + `matched` projection; response toast offers View response and Undo. Undo appends `withdraw`, restores the previous status, and keeps the note. |
+| **B2-remote** | **Done** | `useRespondToMatch` builds a recipient `ShareRequest`, reviews a sealed disclosure, publishes through `networkRegistry`, and records the receipt event id. `matchResponseShare` proves the body is NIP-44 sealed and the capability grant is omitted. Failure keeps the response draft; success offers View response. |
 | **B3** | **Done** | `core/src/tests/matching/matchSnapshots.test.ts` locks summary and breakdown for exact, fuzzy, range, conflict, and missing results. `MatchItem` shows the summary; the correction badge records `match_correction`. |
 | **B6-local** | **Done (local)** | `NoteContextRail` shows status and receipt timeline; each match offers accept, decline, complete, or withdraw. Actions append one receipt, project through `deriveNoteMatchStates`, transition `commitmentLifecycle`, and log the decision. `golden-path` covers all four actions; accept/complete survive reload. |
 | **B7** | **Done (existing)** | `pnpm loop latency` reads the journal; scripted fixture events exist. |
@@ -1447,27 +1448,25 @@ A release is ready for external users only when all of these are true:
 
 ## 14. Remaining work, in order
 
-Done: P0.1–P0.3, A1, A2, A3, A5, B1, B7, B2-local, B3, B6-local, DEMO-1 (local), M0.
+Done: P0.1–P0.3, A1, A2, A3, A5, B1, B7, B2-local, B2-remote, B3, B6-local, DEMO-1 (local), M0.
 
-M1 is complete. A9 still gates DEMO-2: add the privacy invariants and leak check
-before the remote demo.
+M1 is complete, and the sealed response path exists. A9 still gates DEMO-2: add
+the privacy invariants and leak check before the remote demo.
 
 Do these in order.
 
-1. **B2-remote** Replace the local-only "Respond" draft with a response note, an
-   existing `respond` receipt, and a sealed recipient share. Keep the draft on failure.
-2. **DEMO-2** Use the existing Simulator `gig-economy`/`--generate` path with multiple
+1. **DEMO-2** Use the existing Simulator `gig-economy`/`--generate` path with multiple
    browser contexts and the existing relay. No new remote harness.
-3. **C0–C5** Reuse existing registries and the `item` template; generate the match card
+2. **C0–C5** Reuse existing registries and the `item` template; generate the match card
    with `uisg generate`; run DEMO-3 at parity, 0 axe, unpromoted.
-4. **D1–D5** Extend `uisg check` coverage, make missing surfaces/orphans fail, and
+3. **D1–D5** Extend `uisg check` coverage, make missing surfaces/orphans fail, and
    register `golden-path`; run DEMO-4.
-5. **C7, D6** Enforce one resolver order and document the runtime boundary.
-6. **A4, A6–A9** Add local encryption, agent binding/auth, MCP approval routing,
+4. **C7, D6** Enforce one resolver order and document the runtime boundary.
+5. **A4, A6–A9** Add local encryption, agent binding/auth, MCP approval routing,
    plugin manifests, and the A9 privacy invariants before external release.
-7. **E1–E4** Run human sessions and require evidence for promotion.
-8. **C8, D7** Delete the duplicate UI and graph sources only after the evidence gate.
+6. **E1–E4** Run human sessions and require evidence for promotion.
+7. **C8, D7** Delete the duplicate UI and graph sources only after the evidence gate.
 
 **The order is deliberate:** a working demo first, then trust, then unification. The
-trust gate (A1–A3/A5) and DEMO-1 exist; finish the loop's follow-through before
-the remote demo, then unify.
+local loop, follow-through, and sealed response exist; prove the two-profile demo next,
+then unify.
