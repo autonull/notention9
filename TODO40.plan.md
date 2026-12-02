@@ -55,7 +55,12 @@ full unification refactor.**
 | **A5** Gate every transport | **Done** | `NetworkRegistry.publish` is the only entry point; providers expose `canSend`/`sendShare` and return `DeliveryReceipt`; Nostr queues failed deliveries in the existing `Outbox`; Meshtastic rejects oversized shares. |
 | **A9** Privacy invariants | **Done** | `core/src/tests/privacy/privacyInvariants.test.ts` checks recipient and discovery shares for nostr and meshtastic: no body, title, or selected value; `decideShare` does not mutate. `pnpm test:privacy` adds `scripts/privacy-leak-check.ts`. |
 | **C0–C5** | **Done** | `ui/src/components/items/MatchCard.tsx` is generated from `surface.match-card` with the existing `item` template. `validateAgainstRegistry` rejects duplicate IDs, duplicate component names, and unknown components; `uisg check --compile` runs it and validates registered compositions. |
-| **A4, A6–A10, D, E, F** | Not started | See section 14. |
+| **D1** | **Done** | `syncGraphWithCode` links ready journeys, scanned surfaces, seams, and strategies; `sync --apply` mutates one graph and regenerates README counts. `graph truth` and `README counts` are now gates in `uisg check`. |
+| **D2** | **Partial** | Test and loop predicates and effects exist in the graph. Response steps in `golden-path` and per-step effect links remain. |
+| **D3** | **Done** | `EFFECT_ACTIONS` maps graph effects to `ActionKind`; `validateAgainstRegistry` fails an effect with no runtime definition; consequential effects require approval through the existing policy. |
+| **D5** | **Done** | `uisg check` now fails on missing ready journeys, scanned surfaces, stale generated artifacts, invalid compositions, stale skeleton, and stale README counts. |
+| **D4, DEMO-4** | Not started | See section 14. |
+| **A4, A6–A10, E, F** | Not started | See section 14. |
 | **DEMO-1** | **Done (local)** | `ui/test/journeys/golden-path.spec.ts` "respond to a match" runs in Playwright: need → match → response → status `matched` and a `respond` timeline entry. |
 | **DEMO-2** | **Done (two profiles)** | `simulator/src/scenarios/SealedRemote.test.ts` runs two isolated simulator profiles against the existing relay. The raw event lacks the body sentinel; the recipient opens the sealed response. This uses agent profiles rather than BrowserManager contexts; the exit criteria hold. |
 | **B2-local** | **Done (local)** | `createResponseNote` + `respond` receipt + `matched` projection; response toast offers View response and Undo. Undo appends `withdraw`, restores the previous status, and keeps the note. |
@@ -1452,19 +1457,19 @@ A release is ready for external users only when all of these are true:
 
 ## 14. Remaining work, in order
 
-Done: P0.1–P0.3, A1, A2, A3, A5, A9, B1, B7, B2-local, B2-remote, B3, B6-local, C0–C5, DEMO-1 (local), DEMO-2, DEMO-3 (candidate), M0.
+Done: P0.1–P0.3, A1, A2, A3, A5, A9, B1, B7, B2-local, B2-remote, B3, B6-local, C0–C5, D1, D3, D5, DEMO-1 (local), DEMO-2, DEMO-3 (candidate), M0.
 
-M1–M4 are complete. D1–D5 is next.
+M1–M5 are complete. D2 remainder, D4, and DEMO-4 are next.
 
 Do these in order.
 
-1. **D1–D5** Extend `uisg check` coverage, make missing surfaces/orphans fail, and
-   register `golden-path`; run DEMO-4.
+1. **D2 remainder, D4, DEMO-4** Add response steps and effect links, add the generated
+   surface flag, and run the registered `golden-path` flow.
 2. **C7, D6** Enforce one resolver order and document the runtime boundary.
-4. **A4, A6–A8** Add local encryption, agent binding/auth, MCP approval routing,
+3. **A4, A6–A8** Add local encryption, agent binding/auth, MCP approval routing,
    and plugin manifests before external release.
-5. **E1–E4** Run human sessions and require evidence for promotion.
-6. **C8, D7** Delete the duplicate UI and graph sources only after the evidence gate.
+4. **E1–E4** Run human sessions and require evidence for promotion.
+5. **C8, D7** Delete the duplicate UI and graph sources only after the evidence gate.
 
 **The order is deliberate:** a working demo first, then trust, then unification. The
 local loop, follow-through, sealed response, and privacy gate exist; generate one

@@ -1,8 +1,11 @@
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { indexGraph, queryGraph } from './query.js';
 import { validateGraph } from './validate.js';
 import { scanAll } from './scan.js';
 import type { UisgGraph, UisgNode, UisgNodeType, UisgBaseNode } from './types.js';
+import type { JourneySpec } from '../journey.js';
+import { getReadyJourneys } from '../registry.js';
 import { ROOT } from './paths.js';
 
 
@@ -99,7 +102,184 @@ function getGraphStrategies(graph: UisgGraph): Map<string, UisgCapabilityNode> {
     return strategies;
 }
 
-export function syncGraphWithCode(graph: UisgGraph, apply: boolean = false): SyncResult {
+export function graphCounts(graph: UisgGraph): {
+    nodes: number;
+    edges: number;
+    surfaces: number;
+    flows: number;
+    seams: number;
+    strategies: number;
+} {
+    const surfaces = graph.nodes.filter(node => node.type === 'surface' && !node.id.startsWith('variant.'));
+    const flows = graph.nodes.filter(node => node.type === 'flow');
+    const seams = new Set(graph.nodes.flatMap(node => node.type === 'capability' && node.seam ? [node.seam] : []));
+    const strategies = new Set(graph.nodes.flatMap(node => node.type === 'capability' && node.strategy ? [node.strategy] : []));
+    return {
+        nodes: graph.nodes.length,
+        edges: graph.edges.length,
+        surfaces: surfaces.length,
+        flows: flows.length,
+        seams: seams.size,
+        strategies: strategies.size,
+    };
+}
+
+const README_COUNTS_START = '<!-- uisg:counts -->';
+const README_COUNTS_END = '<!-- /uisg:counts -->';
+
+export function emitReadmeCounts(graph: UisgGraph): string {
+    const counts = graphCounts(graph);
+    return [
+        README_COUNTS_START,
+        `nodes: ${counts.nodes}`,
+        `edges: ${counts.edges}`,
+        `surfaces: ${counts.surfaces}`,
+        `flows: ${counts.flows}`,
+        `seams: ${counts.seams}`,
+        `strategies: ${counts.strategies}`,
+        README_COUNTS_END,
+    ].join('\n');
+}
+
+export function syncReadmeCounts(graph: UisgGraph): void {
+    const file = resolve(ROOT, 'doc/uisg/README.md');
+    const source = readFileSync(file, 'utf8');
+    const start = source.indexOf(README_COUNTS_START);
+    const end = source.indexOf(README_COUNTS_END);
+    const next = start >= 0 && end > start
+        ? `${source.slice(0, start)}${emitReadmeCounts(graph)}${source.slice(end + README_COUNTS_END.length)}`
+        : `${source}\n\n${emitReadmeCounts(graph)}\n`;
+    writeFileSync(file, next);
+}
+
+export function checkReadmeCounts(graph: UisgGraph): string[] {
+    const source = readFileSync(resolve(ROOT, 'doc/uisg/README.md'), 'utf8');
+    const start = source.indexOf(README_COUNTS_START);
+    const end = source.indexOf(README_COUNTS_END);
+    if (start < 0 || end <= start) return ['README has no generated counts block'];
+    const actual = source.slice(start + README_COUNTS_START.length, end).trim();
+    const expected = emitReadmeCounts(graph).split('\n').slice(1, -1).join('\n').trim();
+    return actual === expected ? [] : ['README counts are stale; run pnpm uisg sync --apply'];
+}
+
+export function validateGraphTruth(graph: UisgGraph, journeys: JourneySpec[] = getReadyJourneys()): string[] {
+    const errors: string[] = [];
+    const flowJourneys = new Set(graph.nodes.flatMap(node => node.type === 'flow' && node.journey ? [node.journey] : []));
+    for (const journey of journeys) {
+        if (!flowJourneys.has(journey.id)) errors.push(`Ready journey ${journey.id} has no graph flow`);
+    }
+    const scan = scanAll();
+    const surfaces = graph.nodes.filter(node => node.type === 'surface');
+    for (const surface of scan.surfaces) {
+        if (!surfaces.some(node => node.id === surface.id || node.component === surface.component)) {
+            errors.push(`Scanned surface ${surface.component} is missing from the graph`);
+        }
+    }
+    return errors;
+}
+
+function addNode(graph: UisgGraph, node: UisgNode): void {
+    if (!graph.nodes.some(({ id }) => id === node.id)) graph.nodes.push(node);
+}
+
+function addEdge(graph: UisgGraph, edge: UisgGraph['edges'][number]): void {
+    if (!graph.edges.some(({ from, type, to }) => from === edge.from && type === edge.type && to === edge.to)) {
+        graph.edges.push(edge);
+    }
+}
+
+function applyProposals(
+    graph: UisgGraph,
+    proposals: SyncProposal[],
+    scan: ReturnType<typeof scanAll>,
+    journeys: JourneySpec[],
+): SyncProposal[] {
+    for (const proposal of proposals) {
+        if (proposal.type === 'add-surface') {
+            const surface = scan.surfaces.find(({ id }) => id === proposal.scanItemId);
+            if (!surface) continue;
+            addNode(graph, {
+                id: surface.id,
+                name: surface.component,
+                status: 'implemented',
+                type: 'surface',
+                component: surface.component,
+                route: surface.route,
+                source: [surface.file],
+            });
+        }
+        if (proposal.type === 'add-seam') {
+            const seam = proposal.scanItemId;
+            if (!seam) continue;
+            addNode(graph, {
+                id: `capability.seam.${seam}`,
+                name: `Seam ${seam}`,
+                status: 'implemented',
+                type: 'capability',
+                seam,
+            });
+        }
+        if (proposal.type === 'add-strategy') {
+            const strategy = scan.strategies.find(({ id }) => id === proposal.scanItemId);
+            if (!strategy) continue;
+            const capabilityId = `capability.strategy.${strategy.id}`;
+            addNode(graph, {
+                id: capabilityId,
+                name: `Strategy ${strategy.id}`,
+                status: 'implemented',
+                type: 'capability',
+                seam: strategy.seam,
+                strategy: strategy.id,
+            });
+            if (strategy.seam) {
+                addNode(graph, {
+                    id: `capability.seam.${strategy.seam}`,
+                    name: `Seam ${strategy.seam}`,
+                    status: 'implemented',
+                    type: 'capability',
+                    seam: strategy.seam,
+                });
+                addEdge(graph, {
+                    from: `capability.seam.${strategy.seam}`,
+                    type: 'provides',
+                    to: capabilityId,
+                });
+            }
+        }
+        if (proposal.type === 'add-journey') {
+            const journey = journeys.find(({ id }) => id === proposal.scanItemId);
+            if (!journey) continue;
+            const flowId = `flow.${journey.id}`;
+            const stepId = `step.${journey.id}.0`;
+            addNode(graph, {
+                id: flowId,
+                name: journey.intent,
+                status: 'implemented',
+                type: 'flow',
+                entry: stepId,
+                outcome: journey.intent,
+                journey: journey.id,
+            });
+            addNode(graph, {
+                id: stepId,
+                name: 'seed',
+                status: 'implemented',
+                type: 'step',
+                kind: 'result',
+                statePath: `journey.${journey.id}`,
+                stateEquals: 'registered',
+            });
+            addEdge(graph, { from: flowId, type: 'contains', to: stepId });
+        }
+    }
+    return syncGraphWithCode(graph, false, journeys).proposals;
+}
+
+export function syncGraphWithCode(
+    graph: UisgGraph,
+    apply: boolean = false,
+    readyJourneys: JourneySpec[] = getReadyJourneys(),
+): SyncResult {
     const scan = scanAll();
 
     const graphSurfaces = getGraphSurfaces(graph);
@@ -118,7 +298,7 @@ export function syncGraphWithCode(graph: UisgGraph, apply: boolean = false): Syn
         if (!exists) {
             proposals.push({
                 type: 'add-surface',
-                severity: 'info',
+                severity: 'warning',
                 description: `Surface component ${scanSurface.component} found in code but not in graph`,
                 scanItemId: scanSurface.id,
                 suggestedChange: `Add surface node: { id: '${scanSurface.id}', type: 'surface', name: '${scanSurface.component}', component: '${scanSurface.component}', route: '${scanSurface.route ?? ''}', status: 'planned' }`,
@@ -165,7 +345,7 @@ export function syncGraphWithCode(graph: UisgGraph, apply: boolean = false): Syn
         if (!exists) {
             proposals.push({
                 type: 'add-seam',
-                severity: 'info',
+                severity: 'warning',
                 description: `Seam role ${scanSeam.role} found in code but not in graph`,
                 scanItemId: scanSeam.role,
                 suggestedChange: `Add capability with seam '${scanSeam.role}' or update existing capability`,
@@ -174,24 +354,25 @@ export function syncGraphWithCode(graph: UisgGraph, apply: boolean = false): Syn
         }
     }
 
-    // Check for new journeys
-    for (const scanJourney of scan.journeys) {
-        const exists = graphJourneys.has(scanJourney.id);
+    // Check for new journeys. Ready registry journeys are the source of truth;
+    // generated scan journeys are informational only.
+    for (const journey of readyJourneys) {
+        const exists = graphJourneys.has(journey.id);
         if (!exists) {
             proposals.push({
                 type: 'add-journey',
-                severity: 'info',
-                description: `Journey ${scanJourney.id} found in registry but not linked in graph`,
-                scanItemId: scanJourney.id,
-                suggestedChange: `Link journey ${scanJourney.id} to a flow in the graph`,
-                autoFixable: false,
+                severity: 'warning',
+                description: `Ready journey ${journey.id} registered but not linked in graph`,
+                scanItemId: journey.id,
+                suggestedChange: `Link journey ${journey.id} to a flow in the graph`,
+                autoFixable: true,
             });
         }
     }
 
     // Check for stale journeys in graph
     for (const [id, graphJourney] of graphJourneys) {
-        const exists = scan.journeys.some(s => s.id === id);
+        const exists = readyJourneys.some(s => s.id === id);
         if (!exists) {
             proposals.push({
                 type: 'remove-stale',
@@ -210,7 +391,7 @@ export function syncGraphWithCode(graph: UisgGraph, apply: boolean = false): Syn
         if (!exists) {
             proposals.push({
                 type: 'add-strategy',
-                severity: 'info',
+                severity: 'warning',
                 description: `Strategy ${scanStrategy.id} found in code but not in graph`,
                 scanItemId: scanStrategy.id,
                 suggestedChange: `Add capability with strategy '${scanStrategy.id}' for seam '${scanStrategy.seam}'`,
@@ -234,17 +415,18 @@ export function syncGraphWithCode(graph: UisgGraph, apply: boolean = false): Syn
         }
     }
 
+    const scanSeams = new Set(scan.seams.map(({ role }) => role));
     return {
-        proposals,
+        proposals: apply ? applyProposals(graph, proposals, scan, readyJourneys) : proposals,
         stats: {
             graphSurfaces: graphSurfaces.size,
             scanSurfaces: scan.surfaces.length,
             graphNavigation: graphNavigation.size,
             scanNavigation: scan.navigation.length,
             graphSeams: graphSeams.size,
-            scanSeams: scan.seams.length,
+            scanSeams: scanSeams.size,
             graphJourneys: graphJourneys.size,
-            scanJourneys: scan.journeys.length,
+            scanJourneys: readyJourneys.length,
             graphStrategies: graphStrategies.size,
             scanStrategies: scan.strategies.length,
         },

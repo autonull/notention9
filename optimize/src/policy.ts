@@ -11,7 +11,24 @@ export const CONSEQUENTIAL = new Set([
     'delete_note',
     'merge_ontology',
     'grant_permission',
+    'publish-public',
+    'share-recipient',
+    'send-response',
+    'delete-note',
 ]);
+
+export const EFFECT_ACTIONS = {
+    'publish-public': 'network:publish-public',
+    'share-recipient': 'network:share-recipient',
+    'send-response': 'network:send-response',
+    'delete-note': 'network:delete-note',
+} as const;
+
+export type EffectAction = (typeof EFFECT_ACTIONS)[keyof typeof EFFECT_ACTIONS];
+
+export function isConsequentialEffect(registryId: string): boolean {
+    return CONSEQUENTIAL.has(registryId);
+}
 
 export interface GuardrailConfig {
     reportOnly: boolean;

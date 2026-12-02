@@ -21,6 +21,8 @@ import { adoptFlow } from './adopt.js';
 import { loadRegressionCatalogue, runSeededRegressions } from './regressions.js';
 import { buildManifest, loadManifest } from './manifest.js';
 import { buildComponentRegistry, validateAgainstRegistry } from './registry.js';
+import { syncGraphWithCode, validateGraphTruth, checkReadmeCounts } from './sync.js';
+import { isConsequentialEffect } from '../policy.js';
 
 const minimal: UisgGraph = {
     version: UISG_SCHEMA_VERSION,
@@ -615,6 +617,30 @@ describe('manifest determinism', () => {
     });
 });
 
+describe('graph truth', () => {
+    const realGraph = () => {
+        const file = fileURLToPath(new URL('../../../doc/uisg/graph.json', import.meta.url));
+        return validateGraph(JSON.parse(readFileSync(file, 'utf8'))).graph!;
+    };
+
+    it('links every ready journey and scanned surface', () => {
+        expect(validateGraphTruth(realGraph())).toEqual([]);
+    });
+
+    it('keeps the generated README counts current', () => {
+        expect(checkReadmeCounts(realGraph())).toEqual([]);
+    });
+
+    it('applies proposals without adding a second graph source', () => {
+        const graph = realGraph();
+        const result = syncGraphWithCode(graph, true);
+        expect(result.stats.graphJourneys).toBe(result.stats.scanJourneys);
+        expect(result.stats.graphSeams).toBe(result.stats.scanSeams);
+        expect(result.stats.graphStrategies).toBe(result.stats.scanStrategies);
+        expect(result.proposals.filter(p => p.type !== 'add-navigation')).toEqual([]);
+    });
+});
+
 describe('registry validation', () => {
     const registry = buildComponentRegistry();
 
@@ -647,6 +673,24 @@ describe('registry validation', () => {
         expect(validateAgainstRegistry(graph, registry).errors).toEqual([
             'Surface surface.missing references unknown component Missing',
         ]);
+    });
+
+    it('flags an effect without a runtime definition', () => {
+        const graph = clone();
+        graph.nodes.push({
+            id: 'effect.unknown', type: 'effect', name: 'Unknown', status: 'implemented',
+            registryId: 'unknown', reversibility: 'unknown', risk: 'normal',
+            confirmationRequired: false, failureModes: [],
+        });
+        expect(validateAgainstRegistry(graph, registry).errors).toEqual([
+            'Effect effect.unknown has no runtime definition for unknown',
+        ]);
+    });
+
+    it('maps graph effects to consequential policy actions', () => {
+        expect(isConsequentialEffect('send-response')).toBe(true);
+        expect(isConsequentialEffect('delete-note')).toBe(true);
+        expect(isConsequentialEffect('read-note')).toBe(false);
     });
 
     it('accepts the real graph', () => {

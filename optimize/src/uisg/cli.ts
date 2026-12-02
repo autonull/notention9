@@ -20,7 +20,7 @@ import { validateGraph } from './validate.js';
 import { buildComponentRegistry, validateAgainstRegistry } from './registry.js';
 import { emitManifest } from './manifest.js';
 import { scanAll } from './scan.js';
-import { syncGraphWithCode } from './sync.js';
+import { syncGraphWithCode, syncReadmeCounts, validateGraphTruth, checkReadmeCounts } from './sync.js';
 import { collectMetrics, loadMetrics } from './metrics.js';
 import { rankItems, loadPriority } from './rank.js';
 import { selectFeature, loadSelection } from './select.js';
@@ -287,8 +287,13 @@ async function main(): Promise<number> {
             const result = validateGraph(JSON.parse(readFileSync(file, 'utf8')));
             for (const { severity, code, message, ref } of result.issues)
                 console.log(`${severity.toUpperCase().padEnd(7)} ${code.padEnd(18)} ${message}${ref ? ` [${ref}]` : ''}`);
-            console.log(result.ok ? `OK ${file}` : `FAILED ${file}`);
-            return result.ok ? 0 : 1;
+            const registryValidation = result.graph
+                ? validateAgainstRegistry(result.graph, buildComponentRegistry())
+                : { ok: true, errors: [] };
+            for (const error of registryValidation.errors) console.log(`ERROR   registry          ${error}`);
+            const ok = result.ok && registryValidation.ok;
+            console.log(ok ? `OK ${file}` : `FAILED ${file}`);
+            return ok ? 0 : 1;
         }
         case 'query': {
             const graph = loadGraph(flags);
@@ -973,7 +978,9 @@ const { hasVariant } = await import('./resolve.js');
                 console.log(`    Fix: ${p.suggestedChange}`);
             }
             if (apply) {
-                console.log('\n--apply not yet implemented; proposals shown above');
+                saveGraph(graph);
+                syncReadmeCounts(graph);
+                console.log(`Applied proposals; graph and README counts saved`);
             }
             return result.proposals.some(p => p.severity === 'error') ? 1 : 0;
         }
@@ -1376,6 +1383,8 @@ const { hasVariant } = await import('./resolve.js');
         case 'check': {
             const graph = loadGraph(flags);
             const registryValidation = validateAgainstRegistry(graph, buildComponentRegistry());
+            const graphTruthErrors = validateGraphTruth(graph);
+            const readmeErrors = checkReadmeCounts(graph);
             const compositionErrors = COMPOSITIONS.flatMap(({ name, composition }) =>
                 validateComposition(composition).map(error => `${name}: ${error}`)
             );
@@ -1476,6 +1485,10 @@ const { hasVariant } = await import('./resolve.js');
             console.log(`  findings: ${findings.length}`);
             console.log(`  registry: ${registryValidation.ok ? 'consistent' : `${registryValidation.errors.length} errors`}`);
             for (const error of registryValidation.errors) console.log(`    ${error}`);
+            console.log(`  graph truth: ${graphTruthErrors.length ? `${graphTruthErrors.length} errors` : 'consistent'}`);
+            for (const error of graphTruthErrors) console.log(`    ${error}`);
+            console.log(`  README counts: ${readmeErrors.length ? `${readmeErrors.length} errors` : 'current'}`);
+            for (const error of readmeErrors) console.log(`    ${error}`);
             console.log(`  compositions: ${compositionErrors.length ? `${compositionErrors.length} errors` : 'valid'}`);
             for (const error of compositionErrors) console.log(`    ${error}`);
             console.log(`  sync warnings: ${blocked.length}`);
@@ -1494,7 +1507,7 @@ const { hasVariant } = await import('./resolve.js');
                 console.log(`  compile: ${compileErrors.length ? `${compileErrors.length} errors` : 'OK'}`);
                 for (const err of compileErrors) console.log(`    ${err.trim()}`);
             }
-            const failed = findings.length > 0 || !registryValidation.ok || compositionErrors.length > 0 || blocked.length > 0 || missed.length > 0 || unresolved.length > 0 || staleSkeleton.length > 0 || staleGenerated.length > 0 || staleThemes.length > 0 || !roundtrip || typesOutOfDate || schemaResults.length > 0 || compileErrors.length > 0;
+            const failed = findings.length > 0 || !registryValidation.ok || graphTruthErrors.length > 0 || readmeErrors.length > 0 || compositionErrors.length > 0 || blocked.length > 0 || missed.length > 0 || unresolved.length > 0 || staleSkeleton.length > 0 || staleGenerated.length > 0 || staleThemes.length > 0 || !roundtrip || typesOutOfDate || schemaResults.length > 0 || compileErrors.length > 0;
             console.log(failed ? 'CHECK FAILED' : 'CHECK OK');
             return failed ? 1 : 0;
         }

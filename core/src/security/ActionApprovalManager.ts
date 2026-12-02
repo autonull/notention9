@@ -13,6 +13,10 @@ export type ActionKind =
     | 'browser:interact'
     | 'network:fetch'
     | 'network:transmit'
+    | 'network:publish-public'
+    | 'network:share-recipient'
+    | 'network:send-response'
+    | 'network:delete-note'
     | 'filesystem:read'
     | 'filesystem:write'
     | 'system:exec';

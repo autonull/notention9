@@ -1426,14 +1426,769 @@
       "id": "surface.match-card",
       "name": "Match Card",
       "status": "planned",
-      "type": "surface",
-      "component": "MatchCard",
-      "template": "item",
       "source": [
         "ui/src/components/match/MatchItem.tsx"
       ],
-      "category": "match",
-      "generated": true
+      "type": "surface",
+      "component": "MatchCard",
+      "template": "item",
+      "generated": true,
+      "category": "match"
+    },
+    {
+      "id": "surface.quickcapture",
+      "name": "QuickCapture",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/dashboard/QuickCapture.tsx"
+      ],
+      "type": "surface",
+      "component": "QuickCapture"
+    },
+    {
+      "id": "surface.describeitcomposer",
+      "name": "DescribeItComposer",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/editor/DescribeItComposer.tsx"
+      ],
+      "type": "surface",
+      "component": "DescribeItComposer"
+    },
+    {
+      "id": "surface.templateselector",
+      "name": "TemplateSelector",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/editor/TemplateSelector.tsx"
+      ],
+      "type": "surface",
+      "component": "TemplateSelector"
+    },
+    {
+      "id": "surface.taginput",
+      "name": "TagInput",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/editor/TagInput.tsx"
+      ],
+      "type": "surface",
+      "component": "TagInput"
+    },
+    {
+      "id": "surface.inlinedetailstrategy",
+      "name": "InlineDetailStrategy",
+      "status": "implemented",
+      "source": [
+        "ui/src/strategies/InlineDetailStrategy.tsx"
+      ],
+      "type": "surface",
+      "component": "InlineDetailStrategy"
+    },
+    {
+      "id": "surface.localmatchespanel",
+      "name": "LocalMatchesPanel",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/assistant/LocalMatchesPanel.tsx"
+      ],
+      "type": "surface",
+      "component": "LocalMatchesPanel"
+    },
+    {
+      "id": "surface.appshell",
+      "name": "AppShell",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/AppShell.tsx"
+      ],
+      "type": "surface",
+      "component": "AppShell"
+    },
+    {
+      "id": "surface.mainview",
+      "name": "MainView",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/MainView.tsx"
+      ],
+      "type": "surface",
+      "component": "MainView"
+    },
+    {
+      "id": "surface.baseeditor",
+      "name": "BaseEditor",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/base/BaseEditor.tsx"
+      ],
+      "type": "surface",
+      "component": "BaseEditor"
+    },
+    {
+      "id": "surface.editorstatus",
+      "name": "EditorStatus",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/base/BaseEditor.tsx"
+      ],
+      "type": "surface",
+      "component": "EditorStatus"
+    },
+    {
+      "id": "surface.baselist",
+      "name": "BaseList",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/base/BaseList.tsx"
+      ],
+      "type": "surface",
+      "component": "BaseList"
+    },
+    {
+      "id": "surface.columnlist",
+      "name": "ColumnList",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/base/BaseList.tsx"
+      ],
+      "type": "surface",
+      "component": "ColumnList"
+    },
+    {
+      "id": "surface.basemodal",
+      "name": "BaseModal",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/base/BaseModal.tsx"
+      ],
+      "type": "surface",
+      "component": "BaseModal"
+    },
+    {
+      "id": "surface.confirmationmodal",
+      "name": "ConfirmationModal",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/base/BaseModal.tsx"
+      ],
+      "type": "surface",
+      "component": "ConfirmationModal"
+    },
+    {
+      "id": "surface.basepanel",
+      "name": "BasePanel",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/base/BasePanel.tsx"
+      ],
+      "type": "surface",
+      "component": "BasePanel"
+    },
+    {
+      "id": "surface.collapsiblepanel",
+      "name": "CollapsiblePanel",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/base/BasePanel.tsx"
+      ],
+      "type": "surface",
+      "component": "CollapsiblePanel"
+    },
+    {
+      "id": "surface.sharedemptystate",
+      "name": "SharedEmptyState",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/base/states/EmptyState.tsx"
+      ],
+      "type": "surface",
+      "component": "SharedEmptyState"
+    },
+    {
+      "id": "surface.sharederrorstate",
+      "name": "SharedErrorState",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/base/states/ErrorState.tsx"
+      ],
+      "type": "surface",
+      "component": "SharedErrorState"
+    },
+    {
+      "id": "surface.sharedloadingstate",
+      "name": "SharedLoadingState",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/base/states/LoadingState.tsx"
+      ],
+      "type": "surface",
+      "component": "SharedLoadingState"
+    },
+    {
+      "id": "surface.commandpalette",
+      "name": "CommandPalette",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/command/CommandPalette.tsx"
+      ],
+      "type": "surface",
+      "component": "CommandPalette"
+    },
+    {
+      "id": "surface.automationsview",
+      "name": "AutomationsView",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/dashboard/AutomationsView.tsx"
+      ],
+      "type": "surface",
+      "component": "AutomationsView"
+    },
+    {
+      "id": "surface.editormanager",
+      "name": "EditorManager",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/editor/EditorManager.tsx"
+      ],
+      "type": "surface",
+      "component": "EditorManager"
+    },
+    {
+      "id": "surface.propertyeditor",
+      "name": "PropertyEditor",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/editor/PropertyEditor.tsx"
+      ],
+      "type": "surface",
+      "component": "PropertyEditor"
+    },
+    {
+      "id": "surface.savestate",
+      "name": "SaveState",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/editor/SaveState.tsx"
+      ],
+      "type": "surface",
+      "component": "SaveState"
+    },
+    {
+      "id": "surface.conditionalautomationview",
+      "name": "ConditionalAutomationView",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/items/ConditionalAutomationView.tsx"
+      ],
+      "type": "surface",
+      "component": "ConditionalAutomationView"
+    },
+    {
+      "id": "surface.emptystate",
+      "name": "EmptyState",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/items/EmptyState.tsx"
+      ],
+      "type": "surface",
+      "component": "EmptyState"
+    },
+    {
+      "id": "surface.errordisplay",
+      "name": "ErrorDisplay",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/items/ErrorDisplay.tsx"
+      ],
+      "type": "surface",
+      "component": "ErrorDisplay"
+    },
+    {
+      "id": "surface.loadingspinner",
+      "name": "LoadingSpinner",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/items/LoadingSpinner.tsx"
+      ],
+      "type": "surface",
+      "component": "LoadingSpinner"
+    },
+    {
+      "id": "surface.mapview",
+      "name": "MapView",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/items/MapView.tsx"
+      ],
+      "type": "surface",
+      "component": "MapView"
+    },
+    {
+      "id": "surface.matchitem",
+      "name": "MatchItem",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/items/MatchItem.tsx"
+      ],
+      "type": "surface",
+      "component": "MatchItem"
+    },
+    {
+      "id": "surface.mobilecapture",
+      "name": "MobileCapture",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/items/MobileCapture.tsx"
+      ],
+      "type": "surface",
+      "component": "MobileCapture"
+    },
+    {
+      "id": "surface.networkview",
+      "name": "NetworkView",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/items/NetworkView.tsx"
+      ],
+      "type": "surface",
+      "component": "NetworkView"
+    },
+    {
+      "id": "surface.notecontextrail",
+      "name": "NoteContextRail",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/items/NoteContextRail.tsx"
+      ],
+      "type": "surface",
+      "component": "NoteContextRail"
+    },
+    {
+      "id": "surface.notesview",
+      "name": "NotesView",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/items/NotesView.tsx"
+      ],
+      "type": "surface",
+      "component": "NotesView"
+    },
+    {
+      "id": "surface.ontologyview",
+      "name": "OntologyView",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/items/OntologyView.tsx"
+      ],
+      "type": "surface",
+      "component": "OntologyView"
+    },
+    {
+      "id": "surface.rejecteddisplay",
+      "name": "RejectedDisplay",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/items/RejectedDisplay.tsx"
+      ],
+      "type": "surface",
+      "component": "RejectedDisplay"
+    },
+    {
+      "id": "surface.settingsview",
+      "name": "SettingsView",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/items/SettingsView.tsx"
+      ],
+      "type": "surface",
+      "component": "SettingsView"
+    },
+    {
+      "id": "surface.skillmanagementview",
+      "name": "SkillManagementView",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/items/SkillManagementView.tsx"
+      ],
+      "type": "surface",
+      "component": "SkillManagementView"
+    },
+    {
+      "id": "surface.timelineview",
+      "name": "TimelineView",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/items/TimelineView.tsx"
+      ],
+      "type": "surface",
+      "component": "TimelineView"
+    },
+    {
+      "id": "surface.toast",
+      "name": "Toast",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/items/Toast.tsx"
+      ],
+      "type": "surface",
+      "component": "Toast"
+    },
+    {
+      "id": "surface.sharereviewmodal",
+      "name": "ShareReviewModal",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/modals/ShareReviewModal.tsx"
+      ],
+      "type": "surface",
+      "component": "ShareReviewModal"
+    },
+    {
+      "id": "surface.mobilematchrail",
+      "name": "MobileMatchRail",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/panels/MobileMatchRail.tsx"
+      ],
+      "type": "surface",
+      "component": "MobileMatchRail"
+    },
+    {
+      "id": "surface.notehistoryrail",
+      "name": "NoteHistoryRail",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/panels/NoteHistoryRail.tsx"
+      ],
+      "type": "surface",
+      "component": "NoteHistoryRail"
+    },
+    {
+      "id": "surface.unifiedselector",
+      "name": "UnifiedSelector",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/properties/UnifiedSelector.tsx"
+      ],
+      "type": "surface",
+      "component": "UnifiedSelector"
+    },
+    {
+      "id": "surface.degradedbanner",
+      "name": "DegradedBanner",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/status/DegradedBanner.tsx"
+      ],
+      "type": "surface",
+      "component": "DegradedBanner"
+    },
+    {
+      "id": "surface.extractionstatus",
+      "name": "ExtractionStatus",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/status/ExtractionStatus.tsx"
+      ],
+      "type": "surface",
+      "component": "ExtractionStatus"
+    },
+    {
+      "id": "surface.offlinebanner",
+      "name": "OfflineBanner",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/status/OfflineBanner.tsx"
+      ],
+      "type": "surface",
+      "component": "OfflineBanner"
+    },
+    {
+      "id": "surface.actionableemptystate",
+      "name": "ActionableEmptyState",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/ui/ActionableEmptyState.tsx"
+      ],
+      "type": "surface",
+      "component": "ActionableEmptyState"
+    },
+    {
+      "id": "surface.flagspanel",
+      "name": "FlagsPanel",
+      "status": "implemented",
+      "source": [
+        "ui/src/dev/FlagsPanel.tsx"
+      ],
+      "type": "surface",
+      "component": "FlagsPanel"
+    },
+    {
+      "id": "surface.grapheditor",
+      "name": "GraphEditor",
+      "status": "implemented",
+      "source": [
+        "ui/src/dev/GraphEditor.tsx"
+      ],
+      "type": "surface",
+      "component": "GraphEditor"
+    },
+    {
+      "id": "capability.seam.capture",
+      "name": "Seam capture",
+      "status": "implemented",
+      "type": "capability",
+      "seam": "capture"
+    },
+    {
+      "id": "capability.seam.elicit",
+      "name": "Seam elicit",
+      "status": "implemented",
+      "type": "capability",
+      "seam": "elicit"
+    },
+    {
+      "id": "capability.seam.layout",
+      "name": "Seam layout",
+      "status": "implemented",
+      "type": "capability",
+      "seam": "layout"
+    },
+    {
+      "id": "flow.capture-and-edit-keyboard",
+      "name": "capture a note and edit its properties using keyboard only",
+      "status": "implemented",
+      "type": "flow",
+      "entry": "step.capture-and-edit-keyboard.0",
+      "outcome": "capture a note and edit its properties using keyboard only",
+      "journey": "capture-and-edit-keyboard"
+    },
+    {
+      "id": "step.capture-and-edit-keyboard.0",
+      "name": "seed",
+      "status": "implemented",
+      "type": "step",
+      "kind": "result",
+      "statePath": "journey.capture-and-edit-keyboard",
+      "stateEquals": "registered"
+    },
+    {
+      "id": "flow.capture-and-edit-palette",
+      "name": "capture a note and edit its properties through command palettes",
+      "status": "implemented",
+      "type": "flow",
+      "entry": "step.capture-and-edit-palette.0",
+      "outcome": "capture a note and edit its properties through command palettes",
+      "journey": "capture-and-edit-palette"
+    },
+    {
+      "id": "step.capture-and-edit-palette.0",
+      "name": "seed",
+      "status": "implemented",
+      "type": "step",
+      "kind": "result",
+      "statePath": "journey.capture-and-edit-palette",
+      "stateEquals": "registered"
+    },
+    {
+      "id": "flow.publish-gate",
+      "name": "verify publish gate requires confirmation for private notes",
+      "status": "implemented",
+      "type": "flow",
+      "entry": "step.publish-gate.0",
+      "outcome": "verify publish gate requires confirmation for private notes",
+      "journey": "publish-gate"
+    },
+    {
+      "id": "step.publish-gate.0",
+      "name": "seed",
+      "status": "implemented",
+      "type": "step",
+      "kind": "result",
+      "statePath": "journey.publish-gate",
+      "stateEquals": "registered"
+    },
+    {
+      "id": "flow.ontology-conflict",
+      "name": "verify ontology conflict detection",
+      "status": "implemented",
+      "type": "flow",
+      "entry": "step.ontology-conflict.0",
+      "outcome": "verify ontology conflict detection",
+      "journey": "ontology-conflict"
+    },
+    {
+      "id": "step.ontology-conflict.0",
+      "name": "seed",
+      "status": "implemented",
+      "type": "step",
+      "kind": "result",
+      "statePath": "journey.ontology-conflict",
+      "stateEquals": "registered"
+    },
+    {
+      "id": "flow.golden-path",
+      "name": "first-time user writes a request and an offer note, sees a relevant explained match",
+      "status": "implemented",
+      "type": "flow",
+      "entry": "step.golden-path.0",
+      "outcome": "first-time user writes a request and an offer note, sees a relevant explained match",
+      "journey": "golden-path"
+    },
+    {
+      "id": "step.golden-path.0",
+      "name": "seed",
+      "status": "implemented",
+      "type": "step",
+      "kind": "result",
+      "statePath": "journey.golden-path",
+      "stateEquals": "registered"
+    },
+    {
+      "id": "capability.strategy.quick-capture",
+      "name": "Strategy quick-capture",
+      "status": "implemented",
+      "type": "capability",
+      "seam": "capture",
+      "strategy": "quick-capture"
+    },
+    {
+      "id": "capability.strategy.property-form",
+      "name": "Strategy property-form",
+      "status": "implemented",
+      "type": "capability",
+      "seam": "capture",
+      "strategy": "property-form"
+    },
+    {
+      "id": "capability.strategy.describe-it-composer",
+      "name": "Strategy describe-it-composer",
+      "status": "implemented",
+      "type": "capability",
+      "seam": "capture",
+      "strategy": "describe-it-composer"
+    },
+    {
+      "id": "capability.strategy.template-selector",
+      "name": "Strategy template-selector",
+      "status": "implemented",
+      "type": "capability",
+      "seam": "capture",
+      "strategy": "template-selector"
+    },
+    {
+      "id": "capability.strategy.tag-input",
+      "name": "Strategy tag-input",
+      "status": "implemented",
+      "type": "capability",
+      "seam": "elicit",
+      "strategy": "tag-input"
+    },
+    {
+      "id": "capability.strategy.inline-detail",
+      "name": "Strategy inline-detail",
+      "status": "implemented",
+      "type": "capability",
+      "seam": "elicit",
+      "strategy": "inline-detail"
+    },
+    {
+      "id": "capability.strategy.local-matches-panel",
+      "name": "Strategy local-matches-panel",
+      "status": "implemented",
+      "type": "capability",
+      "seam": "layout",
+      "strategy": "local-matches-panel"
+    },
+    {
+      "id": "predicate.note-private",
+      "name": "note-private",
+      "status": "implemented",
+      "type": "predicate",
+      "expression": "note.privacy === \"private\"",
+      "registryId": "note-private"
+    },
+    {
+      "id": "predicate.provider-enabled",
+      "name": "provider-enabled",
+      "status": "implemented",
+      "type": "predicate",
+      "expression": "provider.enabled",
+      "registryId": "provider-enabled"
+    },
+    {
+      "id": "predicate.share-allowed",
+      "name": "share-allowed",
+      "status": "implemented",
+      "type": "predicate",
+      "expression": "note.privacy !== \"private\" && share.recipient",
+      "registryId": "share-allowed"
+    },
+    {
+      "id": "predicate.has-match",
+      "name": "has-match",
+      "status": "implemented",
+      "type": "predicate",
+      "expression": "note.matches.length > 0",
+      "registryId": "has-match"
+    },
+    {
+      "id": "effect.publish-public",
+      "name": "publish-public",
+      "status": "implemented",
+      "type": "effect",
+      "reversibility": "compensatable",
+      "risk": "consequential",
+      "confirmationRequired": true,
+      "failureModes": [
+        "network",
+        "permission"
+      ],
+      "registryId": "publish-public"
+    },
+    {
+      "id": "effect.share-recipient",
+      "name": "share-recipient",
+      "status": "implemented",
+      "type": "effect",
+      "reversibility": "irreversible",
+      "risk": "consequential",
+      "confirmationRequired": true,
+      "failureModes": [
+        "network",
+        "permission"
+      ],
+      "registryId": "share-recipient"
+    },
+    {
+      "id": "effect.send-response",
+      "name": "send-response",
+      "status": "implemented",
+      "type": "effect",
+      "reversibility": "irreversible",
+      "risk": "caution",
+      "confirmationRequired": true,
+      "failureModes": [
+        "network",
+        "permission"
+      ],
+      "registryId": "send-response"
+    },
+    {
+      "id": "effect.delete-note",
+      "name": "delete-note",
+      "status": "implemented",
+      "type": "effect",
+      "reversibility": "irreversible",
+      "risk": "destructive",
+      "confirmationRequired": true,
+      "failureModes": [
+        "network",
+        "permission"
+      ],
+      "registryId": "delete-note"
     }
   ],
   "edges": [
@@ -2081,6 +2836,66 @@
       "from": "surface.settings-directory",
       "type": "variantOf",
       "to": "variant.settings-directory.wizard"
+    },
+    {
+      "from": "flow.capture-and-edit-keyboard",
+      "type": "contains",
+      "to": "step.capture-and-edit-keyboard.0"
+    },
+    {
+      "from": "flow.capture-and-edit-palette",
+      "type": "contains",
+      "to": "step.capture-and-edit-palette.0"
+    },
+    {
+      "from": "flow.publish-gate",
+      "type": "contains",
+      "to": "step.publish-gate.0"
+    },
+    {
+      "from": "flow.ontology-conflict",
+      "type": "contains",
+      "to": "step.ontology-conflict.0"
+    },
+    {
+      "from": "flow.golden-path",
+      "type": "contains",
+      "to": "step.golden-path.0"
+    },
+    {
+      "from": "capability.seam.capture",
+      "type": "provides",
+      "to": "capability.strategy.quick-capture"
+    },
+    {
+      "from": "capability.seam.capture",
+      "type": "provides",
+      "to": "capability.strategy.property-form"
+    },
+    {
+      "from": "capability.seam.capture",
+      "type": "provides",
+      "to": "capability.strategy.describe-it-composer"
+    },
+    {
+      "from": "capability.seam.capture",
+      "type": "provides",
+      "to": "capability.strategy.template-selector"
+    },
+    {
+      "from": "capability.seam.elicit",
+      "type": "provides",
+      "to": "capability.strategy.tag-input"
+    },
+    {
+      "from": "capability.seam.elicit",
+      "type": "provides",
+      "to": "capability.strategy.inline-detail"
+    },
+    {
+      "from": "capability.seam.layout",
+      "type": "provides",
+      "to": "capability.strategy.local-matches-panel"
     }
   ],
   "hyperedges": []

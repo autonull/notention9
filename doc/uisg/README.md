@@ -84,24 +84,24 @@ it automatically (`--no-build` skips). Journey edits outside `uisg run` need
 
 ## Status
 
-2026-11-24: 142 nodes / 114 edges; 110 implemented, 23 planned, 4 candidate,
-1 partial, 1 rejected, 3 removed. Six registered journeys all linked and
-live-verified: `capture-and-edit`, `capture-and-edit-keyboard`,
-`capture-and-edit-palette` (5.8 s), `golden-path` v2, `publish-gate`,
-`ontology-conflict` v2. Seams covered 8/8; 7 strategies; 59 surfaces (3 removed).
-`uisg check` is green: 0 findings, 0 sync warnings, 10/10 seeded regressions,
-0 unresolved run records, round-trip PASS, generated skeleton current.
+<!-- uisg:counts -->
+nodes: 220
+edges: 141
+surfaces: 57
+flows: 23
+seams: 3
+strategies: 7
+<!-- /uisg:counts -->
 
-The skeleton generator compiles 6 implemented flows into
-`GeneratedSkeleton.tsx` and two preview journeys. The matrix ran 32/32:
-24 hand-built (6 flows × 2 themes × 2 viewports) and 8 generated (2 preview
-flows × 2 × 2). `runs.jsonl` holds 42 records (32 dimensioned matrix runs + 5 verify
-journeys); one missing bundle was quarantined. Screenshots were refreshed (47 images, one worker).
-Generated vs hand-built publish gate: 25 vs 8 steps, 995 vs 914 ms, 0 failed
-assertions; recorded in `experiments.jsonl` (kept as scaffolding, rejected as a
-production replacement; no human feedback this pass).
+The generated counts above are authoritative. Every ready journey is linked; seams and
+strategies match the code scan. `uisg check` is green: 0 findings, 0 sync warnings,
+seeded regressions detected, round-trip PASS, generated skeleton current.
 
-Known gaps: end-to-end invalid-input, loading, error, and recovery journeys;
-manual critical-path a11y review. `seams` scans 5 of 8 because only
-strategy-backed seams appear in code configs; the other three are modeled from
-journeys.
+The skeleton generator compiles 12 implemented flows into `GeneratedSkeleton.tsx`.
+The latest matrix result lives in `doc/uisg/matrix-*.json`; rerun `pnpm uisg matrix`
+to refresh it. Screenshots and evidence bundles are generated artifacts, not hand counts.
+Generated versus hand-built publish gate remains scaffolding, rejected as a production
+replacement until a human session passes.
+
+Known gaps: response steps in `golden-path`; the generated-surface promotion flag;
+manual critical-path a11y review.
