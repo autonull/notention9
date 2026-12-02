@@ -4,7 +4,8 @@ import { Button } from '../components/ui/Button';
 import { SectionHeader } from '../components/ui/kit';
 
 // Generated item components
-const MatchItem = React.lazy(() => import('../components/items/MatchItem').then(m => ({ default: m.MatchItem })));
+const MatchCard = React.lazy(() => import('../components/items/MatchCard').then(m => ({ default: m.MatchCard })));
+const HandBuiltMatchItem = React.lazy(() => import('../components/match/MatchItem').then(m => ({ default: m.MatchItem })));
 const SaveState = React.lazy(() => import('../components/items/SaveState').then(m => ({ default: m.SaveState })));
 const Toast = React.lazy(() => import('../components/items/Toast').then(m => ({ default: m.Toast })));
 const CommandPalette = React.lazy(() => import('../components/items/CommandPalette').then(m => ({ default: m.CommandPalette })));
@@ -55,18 +56,31 @@ interface GalleryItem {
     description: string;
 }
 
+const parityMatch = {
+    note: { id: 'parity-note', title: 'React developer in Berlin', content: 'Looking for React dev', author: 'user1', createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z', tags: [], properties: [] },
+    result: {
+        score: 0.92,
+        matches: [{
+            requestProp: { key: 'skill', operator: 'contains', values: ['React'] },
+            offerProp: { key: 'skill', operator: 'contains', values: ['React'] },
+            reason: 'exact match',
+            compatibility: 1,
+        }],
+        conflicts: [],
+        missing: [{ key: 'availability', operator: 'is', values: ['remote'] }],
+    },
+    direction: 'incoming',
+};
+
 const itemGallery: GalleryItem[] = [
     {
-        name: 'MatchItem',
-        component: MatchItem,
+        name: 'MatchCard',
+        component: MatchCard,
         defaultProps: {
-            match: {
-                note: { id: 'n1', title: 'React developer in Berlin', content: 'Looking for React dev', author: 'user1', createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z', tags: [], properties: [] },
-                result: { score: 0.92, matches: [], conflicts: [], missing: [] },
-                direction: 'incoming',
-            },
+            match: parityMatch,
             isLocal: false,
             isContact: false,
+            onConnect: () => {},
         },
         description: 'Match result card with score, explanations, and actions',
     },
@@ -87,9 +101,8 @@ const itemGallery: GalleryItem[] = [
         name: 'Toast',
         component: Toast,
         defaultProps: {
-            message: 'Note saved successfully',
-            tone: 'success',
-            onDismiss: () => {},
+            match: parityMatch,
+            isLocal: false,
         },
         description: 'Toast notification with tone variants',
     },
@@ -458,6 +471,31 @@ function GallerySection({ title, description, items }: { title: string; descript
     );
 }
 
+function MatchCardParity() {
+    return (
+        <section className="space-y-4" data-testid="match-card-parity">
+            <SectionHeader
+                title="Match card parity"
+                description="The generated surface beside the hand-built default for the same match."
+            />
+            <div className="grid gap-4 md:grid-cols-2">
+                <div className="space-y-2" data-testid="parity-generated" data-surface="surface.match-card">
+                    <div className="text-xs font-medium text-[var(--app-muted)]">Generated</div>
+                    <Suspense fallback={null}>
+                        <MatchCard match={parityMatch} isLocal={false} isContact={false} onConnect={() => {}} />
+                    </Suspense>
+                </div>
+                <div className="space-y-2" data-testid="parity-hand-built" data-variant="hand-built">
+                    <div className="text-xs font-medium text-[var(--app-muted)]">Hand-built</div>
+                    <Suspense fallback={null}>
+                        <HandBuiltMatchItem match={parityMatch as any} isLocal={false} isContact={false} onConnect={() => {}} />
+                    </Suspense>
+                </div>
+            </div>
+        </section>
+    );
+}
+
 export default function GeneratedSurfaceGallery() {
     const [theme, setTheme] = useState<'dark' | 'light'>('dark');
 
@@ -478,6 +516,8 @@ export default function GeneratedSurfaceGallery() {
             </header>
 
             <div className="space-y-10 max-w-6xl mx-auto">
+                <MatchCardParity />
+                {new URLSearchParams(window.location.search).get('parity') !== '1' && <>
                 <GallerySection
                     title="Item surfaces"
                     description="Card-like components for list items, match results, and discrete content units"
@@ -498,6 +538,7 @@ export default function GeneratedSurfaceGallery() {
                     description="System status indicators, banners, and progress displays"
                     items={statusGallery}
                 />
+                </>}
             </div>
         </div>
     );

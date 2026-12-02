@@ -38,8 +38,9 @@ import {
 import { simulateFlow } from './simulate.js';
 import { flowToReducer, emitReducer } from './flowToReducer.js';
 import { emitSeamProps, writeSeamProps } from './seamProps.js';
+import { COMPOSITIONS, validateComposition } from './compose.js';
 import { emitComponentMap, writeComponentMap } from './componentMap.js';
-import { generateSurface, generateAllSurfaces, checkParity, checkAllParity } from './codegen.js';
+import { generateSurface, generateAllSurfaces, checkParity, checkAllParity, staleGeneratedSurfaces } from './codegen.js';
 import { buildMatrixCells, runMatrix, writeMatrixReport, type MatrixConfig, type MatrixJourney } from './matrix.js';
 import type { SurfaceVariantStatus, UisgGraph, UisgSurface } from './types.js';
 import type { TemplateTarget } from './templates/render.js';
@@ -1374,6 +1375,10 @@ const { hasVariant } = await import('./resolve.js');
         }
         case 'check': {
             const graph = loadGraph(flags);
+            const registryValidation = validateAgainstRegistry(graph, buildComponentRegistry());
+            const compositionErrors = COMPOSITIONS.flatMap(({ name, composition }) =>
+                validateComposition(composition).map(error => `${name}: ${error}`)
+            );
             const journeyIds = new Set(getAllJourneys().map(({ id }) => id));
             const findings = analyzeGraph(graph, { journeyIds });
             const sync = syncGraphWithCode(graph);
@@ -1405,6 +1410,10 @@ const { hasVariant } = await import('./resolve.js');
             const staleGenerated = parityResults
                 .filter(r => !r.deterministic)
                 .map(r => r.surfaceId);
+            for (const stale of staleGeneratedSurfaces(graph)) {
+                staleGenerated.push(stale.surfaceId);
+                console.log(`  ⚠️ Stale generated artifacts: ${stale.surfaceId} (${stale.paths.join(', ')})`);
+            }
             if (staleGenerated.length > 0) {
                 console.log(`  ⚠️ Non-deterministic surfaces: ${staleGenerated.join(', ')}`);
             }
@@ -1465,6 +1474,10 @@ const { hasVariant } = await import('./resolve.js');
             }
 
             console.log(`  findings: ${findings.length}`);
+            console.log(`  registry: ${registryValidation.ok ? 'consistent' : `${registryValidation.errors.length} errors`}`);
+            for (const error of registryValidation.errors) console.log(`    ${error}`);
+            console.log(`  compositions: ${compositionErrors.length ? `${compositionErrors.length} errors` : 'valid'}`);
+            for (const error of compositionErrors) console.log(`    ${error}`);
             console.log(`  sync warnings: ${blocked.length}`);
             console.log(`  seeded regressions: ${regressions.length - missed.length}/${regressions.length}`);
             console.log(`  unresolved run records: ${unresolved.length}`);
@@ -1481,7 +1494,7 @@ const { hasVariant } = await import('./resolve.js');
                 console.log(`  compile: ${compileErrors.length ? `${compileErrors.length} errors` : 'OK'}`);
                 for (const err of compileErrors) console.log(`    ${err.trim()}`);
             }
-            const failed = findings.length > 0 || blocked.length > 0 || missed.length > 0 || unresolved.length > 0 || staleSkeleton.length > 0 || staleGenerated.length > 0 || staleThemes.length > 0 || !roundtrip || typesOutOfDate || schemaResults.length > 0 || compileErrors.length > 0;
+            const failed = findings.length > 0 || !registryValidation.ok || compositionErrors.length > 0 || blocked.length > 0 || missed.length > 0 || unresolved.length > 0 || staleSkeleton.length > 0 || staleGenerated.length > 0 || staleThemes.length > 0 || !roundtrip || typesOutOfDate || schemaResults.length > 0 || compileErrors.length > 0;
             console.log(failed ? 'CHECK FAILED' : 'CHECK OK');
             return failed ? 1 : 0;
         }

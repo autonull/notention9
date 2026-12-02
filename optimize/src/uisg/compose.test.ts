@@ -7,7 +7,10 @@ import {
     slot,
     registerComposedTemplate,
     MatchItemComposition,
+    MatchCardComposition,
     DenseMatchItemComposition,
+    COMPOSITIONS,
+    validateComposition,
     generateComposedComponent,
     generateComposedPropsSchema,
 } from './compose.js';
@@ -53,6 +56,23 @@ describe('Composition DSL', () => {
 
     it('DenseMatchItemComposition has fewer elements', () => {
         expect(DenseMatchItemComposition.shape).toBe('item');
+    });
+
+    it('round-trips match-card through JSON without a new plan type', () => {
+        expect(JSON.parse(JSON.stringify(MatchCardComposition))).toEqual(MatchCardComposition);
+    });
+
+    it('rejects an unknown primitive', () => {
+        const invalid = {
+            type: 'primitive',
+            primitive: { type: 'Unknown', props: [], children: [] },
+        } as unknown as typeof MatchCardComposition.composition;
+        expect(validateComposition(invalid)).toEqual(['Unknown primitive: Unknown']);
+        expect(validateComposition(MatchCardComposition.composition)).toEqual([]);
+    });
+
+    it('validates every registered composition', () => {
+        expect(COMPOSITIONS.flatMap(c => validateComposition(c.composition))).toEqual([]);
     });
 
     it('generates React component', () => {

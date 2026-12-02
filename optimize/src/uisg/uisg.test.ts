@@ -618,13 +618,27 @@ describe('manifest determinism', () => {
 describe('registry validation', () => {
     const registry = buildComponentRegistry();
 
-    it('only requires components for implemented surfaces', () => {
+    it('requires components for planned and implemented surfaces', () => {
         const graph = clone();
         graph.nodes.push(
             { id: 'surface.planned-ghost', type: 'surface', name: 'PlannedGhost', status: 'planned', component: 'PlannedGhost' },
             { id: 'surface.removed-ghost', type: 'surface', name: 'RemovedGhost', status: 'removed', component: 'RemovedGhost' }
         );
-        expect(validateAgainstRegistry(graph, registry)).toEqual({ ok: true, errors: [] });
+        expect(validateAgainstRegistry(graph, registry).errors).toEqual([
+            'Surface surface.planned-ghost references unknown component PlannedGhost',
+        ]);
+    });
+
+    it('flags duplicate surface ids and component names', () => {
+        const graph = clone();
+        graph.nodes.push(
+            { id: 'surface.duplicate', type: 'surface', name: 'First', status: 'planned', component: 'MatchItem' },
+            { id: 'surface.duplicate', type: 'surface', name: 'Second', status: 'planned', component: 'MatchItem' }
+        );
+        expect(validateAgainstRegistry(graph, registry).errors).toEqual([
+            'Duplicate surface id surface.duplicate',
+            'Duplicate component MatchItem on surface.duplicate and surface.duplicate',
+        ]);
     });
 
     it('flags an implemented surface with no component', () => {
@@ -639,5 +653,14 @@ describe('registry validation', () => {
         const file = fileURLToPath(new URL('../../../doc/uisg/graph.json', import.meta.url));
         const graph = validateGraph(JSON.parse(readFileSync(file, 'utf8'))).graph!;
         expect(validateAgainstRegistry(graph, registry)).toEqual({ ok: true, errors: [] });
+    });
+
+    it('resolves the generated match card through the registry', () => {
+        const file = fileURLToPath(new URL('../../../doc/uisg/graph.json', import.meta.url));
+        const graph = validateGraph(JSON.parse(readFileSync(file, 'utf8'))).graph!;
+        const surface = graph.nodes.find(node => node.id === 'surface.match-card');
+        expect(surface).toMatchObject({ type: 'surface', component: 'MatchCard', template: 'item', status: 'planned' });
+        if (surface?.type !== 'surface') throw new Error('match-card surface is missing');
+        expect(registry.components.get(surface.component ?? '')?.file).toMatch(/MatchCard\.tsx$/);
     });
 });

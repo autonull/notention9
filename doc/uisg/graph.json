@@ -1421,6 +1421,19 @@
       "status": "experimental",
       "type": "surface",
       "template": "settings-wizard"
+    },
+    {
+      "id": "surface.match-card",
+      "name": "Match Card",
+      "status": "planned",
+      "type": "surface",
+      "component": "MatchCard",
+      "template": "item",
+      "source": [
+        "ui/src/components/match/MatchItem.tsx"
+      ],
+      "category": "match",
+      "generated": true
     }
   ],
   "edges": [

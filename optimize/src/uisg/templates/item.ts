@@ -14,7 +14,7 @@ export const itemTemplate = new (class extends BaseTemplate {
         'import { Button } from \'../ui/Button\';',
         'import { tone } from \'../../styles/tone\';',
         'import { CheckCircleIcon, XCircleIcon, InfoIcon, ChevronDownIcon, ExternalLinkIcon, MessageSquareIcon, UserPlusIcon } from \'../ui/icons\';',
-        'import type { Note, ScoredMatch, PropertyMatch, PropertyConflict, PropertyMissing } from \'@notention/core\';',
+        'import type { Note, ScoredMatch, PropertyMatch, Property } from \'@notention/core\';',
       ],
       defaultTestImports: [
         'import { render, screen, fireEvent } from \'@testing-library/react\';',
@@ -38,8 +38,8 @@ interface ${componentName}Props {
         result: {
             score: number;
             matches: PropertyMatch[];
-            conflicts?: PropertyConflict[];
-            missing?: PropertyMissing[];
+            conflicts?: PropertyMatch[];
+            missing?: Property[];
         };
         direction?: string;
     };
@@ -144,7 +144,7 @@ export function ${componentName}({
                                     {result.matches.map((m, i) => (
                                         <div key={i} className="text-[12px] text-[var(--app-text-secondary)]">
                                             <span className="font-mono">{m.requestProp.key}</span>
-                                            <span className="mx-1 opacity-50">{m.requestProp.operator}</span>
+                                            <span className="mx-1">{m.requestProp.operator}</span>
                                             <span>{m.requestProp.values.join(', ')}</span>
                                             {m.reason && (
                                                 <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] bg-[var(--app-raised)]">
@@ -167,7 +167,7 @@ export function ${componentName}({
                                     {result.conflicts.map((c, i) => (
                                         <div key={i} className="text-[12px] text-[var(--color-danger)]">
                                             <span className="font-mono">{c.requestProp.key}</span>
-                                            <span className="mx-1 opacity-50">{c.requestProp.operator}</span>
+                                            <span className="mx-1">{c.requestProp.operator}</span>
                                             <span>expected {c.requestProp.values.join(', ')}</span>
                                             <span className="ml-1">≠</span>
                                             <span>{c.offerProp.values.join(', ')}</span>
@@ -192,7 +192,7 @@ export function ${componentName}({
                                     {result.missing.map((m, i) => (
                                         <div key={i} className="text-[12px] text-[var(--color-warning)]">
                                             <span className="font-mono">{m.key}</span>
-                                            <span className="mx-1 opacity-50">{m.operator}</span>
+                                            <span className="mx-1">{m.operator}</span>
                                             <span>{m.values.join(', ')}</span>
                                         </div>
                                     ))}
@@ -219,7 +219,7 @@ export function ${componentName}({
                     </button>
 
                     {showExplanation && (
-                        <div id="${testId}-explanation-details" className="w-full mt-2 p-3 rounded bg-[var(--app-raised)] border border-[var(--app-line)] text-[11px] text-[var(--app-text-secondary)]">
+                        <div id="${testId}-explanation-details" data-testid="${testId}-explanation-details" className="w-full mt-2 p-3 rounded bg-[var(--app-raised)] border border-[var(--app-line)] text-[11px] text-[var(--app-text-secondary)]">
                             <div className="font-medium text-[var(--app-text)] mb-1">How this match works</div>
                             <div className="space-y-1">
                                 {result.matches.map((m, i) => (
@@ -250,7 +250,7 @@ export function ${componentName}({
 
             <div className="mt-4 flex items-center gap-2 pt-3 border-t border-[var(--app-line)]">
                 {!isLocal && !isContact && onConnect && (
-                    <Button size="sm" variant="primary" onClick={onConnect} data-testid="${testId}-connect-button">
+                    <Button size="sm" variant="secondary" onClick={onConnect} data-testid="${testId}-connect-button">
                         <UserPlusIcon className="w-3 h-3" />
                         Connect
                     </Button>
@@ -294,11 +294,11 @@ const mockMatch = {
     result: {
         score: 0.85,
         matches: [
-            { requestProp: { key: 'skill', operator: 'eq', values: ['typescript'] }, offerProp: { key: 'skill', operator: 'eq', values: ['typescript'] }, reason: 'exact_match' },
-            { requestProp: { key: 'availability', operator: 'includes', values: ['weekends'] }, offerProp: { key: 'schedule', operator: 'includes', values: ['weekends'] }, reason: 'cross_key_match' },
+            { requestProp: { key: 'skill', operator: 'eq', values: ['typescript'] }, offerProp: { key: 'skill', operator: 'eq', values: ['typescript'] }, compatibility: 1, reason: 'exact_match' },
+            { requestProp: { key: 'availability', operator: 'includes', values: ['weekends'] }, offerProp: { key: 'schedule', operator: 'includes', values: ['weekends'] }, compatibility: 1, reason: 'cross_key_match' },
         ],
         conflicts: [
-            { requestProp: { key: 'price', operator: 'lte', values: ['50'] }, offerProp: { key: 'rate', operator: 'eq', values: ['75'] }, reason: 'value_mismatch' },
+            { requestProp: { key: 'price', operator: 'lte', values: ['50'] }, offerProp: { key: 'rate', operator: 'eq', values: ['75'] }, compatibility: 0, reason: 'value_mismatch' },
         ],
         missing: [
             { key: 'certification', operator: 'eq', values: ['aws'] },
@@ -322,29 +322,29 @@ describe('${componentName} (generated)', () => {
 
     it('shows matches with reasons', () => {
         render(<${componentName} match={mockMatch} isLocal={false} />);
-        expect(screen.getByText('exact_match')).toBeInTheDocument();
-        expect(screen.getByText('cross_key_match')).toBeInTheDocument();
+        expect(screen.getByText('Exact Match')).toBeInTheDocument();
+        expect(screen.getByText('Cross Key Match')).toBeInTheDocument();
     });
 
     it('shows conflicts', () => {
         render(<${componentName} match={mockMatch} isLocal={false} />);
-        expect(screen.getByText('value_mismatch')).toBeInTheDocument();
-        expect(screen.getByText('expected 50')).toBeInTheDocument();
+        expect(screen.getByText('Value Mismatch')).toBeInTheDocument();
+        expect(screen.getByText(/expected 50/)).toBeInTheDocument();
     });
 
     it('shows missing properties', () => {
         render(<${componentName} match={mockMatch} isLocal={false} />);
-        expect(screen.getByText('MISSING')).toBeInTheDocument();
-        expect(screen.getByText('certification')).toBeInTheDocument();
+        expect(screen.getByTestId('${testId}')).toHaveTextContent(/Missing/);
+        expect(screen.getByTestId('${testId}')).toHaveTextContent(/certification/);
     });
 
     it('shows Connect button for non-local non-contact match', () => {
-        render(<${componentName} match={mockMatch} isLocal={false} isContact={false} />);
+        render(<${componentName} match={mockMatch} isLocal={false} isContact={false} onConnect={() => {}} />);
         expect(screen.getByTestId('${testId}-connect-button')).toBeInTheDocument();
     });
 
     it('shows Respond button for local match', () => {
-        render(<${componentName} match={mockMatch} isLocal={true} />);
+        render(<${componentName} match={mockMatch} isLocal={true} onRespond={() => {}} />);
         expect(screen.getByTestId('${testId}-respond-button')).toBeInTheDocument();
     });
 

@@ -55,11 +55,8 @@ export abstract class BaseTemplate {
 
   public getImportPath(surface: UisgSurface): string {
     const componentName = this.deriveComponentName(surface);
-    const category = this.getCategoryPath(surface);
-    if (category) {
-      return `../../components/${category}/${componentName}`;
-    }
-    return `../../components/${componentName}`;
+    const shapePlural = this.shape === 'status' ? 'status' : `${this.shape}s`;
+    return `../../components/${shapePlural}/${componentName}`;
   }
 
   public getPropsSchemaImport(surface: UisgSurface): string {

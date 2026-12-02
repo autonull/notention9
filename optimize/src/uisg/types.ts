@@ -97,6 +97,8 @@ export interface UisgSurface extends UisgBaseNode {
     template?: string;
     propsSchema?: Record<string, ParamDef>;
     generatedFrom?: string;
+    generated?: boolean;
+    category?: string;
     variants?: Record<string, SurfaceVariant>;
     defaultVariant?: string;
 }

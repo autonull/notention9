@@ -6,6 +6,7 @@ import { ROOT } from './paths.js';
 
 export interface ComponentRegistry {
     components: Map<string, { file: string; exports: string[] }>;
+    duplicates: string[];
     predicates: Map<string, { registryId: string; expression: string; file: string }>;
     effects: Map<string, { registryId: string; reversibility: string; risk: string; confirmationRequired: boolean; file: string }>;
     actions: Map<string, { file: string; type: 'click' | 'fill' | 'press' | 'select' }>;
@@ -14,6 +15,7 @@ export interface ComponentRegistry {
 export function buildComponentRegistry(): ComponentRegistry {
     const registry: ComponentRegistry = {
         components: new Map(),
+        duplicates: [],
         predicates: new Map(),
         effects: new Map(),
         actions: new Map(),
@@ -59,7 +61,8 @@ function scanComponents(dir: string, registry: ComponentRegistry): void {
             for (const match of exportMatches) {
                 const name = match[1];
                 if (name[0] === name[0].toUpperCase()) {
-                    registry.components.set(name, { file: path, exports: [name] });
+                    if (registry.components.has(name)) registry.duplicates.push(name);
+                    else registry.components.set(name, { file: path, exports: [name] });
                 }
             }
         }
@@ -77,10 +80,19 @@ export function validateAgainstRegistry(
     registry: ComponentRegistry
 ): { ok: boolean; errors: string[] } {
     const errors: string[] = [];
+    const surfaceIds = new Set<string>();
+    const components = new Map<string, string>();
 
     for (const node of graph.nodes) {
-        if (node.type === 'surface' && node.component && (node.status === 'implemented' || node.status === 'partial')) {
-            if (!registry.components.has(node.component)) {
+        if (node.type === 'surface') {
+            if (surfaceIds.has(node.id)) errors.push(`Duplicate surface id ${node.id}`);
+            surfaceIds.add(node.id);
+            if (node.component) {
+                const first = components.get(node.component);
+                if (first) errors.push(`Duplicate component ${node.component} on ${first} and ${node.id}`);
+                else components.set(node.component, node.id);
+            }
+            if (node.component && node.status !== 'removed' && node.status !== 'rejected' && !registry.components.has(node.component)) {
                 errors.push(`Surface ${node.id} references unknown component ${node.component}`);
             }
         }

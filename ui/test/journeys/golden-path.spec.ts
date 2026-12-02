@@ -1,4 +1,5 @@
 import {test, expect} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 import {generateSecretKey} from 'nostr-tools';
 import {seed} from '../support/seed';
 import {isolateNetwork} from '../fixtures/routes';
@@ -209,6 +210,29 @@ test('legacy hashes redirect to one canonical destination', async ({page}) => {
         await open(page, hash);
         await expect.poll(() => page.evaluate(() => window.location.hash)).toMatch(expected);
     }
+});
+
+test('generated match card keeps parity with the hand-built card', async ({page}) => {
+    await page.goto('/?uisg=1&parity=1');
+
+    const parity = page.getByTestId('match-card-parity');
+    await expect(parity).toBeVisible();
+    const generated = page.getByTestId('parity-generated');
+    const handBuilt = page.getByTestId('parity-hand-built');
+
+    for (const card of [generated, handBuilt]) {
+        await expect(card.getByText('React developer in Berlin')).toBeVisible();
+        await expect(card).toContainText('92%');
+        await expect(card.getByRole('button', {name: 'Connect'})).toBeVisible();
+    }
+    await expect(generated).toContainText('Missing (1)');
+    await expect(handBuilt).toContainText('availability');
+
+    const results = await new AxeBuilder({page})
+        .include('[data-testid="match-card-parity"]')
+        .withTags(['wcag2aa', 'wcag21aa'])
+        .analyze();
+    expect(results.violations.filter(v => v.impact === 'critical' || v.impact === 'serious')).toEqual([]);
 });
 
 test('reply to a note from the context rail', async ({page}) => {

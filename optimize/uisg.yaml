@@ -103,6 +103,15 @@ surfaces:
         description: Skills view - no skills
         status: experimental
 
+  # Match surfaces
+  - id: match-card
+    name: Match Card
+    component: MatchCard
+    template: item
+    category: match
+    description: Generated match card with score, badges, unmet properties, and actions
+    status: planned
+
   # Mobile Surfaces (Week 4)
   - id: mobile-property-editor
     name: Mobile Property Editor

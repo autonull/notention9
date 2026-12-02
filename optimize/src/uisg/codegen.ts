@@ -69,10 +69,9 @@ export interface GenerateSurfaceOptions {
 
 function surfacePaths(surface: UisgSurface, shape: TemplateShape, target: TemplateTarget): { componentPath: string; testPath: string; propsSchemaPath: string } {
     const componentName = surface.component ?? surface.id.replace('surface.', '').replace(/-./g, m => m[1].toUpperCase());
-    const category = (surface as any).category;
     if (target === 'react') {
         const shapePlural = shape === 'status' ? 'status' : `${shape}s`;
-        const basePath = category ? `ui/src/components/${category}` : `ui/src/components/${shapePlural}`;
+        const basePath = `ui/src/components/${shapePlural}`;
         return {
             componentPath: `${basePath}/${componentName}.tsx`,
             testPath: `ui/src/tests/generated/${componentName}.test.tsx`,
@@ -416,6 +415,22 @@ export function checkParity(surface: UisgSurface, graph: UisgGraph, variant?: st
         onDiskHash,
         originalHash,
     };
+}
+
+export function staleGeneratedSurfaces(graph: UisgGraph, variant?: string): { surfaceId: string; paths: string[] }[] {
+    const stale: { surfaceId: string; paths: string[] }[] = [];
+    for (const surface of graph.nodes.filter(node => node.type === 'surface') as UisgSurface[]) {
+        if (!(surface as UisgSurface & { generated?: boolean }).generated || !surface.template) continue;
+        const generated = generateSurfaceInMemory(surface, graph, 'react', variant);
+        const paths = [
+            [generated.path, generated.content],
+            [generated.testPath, generated.test],
+            [generated.propsSchemaPath, generated.propsSchema],
+        ].filter(([path, content]) => !existsSync(resolve(ROOT, path)) || readFileSync(resolve(ROOT, path), 'utf8') !== content)
+            .map(([path]) => path);
+        if (paths.length > 0) stale.push({ surfaceId: surface.id, paths });
+    }
+    return stale;
 }
 
 export function checkAllParity(graph: UisgGraph, surfaceIds?: string[], variant?: string): ParityResult[] {

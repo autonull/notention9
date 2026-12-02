@@ -496,6 +496,65 @@ export const MatchItemComposition = compose(
     ])
 );
 
+export const MatchCardComposition = compose(
+    sequence([
+        primitive('Card', [
+            { key: 'testId', value: 'match-card' },
+            { key: 'className', value: 'group' },
+        ], [
+            primitive('Header', [
+                { key: 'score', value: true },
+                { key: 'label', value: 'match' },
+                { key: 'direction', value: true },
+            ], []),
+            primitive('Author', [], []),
+            primitive('Body', [
+                { key: 'truncate', value: 2 },
+                { key: 'markup', value: true },
+            ], []),
+            primitive('BadgeRow', [], [
+                primitive('Matches', [], []),
+                primitive('Conflicts', [], []),
+                primitive('Missing', [], []),
+            ]),
+            primitive('Footer', [
+                { key: 'actions', value: ['respond', 'connect', 'chat'] },
+                { key: 'explanation', value: { expandable: true, defaultClosed: true } },
+            ], [
+                primitive('ExplanationToggle', [], []),
+            ]),
+        ]),
+    ])
+);
+
+export function validateComposition(composition: Composition): string[] {
+    switch (composition.type) {
+        case 'primitive': {
+            const primitive = composition.primitive;
+            if (!primitive) return ['Primitive composition has no primitive'];
+            const errors = PRIMITIVE_REGISTRY[primitive.type]
+                ? []
+                : [`Unknown primitive: ${primitive.type}`];
+            return [
+                ...errors,
+                ...(primitive.children ?? []).flatMap(validateComposition),
+                ...Object.values(primitive.slots ?? {}).flatMap(items => items.flatMap(validateComposition)),
+            ];
+        }
+        case 'sequence':
+            return (composition.items ?? []).flatMap(validateComposition);
+        case 'conditional':
+            return [
+                ...(composition.thenBranch ? validateComposition(composition.thenBranch) : []),
+                ...(composition.elseBranch ? validateComposition(composition.elseBranch) : []),
+            ];
+        case 'slot':
+            return (composition.items ?? []).flatMap(validateComposition);
+        default:
+            return [`Unknown composition type: ${(composition as Composition).type}`];
+    }
+}
+
 export const DenseMatchItemComposition = compose(
     sequence([
         primitive('Card', [
@@ -520,3 +579,5 @@ export const DenseMatchItemComposition = compose(
         ]),
     ])
 );
+
+export const COMPOSITIONS = [MatchItemComposition, MatchCardComposition, DenseMatchItemComposition];

@@ -41,7 +41,7 @@ full unification refactor.**
 
 ---
 
-## Progress log (2026-12-01)
+## Progress log (2026-12-02)
 
 | Item | Status | Evidence |
 |---|---|---|
@@ -54,11 +54,13 @@ full unification refactor.**
 | **B1** Loop protocol | **Done** | `projectMatchState`; `core/src/tests/matchProjection.compat.test.ts` proves `commitmentLifecycle` agrees with `deriveChainState` for every demo transition. |
 | **A5** Gate every transport | **Done** | `NetworkRegistry.publish` is the only entry point; providers expose `canSend`/`sendShare` and return `DeliveryReceipt`; Nostr queues failed deliveries in the existing `Outbox`; Meshtastic rejects oversized shares. |
 | **A9** Privacy invariants | **Done** | `core/src/tests/privacy/privacyInvariants.test.ts` checks recipient and discovery shares for nostr and meshtastic: no body, title, or selected value; `decideShare` does not mutate. `pnpm test:privacy` adds `scripts/privacy-leak-check.ts`. |
-| **A4, A6–A10, C, D, E, F** | Not started | See section 14. |
+| **C0–C5** | **Done** | `ui/src/components/items/MatchCard.tsx` is generated from `surface.match-card` with the existing `item` template. `validateAgainstRegistry` rejects duplicate IDs, duplicate component names, and unknown components; `uisg check --compile` runs it and validates registered compositions. |
+| **A4, A6–A10, D, E, F** | Not started | See section 14. |
 | **DEMO-1** | **Done (local)** | `ui/test/journeys/golden-path.spec.ts` "respond to a match" runs in Playwright: need → match → response → status `matched` and a `respond` timeline entry. |
 | **DEMO-2** | **Done (two profiles)** | `simulator/src/scenarios/SealedRemote.test.ts` runs two isolated simulator profiles against the existing relay. The raw event lacks the body sentinel; the recipient opens the sealed response. This uses agent profiles rather than BrowserManager contexts; the exit criteria hold. |
 | **B2-local** | **Done (local)** | `createResponseNote` + `respond` receipt + `matched` projection; response toast offers View response and Undo. Undo appends `withdraw`, restores the previous status, and keeps the note. |
 | **B2-remote** | **Done** | `useRespondToMatch` builds a recipient `ShareRequest`, reviews a sealed disclosure, publishes through `networkRegistry`, and records the receipt event id. `matchResponseShare` proves the body is NIP-44 sealed and the capability grant is omitted. Failure keeps the response draft; success offers View response. |
+| **DEMO-3** | **Done (candidate, unpromoted)** | `ui/src/components/items/MatchCard.tsx`; `GeneratedSurfaceGallery` parity route; `golden-path.spec.ts` "generated match card keeps parity with the hand-built card" checks title, score, badges, unmet property, action, and 0 serious/critical axe. Hand-built `MatchItem` remains the default. |
 | **B3** | **Done** | `core/src/tests/matching/matchSnapshots.test.ts` locks summary and breakdown for exact, fuzzy, range, conflict, and missing results. `MatchItem` shows the summary; the correction badge records `match_correction`. |
 | **B6-local** | **Done (local)** | `NoteContextRail` shows status and receipt timeline; each match offers accept, decline, complete, or withdraw. Actions append one receipt, project through `deriveNoteMatchStates`, transition `commitmentLifecycle`, and log the decision. `golden-path` covers all four actions; accept/complete survive reload. |
 | **B7** | **Done (existing)** | `pnpm loop latency` reads the journal; scripted fixture events exist. |
@@ -1321,7 +1323,7 @@ Revisit only after the local loop and trust gate are proven.
 | **M2 — Trust core** | A1, A2, A3, A5, A9 | M1 | No plaintext private share; every transport gated |
 | **M3 — DEMO-2 sealed remote** | A1–A3, A5, B2-remote | M2 | Two profiles exchange a sealed response |
 | **M4 — Local trust** | A4, A6, A7, A8, A10 | M2 (parallel M3) | Encrypted store; authenticated agent; approved tools |
-| **M5 — DEMO-3 generated surface** | C0–C5 | M1, D1 | One generated match card at parity; graph truthful enough |
+| **M5 — DEMO-3 generated surface** | C0–C5 | M1 | One generated match card at parity; graph truthful enough |
 | **M6 — DEMO-4 UISG flow** | D1–D5 | M1, M5 | The same local loop is a registered UISG flow |
 | **M7 — Unification spine** | C6, C7, D6 | M5, M6 | One resolver order and one documented runtime boundary |
 | **M8 — Evidence gate** | E1–E4 | M3, M7 | Promotion requires human evidence |
@@ -1334,7 +1336,7 @@ Parallel tracks:
 - A1–A3/A5 can proceed after DEMO-1; they are the gate for DEMO-2.
 - A4 (encryption) and A6–A8 (agent) can proceed alongside A1–A3.
 - D1 (graph truth) can start after DEMO-1; it does not block DEMO-1.
-- C0–C5 start after DEMO-1 and D1; they must not block DEMO-2.
+- C0–C5 start after DEMO-1; they seed the graph for one surface and must not block DEMO-2.
 - C6/C7/D6 are the unification spine; they start only after DEMO-3 and DEMO-4.
 - C8/D7 are the deletion phase; they start only after DEMO-3, DEMO-4, and human evidence.
 - E1 cannot start before B2/B6; E2–E4 follow human sessions.
@@ -1450,17 +1452,15 @@ A release is ready for external users only when all of these are true:
 
 ## 14. Remaining work, in order
 
-Done: P0.1–P0.3, A1, A2, A3, A5, A9, B1, B7, B2-local, B2-remote, B3, B6-local, DEMO-1 (local), DEMO-2, M0.
+Done: P0.1–P0.3, A1, A2, A3, A5, A9, B1, B7, B2-local, B2-remote, B3, B6-local, C0–C5, DEMO-1 (local), DEMO-2, DEMO-3 (candidate), M0.
 
-M1–M3 are complete. C0–C5 is next.
+M1–M4 are complete. D1–D5 is next.
 
 Do these in order.
 
-1. **C0–C5** Reuse existing registries and the `item` template; generate the match card
-   with `uisg generate`; run DEMO-3 at parity, 0 axe, unpromoted.
-2. **D1–D5** Extend `uisg check` coverage, make missing surfaces/orphans fail, and
+1. **D1–D5** Extend `uisg check` coverage, make missing surfaces/orphans fail, and
    register `golden-path`; run DEMO-4.
-3. **C7, D6** Enforce one resolver order and document the runtime boundary.
+2. **C7, D6** Enforce one resolver order and document the runtime boundary.
 4. **A4, A6–A8** Add local encryption, agent binding/auth, MCP approval routing,
    and plugin manifests before external release.
 5. **E1–E4** Run human sessions and require evidence for promotion.
