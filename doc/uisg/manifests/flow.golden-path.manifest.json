@@ -3,7 +3,7 @@
   "spec": {
     "id": "golden-path",
     "version": 1,
-    "intent": "Express a need and understand a match",
+    "intent": "first-time user writes a request and an offer note, sees a relevant explained match",
     "journeysTouched": [
       "flow.golden-path"
     ],
@@ -19,7 +19,7 @@
         "aiModel": "",
         "googleGeminiApiKey": "",
         "nostr": {
-          "privkey": null,
+          "privkey": "1111111111111111111111111111111111111111111111111111111111111111",
           "relays": []
         },
         "ontology": [
@@ -5225,7 +5225,7 @@
           "aiModel": "",
           "googleGeminiApiKey": "",
           "nostr": {
-            "privkey": null,
+            "privkey": "1111111111111111111111111111111111111111111111111111111111111111",
             "relays": []
           },
           "ontology": [
@@ -10418,14 +10418,10 @@
         }
       },
       {
-        "kind": "navigate",
-        "hash": "#/notes"
-      },
-      {
         "kind": "act",
         "target": {
           "role": "button",
-          "name": "New note"
+          "name": "Create your first note"
         },
         "action": "click"
       },
@@ -10446,6 +10442,20 @@
         },
         "action": "fill",
         "value": "need a React developer in Berlin with TypeScript #request"
+      },
+      {
+        "kind": "assertState",
+        "path": "note.propertyIndex.role",
+        "equals": [
+          "React developer"
+        ]
+      },
+      {
+        "kind": "assertState",
+        "path": "note.propertyIndex.location",
+        "equals": [
+          "Berlin"
+        ]
       },
       {
         "kind": "act",
@@ -10474,10 +10484,19 @@
         "value": "I am a React developer in Berlin with TypeScript #offer"
       },
       {
-        "kind": "assertVisible",
+        "kind": "assertState",
+        "path": "note.propertyIndex.role",
+        "equals": [
+          "React developer"
+        ]
+      },
+      {
+        "kind": "act",
         "target": {
-          "testId": "match-item"
-        }
+          "role": "tab",
+          "name": "Matches"
+        },
+        "action": "click"
       },
       {
         "kind": "assertState",
@@ -10491,6 +10510,19 @@
           "role",
           "careRequirements"
         ]
+      },
+      {
+        "kind": "act",
+        "target": {
+          "role": "button",
+          "name": "Respond"
+        },
+        "action": "click"
+      },
+      {
+        "kind": "assertState",
+        "path": "note.status",
+        "equals": "matched"
       }
     ],
     "status": "draft"
@@ -10499,6 +10531,6 @@
   "compilerVersion": "1.0.0",
   "warnings": [],
   "sourceMap": "",
-  "generatedAt": "2026-11-27T03:15:54.159Z",
-  "contentHash": "2284c869"
+  "generatedAt": "2026-12-02T15:50:25.702Z",
+  "contentHash": "6769c4f4"
 }

@@ -1,6 +1,6 @@
 import React from 'react';
 import { ScoredMatch, Contact } from '@notention/core';
-import { MatchItem } from '../items/MatchItem';
+import { MatchItem } from './MatchItem';
 
 interface MatchListProps {
     matches: ScoredMatch[];

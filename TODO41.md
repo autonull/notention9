@@ -52,25 +52,42 @@ Resolve open choices now:
 Baseline snapshot, not a permanent contract:
 
 ```text
-graph:       212 nodes / 141 edges / 82 surfaces
-non-variant: 57 surfaces
-README:      57 surfaces / 23 flows / 3 seams / 7 strategies
-scan:        50 surfaces
+graph:       223 nodes / 176 edges / 44 surfaces
+non-variant: 44 surfaces
+README:      44 surfaces / 23 flows / 3 seams / 7 strategies
+scan:        37 surfaces
 sync:        22 navigation proposals
 generated:   1 candidate surface, not promoted
 ```
 
 ### 1.2 What is not unified
 
-- The scan includes framework components (`base`, `ui`, `dev`) as product surfaces.
-- Two match-card artifacts exist: `surface.matchitem` and `surface.match-card`.
-- The graph leaves framework surfaces after sync. This is truthful but noisy.
-- The graph flow for `golden-path` is synthetic. `uisg run` uses the linked registered journey.
-- D2 has four effects and four predicates but no demo response step or effect links.
-- D4 has no selection flag or trace for the generated surface.
+- ~~The scan includes framework components (`base`, `ui`, `dev`) as product surfaces.~~ Fixed in P1.1.
+- ~~Two match-card artifacts exist: `surface.matchitem` and `surface.match-card`.~~ Fixed in P1.2.
+- ~~The graph leaves framework surfaces after sync.~~ Fixed in P1.3.
+- ~~The graph flow for `golden-path` is synthetic. `uisg run` uses the linked registered journey.~~ Fixed in P2.1.
+- ~~D2 has four effects and four predicates but no demo response step or effect links.~~ Fixed in P2.2/P2.3.
+- ~~D4 has no selection flag or trace for the generated surface.~~ Fixed in P2.4.
 - C7/D6 has no enforced resolver order or runtime-boundary document.
 - A4/A6-A8 and E1-E4 have not started.
 - The generated card is not the default.
+- P1.5 has no recorded 60-90 second video yet; only the evidence bundle screenshots exist.
+- P2.5/P2.6 are not started.
+
+### 1.2.1 Implementation notes (2026-12-02)
+
+- P1.1 scans product surfaces only. `MatchCard` is a YAML candidate, not a scanned
+  surface, so the scan test asserts `QuickCapture`, `NotesView`, and `SettingsView`.
+- P2.1 converts only runnable registered steps. Harness steps are skipped; an
+  unmapped product step marks the flow `partial`. `assertVisible` maps to `show` and
+  adds a terminal result only when the flow ends there.
+- P2.2 keeps the request selected after a local response. The demo uses a fixed test
+  key so the receipt projects `matched`; the response is still reachable from the toast.
+- P2.3 links `Respond` to `effect.send-response` and `Publish` to
+  `effect.publish-public`. Only demo actions get effect edges.
+- P2.4 selects the generated card with `?generated=match-card` or
+  `VITE_UISG_GENERATED_SURFACE=1`. A per-match receipt chain falls back to the
+  hand-built `MatchItem` and records the reason in the action trace.
 
 ### 1.3 Why TODO40 stalled
 
@@ -820,18 +837,18 @@ Do not run full `pnpm verify` as a progress loop.
 ## 18. Work order checklist
 
 ### Phase 1
-- [ ] P1.1 Prune the surface scan.
-- [ ] P1.2 Remove the duplicate match-card artifact.
-- [ ] P1.3 Apply graph cleanup; regenerate skeleton and README counts.
-- [ ] P1.4 Run `pnpm uisg run flow.golden-path`.
-- [ ] P1.5 Record the video and screenshots.
-- [ ] P1.6 Update progress and close DEMO-4.
+- [x] P1.1 Prune the surface scan.
+- [x] P1.2 Remove the duplicate match-card artifact.
+- [x] P1.3 Apply graph cleanup; regenerate skeleton and README counts.
+- [x] P1.4 Run `pnpm uisg run flow.golden-path`.
+- [ ] P1.5 Record the video and screenshots. *(blocked: the run bundle has screenshots, but no 60-90 second video has been recorded)*
+- [ ] P1.6 Update progress and close DEMO-4. *(P1.1-P1.4 done; close after P1.5)*
 
 ### Phase 2
-- [ ] P2.1 Convert registered demo steps to graph steps.
-- [ ] P2.2 Add the response step to `golden-path`.
-- [ ] P2.3 Link demo actions to effects.
-- [ ] P2.4 Add generated-surface selection and trace.
+- [x] P2.1 Convert registered demo steps to graph steps.
+- [x] P2.2 Add the response step to `golden-path`.
+- [x] P2.3 Link demo actions to effects.
+- [x] P2.4 Add generated-surface selection and trace.
 - [ ] P2.5 Preserve facts vs constraints.
 - [ ] P2.6 Ask for missing detail only when it matters.
 
@@ -867,13 +884,15 @@ Do not run full `pnpm verify` as a progress loop.
 
 ## 19. Immediate next actions
 
-Start with Phase 1. Do not start D2 or D4 first.
+Phase 1 is code-complete through P1.4. Phase 2 is code-complete through P2.4.
+Do not start Trust work before DEMO-4 is recorded.
 
-1. Add the scan denylist and its test.
-2. Repoint imports, delete the duplicate `items/MatchItem`, and check.
-3. Make `sync --apply` remove stale implemented surfaces.
-4. Run `pnpm uisg sync --apply` and `pnpm uisg check --compile`.
-5. Run `pnpm uisg run flow.golden-path`.
-6. Record the demo and close DEMO-4.
-
-That order closes the demo before trust or unification work can delay it again.
+1. Record and save the 60-90 second demo to `doc/evidence/demo-2026-12-02/` (P1.5).
+   Reuse the existing `golden-path` run bundle screenshots and one existing recorder.
+2. Close DEMO-4 and update the verified-state counts (P1.6).
+3. Implement P2.5: keep extracted facts and constraints as proposals with
+   confidence, provenance, and editable role; never apply silently.
+4. Implement P2.6: prompt for missing detail only when it changes a match or
+   unblocks an action; allow dismissal without blocking capture or publish.
+5. Then start Phase 3 with P3.1: enforce and trace one resolver order.
+6. After Phase 3, run trust work (Phase 4) and evidence work (Phase 5).

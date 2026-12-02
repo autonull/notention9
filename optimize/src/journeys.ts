@@ -16,6 +16,13 @@ const baseSettings: AppSettings = {
     ontology: [],
 };
 
+const demoKey = '11'.repeat(32);
+
+const demoSettings: AppSettings = {
+    ...baseSettings,
+    nostr: { privkey: demoKey, relays: [] },
+};
+
 const testNote: Note = {
     id: 'scene-editor-note',
     title: 'Scene Editor Note',
@@ -171,10 +178,10 @@ const goldenPath: JourneySpec = {
     version: 2,
     intent: 'first-time user writes a request and an offer note, sees a relevant explained match',
     journeysTouched: ['capture', 'match', 'property-extraction'],
-    seed: { notes: [], settings: { ...baseSettings, ontology: DEFAULT_ONTOLOGY } },
+    seed: { notes: [], settings: { ...demoSettings, ontology: DEFAULT_ONTOLOGY } },
     steps: [
-        { kind: 'seed', notes: [], settings: { ...baseSettings, ontology: DEFAULT_ONTOLOGY } },
-        { kind: 'act', target: { role: 'button', name: 'New note' }, action: 'click' },
+        { kind: 'seed', notes: [], settings: { ...demoSettings, ontology: DEFAULT_ONTOLOGY } },
+        { kind: 'act', target: { role: 'button', name: 'Create your first note' }, action: 'click' },
         { kind: 'act', target: { role: 'textbox', name: 'Note title' }, action: 'fill', value: 'Looking for a React developer in Berlin' },
         { kind: 'act', target: { role: 'textbox', name: 'Note body' }, action: 'fill', value: 'need a React developer in Berlin with TypeScript #request' },
         { kind: 'waitForState', path: 'note.propertyIndex.role', equals: ['React developer'], timeoutMs: 5000 },
@@ -190,6 +197,9 @@ const goldenPath: JourneySpec = {
         { kind: 'waitForState', path: 'matches.length', equals: 1, timeoutMs: 5000 },
         { kind: 'waitForState', path: 'matches.0.matched', equals: ['role', 'careRequirements'], timeoutMs: 5000 },
         { kind: 'capture', label: 'match-explained-on-rail' },
+        { kind: 'act', target: { role: 'button', name: 'Respond' }, action: 'click' },
+        { kind: 'waitForState', path: 'note.status', equals: 'matched', timeoutMs: 5000 },
+        { kind: 'capture', label: 'response-sent' },
     ],
     status: 'ready',
 };

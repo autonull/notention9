@@ -3,14 +3,15 @@ import { resolve } from 'node:path';
 import { indexGraph, queryGraph } from './query.js';
 import { validateGraph } from './validate.js';
 import { scanAll } from './scan.js';
-import type { UisgGraph, UisgNode, UisgNodeType, UisgBaseNode } from './types.js';
-import type { JourneySpec } from '../journey.js';
+import type { UisgGraph, UisgNode, UisgNodeType, UisgBaseNode, UisgStep, UisgFlow } from './types.js';
+import type { SeamRole } from '@notention/core/ui/strategy';
+import type { JourneySpec, Step as JourneyStep, Target } from '../journey.js';
 import { getReadyJourneys } from '../registry.js';
 import { ROOT } from './paths.js';
 
 
 export interface SyncProposal {
-    type: 'add-surface' | 'add-navigation' | 'add-seam' | 'add-journey' | 'add-strategy' | 'update-surface' | 'update-navigation' | 'remove-stale' | 'fix-binding';
+    type: 'add-surface' | 'add-navigation' | 'add-seam' | 'add-journey' | 'add-strategy' | 'update-surface' | 'update-navigation' | 'update-steps' | 'remove-stale' | 'fix-binding';
     severity: 'info' | 'warning' | 'error';
     description: string;
     graphNodeId?: string;
@@ -47,11 +48,6 @@ interface UisgCapabilityNode extends UisgBaseNode {
     strategy?: string;
 }
 
-interface UisgFlowNode extends UisgBaseNode {
-    type: 'flow';
-    journey?: string;
-}
-
 function getGraphSurfaces(graph: UisgGraph): Map<string, UisgSurfaceNode> {
     const surfaces = new Map<string, UisgSurfaceNode>();
     for (const node of graph.nodes) {
@@ -82,11 +78,11 @@ function getGraphSeams(graph: UisgGraph): Map<string, UisgCapabilityNode> {
     return seams;
 }
 
-function getGraphJourneys(graph: UisgGraph): Map<string, UisgFlowNode> {
-    const journeys = new Map<string, UisgFlowNode>();
+function getGraphJourneys(graph: UisgGraph): Map<string, UisgFlow> {
+    const journeys = new Map<string, UisgFlow>();
     for (const node of graph.nodes) {
         if (node.type === 'flow' && node.journey) {
-            journeys.set(node.journey, node as UisgFlowNode);
+            journeys.set(node.journey, node as UisgFlow);
         }
     }
     return journeys;
@@ -188,6 +184,147 @@ function addEdge(graph: UisgGraph, edge: UisgGraph['edges'][number]): void {
     }
 }
 
+const CONVERTED_JOURNEYS = new Set(['golden-path', 'publish-gate']);
+const HARNESS_STEPS = new Set<JourneyStep['kind']>([
+    'seed', 'navigate', 'capture', 'captureAria', 'script', 'assertNoConsoleErrors',
+]);
+
+export interface JourneyGraphSteps {
+    steps: UisgStep[];
+    unsupported: JourneyStep['kind'][];
+    status: 'implemented' | 'partial';
+}
+
+function targetName(target: Target): string {
+    if ('role' in target) return target.name instanceof RegExp ? target.name.source : target.name;
+    if ('testId' in target) return target.testId;
+    return target.label;
+}
+
+export function journeyStepsToGraph(journey: JourneySpec): JourneyGraphSteps {
+    const steps: UisgStep[] = [];
+    const unsupported: JourneyStep['kind'][] = [];
+
+    journey.steps.forEach((step, index) => {
+        const base = {
+            id: `step.${journey.id}.${index}`,
+            name: '',
+            status: 'implemented' as const,
+            type: 'step' as const,
+        };
+        switch (step.kind) {
+            case 'act':
+                steps.push({
+                    ...base,
+                    name: `${step.action} ${targetName(step.target)}`,
+                    kind: 'action',
+                    target: step.target,
+                    action: step.action,
+                    ...(step.value !== undefined && { value: step.value }),
+                });
+                return;
+            case 'assertState':
+            case 'waitForState':
+                steps.push({
+                    ...base,
+                    name: step.path,
+                    kind: 'result',
+                    statePath: step.path,
+                    stateEquals: step.equals,
+                });
+                return;
+            case 'assertVisible':
+                steps.push({
+                    ...base,
+                    name: `show ${targetName(step.target)}`,
+                    kind: 'show',
+                    target: step.target,
+                });
+                return;
+            default:
+                if (!HARNESS_STEPS.has(step.kind)) unsupported.push(step.kind);
+        }
+    });
+
+    if (steps.at(-1)?.kind === 'show') {
+        steps.push({
+            id: `step.${journey.id}.result`,
+            name: 'visible',
+            status: 'implemented',
+            type: 'step',
+            kind: 'result',
+            statePath: `journey.${journey.id}`,
+            stateEquals: 'visible',
+        });
+    }
+
+    return { steps, unsupported, status: unsupported.length ? 'partial' : 'implemented' };
+}
+
+function stepFingerprint(step: UisgStep): string {
+    return JSON.stringify([
+        step.kind, step.target, step.action, step.value, step.statePath, step.stateEquals,
+    ]);
+}
+
+function actionLabel(step: UisgStep): string {
+    if (step.target) return targetName(step.target).toLowerCase();
+    return step.name.toLowerCase();
+}
+
+function effectForStep(step: UisgStep): string | undefined {
+    if (step.kind !== 'action') return undefined;
+    const label = actionLabel(step);
+    if (/respond|send response/.test(label)) return 'effect.send-response';
+    if (/publish/.test(label)) return 'effect.publish-public';
+    if (/share|recipient/.test(label)) return 'effect.share-recipient';
+    if (/delete|remove/.test(label)) return 'effect.delete-note';
+    return undefined;
+}
+
+function guardForStep(step: UisgStep): string | undefined {
+    if (step.kind !== 'action') return undefined;
+    const label = actionLabel(step);
+    if (/publish|share/.test(label)) return 'predicate.share-allowed';
+    if (/delete|remove/.test(label)) return 'predicate.note-private';
+    return undefined;
+}
+
+function replaceFlowSteps(graph: UisgGraph, flowId: string, journey: JourneySpec): void {
+    const converted = journeyStepsToGraph(journey);
+    if (!converted.steps.length) return;
+    const flow = graph.nodes.find(node => node.id === flowId && node.type === 'flow');
+    if (flow?.type !== 'flow') return;
+
+    const contained = graph.edges
+        .filter(({ from, type }) => from === flowId && type === 'contains')
+        .map(({ to }) => to);
+    const stepIds = new Set(graph.nodes
+        .filter(node => node.type === 'step' && contained.includes(node.id))
+        .map(({ id }) => id));
+    graph.nodes = graph.nodes.filter(node => !stepIds.has(node.id));
+    graph.edges = graph.edges.filter(({ from, to }) => !stepIds.has(from) && !stepIds.has(to));
+
+    let previous: string | undefined;
+    for (const step of converted.steps) {
+        addNode(graph, step);
+        addEdge(graph, { from: flowId, type: 'contains', to: step.id });
+        if (previous) addEdge(graph, { from: previous, type: 'next', to: step.id });
+        const effect = effectForStep(step);
+        if (effect && graph.nodes.some(({ id }) => id === effect)) {
+            addEdge(graph, { from: step.id, type: 'effects', to: effect });
+        }
+        const guard = guardForStep(step);
+        if (guard && graph.nodes.some(({ id }) => id === guard)) {
+            addEdge(graph, { from: step.id, type: 'guards', to: guard });
+        }
+        previous = step.id;
+    }
+
+    flow.entry = converted.steps[0].id;
+    flow.status = converted.status;
+}
+
 function applyProposals(
     graph: UisgGraph,
     proposals: SyncProposal[],
@@ -208,6 +345,14 @@ function applyProposals(
                 source: [surface.file],
             });
         }
+        if (proposal.type === 'remove-stale' && proposal.graphNodeId) {
+            const index = graph.nodes.findIndex(({ id }) => id === proposal.graphNodeId);
+            const node = graph.nodes[index];
+            if (node?.type !== 'surface' || node.status !== 'implemented') continue;
+            if (scan.surfaces.some(({ component }) => component === node.component)) continue;
+            graph.nodes.splice(index, 1);
+            graph.edges = graph.edges.filter(({ from, to }) => from !== node.id && to !== node.id);
+        }
         if (proposal.type === 'add-seam') {
             const seam = proposal.scanItemId;
             if (!seam) continue;
@@ -216,7 +361,7 @@ function applyProposals(
                 name: `Seam ${seam}`,
                 status: 'implemented',
                 type: 'capability',
-                seam,
+                seam: seam as SeamRole,
             });
         }
         if (proposal.type === 'add-strategy') {
@@ -250,26 +395,23 @@ function applyProposals(
             const journey = journeys.find(({ id }) => id === proposal.scanItemId);
             if (!journey) continue;
             const flowId = `flow.${journey.id}`;
-            const stepId = `step.${journey.id}.0`;
+            const converted = journeyStepsToGraph(journey);
+            if (!converted.steps.length) continue;
             addNode(graph, {
                 id: flowId,
                 name: journey.intent,
-                status: 'implemented',
+                status: converted.status,
                 type: 'flow',
-                entry: stepId,
+                entry: converted.steps[0].id,
                 outcome: journey.intent,
                 journey: journey.id,
             });
-            addNode(graph, {
-                id: stepId,
-                name: 'seed',
-                status: 'implemented',
-                type: 'step',
-                kind: 'result',
-                statePath: `journey.${journey.id}`,
-                stateEquals: 'registered',
-            });
-            addEdge(graph, { from: flowId, type: 'contains', to: stepId });
+            replaceFlowSteps(graph, flowId, journey);
+        }
+        if (proposal.type === 'update-steps') {
+            const journey = journeys.find(({ id }) => id === proposal.scanItemId);
+            if (!journey || !proposal.graphNodeId) continue;
+            replaceFlowSteps(graph, proposal.graphNodeId, journey);
         }
     }
     return syncGraphWithCode(graph, false, journeys).proposals;
@@ -318,7 +460,7 @@ export function syncGraphWithCode(
                     description: `Surface ${graphSurface.component} (${id}) in graph but not found in code scan`,
                     graphNodeId: id,
                     suggestedChange: `Update surface ${id} status to 'removed' or remove if deprecated`,
-                    autoFixable: false,
+                    autoFixable: true,
                 });
             }
         }
@@ -381,6 +523,32 @@ export function syncGraphWithCode(
                 graphNodeId: id,
                 suggestedChange: `Remove journey link from flow or restore journey`,
                 autoFixable: false,
+            });
+        }
+    }
+
+    // Demo flows must follow the registered journey steps, not a synthetic seed.
+    for (const journey of readyJourneys) {
+        if (!CONVERTED_JOURNEYS.has(journey.id)) continue;
+        const flow = graphJourneys.get(journey.id);
+        if (!flow) continue;
+        const converted = journeyStepsToGraph(journey);
+        if (!converted.steps.length) continue;
+        const contained = new Set(graph.edges
+            .filter(({ from, type }) => from === flow.id && type === 'contains')
+            .map(({ to }) => to));
+        const current = graph.nodes.filter((node): node is UisgStep => node.type === 'step' && contained.has(node.id));
+        const sameSteps = current.length === converted.steps.length &&
+            current.every((step, index) => stepFingerprint(step) === stepFingerprint(converted.steps[index]));
+        if (!sameSteps || flow.entry !== converted.steps[0].id || flow.status !== converted.status) {
+            proposals.push({
+                type: 'update-steps',
+                severity: 'warning',
+                description: `Flow ${flow.id} steps do not follow journey ${journey.id}`,
+                graphNodeId: flow.id,
+                scanItemId: journey.id,
+                suggestedChange: `Replace flow steps with the registered journey steps (${converted.steps.length})`,
+                autoFixable: true,
             });
         }
     }

@@ -32,7 +32,7 @@ import {
     STEP_MODAL_ATTACHED_TIMEOUT_MS,
 } from '../constants.js';
 import { observeBaseStepExecutor, type BaseStepExecutorEventAttributes, EventSeverity } from '@notention/core';
-import { createObservabilityWrapper, type ObservabilityWrapper } from '@notention/core/utils/ObservabilityMixin.js';
+import { createObservabilityWrapper, type ObservabilityWrapper } from '@notention/core/utils/ObservabilityMixin';
 
 export interface BaseExecutorContext {
     page: Page;

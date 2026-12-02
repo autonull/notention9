@@ -1,6 +1,6 @@
 import React from 'react';
 import {ScoredMatch} from '@notention/core';
-import {MatchItem} from '../items/MatchItem';
+import {MatchItem} from './MatchItem';
 import {SparklesIcon} from '../ui/icons';
 
 interface MatchRepliesProps {

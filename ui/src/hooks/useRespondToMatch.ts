@@ -87,9 +87,7 @@ export function useRespondToMatch(note: Note) {
         } else {
             addToast('Response saved as a local draft. Add a Nostr key to record the receipt.', 'info');
         }
-
-        setSelectedNoteId(created.id);
-    }, [addNote, addToast, settings.nostr?.privkey, setSelectedNoteId, updateNote, viewResponseAction]);
+    }, [addNote, addToast, settings.nostr?.privkey, updateNote, viewResponseAction]);
 
     const respondToMatch = useCallback(async (match: ScoredMatch) => {
         const current = latestNoteRef.current;

@@ -45,6 +45,7 @@ export const NON_PROBLEM_FRICTION_KINDS: ReadonlySet<FrictionKind> = new Set<Fri
  * - match_rejected → match seam params (scoreThreshold, etc.)
  * - match_viewed → match seam params (resultLimit, etc.)
  * - match_dismissed → match seam params: read the reason, declined to act
+ * - match_correction → match seam params: user corrected an explained match
  * - match_accepted → match seam params (positive signal, but low friction)
  * - clarification_requested → elicit seam params
  * - capture_started → capture seam params (baseline)
@@ -58,6 +59,11 @@ export const FRICTION_TO_SEAM_MAP: Record<FrictionKind, FrictionToSeamMapping> =
     correction: {
         seamRole: 'match',
         paramHypotheses: ['matchThreshold', 'fuzzyThreshold', 'maxResults'],
+        problemType: 'repeated-correction',
+    },
+    match_correction: {
+        seamRole: 'match',
+        paramHypotheses: ['matchThreshold', 'fuzzyThreshold', 'editScore'],
         problemType: 'repeated-correction',
     },
     match_rejected: {
@@ -123,6 +129,7 @@ const THRESHOLD_KEY_BY_KIND: Record<FrictionKind, VariationThresholdKey> = {
     capture_abandoned: 'abandonedTask',
     need_expressed: 'abandonedTask',
     correction: 'repeatedCorrection',
+    match_correction: 'repeatedCorrection',
     match_viewed: 'failedMatch',
     match_rejected: 'failedMatch',
     match_dismissed: 'failedMatch',

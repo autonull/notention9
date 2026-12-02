@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Note, NoteSuggestion, SuggestionOrchestrator, suggestionOrchestrator, type SuggestionEvent } from '@notention/core';
-import { suggestionSignature } from '@notention/core/suggestions/note/signature.js';
+import { suggestionSignature } from '@notention/core/suggestions/note/signature';
 
 export interface UseNoteSuggestionsOptions {
   note: Note | null;

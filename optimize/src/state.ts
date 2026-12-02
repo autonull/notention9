@@ -1,4 +1,4 @@
-import type { Property } from '@notention/core';
+import type { Property, NoteStatus } from '@notention/core';
 
 export interface SemanticState {
     route: { view: string; hash: string; noteId: string | null };
@@ -8,6 +8,7 @@ export interface SemanticState {
         propertyIndex: Record<string, string[]>;
         tags: string[];
         privacy: 'private' | 'protected' | 'public';
+        status?: NoteStatus;
         saveStatus: 'idle' | 'saving' | 'saved' | 'error';
         publishReadiness: { ready: boolean; blocking: string[] };
     };

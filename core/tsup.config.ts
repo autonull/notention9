@@ -164,6 +164,11 @@ const nodeEntries = [
   'src/export/index.ts',
   // Utils
   'src/utils/index.ts',
+  'src/utils/flagParsing.ts',
+  'src/utils/candidateValidation.ts',
+  'src/utils/singleton.ts',
+  'src/utils/signals.ts',
+  'src/utils/ObservabilityMixin.ts',
   'src/patternRecognition/index.ts',
   'src/security/index.ts',
   'src/config/index.ts',

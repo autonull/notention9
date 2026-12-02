@@ -1516,56 +1516,6 @@
       "component": "MainView"
     },
     {
-      "id": "surface.baseeditor",
-      "name": "BaseEditor",
-      "status": "implemented",
-      "source": [
-        "ui/src/components/base/BaseEditor.tsx"
-      ],
-      "type": "surface",
-      "component": "BaseEditor"
-    },
-    {
-      "id": "surface.editorstatus",
-      "name": "EditorStatus",
-      "status": "implemented",
-      "source": [
-        "ui/src/components/base/BaseEditor.tsx"
-      ],
-      "type": "surface",
-      "component": "EditorStatus"
-    },
-    {
-      "id": "surface.baselist",
-      "name": "BaseList",
-      "status": "implemented",
-      "source": [
-        "ui/src/components/base/BaseList.tsx"
-      ],
-      "type": "surface",
-      "component": "BaseList"
-    },
-    {
-      "id": "surface.columnlist",
-      "name": "ColumnList",
-      "status": "implemented",
-      "source": [
-        "ui/src/components/base/BaseList.tsx"
-      ],
-      "type": "surface",
-      "component": "ColumnList"
-    },
-    {
-      "id": "surface.basemodal",
-      "name": "BaseModal",
-      "status": "implemented",
-      "source": [
-        "ui/src/components/base/BaseModal.tsx"
-      ],
-      "type": "surface",
-      "component": "BaseModal"
-    },
-    {
       "id": "surface.confirmationmodal",
       "name": "ConfirmationModal",
       "status": "implemented",
@@ -1574,56 +1524,6 @@
       ],
       "type": "surface",
       "component": "ConfirmationModal"
-    },
-    {
-      "id": "surface.basepanel",
-      "name": "BasePanel",
-      "status": "implemented",
-      "source": [
-        "ui/src/components/base/BasePanel.tsx"
-      ],
-      "type": "surface",
-      "component": "BasePanel"
-    },
-    {
-      "id": "surface.collapsiblepanel",
-      "name": "CollapsiblePanel",
-      "status": "implemented",
-      "source": [
-        "ui/src/components/base/BasePanel.tsx"
-      ],
-      "type": "surface",
-      "component": "CollapsiblePanel"
-    },
-    {
-      "id": "surface.sharedemptystate",
-      "name": "SharedEmptyState",
-      "status": "implemented",
-      "source": [
-        "ui/src/components/base/states/EmptyState.tsx"
-      ],
-      "type": "surface",
-      "component": "SharedEmptyState"
-    },
-    {
-      "id": "surface.sharederrorstate",
-      "name": "SharedErrorState",
-      "status": "implemented",
-      "source": [
-        "ui/src/components/base/states/ErrorState.tsx"
-      ],
-      "type": "surface",
-      "component": "SharedErrorState"
-    },
-    {
-      "id": "surface.sharedloadingstate",
-      "name": "SharedLoadingState",
-      "status": "implemented",
-      "source": [
-        "ui/src/components/base/states/LoadingState.tsx"
-      ],
-      "type": "surface",
-      "component": "SharedLoadingState"
     },
     {
       "id": "surface.commandpalette",
@@ -1906,36 +1806,6 @@
       "component": "OfflineBanner"
     },
     {
-      "id": "surface.actionableemptystate",
-      "name": "ActionableEmptyState",
-      "status": "implemented",
-      "source": [
-        "ui/src/components/ui/ActionableEmptyState.tsx"
-      ],
-      "type": "surface",
-      "component": "ActionableEmptyState"
-    },
-    {
-      "id": "surface.flagspanel",
-      "name": "FlagsPanel",
-      "status": "implemented",
-      "source": [
-        "ui/src/dev/FlagsPanel.tsx"
-      ],
-      "type": "surface",
-      "component": "FlagsPanel"
-    },
-    {
-      "id": "surface.grapheditor",
-      "name": "GraphEditor",
-      "status": "implemented",
-      "source": [
-        "ui/src/dev/GraphEditor.tsx"
-      ],
-      "type": "surface",
-      "component": "GraphEditor"
-    },
-    {
       "id": "capability.seam.capture",
       "name": "Seam capture",
       "status": "implemented",
@@ -1997,18 +1867,9 @@
       "name": "verify publish gate requires confirmation for private notes",
       "status": "implemented",
       "type": "flow",
-      "entry": "step.publish-gate.0",
+      "entry": "step.publish-gate.2",
       "outcome": "verify publish gate requires confirmation for private notes",
       "journey": "publish-gate"
-    },
-    {
-      "id": "step.publish-gate.0",
-      "name": "seed",
-      "status": "implemented",
-      "type": "step",
-      "kind": "result",
-      "statePath": "journey.publish-gate",
-      "stateEquals": "registered"
     },
     {
       "id": "flow.ontology-conflict",
@@ -2033,18 +1894,9 @@
       "name": "first-time user writes a request and an offer note, sees a relevant explained match",
       "status": "implemented",
       "type": "flow",
-      "entry": "step.golden-path.0",
+      "entry": "step.golden-path.1",
       "outcome": "first-time user writes a request and an offer note, sees a relevant explained match",
       "journey": "golden-path"
-    },
-    {
-      "id": "step.golden-path.0",
-      "name": "seed",
-      "status": "implemented",
-      "type": "step",
-      "kind": "result",
-      "statePath": "journey.golden-path",
-      "stateEquals": "registered"
     },
     {
       "id": "capability.strategy.quick-capture",
@@ -2189,6 +2041,212 @@
         "permission"
       ],
       "registryId": "delete-note"
+    },
+    {
+      "id": "step.publish-gate.2",
+      "name": "click Publish",
+      "status": "implemented",
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "role": "button",
+        "name": "Publish",
+        "exact": true
+      },
+      "action": "click"
+    },
+    {
+      "id": "step.publish-gate.3",
+      "name": "pendingConfirmations.0.action",
+      "status": "implemented",
+      "type": "step",
+      "kind": "result",
+      "statePath": "pendingConfirmations.0.action",
+      "stateEquals": "publish"
+    },
+    {
+      "id": "step.publish-gate.4",
+      "name": "click cancel",
+      "status": "implemented",
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "role": "button",
+        "name": "cancel"
+      },
+      "action": "click"
+    },
+    {
+      "id": "step.publish-gate.5",
+      "name": "note.privacy",
+      "status": "implemented",
+      "type": "step",
+      "kind": "result",
+      "statePath": "note.privacy",
+      "stateEquals": "private"
+    },
+    {
+      "id": "step.golden-path.1",
+      "name": "click Create your first note",
+      "status": "implemented",
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "role": "button",
+        "name": "Create your first note"
+      },
+      "action": "click"
+    },
+    {
+      "id": "step.golden-path.2",
+      "name": "fill Note title",
+      "status": "implemented",
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "role": "textbox",
+        "name": "Note title"
+      },
+      "action": "fill",
+      "value": "Looking for a React developer in Berlin"
+    },
+    {
+      "id": "step.golden-path.3",
+      "name": "fill Note body",
+      "status": "implemented",
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "role": "textbox",
+        "name": "Note body"
+      },
+      "action": "fill",
+      "value": "need a React developer in Berlin with TypeScript #request"
+    },
+    {
+      "id": "step.golden-path.4",
+      "name": "note.propertyIndex.role",
+      "status": "implemented",
+      "type": "step",
+      "kind": "result",
+      "statePath": "note.propertyIndex.role",
+      "stateEquals": [
+        "React developer"
+      ]
+    },
+    {
+      "id": "step.golden-path.5",
+      "name": "note.propertyIndex.location",
+      "status": "implemented",
+      "type": "step",
+      "kind": "result",
+      "statePath": "note.propertyIndex.location",
+      "stateEquals": [
+        "Berlin"
+      ]
+    },
+    {
+      "id": "step.golden-path.8",
+      "name": "click New note",
+      "status": "implemented",
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "role": "button",
+        "name": "New note"
+      },
+      "action": "click"
+    },
+    {
+      "id": "step.golden-path.9",
+      "name": "fill Note title",
+      "status": "implemented",
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "role": "textbox",
+        "name": "Note title"
+      },
+      "action": "fill",
+      "value": "I am a React developer in Berlin"
+    },
+    {
+      "id": "step.golden-path.10",
+      "name": "fill Note body",
+      "status": "implemented",
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "role": "textbox",
+        "name": "Note body"
+      },
+      "action": "fill",
+      "value": "I am a React developer in Berlin with TypeScript #offer"
+    },
+    {
+      "id": "step.golden-path.11",
+      "name": "note.propertyIndex.role",
+      "status": "implemented",
+      "type": "step",
+      "kind": "result",
+      "statePath": "note.propertyIndex.role",
+      "stateEquals": [
+        "React developer"
+      ]
+    },
+    {
+      "id": "step.golden-path.13",
+      "name": "click Matches",
+      "status": "implemented",
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "role": "tab",
+        "name": "Matches"
+      },
+      "action": "click"
+    },
+    {
+      "id": "step.golden-path.14",
+      "name": "matches.length",
+      "status": "implemented",
+      "type": "step",
+      "kind": "result",
+      "statePath": "matches.length",
+      "stateEquals": 1
+    },
+    {
+      "id": "step.golden-path.15",
+      "name": "matches.0.matched",
+      "status": "implemented",
+      "type": "step",
+      "kind": "result",
+      "statePath": "matches.0.matched",
+      "stateEquals": [
+        "role",
+        "careRequirements"
+      ]
+    },
+    {
+      "id": "step.golden-path.17",
+      "name": "click Respond",
+      "status": "implemented",
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "role": "button",
+        "name": "Respond"
+      },
+      "action": "click"
+    },
+    {
+      "id": "step.golden-path.18",
+      "name": "note.status",
+      "status": "implemented",
+      "type": "step",
+      "kind": "result",
+      "statePath": "note.status",
+      "stateEquals": "matched"
     }
   ],
   "edges": [
@@ -2848,19 +2906,9 @@
       "to": "step.capture-and-edit-palette.0"
     },
     {
-      "from": "flow.publish-gate",
-      "type": "contains",
-      "to": "step.publish-gate.0"
-    },
-    {
       "from": "flow.ontology-conflict",
       "type": "contains",
       "to": "step.ontology-conflict.0"
-    },
-    {
-      "from": "flow.golden-path",
-      "type": "contains",
-      "to": "step.golden-path.0"
     },
     {
       "from": "capability.seam.capture",
@@ -2896,6 +2944,191 @@
       "from": "capability.seam.layout",
       "type": "provides",
       "to": "capability.strategy.local-matches-panel"
+    },
+    {
+      "from": "flow.publish-gate",
+      "type": "contains",
+      "to": "step.publish-gate.2"
+    },
+    {
+      "from": "step.publish-gate.2",
+      "type": "effects",
+      "to": "effect.publish-public"
+    },
+    {
+      "from": "step.publish-gate.2",
+      "type": "guards",
+      "to": "predicate.share-allowed"
+    },
+    {
+      "from": "flow.publish-gate",
+      "type": "contains",
+      "to": "step.publish-gate.3"
+    },
+    {
+      "from": "step.publish-gate.2",
+      "type": "next",
+      "to": "step.publish-gate.3"
+    },
+    {
+      "from": "flow.publish-gate",
+      "type": "contains",
+      "to": "step.publish-gate.4"
+    },
+    {
+      "from": "step.publish-gate.3",
+      "type": "next",
+      "to": "step.publish-gate.4"
+    },
+    {
+      "from": "flow.publish-gate",
+      "type": "contains",
+      "to": "step.publish-gate.5"
+    },
+    {
+      "from": "step.publish-gate.4",
+      "type": "next",
+      "to": "step.publish-gate.5"
+    },
+    {
+      "from": "flow.golden-path",
+      "type": "contains",
+      "to": "step.golden-path.1"
+    },
+    {
+      "from": "flow.golden-path",
+      "type": "contains",
+      "to": "step.golden-path.2"
+    },
+    {
+      "from": "step.golden-path.1",
+      "type": "next",
+      "to": "step.golden-path.2"
+    },
+    {
+      "from": "flow.golden-path",
+      "type": "contains",
+      "to": "step.golden-path.3"
+    },
+    {
+      "from": "step.golden-path.2",
+      "type": "next",
+      "to": "step.golden-path.3"
+    },
+    {
+      "from": "flow.golden-path",
+      "type": "contains",
+      "to": "step.golden-path.4"
+    },
+    {
+      "from": "step.golden-path.3",
+      "type": "next",
+      "to": "step.golden-path.4"
+    },
+    {
+      "from": "flow.golden-path",
+      "type": "contains",
+      "to": "step.golden-path.5"
+    },
+    {
+      "from": "step.golden-path.4",
+      "type": "next",
+      "to": "step.golden-path.5"
+    },
+    {
+      "from": "flow.golden-path",
+      "type": "contains",
+      "to": "step.golden-path.8"
+    },
+    {
+      "from": "step.golden-path.5",
+      "type": "next",
+      "to": "step.golden-path.8"
+    },
+    {
+      "from": "flow.golden-path",
+      "type": "contains",
+      "to": "step.golden-path.9"
+    },
+    {
+      "from": "step.golden-path.8",
+      "type": "next",
+      "to": "step.golden-path.9"
+    },
+    {
+      "from": "flow.golden-path",
+      "type": "contains",
+      "to": "step.golden-path.10"
+    },
+    {
+      "from": "step.golden-path.9",
+      "type": "next",
+      "to": "step.golden-path.10"
+    },
+    {
+      "from": "flow.golden-path",
+      "type": "contains",
+      "to": "step.golden-path.11"
+    },
+    {
+      "from": "step.golden-path.10",
+      "type": "next",
+      "to": "step.golden-path.11"
+    },
+    {
+      "from": "flow.golden-path",
+      "type": "contains",
+      "to": "step.golden-path.13"
+    },
+    {
+      "from": "step.golden-path.11",
+      "type": "next",
+      "to": "step.golden-path.13"
+    },
+    {
+      "from": "flow.golden-path",
+      "type": "contains",
+      "to": "step.golden-path.14"
+    },
+    {
+      "from": "step.golden-path.13",
+      "type": "next",
+      "to": "step.golden-path.14"
+    },
+    {
+      "from": "flow.golden-path",
+      "type": "contains",
+      "to": "step.golden-path.15"
+    },
+    {
+      "from": "step.golden-path.14",
+      "type": "next",
+      "to": "step.golden-path.15"
+    },
+    {
+      "from": "flow.golden-path",
+      "type": "contains",
+      "to": "step.golden-path.17"
+    },
+    {
+      "from": "step.golden-path.15",
+      "type": "next",
+      "to": "step.golden-path.17"
+    },
+    {
+      "from": "step.golden-path.17",
+      "type": "effects",
+      "to": "effect.send-response"
+    },
+    {
+      "from": "flow.golden-path",
+      "type": "contains",
+      "to": "step.golden-path.18"
+    },
+    {
+      "from": "step.golden-path.17",
+      "type": "next",
+      "to": "step.golden-path.18"
     }
   ],
   "hyperedges": []

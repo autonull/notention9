@@ -342,6 +342,9 @@ async function main(): Promise<number> {
                 ? ensureSkeletonJourney(flowId, graph)
                 : undefined;
             if (registeredId) console.log(`Journey test ${registeredId}${registered ? ` (${registered.status})` : ''}`);
+            if (registered && flow?.type === 'flow') {
+                emitManifest(flowId, flowToJourney(graph, flowId, { seed: registered.seed }));
+            }
             const spec = registeredId ? undefined : preview ?? compileFlow(flowId, flags);
             if (spec && !preview) {
                 const file = resolve(ROOT, 'ui/test/optimize', `${spec.id}.journey.ts`);

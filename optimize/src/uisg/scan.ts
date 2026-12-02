@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { ROOT } from './paths.js';
+import type { SeamRole } from '@notention/core/ui/strategy';
 
 
 // Cache for scanAll with mtime-based invalidation
@@ -54,7 +55,7 @@ export interface ScannedJourney {
 
 export interface ScannedStrategy {
     id: string;
-    seam: string;
+    seam: SeamRole;
     component: string;
     file: string;
 }
@@ -83,6 +84,13 @@ export interface ScannedLoopRun {
     status: string;
     durationMs: number;
     file: string;
+}
+
+const SURFACE_DENY_DIRS = ['ui/src/components/base', 'ui/src/components/ui', 'ui/src/dev'];
+
+function isDeniedSurfacePath(path: string): boolean {
+    const relative = path.replace(ROOT + '/', '');
+    return SURFACE_DENY_DIRS.some(dir => relative === dir || relative.startsWith(dir + '/'));
 }
 
 function walkDir(dir: string, filter: (file: string) => boolean): string[] {
@@ -182,7 +190,7 @@ export function scanSurfaces(): ScannedSurface[] {
                 ? resolve(ROOT, 'ui/src', config.componentPath.replace('../', '') + '.tsx')
                 : resolve(ROOT, config.componentPath + '.tsx');
             
-            if (statSync(filePath, { throwIfNoEntry: false })?.isFile()) {
+            if (statSync(filePath, { throwIfNoEntry: false })?.isFile() && !isDeniedSurfacePath(filePath)) {
                 surfaces.push({
                     id: `surface.${config.componentName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
                     component: config.componentName,
@@ -203,7 +211,7 @@ export function scanSurfaces(): ScannedSurface[] {
         f.endsWith('Display.tsx') || f.endsWith('Spinner.tsx') || f.endsWith('Capture.tsx') ||
         f.endsWith('Toast.tsx') || f.endsWith('Picker.tsx') || f.endsWith('List.tsx') ||
         f.endsWith('Item.tsx') || f.endsWith('Palette.tsx')
-    );
+    ).filter(file => !isDeniedSurfacePath(file));
     
     // Primitive components to exclude (these are not "surfaces" in UISG sense)
     const primitiveComponents = new Set([
@@ -394,7 +402,7 @@ export function scanStrategies(): ScannedStrategy[] {
     for (const config of configs) {
         strategies.push({
             id: config.id,
-            seam: config.seamRole,
+            seam: config.seamRole as SeamRole,
             component: config.componentName,
             file: config.componentPath ? `ui/src/${config.componentPath.replace('../', '')}.tsx` : 'unknown',
         });

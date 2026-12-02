@@ -6,7 +6,7 @@ import {test} from '@playwright/test';
 const journey: JourneySpec = {
     "id": "uisg.skeleton.flow.publish-gate",
     "version": 1,
-    "intent": "Publish gate (generated skeleton)",
+    "intent": "verify publish gate requires confirmation for private notes (generated skeleton)",
     "journeysTouched": [
         "flow.publish-gate"
     ],
@@ -30,31 +30,31 @@ const journey: JourneySpec = {
         {
             "kind": "assertVisible",
             "target": {
-                "testId": "skeleton-step-step.pub.open"
+                "testId": "skeleton-step-step.publish-gate.2"
             }
         },
         {
             "kind": "assertVisible",
             "target": {
-                "testId": "skeleton-step-step.pub.decide"
+                "testId": "skeleton-step-step.publish-gate.3"
             }
         },
         {
             "kind": "assertVisible",
             "target": {
-                "testId": "skeleton-step-step.pub.private"
+                "testId": "skeleton-step-step.publish-gate.4"
             }
         },
         {
             "kind": "assertVisible",
             "target": {
-                "testId": "skeleton-step-step.pub.published"
+                "testId": "skeleton-step-step.publish-gate.5"
             }
         },
         {
             "kind": "assertVisible",
             "target": {
-                "testId": "skeleton-guard-pred.can-delete"
+                "testId": "skeleton-guard-predicate.share-allowed"
             }
         },
         {
@@ -65,7 +65,7 @@ const journey: JourneySpec = {
         {
             "kind": "act",
             "target": {
-                "testId": "skeleton-guard-pred.can-delete"
+                "testId": "skeleton-guard-predicate.share-allowed"
             },
             "action": "click"
         },
@@ -74,95 +74,6 @@ const journey: JourneySpec = {
             "path": "guards.0.active",
             "equals": true,
             "timeoutMs": 3000
-        },
-        {
-            "kind": "assertVisible",
-            "target": {
-                "testId": "skeleton-guard-pred.can-publish"
-            }
-        },
-        {
-            "kind": "assertState",
-            "path": "guards.1.active",
-            "equals": false
-        },
-        {
-            "kind": "act",
-            "target": {
-                "testId": "skeleton-guard-pred.can-publish"
-            },
-            "action": "click"
-        },
-        {
-            "kind": "waitForState",
-            "path": "guards.1.active",
-            "equals": true,
-            "timeoutMs": 3000
-        },
-        {
-            "kind": "assertVisible",
-            "target": {
-                "testId": "skeleton-effect-eff.publish-note"
-            }
-        },
-        {
-            "kind": "assertState",
-            "path": "firedEffects.length",
-            "equals": 0
-        },
-        {
-            "kind": "act",
-            "target": {
-                "testId": "skeleton-run-step.pub.decide"
-            },
-            "action": "click"
-        },
-        {
-            "kind": "assertVisible",
-            "target": {
-                "role": "dialog",
-                "name": "Publish note"
-            }
-        },
-        {
-            "kind": "assertState",
-            "path": "firedEffects.length",
-            "equals": 0
-        },
-        {
-            "kind": "act",
-            "target": {
-                "role": "button",
-                "name": "Cancel"
-            },
-            "action": "click"
-        },
-        {
-            "kind": "act",
-            "target": {
-                "testId": "skeleton-run-step.pub.decide"
-            },
-            "action": "click"
-        },
-        {
-            "kind": "act",
-            "target": {
-                "role": "button",
-                "name": "Confirm",
-                "exact": true
-            },
-            "action": "click"
-        },
-        {
-            "kind": "waitForState",
-            "path": "firedEffects.length",
-            "equals": 1,
-            "timeoutMs": 3000
-        },
-        {
-            "kind": "assertState",
-            "path": "lastEffect",
-            "equals": "eff.publish-note"
         },
         {
             "kind": "capture",

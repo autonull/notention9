@@ -21,7 +21,7 @@ import { adoptFlow } from './adopt.js';
 import { loadRegressionCatalogue, runSeededRegressions } from './regressions.js';
 import { buildManifest, loadManifest } from './manifest.js';
 import { buildComponentRegistry, validateAgainstRegistry } from './registry.js';
-import { syncGraphWithCode, validateGraphTruth, checkReadmeCounts } from './sync.js';
+import { syncGraphWithCode, journeyStepsToGraph, validateGraphTruth, checkReadmeCounts } from './sync.js';
 import { isConsequentialEffect } from '../policy.js';
 
 const minimal: UisgGraph = {
@@ -584,8 +584,9 @@ describe('canonicalization fidelity', () => {
         const canon = canonicalize(raw);
 
         expect(canon.nodes.map(node => node.id)).toEqual([...raw.nodes.map(node => node.id)].sort());
-        expect(canon.edges.map(edge => `${edge.from}|${edge.type}|${edge.to}|${edge.when ?? ''}`))
-            .toEqual(raw.edges.map(edge => `${edge.from}|${edge.type}|${edge.to}|${edge.when ?? ''}`).sort());
+        const edgeKey = (edge: UisgGraph['edges'][number]) =>
+            `${edge.from}|${edge.type}|${edge.to}|${edge.when ?? ''}`;
+        expect(canon.edges.map(edgeKey).sort()).toEqual(raw.edges.map(edgeKey).sort());
 
         for (const node of raw.nodes) {
             const migrated = canon.nodes.find(candidate => candidate.id === node.id)!;
@@ -607,11 +608,11 @@ describe('manifest determinism', () => {
     });
 
     it('keeps the recorded manifest in sync with its flow', () => {
-        const file = fileURLToPath(new URL('./__fixtures__/legacy-graph.json', import.meta.url));
-        const { graph } = validateGraph(JSON.parse(readFileSync(file, 'utf8')));
+        const file = fileURLToPath(new URL('../../../doc/uisg/graph.json', import.meta.url));
+        const graph = validateGraph(JSON.parse(readFileSync(file, 'utf8'))).graph!;
         const manifest = loadManifest('flow.golden-path');
         expect(manifest).not.toBeNull();
-        const spec = flowToJourney(graph!, 'flow.golden-path', { seed: getJourney('golden-path')!.seed });
+        const spec = flowToJourney(graph, 'flow.golden-path', { seed: getJourney('golden-path')!.seed });
         expect(manifest!.spec).toEqual(spec);
         expect(manifest!.contentHash).toBe(buildManifest('flow.golden-path', spec).contentHash);
     });
@@ -631,6 +632,28 @@ describe('graph truth', () => {
         expect(checkReadmeCounts(realGraph())).toEqual([]);
     });
 
+    it('converts registered demo steps instead of a synthetic seed', () => {
+        const spec = getJourney('golden-path')!;
+        const converted = journeyStepsToGraph(spec);
+        expect(converted.status).toBe('implemented');
+        expect(converted.steps[0].id).toBe('step.golden-path.1');
+        expect(converted.steps.some(({ id }) => id.endsWith('.0'))).toBe(false);
+        expect(converted.steps.at(-1)).toMatchObject({
+            kind: 'result', statePath: 'note.status', stateEquals: 'matched',
+        });
+        const graph = realGraph();
+        expect(graph.edges).toContainEqual({
+            from: 'step.golden-path.17', type: 'effects', to: 'effect.send-response',
+        });
+    });
+
+    it('leaves harness steps out of the graph', () => {
+        const spec = getJourney('publish-gate')!;
+        expect(journeyStepsToGraph(spec).steps.map(({ id }) => id)).toEqual([
+            'step.publish-gate.2', 'step.publish-gate.3', 'step.publish-gate.4', 'step.publish-gate.5',
+        ]);
+    });
+
     it('applies proposals without adding a second graph source', () => {
         const graph = realGraph();
         const result = syncGraphWithCode(graph, true);
@@ -638,6 +661,20 @@ describe('graph truth', () => {
         expect(result.stats.graphSeams).toBe(result.stats.scanSeams);
         expect(result.stats.graphStrategies).toBe(result.stats.scanStrategies);
         expect(result.proposals.filter(p => p.type !== 'add-navigation')).toEqual([]);
+    });
+
+    it('removes an implemented surface that the pruned scan no longer contains', () => {
+        const graph = realGraph();
+        graph.nodes.push({
+            id: 'surface.base-editor', type: 'surface', name: 'BaseEditor',
+            status: 'implemented', component: 'BaseEditor',
+        });
+        const dry = syncGraphWithCode(graph, false);
+        expect(dry.proposals).toContainEqual(expect.objectContaining({
+            type: 'remove-stale', graphNodeId: 'surface.base-editor',
+        }));
+        syncGraphWithCode(graph, true);
+        expect(graph.nodes.some(({ id }) => id === 'surface.base-editor')).toBe(false);
     });
 });
 
