@@ -105,9 +105,20 @@ export function MatchItem({
             </div>
 
             <div className="min-w-0">
-                <p className="line-clamp-2 text-[12px] font-medium leading-4 text-[var(--app-text-secondary)]">
-                    {note.title || note.content}
-                </p>
+                {onClick ? (
+                    <button
+                        type="button"
+                        onClick={(event) => { event.stopPropagation(); onClick(); }}
+                        className="line-clamp-2 text-left text-[12px] font-medium leading-4 text-[var(--app-text-secondary)] hover:text-[var(--app-text)]"
+                        data-testid="match-open"
+                    >
+                        {note.title || note.content}
+                    </button>
+                ) : (
+                    <p className="line-clamp-2 text-[12px] font-medium leading-4 text-[var(--app-text-secondary)]">
+                        {note.title || note.content}
+                    </p>
+                )}
                 {result.summary && (
                     <p className="mt-1 text-[11px] leading-4 text-[var(--app-muted)]" data-testid="match-summary">
                         {result.summary}
@@ -174,6 +185,7 @@ export function MatchItem({
                     className="text-[var(--app-faint)] hover:text-[var(--app-text)]"
                     data-testid="match-explanation-toggle"
                     aria-expanded={explanationsOpen}
+                    aria-controls={`match-explanation-${note.id}`}
                 >
                     {explanationsOpen ? 'Hide details' : 'Why this match?'}
                 </Button>
@@ -226,7 +238,11 @@ export function MatchItem({
             </div>
 
             {explanationsOpen && (
-                <div className="animate-slide-in-down space-y-3 border-t border-[var(--app-line)] pt-3" data-testid="match-explanation-details">
+                <div
+                    id={`match-explanation-${note.id}`}
+                    className="animate-slide-in-down space-y-3 border-t border-[var(--app-line)] pt-3"
+                    data-testid="match-explanation-details"
+                >
                     <div className="space-y-2">
                         {result.matches.map((m, i) => (
                             <MatchDetail key={`detail-${i}`} match={m} index={i} />

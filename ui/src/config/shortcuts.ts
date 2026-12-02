@@ -26,10 +26,8 @@ export const SHORTCUT_GROUPS: ShortcutGroup[] = [
     {
         category: 'View Switching',
         shortcuts: [
-            viewShortcuts('Inbox', '1'),
-            viewShortcuts('Notes', '2'),
-            viewShortcuts('Connections', '3'),
-            viewShortcuts('Settings', ','),
+            viewShortcuts('Notes', '1'),
+            viewShortcuts('Settings', '2'),
         ],
     },
     {
@@ -37,7 +35,7 @@ export const SHORTCUT_GROUPS: ShortcutGroup[] = [
         shortcuts: [
             {label: 'New Note', keys: [MOD, 'N'], description: 'Create a new note', global: true},
             {label: 'Save Note', keys: [MOD, 'S'], description: 'Save the current note', global: true},
-            {label: 'Save Note', keys: [MOD, 'Enter'], description: 'Save the current note', global: true},
+            {label: 'Publish Note', keys: [MOD, 'Enter'], description: 'Publish the current note', global: true},
             {label: 'Paste to Capture', keys: [MOD, 'V'], description: 'Open quick capture with clipboard content', global: true},
             {label: 'Undo', keys: [MOD, 'Z'], description: 'Undo last change', global: true},
             {label: 'Redo', keys: [MOD, 'Shift', 'Z'], description: 'Redo last undone change', global: true},
@@ -71,7 +69,7 @@ export const COMMAND_PALETTE_SHORTCUTS: ShortcutGroup[] = [
             {label: 'Command Palette', keys: [MOD, 'K']},
             {label: 'Search Notes', keys: [MOD, '/']},
             {label: 'Toggle Sidebar', keys: [MOD, '\\']},
-            {label: 'Switch View', keys: ['Alt', '1–3']},
+            {label: 'Switch View', keys: ['Alt', '1–2']},
         ],
     },
     {
@@ -79,7 +77,7 @@ export const COMMAND_PALETTE_SHORTCUTS: ShortcutGroup[] = [
         shortcuts: [
             {label: 'New Note', keys: [MOD, 'N']},
             {label: 'Save Note', keys: [MOD, 'S']},
-            {label: 'Save Note', keys: [MOD, 'Enter']},
+            {label: 'Publish Note', keys: [MOD, 'Enter']},
             {label: 'Paste to Capture', keys: [MOD, 'V']},
             {label: 'Undo', keys: [MOD, 'Z']},
             {label: 'Redo', keys: [MOD, 'Shift', 'Z']},

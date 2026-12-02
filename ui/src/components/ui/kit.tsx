@@ -98,20 +98,46 @@ interface TabsProps<T extends string> {
 }
 
 export function Tabs<T extends string>({options, value, onChange, label, size = 'md', disabled, className}: TabsProps<T>) {
+    const refs = React.useRef<Array<HTMLButtonElement | null>>([]);
+    const enabled = options.filter(option => !disabled?.(option.id));
+    const selected = options.find(option => option.id === value && !disabled?.(option.id)) ?? enabled[0];
+
+    const focusTab = (target: TabOption<T> | undefined) => {
+        if (!target) return;
+        onChange(target.id);
+        refs.current[options.indexOf(target)]?.focus();
+    };
+
+    const handleKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, option: TabOption<T>) => {
+        const index = enabled.findIndex(candidate => candidate.id === option.id);
+        const next = {
+            ArrowRight: () => enabled[(index + 1) % enabled.length],
+            ArrowLeft: () => enabled[(index - 1 + enabled.length) % enabled.length],
+            Home: () => enabled[0],
+            End: () => enabled.at(-1),
+        }[event.key];
+        if (!next) return;
+        event.preventDefault();
+        focusTab(next());
+    };
+
     return (
         <div
             className={cn('flex min-w-0 items-center overflow-x-auto', size === 'sm' ? 'gap-1' : 'gap-4', className)}
             role="tablist"
             aria-label={label}
         >
-            {options.map(option => (
+            {options.map((option, index) => (
                 <button
                     key={option.id}
+                    ref={element => { refs.current[index] = element; }}
                     type="button"
                     role="tab"
                     aria-selected={value === option.id}
+                    tabIndex={selected?.id === option.id ? 0 : -1}
                     disabled={disabled?.(option.id)}
                     onClick={() => onChange(option.id)}
+                    onKeyDown={event => handleKeyDown(event, option)}
                     className={cn(
                         'relative -mb-px flex h-9 shrink-0 items-center gap-1.5 border-b-2 px-0.5 font-medium transition-colors disabled:opacity-30',
                         size === 'sm' ? 'text-[12px]' : 'text-[13px]',

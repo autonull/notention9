@@ -232,6 +232,34 @@ test('generated match card keeps parity with the hand-built card', async ({page}
     expect(results.violations.filter(v => v.impact === 'critical' || v.impact === 'serious')).toEqual([]);
 });
 
+test('Ctrl+Enter publishes while Ctrl+S stays a save', async ({page}) => {
+    await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/notes/demo-request-react'});
+
+    await expect(page.locator('#note-title-input')).toHaveValue('Looking for a React developer');
+    await page.keyboard.press('Control+s');
+    await expect(page.getByRole('dialog', {name: 'Review this share'})).toHaveCount(0);
+
+    await page.keyboard.press('Control+Enter');
+    const review = page.getByRole('dialog', {name: 'Review this share'});
+    await expect(review).toBeVisible();
+    await review.getByRole('button', {name: 'Cancel'}).click();
+    await expect(review).toHaveCount(0);
+});
+
+test('a note with no next step offers the action instead of telling', async ({page}) => {
+    await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/notes/demo-journal-week'});
+
+    const rail = page.getByRole('complementary', {name: 'Note context'});
+    if (!(await rail.isVisible())) await page.getByRole('button', {name: /Context/}).click();
+    await expect(rail).toBeVisible();
+
+    const addDetail = rail.getByRole('button', {name: 'Add detail'});
+    await expect(addDetail).toBeVisible();
+    await addDetail.click();
+
+    await expect(page.getByRole('dialog', {name: 'Add detail'})).toBeVisible();
+});
+
 test('reply to a note from the context rail', async ({page}) => {
     await seed(page, {notes: demoNotes(), settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: ['ws://localhost:7000']}}), hash: '#/notes/demo-request-react?tab=replies'});
 

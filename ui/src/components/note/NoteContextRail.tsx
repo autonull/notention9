@@ -39,6 +39,7 @@ interface NoteContextRailProps {
     onNavigateToNote: (noteId: string) => void;
     onRespond: (match: ScoredMatch) => void;
     onCorrectMatch?: (key: string) => void;
+    onAddDetail?: () => void;
     className?: string;
 }
 
@@ -50,6 +51,7 @@ export function NoteContextRail({
     onNavigateToNote,
     onRespond,
     onCorrectMatch,
+    onAddDetail,
     className,
 }: NoteContextRailProps) {
     const {noteTab, setNoteTab} = useView();
@@ -152,9 +154,14 @@ export function NoteContextRail({
                     <div className="space-y-3">
                         <NextStepStrip note={note} model={model} onOpenDrawer={onOpenDrawer}/>
                         {!model.topNextStep && !model.nextSteps.some(step => step.state === 'stale') && (
-                            <p className="px-1 py-2 text-[12px] leading-5 text-[var(--app-muted)]">
-                                No next step yet. Add a detail.
-                            </p>
+                            <div className="space-y-2 px-1 py-2">
+                                <p className="text-[12px] leading-5 text-[var(--app-muted)]">No next step yet.</p>
+                                {onAddDetail && (
+                                    <Button size="xs" variant="secondary" onClick={onAddDetail}>
+                                        Add detail
+                                    </Button>
+                                )}
+                            </div>
                         )}
                     </div>
                 )}

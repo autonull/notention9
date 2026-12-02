@@ -126,8 +126,8 @@ export function useKeyboardShortcuts({
 				onNewNote();
 			}
 
-			// Save Note: Ctrl+S or Cmd+S (also Ctrl+Enter / Cmd+Enter)
-			if (isMeta && (e.key.toLowerCase() === 's' || e.key === 'Enter')) {
+			// Save Note: Ctrl+S or Cmd+S. Cmd+Enter publishes in the editor.
+			if (isMeta && e.key.toLowerCase() === 's') {
 				e.preventDefault();
 				onSave?.();
 			}

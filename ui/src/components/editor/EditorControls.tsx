@@ -102,6 +102,8 @@ export function EditorControls({
                 variant={isPublished ? 'secondary' : 'primary'}
                 size="sm"
                 className="shrink-0"
+                aria-keyshortcuts="Meta+Enter Control+Enter"
+                title={`${actionLabel} (Ctrl/Cmd+Enter)`}
             >
                 {isPublishing ? 'Publishing…' : isPublished ? 'Published' : actionLabel}
             </Button>

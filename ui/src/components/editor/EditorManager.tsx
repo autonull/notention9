@@ -322,6 +322,7 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
                             onNavigateToNote={setSelectedNoteId}
                             onRespond={respondToMatch}
                             onCorrectMatch={(key) => handleOpenPropertyEditor(key, 'is', '')}
+                            onAddDetail={() => editorRef.current?.openPropertyModal()}
                             className="min-h-0 flex-1"
                         />
                     </div>
