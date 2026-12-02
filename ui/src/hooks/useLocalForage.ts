@@ -1,6 +1,7 @@
 import type {Dispatch, SetStateAction} from 'react';
 import {useCallback, useEffect, useRef, useState} from 'react';
-import localforage from 'localforage';
+import type {KeyValueDriver} from '@notention/core';
+import {getStorageDriver} from '../services/workspaceStorage';
 import {createScopedLogger} from './logging.js';
 
 const log = createScopedLogger('useLocalForage');
@@ -8,7 +9,7 @@ const log = createScopedLogger('useLocalForage');
 export function useLocalForage<T>(
     key: string,
     initialValue: T,
-    driver?: LocalForage // Optional custom driver/instance
+    driver?: KeyValueDriver // Optional custom driver/instance
 ): [T, Dispatch<SetStateAction<T>>, boolean] {
     const [storedValue, setStoredValue] = useState<T>(initialValue);
     const [loading, setLoading] = useState(true);
@@ -25,7 +26,7 @@ export function useLocalForage<T>(
         let isMounted = true;
         setLoading(true);
 
-        const storage = driver || localforage;
+        const storage = driver || getStorageDriver();
 
         storage
             .getItem<T>(key)
@@ -70,7 +71,7 @@ export function useLocalForage<T>(
                 const valueToStore =
                     value instanceof Function ? value(prevStoredValue) : value;
 
-                const storage = driver || localforage;
+                const storage = driver || getStorageDriver();
                 storage.setItem(key, valueToStore).catch((err) => {
                     log.error(`Error writing to localForage key "${key}"`, err);
                     if (typeof window !== 'undefined') {

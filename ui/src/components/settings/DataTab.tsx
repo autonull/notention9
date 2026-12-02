@@ -7,6 +7,7 @@ import {Button} from '../ui/Button';
 import {ConfirmationModal} from '../ui/Primitives';
 import {ImportExportSection} from './ImportExportSection';
 import {AutoBackupSection} from './AutoBackupSection';
+import {WorkspaceEncryptionSection} from './WorkspaceEncryptionSection';
 import {CapabilitiesPanel} from './CapabilitiesPanel';
 import {useDemoWorkspace} from '../../hooks/useDemoWorkspace';
 import {SparklesIcon} from '../ui/icons';
@@ -153,6 +154,8 @@ export function DataTab() {
             />
 
             <AutoBackupSection onBackupDue={() => {}}/>
+
+            <WorkspaceEncryptionSection/>
 
             {quotaInfo && quotaInfo.percentUsed >= 80 && (
                 <div className="border-t border-[var(--app-line)] pt-6">

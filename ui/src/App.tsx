@@ -12,6 +12,7 @@ import {I18nProvider} from './components/i18n';
 import {AccessibilityProvider} from './hooks/useAccessibility';
 import {useTheme} from './hooks/useTheme';
 import {DegradedModeProvider} from './hooks/useDegradedMode';
+import {WorkspaceLockGate} from './components/WorkspaceLockGate';
 
 function App() {
     useStrategyInit();
@@ -19,16 +20,18 @@ function App() {
     
     return (
         <I18nProvider>
-            <AccessibilityProvider>
-                <DegradedModeProvider>
-                    <ErrorHandlingProvider>
-                        <ErrorBoundary>
-                            <AppContent/>
-                        </ErrorBoundary>
-                        <ErrorDisplay/>
-                    </ErrorHandlingProvider>
-                </DegradedModeProvider>
-            </AccessibilityProvider>
+            <WorkspaceLockGate>
+                <AccessibilityProvider>
+                    <DegradedModeProvider>
+                        <ErrorHandlingProvider>
+                            <ErrorBoundary>
+                                <AppContent/>
+                            </ErrorBoundary>
+                            <ErrorDisplay/>
+                        </ErrorHandlingProvider>
+                    </DegradedModeProvider>
+                </AccessibilityProvider>
+            </WorkspaceLockGate>
         </I18nProvider>
     );
 }

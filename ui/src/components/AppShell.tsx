@@ -1,12 +1,12 @@
 import React, {useEffect, Suspense} from 'react';
-import localforage from 'localforage';
+import {STORAGE_KEYS} from '../config/storageKeys';
+import {getStorageDriver} from '../services/workspaceStorage';
 import {decryptBackup, isEncryptedBackup, readExportEnvelope, type EncryptedBackup, type ExportEnvelope} from '@notention/core';
 
 import {Header} from './layout/Header';
 import {CommandPalette} from './command/CommandPalette';
 import {MainView} from './MainView';
 import {SelectorRegistryProvider} from './properties/SelectorRegistry';
-import {STORAGE_KEYS} from '../config/storageKeys';
 
 import {useNotes} from '../hooks/useNotes';
 import {useView} from '../hooks/useViewContext';
@@ -150,15 +150,16 @@ export function AppShell() {
                     envelope = readExportEnvelope(backup);
                 }
 
-                await localforage.setItem(STORAGE_KEYS.notes, envelope.notes);
-                await localforage.setItem(STORAGE_KEYS.settings, envelope.settings);
+                const storage = getStorageDriver();
+                await storage.setItem(STORAGE_KEYS.notes, envelope.notes);
+                await storage.setItem(STORAGE_KEYS.settings, envelope.settings);
 
                 await Promise.all([
-                    localforage.removeItem(STORAGE_KEYS.envelope),
-                    localforage.removeItem(STORAGE_KEYS.schemaVersion),
-                    localforage.removeItem(STORAGE_KEYS.sortOrder),
-                    localforage.removeItem(STORAGE_KEYS.sidebarViewMode),
-                    localforage.removeItem(STORAGE_KEYS.suggestions),
+                    storage.removeItem(STORAGE_KEYS.envelope),
+                    storage.removeItem(STORAGE_KEYS.schemaVersion),
+                    storage.removeItem(STORAGE_KEYS.sortOrder),
+                    storage.removeItem(STORAGE_KEYS.sidebarViewMode),
+                    storage.removeItem(STORAGE_KEYS.suggestions),
                 ]);
 
                 addToast('Backup restored successfully. Reloading...', 'success');

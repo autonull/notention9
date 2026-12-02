@@ -1,6 +1,6 @@
 import {useCallback, useEffect, useMemo, useRef} from 'react';
 import {useLocalForage} from '../useLocalForage';
-import type {GeoCoords, Note, SortOrder, OntologyNode} from '@notention/core';
+import type {GeoCoords, KeyValueDriver, Note, SortOrder, OntologyNode} from '@notention/core';
 import {
     createNote,
     normalizeNoteProperties,
@@ -35,7 +35,7 @@ export interface UseNotesDataResult {
     ) => Note[];
 }
 
-export function useNotesData(driver?: LocalForage): UseNotesDataResult {
+export function useNotesData(driver?: KeyValueDriver): UseNotesDataResult {
     const { settings } = useSettings();
     const [notes, setNotes, loading] = useLocalForage<Note[]>(
         STORAGE_KEYS.notes,

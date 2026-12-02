@@ -160,14 +160,14 @@ class AgentService extends RobustWebSocket {
     }
 
     private async resolveUrl(url?: string): Promise<string | null> {
-        if (url) return url;
+        if (url) return this.withToken(url);
 
         // Try to discover from config
         try {
             const res = await fetch('/agent-config.json');
             if (res.ok) {
                 const config = await res.json();
-                if (config.wsUrl) return config.wsUrl;
+                if (config.wsUrl) return this.withToken(config.wsUrl);
             }
         } catch (e) {
             this.logger.warn('Failed to fetch agent config', e);
@@ -175,10 +175,23 @@ class AgentService extends RobustWebSocket {
 
         // Fallback to global variable
         if (typeof window !== 'undefined' && window.AGENT_WS_URL) {
-            return window.AGENT_WS_URL;
+            return this.withToken(window.AGENT_WS_URL);
         }
 
         return null;
+    }
+
+    private withToken(url: string): string {
+        const token = import.meta.env?.VITE_AGENT_TOKEN
+            ?? (typeof localStorage !== 'undefined' ? localStorage.getItem('agent_token') : null);
+        if (!token) return url;
+        try {
+            const parsed = new URL(url);
+            if (!parsed.searchParams.has('token')) parsed.searchParams.set('token', token);
+            return parsed.toString();
+        } catch {
+            return url;
+        }
     }
 
     /**

@@ -4,7 +4,7 @@ import {Button} from '../ui/Button';
 import {ConfirmationModal} from '../ui/Primitives';
 import {SectionHeader} from '../ui/kit';
 import {useToast} from '../../hooks/useToast';
-import localforage from 'localforage';
+import {getStorageDriver} from '../../services/workspaceStorage';
 import type {AppSettings, ExportEnvelope, ExportNote, Note} from '@notention/core';
 import {
     buildExportEnvelope,
@@ -154,7 +154,7 @@ export function ImportExportSection({
 
                 if (data?.id && data?.content) {
                     const note = readSingleNote(data);
-                    const currentNotes = await localforage.getItem<Note[]>(STORAGE_KEYS.notes) || [];
+                    const currentNotes = await getStorageDriver().getItem<Note[]>(STORAGE_KEYS.notes) || [];
                     const exists = currentNotes.some(n => n.id === note.id);
 
                     if (exists) {
@@ -165,7 +165,7 @@ export function ImportExportSection({
                         });
                     } else {
                         currentNotes.push(note as Note);
-                        await localforage.setItem(STORAGE_KEYS.notes, currentNotes);
+                        await getStorageDriver().setItem(STORAGE_KEYS.notes, currentNotes);
                         addToast(`Imported note: ${note.title ?? 'Untitled'}`, 'success');
                         onImportNote?.(note.id);
                         setTimeout(() => window.location.reload(), 1000);
@@ -191,21 +191,21 @@ export function ImportExportSection({
         try {
             if (pendingImport.type === 'full') {
                 const envelope = readExportEnvelope(pendingImport.data);
-                await localforage.setItem(STORAGE_KEYS.notes, envelope.notes);
-                await localforage.setItem(STORAGE_KEYS.settings, envelope.settings);
+                await getStorageDriver().setItem(STORAGE_KEYS.notes, envelope.notes);
+                await getStorageDriver().setItem(STORAGE_KEYS.settings, envelope.settings);
                 addToast('Import successful. Reloading...', 'success');
                 onImportSuccess?.(envelope.notes.length);
                 setTimeout(() => window.location.reload(), 1500);
             } else if (pendingImport.type === 'encrypted') {
                 const envelope = pendingImport.data as ExportEnvelope;
-                await localforage.setItem(STORAGE_KEYS.notes, envelope.notes);
-                await localforage.setItem(STORAGE_KEYS.settings, envelope.settings);
+                await getStorageDriver().setItem(STORAGE_KEYS.notes, envelope.notes);
+                await getStorageDriver().setItem(STORAGE_KEYS.settings, envelope.settings);
                 addToast('Encrypted backup restored. Reloading...', 'success');
                 onImportSuccess?.(envelope.notes.length);
                 setTimeout(() => window.location.reload(), 1500);
             } else {
                 const note = readSingleNote(pendingImport.data) as Note;
-                const currentNotes = await localforage.getItem<Note[]>(STORAGE_KEYS.notes) || [];
+                const currentNotes = await getStorageDriver().getItem<Note[]>(STORAGE_KEYS.notes) || [];
                 const existingIndex = currentNotes.findIndex(n => n.id === note.id);
 
                 if (existingIndex >= 0) {
@@ -214,7 +214,7 @@ export function ImportExportSection({
                     currentNotes.push(note);
                 }
 
-                await localforage.setItem(STORAGE_KEYS.notes, currentNotes);
+                await getStorageDriver().setItem(STORAGE_KEYS.notes, currentNotes);
                 addToast(`Imported note: ${note.title ?? 'Untitled'}`, 'success');
                 onImportSuccess?.(1);
                 setTimeout(() => window.location.reload(), 1000);

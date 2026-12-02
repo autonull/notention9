@@ -1,25 +1,30 @@
 import localforage from 'localforage';
 import type { SuggestionState, SuggestionStateStore } from '@notention/core';
+import { withWorkspaceEncryption } from './workspaceStorage';
 
 const STORE_NAME = 'notention:next-steps:v1';
 const MAX_NOTES = 30;
 const MAX_SUGGESTIONS_PER_NOTE = 50;
 const TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
 
-const store = localforage.createInstance({
+const baseStore = localforage.createInstance({
   name: STORE_NAME,
   storeName: 'nextSteps',
   driver: [localforage.INDEXEDDB, localforage.LOCALSTORAGE]
 });
 
+function getStore() {
+  return withWorkspaceEncryption(baseStore);
+}
+
 async function pruneIfNeeded(): Promise<void> {
-  const keys = await store.keys();
+  const keys = await getStore().keys();
   if (keys.length <= MAX_NOTES) return;
 
   // Get all entries with their timestamps
   const entries: Array<{ key: string; updatedAt: number }> = [];
   for (const key of keys) {
-    const value = await store.getItem<SuggestionState>(key);
+    const value = await getStore().getItem<SuggestionState>(key);
     if (value?.updatedAt) {
       entries.push({ key, updatedAt: value.updatedAt });
     }
@@ -31,7 +36,7 @@ async function pruneIfNeeded(): Promise<void> {
   // Remove oldest entries
   const toRemove = entries.slice(0, entries.length - MAX_NOTES);
   for (const entry of toRemove) {
-    await store.removeItem(entry.key);
+    await getStore().removeItem(entry.key);
   }
 }
 
@@ -42,12 +47,12 @@ function makeKey(noteId: string): string {
 export class BrowserSuggestionStateStore implements SuggestionStateStore {
   async load(noteId: string): Promise<SuggestionState | null> {
     try {
-      const state = await store.getItem<SuggestionState>(makeKey(noteId));
+      const state = await getStore().getItem<SuggestionState>(makeKey(noteId));
       if (!state) return null;
 
       // Check TTL
       if (Date.now() - state.updatedAt > TTL_MS) {
-        await store.removeItem(makeKey(noteId));
+        await getStore().removeItem(makeKey(noteId));
         return null;
       }
 
@@ -79,7 +84,7 @@ export class BrowserSuggestionStateStore implements SuggestionStateStore {
         updatedAt: Date.now()
       };
 
-      await store.setItem(makeKey(state.noteId), cappedState);
+      await getStore().setItem(makeKey(state.noteId), cappedState);
       await pruneIfNeeded();
     } catch (error) {
       console.warn('Failed to save suggestion state:', error);
@@ -88,7 +93,7 @@ export class BrowserSuggestionStateStore implements SuggestionStateStore {
 
   async remove(noteId: string): Promise<void> {
     try {
-      await store.removeItem(makeKey(noteId));
+      await getStore().removeItem(makeKey(noteId));
     } catch (error) {
       console.warn('Failed to remove suggestion state:', error);
     }
