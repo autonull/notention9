@@ -1405,7 +1405,10 @@ const { hasVariant } = await import('./resolve.js');
             const journeyIds = new Set(getAllJourneys().map(({ id }) => id));
             const findings = analyzeGraph(graph, { journeyIds });
             const sync = syncGraphWithCode(graph);
-            const regressions = runSeededRegressions(graph, loadRegressionCatalogue(), journeyIds);
+            // Run seeded regressions against the legacy graph fixture (same as test)
+            const legacyGraphFile = resolve(ROOT, 'optimize/src/uisg/__fixtures__/legacy-graph.json');
+            const legacyGraph = validateGraph(JSON.parse(readFileSync(legacyGraphFile, 'utf8'))).graph!;
+            const regressions = runSeededRegressions(legacyGraph, loadRegressionCatalogue(), journeyIds);
             const roundtrip = roundTripTest(graph);
             const staleSkeleton = skeletonOutputs(buildSkeleton(graph)).filter(({ path, content }) => {
                 const file = resolve(ROOT, path);
