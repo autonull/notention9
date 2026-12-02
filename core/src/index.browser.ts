@@ -636,6 +636,17 @@ export {findLocalMatchesEnhanced, rankMatches, deduplicateMatches} from './match
 
 
 
+export {
+    CommitmentLifecycle,
+    createCommitmentNote,
+    getCommitmentLifecycle,
+    resetCommitmentLifecycle,
+    type CommitmentEvent,
+    type CommitmentLifecycleConfig,
+    type CommitmentState,
+    type CommitmentTransition,
+} from './eval/commitmentLifecycle.js';
+
 export {IndeedSkill} from './skills/IndeedSkill.js';
 export {CraigslistSkill} from './skills/CraigslistSkill.js';
 export {GitHubSkill} from './skills/GitHubSkill.js';

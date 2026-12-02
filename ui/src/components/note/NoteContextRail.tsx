@@ -1,6 +1,12 @@
 import React, {useCallback, useMemo, useState} from 'react';
 import type {Note, ScoredMatch} from '@notention/core';
-import {getTextFromHtml} from '@notention/core';
+import {
+    getCommitmentLifecycle,
+    getTextFromHtml,
+    logMatchAccepted,
+    logMatchRejected,
+    logMatchWithdrawn,
+} from '@notention/core';
 import {useView} from '../../hooks/useViewContext';
 import {useNotes} from '../../hooks/useNotes';
 import {useMatches} from '../../hooks/useMatches';
@@ -14,8 +20,11 @@ import {NextStepStrip} from '../next-steps';
 import {MatchItem} from '../match/MatchItem';
 import {ChatPanel} from '../chat/ChatPanel';
 import {NOTE_RAIL_TABS} from '../../config/uiSurfaces';
-import {receiptTimelineFor} from '../../services/matchReceipts';
+import {appendReceipt, projectReceiptChain, receiptChainFor, receiptTimelineFor} from '../../services/matchReceipts';
+import {FOLLOW_THROUGH, responseNoteFor, type FollowThroughAction} from '../../services/matchFollowThrough';
 import {useFrictionRecorder} from '../../hooks/useFrictionRecorder';
+import {useToast} from '../../hooks/useToast';
+import {useSettings} from '../../hooks/useSettingsContext';
 
 interface NoteContextRailProps {
     note: Note;
@@ -41,7 +50,9 @@ export function NoteContextRail({
     className,
 }: NoteContextRailProps) {
     const {noteTab, setNoteTab} = useView();
-    const {notes, addNote} = useNotes();
+    const {notes, addNote, updateNote} = useNotes();
+    const {addToast} = useToast();
+    const {settings} = useSettings();
     const matches = useMatches(note);
     const [reply, setReply] = useState('');
     const timeline = useMemo(() => receiptTimelineFor(note.id), [note.id, notes]);
@@ -75,6 +86,37 @@ export function NoteContextRail({
         });
         setReply('');
     }, [reply, note, addNote]);
+
+    const followThrough = useCallback((match: ScoredMatch, action: FollowThroughAction) => {
+        const privkey = settings.nostr?.privkey;
+        if (!privkey) {
+            addToast('Add a Nostr key to record this decision.', 'info');
+            return;
+        }
+
+        const plan = FOLLOW_THROUGH[action];
+        try {
+            const {chain} = appendReceipt(plan.receipt, note.id, match.note.id, privkey, {score: match.result?.score ?? 0});
+            const lifecycle = getCommitmentLifecycle({requireDeadline: false});
+            const updated = lifecycle.transition(note, plan.status, plan.trigger);
+            updateNote(updated);
+
+            const responseNoteId = responseNoteFor(notes, note.id, match.note.id)?.id ?? '';
+            if (action === 'accept') {
+                logMatchAccepted(note.id, match.note.id, responseNoteId, match.result?.score ?? 0);
+            } else if (action === 'decline') {
+                logMatchRejected(note.id, match.note.id);
+            } else if (action === 'withdraw') {
+                logMatchWithdrawn(responseNoteId, note.id, match.note.id);
+            }
+
+            const eventId = chain.receipts.at(-1)?.id;
+            addToast(`${plan.done} Receipt ${eventId?.slice(0, 8) ?? 'recorded locally'}.`, 'success', 6000);
+        } catch (error) {
+            addToast(`Could not ${action} the response.`, 'warning');
+            console.warn('[NoteContextRail] Follow-through failed', error);
+        }
+    }, [addToast, note, notes, settings.nostr?.privkey, updateNote]);
 
     return (
         <aside
@@ -135,22 +177,28 @@ export function NoteContextRail({
                                 <SparklesIcon className="mt-0.5 h-3.5 w-3.5 shrink-0"/>
                                 <span>No matches yet.</span>
                             </div>
-                        ) : matches.map(match => (
-                            <MatchItem
-                                key={match.note.id}
-                                match={match}
-                                isLocal
-                                onClick={() => onNavigateToNote(match.note.id)}
-                                onRespond={() => onRespond(match)}
-                                onExplanation={(action) => {
-                                    if (action === 'explained') recordMatchExplained(match.note.id);
-                                }}
-                                onCorrect={(key) => {
-                                    recordMatchCorrection(note.id);
-                                    onCorrectMatch?.(key);
-                                }}
-                            />
-                        ))}
+                        ) : matches.map(match => {
+                            const chain = receiptChainFor(note.id, match.note.id);
+                            return (
+                                <MatchItem
+                                    key={match.note.id}
+                                    match={match}
+                                    isLocal
+                                    receiptState={chain?.currentState}
+                                    receiptEventId={chain?.receipts.at(-1)?.id}
+                                    onClick={() => onNavigateToNote(match.note.id)}
+                                    onRespond={() => onRespond(match)}
+                                    onFollowThrough={(action) => followThrough(match, action)}
+                                    onExplanation={(action) => {
+                                        if (action === 'explained') recordMatchExplained(match.note.id);
+                                    }}
+                                    onCorrect={(key) => {
+                                        recordMatchCorrection(note.id);
+                                        onCorrectMatch?.(key);
+                                    }}
+                                />
+                            );
+                        })}
                     </div>
                 )}
 

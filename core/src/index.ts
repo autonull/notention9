@@ -182,3 +182,14 @@ export {
     isValidEvent,
     verifiedSymbol,
 } from './network/nostr/protocol.js';
+
+export {
+    CommitmentLifecycle,
+    createCommitmentNote,
+    getCommitmentLifecycle,
+    resetCommitmentLifecycle,
+    type CommitmentEvent,
+    type CommitmentLifecycleConfig,
+    type CommitmentState,
+    type CommitmentTransition,
+} from './eval/commitmentLifecycle.js';

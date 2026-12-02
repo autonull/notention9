@@ -1,5 +1,6 @@
 import React from 'react';
-import { ScoredMatch, PropertyMatch, MatchDetails } from '@notention/core';
+import { ScoredMatch, PropertyMatch, MatchDetails, MatchState } from '@notention/core';
+import {FOLLOW_THROUGH, followThroughActions, type FollowThroughAction} from '../../services/matchFollowThrough';
 import {
     SparklesIcon,
     TagIcon,
@@ -25,6 +26,9 @@ interface MatchItemProps {
     onConnect?: () => void;
     onChat?: () => void;
     onRespond?: () => void;
+    onFollowThrough?: (action: FollowThroughAction) => void;
+    receiptState?: MatchState;
+    receiptEventId?: string;
     onView?: () => void;
     onExplanation?: (action: 'explained' | 'dismissed') => void;
     onCorrect?: (key: string) => void;
@@ -52,12 +56,16 @@ export function MatchItem({
     onConnect,
     onChat,
     onRespond,
+    onFollowThrough,
+    receiptState,
+    receiptEventId,
     onView,
     onExplanation,
     onCorrect,
 }: MatchItemProps) {
     const { note, result, direction } = match;
     const score = Math.round(result.score * 100);
+    const followThrough = followThroughActions(receiptState);
     const [explanationsOpen, setExplanationsOpen] = React.useState(false);
 
     const handleExplanationToggle = (open: boolean) => {
@@ -103,6 +111,11 @@ export function MatchItem({
                 {result.summary && (
                     <p className="mt-1 text-[11px] leading-4 text-[var(--app-muted)]" data-testid="match-summary">
                         {result.summary}
+                    </p>
+                )}
+                {receiptEventId && (
+                    <p className="mt-1 text-[10px] leading-4 text-[var(--app-faint)]" data-testid="match-delivery">
+                        Receipt recorded · {receiptEventId.slice(0, 8)}
                     </p>
                 )}
             </div>
@@ -166,7 +179,21 @@ export function MatchItem({
                 </Button>
 
                 <div className="flex gap-1.5">
-                    {isLocal ? (
+                    {followThrough.length > 0 && onFollowThrough ? (
+                        <>
+                            {followThrough.map(action => (
+                                <Button
+                                    key={action}
+                                    size="xs"
+                                    variant={action === 'accept' ? 'primary' : 'secondary'}
+                                    onClick={(e) => { e.stopPropagation(); onFollowThrough(action); }}
+                                    data-testid={`match-${action}-button`}
+                                >
+                                    {FOLLOW_THROUGH[action].label}
+                                </Button>
+                            ))}
+                        </>
+                    ) : isLocal ? (
                         <Button
                             size="xs"
                             variant="secondary"

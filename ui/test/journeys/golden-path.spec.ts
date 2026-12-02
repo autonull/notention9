@@ -42,6 +42,41 @@ test('respond to a match from the note context rail', async ({page}) => {
     await expect(page.getByTestId('note-timeline')).toContainText('withdraw');
 });
 
+test('accept and complete a response', async ({page}) => {
+    await seed(page, {notes: demoNotes(), settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: ['ws://localhost:7000']}}), hash: '#/notes/demo-request-react?tab=matches'});
+
+    const rail = page.getByRole('complementary', {name: 'Note context'});
+    if (!(await rail.isVisible())) await page.getByRole('button', {name: /Context/}).click();
+    await rail.getByRole('button', {name: /Respond/}).first().click();
+    await open(page, '#/notes/demo-request-react?tab=matches');
+
+    await page.getByTestId('match-accept-button').click();
+    await expect(page.getByTestId('note-status')).toContainText('committed');
+    await expect(page.getByTestId('note-timeline')).toContainText('accept');
+    await expect(page.getByTestId('match-delivery')).toBeVisible();
+
+    await page.getByTestId('match-complete-button').click();
+    await expect(page.getByTestId('note-status')).toContainText('done');
+    await expect(page.getByTestId('note-timeline')).toContainText('complete');
+
+    await page.reload();
+    await expect(page.getByTestId('note-status')).toContainText('done');
+    await expect(page.getByTestId('note-timeline')).toContainText('complete');
+});
+
+test('decline a response', async ({page}) => {
+    await seed(page, {notes: demoNotes(), settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: ['ws://localhost:7000']}}), hash: '#/notes/demo-request-react?tab=matches'});
+
+    const rail = page.getByRole('complementary', {name: 'Note context'});
+    if (!(await rail.isVisible())) await page.getByRole('button', {name: /Context/}).click();
+    await rail.getByRole('button', {name: /Respond/}).first().click();
+    await open(page, '#/notes/demo-request-react?tab=matches');
+
+    await page.getByTestId('match-decline-button').click();
+    await expect(page.getByTestId('note-status')).toContainText('cancelled');
+    await expect(page.getByTestId('note-timeline')).toContainText('cancel');
+});
+
 test('view a response from the toast', async ({page}) => {
     await seed(page, {notes: demoNotes(), settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: ['ws://localhost:7000']}}), hash: '#/notes/demo-request-react?tab=matches'});
 

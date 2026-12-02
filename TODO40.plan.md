@@ -57,7 +57,7 @@ full unification refactor.**
 | **DEMO-1** | **Done (local)** | `ui/test/journeys/golden-path.spec.ts` "respond to a match" runs in Playwright: need → match → response → status `matched` and a `respond` timeline entry. |
 | **B2-local** | **Done (local)** | `createResponseNote` + `respond` receipt + `matched` projection; response toast offers View response and Undo. Undo appends `withdraw`, restores the previous status, and keeps the note. Sealed recipient delivery remains B2-remote. |
 | **B3** | **Done** | `core/src/tests/matching/matchSnapshots.test.ts` locks summary and breakdown for exact, fuzzy, range, conflict, and missing results. `MatchItem` shows the summary; the correction badge records `match_correction`. |
-| **B6-local** | **Partial** | Status chip and receipt timeline in `NoteContextRail`; accept/decline/complete/withdraw actions pending. |
+| **B6-local** | **Done (local)** | `NoteContextRail` shows status and receipt timeline; each match offers accept, decline, complete, or withdraw. Actions append one receipt, project through `deriveNoteMatchStates`, transition `commitmentLifecycle`, and log the decision. `golden-path` covers all four actions; accept/complete survive reload. |
 | **B7** | **Done (existing)** | `pnpm loop latency` reads the journal; scripted fixture events exist. |
 | **M0** | **Done** | Baseline recorded; tests green for A1/A2; ADR accepted. |
 | **M1** DEMO-1 local loop | **Done (local)** | Golden-path journey runs need → explained match → response → `matched` status with a receipt timeline. Absorbed into DEMO-1 row above. |
@@ -1447,30 +1447,26 @@ A release is ready for external users only when all of these are true:
 
 ## 14. Remaining work, in order
 
-Done: P0.1–P0.3, A1, A2, A3, A5, B1, B7, B2-local, B3, DEMO-1 (local), M0.
-Partial: B6-local (status chip and timeline only).
+Done: P0.1–P0.3, A1, A2, A3, A5, B1, B7, B2-local, B3, B6-local, DEMO-1 (local), M0.
 
-M2 is still open for the B6 follow-through actions.
+M1 is complete. A9 still gates DEMO-2: add the privacy invariants and leak check
+before the remote demo.
 
 Do these in order.
 
-1. **B6 remainder** Add accept, decline, complete, and withdraw actions to the
-   status chip. Each action is one `createReceipt` transition through
-   `deriveNoteMatchStates` + `commitmentLifecycle`; show the delivery state from
-   `Outbox`/receipt event id. The timeline survives reload.
-2. **B2-remote** Replace the local-only "Respond" draft with a response note, an
+1. **B2-remote** Replace the local-only "Respond" draft with a response note, an
    existing `respond` receipt, and a sealed recipient share. Keep the draft on failure.
-3. **DEMO-2** Use the existing Simulator `gig-economy`/`--generate` path with multiple
+2. **DEMO-2** Use the existing Simulator `gig-economy`/`--generate` path with multiple
    browser contexts and the existing relay. No new remote harness.
-4. **C0–C5** Reuse existing registries and the `item` template; generate the match card
+3. **C0–C5** Reuse existing registries and the `item` template; generate the match card
    with `uisg generate`; run DEMO-3 at parity, 0 axe, unpromoted.
-5. **D1–D5** Extend `uisg check` coverage, make missing surfaces/orphans fail, and
+4. **D1–D5** Extend `uisg check` coverage, make missing surfaces/orphans fail, and
    register `golden-path`; run DEMO-4.
-6. **C7, D6** Enforce one resolver order and document the runtime boundary.
-7. **A4, A6–A8** Add local encryption, agent binding/auth, MCP approval routing, and
-   plugin manifests before external release.
-8. **E1–E4** Run human sessions and require evidence for promotion.
-9. **C8, D7** Delete the duplicate UI and graph sources only after the evidence gate.
+5. **C7, D6** Enforce one resolver order and document the runtime boundary.
+6. **A4, A6–A9** Add local encryption, agent binding/auth, MCP approval routing,
+   plugin manifests, and the A9 privacy invariants before external release.
+7. **E1–E4** Run human sessions and require evidence for promotion.
+8. **C8, D7** Delete the duplicate UI and graph sources only after the evidence gate.
 
 **The order is deliberate:** a working demo first, then trust, then unification. The
 trust gate (A1–A3/A5) and DEMO-1 exist; finish the loop's follow-through before

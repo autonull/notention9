@@ -2,7 +2,7 @@ import {
     buildReceiptChain,
     createMatchId,
     createReceipt,
-    deriveChainState,
+    deriveNoteMatchStates,
     projectMatchState,
     type MatchAction,
     type NoteStatus,
@@ -44,6 +44,12 @@ export interface TimelineEntry {
     timestamp: number;
 }
 
+/** The receipt chain is the durable state; this is the one local projection. */
+export function projectReceiptChain(chain: ReceiptChain): NoteStatus {
+    const state = deriveNoteMatchStates([chain]).get(chain.matchId) ?? chain.currentState;
+    return projectMatchState(state);
+}
+
 export function appendReceipt(
     action: MatchAction,
     requestNoteId: string,
@@ -61,7 +67,7 @@ export function appendReceipt(
     write(store);
 
     const chain = buildReceiptChain(store[matchId]);
-    return {chain, status: projectMatchState(deriveChainState(chain))};
+    return {chain, status: projectReceiptChain(chain)};
 }
 
 export function receiptChainFor(requestNoteId: string, offerNoteId: string): ReceiptChain | null {

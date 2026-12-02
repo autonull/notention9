@@ -1,6 +1,6 @@
 import {beforeEach, describe, expect, it} from 'vitest';
 import {generateSecretKey} from 'nostr-tools';
-import {appendReceipt, clearReceipts, receiptChainFor, receiptTimelineFor} from '../../services/matchReceipts';
+import {appendReceipt, clearReceipts, projectReceiptChain, receiptChainFor, receiptTimelineFor} from '../../services/matchReceipts';
 
 const actorPrivkey = Buffer.from(generateSecretKey()).toString('hex');
 const requestNoteId = 'request-1';
@@ -30,6 +30,17 @@ describe('matchReceipts', () => {
         const {status} = appendReceipt('withdraw', requestNoteId, offerNoteId, actorPrivkey);
 
         expect(status).toBe('withdrawn');
+    });
+
+    it('projects every follow-through action', () => {
+        const matched = appendReceipt('respond', requestNoteId, offerNoteId, actorPrivkey).chain;
+        const accepted = appendReceipt('accept', requestNoteId, offerNoteId, actorPrivkey).chain;
+        const completed = appendReceipt('complete', requestNoteId, offerNoteId, actorPrivkey).chain;
+
+        expect(projectReceiptChain(matched)).toBe('matched');
+        expect(projectReceiptChain(accepted)).toBe('committed');
+        expect(projectReceiptChain(completed)).toBe('done');
+        expect(projectReceiptChain(appendReceipt('cancel', 'request-2', 'offer-2', actorPrivkey).chain)).toBe('cancelled');
     });
 
     it('lists the timeline for the request note, newest first', () => {
