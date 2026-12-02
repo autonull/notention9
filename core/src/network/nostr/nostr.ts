@@ -2,6 +2,7 @@ import { SimplePool, finalizeEvent, Filter } from 'nostr-tools';
 import type { NostrEvent, Note, Property, PrivacyLevel } from '../../types/index.js';
 import { NetworkGate, PrivacyError } from '../networkGate.js';
 import { createShareRequest, type ShareAudience } from '../share.js';
+import { sealShare } from '../shareSeal.js';
 import { getPrivacyTags } from './privacy.js';
 import { hexToBytes } from '../../utils/encoding.js';
 import { Logger } from '../../utils/logging.js';
@@ -30,6 +31,8 @@ export interface PublishOptions {
   purpose?: string;
   /** ISO timestamp after which relays must treat the share as expired. */
   expiresAt?: string;
+  /** @internal Sender key used to seal recipient shares. */
+  senderPrivkey?: string;
 }
 
 interface NIP07Window extends Window {
@@ -181,7 +184,7 @@ export async function publishNoteToNostr(
   }
 
   const activeSigner = signer ?? DefaultSignerFactory.getSigner(privkeyHex);
-  const signedEvent = await prepareAndSignEvent(note, activeSigner, privacyMode, {...options, audience});
+  const signedEvent = await prepareAndSignEvent(note, activeSigner, privacyMode, {...options, audience}, privkeyHex);
 
   await publishEventToRelays(signedEvent, relays);
 
@@ -317,16 +320,31 @@ async function prepareAndSignEvent(
     note: Note,
     signer: NostrSigner,
     privacyMode: PrivacyLevel,
-    options: PublishOptions = {}
+    options: PublishOptions = {},
+    senderPrivkey?: string
 ): Promise<NostrEvent> {
-    const payload = await prepareEventPayload(note, privacyMode, options);
+    const payload = await prepareEventPayload(note, privacyMode, {...options, senderPrivkey});
     return signer.signEvent(payload);
 }
 
 async function prepareEventPayload(note: Note, privacyMode: PrivacyLevel, options: PublishOptions = {}) {
     const audience: ShareAudience = options.audience ?? (privacyMode === 'public' ? 'public' : 'recipient');
     const publicShare = audience === 'public';
-    const propertyTags = await getPrivacyTags(note.properties, publicShare ? 'public' : 'private');
+    const request = createShareRequest(note, {
+        audience,
+        transport: 'nostr',
+        purpose: options.purpose,
+        fields: options.fields,
+        recipient: options.recipient,
+        expiresAt: options.expiresAt,
+    });
+    const disclosure = networkGate.decideShare(note, request).disclosure;
+
+    const propertyTags = publicShare
+        ? await getPrivacyTags(note.properties, 'public')
+        : audience === 'network'
+            ? await getPrivacyTags(note.properties, 'private')
+            : [];
 
     const propertyIndexTags = !publicShare
         ? []
@@ -334,14 +352,22 @@ async function prepareEventPayload(note: Note, privacyMode: PrivacyLevel, option
              const keyTags = [['t', `prop:${p.key}`]];
              // For public notes, also index numeric values if possible for server-side range filters in future
              return keyTags;
-        });
+         });
 
     const tags: string[][] = [
         ['d', note.id],
-        ...note.tags.map(t => ['t', t]),
+        ...(publicShare ? note.tags.map(t => ['t', t]) : []),
         ...propertyIndexTags,
-        ...propertyTags
+        ...propertyTags,
+        ['share', audience, disclosure.contentHash],
     ];
+
+    if (options.recipient) {
+        tags.push(['p', options.recipient]);
+    }
+    if (disclosure.expiresAt) {
+        tags.push(['expiration', String(Math.floor(Date.parse(disclosure.expiresAt) / 1000))]);
+    }
 
     // Add unique t-tags
     const seenT = new Set<string>();
@@ -355,11 +381,21 @@ async function prepareEventPayload(note: Note, privacyMode: PrivacyLevel, option
 
     const created_at = Math.floor(Date.now() / 1000);
     const kind = note.properties.length > 0 ? KIND_SEMANTIC_NOTE : KIND_TEXT_NOTE;
-    // A sealed recipient share must never put the body in a signed event. Sealing
-    // (A3) replaces this empty body with a ciphertext; discovery keeps metadata only.
-    const content = publicShare
-        ? (options.redactPII ? redactPIIForTransport(note.content) : note.content)
-        : '';
+    let content: string;
+
+    try {
+        content = sealShare(note, disclosure, {
+            senderPrivkey: options.senderPrivkey ?? '',
+            recipientPubkey: options.recipient,
+            expiresAt: disclosure.expiresAt,
+        });
+    } catch (e) {
+        throw new PrivacyError(`Cannot seal share: ${e instanceof Error ? e.message : String(e)}`);
+    }
+
+    if (publicShare && options.redactPII) {
+        content = redactPIIForTransport(content);
+    }
 
     return { tags: uniqueTags, kind, created_at, content };
 }

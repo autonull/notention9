@@ -2,7 +2,7 @@ import { finalizeEvent, getEventHash, verifyEvent, getPublicKey } from 'nostr-to
 import { sha256 } from '@noble/hashes/sha2.js';
 import { utf8ToBytes } from '@noble/hashes/utils.js';
 import { hexToBytes, bytesToHex } from '../utils/encoding.js';
-import type { Note, Property } from '../types/index.js';
+import type { Note, Property, NoteStatus } from '../types/index.js';
 import { Logger } from '../utils/logging.js';
 
 const logger = Logger.create('MatchProtocol');
@@ -129,6 +129,10 @@ export function createReceipt(
     previousEventId?: string,
     metadata?: Record<string, unknown>
 ): SignedReceiptEvent {
+    if (!actionToKind(action)) {
+        throw new Error(`Invalid match action: ${String(action)}`);
+    }
+
     const actorPubkey = getPublicKey(hexToBytes(actorPrivkey));
     
     const receipt: MatchReceipt = {
@@ -371,6 +375,24 @@ export interface MatchContext {
     offerNote?: Note;
     matchScore?: number;
     matchDirection?: 'outgoing' | 'incoming';
+}
+
+/**
+ * Project a durable match state onto the local note status.
+ * The receipt chain is the source of truth; this is the only UI projection.
+ */
+export function projectMatchState(state: MatchState): NoteStatus {
+    const projection: Record<MatchState, NoteStatus> = {
+        draft: 'open',
+        published: 'open',
+        matched: 'matched',
+        responded: 'matched',
+        accepted: 'committed',
+        withdrawn: 'withdrawn',
+        completed: 'done',
+        cancelled: 'cancelled',
+    };
+    return projection[state];
 }
 
 export function createMatchId(requestNoteId: string, offerNoteId: string): string {

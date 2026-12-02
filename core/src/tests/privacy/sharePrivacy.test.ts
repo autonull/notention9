@@ -1,8 +1,11 @@
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
+import {generateSecretKey, getPublicKey} from 'nostr-tools/pure';
 import {createNote} from '../../notes/notes.js';
 import {PrivacyError} from '../../network/networkGate.js';
 import {MeshtasticNetworkProvider} from '../../network/meshtastic/MeshtasticNetworkProvider.js';
 import {pool, publishNoteToNostr} from '../../network/nostr/nostr.js';
+import {openShare} from '../../network/shareSeal.js';
+import {bytesToHex} from '../../utils/encoding.js';
 import type {NetworkTransport} from '../../network/types.js';
 
 function createSigner() {
@@ -29,21 +32,30 @@ describe('share privacy', () => {
 
     it('never puts a private body in a signed Nostr event', async () => {
         const {payloads, signer} = createSigner();
+        const senderSecret = generateSecretKey();
+        const senderPrivkey = bytesToHex(senderSecret);
+        const senderPubkey = getPublicKey(senderSecret);
+        const recipientSecret = generateSecretKey();
+        const recipientPrivkey = bytesToHex(recipientSecret);
+        const recipientPubkey = getPublicKey(recipientSecret);
         const note = createNote({
             title: 'Private need',
             content: 'secret budget is 500',
             privacy: 'private',
-            properties: [{key: 'permission', operator: 'grant', values: ['network:transmit', 'nostr:alice']}],
+            properties: [{key: 'permission', operator: 'grant', values: ['network:transmit', `nostr:${recipientPubkey}`]}],
         });
 
-        await publishNoteToNostr(note, 'priv', undefined, async () => true, 'private', signer, {
+        await publishNoteToNostr(note, senderPrivkey, undefined, async () => true, 'private', signer, {
             audience: 'recipient',
-            recipient: 'alice',
+            recipient: recipientPubkey,
         });
 
-        expect(payloads[0].content).toBe('');
         expect(JSON.stringify(payloads[0])).not.toContain('secret budget');
+        expect(payloads[0].tags).toContainEqual(['p', recipientPubkey]);
         expect(note.privacy).toBe('private');
+
+        const opened = openShare(payloads[0].content, {recipientPrivkey, senderPubkey});
+        expect(opened.body).toBe('secret budget is 500');
     });
 
     it('keeps a public share body by explicit audience', async () => {

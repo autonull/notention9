@@ -125,8 +125,8 @@ describe('Phase 2.3: Multi-Instance Coordination', () => {
 
     it('Scenario 2: Secret-Secret Match', async () => {
         const aliceNote = roleNote('alice_spy', 'spy');
-        aliceNote.properties.push({key: 'permission', operator: 'grant', values: ['network:transmit', 'nostr:*']});
-        await publishNoteToNostr(aliceNote, DUMMY_PRIVKEY, ['wss://dummy'], async () => true, 'private');
+        aliceNote.properties.push({key: 'permission', operator: 'grant', values: ['network:transmit', 'nostr']});
+        await publishNoteToNostr(aliceNote, DUMMY_PRIVKEY, ['wss://dummy'], async () => true, 'private', undefined, {audience: 'network'});
 
         const bobEngine = new MatchEngine([]);
         const bobDiscovery = new NetworkDiscoveryService(bobEngine, []);
@@ -136,12 +136,13 @@ describe('Phase 2.3: Multi-Instance Coordination', () => {
         expect(matches.length).toBeGreaterThan(0);
         const event = mockRelayEvents.find((e: any) => e.kind === 35000);
         expect(event.tags.some((t: string[]) => t[0] === 'property-secret')).toBe(true);
+        expect(event.tags.some((t: string[]) => t[0] === 'share' && t[1] === 'network')).toBe(true);
     });
 
     it('Scenario 3: Eve cannot find Secret note', async () => {
         const aliceNote = roleNote('alice_secret', 'spy');
-        aliceNote.properties.push({key: 'permission', operator: 'grant', values: ['network:transmit', 'nostr:*']});
-        await publishNoteToNostr(aliceNote, DUMMY_PRIVKEY, ['wss://dummy'], async () => true, 'private');
+        aliceNote.properties.push({key: 'permission', operator: 'grant', values: ['network:transmit', 'nostr']});
+        await publishNoteToNostr(aliceNote, DUMMY_PRIVKEY, ['wss://dummy'], async () => true, 'private', undefined, {audience: 'network'});
 
         const eveEngine = new MatchEngine([]);
         const eveDiscovery = new NetworkDiscoveryService(eveEngine, []);

@@ -50,16 +50,17 @@ full unification refactor.**
 | **P0.3** ADR skeleton | Done | `doc/decisions/ADR-040-trust-loop-ui-plan.md` |
 | **A1** Gate contract | Done | `core/src/network/share.ts`, `core/src/network/networkGate.ts`; `canTransmit` and privacy mutation removed; `network:transmit` added. |
 | **A2** Disclosure preview | Done | `ui/src/components/modals/ShareReviewModal.tsx` replaces `PrivacyConfirmModal`; `useEditorPublishing` reviews `buildDisclosure` and promotes privacy only after a successful public publish. |
-| **A3** Seal non-public shares | **Partial** | Recipient/discovery Nostr events use an empty `content`; no `sealShare`/`openShare`, no NIP-44 recipient payload, no expiry enforcement. Safe but not functional. |
-| **A5** Gate every transport | **Partial** | Meshtastic now checks `NetworkGate` and rejects oversized shares; Nostr suppresses non-public bodies. No `NetworkRegistry.publish`, no `canSend`/`sendShare` provider contract, no `DeliveryReceipt`, no `Outbox` enqueue from the UI. |
+| **A3** Seal non-public shares | **Done** | `core/src/network/shareSeal.ts`: NIP-44 recipient payload, discovery hash, expiry; `openShare` rejects wrong recipient and expired envelopes. No semantic values in `t`/`property` tags for sealed shares. |
+| **B1** Loop protocol | **Done** | `projectMatchState`; `core/src/tests/matchProjection.compat.test.ts` proves `commitmentLifecycle` agrees with `deriveChainState` for every demo transition. |
+| **A5** Gate every transport | **Partial** | Meshtastic checks `NetworkGate`; Nostr seals or suppresses non-public bodies. No `NetworkRegistry.publish`, no provider `canSend`/`sendShare`, no `DeliveryReceipt`, no `Outbox` enqueue from the UI. |
 | **A4, A6–A10, B, C, D, E, F** | Not started | See section 14. |
 | **M0** | **Done** | Baseline recorded; tests green for A1/A2; ADR accepted. |
 | **M1** DEMO-1 local loop | **Not started** | The golden-path journey still covers UI surfaces, not need → match → response → status. |
 
-**Current reality check:** the gate no longer promotes privacy implicitly and no
-non-public Nostr body is signed in plaintext. Recipient sharing is not usable yet
-because A3 only withholds the body. Do not claim DEMO-2 or the trust exit until A3/A5
-land.
+**Current reality check:** the gate no longer promotes privacy implicitly. Sealed
+recipient shares carry a NIP-44 payload, discovery shares publish only a hash, and
+every demo transition has a matching local status. Recipient delivery is still not
+end-to-end because the UI cannot address a recipient yet (A5/B2-remote).
 
 ---
 
@@ -1438,50 +1439,44 @@ A release is ready for external users only when all of these are true:
 
 ## 14. Remaining work, in order
 
-Done: P0.1, P0.2 (A1/A2 cases), P0.3, A1, A2, M0.
-Partial: A3 (body withheld, no seal), A5 (Meshtastic gate, no registry publish).
+Done: P0.1, P0.2, P0.3, A1, A2, A3, B1, M0.
+Partial: A5 (Meshtastic gate and sealed/withheld Nostr bodies; no registry publish).
 
 Do these in order.
 
-1. **DEMO-1** Extend the existing `golden-path` journey and run it with the existing
+1. **A5** Replace `sendNote` with `canSend`/`sendShare` and add
+   `NetworkRegistry.publish(request)` as the only entry point. Return a
+   `DeliveryReceipt` (transport, event id, audience, expiry, truncated/oversized).
+   Route failed sends through the existing `Outbox`; no second queue. Move
+   `usePublish`, `notePersistence`, and the agent proxy behind the registry.
+2. **DEMO-1** Extend the existing `golden-path` journey and run it with the existing
    `ui/test/optimize` harness. Use `ui/test/showcase` for visuals and the existing
    Simulator `GoldenPathScenario`/`MovieMaker` for the multi-agent capture. Use the
    existing `BrowserManager` + `RecordingManager` for product UI capture. Wire the
    existing `matchProtocol` receipts/chain and `Outbox` for the response and delivery.
    Do not add a new demo harness or state machine. Gate: a need → explained match →
    response → status change on one device, no network.
-2. **B1** Add compatibility tests: `commitmentLifecycle` projection agrees with
-   `deriveChainState` for every demo transition; broken chains and invalid actions are
-   rejected. Do not add a state machine.
-3. **A3** Add `core/src/network/shareSeal.ts` (`sealShare`/`openShare`, AES-GCM for
-   local/network, NIP-44 for recipient Nostr), put the sealed payload in `content`, add
-   a `p` tag and expiry, and assert a wrong recipient and expired envelope are rejected.
-   The current empty `content` is a withholding stopgap, not sealed sharing.
-4. **A5** Replace `sendNote` with `canSend`/`sendShare` and add
-   `NetworkRegistry.publish(request)` as the only entry point. Return a
-   `DeliveryReceipt` (transport, event id, audience, expiry, truncated/oversized).
-   Route failed sends through the existing `Outbox`; no second queue.
-5. **B3** Extend `MatchingService` results with assumptions, score breakdown, unmet
+3. **B3** Extend `MatchingService` results with assumptions, score breakdown, unmet
    reasons, and provenance; add a deterministic summary helper; open the disclosure by
    default in `MatchItem`; add a correction action that records `match_correction`.
-6. **B2-remote** Replace the local-only "Respond" draft with a response note, an
+4. **B2-remote** Replace the local-only "Respond" draft with a response note, an
    existing `respond` receipt, and a sealed recipient share. Keep the draft on failure.
-7. **B6, B7** Add status chips/actions (accept, decline, complete, withdraw), a
+5. **B6, B7** Add status chips/actions (accept, decline, complete, withdraw), a
    context-rail timeline, and the `loop latency` instrumentation from the existing
    journal. Acceptance: every action is one audited transition; timeline survives reload.
-8. **DEMO-2** Use the existing Simulator `gig-economy`/`--generate` path with multiple
+6. **DEMO-2** Use the existing Simulator `gig-economy`/`--generate` path with multiple
    browser contexts and the existing relay. No new remote harness.
-9. **C0–C5** Reuse existing registries and the `item` template; generate the match card
+7. **C0–C5** Reuse existing registries and the `item` template; generate the match card
    with `uisg generate`; run DEMO-3 at parity, 0 axe, unpromoted.
-10. **D1–D5** Extend `uisg check` coverage, make missing surfaces/orphans fail, and
-    register `golden-path`; run DEMO-4.
-11. **C7, D6** Enforce one resolver order and document the runtime boundary.
-12. **A4, A6–A8** Add local encryption, agent binding/auth, MCP approval routing, and
+8. **D1–D5** Extend `uisg check` coverage, make missing surfaces/orphans fail, and
+   register `golden-path`; run DEMO-4.
+9. **C7, D6** Enforce one resolver order and document the runtime boundary.
+10. **A4, A6–A8** Add local encryption, agent binding/auth, MCP approval routing, and
     plugin manifests before external release.
-13. **E1–E4** Run human sessions and require evidence for promotion.
-14. **C8, D7** Delete the duplicate UI and graph sources only after the evidence gate.
+11. **E1–E4** Run human sessions and require evidence for promotion.
+12. **C8, D7** Delete the duplicate UI and graph sources only after the evidence gate.
 
-**The order is deliberate:** a working demo first, then trust, then unification. A1/A2
+**The order is deliberate:** a working demo first, then trust, then unification. A1–A3
 landed first because they remove the unsafe implicit-publication path; DEMO-1 is still the
 next user-visible deliverable. Do not trade the demo for an architecture that cannot be
 shown.

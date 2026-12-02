@@ -493,6 +493,7 @@ export type {
     ShareEnvelopeKind,
     ShareRequest,
 } from './network/share.js';
+export { openShare, sealShare, SHARE_SEAL_VERSION } from './network/shareSeal.js';
 
 // Validation - from utils/attributeValidation.js
 export {

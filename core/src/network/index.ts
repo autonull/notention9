@@ -3,6 +3,7 @@ export * from './registry.js';
 export * from './RobustWebSocket.js';
 export * from './networkGate.js';
 export * from './share.js';
+export * from './shareSeal.js';
 export * from './nostr/NostrNetworkProvider.js';
 export * from './nostr/NostrClient.js';
 export * from './nostr/LocalRelay.js';

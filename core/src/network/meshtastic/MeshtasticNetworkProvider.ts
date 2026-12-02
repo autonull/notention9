@@ -99,9 +99,12 @@ export class MeshtasticNetworkProvider extends BaseNetworkProvider implements Ne
         if (!decision.allowed) {
             throw new PrivacyError(decision.reason);
         }
+        if (audience === 'recipient') {
+            throw new PrivacyError('Meshtastic cannot seal to a recipient; use a public or network share');
+        }
 
         try {
-            const compactData = this.serializeNote(note, audience === 'public');
+            const compactData = this.serializeNote(note, audience === 'public', audience === 'public');
             this.logger.info(`Sending compact note to Meshtastic mesh (${compactData.byteLength} bytes)`);
 
             if (compactData.byteLength > 230) {
@@ -131,7 +134,7 @@ export class MeshtasticNetworkProvider extends BaseNetworkProvider implements Ne
         );
     }
 
-    serializeNote(note: Note, includeBody = true): Uint8Array {
+    serializeNote(note: Note, includeBody = true, includeProperties = true): Uint8Array {
         const maxProperties = 5;
         const maxContentLength = 100;
 
@@ -145,7 +148,7 @@ export class MeshtasticNetworkProvider extends BaseNetworkProvider implements Ne
             type: 'note',
             i: note.id.slice(0, 8),
             c: content,
-            p: note.properties.slice(0, maxProperties).map(p => [p.key, p.operator, p.values]),
+            p: includeProperties ? note.properties.slice(0, maxProperties).map(p => [p.key, p.operator, p.values]) : [],
             a: note.author ? note.author.slice(0, 8) : undefined,
             t: Math.floor(new Date(note.createdAt).getTime() / 1000)
         };

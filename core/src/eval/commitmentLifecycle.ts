@@ -15,6 +15,7 @@ export type CommitmentTransition =
     | { from: 'open'; to: 'matched'; trigger: 'match_found' }
     | { from: 'open'; to: 'cancelled'; trigger: 'user_cancelled' }
     | { from: 'matched'; to: 'committed'; trigger: 'user_committed' }
+    | { from: 'matched'; to: 'withdrawn'; trigger: 'user_withdrawn' }
     | { from: 'matched'; to: 'open'; trigger: 'match_lost' }
     | { from: 'matched'; to: 'cancelled'; trigger: 'user_cancelled' }
     | { from: 'committed'; to: 'done'; trigger: 'completed' }
@@ -78,6 +79,7 @@ export class CommitmentLifecycle {
             { from: 'open', to: 'matched', trigger: 'match_found' },
             { from: 'open', to: 'cancelled', trigger: 'user_cancelled' },
             { from: 'matched', to: 'committed', trigger: 'user_committed' },
+            { from: 'matched', to: 'withdrawn', trigger: 'user_withdrawn' },
             { from: 'matched', to: 'open', trigger: 'match_lost' },
             { from: 'matched', to: 'cancelled', trigger: 'user_cancelled' },
             { from: 'committed', to: 'done', trigger: 'completed' },
