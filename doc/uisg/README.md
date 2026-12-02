@@ -21,8 +21,8 @@ when graph and code disagree, code wins and the graph is stale.
 - `analysis-2026-11-23.md` — findings from the 2026-11-23 session.
 - `analysis-2026-11-24.md` — skeleton matrix, run-selector bug, and comparison.
 - `experiments.jsonl` — experiment records (generated vs hand-built comparison).
-- `ui/src/dev/uisg/GeneratedSkeleton.tsx` — generated preview from this graph.
-- `ui/src/dev/uisg/SkeletonRenderer.tsx` — hand-built renderer over generated data.
+- `ui/src/dev/GeneratedSkeleton.tsx` — generated preview from this graph.
+- `ui/src/dev/SkeletonRenderer.tsx` — hand-built renderer over generated data.
 - `ui/test/optimize/uisg.skeleton.*.journey.ts` — generated preview journeys.
 
 ## Commands
@@ -95,7 +95,17 @@ strategies: 7
 
 The generated counts above are authoritative. Every ready journey is linked; seams and
 strategies match the code scan. `uisg check` is green: 0 findings, 0 sync warnings,
-seeded regressions detected, round-trip PASS, generated skeleton current.
+5/5 seeded regressions, round-trip PASS, generated skeleton current.
+
+## Runtime boundary
+
+- Code and registered journeys are authoritative. `graph.json` is generated; when the
+  two disagree, the graph is stale.
+- `GeneratedSkeleton` is a development preview, not a product route.
+- The generated match card is a candidate behind `?generated=match-card` or
+  `VITE_UISG_GENERATED_SURFACE=1`. The hand-built card remains the default.
+- No graph edit changes runtime behavior by itself; promotion needs recorded evidence
+  and a human decision. See `doc/decisions/ADR-040-uisg-runtime.md`.
 
 The skeleton generator compiles 12 implemented flows into `GeneratedSkeleton.tsx`.
 The latest matrix result lives in `doc/uisg/matrix-*.json`; rerun `pnpm uisg matrix`

@@ -4,6 +4,8 @@
  */
 
 import { useMemo, useContext, createContext, useState, useEffect, useCallback, ReactNode } from 'react';
+import { emitActionTrace } from '@notention/core';
+import type { ActionTrace } from '@notention/optimize';
 import {
     profileRegistry,
     type StrategyProfile,
@@ -17,6 +19,29 @@ import { SEAM_ROLES, type SeamRole, resolveSeamId } from '../constants/seams';
 import { initializeStrategySystem, persistUserConfig } from './strategyResolverInit';
 
 // Strategy context for React components
+export const RESOLUTION_ORDER = [
+    'intent', 'flow', 'surface', 'strategy', 'generated-component',
+] as const;
+
+export function strategyResolutionTrace(
+    seamRole: SeamRole,
+    resolved: ResolvedStrategy | Strategy | undefined,
+): ActionTrace {
+    const strategy = resolved && 'strategy' in resolved ? resolved.strategy : resolved;
+    return {
+        source: 'ui',
+        intent: `resolve ${seamRole}`,
+        outcome: strategy ? 'ok' : 'failed',
+        stateChanges: [
+            { path: 'uisg.order', to: RESOLUTION_ORDER.join(' -> ') },
+            { path: 'uisg.surface', to: seamRole },
+            { path: 'uisg.strategy', to: strategy?.id ?? 'none' },
+            { path: 'uisg.component', to: strategy?.id ?? 'none' },
+            ...(strategy ? [] : [{ path: 'uisg.fallback', to: 'no strategy for seam role' }]),
+        ],
+    };
+}
+
 interface StrategyContextValue {
     resolveStrategy: (seamRole: SeamRole) => ResolvedStrategy | undefined;
     resolveStrategyOnly: (seamRole: SeamRole) => Strategy | undefined;

@@ -1,6 +1,7 @@
-import React, { useMemo, useEffect, useState, Suspense } from 'react';
-import { useStrategy } from '../hooks/useStrategyResolver';
+import React, { useMemo, useEffect, useRef, useState, Suspense } from 'react';
+import { useStrategy, strategyResolutionTrace } from '../hooks/useStrategyResolver';
 import { SEAM_ROLES, type SeamRole } from '../constants/seams';
+import { emitActionTrace } from '@notention/core';
 import { type Strategy } from '@notention/core/ui/strategy';
 import { initializeStrategySystem } from '../hooks/strategyResolverInit';
 
@@ -22,6 +23,7 @@ export function StrategyResolver({ seamRole, props, fallback, resolutionKey = 0 
     
     const [strategy, setStrategy] = useState<Strategy | undefined>(undefined);
     const [initialized, setInitialized] = useState(false);
+    const tracedResolution = useRef<string | null>(null);
     
     // Wait for strategy system initialization, then resolve strategy
     useEffect(() => {
@@ -53,6 +55,14 @@ export function StrategyResolver({ seamRole, props, fallback, resolutionKey = 0 
         const newStrategy = resolveStrategyOnly(seamRole);
         setStrategy(newStrategy);
     }, [resolveStrategyOnly, seamRole, resolutionKey, initialized]);
+
+    useEffect(() => {
+        if (!initialized) return;
+        const key = `${seamRole}:${strategy?.id ?? 'none'}`;
+        if (tracedResolution.current === key) return;
+        tracedResolution.current = key;
+        emitActionTrace(strategyResolutionTrace(seamRole, strategy));
+    }, [initialized, seamRole, strategy]);
     
     if (!initialized) {
         return <div data-testid="strategy-resolver-loading">{fallback ?? 'Loading strategy...'}</div>;

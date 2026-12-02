@@ -93,6 +93,11 @@ generated:   1 candidate surface, not promoted
   role stay editable; accepted properties carry confidence and provenance.
 - P2.6 shows one missing-detail prompt only when the note has no match and the
   missing key is actionable through `resolvePresentation`. Dismissal is per note.
+- P3.1 keeps one profile resolver. `strategyResolutionTrace` records the order,
+  surface, strategy, component, and any immediate fallback; the resolver emits one
+  trace per seam/strategy pair.
+- P3.2 documents code authority, the dev-preview boundary, and the candidate card in
+  the README and `ADR-040-uisg-runtime.md`.
 
 ### 1.3 Why TODO40 stalled
 
@@ -108,8 +113,7 @@ generated:   1 candidate surface, not promoted
 |---|---|---|
 | P1.5 | Record the 60-90 second demo video | Phase 1 |
 | P1.6 | Close DEMO-4 and update counts | Phase 1 |
-| C7/D6 | One resolver order; runtime-boundary document | Phase 3 |
-| C6 | Reuse the existing resolver for generated selection | Phase 3 |
+| P3.3 | Reuse the existing resolver for generated selection | Phase 3 |
 | A4 | Encrypted local storage at rest | Phase 4 |
 | A6 | Loopback-only authenticated agent | Phase 4 |
 | A7 | MCP tools through policy and approval | Phase 4 |
@@ -856,8 +860,8 @@ Do not run full `pnpm verify` as a progress loop.
 - [x] P2.6 Ask for missing detail only when it matters.
 
 ### Phase 3
-- [ ] P3.1 Enforce and trace one resolver order.
-- [ ] P3.2 Write the runtime boundary.
+- [x] P3.1 Enforce and trace one resolver order.
+- [x] P3.2 Write the runtime boundary.
 - [ ] P3.3 Reuse the resolver for generated selection.
 
 ### Phase 4
@@ -893,7 +897,5 @@ Do not start Trust work before DEMO-4 is recorded.
 1. Record and save the 60-90 second demo to `doc/evidence/demo-2026-12-02/` (P1.5).
    Reuse the existing `golden-path` run bundle screenshots and one existing recorder.
 2. Close DEMO-4 and update the verified-state counts (P1.6).
-3. Start Phase 3 with P3.1: enforce and trace one resolver order.
-4. Write the runtime-boundary document (P3.2) and reuse the resolver for generated
-   selection (P3.3).
-5. After Phase 3, run trust work (Phase 4) and evidence work (Phase 5).
+3. Start Phase 3 with P3.3: reuse the resolver for generated selection.
+4. After Phase 3, run trust work (Phase 4) and evidence work (Phase 5).
