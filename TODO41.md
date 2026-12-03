@@ -968,9 +968,14 @@ Code-level exit met on 2026-12-02. The proving commands are in
 - [x] P5.3 Gate promotion on evidence (code complete).
 - [x] P5.4 Report honestly (2026-12-02 status report).
 
+### Phase 5.5 — Pipeline hardening (2026-12-02)
+- [x] P5.5.1 Fix variant sync: `syncVariants()` now propagates promoted status from variants.json → graph.json (14 variants updated).
+- [x] P5.5.2 Regenerate stale skeleton artifact (`ui/src/dev/GeneratedSkeleton.tsx`).
+- [x] P5.5.3 `pnpm uisg check --compile` passes (all gates green).
+
 ### Phase 6
 - [ ] P6.1 Keep one description for the promoted surface.
-- [ ] P6.2 Retire the duplicate graph source.
+- [ ] P6.2 Retire the duplicate graph source (variant.* surfaces vs surface.variants).
 
 ### Phase 7
 - [ ] F1 Transport contract.
@@ -980,14 +985,15 @@ Code-level exit met on 2026-12-02. The proving commands are in
 - [ ] F5 Defer deeper protocol work.
 
 ## 19. Immediate next actions
-Phase 1 is complete: the demo is recorded and DEMO-4 is closed. Phases 2, 3, and 4 are
-complete. Phase 5's gate and report are code-complete; P5.1/P5.2 need people.
+Phase 1–4 complete. Phase 5 evidence gate and report are code-complete; P5.1/P5.2 need people.
+Pipeline hardening (P5.5) complete: variant sync fixed, skeleton regenerated, all gates green.
 
 1. Phase 5, P5.1: run five human sessions on the recorded loop. Do not substitute
    synthetic journeys.
 2. Phase 5, P5.2: add consented, anonymized needs and offers to the existing corpus.
 3. Phase 6, P6.1/P6.2: blocked until P5.1/P5.2 produce human evidence. Then keep one
-   description for the promoted surface and retire the duplicate graph source.
+   description for the promoted surface and retire the duplicate graph source
+   (variant.* surface nodes vs surface.variants property).
 4. Keep `pnpm uisg check --compile` green and do not promote the generated card without
    human evidence.
 5. Do not pass an evidence file with `evidenceClass: "human"` unless a real session

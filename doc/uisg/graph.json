@@ -12,13 +12,15 @@
         "bottom-sheet": {
           "template": "modal-fullscreen",
           "description": "Bottom sheet variant",
-          "status": "experimental",
+          "status": "promoted",
+          "promotedAt": "2026-11-26T15:36:28.343Z",
           "metrics": {}
         },
         "fullscreen-modal": {
           "template": "modal-fullscreen",
           "description": "Full-screen modal variant",
-          "status": "experimental",
+          "status": "promoted",
+          "promotedAt": "2026-11-26T15:36:28.343Z",
           "metrics": {}
         }
       },
@@ -30,16 +32,7 @@
       "status": "planned",
       "type": "surface",
       "component": "ArrangeMenuMobile",
-      "template": "bottom-sheet",
-      "variants": {
-        "default": {
-          "template": "bottom-sheet",
-          "description": "Standard bottom sheet",
-          "status": "experimental",
-          "metrics": {}
-        }
-      },
-      "defaultVariant": "default"
+      "template": "bottom-sheet"
     },
     {
       "id": "surface.mobile-context-rail",
@@ -47,16 +40,7 @@
       "status": "planned",
       "type": "surface",
       "component": "ContextRailMobile",
-      "template": "bottom-tabs",
-      "variants": {
-        "default": {
-          "template": "bottom-tabs",
-          "description": "Standard bottom tabs",
-          "status": "experimental",
-          "metrics": {}
-        }
-      },
-      "defaultVariant": "default"
+      "template": "bottom-tabs"
     },
     {
       "id": "surface.mobile-map",
@@ -64,16 +48,7 @@
       "status": "planned",
       "type": "surface",
       "component": "MapViewMobile",
-      "template": "map-full",
-      "variants": {
-        "default": {
-          "template": "map-full",
-          "description": "Standard mobile map",
-          "status": "experimental",
-          "metrics": {}
-        }
-      },
-      "defaultVariant": "default"
+      "template": "map-full"
     },
     {
       "id": "surface.mobile-header",
@@ -81,16 +56,7 @@
       "status": "planned",
       "type": "surface",
       "component": "HeaderMobile",
-      "template": "header-compact",
-      "variants": {
-        "default": {
-          "template": "header-compact",
-          "description": "Standard compact header",
-          "status": "experimental",
-          "metrics": {}
-        }
-      },
-      "defaultVariant": "default"
+      "template": "header-compact"
     },
     {
       "id": "surface.settings-directory",
@@ -103,13 +69,15 @@
         "grouped": {
           "template": "settings-wizard",
           "description": "Grouped collapsible sections",
-          "status": "experimental",
+          "status": "promoted",
+          "promotedAt": "2026-11-26T15:36:44.701Z",
           "metrics": {}
         },
         "wizard": {
           "template": "settings-wizard",
           "description": "First-run wizard",
-          "status": "experimental",
+          "status": "promoted",
+          "promotedAt": "2026-11-26T15:36:44.702Z",
           "metrics": {}
         }
       },
@@ -1523,7 +1491,14 @@
         "ui/src/components/base/BaseModal.tsx"
       ],
       "type": "surface",
-      "component": "ConfirmationModal"
+      "component": "ConfirmationModal",
+      "variants": {
+        "dense": {
+          "template": "item",
+          "description": "Dense list view for mobile",
+          "status": "experimental"
+        }
+      }
     },
     {
       "id": "surface.commandpalette",
@@ -1553,7 +1528,16 @@
         "ui/src/components/editor/EditorManager.tsx"
       ],
       "type": "surface",
-      "component": "EditorManager"
+      "component": "EditorManager",
+      "variants": {
+        "dense": {
+          "template": "item",
+          "description": "Dense list view for mobile",
+          "status": "promoted",
+          "promotedAt": "2026-11-25T19:48:55.313Z",
+          "metrics": {}
+        }
+      }
     },
     {
       "id": "surface.propertyeditor",
@@ -1563,7 +1547,14 @@
         "ui/src/components/editor/PropertyEditor.tsx"
       ],
       "type": "surface",
-      "component": "PropertyEditor"
+      "component": "PropertyEditor",
+      "variants": {
+        "dense": {
+          "template": "item",
+          "description": "Dense list view for mobile",
+          "status": "experimental"
+        }
+      }
     },
     {
       "id": "surface.savestate",
@@ -1633,7 +1624,16 @@
         "ui/src/components/items/MatchItem.tsx"
       ],
       "type": "surface",
-      "component": "MatchItem"
+      "component": "MatchItem",
+      "variants": {
+        "dense": {
+          "template": "item",
+          "description": "Dense list view for mobile",
+          "status": "promoted",
+          "promotedAt": "2026-11-25T19:48:55.290Z",
+          "metrics": {}
+        }
+      }
     },
     {
       "id": "surface.mobilecapture",
@@ -1663,7 +1663,14 @@
         "ui/src/components/items/NoteContextRail.tsx"
       ],
       "type": "surface",
-      "component": "NoteContextRail"
+      "component": "NoteContextRail",
+      "variants": {
+        "dense": {
+          "template": "item",
+          "description": "Dense list view for mobile",
+          "status": "experimental"
+        }
+      }
     },
     {
       "id": "surface.notesview",
@@ -1673,7 +1680,37 @@
         "ui/src/components/items/NotesView.tsx"
       ],
       "type": "surface",
-      "component": "NotesView"
+      "component": "NotesView",
+      "variants": {
+        "dense": {
+          "template": "item",
+          "description": "Dense list view for mobile",
+          "status": "experimental"
+        },
+        "compact": {
+          "template": "item",
+          "description": "Compact desktop view",
+          "status": "experimental"
+        },
+        "dense-ai": {
+          "template": "item",
+          "strategyOverrides": {
+            "layout": "stacked",
+            "display": "inline"
+          },
+          "description": "Dense list view for mobile",
+          "status": "experimental"
+        },
+        "ai-dense-v2": {
+          "template": "item",
+          "strategyOverrides": {
+            "layout": "stacked",
+            "display": "inline"
+          },
+          "description": "Dense list view for mobile",
+          "status": "experimental"
+        }
+      }
     },
     {
       "id": "surface.ontologyview",
@@ -1683,7 +1720,16 @@
         "ui/src/components/items/OntologyView.tsx"
       ],
       "type": "surface",
-      "component": "OntologyView"
+      "component": "OntologyView",
+      "variants": {
+        "dense": {
+          "template": "item",
+          "description": "Dense list view for mobile",
+          "status": "promoted",
+          "promotedAt": "2026-11-25T19:48:55.301Z",
+          "metrics": {}
+        }
+      }
     },
     {
       "id": "surface.rejecteddisplay",
