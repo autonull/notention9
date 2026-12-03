@@ -30,7 +30,7 @@ describe('EditorManager (generated)', () => {
     it('shows suggestions when typing /', () => {
         render(<EditorManager ontology={[{ id: 'skill', label: 'Skill', type: 'string' }]} />);
         const textarea = screen.getByTestId('editor-manager-input');
-        fireEvent.change(textarea, { target: { value: '/' } });
+        fireEvent.keyDown(textarea, { key: '/' });
         expect(screen.getByTestId('editor-manager-suggestions')).toBeInTheDocument();
         expect(screen.getByText('Skill')).toBeInTheDocument();
     });
@@ -55,7 +55,7 @@ describe('EditorManager (generated)', () => {
     });
 
     it('shows error message when suggestion fails', () => {
-        render(<EditorManager suggestError="API error" />);
+        render(<EditorManager suggestStatus="error" suggestError="API error" />);
         expect(screen.getByTestId('editor-manager-error')).toHaveTextContent('API error');
     });
 

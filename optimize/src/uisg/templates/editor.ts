@@ -13,7 +13,7 @@ export const editorTemplate = new (class extends BaseTemplate {
         'import { cn } from \'../../utils/ui\';',
         'import { Button } from \'../ui/Button\';',
         'import { tone } from \'../../styles/tone\';',
-        'import { CheckIcon, XMarkIcon, SparklesIcon, Loader2Icon, AlertCircleIcon } from \'../ui/icons\';',
+        'import { CheckIcon, XMarkIcon, SparklesIcon, RefreshIcon, AlertCircleIcon } from \'../ui/icons\';',
         'import type { OntologyNode } from \'@notention/core\';',
       ],
       defaultTestImports: [
@@ -253,7 +253,7 @@ export function ${componentName}({
 
             {suggestStatus === 'loading' && (
                 <div className="mt-2 flex items-center gap-2 text-sm text-[var(--app-text-secondary)]" data-testid={testId + '-suggest-status'}>
-                    <Loader2Icon className="w-4 h-4 animate-spin" />
+                    <RefreshIcon className="w-4 h-4 animate-spin" />
                     <span>Thinking…</span>
                 </div>
             )}
@@ -276,7 +276,7 @@ export function ${componentName}({
                     >
                         {suggestStatus === 'loading' ? (
                             <>
-                                <Loader2Icon className="w-4 h-4 animate-spin" />
+                                <RefreshIcon className="w-4 h-4 animate-spin" />
                                 <span>Suggesting…</span>
                             </>
                         ) : (
@@ -330,7 +330,7 @@ describe('${componentName} (generated)', () => {
     it('shows suggestions when typing /', () => {
         render(<${componentName} ontology={[{ id: 'skill', label: 'Skill', type: 'string' }]} />);
         const textarea = screen.getByTestId('${testId}-input');
-        fireEvent.change(textarea, { target: { value: '/' } });
+        fireEvent.keyDown(textarea, { key: '/' });
         expect(screen.getByTestId('${testId}-suggestions')).toBeInTheDocument();
         expect(screen.getByText('Skill')).toBeInTheDocument();
     });
@@ -355,7 +355,7 @@ describe('${componentName} (generated)', () => {
     });
 
     it('shows error message when suggestion fails', () => {
-        render(<${componentName} suggestError="API error" />);
+        render(<${componentName} suggestStatus="error" suggestError="API error" />);
         expect(screen.getByTestId('${testId}-error')).toHaveTextContent('API error');
     });
 

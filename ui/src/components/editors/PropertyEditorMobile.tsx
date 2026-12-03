@@ -7,7 +7,7 @@ import React, { useRef, useCallback, useEffect, useState } from 'react';
 import { cn } from '../../utils/ui';
 import { Button } from '../ui/Button';
 import { tone } from '../../styles/tone';
-import { CheckIcon, XMarkIcon, SparklesIcon, Loader2Icon, AlertCircleIcon } from '../ui/icons';
+import { CheckIcon, XMarkIcon, SparklesIcon, RefreshIcon, AlertCircleIcon } from '../ui/icons';
 import type { OntologyNode } from '@notention/core';
 
 interface PropertyEditorMobileProps {
@@ -231,7 +231,7 @@ export function PropertyEditorMobile({
 
             {suggestStatus === 'loading' && (
                 <div className="mt-2 flex items-center gap-2 text-sm text-[var(--app-text-secondary)]" data-testid={testId + '-suggest-status'}>
-                    <Loader2Icon className="w-4 h-4 animate-spin" />
+                    <RefreshIcon className="w-4 h-4 animate-spin" />
                     <span>Thinking…</span>
                 </div>
             )}
@@ -254,7 +254,7 @@ export function PropertyEditorMobile({
                     >
                         {suggestStatus === 'loading' ? (
                             <>
-                                <Loader2Icon className="w-4 h-4 animate-spin" />
+                                <RefreshIcon className="w-4 h-4 animate-spin" />
                                 <span>Suggesting…</span>
                             </>
                         ) : (

@@ -30,7 +30,7 @@ describe('PropertyEditor (generated)', () => {
     it('shows suggestions when typing /', () => {
         render(<PropertyEditor ontology={[{ id: 'skill', label: 'Skill', type: 'string' }]} />);
         const textarea = screen.getByTestId('property-editor-input');
-        fireEvent.change(textarea, { target: { value: '/' } });
+        fireEvent.keyDown(textarea, { key: '/' });
         expect(screen.getByTestId('property-editor-suggestions')).toBeInTheDocument();
         expect(screen.getByText('Skill')).toBeInTheDocument();
     });
@@ -55,7 +55,7 @@ describe('PropertyEditor (generated)', () => {
     });
 
     it('shows error message when suggestion fails', () => {
-        render(<PropertyEditor suggestError="API error" />);
+        render(<PropertyEditor suggestStatus="error" suggestError="API error" />);
         expect(screen.getByTestId('property-editor-error')).toHaveTextContent('API error');
     });
 

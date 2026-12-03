@@ -30,7 +30,7 @@ describe('PropertyEditorMobile (generated)', () => {
     it('shows suggestions when typing /', () => {
         render(<PropertyEditorMobile ontology={[{ id: 'skill', label: 'Skill', type: 'string' }]} />);
         const textarea = screen.getByTestId('property-editor-mobile-input');
-        fireEvent.change(textarea, { target: { value: '/' } });
+        fireEvent.keyDown(textarea, { key: '/' });
         expect(screen.getByTestId('property-editor-mobile-suggestions')).toBeInTheDocument();
         expect(screen.getByText('Skill')).toBeInTheDocument();
     });
@@ -55,7 +55,7 @@ describe('PropertyEditorMobile (generated)', () => {
     });
 
     it('shows error message when suggestion fails', () => {
-        render(<PropertyEditorMobile suggestError="API error" />);
+        render(<PropertyEditorMobile suggestStatus="error" suggestError="API error" />);
         expect(screen.getByTestId('property-editor-mobile-error')).toHaveTextContent('API error');
     });
 

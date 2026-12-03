@@ -30,7 +30,7 @@ describe('DescribeItComposer (generated)', () => {
     it('shows suggestions when typing /', () => {
         render(<DescribeItComposer ontology={[{ id: 'skill', label: 'Skill', type: 'string' }]} />);
         const textarea = screen.getByTestId('describe-it-composer-input');
-        fireEvent.change(textarea, { target: { value: '/' } });
+        fireEvent.keyDown(textarea, { key: '/' });
         expect(screen.getByTestId('describe-it-composer-suggestions')).toBeInTheDocument();
         expect(screen.getByText('Skill')).toBeInTheDocument();
     });
@@ -55,7 +55,7 @@ describe('DescribeItComposer (generated)', () => {
     });
 
     it('shows error message when suggestion fails', () => {
-        render(<DescribeItComposer suggestError="API error" />);
+        render(<DescribeItComposer suggestStatus="error" suggestError="API error" />);
         expect(screen.getByTestId('describe-it-composer-error')).toHaveTextContent('API error');
     });
 
