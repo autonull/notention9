@@ -14,7 +14,6 @@ export default defineConfig({
     alias: {
       '@': path.resolve(__dirname, './src/ui'),
       '@notention/ui': path.resolve(__dirname, '../ui/src'),
-      '@notention/core': path.resolve(__dirname, '../core/src'),
     },
   },
   server: {

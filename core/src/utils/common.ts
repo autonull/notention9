@@ -7,10 +7,16 @@
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { StorageError, StorageCorruptionError } from './errors/index.js';
 
 // Re-export all shared utilities
 export * from './common.shared.js';
+
+// Override sha256 with Node.js crypto implementation
+export function sha256(content: string): string {
+    return createHash('sha256').update(content).digest('hex');
+}
 
 /** Get project root directory - finds the workspace root by looking for pnpm-workspace.yaml */
 export function getProjectRoot(importMetaUrl: string): string {

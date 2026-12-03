@@ -4,11 +4,17 @@
  * Used by both Node.js (common.ts) and Browser (common.browser.ts)
  */
 
-import { createHash } from 'node:crypto';
-
-/** Compute SHA256 hash of string content */
+/** Compute SHA256 hash of string content (simple non-cryptographic hash for shared use) */
 export function sha256(content: string): string {
-    return createHash('sha256').update(content).digest('hex');
+    // Simple hash for platform-agnostic use (not cryptographically secure)
+    // Node.js version in common.ts overrides with crypto.createHash
+    let hash = 0;
+    for (let i = 0; i < content.length; i++) {
+        const char = content.charCodeAt(i);
+        hash = ((hash << 5) - hash) + char;
+        hash = hash & hash;
+    }
+    return Math.abs(hash).toString(16).padStart(8, '0');
 }
 
 /** Compute short SHA256 hash (first 16 chars) */

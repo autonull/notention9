@@ -31,7 +31,7 @@ export const debounce = <T extends (...args: unknown[]) => unknown>(
   };
 };
 
-export { generateId, isMac } from '@notention/core';
+export { generateId, isMac, MOD_LABEL, ALT_LABEL, modShortcut } from '../../core-entry.js';
 
 export const isInputFocused = (target: HTMLElement | null): boolean => {
   if (!target) return false;

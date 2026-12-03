@@ -13,7 +13,7 @@ async function sha256Async(content: string): Promise<string> {
     return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
-// Re-export all shared utilities (overrides sha256/shortSha256 with browser versions)
+// Re-export shared utilities EXCEPT sha256/shortSha256 (browser versions provided below)
 export {
     canonicalize,
     computeContentHash,
