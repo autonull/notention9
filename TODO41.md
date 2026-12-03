@@ -1001,3 +1001,14 @@ Pipeline hardening (P5.5) complete: variant sync fixed, skeleton regenerated, al
 
 Known blockers: P5.1 needs five human sessions; P5.2 needs their consented cases. Phase 6
 and Phase 7 stay blocked until Trust and Evidence pass. The demo video is not a blocker.
+
+## 20. Current status (2026-12-03)
+- **Gates**: Gate 1 (Demo) ✓, Gate 2 (Trust) code-complete, Gate 3 (Unified) blocked, Gate 4 (Release) blocked
+- **All automated checks pass**: `pnpm uisg check --compile` ✓, `pnpm test` ✓ (1124 core + 265 optimize tests)
+- **Phase 1–4**: 100% complete
+- **Phase 5**: P5.3/P5.4 code-complete; P5.1/P5.2 blocked on human sessions (5 sessions + consented cases)
+- **Phase 5.5**: 100% complete (variant sync, skeleton, all gates green)
+- **Phase 6**: Blocked on Phase 5 human evidence. Task: remove duplicate `variant.*` nodes and `variantOf` edges from graph.json; keep only `surface.variants` property as single source of truth.
+- **Phase 7**: Blocked on Phase 6. Transport contract, Nostr, Meshtastic, private groups deferred.
+- **Graph duplicate count**: 24 `variant.*` surface nodes + 8 `variantOf` edges (mobile-property-editor, mobile-arrange-menu, mobile-context-rail, mobile-map, mobile-header, settings-directory, help-system, describe-it-promo, empty-state-actionable). All variant data also exists in `surface.variants` and `variants.json`.
+- **Ready to resume**: When 5 human sessions complete, run `syncVariants()` to finalize promoted variants, then execute Phase 6 cleanup (remove `variant.*` nodes/edges), then Phase 7 transport contract.
