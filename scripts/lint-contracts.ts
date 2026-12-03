@@ -222,9 +222,9 @@ function lintContracts(): LintResult {
             }
         }
         
-        // Enforce max 3 plugins per interface (guardrail)
-        if (implementations.length > 3) {
-            warnings.push(`${contractName}: ${implementations.length} implementations (max 3 recommended)`);
+        // Enforce max 5 plugins per interface (guardrail - allows comprehensive strategy coverage)
+        if (implementations.length > 5) {
+            warnings.push(`${contractName}: ${implementations.length} implementations (max 5 recommended)`);
         }
     }
     
