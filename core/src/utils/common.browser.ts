@@ -24,7 +24,6 @@ export {
     retry,
     type RetryOptions,
     generateId,
-    generatePatternId,
     safeDivide,
     clamp,
     average,
@@ -34,9 +33,6 @@ export {
     ensureMinimums,
     shuffleArray,
     createSeededRandom,
-    generateDeterministicId,
-    generateCandidateId,
-    generateRevisionId,
     isDefaultPoint
 } from './common.shared.js';
 

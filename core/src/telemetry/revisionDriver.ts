@@ -16,7 +16,7 @@ import type {
     RegistrableRevisionDriver
 } from './types.js';
 import { createFactoryRegistry, ValidationHelpers } from '../utils/Registry.js';
-import { AsyncPlugin, generateRevisionId } from '../utils/BasePlugin.js';
+import { AsyncPlugin, generateId } from '../utils/BasePlugin.js';
 import { createSeededRandom } from '../utils/common.js';
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
@@ -91,7 +91,7 @@ abstract class BaseRevisionDriverPlugin extends AsyncPlugin<RevisionDriverConfig
         await this.init(this.config);
 
         const now = new Date().toISOString();
-        const id = generateRevisionId(Date.now());
+        const id = generateId({ prefix: 'rev_', seeded: true, seed: Date.now() });
 
         const fullRevision: Revision = {
             ...revision,

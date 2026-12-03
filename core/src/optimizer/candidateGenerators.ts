@@ -16,7 +16,7 @@ import type {
     CandidateEvaluationResult 
 } from './types.js';
 import { createInstanceRegistry, ValidationHelpers } from '../utils/Registry.js';
-import { Plugin, isDefaultPoint, createSeededRandom, generateCandidateId } from '../utils/BasePlugin.js';
+import { Plugin, isDefaultPoint, createSeededRandom, generateId } from '../utils/BasePlugin.js';
 import { validatePatch } from '../utils/candidateValidation.js';
 
 // --- SearchSpace from S1 (re-exported for convenience) ---
@@ -77,7 +77,7 @@ abstract class BaseCandidateGenerator extends Plugin<GeneratorOptions> {
     ): OptimizerCandidate {
         const effectiveSeed = seed ?? 42;
         return {
-            id: generateCandidateId(strategy.seam.role, strategy.id, effectiveSeed),
+            id: generateId({ prefix: `cand_${strategy.seam.role}_${strategy.id}_`, seeded: true, seed: effectiveSeed }),
             seamRole: strategy.seam.role,
             strategyId: strategy.id,
             patch,

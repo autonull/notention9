@@ -5,10 +5,10 @@
 
 import { z } from 'zod';
 import { ValidationHelpers, type Registrable } from './Registry.js';
-import { createSeededRandom, generateCandidateId, generateRevisionId, isDefaultPoint } from './common.js';
+import { createSeededRandom, generateId, isDefaultPoint } from './common.js';
 
 // Re-export for consumers
-export { createSeededRandom, generateCandidateId, generateRevisionId, isDefaultPoint };
+export { createSeededRandom, generateId, isDefaultPoint };
 
 // --- Base Plugin Interface ---
 

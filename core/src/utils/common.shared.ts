@@ -95,13 +95,6 @@ export async function retry<T>(
     throw lastError;
 }
 
-/** Generate ULID-style unique ID (timestamp + random) */
-export function generateId(prefix = ''): string {
-    const timestamp = Date.now().toString(36).toUpperCase().padStart(10, '0');
-    const random = Math.random().toString(36).substring(2, 12).toUpperCase();
-    return `${prefix}${timestamp}${random}`;
-}
-
 /** Safe division with default for divide by zero */
 export function safeDivide(numerator: number, denominator: number, defaultValue = 0): number {
     return denominator !== 0 ? numerator / denominator : defaultValue;
@@ -195,44 +188,89 @@ export function createSeededRandom(seed: number): () => number {
 }
 
 /**
- * Generate a deterministic ID using seeded random
- * Avoids Math.random() for reproducibility
+ * ID generation options
  */
-export function generateDeterministicId(prefix: string, seed: number): string {
-    const random = createSeededRandom(seed);
-    const timestamp = Date.now().toString(36).toUpperCase().padStart(10, '0');
-    const randomPart = Math.floor(random() * 0x100000000).toString(36).toUpperCase().padStart(8, '0');
-    return `${prefix}${timestamp}_${randomPart}`;
+export interface IdOptions {
+    /** Prefix for the ID */
+    prefix?: string;
+    /** Use seeded random for reproducibility */
+    seeded?: boolean;
+    /** Seed for deterministic generation */
+    seed?: number;
+    /** Custom timestamp (for testing) */
+    timestamp?: number;
+    /** Custom random string (for testing) */
+    randomPart?: string;
+}
+
+/**
+ * Generate a unique ID with configurable options
+ * Consolidates generateId, generatePatternId, generateDeterministicId, generateCandidateId, generateRevisionId
+ * Supports both new options object and legacy string prefix for backward compatibility
+ */
+export function generateId(prefixOrOptions: string | IdOptions = ''): string {
+    // Handle legacy string prefix for backward compatibility
+    const options: IdOptions = typeof prefixOrOptions === 'string' 
+        ? { prefix: prefixOrOptions, seeded: false } 
+        : prefixOrOptions;
+
+    const {
+        prefix = '',
+        seeded = false,
+        seed = Date.now(),
+        timestamp = Date.now(),
+        randomPart
+    } = options;
+
+    const ts = timestamp.toString(36).toUpperCase().padStart(10, '0');
+    
+    let rand: string;
+    if (randomPart !== undefined) {
+        rand = randomPart;
+    } else if (seeded) {
+        const random = createSeededRandom(seed);
+        rand = Math.floor(random() * 0x100000000).toString(36).toUpperCase().padStart(8, '0');
+    } else {
+        rand = Math.random().toString(36).substring(2, 12).toUpperCase();
+    }
+    
+    return `${prefix}${ts}${rand}`;
 }
 
 /**
  * Generate a pattern ID with prefix and timestamp+random suffix
- * Replaces manual Date.now() + Math.random() patterns
+ * @deprecated Use generateId({ prefix, seeded: false }) instead
  */
 export function generatePatternId(prefix: string): string {
-    return `${prefix}${Date.now().toString(36).toUpperCase().padStart(10, '0')}_${Math.random().toString(36).substring(2, 10).toUpperCase()}`;
+    return generateId({ prefix, seeded: false });
+}
+
+/**
+ * Generate a deterministic ID using seeded random
+ * @deprecated Use generateId({ prefix, seeded: true, seed }) instead
+ */
+export function generateDeterministicId(prefix: string, seed: number): string {
+    return generateId({ prefix, seeded: true, seed });
 }
 
 /**
  * Generate candidate ID with strategy context
+ * @deprecated Use generateId({ prefix: `cand_${role}_${id}_`, seeded: true, seed }) instead
  */
 export function generateCandidateId(
     strategyRole: string,
     strategyId: string,
     seed: number
 ): string {
-    const random = createSeededRandom(seed);
-    const randomPart = Math.floor(random() * 0x100000000).toString(36).toUpperCase().padStart(8, '0');
-    return `cand_${strategyRole}_${strategyId}_${randomPart}`;
+    return generateId({ prefix: `cand_${strategyRole}_${strategyId}_`, seeded: true, seed });
 }
 
 /**
  * Generate revision ID
+ * @deprecated Use generateId({ prefix: 'rev_', seeded: true, seed }) instead
  */
 export function generateRevisionId(seed: number): string {
-    const random = createSeededRandom(seed);
-    const randomPart = Math.floor(random() * 0x10000000000).toString(36).toUpperCase().padStart(10, '0');
-    return `rev_${randomPart}`;
+    return generateId({ prefix: 'rev_', seeded: true, seed });
 }
 
 /**
