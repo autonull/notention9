@@ -27,15 +27,15 @@
   },
   "dependencies": {
     "@notention/core": "workspace:*",
-    "vitest": "^2.0.0"
+    "vitest": "^5.1.2"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.0",
-    "@testing-library/jest-dom": "^6.4.0",
-    "@types/node": "^20.0.0",
-    "typescript": "^5.5.0"
+    "@playwright/test": "^1.65.2",
+    "@testing-library/jest-dom": "^6.6.4",
+    "@types/node": "^26.6.0",
+    "typescript": "^7.0.0"
   },
   "peerDependencies": {
-    "@playwright/test": "^1.65.0"
+    "@playwright/test": "^1.65.2"
   }
 }

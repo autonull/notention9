@@ -216,7 +216,7 @@ register(
 
 // --- Help System Journeys ---
 
-const helpBase = { notes: [], settings: baseSettings };
+const helpBase: { notes: Note[]; settings: Partial<AppSettings> } = { notes: [], settings: baseSettings };
 
 register(
     journey()
@@ -282,7 +282,7 @@ register(
         .act(makeTarget('testId', 'video-captions-on'), 'click')
         .wait('help.captionsEnabled', true, 5000)
         .assert('help.captionsEnabled', true)
-        .assert(makeTarget('testId', 'video-caption'))
+        .act(makeTarget('testId', 'video-caption'), 'click')
         .capture('help-video-captions-enabled')
         .status('ready')
         .build()
@@ -340,8 +340,8 @@ register(
 
 // --- Mobile Journeys ---
 
-const mobileBase = { notes: [testNote], settings: { ...baseSettings, density: 'compact' } };
-const mobileBaseNoNotes = { notes: [], settings: { ...baseSettings, density: 'compact' } };
+const mobileBase: { notes: Note[]; settings: Partial<AppSettings> } = { notes: [testNote], settings: { ...baseSettings, density: 'compact' } };
+const mobileBaseNoNotes: { notes: Note[]; settings: Partial<AppSettings> } = { notes: [], settings: { ...baseSettings, density: 'compact' } };
 
 register(
     journey()
@@ -467,7 +467,7 @@ register(
 
 // --- Empty State Journeys ---
 
-const emptyBase = { notes: [], settings: baseSettings };
+const emptyBase: { notes: Note[]; settings: Partial<AppSettings> } = { notes: [], settings: baseSettings };
 
 register(
     journey()

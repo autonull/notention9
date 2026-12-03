@@ -174,7 +174,7 @@ export class EvalLocalCommand extends Command {
                 disposeBetweenCases: args.disposeBetweenCases,
             };
             const providerHash = getProviderHash(providerOptions);
-            const projectRoot = getProjectRoot();
+            const projectRoot = getProjectRoot(import.meta.url);
             const cacheDir = join(projectRoot, CACHE_DIR);
 
             let cache = new Map<string, CacheEntry>();

@@ -3,7 +3,7 @@
  * Provides composable builders for common journey patterns
  */
 
-import type { JourneySpec, Step } from './journey.js';
+import type { JourneySpec, Step, Target, AriaRole } from './journey.js';
 import type { Note, AppSettings } from '@notention/core';
 
 export interface SeedOptions {
@@ -20,7 +20,7 @@ export interface StepBuilderOptions {
  * Creates a seed step with common defaults
  */
 export function seedStep(options: SeedOptions = {}): Step {
-    return { kind: 'seed', notes: options.notes ?? [], settings: options.settings };
+    return { kind: 'seed', notes: options.notes ?? [], settings: options.settings ?? {} };
 }
 
 /**
@@ -33,7 +33,7 @@ export function navigateStep(hash: string): Step {
 /**
  * Creates an act step with common target types
  */
-export function actStep(target: Step['target'], action: 'click' | 'fill' | 'press' | 'select', value?: string): Step {
+export function actStep(target: Target, action: 'click' | 'fill' | 'press' | 'select', value?: string): Step {
     return { kind: 'act', target, action, value };
 }
 
@@ -99,7 +99,7 @@ export class JourneyBuilder {
     }
 
     seed(options: SeedOptions = {}): this {
-        this.spec.seed = { notes: options.notes ?? [], settings: options.settings };
+        this.spec.seed = { notes: options.notes ?? [], settings: options.settings ?? {} };
         return this;
     }
 
@@ -116,7 +116,7 @@ export class JourneyBuilder {
         return this.step(navigateStep(hash));
     }
 
-    act(target: Step['target'], action: 'click' | 'fill' | 'press' | 'select', value?: string): this {
+    act(target: Target, action: 'click' | 'fill' | 'press' | 'select', value?: string): this {
         return this.step(actStep(target, action, value));
     }
 
@@ -217,7 +217,7 @@ export const patterns = {
         id: string,
         intent: string,
         seed: SeedOptions,
-        keySequence: { target: Step['target']; value: string }[],
+        keySequence: { target: Target; value: string }[],
         waitPath: string,
         waitEquals: unknown,
         captureLabel: string,
@@ -300,7 +300,7 @@ export function createJourney(
         version,
         intent,
         journeysTouched: [],
-        seed: { notes: seed.notes ?? [], settings: seed.settings },
+        seed: { notes: seed.notes ?? [], settings: seed.settings ?? {} },
         steps: [seedStep(seed), ...steps],
         status,
     };
@@ -322,8 +322,8 @@ export function makeTarget(
     type: 'testId' | 'role' | 'label',
     value: string,
     options?: { modal?: string; exact?: boolean; name?: string | RegExp }
-): JourneySpec['steps'][0]['target'] {
+): Target {
     if (type === 'testId') return { testId: value, modal: options?.modal };
-    if (type === 'role') return { role: value, name: options?.name, exact: options?.exact, modal: options?.modal };
+    if (type === 'role') return { role: value as AriaRole, name: options?.name ?? '', exact: options?.exact, modal: options?.modal };
     return { label: value, modal: options?.modal };
 }

@@ -76,7 +76,7 @@ function extractKeysFromProperties(properties: Array<{ key: string; operator?: s
 async function analyzeExtractionCases(): Promise<{ keysUsed: Set<string>; casesAnalyzed: number }> {
     const manifest = readManifest();
     const extractionCases = manifest.cases.filter((c: any) => c.qualityFamily === 'extraction');
-    const projectRoot = getProjectRoot();
+    const projectRoot = getProjectRoot(import.meta.url);
     
     const keysUsed = new Set<string>();
     let casesAnalyzed = 0;
@@ -113,7 +113,7 @@ async function analyzeExtractionCases(): Promise<{ keysUsed: Set<string>; casesA
 async function analyzeMatchCases(): Promise<{ keysUsed: Set<string>; casesAnalyzed: number }> {
     const manifest = readManifest();
     const matchCases = manifest.cases.filter((c: any) => c.qualityFamily === 'match');
-    const projectRoot = getProjectRoot();
+    const projectRoot = getProjectRoot(import.meta.url);
     
     const keysUsed = new Set<string>();
     let casesAnalyzed = 0;
@@ -264,7 +264,7 @@ export class OntologyAuditCommand extends Command {
     }): Promise<number> {
         try {
             const outputDir = args.output ?? join(process.cwd(), 'data', 'eval', 'ontology');
-            const projectRoot = await getProjectRoot();
+            const projectRoot = getProjectRoot(import.meta.url);
 
             this.printInfo('📊 Running ontology coverage audit...');
 
