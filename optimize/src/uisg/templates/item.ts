@@ -147,7 +147,7 @@ export function ${componentName}({
                                             <span className="mx-1">{m.requestProp.operator}</span>
                                             <span>{m.requestProp.values.join(', ')}</span>
                                             {m.reason && (
-                                                <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] bg-[var(--app-raised)]">
+                                                <span className="ml-2 px-1.5 py-0.5 rounded text-xs bg-[var(--app-raised)]">
                                                     {formatExplanationReason(m.reason)}
                                                 </span>
                                             )}
@@ -172,7 +172,7 @@ export function ${componentName}({
                                             <span className="ml-1">≠</span>
                                             <span>{c.offerProp.values.join(', ')}</span>
                                             {c.reason && (
-                                                <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] bg-[var(--app-raised)]">
+                                                <span className="ml-2 px-1.5 py-0.5 rounded text-xs bg-[var(--app-raised)]">
                                                     {formatExplanationReason(c.reason)}
                                                 </span>
                                             )}

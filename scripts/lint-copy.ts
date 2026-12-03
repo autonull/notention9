@@ -5,7 +5,8 @@
  * Exits non-zero on any banned word found.
  */
 
-import { globSync } from 'glob';
+import glob from 'glob';
+const globSync = glob.sync;
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
 

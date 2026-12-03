@@ -125,7 +125,7 @@ export function MatchItem({
                     </p>
                 )}
                 {receiptEventId && (
-                    <p className="mt-1 text-[10px] leading-4 text-[var(--app-faint)]" data-testid="match-delivery">
+                    <p className="mt-1 text-xs leading-4 text-[var(--app-faint)]" data-testid="match-delivery">
                         Receipt recorded · {receiptEventId.slice(0, 8)}
                     </p>
                 )}

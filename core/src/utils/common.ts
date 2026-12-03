@@ -47,7 +47,7 @@ export function getSeamDefinitionsPath(importMetaUrl: string): string {
 
 /** Standard case manifest file path */
 export function getCaseManifestPath(importMetaUrl: string): string {
-    return resolveProjectPath(importMetaUrl, 'eval', 'cases', 'manifest.json');
+    return resolveProjectPath(importMetaUrl, 'data', 'eval', 'cases', 'manifest.json');
 }
 
 /** Read and parse JSON file */
