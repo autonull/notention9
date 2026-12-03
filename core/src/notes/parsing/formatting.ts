@@ -1,7 +1,7 @@
 import type { Property } from '../../types/index.js';
 import { propertyNodeToHtml } from '../serialization.js';
 import { parsePropertyBlock } from './strategies.js';
-import { REGEX } from './constants.js';
+import { REGEX } from '../../config.js';
 
 /**
  * Macro to format a property into a semantic note tag.

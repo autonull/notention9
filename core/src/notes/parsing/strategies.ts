@@ -1,6 +1,5 @@
 import type { Property, OntologyNode } from '../../types/index.js';
-import { SYMBOLIC_REGEXES } from './constants.js';
-import { REGEX } from './constants.js';
+import { SYMBOLIC_REGEXES, REGEX } from '../../config.js';
 import { createProperty } from './helpers.js';
 
 const parseColonFormat = (content: string, ontology?: OntologyNode[]): Property | null => {

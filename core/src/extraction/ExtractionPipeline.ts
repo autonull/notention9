@@ -13,7 +13,7 @@ import type { OntologyNode, Property, PropertyType, Quantity } from '../types/in
 import { OntologyService } from '../ontology/ontologyService.js';
 import { parseQuantity } from '../notes/quantities/index.js';
 import { collectOntologyKeys } from '../ontology/index.js';
-import { REGEX } from '../notes/parsing/constants.js';
+import { REGEX } from '../config.js';
 import {
     PATTERNS as CORE_PATTERNS,
     INTENTS,

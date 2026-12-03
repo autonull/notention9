@@ -298,10 +298,10 @@ export {
     type SignedReceiptEvent,
 } from './matching/matchProtocol.js';
 
-// Status constants - from utils/constants.js
+// Status constants - from config.js
 export {
     NOTE_STATUS,
-} from './utils/constants.js';
+} from './config.js';
 
 // Geo helpers - from utils/geo.js
 export {
@@ -326,10 +326,10 @@ export {
     parseNaturalDate,
 } from './utils/dateParsing.js';
 
-// Date property keys - from utils/constants.js
+// Date property keys - from config.js
 export {
     DATE_PROPERTY_KEYS,
-} from './utils/constants.js';
+} from './config.js';
 
 // CSV Export - from utils/csvExport.js
 export {

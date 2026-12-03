@@ -1,7 +1,7 @@
 import type { Note, Property, OntologyNode, NoteDocument } from '../types/index.js';
 import { arePropertyArraysEqual, isIndefiniteProperty, arePropertiesEqual, mergeProperties } from './properties.js';
 import { formatPropertyTag, parseProperties, replacePropertyInContent, removePropertyFromContent, appendPropertyToText } from './parsing/index.js';
-import { NOTE_STATUS } from '../utils/constants.js';
+import { NOTE_STATUS } from '../config.js';
 import { PropertyExtractor } from './propertyExtractor/index.js';
 import { getTextFromHtml } from '../utils/html.js';
 import { inferNoteIntent, type NoteIntent } from './NoteIntentInferencer.js';

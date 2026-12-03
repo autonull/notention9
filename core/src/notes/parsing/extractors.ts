@@ -1,7 +1,7 @@
 import type { Property, OntologyNode } from '../../types/index.js';
 import { parseValues } from './helpers.js';
 import { parsePropertyBlock } from './strategies.js';
-import { REGEX, SYMBOLIC_REGEXES } from './constants.js';
+import { REGEX, SYMBOLIC_REGEXES } from '../../config.js';
 import type { ExtractedProperty } from './types.js';
 
 const MACROS: Record<string, Property[]> = {

@@ -1,5 +1,5 @@
 import type { PropertyType } from '../types/index.js';
-import { ISODATE_REGEX } from './constants.js';
+import { ISODATE_REGEX } from '../config.js';
 
 interface TypeCounts {
   number: number;
