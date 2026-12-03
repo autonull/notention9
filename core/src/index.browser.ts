@@ -57,7 +57,7 @@ export {
 // Utils - from utils/common.js
 export {
     generateId,
-} from './utils/common.browser.js';
+} from './utils/common.js';
 
 export {
     detectPII,

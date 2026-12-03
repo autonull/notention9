@@ -3,7 +3,7 @@
  * Consolidates: validationTypes, validationContext, attributeValidation, propertyValidation, noteValidation
  */
 
-import type { OntologyNode, OntologyAttribute, Property, Note } from '../types/index.js';
+import type { OntologyNode, OntologyAttribute, Property, Note, PropertyType } from '../types/index.js';
 import { OntologyService } from '../ontology/ontologyService.js';
 import { findAttributeDef, buildAttributeIndex, traverseTree } from '../ontology/ontologyCore.js';
 import { getAllOperators } from '../ontology/operators.js';
@@ -247,3 +247,33 @@ export function validateNote(note: Note, ontology: OntologyNode[]): NoteValidati
 
   return { isValid: errors.length === 0, errors, warnings };
 }
+
+// ============================================================================
+// Type Inference
+// ============================================================================
+
+interface TypeCounts {
+  number: number;
+  date: number;
+}
+
+export const inferPropertyType = (_key: string, values: unknown[]): PropertyType => {
+  if (!values?.length) return 'string';
+
+  const counts = values.reduce<TypeCounts>((acc, v) => {
+    if (typeof v === 'number') {
+      acc.number++;
+    } else {
+      const valStr = String(v);
+      if (!Number.isNaN(Number.parseFloat(valStr))) acc.number++;
+      if (ISODATE_REGEX.test(valStr) && !Number.isNaN(Date.parse(valStr))) acc.date++;
+    }
+    return acc;
+  }, { number: 0, date: 0 });
+
+  const threshold = values.length * 0.8;
+  if (counts.number >= threshold) return 'number';
+  if (counts.date >= threshold) return 'date';
+
+  return 'string';
+};

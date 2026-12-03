@@ -96,162 +96,39 @@ export const DATE_OPS = new Set(['is after', 'is before', 'after', 'before']);
 
 export const GEO_OPS = new Set(['is near', 'near']);
 
-export const CANONICAL: Record<string, string> = {
-    js: 'javascript',
-    javascript: 'javascript',
-    ts: 'typescript',
-    typescript: 'typescript',
-    py: 'python',
-    python: 'python',
-    react: 'react',
-    reactjs: 'react',
-    node: 'nodejs',
-    nodejs: 'nodejs',
-    dev: 'developer',
-    developer: 'developer',
-    engineer: 'developer',
-    eng: 'engineer',
-    swe: 'software engineer',
-    'software engineer': 'software engineer',
-    remote: 'remote',
-    wfh: 'remote',
-    distributed: 'remote',
-    // Service/skill canonicalizations (person -> activity)
-    'dog walker': 'dog walking',
-    'dog walkers': 'dog walking',
-    'cat sitter': 'cat sitting',
-    'pet sitter': 'pet sitting',
-    'babysitter': 'babysitting',
-    'babysitters': 'babysitting',
-    'cleaner': 'cleaning',
-    'tutor': 'tutoring',
-    'tutors': 'tutoring',
-    'mentor': 'mentoring',
-    'mentors': 'mentoring',
-    'photographer': 'photography',
-    'photographers': 'photography',
-    'driver': 'driving',
-    'drivers': 'driving',
-    'gardener': 'gardening',
-    'gardeners': 'gardening',
-    'handyman': 'handyman services',
-    'handymen': 'handyman services',
-    'caregiver': 'caregiving',
-    'caregivers': 'caregiving',
-    'nurse': 'nursing',
-    'nurses': 'nursing',
-    'chef': 'cooking',
-    'chefs': 'cooking',
-    'cook': 'cooking',
-    'cooks': 'cooking',
-    'delivery driver': 'delivery',
-    'delivery drivers': 'delivery',
-    'mover': 'moving',
-    'movers': 'moving',
-    'organizer': 'organizing',
-    'organizers': 'organizing',
-    'plumber': 'plumbing',
-    'plumbers': 'plumbing',
-    'electrician': 'electrical',
-    'electricians': 'electrical',
-    'carpenter': 'carpentry',
-    'carpenters': 'carpentry',
-    'painter': 'painting',
-    'painters': 'painting',
-    'roofer': 'roofing',
-    'roofers': 'roofing',
-    'mechanic': 'auto repair',
-    'mechanics': 'auto repair',
-    'technician': 'technical services',
-    'technicians': 'technical services',
-    // Lessons -> skill
-    'piano lessons': 'piano',
-    'guitar lessons': 'guitar',
-    'violin lessons': 'violin',
-    'music lessons': 'music',
-    'singing lessons': 'singing',
-    'voice lessons': 'singing',
-    'dance lessons': 'dance',
-    'language lessons': 'language',
-    'english lessons': 'english',
-    'spanish lessons': 'spanish',
-    'french lessons': 'french',
-    'german lessons': 'german',
-    'math lessons': 'math',
-    'tutoring': 'tutoring',
-    'coaching': 'coaching',
-    // Donation -> item/recipient
-    'donate winter coats': 'winter coats',
-    'donate coats': 'coats',
-    'donate clothes': 'clothes',
-    'donate clothing': 'clothing',
-    'donate food': 'food',
-    'donate blankets': 'blankets',
-    'donate hats': 'hats',
-    'donate gloves': 'gloves',
-    'donate scarves': 'scarves',
-    'homeless shelter': 'homeless shelter',
-    'homeless': 'homeless',
-    'shelter': 'shelter',
-    'food bank': 'food bank',
-    'charity': 'charity',
-    // Frequency/Schedule
-    'twice a week': 'twice weekly',
-    'twice weekly': 'twice weekly',
-    'once a week': 'weekly',
-    'weekly': 'weekly',
-    'daily': 'daily',
-    'monthly': 'monthly',
-    // Language learning
-    'spanish conversation practice': 'spanish',
-    'spanish conversation': 'spanish',
-    'english conversation practice': 'english',
-    'french conversation practice': 'french',
-    'german conversation practice': 'german',
-    'language practice': 'language',
-    'conversation practice': 'conversation',
-    // Volunteer/mentorship
-    'volunteer coding mentorship': 'coding',
-    'volunteer mentorship': 'mentoring',
-    'coding mentorship': 'coding',
-    'coding mentorship weekends': 'coding',
-    'free coding mentorship weekends': 'coding',
-    'mentorship weekends': 'weekends',
-    'volunteer': 'free',
-    'volunteering': 'free',
-    'pro bono': 'free',
-    'weekends': 'weekends',
-    'flexible': 'weekends',
-    // Smart home / tech services
-    'smart home setup': 'smart home',
-    'smart home installation': 'smart home',
-    'home automation setup': 'smart home',
-    'home automation': 'smart home',
-    'lights thermostat locks': 'lights,thermostat,locks',
-    // Resume / career
-    'free resume review': 'resume review',
-    'resume review': 'resume review',
-    'resume help': 'resume review',
-    'cv review': 'resume review',
-    'career coaching': 'career coaching',
-    'interview prep': 'interview prep',
-    // Legal services
-    'legal help': 'legal',
-    'legal aid': 'legal',
-    'tenants rights': 'tenants rights',
-    'tenant rights': 'tenants rights',
-    'housing law': 'housing law',
-    'free clinic': 'free clinic',
-    'pro bono legal': 'legal',
-    // Cleaning services
-    'house cleaner': 'cleaning',
-    'cleaning service': 'cleaning',
-    'deep cleaning': 'deep cleaning',
-    // Driving services
-    'driving instructor': 'driving instruction',
-    'driving lessons': 'driving instruction',
-    'driving teacher': 'driving instruction',
-};
+let canonicalCache: Record<string, string> | null = null;
+
+// Synchronous load at module init (Node.js only)
+if (typeof process !== 'undefined' && process.versions?.node) {
+    const { readFileSync } = require('fs');
+    const { join } = require('path');
+    try {
+        const canonicalText = readFileSync(join(getNotentionProjectRoot(), 'core/src/config/canonical.json'), 'utf-8');
+        canonicalCache = JSON.parse(canonicalText);
+    } catch {
+        canonicalCache = {};
+    }
+}
+
+async function loadCanonical(): Promise<Record<string, string>> {
+    if (canonicalCache) return canonicalCache;
+    // In browser, use fetch
+    const response = await fetch(`${getNotentionProjectRoot()}/core/src/config/canonical.json`);
+    canonicalCache = await response.json() as Record<string, string>;
+    return canonicalCache!;
+}
+
+export async function getCanonical(): Promise<Record<string, string>> {
+    return loadCanonical();
+}
+
+// Synchronous accessor - returns cached data or empty object
+export function getCanonicalSync(): Record<string, string> {
+    return canonicalCache ?? {};
+}
+
+// For backward compatibility - use getCanonicalSync() instead
+export const CANONICAL: Record<string, string> = {};
 
 // ============================================================================
 // Parsing Constants

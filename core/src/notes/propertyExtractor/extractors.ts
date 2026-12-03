@@ -1,6 +1,6 @@
 import type { Property } from '../../types/index.js';
 import { OntologyService } from '../../ontology/ontologyService.js';
-import { REGEX } from '../parsing/index.js';
+import { REGEX } from '../../config.js';
 import {
   PATTERNS,
   INTENTS,

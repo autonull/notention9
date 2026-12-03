@@ -1,5 +1,5 @@
 import { OntologyService } from '../ontology/ontologyService.js';
-import { inferPropertyType } from '../utils/inference.js';
+import { inferPropertyType } from '../utils/validation.js';
 import { OntologyNode } from '../types/index.js';
 import { describe, it, expect, beforeEach } from 'vitest';
 

@@ -1,5 +1,5 @@
 import type { Property, PropertyMatch, MatchDetails, MatchType } from './types.js';
-import { CANONICAL, NUMERIC_OPS, DATE_OPS, GEO_OPS } from '../config.js';
+import { getCanonicalSync, NUMERIC_OPS, DATE_OPS, GEO_OPS } from '../config.js';
 import { levenshteinDistance } from '../utils/string.js';
 import {
     normalizeTerm,
@@ -188,7 +188,7 @@ export const evaluateString = (request: Property, offer: Property): PropertyMatc
             reqValue,
             offerValue,
             request.operator,
-            { canonicalMap: CANONICAL }
+            { canonicalMap: getCanonicalSync() }
         );
         
         if (result.matched && result.score > bestMatch.score) {
@@ -276,8 +276,9 @@ export const evaluateEnum = (request: Property, offer: Property): PropertyMatch 
     const offerVal = offer.values[0];
     const reqVal = request.values[0];
 
-    const normalizedOffer = normalizeTerm(offerVal, CANONICAL);
-    const normalizedReq = normalizeTerm(reqVal, CANONICAL);
+    const canonical = getCanonicalSync();
+    const normalizedOffer = normalizeTerm(offerVal, canonical);
+    const normalizedReq = normalizeTerm(reqVal, canonical);
 
     if (normalizedOffer === normalizedReq) {
         return createMatch(request, offer, 1, 'Exact enum match', { type: 'exact' });

@@ -5,7 +5,7 @@
 
 import { JsonStore, type StorageAdapter } from '../storage/Storage.browser.js';
 import { getIndexedDBAdapter } from '../storage/indexedDB.js';
-import { generateId } from '../utils/common.browser.js';
+import { generateId } from '../utils/common.js';
 import type {
     MatchDigestEvent,
     MatchDigestAggregate,

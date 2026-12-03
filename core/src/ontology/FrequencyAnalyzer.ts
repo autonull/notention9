@@ -1,5 +1,5 @@
 import type { OntologyNode, OntologyAttribute } from '../types/index.js';
-import { inferPropertyType } from '../utils/inference.js';
+import { inferPropertyType } from '../utils/validation.js';
 import { findNodeIdForAttribute, findNode } from './ontologyCore.js';
 import type { SuggestedAttribute } from './statistics.js';
 import { UsageRecorder } from './UsageRecorder.js';
