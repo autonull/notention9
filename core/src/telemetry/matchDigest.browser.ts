@@ -5,6 +5,7 @@
 
 import { JsonStore, type StorageAdapter } from '../storage/Storage.browser.js';
 import { getIndexedDBAdapter } from '../storage/indexedDB.js';
+import { generateId } from '../utils/common.browser.js';
 import type {
     MatchDigestEvent,
     MatchDigestAggregate,
@@ -29,7 +30,7 @@ const MATCH_DIGEST_KEY = 'match-digest-journal';
 const CONFIG_KEY = 'match-digest-journal-config';
 
 /** One page load is one session. */
-const SESSION_ID = crypto.randomUUID?.() ?? `s-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+const SESSION_ID = crypto.randomUUID?.() ?? generateId('s_');
 
 // --- Browser MatchDigest Journal class ---
 

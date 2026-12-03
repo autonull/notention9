@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { LLMTelemetry, getLLMTelemetry, resetLLMTelemetryForTesting, setTelemetryDataDirForTesting, resetTelemetryDataDirForTesting, getTelemetryFilePath, type LLMCallEvent, type LLMMode } from '../../telemetry/llmTelemetry.js';
 import { existsSync, readFileSync, rmSync, mkdirSync, appendFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { generateId } from '../../utils/common.js';
 
 // Mock the project root finder to use test directory
 vi.mock('../storage/Storage.js', () => ({
@@ -15,7 +16,7 @@ describe('LLMTelemetry', () => {
 
     beforeEach(() => {
         // Use unique directory per test run to avoid parallel test interference
-        const uniqueId = `test-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+        const uniqueId = generateId('test-');
         testDataDir = join(process.cwd(), '.notention-test', uniqueId);
         testTelemetryFile = join(testDataDir, 'calls.jsonl');
         

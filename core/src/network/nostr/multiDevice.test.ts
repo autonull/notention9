@@ -20,6 +20,7 @@ import {
 import { finalizeEvent, getPublicKey, getEventHash, verifyEvent } from 'nostr-tools/pure';
 import { hexToBytes, bytesToHex } from '../../utils/encoding.js';
 import { nip19 } from 'nostr-tools';
+import { generateId } from '../../utils/common.js';
 
 const TEST_PRIVKEY = 'a'.repeat(64);
 const TEST_PUBKEY = getPublicKey(hexToBytes(TEST_PRIVKEY));
@@ -276,7 +277,7 @@ describe('MultiDevice - DeviceManager', () => {
     let testStorageKey: string;
 
     beforeEach(() => {
-        testStorageKey = `test-devices-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+        testStorageKey = generateId('test-devices-');
         manager = createDeviceManager({
             deviceName: 'Test Device',
             platform: 'test',

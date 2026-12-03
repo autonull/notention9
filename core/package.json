@@ -126,6 +126,12 @@
       "browser": "./dist/browser/utils/piiRedaction.js",
       "types": "./dist/utils/piiRedaction.d.ts"
     },
+    "./utils/common": {
+      "import": "./dist/utils/common.js",
+      "node": "./dist/utils/common.js",
+      "browser": "./dist/browser/utils/common.js",
+      "types": "./dist/utils/common.d.ts"
+    },
     "./utils/flagParsing": {
       "import": "./dist/utils/flagParsing.js",
       "node": "./dist/utils/flagParsing.js",

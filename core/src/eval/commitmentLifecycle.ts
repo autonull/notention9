@@ -5,6 +5,7 @@
 
 import type { Note, NoteStatus, Property } from '../types/index.js';
 import { createNote } from '../notes/notes.js';
+import { generateId } from '../utils/common.js';
 import {
     DEFAULT_AUTO_LAPSE_INTERVAL_MS,
     DEFAULT_REQUIRE_DEADLINE,
@@ -307,7 +308,7 @@ export class CommitmentLifecycle {
     private logEvent(event: Omit<CommitmentEvent, 'id'>): void {
         this.eventLog.push({
             ...event,
-            id: `evt_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`,
+            id: generateId('evt_'),
         });
     }
 

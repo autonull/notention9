@@ -206,6 +206,14 @@ export function generateDeterministicId(prefix: string, seed: number): string {
 }
 
 /**
+ * Generate a pattern ID with prefix and timestamp+random suffix
+ * Replaces manual Date.now() + Math.random() patterns
+ */
+export function generatePatternId(prefix: string): string {
+    return `${prefix}${Date.now().toString(36).toUpperCase().padStart(10, '0')}_${Math.random().toString(36).substring(2, 10).toUpperCase()}`;
+}
+
+/**
  * Generate candidate ID with strategy context
  */
 export function generateCandidateId(

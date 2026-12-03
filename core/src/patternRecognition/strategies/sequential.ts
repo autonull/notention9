@@ -1,5 +1,6 @@
 import type { Note, Property } from '../../types/index.js';
 import type { Pattern } from '../types.js';
+import { generatePatternId } from '../../utils/common.js';
 
 /**
  * Sequential Pattern Discovery Strategy
@@ -81,7 +82,7 @@ function createSequentialPattern(
     accuracy: number
 ): Pattern {
     return {
-        id: `pattern_seq_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+        id: generatePatternId('pattern_seq_'),
         name: `Sequence: ${currProp.key} → ${nextProp.key}`,
         description: `Pattern detected: ${currProp.key} often followed by ${nextProp.key}`,
         conditions: [currProp],

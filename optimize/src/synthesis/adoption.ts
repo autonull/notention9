@@ -3,6 +3,7 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import type { CandidateStrategy, CandidateDir, StrategyArtifact } from './spec/index.js';
 import type { EvaluationReport, CandidateEvaluation } from './evaluation/index.js';
+import { generateId } from '@notention/core/utils/common.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -123,7 +124,7 @@ export class StrategyAdoption {
 
         // Append to ledger
         await this.appendLedger({
-            id: `adopt-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+            id: generateId('adopt_'),
             type: 'adopt',
             strategyId: candidate.id,
             artifactVersion: artifact.version,
@@ -165,7 +166,7 @@ export class StrategyAdoption {
 
         // Append to ledger
         await this.appendLedger({
-            id: `rollback-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+            id: generateId('rollback_'),
             type: 'rollback',
             strategyId,
             artifactVersion: previousRecord.artifact.version,

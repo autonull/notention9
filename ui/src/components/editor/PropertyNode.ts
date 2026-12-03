@@ -2,6 +2,7 @@ import {Node, mergeAttributes} from '@tiptap/core';
 import {ReactNodeViewRenderer} from '@tiptap/react';
 import type {Editor} from '@tiptap/react';
 import {PropertyChip} from './PropertyChip';
+import {generateId} from '@notention/core/utils/common.js';
 
 export const PROPERTY_NODE_NAME = 'property';
 
@@ -13,7 +14,7 @@ export interface PropertyNodeAttrs {
     icon?: string;
 }
 
-export const generatePropertyId = (): string => `prop_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
+export const generatePropertyId = (): string => generateId('prop_');
 
 export interface PropertyNodeHandle {
     attrs: PropertyNodeAttrs;

@@ -2,6 +2,7 @@ import { BaseCommand, type CommandContext, type ParsedArgs } from './command.js'
 import { parseOptimizeIntent } from '@notention/optimize/intent';
 import { spawnSync } from 'node:child_process';
 import { join } from 'path';
+import { generateId } from '@notention/core/utils/common';
 
 export const OptimizeCommand = BaseCommand.create({
     name: 'optimize',
@@ -28,7 +29,7 @@ export const OptimizeCommand = BaseCommand.create({
         }
 
         console.log(`🔍 Running optimization journey: ${journeyId}`);
-        const runId = `run_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
+        const runId = generateId('run_');
 
         const result = spawnSync('pnpm', [
             '--filter', '@notention/ui',

@@ -5,6 +5,7 @@
 
 import type { Property, OntologyNode } from '../types/index.js';
 import { OntologyService } from '../ontology/ontologyService.js';
+import { generateId } from '../utils/common.js';
 import {
     CORRECTION_MIN_OCCURRENCES,
     CORRECTION_MIN_CONFIDENCE,
@@ -96,7 +97,7 @@ export class CorrectionFlow {
     recordCorrection(correction: Omit<Correction, 'id' | 'timestamp'>): Correction {
         const fullCorrection: Correction = {
             ...correction,
-            id: `corr_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`,
+            id: generateId('corr_'),
             timestamp: new Date().toISOString(),
         };
         this.corrections.push(fullCorrection);
@@ -134,7 +135,7 @@ export class CorrectionFlow {
         } else {
             // Create new pattern
             const pattern: CorrectionPattern = {
-                id: `pat_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`,
+                id: generateId('pat_'),
                 pattern: '', // Would be filled by analyzing input text
                 property: {
                     key: correction.key,

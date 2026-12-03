@@ -22,8 +22,8 @@
     "ui/eval"
   ],
   "scripts": {
-    "prepare": "npm run build",
-    "build": "npm run build --workspaces",
+    "prepare": "pnpm run build",
+    "build": "pnpm run build --workspaces",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "pnpm --filter @notention/core test && pnpm --filter @notention/agent test && pnpm --filter @notention/cli test && pnpm --filter @notention/optimize test && pnpm --filter @notention/simulator test",
     "test:changed": "pnpm --filter @notention/core test --changed && pnpm --filter @notention/agent test --changed && pnpm --filter @notention/cli test --changed && pnpm --filter @notention/optimize test --changed",

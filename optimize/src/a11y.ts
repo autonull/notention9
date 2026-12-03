@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { generateId } from '@notention/core/utils/common.js';
 
 export type A11ySeverity = 'critical' | 'major' | 'minor' | 'warning';
 
@@ -42,7 +43,7 @@ export function validateA11yFinding(finding: unknown): A11yFinding {
 
 export function createA11yFinding(partial: Partial<A11yFinding>): A11yFinding {
     return {
-        id: partial.id || `a11y-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
+        id: partial.id || generateId('a11y_'),
         title: partial.title || 'Accessibility issue',
         journey: partial.journey || 'unknown',
         location: partial.location || 'unknown',

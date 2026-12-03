@@ -3,6 +3,8 @@
  * Structured event emission with pluggable sinks
  */
 
+import { generateId } from '../utils/common.js';
+
 export type EventCategory =
     | 'extraction'
     | 'match'
@@ -273,7 +275,7 @@ export class EventEmitter {
 }
 
 function generateSessionId(): string {
-    return `${Date.now()}-${Math.random().toString(36).substring(2, 11)}`;
+    return generateId('session_');
 }
 
 export const eventEmitter = new EventEmitter({

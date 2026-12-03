@@ -4,6 +4,7 @@ import { loadBundle, planReplay, verifyReplay } from '@notention/optimize/replay
 import { getEvidenceDir } from '@notention/core';
 import { readFileSync, existsSync, readdirSync } from 'fs';
 import { join } from 'path';
+import { generateId } from '@notention/core/utils/common';
 
 export const ReproduceCommand = BaseCommand.create({
     name: 'reproduce',
@@ -96,7 +97,7 @@ export const ReproduceCommand = BaseCommand.create({
             return false;
         }
 
-        const runId = `replay_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
+        const runId = generateId('replay_');
         process.env.NOTENTION_REPLAY_RUN_ID = foundRunId;
         process.env.NOTENTION_OPTIMIZE_RUN_ID = runId;
 

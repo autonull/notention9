@@ -5,6 +5,7 @@
  */
 
 import type { ParamSpec } from '../schemas/paramSpec.js';
+import { generateId } from './common.js';
 
 /**
  * Validate a parameter patch against a ParamSpec
@@ -92,7 +93,7 @@ export function createCandidate({
     };
 } {
     return {
-        id: `cand_${strategyRole}_${strategyId}_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`,
+        id: generateId(`cand_${strategyRole}_${strategyId}_`),
         seamRole: strategyRole,
         strategyId,
         patch,

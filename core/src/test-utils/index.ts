@@ -1,6 +1,7 @@
 import type { OntologyNode, OntologyAttribute, Property, Note, NoteSource } from '../types/index.js';
 import type { Seam } from '../ui/strategy.js';
 import { DEFAULT_ONTOLOGY } from '../ontology/domains.js';
+import { generateId } from '../utils/common.js';
 
 /**
  * Creates a minimal mock ontology for testing
@@ -51,7 +52,7 @@ export function createMockOntology(overrides: Partial<OntologyNode>[] = []): Ont
 export function createMockNote(overrides: Partial<Note> = {}): Note {
     const now = new Date().toISOString();
     return {
-        id: `note-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+        id: generateId('note-'),
         title: 'Test Note',
         content: 'Test content',
         tags: [],

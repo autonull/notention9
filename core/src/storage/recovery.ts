@@ -3,6 +3,7 @@ import {STORAGE_KEYS} from '../constants/storageKeys.js';
 import {STORAGE_SCHEMA_VERSION, validateStorageSchema, type StorageSchema} from './migrations.js';
 import {logInfo, logWarn, logError} from '../utils/logging.js';
 import type {KeyValueDriver} from './workspaceEncryption.js';
+import { generateId } from '../utils/common.js';
 
 export interface Snapshot {
     id: string;
@@ -46,7 +47,7 @@ export class StorageRecovery {
         }
 
         const snapshot: Snapshot = {
-            id: `${SNAPSHOT_PREFIX}${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+            id: generateId(SNAPSHOT_PREFIX),
             timestamp: Date.now(),
             schema,
             size: JSON.stringify(schema).length,

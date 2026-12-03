@@ -7,6 +7,7 @@
 import type { Note, Property } from '../types/index.js';
 import type { MatchResult, PropertyMatch } from './types.js';
 import type { ScoredMatch } from './bidirectional.js';
+import { generateId, clamp } from '../utils/common.js';
 
 /** Feedback event types */
 export type FeedbackAction = 'accept' | 'reject';
@@ -215,7 +216,7 @@ export function recordMatchFeedback(
     crossKeyMap: Record<string, string[]> = {}
 ): MatchFeedbackEvent {
     const event: MatchFeedbackEvent = {
-        id: `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
+        id: generateId('feedback_'),
         timestamp: new Date().toISOString(),
         action,
         requestId: request.id,
@@ -368,13 +369,6 @@ function updatePreferenceWeights(event: MatchFeedbackEvent): void {
 
     weights.updatedAt = new Date().toISOString();
     savePreferenceWeights(weights);
-}
-
-/**
- * Clamp a value between min and max
- */
-function clamp(value: number, min: number, max: number): number {
-    return Math.max(min, Math.min(max, value));
 }
 
 /**

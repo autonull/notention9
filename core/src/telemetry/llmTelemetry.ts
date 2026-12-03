@@ -8,6 +8,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync, appendFileSync } fr
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getDefaultAdapter } from '../storage/Storage.js';
+import { generateId } from '../utils/common.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -150,7 +151,7 @@ const DEFAULT_TELEMETRY_CONFIG: LLMTelemetryConfig = {
     sampleRate: 1.0,
 };
 
-const SESSION_ID = createHash('sha256').update(`${process.pid}-${Date.now()}-${Math.random()}`).digest('hex').slice(0, 16);
+const SESSION_ID = generateId('telemetry_');
 
 // --- Config management ---
 

@@ -75,7 +75,7 @@ describe('StorageRecovery', () => {
     it('creates a snapshot', async () => {
         const snapshot = await recovery.createSnapshot();
 
-        expect(snapshot.id).toMatch(/^notention_snapshot_\d+_[a-z0-9]+$/);
+        expect(snapshot.id).toMatch(/^notention_snapshot_[A-Z0-9]{20}$/);
         expect(snapshot.schema).toEqual(validSchema);
         expect(snapshot.size).toBeGreaterThan(0);
     });

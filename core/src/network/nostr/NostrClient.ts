@@ -3,6 +3,7 @@ import { hexToBytes } from '../../utils/encoding.js';
 import { Logger } from '../../utils/logging.js';
 import { EventEnvelope, Filter as TransportFilter } from '../types.js';
 import { Outbox, OutboxEntry, createOutbox } from './Outbox.js';
+import { generateId } from '../../utils/common.js';
 
 const logger = Logger.create('NostrClient');
 
@@ -196,7 +197,7 @@ export class NostrClient {
     }
 
     subscribe(filters: TransportFilter[], onEvent: (envelope: EventEnvelope) => void, onEose: () => void): SubscriptionHandle {
-        const subId = `sub_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+        const subId = generateId('sub_');
         const nostrFilters = this.convertFilters(filters);
 
         this.subscriptions.set(subId, {

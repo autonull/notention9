@@ -6,6 +6,7 @@
 import type { Revision, RevisionStatus, RevisionSearchQuery } from './types.js';
 import { appendFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
+import { generateId } from '../utils/common.js';
 
 // --- Indexing ---
 
@@ -216,7 +217,7 @@ export function ensureJSONLDir(filePath: string): void {
 // --- Revision Creation ---
 
 export function createRevisionId(): string {
-    return `rev_${Date.now()}_${Math.random().toString(36).substring(2, 10)}`;
+    return generateId('rev_');
 }
 
 export function createRevisionTimestamp(): string {

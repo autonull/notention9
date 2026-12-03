@@ -1,6 +1,7 @@
 import { spawn, spawnSync } from 'node:child_process';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
+import { generateId } from '@notention/core/utils/common.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -66,5 +67,5 @@ export function runOptimizeTestAsync(options: RunOptions): Promise<{ status: num
 }
 
 export function createRunId(prefix = 'run'): string {
-    return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
+    return generateId(`${prefix}_`);
 }

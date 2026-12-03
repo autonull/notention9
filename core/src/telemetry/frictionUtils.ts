@@ -5,6 +5,7 @@
  */
 
 import type { EvidenceClass, JudgeProvenance } from '../schemas/evidence.js';
+import { generateId } from '../utils/common.js';
 
 // Re-export EvidenceClass for consumers
 export type { EvidenceClass } from '../schemas/evidence.js';
@@ -144,7 +145,7 @@ export function filterFrictionEventsSince<T extends {timestamp?: string}>(events
  */
 export function createSessionId(): string {
     const uuid = globalThis.crypto?.randomUUID?.();
-    return uuid ?? `s-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+    return uuid ?? generateId('s_');
 }
 
 export interface FrictionAggregate {

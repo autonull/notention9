@@ -28,6 +28,7 @@ import { getCaseStoreRegistry, resetCaseStoreRegistry, createInMemoryCaseStore }
 import { getEventStoreRegistry, resetEventStoreRegistry, createJSONLEventStore } from '../telemetry/eventStore/index.js';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
+import { generateId } from '../utils/common.js';
 import { mkdirSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 
 // --- Test Data Factories ---
@@ -186,7 +187,7 @@ describe('Matrix Test: Plugin Combinations', () => {
     let tmpDir: string;
     
     beforeEach(() => {
-        tmpDir = join(tmpdir(), `notention-matrix-${Date.now()}-${Math.random().toString(36).slice(2)}`);
+        tmpDir = join(tmpdir(), generateId('notention-matrix-'));
         mkdirSync(tmpDir, { recursive: true });
     });
     
@@ -313,7 +314,7 @@ describe('Matrix Test: LLM/Human Judges (smoke)', () => {
     let tmpDir: string;
     
     beforeEach(() => {
-        tmpDir = join(tmpdir(), `notention-matrix-${Date.now()}-${Math.random().toString(36).slice(2)}`);
+        tmpDir = join(tmpdir(), generateId('notention-matrix-'));
         mkdirSync(tmpDir, { recursive: true });
     });
     

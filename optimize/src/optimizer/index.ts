@@ -1,6 +1,7 @@
 import { getRevisionStore } from '@notention/core/telemetry/revisionStore';
 import { logEvent } from '@notention/core/telemetry/ledger';
 import { readManifest } from '@notention/core/eval/caseManifest';
+import { generateId } from '@notention/core/utils/common.js';
 import {
     type OptimizerConfig,
     type OptimizerCandidate,
@@ -24,7 +25,7 @@ import { saveResults } from './saveResults.js';
  * Run a single optimizer cycle
  */
 export async function runOptimizerCycle(config: OptimizerConfig = defaultOptimizerConfig()): Promise<OptimizerResult> {
-    const cycleId = `opt_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`;
+    const cycleId = generateId('opt_');
     const startTime = Date.now();
     const revisionStore = getRevisionStore();
     const manifest = readManifest();

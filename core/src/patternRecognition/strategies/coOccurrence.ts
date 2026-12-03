@@ -1,5 +1,6 @@
 import type { Note, Property } from '../../types/index.js';
 import type { Pattern } from '../types.js';
+import { generatePatternId } from '../../utils/common.js';
 
 /**
  * Co-occurrence Pattern Discovery Strategy
@@ -134,7 +135,7 @@ function createCoOccurrencePattern(
     const [keyB, opB] = propB.key.split('_');
 
     return {
-        id: `pattern_co_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+        id: generatePatternId('pattern_co_'),
         name: `Co-occurrence: ${propA.key} & ${propB.key}`,
         description: `Pattern detected: ${propA.key} often appears with ${propB.key}`,
         conditions: [

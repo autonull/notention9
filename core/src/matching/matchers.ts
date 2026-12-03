@@ -2,7 +2,7 @@ import type { Property, PropertyMatch, MatchDetails, MatchType } from './types.j
 import { CANONICAL, NUMERIC_OPS, DATE_OPS, GEO_OPS } from './constants.js';
 import { levenshteinDistance } from '../utils/string.js';
 import {
-    normalizeTerm as normalizeTermUtil,
+    normalizeTerm,
     fuzzyMatchScore,
     matchStrings,
     StringMatchResult
@@ -26,9 +26,6 @@ export const createMatch = (
     reason: string,
     details?: MatchDetails
 ): PropertyMatch => ({ requestProp, offerProp, compatibility, reason, details });
-
-export const normalizeTerm = (term: string): string =>
-    term ? CANONICAL[term.toLowerCase().trim()] ?? term.toLowerCase().trim() : '';
 
 const OPERATOR_MAP: Record<string, string> = {
     'less than': '<',
@@ -279,8 +276,8 @@ export const evaluateEnum = (request: Property, offer: Property): PropertyMatch 
     const offerVal = offer.values[0];
     const reqVal = request.values[0];
 
-    const normalizedOffer = normalizeTermUtil(offerVal);
-    const normalizedReq = normalizeTermUtil(reqVal);
+    const normalizedOffer = normalizeTerm(offerVal, CANONICAL);
+    const normalizedReq = normalizeTerm(reqVal, CANONICAL);
 
     if (normalizedOffer === normalizedReq) {
         return createMatch(request, offer, 1, 'Exact enum match', { type: 'exact' });

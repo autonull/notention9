@@ -24,6 +24,7 @@ export {
     retry,
     type RetryOptions,
     generateId,
+    generatePatternId,
     safeDivide,
     clamp,
     average,

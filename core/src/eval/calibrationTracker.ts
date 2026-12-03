@@ -10,6 +10,7 @@ import type { EventStore } from '../telemetry/eventStore/index.js';
 import type { ExtendedCaseVerdict, EvidenceClass } from '../schemas/verdictResult.js';
 import type { JudgeProvenance } from '../schemas/evidence.js';
 import { logWarn, logError } from '../utils/logging.js';
+import { generateId } from '../utils/common.js';
 
 // --- Types ---
 
@@ -148,7 +149,7 @@ export class CalibrationTracker {
         }
         
         const record: CalibrationRecord = {
-            id: `cal_${caseId}_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`,
+            id: generateId(`cal_${caseId}_`),
             timestamp: new Date().toISOString(),
             caseId,
             revisionId,
