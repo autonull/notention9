@@ -520,10 +520,10 @@ export type {
 } from './network/share.js';
 export { openShare, sealShare, SHARE_SEAL_PREFIX, SHARE_SEAL_VERSION } from './network/shareSeal.js';
 
-// Validation - from utils/attributeValidation.js
+// Validation - from utils/validation.js
 export {
     validateAttributeValue,
-} from './utils/attributeValidation.js';
+} from './utils/validation.js';
 
 // New extensibility modules (namespace exports)
 export * as suggestions from './suggestions/note/index.js';
