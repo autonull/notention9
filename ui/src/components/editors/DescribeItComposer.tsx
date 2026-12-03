@@ -10,6 +10,19 @@ import { tone } from '../../styles/tone';
 import { CheckIcon, XMarkIcon, SparklesIcon, RefreshIcon, AlertCircleIcon } from '../ui/icons';
 import type { OntologyNode } from '@notention/core';
 
+type Proposal = {
+    property: {
+        key: string;
+        operator: string;
+        values: string[];
+        role: string;
+        confidence: number;
+        provenance: string;
+    };
+    confidence: number;
+    status: 'pending' | 'accepted' | 'rejected';
+};
+
 interface DescribeItComposerProps {
     value?: string;
     onChange?: (value: string) => void;
@@ -23,20 +36,9 @@ interface DescribeItComposerProps {
         values?: string[];
         unit?: string;
     }>;
-    proposals?: Array<{
-        property: {
-            key: string;
-            operator: string;
-            values: string[];
-            role: string;
-            confidence: number;
-            provenance: string;
-        };
-        confidence: number;
-        status: 'pending' | 'accepted' | 'rejected';
-    }>;
-    onAcceptProposal?: (property: DescribeItComposerProps['proposals'][0]['property']) => void;
-    onRejectProposal?: (property: DescribeItComposerProps['proposals'][0]['property']) => void;
+    proposals?: Proposal[];
+    onAcceptProposal?: (property: Proposal['property']) => void;
+    onRejectProposal?: (property: Proposal['property']) => void;
     onSuggest?: (value: string) => void;
     suggestStatus?: 'idle' | 'loading' | 'error';
     suggestError?: string | null;
@@ -108,11 +110,11 @@ export function DescribeItComposer({
         }
     }, [value, onChange, ontology.length, readOnly, showSuggestions, suggestionIndex]);
 
-    const handleAccept = useCallback((proposal: DescribeItComposerProps['proposals'][0]) => {
+    const handleAccept = useCallback((proposal: Proposal) => {
         onAcceptProposal?.(proposal.property);
     }, [onAcceptProposal]);
 
-    const handleReject = useCallback((proposal: DescribeItComposerProps['proposals'][0]) => {
+    const handleReject = useCallback((proposal: Proposal) => {
         onRejectProposal?.(proposal.property);
     }, [onRejectProposal]);
 
