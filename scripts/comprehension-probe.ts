@@ -26,6 +26,7 @@ import {readFrictionJournal} from '../ui/test/support/journal';
 import {demoNotes, defaultSettings} from '../ui/test/fixtures/workspace';
 import {importFrictionEvents, type FrictionEvent} from '../core/src/telemetry/journal';
 import {filterFrictionEventsSince, parseFrictionJsonl} from '../core/src/telemetry/frictionUtils';
+import { sleep } from '../core/src/utils/common.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
@@ -144,10 +145,6 @@ const reader = new LineReader();
 
 function ask(question: string): Promise<string> {
     return reader.ask(question);
-}
-
-function sleep(ms: number): Promise<void> {
-    return new Promise(resolve => setTimeout(resolve, ms));
 }
 
 async function waitForServer(url: string, timeoutMs = 60_000): Promise<boolean> {

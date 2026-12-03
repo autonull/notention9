@@ -10,6 +10,7 @@ import { dirname, join } from 'node:path';
 import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { getOntology, collectOntologyKeysInTree, type OntologyNode } from '@notention/core';
+import { getProjectRoot } from '../../config.js';
 
 function getOntologyArray(): OntologyNode[] {
     return Array.from(getOntology().nodes.values());
@@ -56,17 +57,6 @@ interface OntologyAuditResult {
     recommendations: string[];
 }
 
-async function getProjectRoot(): Promise<string> {
-    let root = process.cwd();
-    while (root !== '/') {
-        if (existsSync(join(root, 'pnpm-workspace.yaml'))) {
-            return root;
-        }
-        root = join(root, '..');
-    }
-    return process.cwd();
-}
-
 function flattenKeys(keys: Iterable<string>): string[] {
     return [...new Set([...keys].map(key => key.split('.').pop() ?? key))].sort();
 }
@@ -86,7 +76,7 @@ function extractKeysFromProperties(properties: Array<{ key: string; operator?: s
 async function analyzeExtractionCases(): Promise<{ keysUsed: Set<string>; casesAnalyzed: number }> {
     const manifest = readManifest();
     const extractionCases = manifest.cases.filter((c: any) => c.qualityFamily === 'extraction');
-    const projectRoot = await getProjectRoot();
+    const projectRoot = getProjectRoot();
     
     const keysUsed = new Set<string>();
     let casesAnalyzed = 0;
@@ -123,7 +113,7 @@ async function analyzeExtractionCases(): Promise<{ keysUsed: Set<string>; casesA
 async function analyzeMatchCases(): Promise<{ keysUsed: Set<string>; casesAnalyzed: number }> {
     const manifest = readManifest();
     const matchCases = manifest.cases.filter((c: any) => c.qualityFamily === 'match');
-    const projectRoot = await getProjectRoot();
+    const projectRoot = getProjectRoot();
     
     const keysUsed = new Set<string>();
     let casesAnalyzed = 0;

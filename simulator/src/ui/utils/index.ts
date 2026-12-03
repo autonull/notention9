@@ -31,11 +31,7 @@ export const debounce = <T extends (...args: unknown[]) => unknown>(
   };
 };
 
-export const generateId = (): string =>
-  `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
-
-export const isMac = (): boolean =>
-  typeof navigator !== 'undefined' && navigator.platform.includes('Mac');
+export { generateId, isMac } from '@notention/core';
 
 export const isInputFocused = (target: HTMLElement | null): boolean => {
   if (!target) return false;

@@ -141,14 +141,51 @@ export type {
 } from './telemetry/revisionDriver.js';
 
 // New extensibility modules
-export * from './ontology/index.js';
 export * from './suggestions/index.js';
 // test-utils is deliberately NOT re-exported here: it imports vitest, and this
 // barrel is the entry point of the shipped bundle. Test helpers stay behind the
 // dedicated '@notention/core/test-utils' subpath export.
 export * from './validation/index.js';
 export * from './help/index.js';
-export * from './config.js';
+export {
+    IS_DEV,
+    IS_PROD,
+    IS_TEST,
+    getNotentionProjectRoot,
+    getOptimizeDir,
+    SEMANTIC_NOTE_KIND,
+    NOTE_STATUS,
+    EMERGENT_NODE_ID,
+    EMERGENT_NODE_LABEL,
+    DATE_PROPERTY_KEYS,
+    SUGGESTION_THRESHOLD,
+    ISODATE_REGEX,
+    GEO_REGEX,
+    RANGE_REGEX,
+    NUMERIC_OPS,
+    DATE_OPS,
+    GEO_OPS,
+    CANONICAL,
+    SYMBOL_TO_OP,
+    COMMON_WORDS,
+    REGEX,
+    SYMBOLIC_REGEXES,
+    DAILY_PROMPTS,
+    SEAM_ROLES,
+    resolveSeamId,
+    getSeamIdsForRole,
+    UI_CONSTANTS,
+    isMac,
+    MOD_LABEL,
+    ALT_LABEL,
+    modShortcut,
+    loadLoopConfigSchema,
+    validateLoopConfig,
+    FEATURES,
+} from './config.js';
+export type {
+    LoopConfigSchema,
+} from './config.js';
 export * from './events/index.js';
 
 // UI exports

@@ -339,8 +339,18 @@ export const UI_CONSTANTS = {
 // Platform Constants
 // ============================================================================
 
-export const isMac = typeof navigator !== 'undefined' && navigator.platform === 'MacIntel';
-export const MOD_LABEL = isMac ? '⌘' : 'Ctrl';
+/**
+ * Detects if running on a Mac-like platform (Mac, iPhone, iPad, iPod)
+ * Works in browser environments; returns false in Node.js
+ */
+export function isMac(): boolean {
+    return typeof navigator !== 'undefined' 
+        && /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent);
+}
+
+const _isMac = isMac();
+export const MOD_LABEL = _isMac ? '⌘' : 'Ctrl';
+export const ALT_LABEL = _isMac ? '⌥' : 'Alt';
 
 export function modShortcut(key: string): string {
     return `${MOD_LABEL}+${key}`;

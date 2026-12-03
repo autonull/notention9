@@ -29,6 +29,9 @@
       ],
       "@notention/core/*": [
         "../core/src/*"
+      ],
+      "@notention/core/config": [
+        "../core/src/config.ts"
       ]
     },
     "allowImportingTsExtensions": true,

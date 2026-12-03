@@ -18,6 +18,7 @@ import { evaluateGoldenSet, type GoldenCase, type Provider, DeterministicProvide
 import { LlamaCppProvider as NewLlamaCppProvider, type LlamaCppProviderOptions } from '../../prompts/providers/llamaCppProvider.js';
 import { normalizeProperty, scoreExtraction } from '../../prompts/policy.js';
 import type { LabelledCase } from '../../prompts/fewShot.js';
+import { getProjectRoot } from '../../config.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -61,17 +62,6 @@ interface EvalLocalResult {
 
 const DEFAULT_PASS_THRESHOLD = 0.75;
 const CACHE_DIR = join('data', 'eval', 'cache');
-
-async function getProjectRoot(): Promise<string> {
-    let root = process.cwd();
-    while (root !== '/') {
-        if (existsSync(join(root, 'pnpm-workspace.yaml'))) {
-            return root;
-        }
-        root = join(root, '..');
-    }
-    return process.cwd();
-}
 
 function getProviderHash(options: LlamaCppProviderOptions): string {
     const keyParts = [
@@ -184,7 +174,7 @@ export class EvalLocalCommand extends Command {
                 disposeBetweenCases: args.disposeBetweenCases,
             };
             const providerHash = getProviderHash(providerOptions);
-            const projectRoot = await getProjectRoot();
+            const projectRoot = getProjectRoot();
             const cacheDir = join(projectRoot, CACHE_DIR);
 
             let cache = new Map<string, CacheEntry>();
