@@ -1,7 +1,6 @@
 import { z } from 'zod';
 import { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
-import { Logger, type ActionKind, type CapabilityType } from '@notention/core';
-import { guardrail, type SideEffect } from '@notention/optimize/policy';
+import { Logger, type ActionKind, type CapabilityType, type SideEffect, isConsequentialEffect, guardrail } from '@notention/core';
 import { approvalBroker, type ApprovalBroker } from './ApprovalBroker.js';
 
 export interface ToolDefinition {

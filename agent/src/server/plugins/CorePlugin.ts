@@ -7,7 +7,7 @@ import { PersistenceService } from '../../persistence.js';
 import { Capabilities } from '../../core/Capabilities.js';
 import { tryCatch, tryCatchSync, createSuccessResponse } from '../../utils/errorHandling.js';
 import { log } from '../../core/utils.js';
-import { SideEffect } from '@notention/optimize/policy';
+import { SideEffect } from '@notention/core';
 import { noteCreateSchema, noteUpdateSchema, noteDeleteSchema, notesSearchSchema, notesReadSchema, capabilitiesSchema, propertiesArraySchema } from '../../schemas/index.js';
 
 export class CorePlugin implements AgentPlugin {

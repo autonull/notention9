@@ -1,4 +1,4 @@
-import { guardrail as optimizeGuardrail } from '@notention/optimize/policy';
+import { guardrail as optimizeGuardrail } from '@notention/core';
 import { getOptimizeLogPathSync } from '@notention/core/constants/paths';
 import { appendFileSync, existsSync, mkdirSync } from 'fs';
 import { dirname } from 'path';

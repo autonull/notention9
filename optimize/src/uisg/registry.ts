@@ -2,7 +2,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import type { UisgGraph, UisgNode } from './types.js';
 import { ROOT } from './paths.js';
-import { EFFECT_ACTIONS } from '../policy.js';
+import { EFFECT_ACTIONS } from '@notention/core';
 
 
 export interface ComponentRegistry {

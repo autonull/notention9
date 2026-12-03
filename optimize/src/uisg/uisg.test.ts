@@ -22,7 +22,7 @@ import { loadRegressionCatalogue, runSeededRegressions } from './regressions.js'
 import { buildManifest, loadManifest } from './manifest.js';
 import { buildComponentRegistry, validateAgainstRegistry } from './registry.js';
 import { syncGraphWithCode, journeyStepsToGraph, validateGraphTruth, checkReadmeCounts } from './sync.js';
-import { isConsequentialEffect } from '../policy.js';
+import { isConsequentialEffect } from '@notention/core';
 
 const minimal: UisgGraph = {
     version: UISG_SCHEMA_VERSION,
