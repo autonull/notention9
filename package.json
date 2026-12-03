@@ -76,7 +76,8 @@
     "preference-exp": "tsx scripts/run-preference-experiment.ts",
     "bench:plugins": "tsx scripts/bench-plugins.ts",
     "lint:ui-layers": "node scripts/check-ui-layers.mjs",
-    "uisg:check": "tsx optimize/src/uisg/cli.ts check"
+    "uisg:check": "tsx optimize/src/uisg/cli.ts check",
+    "phase6:deduplicate": "tsx scripts/phase6-deduplicate-graph.ts"
   },
   "dependencies": {
     "@meshtastic/core": "^2.6.7",
