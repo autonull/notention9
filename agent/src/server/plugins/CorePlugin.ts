@@ -8,6 +8,7 @@ import { Capabilities } from '../../core/Capabilities.js';
 import { tryCatch, tryCatchSync, createSuccessResponse } from '../../utils/errorHandling.js';
 import { log } from '../../core/utils.js';
 import { SideEffect } from '@notention/optimize/policy';
+import { noteCreateSchema, noteUpdateSchema, noteDeleteSchema, notesSearchSchema, notesReadSchema, capabilitiesSchema, propertiesArraySchema } from '../../schemas/index.js';
 
 export class CorePlugin implements AgentPlugin {
     name = 'core';
@@ -28,16 +29,7 @@ export class CorePlugin implements AgentPlugin {
         // Create Note
         registry.register('create_note', {
             description: 'Create a new note',
-            schema: z.object({
-                title: z.string(),
-                content: z.string(),
-                tags: z.array(z.string()).optional(),
-                properties: z.array(z.object({
-                    key: z.string(),
-                    operator: z.string(),
-                    values: z.array(z.string())
-                })).optional()
-            }),
+            schema: noteCreateSchema,
             sideEffect: 'write' as SideEffect,
             handler: async (args) => {
                 const { title, content, tags, properties } = args;
@@ -64,17 +56,7 @@ export class CorePlugin implements AgentPlugin {
         // Update Note
         registry.register('update_note', {
             description: 'Update an existing note',
-            schema: z.object({
-                id: z.string(),
-                title: z.string().optional(),
-                content: z.string().optional(),
-                tags: z.array(z.string()).optional(),
-                properties: z.array(z.object({
-                    key: z.string(),
-                    operator: z.string(),
-                    values: z.array(z.string())
-                })).optional()
-            }),
+            schema: noteUpdateSchema,
             sideEffect: 'write' as SideEffect,
             handler: async ({ id, title, content, tags, properties }) => {
                 return tryCatch(async () => {
@@ -101,7 +83,7 @@ export class CorePlugin implements AgentPlugin {
         // Delete Note
         registry.register('delete_note', {
             description: 'Delete a note by ID',
-            schema: z.object({ id: z.string() }),
+            schema: noteDeleteSchema,
             sideEffect: 'consequential' as SideEffect,
             handler: async ({ id }) => {
                 return tryCatch(async () => {
@@ -114,10 +96,7 @@ export class CorePlugin implements AgentPlugin {
         // Search Notes
         registry.register('search_notes', {
             description: 'Search notes by query and/or tags',
-            schema: z.object({
-                query: z.string().optional(),
-                tags: z.array(z.string()).optional()
-            }),
+            schema: notesSearchSchema,
             sideEffect: 'read' as SideEffect,
             handler: async ({ query, tags }) => {
                 return tryCatch(
@@ -131,10 +110,7 @@ export class CorePlugin implements AgentPlugin {
         // Read Notes
         registry.register('read_notes', {
             description: 'Read all notes with pagination',
-            schema: z.object({
-                limit: z.number().optional().default(50),
-                offset: z.number().optional().default(0)
-            }),
+            schema: notesReadSchema,
             sideEffect: 'read' as SideEffect,
             handler: async ({ limit, offset }) => {
                 return tryCatch(async () => {
@@ -149,7 +125,7 @@ export class CorePlugin implements AgentPlugin {
         // Get Capabilities
         registry.register('get_capabilities', {
             description: 'Get system capabilities',
-            schema: z.object({}),
+            schema: capabilitiesSchema,
             sideEffect: 'read' as SideEffect,
             handler: async () => {
                 return tryCatchSync(() => {

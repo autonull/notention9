@@ -5,6 +5,7 @@ import { SuggestionOrchestrator, type SuggestionEvent } from '@notention/core';
 import { PersistenceService } from '../../persistence.js';
 import { tryCatch, tryCatchSync, createSuccessResponse } from '../../utils/errorHandling.js';
 import { logInfo, logDebug } from '@notention/core';
+import { noteIdSchema, suggestionIdSchema } from '../../schemas/index.js';
 
 export class SuggestionPlugin implements AgentPlugin {
   name = 'suggestions';
@@ -24,9 +25,7 @@ export class SuggestionPlugin implements AgentPlugin {
   private registerSuggestionTools(registry: McpToolRegistry): void {
     registry.register('get_note_suggestions', {
       description: 'Get suggestions for a note',
-      schema: z.object({
-        noteId: z.string()
-      }),
+      schema: noteIdSchema,
       sideEffect: 'read' as const,
       handler: async ({ noteId }) => {
         return tryCatch(async () => {
@@ -38,9 +37,7 @@ export class SuggestionPlugin implements AgentPlugin {
 
     registry.register('refresh_note_suggestions', {
       description: 'Refresh suggestions for a note',
-      schema: z.object({
-        noteId: z.string()
-      }),
+      schema: noteIdSchema,
       sideEffect: 'write' as const,
       handler: async ({ noteId }) => {
         return tryCatch(async () => {
@@ -56,9 +53,7 @@ export class SuggestionPlugin implements AgentPlugin {
 
     registry.register('apply_suggestion', {
       description: 'Apply a suggestion to a note',
-      schema: z.object({
-        suggestionId: z.string()
-      }),
+      schema: suggestionIdSchema,
       sideEffect: 'write' as const,
       handler: async ({ suggestionId }) => {
         return tryCatch(async () => {
@@ -72,9 +67,7 @@ export class SuggestionPlugin implements AgentPlugin {
 
     registry.register('dismiss_suggestion', {
       description: 'Dismiss a suggestion',
-      schema: z.object({
-        suggestionId: z.string()
-      }),
+      schema: suggestionIdSchema,
       sideEffect: 'write' as const,
       handler: async ({ suggestionId }) => {
         return tryCatch(async () => {
@@ -88,9 +81,7 @@ export class SuggestionPlugin implements AgentPlugin {
 
     registry.register('generate_suggestions_on_publish', {
       description: 'Generate suggestions when a note is published',
-      schema: z.object({
-        noteId: z.string()
-      }),
+      schema: noteIdSchema,
       sideEffect: 'write' as const,
       handler: async ({ noteId }) => {
         return tryCatch(async () => {
@@ -106,9 +97,7 @@ export class SuggestionPlugin implements AgentPlugin {
 
     registry.register('generate_suggestions_on_match', {
       description: 'Generate suggestions when a match arrives',
-      schema: z.object({
-        noteId: z.string()
-      }),
+      schema: noteIdSchema,
       sideEffect: 'write' as const,
       handler: async ({ noteId }) => {
         return tryCatch(async () => {

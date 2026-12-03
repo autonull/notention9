@@ -5,6 +5,7 @@ import { PersistenceService } from '../../persistence.js';
 import { Note, Property } from '@notention/core';
 import { tryCatch } from '../../utils/errorHandling.js';
 import { log } from '../../core/utils.js';
+import { batchDeleteSchema, batchUpdateSchema } from '../../schemas/index.js';
 
 export class BatchPlugin implements AgentPlugin {
     name = 'batch';
@@ -14,9 +15,7 @@ export class BatchPlugin implements AgentPlugin {
         // Batch Delete
         registry.register('batch_delete_notes', {
             description: 'Delete multiple notes by ID',
-            schema: z.object({
-                ids: z.array(z.string()).describe('List of Note IDs to delete')
-            }),
+            schema: batchDeleteSchema,
             handler: async ({ ids }) => {
                 const results = await this.executeBatch(ids, async (id) => {
                     await PersistenceService.deleteNoteSafe(id);
@@ -33,14 +32,7 @@ export class BatchPlugin implements AgentPlugin {
         // Batch Update
         registry.register('batch_update_notes', {
             description: 'Update multiple notes with the same changes',
-            schema: z.object({
-                ids: z.array(z.string()).describe('List of Note IDs to update'),
-                updates: z.object({
-                    tags: z.array(z.string()).optional(),
-                    priority: z.number().optional(),
-                    status: z.string().optional()
-                }).describe('Properties to apply to all notes')
-            }),
+            schema: batchUpdateSchema,
             handler: async ({ ids, updates }) => {
                 const results = await this.executeBatch(ids, async (id) => {
                     const note = await PersistenceService.getNoteSafe(id);
