@@ -3,86 +3,80 @@
 // Template: item
 // Source surface: surface.mobilecapture
 
-import { describe, it, expect } from 'vitest';
+import { MobileCapture } from '../../components/items/MobileCapture';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { MobileCapture } from '@/components/items/MobileCapture';
-import { ScoredMatch, PropertyMatch, MatchDetails, Property, Note, MatchResult } from '@notention/core';
+import { describe, it, expect, vi } from 'vitest';
 
-const mockNote: Note = {
-    id: 'test-note-1',
-    title: 'Test Note',
-    content: 'Test content',
-    tags: [],
-    properties: [],
-    createdAt: '2024-01-01T00:00:00.000Z',
-    updatedAt: '2024-01-01T00:00:00.000Z',
-    source: { type: 'user', identifier: 'test', timestamp: Date.now() },
-    privacy: 'private',
-    priority: 0,
-};
-
-const mockProperty: Property = {
-    key: 'framework',
-    operator: 'is',
-    values: ['React'],
-    role: 'constraint',
-    confidence: 1,
-    provenance: 'deterministic',
-};
-
-const mockMatch: ScoredMatch = {
-    note: mockNote,
+const mockMatch = {
+    note: { id: 'test-1', title: 'Test Note', content: 'Test content', author: 'author-1' },
     result: {
         score: 0.85,
         matches: [
-            {
-                requestProp: mockProperty,
-                offerProp: mockProperty,
-                compatibility: 1,
-                reason: 'Exact match on framework',
-                details: { type: 'exact' } as MatchDetails,
-            },
+            { requestProp: { key: 'skill', operator: 'eq', values: ['typescript'] }, offerProp: { key: 'skill', operator: 'eq', values: ['typescript'] }, compatibility: 1, reason: 'exact_match' },
+            { requestProp: { key: 'availability', operator: 'includes', values: ['weekends'] }, offerProp: { key: 'schedule', operator: 'includes', values: ['weekends'] }, compatibility: 1, reason: 'cross_key_match' },
         ],
-        conflicts: [],
-        missing: [],
-    } as MatchResult,
-    direction: 'incoming',
+        conflicts: [
+            { requestProp: { key: 'price', operator: 'lte', values: ['50'] }, offerProp: { key: 'rate', operator: 'eq', values: ['75'] }, compatibility: 0, reason: 'value_mismatch' },
+        ],
+        missing: [
+            { key: 'certification', operator: 'eq', values: ['aws'] },
+        ],
+    },
+    direction: 'request',
 };
 
 describe('MobileCapture (generated)', () => {
-    it('renders with score and match badges', () => {
+    it('renders match card with title and score', () => {
         render(<MobileCapture match={mockMatch} isLocal={false} />);
         expect(screen.getByTestId('mobile-capture')).toBeInTheDocument();
-        expect(screen.getByText('85%')).toBeInTheDocument();
-        expect(screen.getByText('match')).toBeInTheDocument();
+        expect(screen.getByText('Test Note')).toBeInTheDocument();
+        expect(screen.getByText('Score: 85%')).toBeInTheDocument();
     });
 
-    it('renders match badge for exact match', () => {
+    it('shows match type badge', () => {
         render(<MobileCapture match={mockMatch} isLocal={false} />);
-        expect(screen.getByText('framework: React')).toBeInTheDocument();
+        expect(screen.getByText('Request')).toBeInTheDocument();
+    });
+
+    it('shows matches with reasons', () => {
+        render(<MobileCapture match={mockMatch} isLocal={false} />);
+        expect(screen.getByText('Exact Match')).toBeInTheDocument();
+        expect(screen.getByText('Cross Key Match')).toBeInTheDocument();
+    });
+
+    it('shows conflicts', () => {
+        render(<MobileCapture match={mockMatch} isLocal={false} />);
+        expect(screen.getByText('Value Mismatch')).toBeInTheDocument();
+        expect(screen.getByText(/expected 50/)).toBeInTheDocument();
+    });
+
+    it('shows missing properties', () => {
+        render(<MobileCapture match={mockMatch} isLocal={false} />);
+        expect(screen.getByTestId('mobile-capture')).toHaveTextContent(/Missing/);
+        expect(screen.getByTestId('mobile-capture')).toHaveTextContent(/certification/);
     });
 
     it('shows Connect button for non-local non-contact match', () => {
-        render(<MobileCapture match={mockMatch} isLocal={false} isContact={false} />);
-        expect(screen.getByTestId('match-connect-button')).toBeInTheDocument();
+        render(<MobileCapture match={mockMatch} isLocal={false} isContact={false} onConnect={() => {}} />);
+        expect(screen.getByTestId('mobile-capture-connect-button')).toBeInTheDocument();
     });
 
     it('shows Respond button for local match', () => {
-        render(<MobileCapture match={mockMatch} isLocal={true} />);
-        expect(screen.getByTestId('match-respond-button')).toBeInTheDocument();
+        render(<MobileCapture match={mockMatch} isLocal={true} onRespond={() => {}} />);
+        expect(screen.getByTestId('mobile-capture-respond-button')).toBeInTheDocument();
     });
 
     it('toggles explanation details on button click', () => {
         render(<MobileCapture match={mockMatch} isLocal={false} />);
-        const toggleButton = screen.getByTestId('match-explanation-toggle');
-        expect(screen.queryByTestId('match-explanation-details')).not.toBeInTheDocument();
+        const toggleButton = screen.getByTestId('mobile-capture-explanation-toggle');
+        expect(screen.queryByTestId('mobile-capture-explanation-details')).not.toBeInTheDocument();
         fireEvent.click(toggleButton);
-        expect(screen.getByTestId('match-explanation-details')).toBeInTheDocument();
+        expect(screen.getByTestId('mobile-capture-explanation-details')).toBeInTheDocument();
     });
 
     it('has proper accessibility attributes', () => {
         render(<MobileCapture match={mockMatch} isLocal={false} />);
-        const toggleButton = screen.getByTestId('match-explanation-toggle');
+        const toggleButton = screen.getByTestId('mobile-capture-explanation-toggle');
         expect(toggleButton).toHaveAttribute('aria-expanded', 'false');
         fireEvent.click(toggleButton);
         expect(toggleButton).toHaveAttribute('aria-expanded', 'true');

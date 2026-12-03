@@ -3,9 +3,9 @@
 // Template: status
 // Source surface: surface.degradedbanner
 
-import { describe, it, expect, vi } from 'vitest';
+import { DegradedBanner } from '../../components/status/DegradedBanner';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { DegradedBanner } from '@/components/status/DegradedBanner';
+import { describe, it, expect, vi } from 'vitest';
 
 describe('DegradedBanner (generated)', () => {
     it('renders loading state with spinner', () => {

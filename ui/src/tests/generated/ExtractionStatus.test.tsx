@@ -3,9 +3,9 @@
 // Template: status
 // Source surface: surface.extractionstatus
 
-import { describe, it, expect, vi } from 'vitest';
+import { ExtractionStatus } from '../../components/status/ExtractionStatus';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { ExtractionStatus } from '@/components/status/ExtractionStatus';
+import { describe, it, expect, vi } from 'vitest';
 
 describe('ExtractionStatus (generated)', () => {
     it('renders loading state with spinner', () => {

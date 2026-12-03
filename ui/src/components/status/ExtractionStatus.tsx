@@ -7,15 +7,7 @@ import React from 'react';
 import { cn } from '../../utils/ui';
 import { Button } from '../ui/Button';
 import { tone } from '../../styles/tone';
-import {
-    LoadingSpinner,
-    CheckCircleIcon,
-    ExclamationTriangleIcon,
-    XCircleIcon,
-    InfoIcon,
-    GlobeIcon,
-    CpuChipIcon,
-} from '../ui/icons';
+import { LoadingSpinner, CheckCircleIcon, ExclamationTriangleIcon, XCircleIcon, InfoIcon, GlobeIcon, CpuChipIcon } from '../ui/icons';
 
 export type StatusKind = 'loading' | 'success' | 'warning' | 'error' | 'info';
 export type StatusSize = 'compact' | 'default';

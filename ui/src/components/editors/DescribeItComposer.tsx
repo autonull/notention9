@@ -3,64 +3,58 @@
 // Template: editor
 // Source surface: surface.describeitcomposer
 
-import React, { useState, useCallback, useEffect, useRef } from 'react';
+import React, { useRef, useCallback, useEffect, useState } from 'react';
 import { cn } from '../../utils/ui';
 import { Button } from '../ui/Button';
-import { Toolbar } from '../ui/kit';
-import { SparklesIcon, BoldIcon, ItalicIcon, ListIcon, CodeBlockIcon, LinkIcon } from '../ui/icons';
-import type { Property, OntologyNode } from '@notention/core';
+import { tone } from '../../styles/tone';
+import { CheckIcon, XMarkIcon, SparklesIcon, Loader2Icon, AlertCircleIcon } from '../ui/icons';
+import type { OntologyNode } from '@notention/core';
 
 interface DescribeItComposerProps {
-    /** Initial editor content (HTML or plain text) */
     value?: string;
-    /** Callback when content changes */
     onChange?: (value: string) => void;
-    /** Placeholder text */
     placeholder?: string;
-    /** Whether editor is in read-only mode */
     readOnly?: boolean;
-    /** Auto-focus on mount */
     autoFocus?: boolean;
-    /** Available ontology for property suggestions */
-    ontology?: OntologyNode[];
-    /** Current property suggestions */
-    proposals?: Array<{ property: Property; confidence: number; status: 'pending' | 'accepted' | 'rejected' }>;
-    /** Callback to accept a proposal */
-    onAcceptProposal?: (property: Property) => void;
-    /** Callback to reject a proposal */
-    onRejectProposal?: (property: Property) => void;
-    /** Callback to request AI suggestions */
-    onSuggest?: (text: string) => void;
-    /** Current suggestion status */
+    ontology?: Array<{
+        id: string;
+        label: string;
+        type: string;
+        values?: string[];
+        unit?: string;
+    }>;
+    proposals?: Array<{
+        property: {
+            key: string;
+            operator: string;
+            values: string[];
+            role: string;
+            confidence: number;
+            provenance: string;
+        };
+        confidence: number;
+        status: 'pending' | 'accepted' | 'rejected';
+    }>;
+    onAcceptProposal?: (property: DescribeItComposerProps['proposals'][0]['property']) => void;
+    onRejectProposal?: (property: DescribeItComposerProps['proposals'][0]['property']) => void;
+    onSuggest?: (value: string) => void;
     suggestStatus?: 'idle' | 'loading' | 'error';
-    /** Error message if suggestion failed */
     suggestError?: string | null;
-    /** Provider info for attribution */
     providerKind?: 'heuristic' | 'local-model' | 'remote';
-    /** Additional CSS classes */
     className?: string;
-    /** Test ID for the editor root */
     testId?: string;
 }
 
-const TOOLBAR_BUTTONS = [
-    { id: 'bold', icon: BoldIcon, label: 'Bold', shortcut: 'Mod+B' },
-    { id: 'italic', icon: ItalicIcon, label: 'Italic', shortcut: 'Mod+I' },
-    { id: 'list', icon: ListIcon, label: 'List', shortcut: 'Mod+Shift+L' },
-    { id: 'code', icon: CodeBlockIcon, label: 'Inline code', shortcut: 'Mod+E' },
-    { id: 'link', icon: LinkIcon, label: 'Link', shortcut: 'Mod+K' },
-] as const;
-
-const SOURCE_LABELS: Record<string, string> = {
-    heuristic: 'No model configured. Suggestions from local rules.',
-    'local-model': 'A model runs in this browser. Nothing leaves the device.',
-    remote: 'A model runs elsewhere. Text leaves the device once allowed.',
+const PROPOSAL_TONES: Record<string, keyof typeof tone> = {
+    pending: 'accent',
+    accepted: 'success',
+    rejected: 'danger',
 };
 
 export function DescribeItComposer({
     value = '',
     onChange,
-    placeholder = 'Start writing…',
+    placeholder = 'Type / for properties…',
     readOnly = false,
     autoFocus = false,
     ontology = [],
@@ -69,215 +63,212 @@ export function DescribeItComposer({
     onRejectProposal,
     onSuggest,
     suggestStatus = 'idle',
-    suggestError = null,
-    providerKind = 'heuristic',
+    suggestError,
+    providerKind,
     className,
     testId = 'describe-it-composer',
 }: DescribeItComposerProps) {
-    const [text, setText] = useState(value);
-    const [showProposals, setShowProposals] = useState(proposals.length > 0);
-    const editorRef = useRef<HTMLTextAreaElement>(null);
+    const textareaRef = useRef<HTMLTextAreaElement>(null);
+    const [showSuggestions, setShowSuggestions] = useState(false);
+    const [suggestionIndex, setSuggestionIndex] = useState(0);
 
     useEffect(() => {
-        setText(value);
-    }, [value]);
-
-    useEffect(() => {
-        if (autoFocus && editorRef.current) {
-            editorRef.current.focus();
+        if (autoFocus) {
+            textareaRef.current?.focus();
         }
     }, [autoFocus]);
 
-    const handleChange = useCallback((event: React.ChangeEvent<HTMLTextAreaElement>) => {
-        const newValue = event.target.value;
-        setText(newValue);
-        onChange?.(newValue);
+    const handleChange = useCallback((e: React.ChangeEvent<HTMLTextAreaElement>) => {
+        onChange?.(e.target.value);
     }, [onChange]);
 
-    const handleKeyDown = useCallback((event: React.KeyboardEvent<HTMLTextAreaElement>) => {
-        if (event.key === 'Tab') {
-            event.preventDefault();
-            const { selectionStart, selectionEnd } = event.currentTarget;
-            const newValue = text.slice(0, selectionStart) + '  ' + text.slice(selectionEnd);
-            setText(newValue);
-            onChange?.(newValue);
-            requestAnimationFrame(() => {
-                if (editorRef.current) {
-                    editorRef.current.selectionStart = selectionStart + 2;
-                    editorRef.current.selectionEnd = selectionStart + 2;
+    const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+        if (e.key === '/' && !readOnly) {
+            e.preventDefault();
+            setShowSuggestions(true);
+            setSuggestionIndex(0);
+        } else if (showSuggestions) {
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                setSuggestionIndex(i => Math.min(i + 1, ontology.length - 1));
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                setSuggestionIndex(i => Math.max(i - 1, 0));
+            } else if (e.key === 'Enter' || e.key === 'Tab') {
+                e.preventDefault();
+                const selected = ontology[suggestionIndex];
+                if (selected) {
+                    const newValue = value + selected.id + ': ';
+                    onChange?.(newValue);
                 }
-            });
+                setShowSuggestions(false);
+            } else if (e.key === 'Escape') {
+                setShowSuggestions(false);
+            }
         }
-    }, [text, onChange]);
+    }, [value, onChange, ontology.length, readOnly, showSuggestions, suggestionIndex]);
 
-    const handleFormat = useCallback((format: string) => {
-        if (!editorRef.current) return;
-        const { selectionStart, selectionEnd } = editorRef.current;
-        if (selectionStart === selectionEnd) return;
+    const handleAccept = useCallback((proposal: DescribeItComposerProps['proposals'][0]) => {
+        onAcceptProposal?.(proposal.property);
+    }, [onAcceptProposal]);
 
-        const before = text.slice(0, selectionStart);
-        const selected = text.slice(selectionStart, selectionEnd);
-        const after = text.slice(selectionEnd);
-        let wrapped = selected;
+    const handleReject = useCallback((proposal: DescribeItComposerProps['proposals'][0]) => {
+        onRejectProposal?.(proposal.property);
+    }, [onRejectProposal]);
 
-        switch (format) {
-            case 'bold': wrapped = `**${selected}**`; break;
-            case 'italic': wrapped = `*${selected}*`; break;
-            case 'code': wrapped = `\`${selected}\``; break;
-        }
-
-        const newValue = before + wrapped + after;
-        setText(newValue);
-        onChange?.(newValue);
-    }, [text, onChange]);
-
-    const handleSuggest = useCallback(() => {
-        onSuggest?.(text);
-    }, [text, onSuggest]);
+    const pendingProposals = proposals.filter(p => p.status === 'pending');
+    const acceptedProposals = proposals.filter(p => p.status === 'accepted');
 
     return (
-        <div
-            className={cn(
-                'flex flex-col gap-3 rounded-xl border border-[var(--app-line)] bg-[var(--app-surface)]',
-                className
-            )}
-            data-testid={testId}
-        >
-            {!readOnly && (
-                <Toolbar
-                    className="border-b border-[var(--app-line)] px-2 py-1.5"
-                    data-testid={testId + '-toolbar'}
-                >
-                    {TOOLBAR_BUTTONS.map(btn => (
-                        <Button
-                            key={btn.id}
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => handleFormat(btn.id)}
-                            disabled={readOnly}
-                            icon={btn.icon}
-                            aria-label={btn.label}
-                            title={`${btn.label} (${btn.shortcut})`}
-                            data-testid={testId + '-toolbar-' + btn.id}
-                        />
-                    ))}
-                    <div className="flex-1" />
-                    <Button
-                        variant="primary"
-                        size="sm"
-                        onClick={handleSuggest}
-                        disabled={suggestStatus === 'loading' || !text.trim() || readOnly}
-                        icon={SparklesIcon}
-                        data-testid={testId + '-suggest'}
-                    >
-                        {suggestStatus === 'loading' ? 'Thinking…' : 'Suggest details'}
-                    </Button>
-                </Toolbar>
-            )}
-
-            <div className="relative flex-1 min-h-0">
+        <div className={cn('editor-wrapper', className)} data-testid={testId}>
+            <div className="relative">
                 <textarea
-                    ref={editorRef}
-                    value={text}
+                    ref={textareaRef}
+                    value={value}
                     onChange={handleChange}
                     onKeyDown={handleKeyDown}
                     placeholder={placeholder}
                     readOnly={readOnly}
-                    autoFocus={autoFocus}
-                    rows={10}
-                    className="w-full min-h-[120px] rounded-xl border-none bg-transparent p-3 text-sm text-[var(--app-text)] focus:outline-none resize-none"
+                    className={cn(
+                        'w-full min-h-[100px] p-3 rounded-lg border bg-[var(--app-surface)] text-[var(--app-text)]',
+                        'placeholder-[var(--app-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--app-accent)]',
+                        'transition-colors resize-none font-mono text-sm leading-relaxed',
+                        readOnly && 'opacity-60 cursor-not-allowed',
+                        'border-[var(--app-line)]'
+                    )}
                     data-testid={testId + '-input'}
                     aria-label="Editor content"
+                    aria-describedby={showSuggestions ? testId + '-suggestions' : undefined}
                 />
+
+                {showSuggestions && ontology.length > 0 && (
+                    <div
+                        id={testId + '-suggestions'}
+                        className="absolute bottom-full left-0 right-0 mb-1 max-h-48 overflow-y-auto rounded-lg border border-[var(--app-line)] bg-[var(--app-surface)] shadow-lg z-10"
+                        data-testid={testId + '-suggestions'}
+                        role="listbox"
+                        aria-label="Property suggestions"
+                    >
+                        {ontology.map((node, i) => (
+                            <button
+                                key={node.id}
+                                type="button"
+                                onClick={() => {
+                                    const newValue = value + node.id + ': ';
+                                    onChange?.(newValue);
+                                    setShowSuggestions(false);
+                                }}
+                                onMouseEnter={() => setSuggestionIndex(i)}
+                                className={cn(
+                                    'w-full px-3 py-2 text-left text-sm transition-colors',
+                                    i === suggestionIndex
+                                        ? 'bg-[var(--app-accent-soft)] text-[var(--app-accent)]'
+                                        : 'text-[var(--app-text-secondary)] hover:bg-[var(--app-raised)] hover:text-[var(--app-text)]'
+                                )}
+                                role="option"
+                                aria-selected={i === suggestionIndex}
+                                data-testid={testId + '-suggestion-' + node.id}
+                            >
+                                <div className="font-medium">{node.label}</div>
+                                <div className="text-[11px] text-[var(--app-muted)]">{node.type}</div>
+                            </button>
+                        ))}
+                    </div>
+                )}
             </div>
 
-            {suggestError && (
-                <div
-                    className="rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-200"
-                    data-testid={testId + '-error'}
-                    role="alert"
-                >
-                    {suggestError}
-                </div>
-            )}
-
-            {proposals.length > 0 && showProposals && (
-                <div className="border-t border-[var(--app-line)] p-3" data-testid={testId + '-proposals'}>
-                    <div className="flex items-center justify-between gap-3 mb-2">
-                        <span className="text-xs font-bold tracking-widest text-[var(--app-muted)]">
-                            Suggestions ({proposals.length})
-                        </span>
-                        <span className="text-xs text-[var(--app-muted)]" data-testid={testId + '-source'}>
-                            {SOURCE_LABELS[providerKind] ?? providerKind}
-                        </span>
-                    </div>
-                    <div className="space-y-2 max-h-48 overflow-y-auto custom-scrollbar">
-                        {proposals.map((proposal, index) => (
-                            <div
-                                key={`${proposal.property.key}-${proposal.property.operator}-${proposal.property.values.join(',')}-${index}`}
-                                data-testid={testId + '-proposal-' + index}
-                                className={cn(
-                                    'flex items-center justify-between gap-3 rounded-xl p-3',
-                                    proposal.status === 'accepted'
-                                        ? 'border-green-500/40 bg-green-500/10'
-                                        : proposal.status === 'rejected'
-                                            ? 'border-[var(--app-line-strong)] bg-[var(--app-raised)] opacity-60'
-                                            : 'border-[var(--app-line)] bg-[var(--app-surface)]'
-                                )}
-                            >
-                                <div className="min-w-0 flex-1">
-                                    <div className="text-sm text-[var(--app-text)]">
-                                        <span className="font-semibold">{proposal.property.key}</span>
-                                        <span className="text-[var(--app-muted)]"> {proposal.property.operator} </span>
-                                        <span className="text-[var(--app-text-secondary)]">{proposal.property.values.join(', ')}</span>
+            {pendingProposals.length > 0 && (
+                <div className="mt-3 space-y-2" data-testid={testId + '-proposals'}>
+                    {pendingProposals.map((proposal, i) => {
+                        const prop = proposal.property;
+                        const proposalTone = PROPOSAL_TONES.pending;
+                        const t = tone[proposalTone];
+                        return (
+                            <div key={i} className={cn('flex items-center gap-2 p-2 rounded border', t.border, t.surface, t.text)} data-testid={testId + '-proposal-' + i}>
+                                <div className="flex-1 min-w-0">
+                                    <div className="flex items-center gap-1 text-sm">
+                                        <SparklesIcon className="w-4 h-4 flex-shrink-0" />
+                                        <span className="font-medium">{prop.key}</span>
+                                        <span className="text-[var(--app-muted)]">{prop.operator}</span>
+                                        <span>{prop.values.join(', ')}</span>
                                     </div>
-                                    <div className="text-xs text-[var(--app-muted)]">
-                                        {Math.round(proposal.confidence * 100)}% confidence
+                                    <div className="text-[11px] text-[var(--app-muted)]">
+                                        Confidence: {Math.round(proposal.confidence * 100)}% · {prop.provenance}
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-1">
-                                    {proposal.status !== 'accepted' && (
-                                        <Button
-                                            variant="ghost"
-                                            size="xs"
-                                            onClick={() => onAcceptProposal?.(proposal.property)}
-                                            disabled={readOnly}
-                                            aria-label={`Accept ${proposal.property.key}`}
-                                            data-testid={testId + '-accept-' + index}
-                                        >
-                                            <CheckIcon className="h-3.5 w-3.5 text-green-400" />
-                                        </Button>
-                                    )}
-                                    {proposal.status !== 'rejected' && (
-                                        <Button
-                                            variant="ghost"
-                                            size="xs"
-                                            onClick={() => onRejectProposal?.(proposal.property)}
-                                            disabled={readOnly}
-                                            aria-label={`Reject ${proposal.property.key}`}
-                                            data-testid={testId + '-reject-' + index}
-                                        >
-                                            <XMarkIcon className="h-3.5 w-3.5 text-[var(--app-muted)]" />
-                                        </Button>
-                                    )}
+                                    <Button size="xs" variant="secondary" onClick={() => handleAccept(proposal)} data-testid={testId + '-accept-' + i}>
+                                        <CheckIcon className="w-3 h-3" />
+                                        Accept
+                                    </Button>
+                                    <Button size="xs" variant="ghost" onClick={() => handleReject(proposal)} data-testid={testId + '-reject-' + i}>
+                                        <XMarkIcon className="w-3 h-3" />
+                                        Reject
+                                    </Button>
                                 </div>
                             </div>
-                        ))}
-                    </div>
+                        );
+                    })}
                 </div>
             )}
 
-            {!readOnly && proposals.length === 0 && suggestStatus === 'idle' && !suggestError && (
-                <div
-                    className="rounded-xl border border-dashed border-[var(--app-line)] bg-[var(--app-surface)] p-4 text-center text-xs text-[var(--app-muted)]"
-                    data-testid={testId + '-empty'}
-                >
-                    No suggestions yet. Write content and click "Suggest details".
+            {acceptedProposals.length > 0 && (
+                <div className="mt-2 space-y-1" data-testid={testId + '-accepted'}>
+                    {acceptedProposals.map((proposal, i) => {
+                        const prop = proposal.property;
+                        const t = tone.success;
+                        return (
+                            <div key={i} className={cn('flex items-center gap-2 px-2 py-1 rounded border text-sm', t.border, t.surface, t.text)} data-testid={testId + '-accepted-' + i}>
+                                <CheckIcon className="w-4 h-4 flex-shrink-0" />
+                                <span className="font-medium">{prop.key}</span>
+                                <span className="text-[var(--app-muted)]">{prop.operator}</span>
+                                <span>{prop.values.join(', ')}</span>
+                            </div>
+                        );
+                    })}
+                </div>
+            )}
+
+            {suggestStatus === 'loading' && (
+                <div className="mt-2 flex items-center gap-2 text-sm text-[var(--app-text-secondary)]" data-testid={testId + '-suggest-status'}>
+                    <Loader2Icon className="w-4 h-4 animate-spin" />
+                    <span>Thinking…</span>
+                </div>
+            )}
+
+            {suggestStatus === 'error' && suggestError && (
+                <div className="mt-2 flex items-center gap-2 text-sm text-[var(--color-danger)]" data-testid={testId + '-error'}>
+                    <AlertCircleIcon className="w-4 h-4" />
+                    <span>{suggestError}</span>
+                </div>
+            )}
+
+            {!readOnly && onSuggest && (
+                <div className="mt-3 flex items-center gap-2">
+                    <Button
+                        size="sm"
+                        variant={providerKind === 'remote' ? 'secondary' : 'outline'}
+                        onClick={() => onSuggest(value)}
+                        disabled={suggestStatus === 'loading'}
+                        data-testid={testId + '-suggest'}
+                    >
+                        {suggestStatus === 'loading' ? (
+                            <>
+                                <Loader2Icon className="w-4 h-4 animate-spin" />
+                                <span>Suggesting…</span>
+                            </>
+                        ) : (
+                            <>
+                                <SparklesIcon className="w-4 h-4" />
+                                <span>Suggest Properties</span>
+                            </>
+                        )}
+                    </Button>
+                    {providerKind && (
+                        <span className="text-[11px] text-[var(--app-muted)]">Provider: {providerKind}</span>
+                    )}
                 </div>
             )}
         </div>
     );
 }
-
-// Import icons used in component
-import { CheckIcon, XMarkIcon } from '../ui/icons';

@@ -23,14 +23,14 @@ describe('scanSurfaces', () => {
         }
     });
 
-    it('keeps one generated match surface', () => {
+    it('keeps generated match surfaces', () => {
         const generated = uiFiles.filter(file =>
             file.startsWith(resolve(UI_SRC, 'components')) &&
             !file.endsWith('Props.ts') &&
-            readFileSync(file, 'utf8').includes('Source surface: surface.match-'));
+            readFileSync(file, 'utf8').includes('Source surface: surface.match'));
         expect(generated.map(file => file.replace(ROOT + '/', ''))).toEqual([
             'ui/src/components/items/MatchCard.tsx',
+            'ui/src/components/items/MatchItem.tsx',
         ]);
-        expect(statSync(resolve(UI_SRC, 'components/items/MatchItem.tsx'), { throwIfNoEntry: false })).toBeUndefined();
     });
 });

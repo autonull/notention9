@@ -3,70 +3,46 @@
 // Template: editor
 // Source surface: surface.describeitcomposer
 
+import { DescribeItComposer } from '../../components/editors/DescribeItComposer';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { DescribeItComposer } from '@/components/editors/DescribeItComposer';
-import type { Property, OntologyNode } from '@notention/core';
-
-const mockOntology: OntologyNode[] = [
-    { id: 'framework', label: 'Framework', description: 'Frontend framework', attributes: { type: { type: 'enum', options: ['React', 'Vue', 'Svelte'] } } },
-    { id: 'budget', label: 'Budget', description: 'Project budget', attributes: { amount: { type: 'number' } } },
-];
 
 const mockProposals = [
-    { property: { key: 'framework', operator: 'is', values: ['React'], role: 'constraint' as const, confidence: 1, provenance: 'deterministic' as const }, confidence: 0.9, status: 'pending' as const },
-    { property: { key: 'budget', operator: 'gte', values: ['500'], role: 'fact' as const, confidence: 0.8, provenance: 'fuzzy' as const }, confidence: 0.75, status: 'pending' as const },
+    {
+        property: { key: 'skill', operator: 'eq', values: ['typescript'], role: 'constraint', confidence: 0.9, provenance: 'heuristic' },
+        confidence: 0.9,
+        status: 'pending' as const,
+    },
+    {
+        property: { key: 'availability', operator: 'includes', values: ['weekends'], role: 'constraint', confidence: 0.8, provenance: 'local-model' },
+        confidence: 0.8,
+        status: 'pending' as const,
+    },
 ];
 
 describe('DescribeItComposer (generated)', () => {
     it('renders editor with placeholder', () => {
-        render(<DescribeItComposer placeholder="Write here…" />);
+        render(<DescribeItComposer placeholder="Enter text…" />);
         expect(screen.getByTestId('describe-it-composer')).toBeInTheDocument();
-        expect(screen.getByPlaceholderText('Write here…')).toBeInTheDocument();
+        expect(screen.getByPlaceholderText('Enter text…')).toBeInTheDocument();
     });
 
-    it('updates value on change', () => {
-        const onChange = vi.fn();
-        render(<DescribeItComposer onChange={onChange} />);
+    it('shows suggestions when typing /', () => {
+        render(<DescribeItComposer ontology={[{ id: 'skill', label: 'Skill', type: 'string' }]} />);
         const textarea = screen.getByTestId('describe-it-composer-input');
-        fireEvent.change(textarea, { target: { value: 'Hello world' } });
-        expect(onChange).toHaveBeenCalledWith('Hello world');
+        fireEvent.change(textarea, { target: { value: '/' } });
+        expect(screen.getByTestId('describe-it-composer-suggestions')).toBeInTheDocument();
+        expect(screen.getByText('Skill')).toBeInTheDocument();
     });
 
-    it('renders toolbar with format buttons', () => {
-        render(<DescribeItComposer />);
-        expect(screen.getByTestId('describe-it-composer-toolbar-bold')).toBeInTheDocument();
-        expect(screen.getByTestId('describe-it-composer-toolbar-italic')).toBeInTheDocument();
-        expect(screen.getByTestId('describe-it-composer-suggest')).toBeInTheDocument();
-    });
-
-    it('applies bold formatting on button click', () => {
-        const onChange = vi.fn();
-        render(<DescribeItComposer value="Hello world" onChange={onChange} />);
-        const textarea = screen.getByTestId('describe-it-composer-input');
-        // Select "world"
-        fireEvent.click(textarea);
-        // Note: full selection simulation requires more setup
-        // This test verifies the button exists and is clickable
-        fireEvent.click(screen.getByTestId('describe-it-composer-toolbar-bold'));
-        expect(screen.getByTestId('describe-it-composer-toolbar-bold')).toBeInTheDocument();
-    });
-
-    it('shows proposals when provided', () => {
-        render(<DescribeItComposer proposals={mockProposals} />);
-        expect(screen.getByText('Suggestions (2)')).toBeInTheDocument();
-        expect(screen.getByText('framework')).toBeInTheDocument();
-        expect(screen.getByText('budget')).toBeInTheDocument();
-    });
-
-    it('calls onAcceptProposal when accept button clicked', () => {
+    it('accepts proposal and calls onAcceptProposal', () => {
         const onAccept = vi.fn();
         render(<DescribeItComposer proposals={mockProposals} onAcceptProposal={onAccept} />);
         fireEvent.click(screen.getByTestId('describe-it-composer-accept-0'));
         expect(onAccept).toHaveBeenCalledWith(mockProposals[0].property);
     });
 
-    it('calls onRejectProposal when reject button clicked', () => {
+    it('rejects proposal and calls onRejectProposal', () => {
         const onReject = vi.fn();
         render(<DescribeItComposer proposals={mockProposals} onRejectProposal={onReject} />);
         fireEvent.click(screen.getByTestId('describe-it-composer-reject-0'));

@@ -1,27 +1,27 @@
 {
-  "timestamp": "2026-11-25T19:48:38.641Z",
+  "timestamp": "2026-12-03T08:55:34.202Z",
   "stages": {
     "types": {
       "status": "ok",
-      "durationMs": 23
+      "durationMs": 15
     },
     "scan": {
       "status": "ok",
-      "durationMs": 39,
-      "surfaces": 38,
+      "durationMs": 23,
+      "surfaces": 37,
       "strategies": 7
     },
     "generate": {
       "status": "ok",
-      "durationMs": 59,
-      "generated": 54,
-      "totalTargets": 54
+      "durationMs": 38,
+      "generated": 44,
+      "totalTargets": 44
     },
     "check": {
       "status": "ok",
-      "durationMs": 3498
+      "durationMs": 1905
     }
   },
-  "totalDurationMs": 3619,
+  "totalDurationMs": 1982,
   "context": "default"
 }

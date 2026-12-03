@@ -3,9 +3,9 @@
 // Template: status
 // Source surface: surface.offlinebanner
 
-import { describe, it, expect, vi } from 'vitest';
+import { OfflineBanner } from '../../components/status/OfflineBanner';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { OfflineBanner } from '@/components/status/OfflineBanner';
+import { describe, it, expect, vi } from 'vitest';
 
 describe('OfflineBanner (generated)', () => {
     it('renders loading state with spinner', () => {

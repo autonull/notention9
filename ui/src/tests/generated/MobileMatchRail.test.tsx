@@ -3,10 +3,10 @@
 // Template: panel
 // Source surface: surface.mobilematchrail
 
-import { describe, it, expect, vi } from 'vitest';
+import { MobileMatchRail } from '../../components/panels/MobileMatchRail';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { MobileMatchRail } from '@/components/panels/MobileMatchRail';
-import type { Note, ScoredMatch, Contact } from '@notention/core';
+import { describe, it, expect, vi } from 'vitest';
+
 
 const mockItems = [
     { id: '1', title: 'Item One', subtitle: 'First item', onClick: vi.fn() },

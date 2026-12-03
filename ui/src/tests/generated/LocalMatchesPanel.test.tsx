@@ -3,10 +3,10 @@
 // Template: panel
 // Source surface: surface.localmatchespanel
 
-import { describe, it, expect, vi } from 'vitest';
+import { LocalMatchesPanel } from '../../components/panels/LocalMatchesPanel';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { LocalMatchesPanel } from '@/components/panels/LocalMatchesPanel';
-import type { Note, ScoredMatch, Contact } from '@notention/core';
+import { describe, it, expect, vi } from 'vitest';
+
 
 const mockItems = [
     { id: '1', title: 'Item One', subtitle: 'First item', onClick: vi.fn() },

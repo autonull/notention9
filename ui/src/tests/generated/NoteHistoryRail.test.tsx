@@ -3,10 +3,10 @@
 // Template: panel
 // Source surface: surface.notehistoryrail
 
-import { describe, it, expect, vi } from 'vitest';
+import { NoteHistoryRail } from '../../components/panels/NoteHistoryRail';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { NoteHistoryRail } from '@/components/panels/NoteHistoryRail';
-import type { Note, ScoredMatch, Contact } from '@notention/core';
+import { describe, it, expect, vi } from 'vitest';
+
 
 const mockItems = [
     { id: '1', title: 'Item One', subtitle: 'First item', onClick: vi.fn() },

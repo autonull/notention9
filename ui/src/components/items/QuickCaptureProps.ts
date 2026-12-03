@@ -26,7 +26,7 @@ export const surface_quickcapture_PropsSchema = z.object({
                     operator: z.string(),
                     values: z.array(z.string()),
                 }),
-                reason: z.string(),
+                reason: z.string().optional(),
                 details: z.object({
                     type: z.string(),
                     valueMatch: z.string().optional(),

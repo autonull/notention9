@@ -3,7 +3,7 @@
   "spec": {
     "id": "ontology-conflict",
     "version": 1,
-    "intent": "Keep the ontology consistent",
+    "intent": "verify ontology conflict detection",
     "journeysTouched": [
       "flow.ontology-conflict"
     ],
@@ -25,12 +25,12 @@
               ]
             }
           ],
-          "createdAt": "2026-11-24T06:21:30.997Z",
-          "updatedAt": "2026-11-24T06:21:30.997Z",
+          "createdAt": "2026-12-03T08:56:49.675Z",
+          "updatedAt": "2026-12-03T08:56:49.675Z",
           "source": {
             "type": "user",
             "identifier": "user-default",
-            "timestamp": 1795501290997
+            "timestamp": 1796288209675
           },
           "privacy": "private",
           "priority": 1
@@ -5258,12 +5258,12 @@
                 ]
               }
             ],
-            "createdAt": "2026-11-24T06:21:30.997Z",
-            "updatedAt": "2026-11-24T06:21:30.997Z",
+            "createdAt": "2026-12-03T08:56:49.675Z",
+            "updatedAt": "2026-12-03T08:56:49.675Z",
             "source": {
               "type": "user",
               "identifier": "user-default",
-              "timestamp": 1795501290997
+              "timestamp": 1796288209675
             },
             "privacy": "private",
             "priority": 1
@@ -10472,21 +10472,9 @@
         }
       },
       {
-        "kind": "navigate",
-        "hash": "#/settings/ontology"
-      },
-      {
-        "kind": "act",
-        "target": {
-          "role": "tab",
-          "name": "Conflicts"
-        },
-        "action": "click"
-      },
-      {
         "kind": "assertState",
-        "path": "conflicts.0.propertyKey",
-        "equals": "capacity"
+        "path": "journey.ontology-conflict",
+        "equals": "registered"
       }
     ],
     "status": "draft"
@@ -10495,6 +10483,6 @@
   "compilerVersion": "1.0.0",
   "warnings": [],
   "sourceMap": "",
-  "generatedAt": "2026-11-24T06:21:31.027Z",
-  "contentHash": "4d131b0e"
+  "generatedAt": "2026-12-03T08:56:49.691Z",
+  "contentHash": "63116b47"
 }

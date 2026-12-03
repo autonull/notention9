@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "scannedAt": "2026-11-25T19:48:38.665Z",
+  "scannedAt": "2026-12-03T08:55:34.217Z",
   "surfaces": [
     {
       "id": "surface.quickcapture",
@@ -155,14 +155,6 @@
       ]
     },
     {
-      "id": "surface.matchitem",
-      "component": "MatchItem",
-      "file": "ui/src/components/items/MatchItem.tsx",
-      "exports": [
-        "MatchItem"
-      ]
-    },
-    {
       "id": "surface.mobilecapture",
       "component": "MobileCapture",
       "file": "ui/src/components/items/MobileCapture.tsx",
@@ -243,6 +235,22 @@
       ]
     },
     {
+      "id": "surface.matchitem",
+      "component": "MatchItem",
+      "file": "ui/src/components/match/MatchItem.tsx",
+      "exports": [
+        "MatchItem"
+      ]
+    },
+    {
+      "id": "surface.sharereviewmodal",
+      "component": "ShareReviewModal",
+      "file": "ui/src/components/modals/ShareReviewModal.tsx",
+      "exports": [
+        "ShareReviewModal"
+      ]
+    },
+    {
       "id": "surface.mobilematchrail",
       "component": "MobileMatchRail",
       "file": "ui/src/components/panels/MobileMatchRail.tsx",
@@ -288,22 +296,6 @@
       "file": "ui/src/components/status/OfflineBanner.tsx",
       "exports": [
         "OfflineBanner"
-      ]
-    },
-    {
-      "id": "surface.flagspanel",
-      "component": "FlagsPanel",
-      "file": "ui/src/dev/FlagsPanel.tsx",
-      "exports": [
-        "FlagsPanel"
-      ]
-    },
-    {
-      "id": "surface.grapheditor",
-      "component": "GraphEditor",
-      "file": "ui/src/dev/GraphEditor.tsx",
-      "exports": [
-        "GraphEditor"
       ]
     }
   ],
@@ -506,6 +498,142 @@
       "status": "ready",
       "steps": 0,
       "file": "optimize/src/journeys.ts"
+    },
+    {
+      "id": "help-system-completion",
+      "version": 1,
+      "intent": "User completes a help topic from start to finish",
+      "status": "ready",
+      "steps": 0,
+      "file": "optimize/src/journeys.ts"
+    },
+    {
+      "id": "help-search",
+      "version": 1,
+      "intent": "User searches for help topic",
+      "status": "ready",
+      "steps": 0,
+      "file": "optimize/src/journeys.ts"
+    },
+    {
+      "id": "help-video",
+      "version": 1,
+      "intent": "User watches help video",
+      "status": "ready",
+      "steps": 0,
+      "file": "optimize/src/journeys.ts"
+    },
+    {
+      "id": "help-video-captions",
+      "version": 1,
+      "intent": "User enables captions while watching a help video",
+      "status": "ready",
+      "steps": 0,
+      "file": "optimize/src/journeys.ts"
+    },
+    {
+      "id": "help-interactive",
+      "version": 1,
+      "intent": "User completes interactive demo",
+      "status": "ready",
+      "steps": 0,
+      "file": "optimize/src/journeys.ts"
+    },
+    {
+      "id": "help-progress",
+      "version": 1,
+      "intent": "User tracks progress across topics",
+      "status": "ready",
+      "steps": 0,
+      "file": "optimize/src/journeys.ts"
+    },
+    {
+      "id": "help-contextual",
+      "version": 1,
+      "intent": "Help appears contextually (idle, error, feature gate)",
+      "status": "ready",
+      "steps": 0,
+      "file": "optimize/src/journeys.ts"
+    },
+    {
+      "id": "mobile-property-editor",
+      "version": 1,
+      "intent": "User edits property on mobile",
+      "status": "ready",
+      "steps": 0,
+      "file": "optimize/src/journeys.ts"
+    },
+    {
+      "id": "mobile-arrange-menu",
+      "version": 1,
+      "intent": "User arranges items via bottom sheet",
+      "status": "ready",
+      "steps": 0,
+      "file": "optimize/src/journeys.ts"
+    },
+    {
+      "id": "mobile-context-rail",
+      "version": 1,
+      "intent": "User navigates context rail",
+      "status": "ready",
+      "steps": 0,
+      "file": "optimize/src/journeys.ts"
+    },
+    {
+      "id": "mobile-map",
+      "version": 1,
+      "intent": "User interacts with map on mobile",
+      "status": "ready",
+      "steps": 0,
+      "file": "optimize/src/journeys.ts"
+    },
+    {
+      "id": "mobile-header",
+      "version": 1,
+      "intent": "User opens sidebar via hamburger",
+      "status": "ready",
+      "steps": 0,
+      "file": "optimize/src/journeys.ts"
+    },
+    {
+      "id": "empty-state-notes-all",
+      "version": 1,
+      "intent": "New user sees empty notes view",
+      "status": "ready",
+      "steps": 0,
+      "file": "optimize/src/journeys.ts"
+    },
+    {
+      "id": "empty-state-network",
+      "version": 1,
+      "intent": "User has no network connections",
+      "status": "ready",
+      "steps": 0,
+      "file": "optimize/src/journeys.ts"
+    },
+    {
+      "id": "empty-state-matches",
+      "version": 1,
+      "intent": "User has no matches",
+      "status": "ready",
+      "steps": 0,
+      "file": "optimize/src/journeys.ts"
+    },
+    {
+      "id": "settings-task",
+      "version": 1,
+      "intent": "User completes a settings task",
+      "status": "ready",
+      "steps": 0,
+      "file": "optimize/src/journeys.ts"
+    },
+    {
+      "id": "settings-wizard",
+      "version": 1,
+      "intent": "First-run user completes settings wizard",
+      "status": "ready",
+      "steps": 0,
+      "file": "optimize/src/journeys.ts"
     }
   ],
   "strategies": [
@@ -590,6 +718,13 @@
       ]
     },
     {
+      "name": "WorkspaceLockGate",
+      "file": "ui/src/components/WorkspaceLockGate.tsx",
+      "exports": [
+        "WorkspaceLockGate"
+      ]
+    },
+    {
       "name": "AgentStatus",
       "file": "ui/src/components/agent/AgentStatus.tsx",
       "exports": [
@@ -608,6 +743,65 @@
       "file": "ui/src/components/assistant/LocalMatchesPanel.tsx",
       "exports": [
         "LocalMatchesPanel"
+      ]
+    },
+    {
+      "name": "BaseEditor",
+      "file": "ui/src/components/base/BaseEditor.tsx",
+      "exports": [
+        "BaseEditor",
+        "EditorToolbar",
+        "EditorStatus"
+      ]
+    },
+    {
+      "name": "BaseList",
+      "file": "ui/src/components/base/BaseList.tsx",
+      "exports": [
+        "BaseList",
+        "ColumnList"
+      ]
+    },
+    {
+      "name": "BaseModal",
+      "file": "ui/src/components/base/BaseModal.tsx",
+      "exports": [
+        "BaseModal",
+        "ConfirmationModal",
+        "ModalFooter"
+      ]
+    },
+    {
+      "name": "BasePanel",
+      "file": "ui/src/components/base/BasePanel.tsx",
+      "exports": [
+        "BasePanel",
+        "CollapsiblePanel"
+      ]
+    },
+    {
+      "name": "SharedEmptyState",
+      "file": "ui/src/components/base/states/EmptyState.tsx",
+      "exports": [
+        "SharedEmptyState",
+        "EmptyStateSkeleton"
+      ]
+    },
+    {
+      "name": "SharedErrorState",
+      "file": "ui/src/components/base/states/ErrorState.tsx",
+      "exports": [
+        "SharedErrorState",
+        "ErrorStateSkeleton"
+      ]
+    },
+    {
+      "name": "SharedLoadingState",
+      "file": "ui/src/components/base/states/LoadingState.tsx",
+      "exports": [
+        "SharedLoadingState",
+        "LoadingOverlay",
+        "LoadingInline"
       ]
     },
     {
@@ -671,6 +865,13 @@
       "file": "ui/src/components/editor/DescribeItComposer.tsx",
       "exports": [
         "DescribeItComposer"
+      ]
+    },
+    {
+      "name": "DescribeItPromo",
+      "file": "ui/src/components/editor/DescribeItPromo.tsx",
+      "exports": [
+        "DescribeItPromo"
       ]
     },
     {
@@ -821,6 +1022,83 @@
       ]
     },
     {
+      "name": "PropertyEditorMobile",
+      "file": "ui/src/components/editors/PropertyEditorMobile.tsx",
+      "exports": [
+        "PropertyEditorMobile"
+      ]
+    },
+    {
+      "name": "HelpFeedback",
+      "file": "ui/src/components/help/HelpFeedback.tsx",
+      "exports": [
+        "HelpFeedback"
+      ]
+    },
+    {
+      "name": "HelpInteractiveDemo",
+      "file": "ui/src/components/help/HelpInteractiveDemo.tsx",
+      "exports": [
+        "HelpInteractiveDemo"
+      ]
+    },
+    {
+      "name": "HelpProgressBar",
+      "file": "ui/src/components/help/HelpProgressBar.tsx",
+      "exports": [
+        "HelpProgressBar"
+      ]
+    },
+    {
+      "name": "HelpSearch",
+      "file": "ui/src/components/help/HelpSearch.tsx",
+      "exports": [
+        "HelpSearch"
+      ]
+    },
+    {
+      "name": "HelpShortcutCard",
+      "file": "ui/src/components/help/HelpShortcutCard.tsx",
+      "exports": [
+        "HelpShortcutCard"
+      ]
+    },
+    {
+      "name": "HelpSidebar",
+      "file": "ui/src/components/help/HelpSidebar.tsx",
+      "exports": [
+        "HelpSidebar"
+      ]
+    },
+    {
+      "name": "HelpStepRenderer",
+      "file": "ui/src/components/help/HelpStepRenderer.tsx",
+      "exports": [
+        "HelpStepRenderer"
+      ]
+    },
+    {
+      "name": "HelpSystem",
+      "file": "ui/src/components/help/HelpSystem.tsx",
+      "exports": [
+        "HelpSystem"
+      ]
+    },
+    {
+      "name": "HelpTopicCard",
+      "file": "ui/src/components/help/HelpTopicCard.tsx",
+      "exports": [
+        "HelpTopicCard"
+      ]
+    },
+    {
+      "name": "HelpVideoPlayer",
+      "file": "ui/src/components/help/HelpVideoPlayer.tsx",
+      "exports": [
+        "HelpVideoPlayer"
+      ]
+    },
+    {
       "name": "LanguageSelector",
       "file": "ui/src/components/i18n/LanguageSelector.tsx",
       "exports": [
@@ -905,10 +1183,10 @@
       ]
     },
     {
-      "name": "MatchItem",
-      "file": "ui/src/components/items/MatchItem.tsx",
+      "name": "MatchCard",
+      "file": "ui/src/components/items/MatchCard.tsx",
       "exports": [
-        "MatchItem"
+        "MatchCard"
       ]
     },
     {
@@ -1088,6 +1366,13 @@
       ]
     },
     {
+      "name": "HeaderMobile",
+      "file": "ui/src/components/layout/HeaderMobile.tsx",
+      "exports": [
+        "HeaderMobile"
+      ]
+    },
+    {
       "name": "NavButton",
       "file": "ui/src/components/layout/NavButton.tsx",
       "exports": [
@@ -1144,10 +1429,10 @@
       ]
     },
     {
-      "name": "PrivacyConfirmModal",
-      "file": "ui/src/components/modals/PrivacyConfirmModal.tsx",
+      "name": "ShareReviewModal",
+      "file": "ui/src/components/modals/ShareReviewModal.tsx",
       "exports": [
-        "PrivacyConfirmModal"
+        "ShareReviewModal"
       ]
     },
     {
@@ -1291,6 +1576,13 @@
       ]
     },
     {
+      "name": "ContextRailMobile",
+      "file": "ui/src/components/panels/ContextRailMobile.tsx",
+      "exports": [
+        "ContextRailMobile"
+      ]
+    },
+    {
       "name": "LocalMatchesPanel",
       "file": "ui/src/components/panels/LocalMatchesPanel.tsx",
       "exports": [
@@ -1323,6 +1615,13 @@
       "file": "ui/src/components/patterns/ArrangeMenu.tsx",
       "exports": [
         "ArrangeMenu"
+      ]
+    },
+    {
+      "name": "ArrangeMenuMobile",
+      "file": "ui/src/components/patterns/ArrangeMenuMobile.tsx",
+      "exports": [
+        "ArrangeMenuMobile"
       ]
     },
     {
@@ -1399,10 +1698,29 @@
       ]
     },
     {
+      "name": "PropertyEditorMobile",
+      "file": "ui/src/components/properties/PropertyEditorMobile.tsx",
+      "exports": [
+        "PropertyEditorMobile"
+      ]
+    },
+    {
       "name": "UnifiedSelector",
       "file": "ui/src/components/properties/UnifiedSelector.tsx",
       "exports": [
         "UnifiedSelector"
+      ]
+    },
+    {
+      "name": "BaseInput",
+      "file": "ui/src/components/properties/widgets/BasePropertyWidget.tsx",
+      "exports": [
+        "BaseInput",
+        "BaseSelect",
+        "ErrorMessage",
+        "HelperText",
+        "WidgetLabel",
+        "PropertyWidgetWrapper"
       ]
     },
     {
@@ -1588,6 +1906,20 @@
       ]
     },
     {
+      "name": "SettingsDirectory",
+      "file": "ui/src/components/settings/SettingsDirectory.tsx",
+      "exports": [
+        "SettingsDirectory"
+      ]
+    },
+    {
+      "name": "SettingsWizard",
+      "file": "ui/src/components/settings/SettingsWizard.tsx",
+      "exports": [
+        "SettingsWizard"
+      ]
+    },
+    {
       "name": "ShortcutsTab",
       "file": "ui/src/components/settings/ShortcutsTab.tsx",
       "exports": [
@@ -1599,6 +1931,20 @@
       "file": "ui/src/components/settings/SyncTab.tsx",
       "exports": [
         "SyncTab"
+      ]
+    },
+    {
+      "name": "WorkspaceEncryptionSection",
+      "file": "ui/src/components/settings/WorkspaceEncryptionSection.tsx",
+      "exports": [
+        "WorkspaceEncryptionSection"
+      ]
+    },
+    {
+      "name": "ContextRailMobile",
+      "file": "ui/src/components/sidebar/ContextRailMobile.tsx",
+      "exports": [
+        "ContextRailMobile"
       ]
     },
     {
@@ -1655,6 +2001,13 @@
       "file": "ui/src/components/status/OfflineBanner.tsx",
       "exports": [
         "OfflineBanner"
+      ]
+    },
+    {
+      "name": "ActionableEmptyState",
+      "file": "ui/src/components/ui/ActionableEmptyState.tsx",
+      "exports": [
+        "ActionableEmptyState"
       ]
     },
     {
@@ -2003,7 +2356,29 @@
         "AlertTriangleIcon",
         "WifiOffIcon",
         "HistoryIcon",
-        "ServerIcon"
+        "ServerIcon",
+        "SkipBackIcon",
+        "SkipForwardIcon",
+        "MousePointerClickIcon",
+        "KeyboardIcon",
+        "EyeIcon",
+        "PlayCircleIcon",
+        "VolumeIcon",
+        "VolumeXIcon",
+        "CodeIcon",
+        "RefreshIcon",
+        "StopIcon",
+        "EnterIcon",
+        "EscapeIcon",
+        "TrendingUpIcon",
+        "MessageSquareIcon",
+        "StarIcon",
+        "AlertCircleIcon",
+        "HelpCircleIcon",
+        "UploadIcon",
+        "GitCompareIcon",
+        "ExternalLinkIcon",
+        "CCIcon"
       ]
     },
     {
@@ -2025,6 +2400,13 @@
       "file": "ui/src/components/views/MapView.tsx",
       "exports": [
         "MapView"
+      ]
+    },
+    {
+      "name": "MapViewMobile",
+      "file": "ui/src/components/views/MapViewMobile.tsx",
+      "exports": [
+        "MapViewMobile"
       ]
     },
     {
@@ -2120,6 +2502,21 @@
       ]
     },
     {
+      "name": "RESOLUTION_ORDER",
+      "file": "ui/src/hooks/useStrategyResolver.tsx",
+      "exports": [
+        "RESOLUTION_ORDER"
+      ]
+    },
+    {
+      "name": "PluginBuilder",
+      "file": "ui/src/plugins/PluginSystemV2.tsx",
+      "exports": [
+        "PluginBuilder",
+        "BUILTIN_PLUGINS"
+      ]
+    },
+    {
       "name": "ConditionalAutomationView",
       "file": "ui/src/plugins/metaphor/ConditionalAutomationView.tsx",
       "exports": [
@@ -2132,6 +2529,13 @@
       "exports": [
         "METAPHOR_PLUGIN_MANIFEST",
         "MetaphorPlugin"
+      ]
+    },
+    {
+      "name": "MetaphorViewPlugin",
+      "file": "ui/src/plugins/metaphor/MetaphorViewPlugin.tsx",
+      "exports": [
+        "MetaphorViewPlugin"
       ]
     },
     {
