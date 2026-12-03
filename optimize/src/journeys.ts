@@ -99,7 +99,8 @@ const ontologyConflict: JourneySpec = {
     seed: { notes: [conflictNote], settings: { ...baseSettings, ontology: DEFAULT_ONTOLOGY } },
     steps: [
         { kind: 'seed', notes: [conflictNote], settings: { ...baseSettings, ontology: DEFAULT_ONTOLOGY } },
-        { kind: 'navigate', hash: 'settings/ontology' },
+        { kind: 'navigate', hash: '/settings/ontology' },
+        { kind: 'waitForState', path: 'route.view', equals: 'settings', timeoutMs: 5000 },
         { kind: 'act', target: { role: 'tab', name: 'Conflicts' }, action: 'click' },
         { kind: 'waitForState', path: 'conflicts.0.propertyKey', equals: 'capacity', timeoutMs: 5000 },
         { kind: 'assertState', path: 'conflicts.length', equals: 1 },
