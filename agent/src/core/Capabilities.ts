@@ -1,6 +1,6 @@
+import { getSingleton } from '@notention/core';
 
 export class Capabilities {
-    private static instance: Capabilities;
     private flags: Map<string, boolean> = new Map();
 
     private constructor() {
@@ -11,10 +11,7 @@ export class Capabilities {
     }
 
     public static getInstance(): Capabilities {
-        if (!Capabilities.instance) {
-            Capabilities.instance = new Capabilities();
-        }
-        return Capabilities.instance;
+        return getSingleton(Capabilities, () => new Capabilities());
     }
 
     public set(feature: string, enabled: boolean) {

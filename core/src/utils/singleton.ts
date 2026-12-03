@@ -38,7 +38,7 @@ const singletonMap = new WeakMap<Function, SingletonHolder<any>>();
  * @param factory - Factory function to create the instance
  * @returns The singleton instance
  */
-export function getSingleton<T>(ctor: new (...args: any[]) => T, factory: () => T): T {
+export function getSingleton<T>(ctor: { new (...args: any[]): T } | Function, factory: () => T): T {
     let holder = singletonMap.get(ctor);
     if (!holder) {
         holder = { instance: null, factory };
@@ -55,7 +55,7 @@ export function getSingleton<T>(ctor: new (...args: any[]) => T, factory: () => 
  * 
  * @param ctor - The class constructor (used as key)
  */
-export function resetSingleton<T>(ctor: new (...args: any[]) => T): void {
+export function resetSingleton<T>(ctor: { new (...args: any[]): T } | Function): void {
     const holder = singletonMap.get(ctor);
     if (holder) {
         holder.instance = null;

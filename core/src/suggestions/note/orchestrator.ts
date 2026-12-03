@@ -21,6 +21,7 @@ import type {
   AppliedSuggestion
 } from './state.js';
 import { suggestionSignature } from './signature.js';
+import { getSingleton, resetSingleton } from '../../utils/singleton.js';
 
 export type SuggestionEventType = 
   | 'generation-started'
@@ -48,7 +49,6 @@ interface PendingGeneration {
 }
 
 export class SuggestionOrchestrator extends EventEmitter {
-  private static instance: SuggestionOrchestrator | null = null;
   private suggestions: Map<string, NoteSuggestion[]> = new Map();
   private pendingGenerations: Map<string, PendingGeneration> = new Map();
   private lastGenerationHash = new Map<string, string>();
@@ -69,6 +69,14 @@ export class SuggestionOrchestrator extends EventEmitter {
 
   private constructor() {
     super();
+  }
+
+  public static getInstance(): SuggestionOrchestrator {
+    return getSingleton(SuggestionOrchestrator, () => new SuggestionOrchestrator());
+  }
+
+  public static resetInstance(): void {
+    resetSingleton(SuggestionOrchestrator);
   }
 
   setStateStore(store: SuggestionStateStore): void {
@@ -171,23 +179,6 @@ export class SuggestionOrchestrator extends EventEmitter {
   private emitToListeners(event: SuggestionEvent): void {
     this.listeners.get(event.type)?.forEach(cb => cb(event));
     this.allListeners.forEach(cb => cb(event));
-  }
-
-  static getInstance(): SuggestionOrchestrator {
-    const registry = globalThis as typeof globalThis & {
-      __suggestionOrchestrator?: SuggestionOrchestrator;
-    };
-    if (!SuggestionOrchestrator.instance) {
-      SuggestionOrchestrator.instance = registry.__suggestionOrchestrator
-        ?? new SuggestionOrchestrator();
-    }
-    registry.__suggestionOrchestrator = SuggestionOrchestrator.instance;
-    return SuggestionOrchestrator.instance;
-  }
-
-  static resetInstance(): void {
-    SuggestionOrchestrator.instance = null;
-    delete (globalThis as typeof globalThis & { __suggestionOrchestrator?: SuggestionOrchestrator }).__suggestionOrchestrator;
   }
 
   private invalidateCache(): void {

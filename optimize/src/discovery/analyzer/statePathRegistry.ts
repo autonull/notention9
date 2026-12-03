@@ -264,15 +264,15 @@ export class StatePathRegistry {
 }
 
 // Global singleton for journey use
-let globalRegistry: StatePathRegistry | null = null;
+let globalStatePathRegistry: StatePathRegistry | null = null;
 
 export function getStatePathRegistry(): StatePathRegistry {
-    if (!globalRegistry) {
-        globalRegistry = new StatePathRegistry();
+    if (!globalStatePathRegistry) {
+        globalStatePathRegistry = new StatePathRegistry();
     }
-    return globalRegistry;
+    return globalStatePathRegistry;
 }
 
 export function setStatePathRegistry(registry: StatePathRegistry): void {
-    globalRegistry = registry;
+    globalStatePathRegistry = registry;
 }

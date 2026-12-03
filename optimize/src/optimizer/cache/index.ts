@@ -3,25 +3,7 @@ import { join } from 'node:path';
 import { hashPatch } from '../candidates/index.js';
 import type { CandidateEvaluation } from '../types/index.js';
 import { getCacheDir } from '../constants.js';
-
-/**
- * Create a singleton instance with get/reset functions
- */
-function createSingleton<T>(factory: () => T): { get(): T; reset(): void } {
-    let instance: T | null = null;
-
-    return {
-        get(): T {
-            if (!instance) {
-                instance = factory();
-            }
-            return instance;
-        },
-        reset(): void {
-            instance = null;
-        },
-    };
-}
+import { createSingleton } from '@notention/core';
 
 /**
  * Candidate cache entry

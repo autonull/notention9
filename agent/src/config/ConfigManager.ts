@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { getSingleton } from '@notention/core';
 
 export interface AgentConfig {
     server: {
@@ -21,7 +22,6 @@ export interface AgentConfig {
 }
 
 export class ConfigManager {
-    private static instance: ConfigManager;
     private config: AgentConfig;
 
     private constructor() {
@@ -29,10 +29,7 @@ export class ConfigManager {
     }
 
     public static getInstance(): ConfigManager {
-        if (!ConfigManager.instance) {
-            ConfigManager.instance = new ConfigManager();
-        }
-        return ConfigManager.instance;
+        return getSingleton(ConfigManager, () => new ConfigManager());
     }
 
     public getConfig(): AgentConfig {

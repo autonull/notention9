@@ -2,21 +2,18 @@ import { UIMetaphor } from '../../types/metaphor.js';
 import { UnifiedMetaphor, toUIMetaphor } from './UnifiedMetaphor.js';
 import { logInfo, logWarn } from '../../utils/logging.js';
 import { DEFAULT_METAPHORS } from './DefaultMetaphors.js';
+import { getSingleton } from '../../utils/singleton.js';
 
 export class MetaphorRegistry {
   private metaphors: Map<string, UIMetaphor> = new Map();
   private unifiedMetaphors: Map<string, UnifiedMetaphor> = new Map();
-  private static instance: MetaphorRegistry;
 
   constructor() {
     this.registerDefaults();
   }
 
   public static getInstance(): MetaphorRegistry {
-    if (!MetaphorRegistry.instance) {
-      MetaphorRegistry.instance = new MetaphorRegistry();
-    }
-    return MetaphorRegistry.instance;
+    return getSingleton(MetaphorRegistry, () => new MetaphorRegistry());
   }
 
   /**
