@@ -2,7 +2,7 @@ import {Node, mergeAttributes} from '@tiptap/core';
 import {ReactNodeViewRenderer} from '@tiptap/react';
 import type {Editor} from '@tiptap/react';
 import {PropertyChip} from './PropertyChip';
-import {generateId} from '@notention/core/utils/common.js';
+import {generateId} from '@notention/core';
 
 export const PROPERTY_NODE_NAME = 'property';
 

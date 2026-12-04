@@ -36,6 +36,7 @@ import { getStoredConfig, setStoredConfig, getStoredFeatureFlag, setStoredFeatur
 import { getSingleton, resetSingleton } from './singleton.js';
 import { observeBaseStepExecutor, type BaseStepExecutorEventAttributes } from '../observability/index.js';
 import { createObservabilityWrapper, type ObservabilityWrapper } from './ObservabilityMixin.js';
+import { Logger } from './logging.js';
 
 // ============================================================================
 // Internal Types
@@ -656,20 +657,18 @@ export class PluginManager {
         };
     }
     
-    // ========================================================================
-    // Logging
-    // ========================================================================
+    private readonly logger = Logger.create('PluginManager');
     
     info(message: string, ...args: any[]): void {
-        console.info(`[PluginManager] ${message}`, ...args);
+        this.logger.info(message, ...args);
     }
     
     warn(message: string, ...args: any[]): void {
-        console.warn(`[PluginManager] ${message}`, ...args);
+        this.logger.warn(message, ...args);
     }
     
     error(message: string, error?: Error): void {
-        console.error(`[PluginManager] ${message}`, error ?? '');
+        this.logger.error(message, error);
     }
 }
 

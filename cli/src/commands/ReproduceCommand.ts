@@ -4,7 +4,7 @@ import { loadBundle, planReplay, verifyReplay } from '@notention/optimize/replay
 import { getEvidenceDir } from '@notention/core';
 import { readFileSync, existsSync, readdirSync } from 'fs';
 import { join } from 'path';
-import { generateId } from '@notention/core/utils/common';
+import { generateId } from '@notention/core';
 
 export const ReproduceCommand = BaseCommand.create({
     name: 'reproduce',

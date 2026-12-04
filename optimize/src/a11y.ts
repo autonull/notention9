@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { generateId } from '@notention/core/utils/common.js';
+import { generateId } from '@notention/core';
 
 export type A11ySeverity = 'critical' | 'major' | 'minor' | 'warning';
 

@@ -2,7 +2,7 @@ import { BaseCommand, type CommandContext, type ParsedArgs } from './command.js'
 import { parseOptimizeIntent } from '@notention/optimize/intent';
 import { spawnSync } from 'node:child_process';
 import { join } from 'path';
-import { generateId } from '@notention/core/utils/common';
+import { generateId } from '@notention/core';
 
 export const OptimizeCommand = BaseCommand.create({
     name: 'optimize',

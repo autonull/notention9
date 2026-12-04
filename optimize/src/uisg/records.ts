@@ -4,7 +4,7 @@ import { loadGraph } from './cli.js';
 import { validateGraph } from './validate.js';
 import type { UisgGraph, UisgNode, UisgStatus } from './types.js';
 import { ROOT } from './paths.js';
-import { generateId } from '@notention/core/utils/common.js';
+import { generateId } from '@notention/core';
 
 const RUNS_FILE = resolve(ROOT, 'doc/uisg/runs.jsonl');
 const DECISIONS_FILE = resolve(ROOT, 'doc/uisg/decisions.jsonl');

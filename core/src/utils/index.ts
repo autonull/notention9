@@ -1,4 +1,5 @@
 export * from './errors/index.js';
+export * from './cache.js';
 export * from './common.js';
 export * from './logging.js';
 export * from './encoding.js';

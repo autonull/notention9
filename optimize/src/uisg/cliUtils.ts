@@ -13,7 +13,7 @@ import { SEAM_ROLES } from '@notention/core/constants/seams';
 import type { ParsedArgs, GraphCache, TestIdsCache } from './cliTypes.js';
 import type { UisgGraph, UisgSurface } from './types.js';
 import { ROOT } from './paths.js';
-import { generateId } from '@notention/core/utils/common.js';
+import { generateId } from '@notention/core';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 

@@ -1,7 +1,7 @@
 import { getRevisionStore } from '@notention/core/telemetry/revisionStore';
 import { logEvent } from '@notention/core/telemetry/ledger';
 import { readManifest } from '@notention/core/eval/caseManifest';
-import { generateId } from '@notention/core/utils/common.js';
+import { generateId } from '@notention/core';
 import {
     type OptimizerConfig,
     type OptimizerCandidate,

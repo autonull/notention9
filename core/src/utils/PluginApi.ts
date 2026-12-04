@@ -24,6 +24,7 @@ import type {
 import type { PluginApi } from './PluginTypes.js';
 import type { PluginManager } from './PluginManager.js';
 import { createPluginStorage } from './PluginStorage.js';
+import { Logger } from './logging.js';
 
 // ============================================================================
 // API Factory
@@ -257,11 +258,11 @@ function createConfigApi(pluginId: string, manager: PluginManager): ConfigApi {
 }
 
 function createLogger(pluginId: string): PluginLogger {
-    const prefix = `[${pluginId}]`;
+    const logger = Logger.create(pluginId);
     return {
-        debug: (msg, ...args) => console.debug(prefix, msg, ...args),
-        info: (msg, ...args) => console.info(prefix, msg, ...args),
-        warn: (msg, ...args) => console.warn(prefix, msg, ...args),
-        error: (msg, ...args) => console.error(prefix, msg, ...args),
+        debug: (msg, ...args) => logger.debug(msg, ...args),
+        info: (msg, ...args) => logger.info(msg, ...args),
+        warn: (msg, ...args) => logger.warn(msg, ...args),
+        error: (msg, ...args) => logger.error(msg, ...args),
     };
 }

@@ -3,7 +3,7 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import type { CandidateStrategy, CandidateDir, StrategyArtifact } from './spec/index.js';
 import type { EvaluationReport, CandidateEvaluation } from './evaluation/index.js';
-import { generateId } from '@notention/core/utils/common.js';
+import { generateId } from '@notention/core';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
