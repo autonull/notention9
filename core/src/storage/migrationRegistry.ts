@@ -1,4 +1,4 @@
-import { registerMigration, migrateStorageSchema, getStorageVersion, type MigrationStep, STORAGE_SCHEMA_VERSION } from './migrations.js';
+import { registerMigration, migrateStorageSchema, getStorageVersion, type MigrationStep, STORAGE_SCHEMA_VERSION, MIGRATIONS } from './migrations.js';
 import { logInfo } from '../utils/logging.js';
 import { AlreadyRegisteredError } from '../utils/errors/registry.js';
 
@@ -41,8 +41,6 @@ export function initializeMigrationRegistry(): void {
 }
 
 export function getRegisteredMigrations(): MigrationStep[] {
-    // Import dynamically to avoid circular dependency
-    const { MIGRATIONS } = require('./migrations.js');
     return MIGRATIONS;
 }
 

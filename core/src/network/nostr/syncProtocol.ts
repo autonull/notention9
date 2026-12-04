@@ -1,4 +1,4 @@
-import { finalizeEvent, getEventHash, verifyEvent, type NostrEvent } from 'nostr-tools/pure';
+import { finalizeEvent, getEventHash, verifyEvent, getPublicKey, type NostrEvent } from 'nostr-tools/pure';
 import { hexToBytes, bytesToHex } from '../../utils/encoding.js';
 import { Logger } from '../../utils/logging.js';
 import type { Note, Property } from '../../types/index.js';
@@ -256,7 +256,6 @@ export class SyncEngine {
         this.privkeyHex = privkeyHex;
         this.pubkey = '';
         try {
-            const { getPublicKey } = require('nostr-tools/pure');
             this.pubkey = getPublicKey(hexToBytes(privkeyHex));
         } catch (e) {
             logger.error('Invalid private key for sync engine', e as Error);

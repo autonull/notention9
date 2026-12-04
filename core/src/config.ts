@@ -4,6 +4,12 @@
  */
 
 // ============================================================================
+// Node.js built-in imports (static to avoid esbuild dynamic require transform)
+// ============================================================================
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+// ============================================================================
 // Environment & Runtime
 // ============================================================================
 
@@ -97,16 +103,20 @@ export const DATE_OPS = new Set(['is after', 'is before', 'after', 'before']);
 export const GEO_OPS = new Set(['is near', 'near']);
 
 let canonicalCache: Record<string, string> | null = null;
+let canonicalLoadAttempted = false;
 
-// Synchronous load at module init (Node.js only)
-if (typeof process !== 'undefined' && process.versions?.node) {
-    const { readFileSync } = require('fs');
-    const { join } = require('path');
-    try {
-        const canonicalText = readFileSync(join(getNotentionProjectRoot(), 'core/src/config/canonical.json'), 'utf-8');
-        canonicalCache = JSON.parse(canonicalText);
-    } catch {
-        canonicalCache = {};
+// Lazy synchronous load (Node.js only)
+function ensureCanonicalLoaded(): void {
+    if (canonicalLoadAttempted) return;
+    canonicalLoadAttempted = true;
+    
+    if (typeof process !== 'undefined' && process.versions?.node) {
+        try {
+            const canonicalText = readFileSync(join(getNotentionProjectRoot(), 'core/src/config/canonical.json'), 'utf-8');
+            canonicalCache = JSON.parse(canonicalText);
+        } catch {
+            canonicalCache = {};
+        }
     }
 }
 
@@ -124,11 +134,21 @@ export async function getCanonical(): Promise<Record<string, string>> {
 
 // Synchronous accessor - returns cached data or empty object
 export function getCanonicalSync(): Record<string, string> {
+    ensureCanonicalLoaded();
     return canonicalCache ?? {};
 }
 
 // For backward compatibility - use getCanonicalSync() instead
-export const CANONICAL: Record<string, string> = {};
+export const CANONICAL: Record<string, string> = new Proxy({}, {
+    get(_, prop) {
+        ensureCanonicalLoaded();
+        return canonicalCache?.[prop as string];
+    },
+    ownKeys() {
+        ensureCanonicalLoaded();
+        return Object.keys(canonicalCache ?? {});
+    },
+});
 
 // ============================================================================
 // Parsing Constants

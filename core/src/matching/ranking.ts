@@ -7,7 +7,7 @@
 import type { Note, Property } from '../types/index.js';
 import type { ScoredMatch } from './bidirectional.js';
 import type { MatchResult, PropertyMatch } from './types.js';
-import { calculatePreferenceBoost, type PreferenceWeights } from './feedback.js';
+import { calculatePreferenceBoost, loadPreferenceWeights, type PreferenceWeights } from './feedback.js';
 import { getEffectiveCrossKeyMap } from './crossKeyMap.js';
 import type { AppSettings } from '../types/ui.js';
 
@@ -135,7 +135,7 @@ export function computeRankingScoreWithPreferences(
     const baseScore = computeRankingScore(match, request, config);
     
     // Apply preference boost to the match score component
-    const w = weights ?? (typeof window !== 'undefined' ? require('./feedback.js').loadPreferenceWeights() : { 
+    const w = weights ?? (typeof window !== 'undefined' ? loadPreferenceWeights() : { 
         keyWeights: {}, operatorWeights: {}, crossKeyWeights: {}, matchTypeWeights: {}, 
         minEvents: 3, decayFactor: 0.95, updatedAt: new Date().toISOString() 
     });
@@ -197,7 +197,7 @@ export function rankMatchesWithPreferences(
     const fullConfig = { ...DEFAULT_RANKING_CONFIG, ...config };
     // Load weights once for all matches
     const weights = typeof window !== 'undefined' 
-        ? require('./feedback.js').loadPreferenceWeights() 
+        ? loadPreferenceWeights() 
         : { keyWeights: {}, operatorWeights: {}, crossKeyWeights: {}, matchTypeWeights: {}, minEvents: 3, decayFactor: 0.95, updatedAt: new Date().toISOString() };
     
     return matches

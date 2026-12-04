@@ -89,41 +89,47 @@ let meterInstance: ObservableMeter | null = null;
 let config: ObservabilityConfig = { serviceName: 'notention' };
 let eventListeners: Array<(attrs: ObservabilityEventAttributes) => void> = [];
 let initialized = false;
+let initPromise: Promise<void> | null = null;
 
 // ============================================================================
 // Initialization
 // ============================================================================
 
 /** Initialize observability with optional OpenTelemetry integration */
-export function initializeObservability(userConfig: Partial<ObservabilityConfig> = {}): void {
-    if (initialized) return;
+export function initializeObservability(userConfig: Partial<ObservabilityConfig> = {}): Promise<void> {
+    if (initialized) return Promise.resolve();
+    if (initPromise) return initPromise;
     
     config = { ...config, ...userConfig };
     
-    // Try to load OpenTelemetry if available (synchronous check)
-    try {
-        // Use require-style import for sync check - will throw if not available
-        const otelApi = require('@opentelemetry/api');
-        
-        tracerInstance = otelApi.trace.getTracer(config.serviceName, config.serviceVersion);
-        meterInstance = otelApi.metrics.getMeter(config.serviceName, config.serviceVersion);
-        
-        // Set up global error handler for span recording
-        if (typeof window !== 'undefined') {
-            window.addEventListener('error', (event) => {
-                const span = tracerInstance?.startSpan('unhandled-error');
-                span?.recordException(event.error ?? new Error(event.message));
-                span?.setStatus({ code: otelApi.SpanStatusCode.ERROR, message: event.message });
-                span?.end();
-            });
+    initPromise = (async () => {
+        // Try to load OpenTelemetry if available
+        try {
+            // Use dynamic import for optional dependency
+            const otelApi = await import('@opentelemetry/api');
+            
+            tracerInstance = otelApi.trace.getTracer(config.serviceName, config.serviceVersion) as unknown as ObservableTracer;
+            meterInstance = otelApi.metrics.getMeter(config.serviceName, config.serviceVersion) as unknown as ObservableMeter;
+            
+            // Set up global error handler for span recording
+            if (typeof window !== 'undefined') {
+                window.addEventListener('error', (event) => {
+                    const span = tracerInstance?.startSpan('unhandled-error');
+                    span?.recordException(event.error ?? new Error(event.message));
+                    span?.setStatus({ code: otelApi.SpanStatusCode.ERROR, message: event.message });
+                    span?.end();
+                });
+            }
+        } catch {
+            // OpenTelemetry not available - use noop implementations
+            tracerInstance = noopTracer;
+            meterInstance = noopMeter;
         }
-    } catch {
-        // OpenTelemetry not available - use noop implementations
-        tracerInstance = noopTracer;
-        meterInstance = noopMeter;
-    }
+        
+        initialized = true;
+    })();
     
-    initialized = true;
+    return initPromise;
 }
 
 /** Get current configuration */
@@ -137,13 +143,25 @@ export function getObservabilityConfig(): ObservabilityConfig {
 
 /** Get tracer instance (initializes if needed) */
 export function getTracer(name?: string): ObservableTracer {
-    if (!initialized) initializeObservability();
+    if (!initialized) initializeObservability(); // fire and forget
     return tracerInstance ?? noopTracer;
 }
 
 /** Get meter instance (initializes if needed) */
 export function getMeter(name?: string): ObservableMeter {
-    if (!initialized) initializeObservability();
+    if (!initialized) initializeObservability(); // fire and forget
+    return meterInstance ?? noopMeter;
+}
+
+/** Get tracer instance, waiting for initialization to complete */
+export async function getTracerAsync(name?: string): Promise<ObservableTracer> {
+    if (!initialized) await initializeObservability();
+    return tracerInstance ?? noopTracer;
+}
+
+/** Get meter instance, waiting for initialization to complete */
+export async function getMeterAsync(name?: string): Promise<ObservableMeter> {
+    if (!initialized) await initializeObservability();
     return meterInstance ?? noopMeter;
 }
 
@@ -153,7 +171,7 @@ export function getMeter(name?: string): ObservableMeter {
 
 /** Emit a structured observability event */
 export function observe(attributes: ObservabilityEventAttributes): void {
-    if (!initialized) initializeObservability();
+    if (!initialized) initializeObservability(); // fire and forget
     
     // Add base attributes if missing
     const enriched: ObservabilityEventAttributes = {

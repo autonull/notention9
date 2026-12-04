@@ -237,6 +237,8 @@ export default defineConfig([
       '@notention/optimize',
       'ws',
       'events',
+      'better-sqlite3',
+      'ajv',
       // React must never be bundled: a second copy (or an older major) creates
       // legacy elements that the host renderer rejects with React error #525.
       'react',
@@ -248,8 +250,6 @@ export default defineConfig([
     ],
     noExternal: [
       '@notention/core/**',
-      'better-sqlite3',
-      'ajv',
     ],
     esbuildOptions(options) {
       options.banner = {
