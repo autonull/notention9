@@ -7,13 +7,12 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { Property } from '../types/index.js';
-import type { ExtractionStageName } from './ExtractionPipeline.js';
 import { ExtractionPipeline } from './ExtractionPipeline.js';
 import { getOntology } from '../ontology/index.js';
 import { QUALITY_CASE_NOTES } from '../fixtures/index.js';
 import { createNote } from '../notes/index.js';
 import { MatchEngine } from '../matching/MatchEngine.js';
-import { getStageConfidence } from './extractionConstants.js';
+import { getStageConfidence, type ExtractionStageName } from './ExtractionPipeline.js';
 
 import {
     getConfidenceBucket,
