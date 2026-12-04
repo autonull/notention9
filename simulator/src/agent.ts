@@ -19,6 +19,11 @@ import { finalizeEvent, generateSecretKey, getPublicKey } from 'nostr-tools';
 import { SIMULATION_CONFIG, AGENT_COLORS } from './constants.js';
 import type { RunEventSink, RunEventType } from './types.js';
 
+// Helper for realistic delay sampling
+function sampleDelay(range: { min: number; max: number }): number {
+    return Math.floor(Math.random() * (range.max - range.min + 1)) + range.min;
+}
+
 export interface AgentProfile {
     name: string;
     role: string;
@@ -61,6 +66,7 @@ export class Agent {
     #readyPromise: Promise<void>;
     #readyResolve!: () => void;
     #lastMatch?: {pubkey: string; note: Note};
+    #fastMode = false;
     public readonly receivedSealed: Array<{
         from: string;
         body: string | null;
@@ -77,6 +83,11 @@ export class Agent {
 
     public get lastMatch(): {pubkey: string; note: Note} | undefined {
         return this.#lastMatch;
+    }
+
+    /** Enable fast mode (disables friction/latency injection) */
+    setFastMode(enabled: boolean): void {
+        this.#fastMode = enabled;
     }
 
     constructor(
@@ -118,10 +129,10 @@ export class Agent {
             this.#readyResolve();
         });
 
-        this.#relay.on('message', (data) => {
+        this.#relay.on('message', async (data) => {
             try {
                 const msg = JSON.parse(data.toString());
-                if (msg[0] === 'EVENT') this.#handleEvent(msg[2]);
+                if (msg[0] === 'EVENT') await this.#handleEvent(msg[2]);
             } catch (err) {
                 this.#emitRunEvent('error', { agentName: this.profile.name, error: String(err), context: 'message_parse' });
             }
@@ -142,7 +153,7 @@ export class Agent {
         this.#relay.send(JSON.stringify(['REQ', `sub-${this.id}`, filter]));
     }
 
-    #handleEvent(event: NostrEvent) {
+    async #handleEvent(event: NostrEvent) {
         if (this.#seenEvents.has(event.id) || event.pubkey === this.pubkey) return;
         this.#seenEvents.add(event.id);
 
@@ -158,6 +169,14 @@ export class Agent {
             this.#log(`Error converting event to note: ${e}`);
             this.#emitRunEvent('error', { agentName: this.profile.name, error: String(e), context: 'note_conversion' });
             return;
+        }
+
+        // Simulate match processing delay (friction injection)
+        if (!this.#fastMode) {
+            const matchDelay = sampleDelay(SIMULATION_CONFIG.matchProcessingMs);
+            if (matchDelay > 0) {
+                await new Promise(r => setTimeout(r, matchDelay));
+            }
         }
 
         const myInterestsNote: Note = {
@@ -313,6 +332,12 @@ export class Agent {
             return;
         }
 
+        // Simulate local processing delay (friction injection)
+        if (!this.#fastMode) {
+            const publishDelay = sampleDelay(SIMULATION_CONFIG.publishDelayMs);
+            if (publishDelay > 0) await new Promise(r => setTimeout(r, publishDelay));
+        }
+
         const privacyTags = await getPrivacyTags(properties, 'public');
         const indexTags = properties.map(p => ['t', `prop:${p.key}`]);
         const methodTag = ['input-method', inputMethod];
@@ -322,6 +347,19 @@ export class Agent {
             content,
             [...privacyTags, ...indexTags, methodTag]
         );
+
+        // Simulate network latency (RTT)
+        if (!this.#fastMode) {
+            const networkLatency = sampleDelay(SIMULATION_CONFIG.networkLatencyMs);
+            if (networkLatency > 0) await new Promise(r => setTimeout(r, networkLatency));
+
+            // Simulate potential network failure
+            if (Math.random() < SIMULATION_CONFIG.networkFailureRate) {
+                this.#log('Simulated network failure - message dropped');
+                this.#emitRunEvent('error', { agentName: this.profile.name, error: 'network_failure', context: 'publish' });
+                return;
+            }
+        }
 
         this.#relay.send(JSON.stringify(['EVENT', event]));
         this.#log(`Published: "${content.slice(0, 50)}..."`);

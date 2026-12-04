@@ -3,6 +3,11 @@ import type { Property, OntologyNode, Scenario, AgentConfig, EventConfig, InputM
 import { default as chalk, type ChalkInstance } from 'chalk';
 import { SIMULATION_CONFIG, AGENT_COLORS } from './constants.js';
 
+// Human-like think time sampling
+function sampleThinkTime(): number {
+    return Math.floor(Math.random() * (SIMULATION_CONFIG.agentThinkTimeMs.max - SIMULATION_CONFIG.agentThinkTimeMs.min + 1)) + SIMULATION_CONFIG.agentThinkTimeMs.min;
+}
+
 export type { Property, Scenario, AgentConfig, EventConfig, InputMethod, RunEvent, RunEventSink, RunEventType };
 
 type ActionHandler = (agent: Agent, inputMethod: string, targetId?: string) => Promise<void>;
@@ -75,6 +80,13 @@ export class ScenarioRunner {
         if (enabled) {
             this.#virtualClock = new VirtualClock();
         }
+        // Propagate fast mode to all agents
+        this.agents.forEach(agent => agent.setFastMode(enabled));
+    }
+
+    /** Check if running in fast mode (for friction injection) */
+    isFastMode(): boolean {
+        return this.#fastMode;
     }
 
     #emitRunEvent(type: RunEventType, scenarioName: string, data: Record<string, unknown>): void {
@@ -143,6 +155,9 @@ export class ScenarioRunner {
                     this.#colors[colorIdx++ % this.#colors.length],
                     this.#runEventSink
                 );
+                
+                // Apply fast mode to newly spawned agent
+                agent.setFastMode(this.#fastMode);
 
                 this.agents.push(agent);
                 this.#emitRunEvent('agent:spawn', '', { agentName: profile.name, role: config.role, id: agent.id });
@@ -196,6 +211,12 @@ export class ScenarioRunner {
 
         for (const actor of actors) {
             this.#emitRunEvent('agent:action', '', { agentName: actor.profile.name, action, inputMethod, targetId });
+            
+            // Add human-like think time before action (friction injection)
+            if (!this.#fastMode) {
+                const thinkTime = sampleThinkTime();
+                await new Promise(r => setTimeout(r, thinkTime));
+            }
         }
 
         const tasks = actors.map(actor => handler(actor, inputMethod, targetId));

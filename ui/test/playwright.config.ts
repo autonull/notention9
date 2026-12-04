@@ -97,7 +97,7 @@ export default defineConfig({
         {
             command: uiCommand,
             url: `http://localhost:${UI_PORT}`,
-            reuseExistingServer: !IS_CI,
+            reuseExistingServer: false,
             timeout: IS_CI ? 60_000 : 240_000,
             cwd: path.resolve(ROOT, '../..'),
         },

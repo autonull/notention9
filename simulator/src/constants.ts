@@ -22,6 +22,16 @@ export const SIMULATION_CONFIG = {
   eventMatchThreshold: 0.5,
   subscriptionLimit: 50,
   kinds: [1, 35000, 35002] as const,
+  
+  // Friction/latency injection for realistic simulation (1.1)
+  networkLatencyMs: { min: 10, max: 100 }, // RTT simulation
+  publishDelayMs: { min: 5, max: 50 }, // Local processing before publish
+  matchProcessingMs: { min: 1, max: 20 }, // Match engine processing time
+  agentThinkTimeMs: { min: 100, max: 1000 }, // Human-like think time between actions
+  
+  // Failure injection
+  networkFailureRate: 0, // 0-1 probability of message loss
+  relayQueueDelayMs: { min: 0, max: 30 }, // Relay processing delay
 } as const;
 
 export const SCENARIO_DEFAULTS = {
