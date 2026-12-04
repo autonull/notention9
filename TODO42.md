@@ -112,12 +112,13 @@
 
 ## 🔧 Phase 2: High-Impact Architecture Consolidation (Week 2-4)
 
-### 2.1 UISG CLI → Command Registry Pattern ✅ PARTIAL (4/40)
+### 2.1 UISG CLI → Command Registry Pattern ⚠️ BLOCKED (0/40)
 **File**: `optimize/src/uisg/cli.ts` (1,858 lines → target ~400)
-- Extract 40+ subcommands to `optimize/src/uisg/commands/*.ts` ✅ Structure created
-- Follow proven pattern from `optimize/src/loop/subcommands/` ✅
-- **Commands extracted**: validate, inventory, scan, skeleton (4/40)
-- **Remaining**: query, analyze, to-journey, run, generate, optimize, simulate, reducer, matrix, decide, auto-promote, baselines, visual-diff, pr-bot, compare, sync, metrics, rank, select, contexts, themes, variants, ai-generate, predict, adopt, canonicalize, regressions, check, diff, findings, runs, types, seam-props, component-map
+- Extract 40+ subcommands to `optimize/src/uisg/commands/*.ts` 
+- Follow proven pattern from `optimize/src/loop/subcommands/`
+- **Blocked**: The `commands/` directory has pre-existing TypeScript errors in the 4 stub commands (validate, inventory, scan, skeleton) that import non-existent modules (`../index.js` exports, `./types.js`, etc.)
+- **Status**: Original monolithic `cli.ts` works and all tests pass. Command extraction requires fixing the module APIs first (loadGraph/saveGraph in cliUtils.ts, Flags type, etc.)
+- **Next**: Fix uisg module exports to support command extraction, then extract commands incrementally
 
 ### 2.2 Prompts CLI → Command Registry
 **File**: `optimize/src/prompts/cli.ts` (878 lines → target ~200)
