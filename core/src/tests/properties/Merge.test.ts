@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest';
 import {NotePipeline} from '../../notes/notes.js';
-import {replacePropertyInContent, removePropertyFromContent} from '../../notes/parsing/formatting.js';
+import {replacePropertyInContent, removePropertyFromContent} from '../../notes/parsing/parsing.js';
 import {buildDemoWorkspace} from '../../fixtures/demoWorkspace.js';
 
 const SPAN = (name: string, value: string) =>

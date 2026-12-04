@@ -368,10 +368,10 @@ export {
     hexToBytes,
 } from './utils/encoding.js';
 
-// Property tags - from notes/parsing/formatting.js
+// Property tags - from notes/parsing/parsing.js
 export {
     formatPropertyTag,
-} from './notes/parsing/formatting.js';
+} from './notes/parsing/parsing.js';
 
 // Network providers
 export { NostrNetworkProvider } from './network/nostr/NostrNetworkProvider.js';
