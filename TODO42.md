@@ -45,16 +45,26 @@
 - [ ] Offline-first: create offline → sync when online
 - [ ] Property extraction accuracy benchmarks
 
-### 1.3 Demo Data & Scenarios
+### 1.3 Demo Data & Scenarios ✅
 **Location**: `data/`, `scripts/`
-- [ ] Realistic seed notes for demo (various domains)
+- [x] Realistic seed notes for demo (various domains)
+  - Extended `core/src/fixtures/demoWorkspace.ts` with 4 domains:
+    - Meetup planning (venue, speakers, food sponsors)
+    - Project tracking (Notention v2 tasks, contributors)
+    - Freelance marketplace (dashboard request, fullstack offer)
+    - Neighborhood mutual aid (tool library, cooking classes, elderly help)
 - [ ] Pre-configured ontology for common use cases
 - [ ] Scripted demo scenarios (meetup planning, project tracking, etc.)
 - [ ] Screenshot/update visual regression baselines
 
-### 1.4 Single-Command Demo
-- Create `pnpm demo` script that builds + starts agent + UI + seeds data
-- Document how to run demo for stakeholders
+### 1.4 Single-Command Demo ✅
+- Created `pnpm demo` script (`scripts/demo.mjs`) that:
+  - Starts agent with relay (tsx dev mode, no build)
+  - Starts UI with demo data (vite dev mode, no build)
+  - Waits for both services to be ready
+  - Opens browser to demo workspace
+  - Handles graceful shutdown on Ctrl+C
+- Document how to run demo for stakeholders (built-in help text)
 
 ---
 
@@ -78,16 +88,26 @@
 - [ ] Offline-first: create offline → sync when online
 - [ ] Property extraction accuracy benchmarks
 
-### 1.3 Demo Data & Scenarios
+### 1.3 Demo Data & Scenarios ✅
 **Location**: `data/`, `scripts/`
-- [ ] Realistic seed notes for demo (various domains)
+- [x] Realistic seed notes for demo (various domains)
+  - Extended `core/src/fixtures/demoWorkspace.ts` with 4 domains:
+    - Meetup planning (venue, speakers, food sponsors)
+    - Project tracking (Notention v2 tasks, contributors)
+    - Freelance marketplace (dashboard request, fullstack offer)
+    - Neighborhood mutual aid (tool library, cooking classes, elderly help)
 - [ ] Pre-configured ontology for common use cases
 - [ ] Scripted demo scenarios (meetup planning, project tracking, etc.)
 - [ ] Screenshot/update visual regression baselines
 
-### 1.4 Single-Command Demo
-- Create `pnpm demo` script that builds + starts agent + UI + seeds data
-- Document how to run demo for stakeholders
+### 1.4 Single-Command Demo ✅
+- Created `pnpm demo` script (`scripts/demo.mjs`) that:
+  - Starts agent with relay (tsx dev mode, no build)
+  - Starts UI with demo data (vite dev mode, no build)
+  - Waits for both services to be ready
+  - Opens browser to demo workspace
+  - Handles graceful shutdown on Ctrl+C
+- Document how to run demo for stakeholders (built-in help text)
 
 ---
 

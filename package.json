@@ -48,6 +48,7 @@
     "test:e2e": "pnpm --filter @notention/ui test:e2e",
     "relay": "pnpm --filter @notention/agent relay --",
     "dev:demo": "node scripts/dev-demo.mjs",
+    "demo": "node scripts/demo.mjs",
     "ui:dev": "npm run dev -w @notention/ui",
     "ui:preview": "npm run preview -w @notention/ui",
     "agent": "npm start -w @notention/agent",
