@@ -1,51 +1,33 @@
 import { z } from 'zod';
 import { randomUUID } from 'crypto';
-import { Note, PropertyExtractor, getTextFromHtml, OntologyNode, Property, OntologyService, normalizeNoteProperties } from '@notention/core';
-import { McpToolRegistry } from '../McpToolRegistry.js';
-import { AgentPlugin } from '../AgentPlugin.js';
+import { Note, PropertyExtractor, getTextFromHtml, OntologyNode, Property, OntologyService } from '@notention/core';
 import { PersistenceService } from '../../persistence.js';
 import { Capabilities } from '../../core/Capabilities.js';
-import { tryCatch, tryCatchSync, createSuccessResponse } from '../../utils/errorHandling.js';
-import { log } from '../../core/utils.js';
-import { SideEffect } from '@notention/core';
-import { noteCreateSchema, noteUpdateSchema, noteDeleteSchema, notesSearchSchema, notesReadSchema, capabilitiesSchema, propertiesArraySchema } from '../../schemas/index.js';
+import { BasePlugin } from '../BasePlugin.js';
+import { noteCreateSchema, noteUpdateSchema, noteDeleteSchema, notesSearchSchema, notesReadSchema, capabilitiesSchema } from '../../schemas/index.js';
 
-export class CorePlugin implements AgentPlugin {
+export class CorePlugin extends BasePlugin {
     name = 'core';
     version = '1.0.0';
 
-    // Cache ontology for extraction
     private ontology: OntologyNode[] = [];
 
-    async initialize(registry: McpToolRegistry): Promise<void> {
-        // Load ontology asynchronously on init
-        await tryCatch(() => this.loadOntology(), 'CorePlugin', undefined);
-
-        this.registerNoteManagementTools(registry);
-        this.registerSystemCapabilityTools(registry);
+    protected async registerTools(): Promise<void> {
+        await this.loadOntology();
+        this.registerNoteManagementTools();
+        this.registerSystemCapabilityTools();
     }
 
-    private registerNoteManagementTools(registry: McpToolRegistry): void {
-        // Create Note
-        registry.register('create_note', {
+    private registerNoteManagementTools(): void {
+        this.registerTool({
+            name: 'create_note',
             description: 'Create a new note',
             schema: noteCreateSchema,
-            sideEffect: 'write' as SideEffect,
-            handler: async (args) => {
-                const { title, content, tags, properties } = args;
-
+            sideEffect: 'write',
+            handler: async ({ title, content, tags, properties }) => {
                 let finalProperties: Property[] = (properties as any) ?? [];
 
-                // Auto-extract properties if not provided or to augment
-                await tryCatch(async () => {
-                    if (this.ontology.length === 0) await this.loadOntology();
-
-                    const extractor = new PropertyExtractor(this.ontology);
-                    const extracted = await extractor.extractFromText(getTextFromHtml(content));
-                    if (extracted.length > 0) {
-                        finalProperties = [...finalProperties, ...extracted];
-                    }
-                }, 'CorePlugin.create_note');
+                await this.extractProperties(content, finalProperties);
 
                 const note = this.createNote(title, content, tags, finalProperties);
                 await PersistenceService.saveNoteSafe(note);
@@ -53,91 +35,85 @@ export class CorePlugin implements AgentPlugin {
             }
         });
 
-        // Update Note
-        registry.register('update_note', {
+        this.registerTool({
+            name: 'update_note',
             description: 'Update an existing note',
             schema: noteUpdateSchema,
-            sideEffect: 'write' as SideEffect,
+            sideEffect: 'write',
             handler: async ({ id, title, content, tags, properties }) => {
-                return tryCatch(async () => {
-                    const notes = await PersistenceService.getNotesSafe();
-                    const existingNote = notes.find(n => n.id === id);
+                const notes = await PersistenceService.getNotesSafe();
+                const existingNote = notes.find(n => n.id === id);
 
-                    if (!existingNote) throw new Error(`Note with ID ${id} not found`);
+                if (!existingNote) throw new Error(`Note with ID ${id} not found`);
 
-                    const updatedNote: Note = {
-                        ...existingNote,
-                        ...(title !== undefined && { title }),
-                        ...(content !== undefined && { content }),
-                        ...(tags !== undefined && { tags }),
-                        ...(properties !== undefined && { properties: properties as any }),
-                        updatedAt: new Date().toISOString()
-                    };
+                const updatedNote: Note = {
+                    ...existingNote,
+                    ...(title !== undefined && { title }),
+                    ...(content !== undefined && { content }),
+                    ...(tags !== undefined && { tags }),
+                    ...(properties !== undefined && { properties: properties as any }),
+                    updatedAt: new Date().toISOString()
+                };
 
-                    await PersistenceService.saveNoteSafe(updatedNote);
-                    return `Note updated with ID: ${id}`;
-                }, 'CorePlugin.update_note', `Note updated with ID: ${id}`);
+                await PersistenceService.saveNoteSafe(updatedNote);
+                return `Note updated with ID: ${id}`;
             }
         });
 
-        // Delete Note
-        registry.register('delete_note', {
+        this.registerConsequentialTool({
+            name: 'delete_note',
             description: 'Delete a note by ID',
             schema: noteDeleteSchema,
-            sideEffect: 'consequential' as SideEffect,
             handler: async ({ id }) => {
-                return tryCatch(async () => {
-                    await PersistenceService.deleteNoteSafe(id);
-                    return `Note deleted with ID: ${id}`;
-                }, 'CorePlugin.delete_note', `Note deleted with ID: ${id}`);
+                await PersistenceService.deleteNoteSafe(id);
+                return `Note deleted with ID: ${id}`;
             }
         });
 
-        // Search Notes
-        registry.register('search_notes', {
+        this.registerReadTool({
+            name: 'search_notes',
             description: 'Search notes by query and/or tags',
             schema: notesSearchSchema,
-            sideEffect: 'read' as SideEffect,
             handler: async ({ query, tags }) => {
-                return tryCatch(
-                    () => PersistenceService.searchNotesSafe(query || '', tags),
-                    'CorePlugin.search_notes',
-                    []
-                );
+                return PersistenceService.searchNotesSafe(query || '', tags);
             }
         });
 
-        // Read Notes
-        registry.register('read_notes', {
+        this.registerReadTool({
+            name: 'read_notes',
             description: 'Read all notes with pagination',
             schema: notesReadSchema,
-            sideEffect: 'read' as SideEffect,
             handler: async ({ limit, offset }) => {
-                return tryCatch(async () => {
-                    const notes = await PersistenceService.getNotesSafe();
-                    return notes.slice(offset, offset + limit);
-                }, 'CorePlugin.read_notes', []);
+                const notes = await PersistenceService.getNotesSafe();
+                return notes.slice(offset, offset + limit);
             }
         });
     }
 
-    private registerSystemCapabilityTools(registry: McpToolRegistry): void {
-        // Get Capabilities
-        registry.register('get_capabilities', {
+    private registerSystemCapabilityTools(): void {
+        this.registerSyncTool({
+            name: 'get_capabilities',
             description: 'Get system capabilities',
             schema: capabilitiesSchema,
-            sideEffect: 'read' as SideEffect,
-            handler: async () => {
-                return tryCatchSync(() => {
-                    const caps = Capabilities.getInstance();
-                    return {
-                        browser: caps.isEnabled('browser'),
-                        files: caps.isEnabled('files'),
-                        api: caps.isEnabled('api')
-                    };
-                }, 'CorePlugin.get_capabilities', { browser: false, files: false, api: true });
+            handler: () => {
+                const caps = Capabilities.getInstance();
+                return {
+                    browser: caps.isEnabled('browser'),
+                    files: caps.isEnabled('files'),
+                    api: caps.isEnabled('api')
+                };
             }
         });
+    }
+
+    private async extractProperties(content: string, finalProperties: Property[]): Promise<void> {
+        if (this.ontology.length === 0) await this.loadOntology();
+
+        const extractor = new PropertyExtractor(this.ontology);
+        const extracted = await extractor.extractFromText(getTextFromHtml(content));
+        if (extracted.length > 0) {
+            finalProperties.push(...extracted);
+        }
     }
 
     private createNote(

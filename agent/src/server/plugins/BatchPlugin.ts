@@ -1,19 +1,16 @@
 import { z } from 'zod';
-import { McpToolRegistry } from '../McpToolRegistry.js';
-import { AgentPlugin } from '../AgentPlugin.js';
+import { BasePlugin } from '../BasePlugin.js';
 import { PersistenceService } from '../../persistence.js';
 import { Note, Property } from '@notention/core';
-import { tryCatch } from '../../utils/errorHandling.js';
-import { log } from '../../core/utils.js';
 import { batchDeleteSchema, batchUpdateSchema } from '../../schemas/index.js';
 
-export class BatchPlugin implements AgentPlugin {
+export class BatchPlugin extends BasePlugin {
     name = 'batch';
     version = '1.0.0';
 
-    async initialize(registry: McpToolRegistry): Promise<void> {
-        // Batch Delete
-        registry.register('batch_delete_notes', {
+    protected async registerTools(): Promise<void> {
+        this.registerConsequentialTool({
+            name: 'batch_delete_notes',
             description: 'Delete multiple notes by ID',
             schema: batchDeleteSchema,
             handler: async ({ ids }) => {
@@ -29,8 +26,8 @@ export class BatchPlugin implements AgentPlugin {
             }
         });
 
-        // Batch Update
-        registry.register('batch_update_notes', {
+        this.registerTool({
+            name: 'batch_update_notes',
             description: 'Update multiple notes with the same changes',
             schema: batchUpdateSchema,
             handler: async ({ ids, updates }) => {
@@ -60,15 +57,10 @@ export class BatchPlugin implements AgentPlugin {
         const errors: string[] = [];
 
         for (const id of ids) {
-            const result = await tryCatch(
-                () => operation(id),
-                `BatchPlugin.batch_${operationName}_notes.${id}`,
-                undefined
-            );
-
-            if (result !== undefined) {
+            try {
+                await operation(id);
                 successCount++;
-            } else {
+            } catch {
                 errors.push(`Failed to ${operationName} ${id}`);
             }
         }

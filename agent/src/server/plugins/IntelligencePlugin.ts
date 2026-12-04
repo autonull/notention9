@@ -1,25 +1,23 @@
 import { z } from 'zod';
 import { McpToolRegistry } from '../McpToolRegistry.js';
-import { AgentPlugin } from '../AgentPlugin.js';
+import { BasePlugin } from '../BasePlugin.js';
 import { LlmPropertyExtractor } from '../../intelligence/LlmPropertyExtractor.js';
 
-export class IntelligencePlugin implements AgentPlugin {
+export class IntelligencePlugin extends BasePlugin {
     name = 'intelligence';
     version = '1.0.0';
     private extractor = new LlmPropertyExtractor();
 
-    async initialize(registry: McpToolRegistry): Promise<void> {
-        registry.register('extract_semantics', {
+    protected async registerTools(): Promise<void> {
+        this.registerTool({
+            name: 'extract_semantics',
             description: 'Extract semantic properties from text using an LLM',
             schema: z.object({
                 text: z.string()
             }),
             handler: async ({ text }) => {
                 const properties = await this.extractor.extract(text);
-                return {
-                    properties,
-                    count: properties.length
-                };
+                return { properties, count: properties.length };
             }
         });
     }
