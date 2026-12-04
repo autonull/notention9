@@ -14,7 +14,7 @@ import {
     LOCATION_PATTERNS,
     DATE_PATTERNS,
     STOP_WORDS
-} from '../notes/propertyExtractor/patterns.js';
+} from '../notes/propertyExtractor/PropertyExtractor.js';
 import { extractRequestSlots } from './requestSlots.js';
 import { DEFAULT_DETERMINISTIC_CONFIDENCE } from '../telemetry/constants.js';
 

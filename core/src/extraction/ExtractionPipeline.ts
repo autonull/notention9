@@ -20,7 +20,7 @@ import {
     LOCATION_PATTERNS,
     DATE_PATTERNS,
     STOP_WORDS
-} from '../notes/propertyExtractor/patterns.js';
+} from '../notes/propertyExtractor/PropertyExtractor.js';
 import {
     addProperty,
     hasProperty,
