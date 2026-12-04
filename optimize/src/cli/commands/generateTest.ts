@@ -1,7 +1,7 @@
 import { Command, ParsedArgs, CommandOption, registerCommand } from '../Command.js';
 import { loadBundle } from '../../replay.js';
 import { findFindingById } from '../../findingRepository.js';
-import { getKnownJourney } from '../../knownJourneys.js';
+import { getKnownJourney } from '../../registry.js';
 import { generateTestFile } from '../../journeyFileGenerator.js';
 import { resolvePath } from '../../pathUtils.js';
 import { writeFileSync, mkdirSync, existsSync } from 'fs';

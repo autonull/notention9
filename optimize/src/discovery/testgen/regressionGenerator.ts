@@ -1,7 +1,7 @@
 import type { JourneySpec, Step } from '../../journey.js';
 import type { Finding } from '../../finding.js';
 import { loadBundle } from '../../replay.js';
-import { getKnownJourney } from '../../knownJourneys.js';
+import { getKnownJourney } from '../../registry.js';
 import { expect } from '../../expectPolyfill.js';
 import { resolvePath } from '../../pathUtils.js';
 

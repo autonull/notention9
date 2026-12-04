@@ -34,3 +34,19 @@ export function getJourneyAliases(): Record<string, string> {
 export function clearRegistry(): void {
     journeys.clear();
 }
+
+/**
+ * Legacy accessor - same as getJourney
+ * @deprecated Use getJourney directly
+ */
+export function getKnownJourney(id: string): JourneySpec | undefined {
+    return getJourney(id);
+}
+
+/**
+ * Legacy accessor - same as getAllJourneys
+ * @deprecated Use getAllJourneys directly
+ */
+export function getKnownJourneyIds(): string[] {
+    return getAllJourneys().map(journey => journey.id);
+}

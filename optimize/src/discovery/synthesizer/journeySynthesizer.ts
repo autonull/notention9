@@ -5,7 +5,7 @@ import type { JourneySpec, Step, Target } from '../../journey.js';
 import type { Note, AppSettings } from '@notention/core';
 import type { Finding } from '../../finding.js';
 import { loadBundle } from '../../replay.js';
-import { getKnownJourney } from '../../knownJourneys.js';
+import { getKnownJourney } from '../../registry.js';
 import { expect } from '../../expectPolyfill.js';
 import { resolvePath } from '../../pathUtils.js';
 import { getProjectRoot } from '../../config.js';

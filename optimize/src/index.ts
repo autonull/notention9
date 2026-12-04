@@ -9,7 +9,6 @@ export * from './replay.js';
 export * from './policy.js';
 export * from './state.js';
 export * from './journeys.js';
-export * from './knownJourneys.js';
 export * from './journeyFileGenerator.js';
 export * from './findingRepository.js';
 export * from './runner.js';

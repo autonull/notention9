@@ -1,6 +1,6 @@
 import { loadBundle } from '../replay.js';
 import { findFindingById } from '../findingRepository.js';
-import { getKnownJourney } from '../knownJourneys.js';
+import { getKnownJourney } from '../registry.js';
 import { generateTestFile } from '../journeyFileGenerator.js';
 import { resolvePath } from '../pathUtils.js';
 import type { JourneySpec } from '../journey.js';

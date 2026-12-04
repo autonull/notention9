@@ -3,7 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import fs from 'fs';
 import { findFindingById } from '../findingRepository.js';
-import { getKnownJourney } from '../knownJourneys.js';
+import { getKnownJourney } from '../registry.js';
 import { journeyToSimulatorScenario, findingToSimulatorScenario } from '../discovery/testgen/simulatorScenarioGenerator.js';
 import { SCENARIOS } from '@notention/simulator';
 
