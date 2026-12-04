@@ -13,7 +13,6 @@ const BROWSER_TWINS = [
     'telemetry/digestPipeline',
     'telemetry/llmTelemetry',
     'ui/ProfileRegistry',
-    'utils/common',
     'extraction/confidenceCalibration',
 ];
 const browserVariantRewrite = {
@@ -48,7 +47,7 @@ const browserEntries = {
   'export/index': 'src/export/index.ts',
   // Utils
   'utils/index': 'src/utils/index.browser.ts',
-  'utils/common': 'src/utils/common.browser.ts',
+  'utils/common': 'src/utils/common.ts',
   'utils/html': 'src/utils/html.ts',
   'eval/commitmentLifecycle': 'src/eval/commitmentLifecycle.ts',
   'utils/signals': 'src/utils/signals.ts',
