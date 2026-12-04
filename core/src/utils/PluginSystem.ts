@@ -31,6 +31,9 @@ export { createPluginStorage, getStoredConfig, setStoredConfig, getStoredFeature
 // Re-export base plugin classes
 export type { Plugin, AsyncPlugin, BasePlugin } from './BasePlugin.js';
 
+// Runtime export to ensure .js file is generated
+export const PLUGIN_SYSTEM_VERSION = '1.0.0';
+
 // ============================================================================
 // React Hook for Plugins (UI layer) - defined separately in ui/src/plugins
 // ============================================================================
