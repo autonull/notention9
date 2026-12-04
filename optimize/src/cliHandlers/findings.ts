@@ -1,6 +1,10 @@
 import { listFindings } from '../findingRepository.js';
-import { isA11yFinding } from './utils.js';
 import { BaseCliHandler } from './BaseCliHandler.js';
+import type { Finding } from '../finding.js';
+
+function isA11yFinding(finding: Finding & { wcagCriteria?: string[] }): finding is Finding & { wcagCriteria: string[] } {
+    return finding.id?.startsWith('a11y-') && Array.isArray((finding as any).wcagCriteria);
+}
 
 export async function handleFindings(args: string[]): Promise<number> {
     const parsed = BaseCliHandler.parseArgs(args, [

@@ -2,9 +2,13 @@ import { loadBundle } from '../replay.js';
 import { findFindingById } from '../findingRepository.js';
 import { runOptimizeTest, createRunId } from '../runner.js';
 import { verifyReplay } from '../replay.js';
-import { getReproductionJourneyId } from './utils.js';
 import { runSimulatorRegression } from './simulator-regression.js';
 import { BaseCliHandler } from './BaseCliHandler.js';
+import type { Finding } from '../finding.js';
+
+function getReproductionJourneyId(finding: Finding): string {
+    return typeof finding.reproduction === 'object' ? finding.reproduction.journeyId : finding.journey;
+}
 
 export async function handleReproduce(args: string[]): Promise<number> {
     const parsed = BaseCliHandler.parseArgs(args, [

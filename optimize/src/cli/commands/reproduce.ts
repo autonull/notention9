@@ -3,8 +3,12 @@ import { loadBundle } from '../../replay.js';
 import { findFindingById } from '../../findingRepository.js';
 import { runOptimizeTest, createRunId } from '../../runner.js';
 import { verifyReplay } from '../../replay.js';
-import { getReproductionJourneyId } from '../../cliHandlers/utils.js';
 import { runSimulatorRegression } from '../../cliHandlers/simulator-regression.js';
+import type { Finding } from '../../finding.js';
+
+function getReproductionJourneyId(finding: Finding): string {
+    return typeof finding.reproduction === 'object' ? finding.reproduction.journeyId : finding.journey;
+}
 
 export class ReproduceCommand extends Command {
     readonly name = 'reproduce';

@@ -1,6 +1,10 @@
 import { Command, ParsedArgs, CommandOption, registerCommand } from '../Command.js';
 import { listFindings } from '../../findingRepository.js';
-import { isA11yFinding } from '../../cliHandlers/utils.js';
+import type { Finding } from '../../finding.js';
+
+function isA11yFinding(finding: Finding & { wcagCriteria?: string[] }): finding is Finding & { wcagCriteria: string[] } {
+    return finding.id?.startsWith('a11y-') && Array.isArray((finding as any).wcagCriteria);
+}
 
 export class FindingsCommand extends Command {
     readonly name = 'findings';
