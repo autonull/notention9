@@ -9,25 +9,10 @@
  * Provides composable stages: Deterministic → Pattern → AI → Fuzzy
  */
 
-import type { OntologyNode, Property, PropertyType, Quantity } from '../types/index.js';
+import type { OntologyNode, Property } from '../types/index.js';
 import { OntologyService } from '../ontology/ontologyService.js';
-import { parseQuantity } from '../notes/quantities/index.js';
 import { collectOntologyKeys } from '../ontology/index.js';
-import { REGEX } from '../config.js';
-import {
-    PATTERNS as CORE_PATTERNS,
-    INTENTS,
-    LOCATION_PATTERNS,
-    DATE_PATTERNS,
-    STOP_WORDS
-} from '../notes/propertyExtractor/PropertyExtractor.js';
-import {
-    addProperty,
-    hasProperty,
-    makePropertyId,
-    getProperties,
-    PROP_ID_SEPARATOR
-} from './propertyUtils.js';
+import { addProperty, getProperties } from './propertyUtils.js';
 import {
     extractIntents,
     extractCommunication,
@@ -43,6 +28,17 @@ import {
     DEFAULT_FUZZY_THRESHOLD,
 } from '../telemetry/constants.js';
 
+export { DEFAULT_PATTERN_CONFIDENCE, DEFAULT_FUZZY_CONFIDENCE, DEFAULT_FUZZY_THRESHOLD };
+
+import type {
+    ExtractionStage,
+    ExtractionContext,
+    ExtractionOptions,
+    ExtractionResult,
+    ExtractionExplanation,
+    AlignmentExplanation,
+} from './ExtractionPipelineTypes.js';
+export type { ExtractionStage, ExtractionContext, ExtractionOptions, ExtractionResult, ExtractionExplanation, AlignmentExplanation };
 export type ExtractionStageName = 'deterministic' | 'pattern' | 'ai' | 'fuzzy';
 
 /**
@@ -95,204 +91,12 @@ export function getStageConfidence(name: ExtractionStageName): number {
     return EXTRACTION_STAGE_CONFIDENCE[name] ?? 0.5;
 }
 
-export interface ExtractionStage {
-    readonly name: ExtractionStageName;
-    readonly priority: number; // Lower = runs first
-    extract(text: string, ontology: OntologyNode[], context?: ExtractionContext): Property[] | Promise<Property[]>;
-}
-
-export interface ExtractionContext {
-    existingProperties?: Property[];
-    ontologyService?: OntologyService;
-    options?: ExtractionOptions;
-}
-
-export interface ExtractionOptions {
-    /** Enable intent extraction */
-    intents?: boolean;
-    /** Enable regex pattern extraction */
-    patterns?: boolean;
-    /** Enable ontology-based key extraction */
-    ontologyKeys?: boolean;
-    /** Enable fuzzy matching */
-    fuzzy?: boolean;
-    /** Enable price/cost extraction */
-    price?: boolean;
-    /** Enable date/deadline extraction */
-    dates?: boolean;
-    /** Enable role extraction */
-    roles?: boolean;
-    /** Enable request-slot extraction (need, schedule, frequency, budget, price, deadline) */
-    request?: boolean;
-    /** Enable range extraction */
-    ranges?: boolean;
-    /** Maximum properties to extract */
-    maxProperties?: number;
-    /** Minimum confidence for fuzzy matches */
-    fuzzyThreshold?: number;
-}
-
-export interface ExtractionResult {
-    properties: Property[];
-    byStage: Record<ExtractionStageName, Property[]>;
-    explanations: ExtractionExplanation[];
-}
-
-export interface ExtractionExplanation {
-    property: Property;
-    stage: ExtractionStageName;
-    matchedBy: string;
-    confidence: number;
-}
-
-export interface AlignmentExplanation {
-    property: Property;
-    matchedBy: 'regex' | 'ontology-key' | 'intent' | 'fuzzy' | 'price' | 'date' | 'role' | 'range';
-}
-
-/**
- * Deterministic extraction stage - regex/pattern based
- */
-export class DeterministicStage implements ExtractionStage {
-    readonly name = 'deterministic' as const;
-    readonly priority = getStagePriority('deterministic');
-
-    extract(text: string, ontology: OntologyNode[], context?: ExtractionContext): Property[] {
-        const options = context?.options ?? {};
-        
-        return runDeterministicExtraction(text, ontology, {
-            intents: options.intents,
-            patterns: options.patterns,
-            dates: options.dates,
-            price: options.price,
-            roles: options.roles,
-            ranges: options.ranges,
-            request: options.request,
-        });
-    }
-}
-
-/**
- * Pattern extraction stage - price, dates, roles, ranges (enhanced heuristics)
- */
-export class PatternStage implements ExtractionStage {
-    readonly name = 'pattern' as const;
-    readonly priority = getStagePriority('pattern');
-
-    extract(text: string, ontology: OntologyNode[], context?: ExtractionContext): Property[] {
-        const options = context?.options ?? {};
-        const properties = new Map<string, Property>();
-        const lowerText = text.toLowerCase();
-
-        // Use shared extraction functions
-        extractPrices(text, properties, { price: options.price, ranges: options.ranges }, DEFAULT_PATTERN_CONFIDENCE, 'pattern');
-        extractRoles(text, properties, { roles: options.roles }, DEFAULT_PATTERN_CONFIDENCE, 'pattern');
-        extractDates(text, lowerText, properties, { dates: options.dates }, DEFAULT_PATTERN_CONFIDENCE, 'pattern');
-
-        return getProperties(properties);
-    }
-}
-
-/**
- * Ontology-based extraction stage - key matching from ontology
- */
-export class OntologyKeyStage implements ExtractionStage {
-    readonly name = 'pattern' as const; // Same priority as PatternStage
-    readonly priority = getStagePriority('pattern');
-
-    extract(text: string, ontology: OntologyNode[], context?: ExtractionContext): Property[] {
-        const options = context?.options ?? {};
-        const properties = new Map<string, Property>();
-
-        if (options.ontologyKeys !== false) {
-            const allKeys = collectOntologyKeys(ontology);
-
-            [...allKeys].sort((a, b) => b.length - a.length).forEach(key => {
-                const regex = new RegExp(`${key}\\s*(is|:|contains|under|below|over|above|less than|more than|greater than)\\s*([\\w\\s@.:/\\-]+)`, 'i');
-                const match = text.match(regex);
-                if (!match) return;
-
-                const operatorStr = match[1].toLowerCase();
-                const value = match[2].trim().replace(/[.,!?;:]$/, '');
-                if (!value || value.length >= 50) return;
-
-                let operator = 'is';
-                if (operatorStr.includes('contains')) operator = 'contains';
-                else if (['under', 'below', 'less than'].some(part => operatorStr.includes(part))) operator = 'less than';
-                else if (['over', 'above', 'more than', 'greater than'].some(part => operatorStr.includes(part))) operator = 'greater than';
-
-                const quantity = parseQuantity(value);
-                const canonicalKey = key;
-                addProperty(properties, canonicalKey, operator, quantity?.unit ? `${quantity.value} ${quantity.unit}` : value, DEFAULT_PATTERN_CONFIDENCE, 'ontology-key');
-            });
-        }
-
-        return getProperties(properties);
-    }
-}
-
-/**
- * AI-based extraction stage - uses LLM with validation pipeline
- */
-export interface AIExtractionProvider {
-    extract(text: string, ontology: OntologyNode[]): Promise<Property[]>;
-}
-
-export class AIStage implements ExtractionStage {
-    readonly name = 'ai' as const;
-    readonly priority = getStagePriority('ai');
-
-    constructor(private readonly provider: AIExtractionProvider) {}
-
-    async extract(text: string, ontology: OntologyNode[], context?: ExtractionContext): Promise<Property[]> {
-        try {
-            const properties = await this.provider.extract(text, ontology);
-            // Ensure confidence and provenance are set
-            return properties.map(p => ({
-                ...p,
-                confidence: p.confidence ?? 0.8,
-                provenance: p.provenance ?? 'ai',
-            }));
-        } catch {
-            return [];
-        }
-    }
-}
-
-/**
- * Fuzzy matching stage - conservative fuzzy matching
- */
-export class FuzzyStage implements ExtractionStage {
-    readonly name = 'fuzzy' as const;
-    readonly priority = getStagePriority('fuzzy');
-
-    extract(text: string, ontology: OntologyNode[], context?: ExtractionContext): Property[] {
-        const options = context?.options ?? {};
-        const ontologyService = context?.ontologyService ?? new OntologyService(ontology);
-        const properties = new Map<string, Property>();
-        const existingKeys = new Set(context?.existingProperties?.map(p => p.key) ?? []);
-
-        if (options.fuzzy !== false) {
-            const words = text.split(/\s+/);
-            const threshold = options.fuzzyThreshold ?? DEFAULT_FUZZY_THRESHOLD;
-
-            for (let i = 0; i < words.length - 1; i++) {
-                const word = words[i];
-                if (word.length <= 3) continue;
-                const [match] = ontologyService.getFuzzyMatches(word, 1);
-                if (!match || existingKeys.has(match)) continue;
-
-                const nextWord = words[i + 1];
-                if (nextWord.length > 2 && !STOP_WORDS.has(nextWord.toLowerCase())) {
-                    existingKeys.add(match);
-                    addProperty(properties, match, 'contains', nextWord, DEFAULT_FUZZY_CONFIDENCE, 'fuzzy');
-                }
-            }
-        }
-
-        return getProperties(properties);
-    }
-}
+// Import stage implementations
+import { DeterministicStage } from './stages/deterministic.js';
+import { PatternStage } from './stages/pattern.js';
+import { OntologyKeyStage } from './stages/ontologyKey.js';
+import { AIStage, type AIExtractionProvider } from './stages/ai.js';
+import { FuzzyStage } from './stages/fuzzy.js';
 
 /**
  * Default stage instances
@@ -416,8 +220,6 @@ export function alignToOntology(
     ontology: OntologyNode[],
     options?: { ontologyService?: OntologyService }
 ): Property[] {
-    const pipeline = new ExtractionPipeline(defaultStages);
-    // Synchronous wrapper for backward compat - runs determinstic only
     const deterministicStage = new DeterministicStage();
     return deterministicStage.extract(text, ontology, { options: options as any });
 }
@@ -431,3 +233,10 @@ export function explainAlignment(text: string, properties: Property[]): { proper
         matchedBy: 'pipeline',
     }));
 }
+
+// Re-export stage classes and types
+export { DeterministicStage } from './stages/deterministic.js';
+export { PatternStage } from './stages/pattern.js';
+export { OntologyKeyStage } from './stages/ontologyKey.js';
+export { AIStage, type AIExtractionProvider } from './stages/ai.js';
+export { FuzzyStage } from './stages/fuzzy.js';

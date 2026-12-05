@@ -277,13 +277,18 @@ Split into modular components in `core/src/matching/feedback/`:
 - ✅ Updated `ranking.ts` to import from new modules
 - **Result**: 527 lines split into 3 focused modules (~150-200 lines each), all tests pass
 
-### 5.3 Extraction Pipeline Stage Extraction
+### 5.3 Extraction Pipeline Stage Extraction ✅ COMPLETE
 **File**: `core/src/extraction/ExtractionPipeline.ts` (432 lines)
-Extract each stage to separate file:
-- [ ] `stages/deterministic.ts`
-- [ ] `stages/pattern.ts`
-- [ ] `stages/ai.ts`
-- [ ] `stages/fuzzy.ts`
+Extracted stages to `core/src/extraction/stages/`:
+- ✅ `stages/deterministic.ts` - DeterministicStage (regex/patterns, priority 10, confidence 0.95)
+- ✅ `stages/pattern.ts` - PatternStage (price/dates/roles, priority 20, confidence 0.85)
+- ✅ `stages/ontologyKey.ts` - OntologyKeyStage (ontology key matching, priority 20, confidence 0.85)
+- ✅ `stages/ai.ts` - AIStage (LLM provider, priority 30, confidence 0.8)
+- ✅ `stages/fuzzy.ts` - FuzzyStage (fuzzy matching, priority 40, confidence 0.6)
+- ✅ `stages/index.ts` - barrel exports
+- ✅ Created `ExtractionPipelineTypes.ts` for shared type definitions
+- ✅ Updated `ExtractionPipeline.ts` as orchestrator (imports stages, manages pipeline)
+- **Result**: 432 lines split into 5 stage files + types + orchestrator (~100 lines each), all tests pass
 
 ### 5.4 Large File Audit
 **Files > 500 lines to review**:
