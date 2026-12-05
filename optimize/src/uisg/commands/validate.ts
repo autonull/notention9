@@ -4,12 +4,12 @@
  */
 
 import { ROOT } from '../paths.js';
-import { loadGraph, saveGraph, type UisgGraph } from '../index.js';
+import { loadGraph, saveGraph, type UisgGraph } from '../cliUtils.js';
 import { buildComponentRegistry, validateAgainstRegistry } from '../registry.js';
 import { validateGraph } from '../validate.js';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import type { Flags } from './types.js';
+import type { Flags } from './sharedTypes.js';
 
 export async function runValidate(
     flags: Flags,

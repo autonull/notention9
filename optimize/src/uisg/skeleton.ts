@@ -2,6 +2,10 @@ import type { JourneySpec, Step as JourneyStep } from '../journey.js';
 import { canonicalize, graphHash } from './canonicalize.js';
 import { edgesFrom, indexGraph } from './query.js';
 import type { UisgEffect, UisgGraph, UisgPredicate, UisgStep, UisgSurface } from './types.js';
+import { ROOT } from './paths.js';
+import { existsSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { loadGraph } from './cliUtils.js';
 
 export interface SkeletonEffect {
     id: string;
@@ -287,4 +291,23 @@ export function skeletonOutputs(skeleton: UisgSkeleton): Array<{ path: string; c
             content: emitSkeletonJourneyTest(flow),
         })),
     ];
+}
+
+export function writeSkeletonOutputs(flags: Map<string, string>): { files: string[]; skeleton: UisgSkeleton } {
+    const skeleton = buildSkeleton(loadGraph(flags), { flowIds: flags.get('flows')?.split(',') });
+    const files = skeletonOutputs(skeleton).map(({ path, content }) => {
+        writeFileSync(resolve(ROOT, path), content);
+        return path;
+    });
+    return { files, skeleton };
+}
+
+export function ensureSkeletonJourney(flowId: string, graph: UisgGraph): JourneySpec | undefined {
+    const flow = buildSkeleton(graph, { flowIds: [flowId], statuses: ['implemented', 'partial', 'planned'] })
+        .flows.find(node => node.id === flowId);
+    if (!flow) return undefined;
+    const journey = skeletonToJourney(flow);
+    const file = resolve(ROOT, 'ui/test/optimize', `${journey.id}.journey.ts`);
+    if (!existsSync(file)) writeFileSync(file, emitSkeletonJourneyTest(flow));
+    return journey;
 }

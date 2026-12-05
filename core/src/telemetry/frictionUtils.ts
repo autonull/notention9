@@ -20,6 +20,7 @@ import {
     EVIDENCE_CLASS_WEIGHTS,
     MS_PER_DAY,
 } from './shared/pipeline.js';
+import type { DigestPipelineConfig } from '../schemas/sharedTypes.js';
 
 // Re-export EvidenceClass for consumers
 export type { EvidenceClass } from '../schemas/evidence.js';
@@ -38,6 +39,9 @@ export {
     EVIDENCE_CLASS_WEIGHTS,
     MS_PER_DAY,
 } from './shared/pipeline.js';
+
+// Re-export DigestPipelineConfig from schemas
+export type { DigestPipelineConfig } from '../schemas/sharedTypes.js';
 
 // --- Types ---
 

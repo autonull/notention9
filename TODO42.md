@@ -112,13 +112,19 @@
 
 ## 🔧 Phase 2: High-Impact Architecture Consolidation (Week 2-4)
 
-### 2.1 UISG CLI → Command Registry Pattern ⚠️ BLOCKED (0/40)
+### 2.1 UISG CLI → Command Registry Pattern 🔄 IN PROGRESS
 **File**: `optimize/src/uisg/cli.ts` (1,858 lines → target ~400)
 - Extract 40+ subcommands to `optimize/src/uisg/commands/*.ts` 
 - Follow proven pattern from `optimize/src/loop/subcommands/`
-- **Blocked**: The `commands/` directory has pre-existing TypeScript errors in the 4 stub commands (validate, inventory, scan, skeleton) that import non-existent modules (`../index.js` exports, `./types.js`, etc.)
-- **Status**: Original monolithic `cli.ts` works and all tests pass. Command extraction requires fixing the module APIs first (loadGraph/saveGraph in cliUtils.ts, Flags type, etc.)
-- **Next**: Fix uisg module exports to support command extraction, then extract commands incrementally
+- **Fixed blocking issues**: 
+  - Exported `loadGraph`/`saveGraph` from `cliUtils.ts` (not `index.ts`)
+  - Exported `UisgGraph` type from `cliUtils.ts`
+  - Fixed `Flags` type import from `commands/sharedTypes.ts` (was `./types.js`)
+  - Added missing `writeSkeletonOutputs` and `ensureSkeletonJourney` to `skeleton.ts`
+  - Fixed type issues in `inventory.ts` (node/edge types, registry properties)
+  - Fixed `scan.ts` to match actual `scanAll()` API (no graph parameter, outputs scan.json)
+- **Status**: 4 stub commands now compile. Original monolithic `cli.ts` works and all optimizer tests pass (265 passed).
+- **Next**: Extract remaining ~36 commands from `cli.ts` to `commands/` incrementally, then wire up command registry in `cli.ts`
 
 ### 2.2 Prompts CLI → Command Registry
 **File**: `optimize/src/prompts/cli.ts` (878 lines → target ~200)
@@ -149,6 +155,7 @@
 - ✅ Updated `journal.browser.ts` to use shared modules (removed duplicate aggregateEvents, filterEventsByTime, rankAggregates, inferEvidenceClass, computeWeight, generateWeeklyDigest, getFrictionCounts)
 - ✅ Updated `matchDigest.types.ts` to use shared pipeline (filterEventsByTime, aggregateByKey, rankAggregates, groupByKey, createConfig, msToDays)
 - ✅ Updated `matchDigest.browser.ts` to use shared pipeline via matchDigest.types.ts
+- ✅ **Fixed remaining TypeScript errors**: Added `DigestPipelineConfig` export to `frictionUtils.ts`, fixed `getFrictionCounts` conflict in `journal.browser.ts`
 
 **Strategy**: 
 - Extract shared logic to `core/src/telemetry/shared/*.ts`
@@ -163,13 +170,15 @@
 - Updated `coverage.ts` to use shared F1 computation (removed duplicate computeF1 function)
 - Browser stubs remain as-is (quality.browser.ts, verdict.browser.ts, caseManifest.browser.ts) - eval is Node-only
 
-### 3.3 Ontology Module Consolidation ⚡ IN PROGRESS
+### 3.3 Ontology Module Consolidation ✅ COMPLETE
 **Files**: 10 files > 400 lines in `core/src/ontology/`
 - Created `core/src/ontology/shared/utils.ts` with shared tree traversal, CRUD, and attribute utilities
 - Created `core/src/ontology/shared/schemaUtils.ts` with shared schema generation, attribute lookup, and validation functions
 - Updated `ontologyCore.ts` to use shared utils (removed ~120 lines of duplicate code)
 - Updated `schema.ts` to use shared schemaUtils (removed duplicate findAttributeInOntology, isRequiredInOntology, attributeToSchema, mapType, generateExtractionSchema, schemaToPrompt, extractionSchemaToJsonSchema, getDefaultExamples)
-- Next: Update loader.ts, ontologyMigration.ts to use shared utilities
+- ✅ Updated `loader.ts` to use shared utilities (removed duplicate `isPlainObject`, `deepMerge` functions)
+- `ontologyMigration.ts` - no shared utility overlaps found (migration-specific logic)
+- All core tests pass (1124 tests)
 
 ---
 

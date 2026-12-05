@@ -4,9 +4,9 @@
  */
 
 import { ROOT } from '../paths.js';
-import { loadGraph, type UisgGraph } from '../index.js';
+import { loadGraph, type UisgGraph } from '../cliUtils.js';
 import { buildSkeleton, skeletonOutputs, writeSkeletonOutputs, ensureSkeletonJourney, type UisgSkeleton } from '../skeleton.js';
-import type { Flags } from './types.js';
+import type { Flags } from './sharedTypes.js';
 import { resolve } from 'node:path';
 
 export async function runSkeleton(

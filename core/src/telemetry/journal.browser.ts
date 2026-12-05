@@ -18,7 +18,7 @@ import {
 } from './frictionUtils.js';
 import {
     generateWeeklyDigest,
-    getFrictionCounts,
+    getFrictionCounts as getFrictionCountsShared,
     DEFAULT_JOURNAL_RETENTION_DAYS,
     JOURNAL_AUTO_FLUSH_INTERVAL_MS,
     DIGEST_TOP_SIGNALS_PER_WORKFLOW,
@@ -289,5 +289,5 @@ export async function getFrictionCounts(
     since?: string
 ): Promise<Array<{ kind: FrictionKind; count: number; halfLifeWeightedCount: number }>> {
     const signals = await getJournal().getSignals(since);
-    return getFrictionCounts(signals);
+    return getFrictionCountsShared(signals);
 }

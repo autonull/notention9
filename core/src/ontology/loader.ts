@@ -3,6 +3,7 @@ import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import type { OntologyNode, OntologyAttribute } from '../types/index.js';
 import { DEFAULT_ONTOLOGY } from './ontology.default.js';
+import { isPlainObject, deepMerge } from './shared/utils.js';
 
 // Hardcoded project root since the relative resolution is unreliable in test environments
 const PROJECT_ROOT = '/home/me/notention9';
@@ -76,27 +77,6 @@ const DEFAULT_CONFIG_PATH = resolve(ONTOLOGY_ROOT, 'config.default.json');
 
 const EMPTY_TYPE_DEF: TypeDefinition = { label: '', description: '', operators: { real: [], imaginary: [] } };
 const EMPTY_NODE_DEF: NodeDefinition = { label: '', description: '', attributes: {} };
-
-function isPlainObject(val: unknown): val is Record<string, unknown> {
-  return val !== null && typeof val === 'object' && !Array.isArray(val);
-}
-
-function deepMerge(target: Record<string, unknown>, ...sources: Array<Record<string, unknown> | undefined>): Record<string, unknown> {
-  const result = { ...target };
-  for (const source of sources) {
-    if (!source) continue;
-    for (const key of Object.keys(source)) {
-      const srcVal = source[key];
-      const tgtVal = result[key];
-      if (isPlainObject(srcVal) && isPlainObject(tgtVal)) {
-        result[key] = deepMerge(tgtVal, srcVal);
-      } else if (srcVal !== undefined) {
-        result[key] = srcVal;
-      }
-    }
-  }
-  return result;
-}
 
 function loadModule(modulePath: string): ModuleDefinition {
   const fullPath = resolve(ONTOLOGY_ROOT, modulePath);
