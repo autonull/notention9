@@ -125,8 +125,9 @@
   - Fixed `scan.ts` to match actual `scanAll()` API (no graph parameter, outputs scan.json)
 - **Extracted 9 commands so far**: validate, inventory, scan, skeleton, query, analyze, to-journey, simulate, reducer
 - Created `commands/registry.ts` for command registration, `commandHelpers.ts` for shared functions
+- Created `cli2.ts` using registry pattern (imports journeys, dispatches via registry)
 - **Status**: 9/40+ commands extracted. Original monolithic `cli.ts` works and all optimizer tests pass (265 passed).
-- **Next**: Extract remaining ~31 commands from `cli.ts` to `commands/` incrementally, then wire up command registry in `cli.ts`
+- **Next**: Extract remaining ~31 commands from `cli.ts` to `commands/` incrementally, then replace `cli.ts` with `cli2.ts`
 
 ### 2.2 Prompts CLI → Command Registry
 **File**: `optimize/src/prompts/cli.ts` (878 lines → target ~200)

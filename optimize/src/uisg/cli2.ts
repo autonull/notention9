@@ -1,0 +1,51 @@
+#!/usr/bin/env node
+/**
+ * UISG CLI v2 - Uses command registry pattern
+ * Gradually replacing the monolithic cli.ts
+ */
+
+import '../journeys.js'; // Register journeys
+import { COMMANDS, getCommand, listCommands } from './commands/registry.js';
+import type { Flags } from './commands/sharedTypes.js';
+import { parseArgs } from './commands/sharedTypes.js';
+import { ROOT } from './paths.js';
+
+const USAGE = `Usage: pnpm uisg <command> [args]
+
+Commands:
+${listCommands().map(c => `  ${c.name.padEnd(18)} ${c.description}${c.usage ? ` ${c.usage}` : ''}`).join('\n')}
+
+Default graph: doc/uisg/graph.json`;
+
+async function main(): Promise<number> {
+    const [command, ...rest] = process.argv.slice(2);
+    const { flags, positionals } = parseArgs(rest);
+    const dry = flags.has('dry');
+    const json = flags.has('json');
+
+    if (!command || flags.has('help')) { 
+        console.log(USAGE); 
+        return command ? 0 : 1; 
+    }
+
+    const cmd = getCommand(command);
+    if (!cmd) {
+        console.error(`Unknown command: ${command}`);
+        console.log(USAGE);
+        return 1;
+    }
+
+    try {
+        return await cmd.run(flags, positionals, dry, json);
+    } catch (e) {
+        console.error(`Error: ${e instanceof Error ? e.message : String(e)}`);
+        return 1;
+    }
+}
+
+main()
+    .then(exitCode => { process.exitCode = exitCode; })
+    .catch(e => {
+        console.error(`Fatal: ${e instanceof Error ? e.message : String(e)}`);
+        process.exitCode = 1;
+    });
