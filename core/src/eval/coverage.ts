@@ -11,6 +11,7 @@ import {
     DEFAULT_MIN_NODE_COVERAGE,
     DEFAULT_MAX_UNCOVERED_CRITICAL,
 } from '../telemetry/constants.js';
+import { computeF1 } from './shared/stats.js';
 
 export interface CoverageStats {
     /** Total ontology nodes */
@@ -238,10 +239,10 @@ export function compareFlatVsFacet(
     const facetScores = new Map<string, number>();
 
     for (const result of flatResults) {
-        flatScores.set(result.caseId, computeF1(result.expected, result.extracted));
+        flatScores.set(result.caseId, computeF1(result.expected, result.extracted).f1);
     }
     for (const result of facetResults) {
-        facetScores.set(result.caseId, computeF1(result.expected, result.extracted));
+        facetScores.set(result.caseId, computeF1(result.expected, result.extracted).f1);
     }
 
     // Aggregate
@@ -272,43 +273,6 @@ export function compareFlatVsFacet(
         recommendation: delta > minDelta ? 'facet' : delta < -minDelta ? 'flat' : 'inconclusive',
         confidence: Math.min(Math.abs(delta) / minDelta, 1),
     };
-}
-
-/**
- * Compute F1 score for extraction
- */
-function computeF1(
-    expected: Array<{ key: string; operator: string; values: string[] }>,
-    extracted: Property[]
-): number {
-    let tp = 0, fp = 0, fn = 0;
-    const expectedMap = new Map<string, Set<string>>();
-    
-    for (const exp of expected) {
-        const id = `${exp.key}::${exp.operator}`;
-        expectedMap.set(id, new Set(exp.values.map(v => v.toLowerCase().trim())));
-    }
-
-    for (const prop of extracted) {
-        const id = `${prop.key}::${prop.operator}`;
-        const expectedValues = expectedMap.get(id);
-        const extractedValues = new Set(prop.values.map(v => v.toLowerCase().trim()));
-        
-        if (expectedValues) {
-            const matched = Array.from(extractedValues).some(v => expectedValues.has(v));
-            if (matched) tp++;
-            else fp++;
-            expectedMap.delete(id);
-        } else {
-            fp++;
-        }
-    }
-
-    fn = expectedMap.size;
-    
-    const precision = (tp + fp) > 0 ? tp / (tp + fp) : 1;
-    const recall = (tp + fn) > 0 ? tp / (tp + fn) : 1;
-    return (precision + recall) > 0 ? 2 * precision * recall / (precision + recall) : 0;
 }
 
 /**

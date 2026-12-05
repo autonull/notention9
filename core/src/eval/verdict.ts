@@ -15,6 +15,15 @@ import type {
     VerdictEngineConfig,
 } from '../schemas/verdictTypes.js';
 import type { ExtractionExpectation, MatchExpectation } from '../schemas/caseTypes.js';
+import { 
+    pairedTTest, 
+    mean, 
+    std, 
+    pairedConfidenceInterval,
+    computeF1WithForbidden,
+    matchesOperator,
+    studentTCdf,
+} from './shared/stats.js';
 
 // Re-export types for backward compatibility
 export type {
@@ -31,136 +40,16 @@ export type {
     MatchExpectation,
 };
 
-// --- Statistical helpers ---
-
-/**
- * Welch's t-test for two independent samples (paired runs use same seeds so paired t-test)
- * Returns p-value (two-tailed)
- */
-export function pairedTTest(baseline: number[], candidate: number[]): number {
-    if (baseline.length !== candidate.length || baseline.length < 2) {
-        return 1.0;
-    }
-    
-    const n = baseline.length;
-    const diffs = baseline.map((b, i) => candidate[i] - b);
-    const meanDiff = diffs.reduce((a, b) => a + b, 0) / n;
-    const stdDiff = Math.sqrt(diffs.reduce((a, d) => a + (d - meanDiff) ** 2, 0) / (n - 1));
-    
-    if (stdDiff === 0) {
-        return meanDiff === 0 ? 1.0 : 0.0;
-    }
-    
-    const tStat = meanDiff / (stdDiff / Math.sqrt(n));
-    
-    // Approximate two-tailed p-value using Student's t-distribution
-    // For small samples, this is approximate but sufficient for our use
-    const df = n - 1;
-    return 2 * (1 - studentTCdf(Math.abs(tStat), df));
-}
-
-/**
- * Student's t CDF approximation (Abramowitz & Stegun 26.5.27)
- */
-function studentTCdf(t: number, df: number): number {
-    if (t <= 0) return 0;
-    
-    const x = df / (df + t * t);
-    const a = df / 2;
-    const b = 0.5;
-    
-    // Incomplete beta function approximation
-    // Using continued fraction for I_x(a, b)
-    return 1 - 0.5 * Math.exp(a * Math.log(x) + b * Math.log(1 - x) - logBeta(a, b)) * continuedFraction(a, b, x);
-}
-
-function logBeta(a: number, b: number): number {
-    return logGamma(a) + logGamma(b) - logGamma(a + b);
-}
-
-function logGamma(z: number): number {
-    // Lanczos approximation
-    const p = [
-        676.5203681218851, -1259.1392167224028, 771.32342877765313,
-        -176.61502916214059, 12.507343278686905, -0.13857109526572012,
-        9.9843695780195716e-6, 1.5056327351493116e-7
-    ];
-    
-    if (z < 0.5) {
-        return Math.log(Math.PI / Math.sin(Math.PI * z)) - logGamma(1 - z);
-    }
-    
-    z -= 1;
-    let x = 0.99999999999980993;
-    for (let i = 0; i < p.length; i++) {
-        x += p[i] / (z + i + 1);
-    }
-    
-    const t = z + p.length - 0.5;
-    return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
-}
-
-function continuedFraction(a: number, b: number, x: number): number {
-    // Lentz's method for continued fraction
-    const fpmin = 1e-30;
-    let f = fpmin;
-    let c = f;
-    let d = 1 / f;
-    
-    for (let n = 1; n <= 100; n++) {
-        const m = Math.floor((n + 1) / 2);
-        const aa = n % 2 === 1 ? m * (b - m) * x / ((a + 2 * m - 1) * (a + 2 * m)) : 
-                   -(a + m) * (a + b + m) * x / ((a + 2 * m) * (a + 2 * m + 1));
-        
-        d = 1 + aa * d;
-        if (d < fpmin) d = fpmin;
-        c = 1 + aa / c;
-        if (c < fpmin) c = fpmin;
-        
-        d = 1 / d;
-        const del = d * c;
-        f *= del;
-        
-        if (Math.abs(del - 1) < 1e-10) break;
-    }
-    
-    return f;
-}
-
-/**
- * Mean of array
- */
-export function mean(arr: number[]): number {
-    if (arr.length === 0) return 0;
-    return arr.reduce((a, b) => a + b, 0) / arr.length;
-}
-
-/**
- * Standard deviation of array
- */
-export function std(arr: number[]): number {
-    if (arr.length < 2) return 0;
-    const m = mean(arr);
-    return Math.sqrt(arr.reduce((a, b) => a + (b - m) ** 2, 0) / (arr.length - 1));
-}
-
-/**
- * Confidence interval for mean difference (paired)
- */
-export function pairedConfidenceInterval(baseline: number[], candidate: number[], confidence = 0.95): [number, number] {
-    const diffs = baseline.map((b, i) => candidate[i] - b);
-    const n = diffs.length;
-    const meanDiff = mean(diffs);
-    const stdDiff = std(diffs);
-    const se = stdDiff / Math.sqrt(n);
-    
-    // t-critical for 95% CI (two-tailed)
-    // Approximate for df = n-1
-    const tCrit = n > 30 ? 1.96 : (n > 10 ? 2.23 : 3.18);
-    const margin = tCrit * se;
-    
-    return [meanDiff - margin, meanDiff + margin];
-}
+// Re-export shared statistical functions
+export { 
+    pairedTTest, 
+    mean, 
+    std, 
+    pairedConfidenceInterval,
+    computeF1WithForbidden,
+    matchesOperator,
+    studentTCdf,
+} from './shared/stats.js';
 
 // --- Quality evaluation (extraction) ---
 
@@ -217,25 +106,6 @@ export function evaluateExtraction(
     const f1 = (precision + recall) > 0 ? 2 * precision * recall / (precision + recall) : 0;
     
     return { precision, recall, f1, details };
-}
-
-function matchesOperator(value: string, operator: string, expected: string[]): boolean {
-    const v = value.toLowerCase().trim();
-    
-    switch (operator) {
-        case 'equals':
-            return expected.some(e => v === e.toLowerCase().trim());
-        case 'contains':
-            return expected.some(e => v.includes(e.toLowerCase().trim()));
-        case 'less than':
-            return expected.some(e => parseFloat(v) < parseFloat(e));
-        case 'greater than':
-            return expected.some(e => parseFloat(v) > parseFloat(e));
-        case 'matches':
-            return expected.some(e => new RegExp(e, 'i').test(v));
-        default:
-            return false;
-    }
 }
 
 // --- Quality evaluation (match) ---

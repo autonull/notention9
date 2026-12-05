@@ -155,9 +155,13 @@
 - Keep only platform-specific code in `.browser.ts` / `.node.ts`
 - Use conditional exports in package.json (already configured)
 
-### 3.2 Eval Module Consolidation
+### 3.2 Eval Module Consolidation ✅ COMPLETE
 **Files**: 8 files > 400 lines in `core/src/eval/`
-- Apply same pattern: shared logic + platform adapters
+- Created `core/src/eval/shared/stats.ts` with shared statistical functions (mean, std, pairedTTest, studentTCdf, pairedConfidenceInterval)
+- Created shared F1/precision/recall computation (computeF1, computeF1WithForbidden, matchesOperator)
+- Updated `verdict.ts` to use shared stats module (removed ~150 lines of duplicate statistical code)
+- Updated `coverage.ts` to use shared F1 computation (removed duplicate computeF1 function)
+- Browser stubs remain as-is (quality.browser.ts, verdict.browser.ts, caseManifest.browser.ts) - eval is Node-only
 
 ### 3.3 Ontology Module Consolidation
 **Files**: 10 files > 400 lines in `core/src/ontology/`
