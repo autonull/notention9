@@ -7,7 +7,8 @@
 import type { Note, Property } from '../types/index.js';
 import type { ScoredMatch } from './bidirectional.js';
 import type { MatchResult, PropertyMatch } from './types.js';
-import { calculatePreferenceBoost, loadPreferenceWeights, type PreferenceWeights } from './feedback.js';
+import { loadPreferenceWeights, type PreferenceWeights } from './feedback.js';
+import { calculatePreferenceBoost } from './feedback/FeedbackApplier.js';
 import { getEffectiveCrossKeyMap } from './crossKeyMap.js';
 import type { AppSettings } from '../types/ui.js';
 

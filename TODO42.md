@@ -266,12 +266,16 @@ Split into modular components in `core/src/utils/plugin/`:
 - ✅ Updated `PluginApi.ts` to use `PluginManagerInterface`
 - **Result**: 722 lines split into 6 focused modules (~100-200 lines each), all tests pass
 
-### 5.2 Matching Feedback System Split (NEXT)
+### 5.2 Matching Feedback System Split ✅ COMPLETE
 **File**: `core/src/matching/feedback.ts` (527 lines)
-Split into:
-- [ ] `FeedbackStore.ts` - event persistence, retrieval
-- [ ] `PreferenceLearner.ts` - weight calculation, decay
-- [ ] `FeedbackApplier.ts` - score boosting, re-ranking
+Split into modular components in `core/src/matching/feedback/`:
+- ✅ `FeedbackStore.ts` - event persistence, retrieval, recording
+- ✅ `PreferenceLearner.ts` - weight calculation, decay, recalculation
+- ✅ `FeedbackApplier.ts` - score boosting, re-ranking
+- ✅ `index.ts` - barrel exports
+- ✅ Updated `feedback.ts` as thin facade (re-exports all)
+- ✅ Updated `ranking.ts` to import from new modules
+- **Result**: 527 lines split into 3 focused modules (~150-200 lines each), all tests pass
 
 ### 5.3 Extraction Pipeline Stage Extraction
 **File**: `core/src/extraction/ExtractionPipeline.ts` (432 lines)
