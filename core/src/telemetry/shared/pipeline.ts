@@ -7,6 +7,37 @@
 export const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
 /**
+ * Evidence class weights for prioritization
+ */
+export const EVIDENCE_CLASS_WEIGHTS: Record<string, number> = {
+    measured: 1.0,
+    observed: 0.7,
+    hypothesized: 0.4,
+    asserted: 0.1,
+};
+
+/**
+ * Default digest configuration
+ */
+export interface DigestConfig {
+    lookbackDays: number;
+    topSignalsPerWorkflow: number;
+    evidenceClassWeights: Record<string, number>;
+    decayHalfLifeDays: number;
+    minCountForMeasured: number;
+    minAgeForHypothesized: number;
+}
+
+export const DEFAULT_DIGEST_CONFIG: DigestConfig = {
+    lookbackDays: 7,
+    topSignalsPerWorkflow: 5,
+    evidenceClassWeights: EVIDENCE_CLASS_WEIGHTS,
+    decayHalfLifeDays: 30,
+    minCountForMeasured: 3,
+    minAgeForHypothesized: 14,
+};
+
+/**
  * Generic event filter by time range
  */
 export function filterEventsByTime<T extends { bucket: string }>(

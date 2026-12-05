@@ -7,12 +7,6 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync, appendFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { getDefaultAdapter } from '../storage/Storage.js';
-import {
-    DEFAULT_JOURNAL_RETENTION_DAYS,
-    JOURNAL_AUTO_FLUSH_INTERVAL_MS,
-    MS_PER_DAY,
-} from './constants.js';
 import {
     FrictionEvent,
     FrictionAggregate,
@@ -22,6 +16,9 @@ import {
     DurationBucket,
     JournalConfig,
     DEFAULT_DIGEST_CONFIG,
+    parseFrictionJsonl,
+    serializeFrictionEvents,
+    createSessionId,
     inferEvidenceClass,
     computeWeight,
     msToDays,
@@ -29,10 +26,14 @@ import {
     filterEventsByTime,
     rankAggregates,
     groupSignalsByWorkflow,
-    createSessionId,
-    parseFrictionJsonl,
-    serializeFrictionEvents,
 } from './frictionUtils.js';
+import {
+    generateWeeklyDigest,
+    getFrictionCounts as getFrictionCountsFromSignals,
+    DEFAULT_JOURNAL_RETENTION_DAYS,
+    JOURNAL_AUTO_FLUSH_INTERVAL_MS,
+    MS_PER_DAY,
+} from './journal.types.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -262,27 +263,7 @@ export class Journal {
     generateWeeklyDigest(): string {
         const since = new Date(Date.now() - DEFAULT_DIGEST_CONFIG.lookbackDays * MS_PER_DAY).toISOString().split('T')[0];
         const signals = this.getSignals(since);
-
-        if (signals.length === 0) {
-            return 'No friction events recorded this week.';
-        }
-
-        const byWorkflow = groupSignalsByWorkflow(signals);
-
-        let digest = `📊 Friction Digest — ${new Date().toISOString().split('T')[0]}\n\n`;
-
-        for (const [workflow, items] of byWorkflow) {
-            digest += `## ${workflow}\n`;
-            for (const item of items.slice(0, DEFAULT_DIGEST_CONFIG.topSignalsPerWorkflow)) {
-                const evidenceIcon = { measured: '🔴', observed: '🟡', hypothesized: '🟢', asserted: '⚪' }[item.evidenceClass];
-                digest += `  ${evidenceIcon} ${item.kind} (${item.seam}): ${item.count}×, ${item.ageDays}d old, weight ${item.weight.toFixed(2)}\n`;
-            }
-            digest += '\n';
-        }
-
-        digest += `---\nSignals: ${signals.length} | Retention: ${this.config.retentionDays}d | Opt-in: ${this.config.enabled ? 'ON' : 'OFF'}\n`;
-
-        return digest;
+        return generateWeeklyDigest(signals, this.config);
     }
 
     /**
@@ -488,19 +469,5 @@ export function getFrictionEvents(since?: string): FrictionEvent[] {
  */
 export function getFrictionCounts(since?: string): Array<{ kind: FrictionKind; count: number; halfLifeWeightedCount: number }> {
     const signals = getJournal().getSignals(since);
-    
-    const byKind = new Map<FrictionKind, { count: number; halfLifeWeightedCount: number }>();
-    
-    for (const signal of signals) {
-        const existing = byKind.get(signal.kind) ?? { count: 0, halfLifeWeightedCount: 0 };
-        existing.count += signal.count;
-        existing.halfLifeWeightedCount += signal.weight;
-        byKind.set(signal.kind, existing);
-    }
-    
-    return Array.from(byKind.entries()).map(([kind, data]) => ({
-        kind,
-        count: data.count,
-        halfLifeWeightedCount: data.halfLifeWeightedCount,
-    })).sort((a, b) => b.halfLifeWeightedCount - a.halfLifeWeightedCount);
+    return getFrictionCountsFromSignals(signals);
 }

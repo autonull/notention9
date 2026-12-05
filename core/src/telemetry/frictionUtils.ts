@@ -6,9 +6,38 @@
 
 import type { EvidenceClass, JudgeProvenance } from '../schemas/evidence.js';
 import { generateId } from '../utils/common.js';
+import {
+    filterEventsByTime as sharedFilterEventsByTime,
+    aggregateByKey,
+    rankAggregates as sharedRankAggregates,
+    groupByKey,
+    createConfig,
+    msToDays,
+    decay,
+    logCount,
+    type DigestConfig,
+    DEFAULT_DIGEST_CONFIG,
+    EVIDENCE_CLASS_WEIGHTS,
+    MS_PER_DAY,
+} from './shared/pipeline.js';
 
 // Re-export EvidenceClass for consumers
 export type { EvidenceClass } from '../schemas/evidence.js';
+
+// Re-export shared pipeline utilities for consumers
+export {
+    aggregateByKey,
+    rankAggregates as sharedRankAggregates,
+    groupByKey,
+    createConfig,
+    msToDays,
+    decay,
+    logCount,
+    type DigestConfig,
+    DEFAULT_DIGEST_CONFIG,
+    EVIDENCE_CLASS_WEIGHTS,
+    MS_PER_DAY,
+} from './shared/pipeline.js';
 
 // --- Types ---
 
@@ -171,36 +200,81 @@ export interface FrictionSignal {
     durationBucket?: DurationBucket;
 }
 
-export interface DigestPipelineConfig {
-    lookbackDays: number;
-    topSignalsPerWorkflow: number;
-    evidenceClassWeights: Record<EvidenceClass, number>;
-    decayHalfLifeDays: number;
-    minCountForMeasured: number;
-    minAgeForHypothesized: number;
-}
-
 export interface JournalConfig {
     enabled: boolean;
     retentionDays: number;
     lastPurge?: string;
 }
 
-export const DEFAULT_DIGEST_CONFIG: DigestPipelineConfig = {
-    lookbackDays: 7,
-    topSignalsPerWorkflow: 5,
-    evidenceClassWeights: {
-        measured: 1.0,
-        observed: 0.7,
-        hypothesized: 0.4,
-        asserted: 0.1,
-    },
-    decayHalfLifeDays: 30,
-    minCountForMeasured: 3,
-    minAgeForHypothesized: 14,
-};
+/**
+ * Aggregate events by bucket/workflow/seam/kind/durationBucket
+ * Consolidated from Journal.getAggregates and DigestPipeline.aggregateStage
+ */
+export function aggregateEvents(events: FrictionEvent[]): FrictionAggregate[] {
+    return aggregateByKey(
+        events,
+        e => `${e.bucket}|${e.workflow}|${e.seam}|${e.kind}|${e.durationBucket ?? 'none'}`,
+        (extra, event) => undefined, // No extra data needed for FrictionAggregate
+        (extra) => undefined
+    ).map(r => ({
+        bucket: r.key.split('|')[0],
+        workflow: r.key.split('|')[1],
+        seam: r.key.split('|')[2],
+        kind: r.key.split('|')[3] as FrictionKind,
+        count: r.count,
+        durationBucket: r.key.split('|')[4] === 'none' ? undefined : r.key.split('|')[4] as DurationBucket,
+        firstSeen: r.firstSeen,
+        lastSeen: r.lastSeen,
+    })) as FrictionAggregate[];
+}
 
-export const MS_PER_DAY = 24 * 60 * 60 * 1000;
+/**
+ * Filter events by time range
+ * Consolidated from Journal.getAggregates and DigestPipeline.filterStage
+ */
+export function filterEventsByTime(
+    events: FrictionEvent[],
+    lookbackDays: number = DEFAULT_DIGEST_CONFIG.lookbackDays
+): FrictionEvent[] {
+    return sharedFilterEventsByTime(events, lookbackDays);
+}
+
+/**
+ * Rank aggregates by evidence class and decay
+ * Consolidated from Journal.getSignals and DigestPipeline.rankStage
+ */
+export function rankAggregates(
+    aggregates: FrictionAggregate[],
+    config: DigestConfig = DEFAULT_DIGEST_CONFIG
+): FrictionSignal[] {
+    return sharedRankAggregates(
+        aggregates,
+        {
+            computeAgeDays: agg => msToDays(Date.now() - new Date(agg.lastSeen).getTime()),
+            computeWeight: (agg, ageDays) => computeWeight(agg.count, ageDays, inferEvidenceClass(agg.kind, agg.count, ageDays, config), config),
+            mapToSignal: (agg, ageDays, weight) => ({
+                ...agg,
+                evidenceClass: inferEvidenceClass(agg.kind, agg.count, ageDays, config),
+                ageDays,
+                weight,
+            }),
+        }
+    ) as FrictionSignal[];
+}
+
+/**
+ * Group signals by workflow
+ */
+export function groupSignalsByWorkflow(signals: FrictionSignal[]): Map<string, FrictionSignal[]> {
+    return groupByKey(signals, s => s.workflow);
+}
+
+/**
+ * Create default digest config with optional overrides
+ */
+export function createDigestConfig(overrides: Partial<DigestConfig> = {}): DigestConfig {
+    return createConfig(DEFAULT_DIGEST_CONFIG, overrides);
+}
 
 /**
  * Infer evidence class from friction kind, count, and age
@@ -210,7 +284,7 @@ export function inferEvidenceClass(
     kind: FrictionKind,
     count: number,
     ageDays: number,
-    config: DigestPipelineConfig = DEFAULT_DIGEST_CONFIG
+    config: DigestConfig = DEFAULT_DIGEST_CONFIG
 ): EvidenceClass {
     // Direct user actions = measured
     if (kind === 'correction' || kind === 'match_rejected' || kind === 'capture_abandoned'
@@ -237,112 +311,10 @@ export function computeWeight(
     count: number,
     ageDays: number,
     evidenceClass: EvidenceClass,
-    config: DigestPipelineConfig = DEFAULT_DIGEST_CONFIG
+    config: DigestConfig = DEFAULT_DIGEST_CONFIG
 ): number {
     const classWeight = config.evidenceClassWeights[evidenceClass] ?? config.evidenceClassWeights.asserted;
-    const baseWeight = classWeight * Math.log10(count + 1);
-    const decay = Math.exp(-ageDays / config.decayHalfLifeDays);
-    return baseWeight * decay;
-}
-
-/**
- * Convert MS to days (floor)
- */
-export function msToDays(ms: number): number {
-    return Math.floor(ms / MS_PER_DAY);
-}
-
-/**
- * Aggregate events by bucket/workflow/seam/kind/durationBucket
- * Consolidated from Journal.getAggregates and DigestPipeline.aggregateStage
- */
-export function aggregateEvents(events: FrictionEvent[]): FrictionAggregate[] {
-    const aggregateMap = new Map<string, FrictionAggregate>();
-
-    for (const event of events) {
-        const key = `${event.bucket}|${event.workflow}|${event.seam}|${event.kind}|${event.durationBucket ?? 'none'}`;
-        const existing = aggregateMap.get(key);
-
-        if (existing) {
-            existing.count += event.count;
-            existing.lastSeen = event.bucket;
-        } else {
-            aggregateMap.set(key, {
-                bucket: event.bucket,
-                workflow: event.workflow,
-                seam: event.seam,
-                kind: event.kind,
-                count: event.count,
-                durationBucket: event.durationBucket,
-                firstSeen: event.bucket,
-                lastSeen: event.bucket,
-            });
-        }
-    }
-
-    return Array.from(aggregateMap.values()).sort((a, b) =>
-        b.lastSeen.localeCompare(a.lastSeen)
-    );
-}
-
-/**
- * Filter events by time range
- * Consolidated from Journal.getAggregates and DigestPipeline.filterStage
- */
-export function filterEventsByTime(
-    events: FrictionEvent[],
-    lookbackDays: number = DEFAULT_DIGEST_CONFIG.lookbackDays
-): FrictionEvent[] {
-    const cutoff = Date.now() - lookbackDays * MS_PER_DAY;
-
-    return events.filter(e => {
-        const eventTime = new Date(e.bucket).getTime();
-        return eventTime >= cutoff;
-    });
-}
-
-/**
- * Rank aggregates by evidence class and decay
- * Consolidated from Journal.getSignals and DigestPipeline.rankStage
- */
-export function rankAggregates(
-    aggregates: FrictionAggregate[],
-    config: DigestPipelineConfig = DEFAULT_DIGEST_CONFIG
-): FrictionSignal[] {
-    const now = Date.now();
-
-    const signals: FrictionSignal[] = aggregates.map(agg => {
-        const ageDays = msToDays(now - new Date(agg.lastSeen).getTime());
-        const evidenceClass = inferEvidenceClass(agg.kind, agg.count, ageDays, config);
-        const weight = computeWeight(agg.count, ageDays, evidenceClass, config);
-
-        return {
-            ...agg,
-            evidenceClass,
-            ageDays,
-            weight,
-        };
-    }).sort((a, b) => b.weight - a.weight);
-
-    return signals;
-}
-
-/**
- * Group signals by workflow
- */
-export function groupSignalsByWorkflow(signals: FrictionSignal[]): Map<string, FrictionSignal[]> {
-    const byWorkflow = new Map<string, FrictionSignal[]>();
-    for (const s of signals) {
-        const arr = byWorkflow.get(s.workflow) ?? [];
-        arr.push(s);
-        byWorkflow.set(s.workflow, arr);
-    }
-    return byWorkflow;
-}
-
-/**
- * Create default digest config with optional overrides
- */
-export function createDigestConfig(overrides: Partial<DigestPipelineConfig> = {}): DigestPipelineConfig {
-    return { ...DEFAULT_DIGEST_CONFIG, ...overrides };
+    const baseWeight = classWeight * logCount(count);
+    const decayFactor = decay(ageDays, config.decayHalfLifeDays);
+    return baseWeight * decayFactor;
 }

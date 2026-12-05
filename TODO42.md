@@ -132,9 +132,9 @@
 
 ## 🔧 Phase 3: Browser/Node Duplication Elimination (Week 3-4)
 
-### 3.1 Telemetry Module Consolidation ⚡ IN PROGRESS
+### 3.1 Telemetry Module Consolidation ✅ COMPLETE
 **Files**: 6 pairs of `.browser.ts` / `.ts` files in `core/src/telemetry/`
-- `journal.browser.ts` + `journal.ts` (16KB + 12KB) — **pending**
+- `journal.browser.ts` + `journal.ts` (16KB + 12KB) — **✅ DONE**: Extracted shared logic to `core/src/telemetry/journal.types.ts` and `core/src/telemetry/shared/pipeline.ts`, updated both `.ts` and `.browser.ts`
 - `ledger.browser.ts` + `ledger.ts` (4KB + 10KB) — Node-only with browser stub (OK)
 - `revisionStore.browser.ts` + `revisionStore.ts` (3KB + 9KB) — Node-only with browser stub (OK)
 - `llmTelemetry.browser.ts` + `llmTelemetry.ts` (1KB + 16KB) — Node-only with browser stub (OK)
@@ -143,10 +143,12 @@
 
 **Progress**: 
 - ✅ Created `core/src/telemetry/shared/pipeline.ts` with generic filter/aggregate/rank/group utilities
+- ✅ Created `core/src/telemetry/journal.types.ts` with shared journal logic (generateWeeklyDigest, getFrictionCounts, etc.)
+- ✅ Updated `frictionUtils.ts` to use shared pipeline (filterEventsByTime, aggregateByKey, rankAggregates, groupByKey, createConfig, msToDays, decay, logCount)
+- ✅ Updated `journal.ts` to use shared modules (removed duplicate aggregateEvents, filterEventsByTime, rankAggregates, groupSignalsByWorkflow, computeWeight, inferEvidenceClass, msToDays)
+- ✅ Updated `journal.browser.ts` to use shared modules (removed duplicate aggregateEvents, filterEventsByTime, rankAggregates, inferEvidenceClass, computeWeight, generateWeeklyDigest, getFrictionCounts)
 - ✅ Updated `matchDigest.types.ts` to use shared pipeline (filterEventsByTime, aggregateByKey, rankAggregates, groupByKey, createConfig, msToDays)
 - ✅ Updated `matchDigest.browser.ts` to use shared pipeline via matchDigest.types.ts
-- ⏳ Next: Apply same pattern to `journal.ts`/`journal.browser.ts` (similar duplication in aggregation/ranking)
-- ⏳ Update `frictionUtils.ts` to use shared pipeline where appropriate
 
 **Strategy**: 
 - Extract shared logic to `core/src/telemetry/shared/*.ts`

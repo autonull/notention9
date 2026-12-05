@@ -7,15 +7,24 @@ import { JsonStore, type StorageAdapter } from '../storage/Storage.browser.js';
 import { getIndexedDBAdapter } from '../storage/indexedDB.js';
 import type { FrictionEvent, FrictionAggregate, FrictionSignal, JournalConfig, FrictionKind, DurationBucket, EvidenceClass } from './journal.js';
 import {
+    inferEvidenceClass,
+    computeWeight,
+    aggregateEvents,
+    rankAggregates,
+    groupSignalsByWorkflow,
+    createSessionId,
+    serializeFrictionEvents,
+    msToDays,
+} from './frictionUtils.js';
+import {
+    generateWeeklyDigest,
+    getFrictionCounts,
     DEFAULT_JOURNAL_RETENTION_DAYS,
     JOURNAL_AUTO_FLUSH_INTERVAL_MS,
-    EVIDENCE_DECAY_HALF_LIFE_DAYS,
-    EVIDENCE_CLASS_WEIGHTS,
     DIGEST_TOP_SIGNALS_PER_WORKFLOW,
     DIGEST_LOOKBACK_DAYS,
     MS_PER_DAY,
-} from './constants.js';
-import { inferEvidenceClass, createSessionId } from './frictionUtils.js';
+} from './journal.types.js';
 
 export {serializeFrictionEvents} from './frictionUtils.js';
 
@@ -139,40 +148,18 @@ export class Journal {
      */
     async getAggregates(since?: string, until?: string): Promise<FrictionAggregate[]> {
         await this.init();
-        const events = (await this.eventStore.load()) ?? [];
+        let events = (await this.eventStore.load()) ?? [];
 
-        const sinceTime = since ? new Date(since).getTime() : 0;
-        const untilTime = until ? new Date(until).getTime() : Infinity;
-
-        const aggregateMap = new Map<string, FrictionAggregate>();
-
-        for (const event of events) {
-            const eventTime = new Date(event.bucket).getTime();
-            if (eventTime < sinceTime || eventTime > untilTime) continue;
-
-            const key = `${event.bucket}|${event.workflow}|${event.seam}|${event.kind}|${event.durationBucket ?? 'none'}`;
-            const existing = aggregateMap.get(key);
-
-            if (existing) {
-                existing.count += event.count;
-                existing.lastSeen = event.bucket;
-            } else {
-                aggregateMap.set(key, {
-                    bucket: event.bucket,
-                    workflow: event.workflow,
-                    seam: event.seam,
-                    kind: event.kind,
-                    count: event.count,
-                    durationBucket: event.durationBucket,
-                    firstSeen: event.bucket,
-                    lastSeen: event.bucket,
-                });
-            }
+        if (since) {
+            const sinceTime = new Date(since).getTime();
+            events = events.filter(e => new Date(e.bucket).getTime() >= sinceTime);
+        }
+        if (until) {
+            const untilTime = new Date(until).getTime();
+            events = events.filter(e => new Date(e.bucket).getTime() <= untilTime);
         }
 
-        return Array.from(aggregateMap.values()).sort((a, b) =>
-            b.lastSeen.localeCompare(a.lastSeen)
-        );
+        return aggregateEvents(events);
     }
 
     /**
@@ -193,31 +180,7 @@ export class Journal {
      */
     async getSignals(since?: string): Promise<FrictionSignal[]> {
         const aggregates = await this.getAggregates(since);
-        const now = Date.now();
-
-        return aggregates.map(agg => {
-            const ageDays = Math.floor((now - new Date(agg.lastSeen).getTime()) / MS_PER_DAY);
-            const evidenceClass = this.inferEvidenceClass(agg.kind, agg.count, ageDays);
-            const weight = this.computeWeight(agg.count, ageDays, evidenceClass);
-
-            return {
-                ...agg,
-                evidenceClass,
-                ageDays,
-                weight,
-            };
-        }).sort((a, b) => b.weight - a.weight);
-    }
-
-    private inferEvidenceClass(kind: FrictionKind, count: number, ageDays: number): EvidenceClass {
-        return inferEvidenceClass(kind, count, ageDays);
-    }
-
-    private computeWeight(count: number, ageDays: number, evidenceClass: EvidenceClass): number {
-        const classWeight = EVIDENCE_CLASS_WEIGHTS[evidenceClass] ?? EVIDENCE_CLASS_WEIGHTS.asserted;
-        const baseWeight = classWeight * Math.log10(count + 1);
-        const decay = Math.exp(-ageDays / EVIDENCE_DECAY_HALF_LIFE_DAYS);
-        return baseWeight * decay;
+        return rankAggregates(aggregates);
     }
 
     /**
@@ -227,32 +190,7 @@ export class Journal {
         await this.init();
         const since = new Date(Date.now() - DIGEST_LOOKBACK_DAYS * MS_PER_DAY).toISOString().split('T')[0];
         const signals = await this.getSignals(since);
-
-        if (signals.length === 0) {
-            return 'No friction events recorded this week.';
-        }
-
-        const byWorkflow = new Map<string, FrictionSignal[]>();
-        for (const s of signals) {
-            const arr = byWorkflow.get(s.workflow) ?? [];
-            arr.push(s);
-            byWorkflow.set(s.workflow, arr);
-        }
-
-        let digest = `📊 Friction Digest — ${new Date().toISOString().split('T')[0]}\n\n`;
-
-        for (const [workflow, items] of byWorkflow) {
-            digest += `## ${workflow}\n`;
-            for (const item of items.slice(0, DIGEST_TOP_SIGNALS_PER_WORKFLOW)) {
-                const evidenceIcon = { measured: '🔴', observed: '🟡', hypothesized: '🟢', asserted: '⚪' }[item.evidenceClass];
-                digest += `  ${evidenceIcon} ${item.kind} (${item.seam}): ${item.count}×, ${item.ageDays}d old, weight ${item.weight.toFixed(2)}\n`;
-            }
-            digest += '\n';
-        }
-
-        digest += `---\nSignals: ${signals.length} | Retention: ${this.config.retentionDays}d | Opt-in: ${this.config.enabled ? 'ON' : 'OFF'}\n`;
-
-        return digest;
+        return generateWeeklyDigest(signals, this.config);
     }
 
     /**
@@ -351,16 +289,5 @@ export async function getFrictionCounts(
     since?: string
 ): Promise<Array<{ kind: FrictionKind; count: number; halfLifeWeightedCount: number }>> {
     const signals = await getJournal().getSignals(since);
-
-    const byKind = new Map<FrictionKind, { count: number; halfLifeWeightedCount: number }>();
-    for (const signal of signals) {
-        const existing = byKind.get(signal.kind) ?? { count: 0, halfLifeWeightedCount: 0 };
-        existing.count += signal.count;
-        existing.halfLifeWeightedCount += signal.weight;
-        byKind.set(signal.kind, existing);
-    }
-
-    return Array.from(byKind.entries())
-        .map(([kind, data]) => ({ kind, ...data }))
-        .sort((a, b) => b.halfLifeWeightedCount - a.halfLifeWeightedCount);
+    return getFrictionCounts(signals);
 }
