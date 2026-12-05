@@ -253,42 +253,46 @@ Created reusable patterns from 82 hooks:
 
 ## ⚙️ Phase 5: Core Utilities & Services (Week 5-6)
 
-### 5.1 PluginManager Split
+### 5.1 PluginManager Split ✅ COMPLETE
 **File**: `core/src/utils/PluginManager.ts` (722 lines)
-Split into:
-- `PluginRegistry.ts` - registration, lookup, lifecycle
-- `FeatureFlagManager.ts` - flags, listeners, persistence
-- `RouteRegistry.ts` - route registration, matching
-- `EventBus.ts` - event emission, subscription, priority
-- `UiComponentRegistry.ts` - component registration, seam injection
+Split into modular components in `core/src/utils/plugin/`:
+- ✅ `EventBus.ts` - event emission, subscription, priority
+- ✅ `FeatureFlagManager.ts` - flags, listeners, persistence
+- ✅ `RouteRegistry.ts` - route registration, matching
+- ✅ `UiComponentRegistry.ts` - component registration, seam injection
+- ✅ `PluginRegistry.ts` - registration, lookup, lifecycle (core plugin logic)
+- ✅ `PluginManagerInterface.ts` - shared interface for createPluginApi
+- ✅ Updated `PluginManager.ts` as thin facade (delegates to PluginRegistry)
+- ✅ Updated `PluginApi.ts` to use `PluginManagerInterface`
+- **Result**: 722 lines split into 6 focused modules (~100-200 lines each), all tests pass
 
-### 5.2 Matching Feedback System Split
+### 5.2 Matching Feedback System Split (NEXT)
 **File**: `core/src/matching/feedback.ts` (527 lines)
 Split into:
-- `FeedbackStore.ts` - event persistence, retrieval
-- `PreferenceLearner.ts` - weight calculation, decay
-- `FeedbackApplier.ts` - score boosting, re-ranking
+- [ ] `FeedbackStore.ts` - event persistence, retrieval
+- [ ] `PreferenceLearner.ts` - weight calculation, decay
+- [ ] `FeedbackApplier.ts` - score boosting, re-ranking
 
 ### 5.3 Extraction Pipeline Stage Extraction
 **File**: `core/src/extraction/ExtractionPipeline.ts` (432 lines)
 Extract each stage to separate file:
-- `stages/deterministic.ts`
-- `stages/pattern.ts`
-- `stages/ai.ts`
-- `stages/fuzzy.ts`
+- [ ] `stages/deterministic.ts`
+- [ ] `stages/pattern.ts`
+- [ ] `stages/ai.ts`
+- [ ] `stages/fuzzy.ts`
 
 ### 5.4 Large File Audit
 **Files > 500 lines to review**:
-- `core/src/ontology/survivalDomains.ts` (1,018 lines)
-- `core/src/routing/routingEngine.ts` (878 lines)
-- `core/src/notes/noteDocumentAdapter.ts` (569 lines)
-- `core/src/ui/actionRegistry.ts` (572 lines)
-- `optimize/src/uisg/predict.ts` (798 lines)
-- `optimize/src/uisg/compose.ts` (582 lines)
-- `optimize/src/uisg/sync.ts` (601 lines)
-- `optimize/src/llm/llamaCppBridge.ts` (676 lines)
-- `ui/src/hooks/useTouchGestures.ts` (485 lines)
-- `ui/src/hooks/useNextSteps.ts` (462 lines)
+- [ ] `core/src/ontology/survivalDomains.ts` (1,018 lines)
+- [ ] `core/src/routing/routingEngine.ts` (878 lines)
+- [ ] `core/src/notes/noteDocumentAdapter.ts` (569 lines)
+- [ ] `core/src/ui/actionRegistry.ts` (572 lines)
+- [ ] `optimize/src/uisg/predict.ts` (798 lines)
+- [ ] `optimize/src/uisg/compose.ts` (582 lines)
+- [ ] `optimize/src/uisg/sync.ts` (601 lines)
+- [ ] `optimize/src/llm/llamaCppBridge.ts` (676 lines)
+- [ ] `ui/src/hooks/useTouchGestures.ts` (485 lines)
+- [ ] `ui/src/hooks/useNextSteps.ts` (462 lines)
 
 ---
 

@@ -22,7 +22,7 @@ import type {
     UiComponentRegistration,
 } from './PluginTypes.js';
 import type { PluginApi } from './PluginTypes.js';
-import type { PluginManager } from './PluginManager.js';
+import type { PluginManagerInterface } from './PluginManagerInterface.js';
 import { createPluginStorage } from './PluginStorage.js';
 import { Logger } from './logging.js';
 
@@ -33,7 +33,7 @@ import { Logger } from './logging.js';
 /** Create a complete PluginApi for a specific plugin */
 export function createPluginApi(
     pluginId: string,
-    pluginManager: PluginManager
+    pluginManager: PluginManagerInterface
 ): PluginApi {
     return {
         strategies: createStrategyApi(pluginId, pluginManager),
@@ -54,7 +54,7 @@ export function createPluginApi(
 // Individual API Factories
 // ============================================================================
 
-function createStrategyApi(pluginId: string, manager: PluginManager): StrategyRegistryApi {
+function createStrategyApi(pluginId: string, manager: PluginManagerInterface): StrategyRegistryApi {
     return {
         register: (strategy) => {
             const strategyRegistry = manager.getStrategyRegistry();
@@ -84,7 +84,7 @@ function createStrategyApi(pluginId: string, manager: PluginManager): StrategyRe
     };
 }
 
-function createProfileApi(pluginId: string, manager: PluginManager): ProfileRegistryApi {
+function createProfileApi(pluginId: string, manager: PluginManagerInterface): ProfileRegistryApi {
     return {
         registerProfile: (profile) => {
             const profileRegistry = manager.getProfileRegistry();
@@ -122,7 +122,7 @@ function createProfileApi(pluginId: string, manager: PluginManager): ProfileRegi
     };
 }
 
-function createMetaphorApi(pluginId: string, manager: PluginManager): MetaphorRegistryApi {
+function createMetaphorApi(pluginId: string, manager: PluginManagerInterface): MetaphorRegistryApi {
     return {
         registerMetaphor: (metaphor) => {
             const metaphorRegistry = manager.getMetaphorRegistry();
@@ -153,7 +153,7 @@ function createMetaphorApi(pluginId: string, manager: PluginManager): MetaphorRe
     };
 }
 
-function createCommandApi(pluginId: string, manager: PluginManager): CommandRegistryApi {
+function createCommandApi(pluginId: string, manager: PluginManagerInterface): CommandRegistryApi {
     return {
         register: (command) => {
             manager.info(`Command registered by plugin: ${pluginId}:${command.name}`);
@@ -164,7 +164,7 @@ function createCommandApi(pluginId: string, manager: PluginManager): CommandRegi
     };
 }
 
-function createUiApi(pluginId: string, manager: PluginManager): UiExtensionApi {
+function createUiApi(pluginId: string, manager: PluginManagerInterface): UiExtensionApi {
     return {
         registerComponent: (name, component, seamId, priority) => {
             manager.registerUiComponent(name, component, seamId, priority, pluginId);
@@ -178,7 +178,7 @@ function createUiApi(pluginId: string, manager: PluginManager): UiExtensionApi {
     };
 }
 
-function createRouteApi(pluginId: string, manager: PluginManager): RouteRegistryApi {
+function createRouteApi(pluginId: string, manager: PluginManagerInterface): RouteRegistryApi {
     return {
         registerRoute: (path, component, meta) => {
             manager.registerRoute(path, component, meta, pluginId);
@@ -189,9 +189,9 @@ function createRouteApi(pluginId: string, manager: PluginManager): RouteRegistry
     };
 }
 
-function createEventApi(pluginId: string, manager: PluginManager): EventApi {
+function createEventApi(pluginId: string, manager: PluginManagerInterface): EventApi {
     return {
-        on: (event, handler, priority) => {
+        on: (event, handler, priority = 0) => {
             return manager.on(event, handler, priority);
         },
         emit: (event, data) => {
@@ -203,7 +203,7 @@ function createEventApi(pluginId: string, manager: PluginManager): EventApi {
     };
 }
 
-function createFeatureFlagApi(pluginId: string, manager: PluginManager): FeatureFlagApi {
+function createFeatureFlagApi(pluginId: string, manager: PluginManagerInterface): FeatureFlagApi {
     const prefix = `${pluginId}:`;
     return {
         registerFlag: (flag) => {
@@ -230,7 +230,7 @@ function createFeatureFlagApi(pluginId: string, manager: PluginManager): Feature
     };
 }
 
-function createConfigApi(pluginId: string, manager: PluginManager): ConfigApi {
+function createConfigApi(pluginId: string, manager: PluginManagerInterface): ConfigApi {
     const prefix = `${pluginId}:`;
     return {
         get: (key) => manager.getConfig(prefix + key),
