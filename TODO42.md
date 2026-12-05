@@ -134,6 +134,12 @@
 **File**: `optimize/src/eval/cli.ts` (636 lines → target ~150)
 - Extract subcommands to `optimize/src/eval/commands/*.ts`
 
+### 2.4 Optimize Test Performance
+**Observation**: Optimizer tests show 56% setup time (worker spawning for 27 test files)
+- Each test file spawns its own worker (`isolate: true` default)
+- Vitest recommends `isolate: false` to reuse workers (~1s faster)
+- **Action**: Consider `isolate: false` in vitest.config.ts after verifying no test pollution
+
 ---
 
 ## 🔧 Phase 3: Browser/Node Duplication Elimination (Week 3-4)
