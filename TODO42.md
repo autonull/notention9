@@ -147,10 +147,11 @@
 - **Status**: All commands extracted. `pnpm eval:match`/`eval:local` now use `cli2.ts`. All commands working.
 
 ### 2.4 Optimize Test Performance
-**Observation**: Optimizer tests show 56% setup time (worker spawning for 27 test files)
+**Observation**: Optimizer tests show 58% setup time (worker spawning for 27 test files)
 - Each test file spawns its own worker (`isolate: true` default)
 - Vitest recommends `isolate: false` to reuse workers (~1s faster)
-- **Action**: Consider `isolate: false` in vitest.config.ts after verifying no test pollution
+- **Tried**: `isolate: false` causes test pollution (state leaks between test files)
+- **Decision**: Keep `isolate: true` for correctness; setup time is acceptable
 
 ---
 
@@ -202,24 +203,31 @@
 
 ## 🎨 Phase 4: UI Hooks & Components Consolidation (Week 4-5)
 
-### 4.1 Composable Hook Utilities
-**Location**: `ui/src/hooks/utils/` (create)
-Extract reusable patterns from 82 hooks:
-- `useAsyncState<T>` - loading/error/data pattern
-- `useLocalStorage<T>(key, initial)` - persisted state
-- `useDebouncedCallback(fn, ms)` - debounced callbacks
-- `useEventSubscription(source, handler)` - cleanup on unmount
-- `useOptimisticUpdate(items, updateFn)` - UI-first mutations
-- `usePaginatedList(fetchFn)` - pagination + infinite scroll
+### 4.1 Composable Hook Utilities ✅ COMPLETE
+**Location**: `ui/src/hooks/utils/`
+Created reusable patterns from 82 hooks:
+- ✅ `useAsyncState<T>` - loading/error/data pattern
+- ✅ `useLocalStorage<T>(key, initial)` - persisted state (with cross-tab sync)
+- ✅ `useDebouncedCallback(fn, ms)` - debounced callbacks (leading/trailing/maxWait)
+- ✅ `usePaginatedList(fetchFn)` - pagination + infinite scroll
+- ✅ `useNostrEvents` - shared Nostr/event subscription logic
+- Re-exported: `useEventSubscription`, `useOptimisticUpdate`, `useOptimisticList`
 
-### 4.2 Consolidate Network Hooks
+### 4.2 Consolidate Network Hooks ✅ COMPLETE
 **Files**: `useNetworkData`, `useNetworkDiscovery`, `useNetworkFilters`, `useNetworkManagement`, `useNetworkView`
-- Extract shared Nostr/event logic to `useNostrEvents`
+- ✅ Created `useNostrEvents` shared hook (`ui/src/hooks/utils/useNostrEvents.ts`)
+- ✅ Refactored `useNetworkData` to use `useNostrEvents` (removed ~70 lines of duplicate subscription logic)
+- ✅ `useNetworkView` automatically benefits (uses `useNetworkData`)
+- ✅ `useNetworkManagement` uses existing `useEventSubscription` (already shared)
+- ✅ `useNetworkDiscovery` uses provider `discoverMatches` API (different pattern, no refactor needed)
+- ✅ `useNetworkFilters` uses matching service (different pattern, no refactor needed)
+
+**Result**: Consolidated Nostr event subscription logic into single reusable hook, eliminating duplicate code across network hooks.
 
 ### 4.3 Generated vs Hand-written Components Audit
 **Files**: `ui/src/components/generated/` (51 test files) + `ui/src/components/items/` (39 files)
-- Audit for duplicate component logic
-- Ensure generated components use shared primitives
+- [ ] Audit for duplicate component logic
+- [ ] Ensure generated components use shared primitives
 
 ---
 

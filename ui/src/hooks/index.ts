@@ -11,6 +11,9 @@ export { useDescribeItPromo } from './useDescribeItPromo';
 export { useMobile, useIsMobile, useIsTablet, useHasTouch, useSafeAreaInsets } from './useMobile';
 export { useVirtualKeyboard, useViewportHeight, useKeyboardAwareScrollView } from './useVirtualKeyboard';
 
+// Composable hook utilities
+export * from './utils';
+
 // Reactive Store hooks (Tier 4 B)
 export { 
     useReactiveStore, 
