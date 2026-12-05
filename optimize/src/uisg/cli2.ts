@@ -4,8 +4,8 @@
  * Gradually replacing the monolithic cli.ts
  */
 
+import { getCommand, listCommands } from './commands/registry.js';
 import '../journeys.js'; // Register journeys
-import { COMMANDS, getCommand, listCommands } from './commands/registry.js';
 import type { Flags } from './commands/sharedTypes.js';
 import { parseArgs } from './commands/sharedTypes.js';
 import { ROOT } from './paths.js';
@@ -29,7 +29,7 @@ async function main(): Promise<number> {
 
     if (!command || hasHelpFlag || flags.has('help')) { 
         console.log(USAGE); 
-        return command ? 0 : 1; 
+        return hasHelpFlag || flags.has('help') ? 0 : (command ? 0 : 1); 
     }
 
     const cmd = getCommand(command);

@@ -130,13 +130,21 @@
 - **Status**: All 39 commands extracted. Original monolithic `cli.ts` works and all optimizer tests pass (265 passed). `pnpm uisg` now uses `cli2.ts`.
 - **Next**: Consider removing `cli.ts` after verifying all commands work in `cli2.ts`
 
-### 2.2 Prompts CLI → Command Registry
+### 2.2 Prompts CLI → Command Registry ✅ COMPLETE
 **File**: `optimize/src/prompts/cli.ts` (878 lines → target ~200)
 - Extract subcommands to `optimize/src/prompts/commands/*.ts`
+- Created `commands/registry.ts` for command registration, `commands/helpers.ts` for shared functions
+- Created `cli2.ts` using registry pattern
+- **Extracted 5/5 commands**: eval, list, ablation, compare, matrix
+- **Status**: All commands extracted. `pnpm prompts:eval` now uses `cli2.ts`. All commands working.
 
-### 2.3 Eval CLI → Command Registry
+### 2.3 Eval CLI → Command Registry ✅ COMPLETE
 **File**: `optimize/src/eval/cli.ts` (636 lines → target ~150)
 - Extract subcommands to `optimize/src/eval/commands/*.ts`
+- Created `commands/registry.ts` for command registration, `commands/helpers.ts` for shared functions
+- Created `cli2.ts` using registry pattern
+- **Extracted 10/10 commands**: manifest:generate, manifest:verify, quality, run, ledger:show, ledger:export, revision:create, revision:list, revision:activate, revision:consent
+- **Status**: All commands extracted. `pnpm eval:match`/`eval:local` now use `cli2.ts`. All commands working.
 
 ### 2.4 Optimize Test Performance
 **Observation**: Optimizer tests show 56% setup time (worker spawning for 27 test files)
