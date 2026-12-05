@@ -18,7 +18,7 @@ import {
     filterEventsByTime,
     aggregateEvents,
     rankAggregates,
-    groupSignalsByKind,
+    groupByKey,
     createMatchDigestConfig,
     isInQuietHours,
     MatchDigestPipeline,
@@ -132,57 +132,18 @@ export class MatchDigestJournal {
         const sinceTime = since ? new Date(since).getTime() : 0;
         const untilTime = until ? new Date(until).getTime() : Infinity;
 
-        const aggregateMap = new Map<string, MatchDigestAggregate>();
+        const filtered = filterEventsByTime(events, 9999); // Large lookback, we filter manually
+        const timeFiltered = filtered.filter(e => {
+            const eventTime = new Date(e.bucket).getTime();
+            return eventTime >= sinceTime && eventTime <= untilTime;
+        });
 
-        for (const event of events) {
-            const eventTime = new Date(event.bucket).getTime();
-            if (eventTime < sinceTime || eventTime > untilTime) continue;
-
-            const key = `${event.bucket}|${event.kind}`;
-            const existing = aggregateMap.get(key);
-
-            if (existing) {
-                existing.count += event.count;
-                if (event.noteId) existing.noteIds.push(event.noteId);
-                if (event.matchId) existing.matchIds.push(event.matchId);
-                existing.lastSeen = event.bucket;
-                if (event.score !== undefined) {
-                    const totalScore = (existing.avgScore ?? 0) * (existing.count - event.count) + event.score * event.count;
-                    existing.avgScore = totalScore / existing.count;
-                }
-            } else {
-                aggregateMap.set(key, {
-                    bucket: event.bucket,
-                    kind: event.kind,
-                    count: event.count,
-                    noteIds: event.noteId ? [event.noteId] : [],
-                    matchIds: event.matchId ? [event.matchId] : [],
-                    firstSeen: event.bucket,
-                    lastSeen: event.bucket,
-                    avgScore: event.score,
-                });
-            }
-        }
-
-        return Array.from(aggregateMap.values()).sort((a, b) =>
-            b.lastSeen.localeCompare(a.lastSeen)
-        );
+        return aggregateEvents(timeFiltered);
     }
 
     async getSignals(since?: string): Promise<MatchDigestSignal[]> {
         const aggregates = await this.getAggregates(since);
-        const now = Date.now();
-
-        return aggregates.map(agg => {
-            const ageDays = Math.floor((now - new Date(agg.lastSeen).getTime()) / MS_PER_DAY);
-            const weight = agg.count * Math.exp(-ageDays / 7);
-
-            return {
-                ...agg,
-                ageDays,
-                weight,
-            };
-        }).sort((a, b) => b.weight - a.weight);
+        return rankAggregates(aggregates);
     }
 
     async generateDigest(config?: Partial<MatchDigestConfig>): Promise<string> {
@@ -194,7 +155,7 @@ export class MatchDigestJournal {
             return 'No match events recorded in the lookback period.';
         }
 
-        const byKind = groupSignalsByKind(signals);
+        const byKind = groupByKey(signals, s => s.kind);
 
         const kindLabels: Record<MatchDigestEvent['kind'], string> = {
             new_match: 'New Matches',
@@ -238,7 +199,7 @@ export class MatchDigestJournal {
         const fullConfig = createMatchDigestConfig({ ...this.config, ...config });
         const signals = await this.getSignals();
 
-        const byKind = groupSignalsByKind(signals);
+        const byKind = groupByKey(signals, s => s.kind);
 
         const output = {
             generatedAt: new Date().toISOString(),

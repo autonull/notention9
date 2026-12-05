@@ -4,6 +4,14 @@
  */
 
 import type { EvidenceClass } from '../schemas/evidence.js';
+import {
+    filterEventsByTime,
+    aggregateByKey,
+    rankAggregates as sharedRankAggregates,
+    groupByKey,
+    createConfig,
+    msToDays,
+} from './shared/pipeline.js';
 
 export interface MatchDigestEvent {
     bucket: string;
@@ -77,84 +85,82 @@ export function isInQuietHours(config: MatchDigestConfig, date: Date = new Date(
     }
 }
 
-export function filterEventsByTime(
-    events: MatchDigestEvent[],
-    lookbackDays: number = DEFAULT_MATCH_DIGEST_CONFIG.lookbackDays
-): MatchDigestEvent[] {
-    const cutoff = Date.now() - lookbackDays * MS_PER_DAY;
-    return events.filter(e => {
-        const eventTime = new Date(e.bucket).getTime();
-        return eventTime >= cutoff;
-    });
-}
+// Re-export shared pipeline functions
+export { filterEventsByTime, msToDays, createConfig, groupByKey } from './shared/pipeline.js';
 
+// MatchDigest-specific aggregate function (uses noteIds/matchIds/avgScore)
 export function aggregateEvents(events: MatchDigestEvent[]): MatchDigestAggregate[] {
-    const aggregateMap = new Map<string, MatchDigestAggregate>();
-
-    for (const event of events) {
-        const key = `${event.bucket}|${event.kind}`;
-        const existing = aggregateMap.get(key);
-
-        if (existing) {
-            existing.count += event.count;
-            if (event.noteId) existing.noteIds.push(event.noteId);
-            if (event.matchId) existing.matchIds.push(event.matchId);
-            existing.lastSeen = event.bucket;
-            if (event.score !== undefined) {
-                const totalScore = (existing.avgScore ?? 0) * (existing.count - event.count) + event.score * event.count;
-                existing.avgScore = totalScore / existing.count;
-            }
-        } else {
-            aggregateMap.set(key, {
-                bucket: event.bucket,
-                kind: event.kind,
-                count: event.count,
-                noteIds: event.noteId ? [event.noteId] : [],
-                matchIds: event.matchId ? [event.matchId] : [],
-                firstSeen: event.bucket,
-                lastSeen: event.bucket,
-                avgScore: event.score,
-            });
+    return aggregateByKey(
+        events,
+        e => `${e.bucket}|${e.kind}`,
+        (extra, event) => {
+            const prev = (extra as MatchDigestAggregateExtra) ?? { noteIds: [], matchIds: [], totalScore: 0, scoreCount: 0 };
+            return {
+                noteIds: event.noteId ? [...prev.noteIds, event.noteId] : prev.noteIds,
+                matchIds: event.matchId ? [...prev.matchIds, event.matchId] : prev.matchIds,
+                totalScore: event.score !== undefined ? prev.totalScore + event.score : prev.totalScore,
+                scoreCount: event.score !== undefined ? prev.scoreCount + 1 : prev.scoreCount,
+            };
+        },
+        extra => {
+            const e = extra as MatchDigestAggregateExtra;
+            return {
+                noteIds: e.noteIds,
+                matchIds: e.matchIds,
+                avgScore: e.scoreCount > 0 ? e.totalScore / e.scoreCount : undefined,
+            };
         }
-    }
-
-    return Array.from(aggregateMap.values()).sort((a, b) =>
-        b.lastSeen.localeCompare(a.lastSeen)
-    );
+    ).map(r => {
+        const extra = r.extra as MatchDigestAggregateResultExtra;
+        return {
+            bucket: r.key.split('|')[0],
+            kind: r.key.split('|')[1] as MatchDigestEvent['kind'],
+            count: r.count,
+            noteIds: extra.noteIds,
+            matchIds: extra.matchIds,
+            firstSeen: r.firstSeen,
+            lastSeen: r.lastSeen,
+            avgScore: extra.avgScore,
+        };
+    }) as MatchDigestAggregate[];
 }
 
+interface MatchDigestAggregateResultExtra {
+    noteIds: string[];
+    matchIds: string[];
+    avgScore?: number;
+}
+
+interface MatchDigestAggregateExtra {
+    noteIds: string[];
+    matchIds: string[];
+    totalScore: number;
+    scoreCount: number;
+}
+
+// MatchDigest-specific rank function
 export function rankAggregates(
     aggregates: MatchDigestAggregate[],
     config: MatchDigestConfig = DEFAULT_MATCH_DIGEST_CONFIG
 ): MatchDigestSignal[] {
-    const now = Date.now();
-
-    const signals: MatchDigestSignal[] = aggregates.map(agg => {
-        const ageDays = Math.floor((now - new Date(agg.lastSeen).getTime()) / MS_PER_DAY);
-        const weight = agg.count * Math.exp(-ageDays / 7);
-
-        return {
-            ...agg,
-            ageDays,
-            weight,
-        };
-    }).sort((a, b) => b.weight - a.weight);
-
-    return signals;
+    return sharedRankAggregates(
+        aggregates,
+        {
+            computeAgeDays: agg => msToDays(Date.now() - new Date(agg.lastSeen).getTime()),
+            computeWeight: (agg, ageDays) => agg.count * Math.exp(-ageDays / 7),
+            mapToSignal: (agg, ageDays, weight) => ({
+                ...agg,
+                ageDays,
+                weight,
+            }),
+        }
+    ) as MatchDigestSignal[];
 }
 
-export function groupSignalsByKind(signals: MatchDigestSignal[]): Map<string, MatchDigestSignal[]> {
-    const byKind = new Map<string, MatchDigestSignal[]>();
-    for (const s of signals) {
-        const arr = byKind.get(s.kind) ?? [];
-        arr.push(s);
-        byKind.set(s.kind, arr);
-    }
-    return byKind;
-}
+export { groupByKey as groupSignalsByKind } from './shared/pipeline.js';
 
 export function createMatchDigestConfig(overrides: Partial<MatchDigestConfig> = {}): MatchDigestConfig {
-    return { ...DEFAULT_MATCH_DIGEST_CONFIG, ...overrides };
+    return createConfig(DEFAULT_MATCH_DIGEST_CONFIG, overrides);
 }
 
 // --- Pipeline Types ---
@@ -197,125 +203,43 @@ export function matchRenderStage(context: MatchDigestPipelineContext): MatchDige
         };
     }
 
-    const byKind = groupSignalsByKind(signals);
+    const byKind = groupByKey(signals, s => s.kind);
 
-    const kindLabels: Record<MatchDigestEvent['kind'], string> = {
-        new_match: 'New Matches',
-        pending_action: 'Pending Actions',
-        match_accepted: 'Matches Accepted',
-        match_dismissed: 'Matches Dismissed',
-        action_completed: 'Actions Completed',
-    };
-
-    const kindIcons: Record<MatchDigestEvent['kind'], string> = {
-        new_match: '🔍',
-        pending_action: '⚡',
-        match_accepted: '✅',
-        match_dismissed: '❌',
-        action_completed: '🏁',
-    };
-
-    let digest = `📬 Match Digest — ${new Date().toISOString().split('T')[0]}\n\n`;
-
-    if (isInQuietHours(config)) {
-        digest += `🌙 Quiet hours active (${config.quietHoursStart}:00-${config.quietHoursEnd}:00) — notifications suppressed\n\n`;
-    }
-
-    for (const [kind, items] of byKind) {
-        const kindKey = kind as MatchDigestEvent['kind'];
-        digest += `## ${kindIcons[kindKey] || '•'} ${kindLabels[kindKey]}\n`;
-        for (const item of items.slice(0, config.topSignalsPerKind)) {
-            const scoreStr = item.avgScore !== undefined ? ` (avg score: ${Math.round(item.avgScore * 100)}%)` : '';
-            digest += `  ${item.count}× — ${item.noteIds.length} notes, ${item.matchIds.length} matches${scoreStr}\n`;
+    const lines: string[] = [];
+    for (const [kind, kindSignals] of byKind) {
+        const top = kindSignals.slice(0, config.topSignalsPerKind);
+        lines.push(`\n## ${kind.replace('_', ' ')} (${kindSignals.length} signals)`);
+        for (const s of top) {
+            const scoreStr = s.avgScore !== undefined ? ` (score: ${s.avgScore.toFixed(2)})` : '';
+            lines.push(`- ${s.count}x ${s.noteIds.join(', ')}${scoreStr} [weight: ${s.weight.toFixed(1)}]`);
         }
-        digest += '\n';
     }
-
-    digest += `---\nSignals: ${signals.length} | Lookback: ${config.lookbackDays}d | Quiet hours: ${config.quietHoursStart}:00-${config.quietHoursEnd}:00\n`;
 
     return {
         ...context,
-        metadata: { ...context.metadata, digest },
+        metadata: { ...context.metadata, digest: lines.join('\n') },
     };
 }
 
 export function matchRenderJsonStage(context: MatchDigestPipelineContext): MatchDigestPipelineContext {
-    const { signals, config } = context;
-
-    const byKind = groupSignalsByKind(signals);
-
-    const output = {
+    const { signals } = context;
+    const jsonDigest = {
         generatedAt: new Date().toISOString(),
-        lookbackDays: config.lookbackDays,
-        quietHours: {
-            start: config.quietHoursStart,
-            end: config.quietHoursEnd,
-            active: isInQuietHours(config),
-        },
-        kinds: Object.fromEntries(
-            Array.from(byKind.entries()).map(([kind, items]) => [
-                kind,
-                items.slice(0, config.topSignalsPerKind).map(item => ({
-                    count: item.count,
-                    noteCount: item.noteIds.length,
-                    matchCount: item.matchIds.length,
-                    ageDays: item.ageDays,
-                    weight: item.weight,
-                    avgScore: item.avgScore,
-                })),
-            ])
-        ),
         totalSignals: signals.length,
+        byKind: Object.fromEntries(groupByKey(signals, s => s.kind)),
     };
 
     return {
         ...context,
-        metadata: { ...context.metadata, jsonDigest: output },
+        metadata: { ...context.metadata, jsonDigest },
     };
 }
 
 export class MatchDigestPipeline {
-    private stages: MatchDigestPipelineStage[] = [];
+    private stages: MatchDigestPipelineStage[];
 
-    constructor(stages?: MatchDigestPipelineStage[]) {
-        if (stages) {
-            this.stages = stages;
-        }
-    }
-
-    addStage(stage: MatchDigestPipelineStage): this {
-        this.stages.push(stage);
-        return this;
-    }
-
-    removeStage(index: number): this {
-        this.stages.splice(index, 1);
-        return this;
-    }
-
-    getStages(): MatchDigestPipelineStage[] {
-        return [...this.stages];
-    }
-
-    async run(
-        events: MatchDigestEvent[],
-        config: Partial<MatchDigestConfig> = {}
-    ): Promise<MatchDigestPipelineContext> {
-        const fullConfig = { ...DEFAULT_MATCH_DIGEST_CONFIG, ...config };
-
-        let context: MatchDigestPipelineContext = {
-            events,
-            aggregates: [],
-            signals: [],
-            config: fullConfig,
-            metadata: {},
-        };
-
-        for (const stage of this.stages) {
-            context = await stage(context);
-        }
-
-        return context;
+    constructor(stages: MatchDigestPipelineStage[]) {
+        this.stages = stages;
     }
 
     static createDefault(): MatchDigestPipeline {
@@ -336,14 +260,26 @@ export class MatchDigestPipeline {
         ]);
     }
 
-    static createCustom(stages: MatchDigestPipelineStage[]): MatchDigestPipeline {
-        return new MatchDigestPipeline(stages);
+    async run(events: MatchDigestEvent[], config: MatchDigestConfig): Promise<MatchDigestPipelineContext> {
+        let context: MatchDigestPipelineContext = {
+            events,
+            aggregates: [],
+            signals: [],
+            config,
+            metadata: {},
+        };
+
+        for (const stage of this.stages) {
+            context = await stage(context);
+        }
+
+        return context;
     }
 }
 
 export async function generateMatchDigest(
     events: MatchDigestEvent[],
-    config?: Partial<MatchDigestConfig>
+    config: MatchDigestConfig = DEFAULT_MATCH_DIGEST_CONFIG
 ): Promise<string> {
     const pipeline = MatchDigestPipeline.createDefault();
     const context = await pipeline.run(events, config);
@@ -352,7 +288,7 @@ export async function generateMatchDigest(
 
 export async function generateJsonMatchDigest(
     events: MatchDigestEvent[],
-    config?: Partial<MatchDigestConfig>
+    config: MatchDigestConfig = DEFAULT_MATCH_DIGEST_CONFIG
 ): Promise<any> {
     const pipeline = MatchDigestPipeline.createJson();
     const context = await pipeline.run(events, config);
