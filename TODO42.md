@@ -163,9 +163,13 @@
 - Updated `coverage.ts` to use shared F1 computation (removed duplicate computeF1 function)
 - Browser stubs remain as-is (quality.browser.ts, verdict.browser.ts, caseManifest.browser.ts) - eval is Node-only
 
-### 3.3 Ontology Module Consolidation
+### 3.3 Ontology Module Consolidation ⚡ IN PROGRESS
 **Files**: 10 files > 400 lines in `core/src/ontology/`
-- Consolidate domain loaders, schema parsers, validators
+- Created `core/src/ontology/shared/utils.ts` with shared tree traversal, CRUD, and attribute utilities
+- Created `core/src/ontology/shared/schemaUtils.ts` with shared schema generation, attribute lookup, and validation functions
+- Updated `ontologyCore.ts` to use shared utils (removed ~120 lines of duplicate code)
+- Updated `schema.ts` to use shared schemaUtils (removed duplicate findAttributeInOntology, isRequiredInOntology, attributeToSchema, mapType, generateExtractionSchema, schemaToPrompt, extractionSchemaToJsonSchema, getDefaultExamples)
+- Next: Update loader.ts, ontologyMigration.ts to use shared utilities
 
 ---
 

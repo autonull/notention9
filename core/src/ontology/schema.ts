@@ -1,5 +1,17 @@
 import type { OntologyNode, OntologyAttribute } from '../types/index.js';
-import { collectOntologyKeys, findAttributeDef } from './ontologyCore.js';
+import {
+    ExtractionSchema,
+    PropertySchema,
+    ExtractionExample,
+    findAttributeInOntology,
+    isRequiredInOntology,
+    attributeToSchema,
+    mapType,
+    generateExtractionSchema,
+    schemaToPrompt,
+    extractionSchemaToJsonSchema,
+    getDefaultExamples,
+} from './shared/schemaUtils.js';
 import { z } from 'zod';
 import {
     ValidationPipeline,
@@ -10,135 +22,18 @@ import {
     JsonSchemaValidator,
 } from '../validation/index.js';
 
-/**
- * JSON Schema derived from ontology for structured extraction
- */
-export interface ExtractionSchema {
-    type: 'object';
-    properties: Record<string, PropertySchema>;
-    required: string[];
-    additionalProperties: false;
-}
-
-export interface PropertySchema {
-    type: 'string' | 'number' | 'boolean' | 'array' | 'object';
-    description?: string;
-    enum?: string[];
-    items?: PropertySchema;
-    properties?: Record<string, PropertySchema>;
-    minimum?: number;
-    maximum?: number;
-    pattern?: string;
-    minLength?: number;
-    maxLength?: number;
-}
-
-/**
- * Generate JSON Schema from ontology for extraction validation
- */
-export function generateExtractionSchema(ontology: OntologyNode[]): ExtractionSchema {
-    const properties: Record<string, PropertySchema> = {};
-    const required: string[] = [];
-
-    const keys = collectOntologyKeys(ontology);
-
-    for (const key of keys) {
-        const attr = findAttributeInOntology(ontology, key);
-        if (!attr) continue;
-
-        const propSchema = attributeToSchema(attr, ontology);
-        properties[key] = propSchema;
-
-        // Check if required via requiredAttributes on parent nodes
-        if (isRequiredInOntology(ontology, key)) {
-            required.push(key);
-        }
-    }
-
-    return {
-        type: 'object',
-        properties,
-        required,
-        additionalProperties: false,
-    };
-}
-
-function findAttributeInOntology(ontology: OntologyNode[], key: string): OntologyAttribute | undefined {
-    for (const node of ontology) {
-        if (node.attributes?.[key]) {
-            return node.attributes[key];
-        }
-        if (node.children) {
-            const found = findAttributeInOntology(node.children, key);
-            if (found) return found;
-        }
-    }
-    return undefined;
-}
-
-function isRequiredInOntology(ontology: OntologyNode[], key: string): boolean {
-    for (const node of ontology) {
-        if (node.requiredAttributes?.includes(key)) {
-            return true;
-        }
-        if (node.children) {
-            if (isRequiredInOntology(node.children, key)) return true;
-        }
-    }
-    return false;
-}
-
-function attributeToSchema(attr: OntologyAttribute, _ontology: OntologyNode[]): PropertySchema {
-    const base: PropertySchema = {
-        type: mapType(attr.type),
-        description: attr.description,
-    };
-
-    if (attr.type === 'enum' && attr.options && attr.options.length > 0) {
-        base.enum = attr.options;
-    }
-
-    if (attr.type === 'quantity') {
-        base.type = 'object';
-        base.properties = {
-            value: { type: 'number' },
-            unit: { type: 'string' },
-        };
-    }
-
-    // Use numericOptions from ontology attribute
-    if (attr.numericOptions) {
-        if (attr.numericOptions.min !== undefined) {
-            base.minimum = attr.numericOptions.min;
-        }
-        if (attr.numericOptions.max !== undefined) {
-            base.maximum = attr.numericOptions.max;
-        }
-    }
-
-    if (attr.description) {
-        base.description = attr.description;
-    }
-
-    return base;
-}
-
-function mapType(ontologyType: string): PropertySchema['type'] {
-    switch (ontologyType) {
-        case 'number':
-        case 'quantity':
-            return 'number';
-        case 'boolean':
-            return 'boolean';
-        case 'enum':
-            return 'string';
-        case 'array':
-            return 'array';
-        case 'string':
-        default:
-            return 'string';
-    }
-}
+// Re-export shared schema types and functions for backward compatibility
+export type { ExtractionSchema, PropertySchema, ExtractionExample };
+export {
+    findAttributeInOntology,
+    isRequiredInOntology,
+    attributeToSchema,
+    mapType,
+    generateExtractionSchema,
+    schemaToPrompt,
+    extractionSchemaToJsonSchema,
+    getDefaultExamples,
+};
 
 /**
  * Prompt template for structured extraction
@@ -148,11 +43,6 @@ export interface ExtractionPrompt {
     userPrompt: string;
     schema: ExtractionSchema;
     examples: ExtractionExample[];
-}
-
-export interface ExtractionExample {
-    input: string;
-    output: Record<string, unknown>;
 }
 
 /**
@@ -198,40 +88,6 @@ Output: ${JSON.stringify(ex.output, null, 2)}`).join('\n\n')}`;
     };
 }
 
-function schemaToPrompt(schema: ExtractionSchema): string {
-    const lines = ['{'];
-    for (const [key, prop] of Object.entries(schema.properties)) {
-        const required = schema.required.includes(key) ? ' (required)' : '';
-        let desc = `${key}: ${prop.type}${required}`;
-        if (prop.description) desc += ` - ${prop.description}`;
-        if (prop.enum) desc += ` [enum: ${prop.enum.join(', ')}]`;
-        if (prop.pattern) desc += ` [pattern: ${prop.pattern}]`;
-        if (prop.minimum !== undefined || prop.maximum !== undefined) {
-            desc += ` [range: ${prop.minimum ?? '-∞'} to ${prop.maximum ?? '∞'}]`;
-        }
-        lines.push(`  ${desc}`);
-    }
-    lines.push('}');
-    return lines.join('\n');
-}
-
-function getDefaultExamples(ontology: OntologyNode[]): ExtractionExample[] {
-    return [
-        {
-            input: 'Send to john@example.com via email',
-            output: { to: 'john@example.com', channel: 'email' },
-        },
-        {
-            input: 'Budget under $5000',
-            output: { budget: { value: 5000, unit: 'USD' } },
-        },
-        {
-            input: 'Meeting with John tomorrow at 2pm',
-            output: { who: 'John', when: 'tomorrow 2pm' },
-        },
-    ];
-}
-
 /**
  * Repair loop for malformed extraction output - uses unified ValidationPipeline
  */
@@ -240,49 +96,6 @@ export interface RepairResult {
     output: Record<string, unknown> | null;
     attempts: number;
     errors: string[];
-}
-
-/**
- * Convert ExtractionSchema to Validation Library JSON Schema
- */
-function extractionSchemaToJsonSchema(schema: ExtractionSchema): { kind: 'json'; schema: Record<string, unknown> } {
-    const properties: Record<string, unknown> = {};
-    
-    for (const [key, prop] of Object.entries(schema.properties)) {
-        properties[key] = propertySchemaToJsonSchema(prop);
-    }
-
-    return {
-        kind: 'json',
-        schema: {
-            type: 'object',
-            properties,
-            required: schema.required,
-            additionalProperties: schema.additionalProperties,
-        },
-    };
-}
-
-function propertySchemaToJsonSchema(prop: PropertySchema): Record<string, unknown> {
-    const result: Record<string, unknown> = { type: prop.type };
-    
-    if (prop.description) result.description = prop.description;
-    if (prop.enum) result.enum = prop.enum;
-    if (prop.minimum !== undefined) result.minimum = prop.minimum;
-    if (prop.maximum !== undefined) result.maximum = prop.maximum;
-    if (prop.pattern) result.pattern = prop.pattern;
-    if (prop.minLength !== undefined) result.minLength = prop.minLength;
-    if (prop.maxLength !== undefined) result.maxLength = prop.maxLength;
-    if (prop.items) result.items = propertySchemaToJsonSchema(prop.items);
-    if (prop.properties) {
-        const nestedProps: Record<string, unknown> = {};
-        for (const [k, v] of Object.entries(prop.properties)) {
-            nestedProps[k] = propertySchemaToJsonSchema(v);
-        }
-        result.properties = nestedProps;
-    }
-    
-    return result;
 }
 
 /**

@@ -1,119 +1,37 @@
 import { OntologyNode, OntologyAttribute } from '../types/index.js';
-import { deepClone } from '../utils/common.js';
+import {
+    traverseTree,
+    findNode,
+    findNodeWithAttribute,
+    collectKeys,
+    getSubtreeKeys,
+    addNode,
+    deleteNode,
+    renameNode,
+    findAttributeDef,
+    addAttribute,
+    deleteAttribute,
+    renameAttribute,
+    mergeAttributes,
+    findNodeIdForAttribute,
+    buildAttributeIndex,
+} from './shared/utils.js';
 
-export const traverseTree = (nodes: OntologyNode[], predicate: (node: OntologyNode) => boolean): OntologyNode | null => {
-  const stack = [...nodes];
-  while (stack.length > 0) {
-    const node = stack.pop()!;
-    if (predicate(node)) return node;
-    stack.push(...(node.children ?? []));
-  }
-  return null;
+// Re-export all shared utilities for backward compatibility
+export {
+    traverseTree,
+    findNode,
+    findNodeWithAttribute,
+    collectKeys as collectOntologyKeys,
+    getSubtreeKeys,
+    addNode,
+    deleteNode,
+    renameNode,
+    findAttributeDef,
+    addAttribute,
+    deleteAttribute,
+    renameAttribute,
+    mergeAttributes,
+    findNodeIdForAttribute,
+    buildAttributeIndex,
 };
-
-export const findNode = (tree: OntologyNode[], nodeId: string): OntologyNode | null =>
-  traverseTree(tree, node => node.id === nodeId);
-
-export const findNodeWithAttribute = (nodes: OntologyNode[], key: string): OntologyNode | null =>
-  traverseTree(nodes, n => {
-    if (!n.attributes) return false;
-    return !!n.attributes[key];
-  });
-
-/**
- * Builds attribute index from ontology nodes (no aliases - canonical only)
- * Pure static function for testability and reusability
- */
-export function buildAttributeIndex(
-    nodes: OntologyNode[],
-    index = new Map<string, OntologyAttribute>()
-): Map<string, OntologyAttribute> {
-    nodes.forEach(node => {
-        Object.entries(node.attributes ?? {}).forEach(([key, val]) => {
-            if (!index.has(key)) index.set(key, val);
-        });
-        node.children && buildAttributeIndex(node.children, index);
-    });
-    return index;
-}
-
-export const findAttributeDef = (key: string, nodes: OntologyNode[]): OntologyAttribute | undefined => {
-  const node = findNodeWithAttribute(nodes, key);
-  if (!node?.attributes) return undefined;
-  return node.attributes[key];
-};
-
-export const addNode = (tree: OntologyNode[], parentId: string | null, newNode: OntologyNode): OntologyNode[] => {
-  const newTree = deepClone(tree);
-  if (!parentId) {
-    newTree.push(newNode);
-    return newTree;
-  }
-  const parent = findNode(newTree, parentId);
-  if (parent) (parent.children ??= []).push(newNode);
-  return newTree;
-};
-
-export const deleteNode = (tree: OntologyNode[], nodeId: string): OntologyNode[] => {
-  const filterNodes = (nodes: OntologyNode[]): OntologyNode[] =>
-    nodes.filter(n => n.id !== nodeId).map(n => ({ ...n, children: n.children ? filterNodes(n.children) : undefined }));
-  return filterNodes(tree);
-};
-
-export const renameNode = (tree: OntologyNode[], nodeId: string, newLabel: string): OntologyNode[] => {
-  const newTree = deepClone(tree);
-  const node = findNode(newTree, nodeId);
-  if (node) node.label = newLabel;
-  return newTree;
-};
-
-export const findNodeIdForAttribute = (nodes: OntologyNode[], key: string): string | null =>
-  findNodeWithAttribute(nodes, key)?.id ?? null;
-
-export const addAttribute = (tree: OntologyNode[], nodeId: string, key: string, attribute: OntologyAttribute): OntologyNode[] => {
-  const newTree = deepClone(tree);
-  const node = findNode(newTree, nodeId);
-  if (node) node.attributes ??= {}, node.attributes[key] = attribute;
-  return newTree;
-};
-
-export const deleteAttribute = (tree: OntologyNode[], nodeId: string, key: string): OntologyNode[] => {
-  const newTree = deepClone(tree);
-  delete findNode(newTree, nodeId)?.attributes?.[key];
-  return newTree;
-};
-
-export const renameAttribute = (tree: OntologyNode[], nodeId: string, oldKey: string, newKey: string): OntologyNode[] => {
-  const newTree = deepClone(tree);
-  const node = findNode(newTree, nodeId);
-  if (node?.attributes?.[oldKey]) {
-    if (node.attributes[newKey]) throw new Error(`Attribute '${newKey}' already exists.`);
-    node.attributes[newKey] = node.attributes[oldKey];
-    delete node.attributes[oldKey];
-  }
-  return newTree;
-};
-
-export const mergeAttributes = (tree: OntologyNode[], nodeId: string, sourceKey: string, targetKey: string): OntologyNode[] => {
-  const newTree = deepClone(tree);
-  const node = findNode(newTree, nodeId);
-  if (node?.attributes?.[sourceKey] && node.attributes[targetKey]) delete node.attributes[sourceKey];
-  return newTree;
-};
-
-/**
- * Collect every attribute key defined anywhere in an ontology tree.
- */
-export const collectOntologyKeys = (nodes: OntologyNode[]): Set<string> => {
-  const keys = new Set<string>();
-  const collect = (list: OntologyNode[]) => {
-    for (const node of list) {
-      Object.keys(node.attributes ?? {}).forEach(key => keys.add(key));
-      if (node.children) collect(node.children);
-    }
-  };
-  collect(nodes);
-  return keys;
-};
-
-export const getSubtreeKeys = (node: OntologyNode): Set<string> => collectOntologyKeys([node]);
