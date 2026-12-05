@@ -1,6 +1,6 @@
 export type Tone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger';
 
-interface ToneTokens {
+export interface ToneTokens {
     text: string;
     surface: string;
     border: string;

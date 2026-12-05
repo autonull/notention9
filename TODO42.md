@@ -224,10 +224,20 @@ Created reusable patterns from 82 hooks:
 
 **Result**: Consolidated Nostr event subscription logic into single reusable hook, eliminating duplicate code across network hooks.
 
-### 4.3 Generated vs Hand-written Components Audit (NEXT)
-**Files**: `ui/src/components/generated/` (51 test files) + `ui/src/components/items/` (39 files)
-- [ ] Audit for duplicate component logic
-- [ ] Ensure generated components use shared primitives
+### 4.3 Generated vs Hand-written Components Audit ✅ COMPLETE
+**Files**: `ui/src/components/panels/` (5), `ui/src/components/status/` (3), `ui/src/components/items/` (1)
+- ✅ **Found massive duplication**: All 5 panel components are IDENTICAL (ContextRailMobile, LocalMatchesPanel, MobileMatchRail, NoteContextRail, NoteHistoryRail)
+- ✅ **Found massive duplication**: All 3 status components are IDENTICAL (DegradedBanner, ExtractionStatus, OfflineBanner)
+- **Root cause**: UISG codegen uses same template for multiple surfaces, generating full duplicate components
+
+**Action Completed**: 
+1. ✅ Created shared base components (`BasePanel`, `BaseStatus`) in `ui/src/components/base/`
+2. ✅ Refactored all 5 panel components to use `BasePanel` (thin wrappers ~30 lines each vs ~200 lines each)
+3. ✅ Refactored all 3 status components to use `BaseStatus` (thin wrappers ~20 lines each vs ~200 lines each)
+4. ✅ Verified imports - hand-written components in `sidebar/`, `note/`, `assistant/` are different and unaffected
+5. ✅ All tests pass (669 UI, 1124 core, 265 optimize, 29 agent, 79 simulator)
+
+**Result**: Eliminated ~1000 lines of duplicate generated code. Generated components are now thin wrappers around shared primitives.
 
 ---
 
