@@ -1,11 +1,198 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-24T00:22:52.015Z",
+  "generatedAt": "2026-12-05T16:40:00.493Z",
   "friction": [],
   "loopLatency": [],
   "probe": [],
   "evalMatch": [],
   "uxEvaluate": [],
-  "driftFindings": [],
+  "driftFindings": [
+    {
+      "journeyId": "help-system-completion",
+      "testId": "help-sidebar",
+      "severity": "high",
+      "timestamp": "2026-12-05T16:40:00.493Z"
+    },
+    {
+      "journeyId": "help-system-completion",
+      "testId": "help-topic-card",
+      "severity": "high",
+      "timestamp": "2026-12-05T16:40:00.493Z"
+    },
+    {
+      "journeyId": "help-search",
+      "testId": "help-search-result",
+      "severity": "high",
+      "timestamp": "2026-12-05T16:40:00.493Z"
+    },
+    {
+      "journeyId": "help-video",
+      "testId": "help-topic-card",
+      "severity": "high",
+      "timestamp": "2026-12-05T16:40:00.493Z"
+    },
+    {
+      "journeyId": "help-video",
+      "testId": "help-video-play",
+      "severity": "high",
+      "timestamp": "2026-12-05T16:40:00.493Z"
+    },
+    {
+      "journeyId": "help-video-captions",
+      "testId": "help-topic-card",
+      "severity": "high",
+      "timestamp": "2026-12-05T16:40:00.493Z"
+    },
+    {
+      "journeyId": "help-video-captions",
+      "testId": "help-video-play",
+      "severity": "high",
+      "timestamp": "2026-12-05T16:40:00.493Z"
+    },
+    {
+      "journeyId": "help-video-captions",
+      "testId": "video-captions-on",
+      "severity": "high",
+      "timestamp": "2026-12-05T16:40:00.493Z"
+    },
+    {
+      "journeyId": "help-interactive",
+      "testId": "help-topic-card",
+      "severity": "high",
+      "timestamp": "2026-12-05T16:40:00.493Z"
+    },
+    {
+      "journeyId": "help-interactive",
+      "testId": "help-interactive-start",
+      "severity": "high",
+      "timestamp": "2026-12-05T16:40:00.493Z"
+    },
+    {
+      "journeyId": "help-progress",
+      "testId": "help-progress-bar",
+      "severity": "high",
+      "timestamp": "2026-12-05T16:40:00.493Z"
+    },
+    {
+      "journeyId": "help-contextual",
+      "testId": "help-contextual-accept",
+      "severity": "high",
+      "timestamp": "2026-12-05T16:40:00.493Z"
+    },
+    {
+      "journeyId": "mobile-property-editor",
+      "testId": "note-property-framework",
+      "severity": "high",
+      "timestamp": "2026-12-05T16:40:00.493Z"
+    },
+    {
+      "journeyId": "mobile-property-editor",
+      "testId": "mobile-property-editor-input",
+      "severity": "high",
+      "timestamp": "2026-12-05T16:40:00.493Z"
+    },
+    {
+      "journeyId": "mobile-property-editor",
+      "testId": "mobile-property-editor-save",
+      "severity": "high",
+      "timestamp": "2026-12-05T16:40:00.493Z"
+    },
+    {
+      "journeyId": "mobile-arrange-menu",
+      "testId": "mobile-arrange-trigger",
+      "severity": "high",
+      "timestamp": "2026-12-05T16:40:00.493Z"
+    },
+    {
+      "journeyId": "mobile-arrange-menu",
+      "testId": "mobile-arrange-sheet",
+      "severity": "high",
+      "timestamp": "2026-12-05T16:40:00.493Z"
+    },
+    {
+      "journeyId": "mobile-arrange-menu",
+      "testId": "mobile-arrange-confirm",
+      "severity": "high",
+      "timestamp": "2026-12-05T16:40:00.493Z"
+    },
+    {
+      "journeyId": "mobile-context-rail",
+      "testId": "mobile-context-rail-tab-1",
+      "severity": "high",
+      "timestamp": "2026-12-05T16:40:00.493Z"
+    },
+    {
+      "journeyId": "mobile-context-rail",
+      "testId": "mobile-context-rail-tab-2",
+      "severity": "high",
+      "timestamp": "2026-12-05T16:40:00.493Z"
+    },
+    {
+      "journeyId": "mobile-map",
+      "testId": "mobile-map-fab",
+      "severity": "high",
+      "timestamp": "2026-12-05T16:40:00.493Z"
+    },
+    {
+      "journeyId": "mobile-map",
+      "testId": "mobile-map-geolocation",
+      "severity": "high",
+      "timestamp": "2026-12-05T16:40:00.493Z"
+    },
+    {
+      "journeyId": "mobile-header",
+      "testId": "mobile-hamburger",
+      "severity": "high",
+      "timestamp": "2026-12-05T16:40:00.493Z"
+    },
+    {
+      "journeyId": "mobile-header",
+      "testId": "sidebar-nav-notes",
+      "severity": "high",
+      "timestamp": "2026-12-05T16:40:00.493Z"
+    },
+    {
+      "journeyId": "settings-task",
+      "testId": "setting-theme",
+      "severity": "high",
+      "timestamp": "2026-12-05T16:40:00.493Z"
+    },
+    {
+      "journeyId": "settings-task",
+      "testId": "theme-option-dark",
+      "severity": "high",
+      "timestamp": "2026-12-05T16:40:00.493Z"
+    },
+    {
+      "journeyId": "settings-wizard",
+      "testId": "settings-wizard-next",
+      "severity": "high",
+      "timestamp": "2026-12-05T16:40:00.493Z"
+    },
+    {
+      "journeyId": "settings-wizard",
+      "testId": "settings-wizard-complete",
+      "severity": "high",
+      "timestamp": "2026-12-05T16:40:00.493Z"
+    },
+    {
+      "journeyId": "empty-state-notes-all",
+      "testId": "empty-state-primary-cta",
+      "severity": "high",
+      "timestamp": "2026-12-05T16:40:00.493Z"
+    },
+    {
+      "journeyId": "empty-state-network",
+      "testId": "empty-state-primary-cta",
+      "severity": "high",
+      "timestamp": "2026-12-05T16:40:00.493Z"
+    },
+    {
+      "journeyId": "empty-state-matches",
+      "testId": "empty-state-primary-cta",
+      "severity": "high",
+      "timestamp": "2026-12-05T16:40:00.493Z"
+    }
+  ],
   "failingAssertions": []
 }

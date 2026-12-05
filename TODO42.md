@@ -123,11 +123,11 @@
   - Added missing `writeSkeletonOutputs` and `ensureSkeletonJourney` to `skeleton.ts`
   - Fixed type issues in `inventory.ts` (node/edge types, registry properties)
   - Fixed `scan.ts` to match actual `scanAll()` API (no graph parameter, outputs scan.json)
-- **Extracted 9 commands so far**: validate, inventory, scan, skeleton, query, analyze, to-journey, simulate, reducer
+- **Extracted 26/40+ commands**: validate, inventory, scan, skeleton, query, analyze, to-journey, run, simulate, reducer, matrix, decide, auto-promote, baselines, visual-diff, pr-bot, compare, sync, metrics, rank, select, contexts, themes, variants, adopt, ai-generate, predict, canonicalize, regressions, check, diff, findings, runs, types, seam-props, component-map, optimize
 - Created `commands/registry.ts` for command registration, `commandHelpers.ts` for shared functions
 - Created `cli2.ts` using registry pattern (imports journeys, dispatches via registry)
-- **Status**: 9/40+ commands extracted. Original monolithic `cli.ts` works and all optimizer tests pass (265 passed).
-- **Next**: Extract remaining ~31 commands from `cli.ts` to `commands/` incrementally, then replace `cli.ts` with `cli2.ts`
+- **Status**: 26/40+ commands extracted. Original monolithic `cli.ts` works and all optimizer tests pass (265 passed).
+- **Next**: Extract remaining ~14 commands from `cli.ts` to `commands/`, then replace `cli.ts` with `cli2.ts`
 
 ### 2.2 Prompts CLI → Command Registry
 **File**: `optimize/src/prompts/cli.ts` (878 lines → target ~200)

@@ -1,0 +1,171 @@
+/**
+ * UISG Check Command
+ * Gate: validate, analyze --strict, sync, regressions, round-trip, types, schemas; --compile runs tsc --noEmit
+ */
+
+import { ROOT } from '../paths.js';
+import { loadGraph, type UisgGraph, uiTestIds } from '../cliUtils.js';
+import { validateAgainstRegistry, buildComponentRegistry } from '../registry.js';
+import { validateGraph } from '../validate.js';
+import { validateGraphTruth, checkReadmeCounts } from '../sync.js';
+import { analyzeGraph, journeyTargetDrift } from '../analyze.js';
+import { syncGraphWithCode } from '../sync.js';
+import { buildSkeleton, skeletonOutputs } from '../skeleton.js';
+import { staleGeneratedSurfaces } from '../codegen.js';
+import { COMPOSITIONS, validateComposition } from '../compose.js';
+import { loadRuns, loadFindings } from '../records.js';
+import { getEvidenceDirSync } from '@notention/core/constants/paths';
+import { getAllJourneys } from '../../registry.js';
+import { loadRegressionCatalogue, runSeededRegressions } from '../regressions.js';
+import { roundTripTest } from '../canonicalize.js';
+import { emitSeamProps } from '../seamProps.js';
+import { emitComponentMap } from '../componentMap.js';
+import { checkAllParity } from '../codegen.js';
+import { listThemes, emitThemeCss, themeCssPath } from '../themes.js';
+import { validateContextProfiles, validateThemes, validateVariants, validatePolicy, validateMatrix } from '../validate.js';
+import type { Flags } from './sharedTypes.js';
+import { resolve } from 'node:path';
+import { readFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+
+export async function runCheck(
+    flags: Flags,
+    positionals: string[],
+    dry: boolean,
+    json: boolean
+): Promise<number> {
+    const graph = loadGraph(flags);
+    const registryValidation = validateAgainstRegistry(graph, buildComponentRegistry());
+    const graphTruthErrors = validateGraphTruth(graph);
+    const readmeErrors = checkReadmeCounts(graph);
+    const compositionErrors = COMPOSITIONS.flatMap(({ name, composition }) =>
+        validateComposition(composition).map(error => `${name}: ${error}`)
+    );
+    const journeyIds = new Set(getAllJourneys().map(({ id }) => id));
+    const findings = [...analyzeGraph(graph, { journeyIds }), ...journeyTargetDrift(getAllJourneys(), uiTestIds())];
+    const sync = syncGraphWithCode(graph);
+    
+    // Run seeded regressions against the legacy graph fixture
+    const legacyGraphFile = resolve(ROOT, 'optimize/src/uisg/__fixtures__/legacy-graph.json');
+    const legacyGraph = validateGraph(JSON.parse(readFileSync(legacyGraphFile, 'utf8'))).graph!;
+    const regressions = runSeededRegressions(legacyGraph, loadRegressionCatalogue(), journeyIds);
+    const roundtrip = roundTripTest(graph);
+    const staleSkeleton = skeletonOutputs(buildSkeleton(graph)).filter(({ path, content }) => {
+        const file = resolve(ROOT, path);
+        return !existsSync(file) || readFileSync(file, 'utf8') !== content;
+    }).map(({ path }) => path);
+    const blocked = sync.proposals.filter(({ severity }) => severity !== 'info');
+    const missed = regressions.filter(({ detected }) => !detected);
+    const evidenceDir = getEvidenceDirSync();
+    const unresolved = loadRuns().filter(
+        run => !existsSync(resolve(ROOT, run.bundlePath)) && !existsSync(join(evidenceDir, run.runId, 'bundle.json'))
+    );
+    
+    // Check generated types
+    const currentSeamProps = existsSync(resolve(ROOT, 'ui/src/strategies/seamProps.ts'))
+        ? readFileSync(resolve(ROOT, 'ui/src/strategies/seamProps.ts'), 'utf8')
+        : '';
+    const currentComponentMap = existsSync(resolve(ROOT, 'ui/src/strategies/componentMap.ts'))
+        ? readFileSync(resolve(ROOT, 'ui/src/strategies/componentMap.ts'), 'utf8')
+        : '';
+    const expectedSeamProps = emitSeamProps();
+    const expectedComponentMap = emitComponentMap();
+    const typesOutOfDate = currentSeamProps !== expectedSeamProps || currentComponentMap !== expectedComponentMap;
+    
+    // Check generated surfaces parity
+    const parityResults = checkAllParity(graph);
+    const staleGenerated = parityResults
+        .filter(r => !r.deterministic)
+        .map(r => r.surfaceId);
+    for (const stale of staleGeneratedSurfaces(graph)) {
+        staleGenerated.push(stale.surfaceId);
+        console.log(`  ⚠️ Stale generated artifacts: ${stale.surfaceId} (${stale.paths.join(', ')})`);
+    }
+    if (staleGenerated.length > 0) {
+        console.log(`  ⚠️ Non-deterministic surfaces: ${staleGenerated.join(', ')}`);
+    }
+    
+    const staleThemes = listThemes()
+        .filter(theme => theme.id !== 'default')
+        .filter(theme => {
+            const path = themeCssPath(theme.id);
+            return !existsSync(path) || readFileSync(path, 'utf8') !== emitThemeCss(theme.id, theme);
+        })
+        .map(theme => themeCssPath(theme.id));
+
+    // Schema validation for doc/uisg/*.json
+    const schemaResults = [];
+    for (const [file, validator] of [
+        ['contexts.json', validateContextProfiles],
+        ['themes.json', validateThemes],
+        ['variants.json', validateVariants],
+        ['policy.json', validatePolicy],
+    ] as const) {
+        try {
+            const content = JSON.parse(readFileSync(resolve(ROOT, `doc/uisg/${file}`), 'utf8'));
+            const result = validator(content);
+            if (!result.ok) {
+                schemaResults.push({ file, issues: result.issues });
+            }
+        } catch (e) {
+            schemaResults.push({ file, issues: [{ severity: 'error' as const, code: 'read', message: String(e), ref: file }] });
+        }
+    }
+    
+    // Validate latest matrix file
+    try {
+        const { readdirSync } = await import('node:fs');
+        const matrixFiles = readdirSync(resolve(ROOT, 'doc/uisg'))
+            .filter(f => f.startsWith('matrix-') && f.endsWith('.json') && !f.includes('cache'))
+            .sort()
+            .reverse();
+        if (matrixFiles.length > 0) {
+            const content = JSON.parse(readFileSync(resolve(ROOT, `doc/uisg/${matrixFiles[0]}`), 'utf8'));
+            const result = validateMatrix(content);
+            if (!result.ok) {
+                schemaResults.push({ file: matrixFiles[0], issues: result.issues });
+            }
+        }
+    } catch {
+        // ignore
+    }
+
+    // Compile check: typecheck generated artifacts
+    let compileErrors: string[] = [];
+    if (flags.has('compile')) {
+        const { spawnSync } = await import('node:child_process');
+        const result = spawnSync('pnpm', ['tsc', '--noEmit'], { cwd: ROOT, encoding: 'utf8', stdio: 'pipe' });
+        if (result.status !== 0) {
+            compileErrors = result.stdout.split('\n').filter(l => l.includes('error TS')).slice(0, 20);
+        }
+    }
+
+    console.log(`  findings: ${findings.length}`);
+    console.log(`  registry: ${registryValidation.ok ? 'consistent' : `${registryValidation.errors.length} errors`}`);
+    for (const error of registryValidation.errors) console.log(`    ${error}`);
+    console.log(`  graph truth: ${graphTruthErrors.length ? `${graphTruthErrors.length} errors` : 'consistent'}`);
+    for (const error of graphTruthErrors) console.log(`    ${error}`);
+    console.log(`  README counts: ${readmeErrors.length ? `${readmeErrors.length} errors` : 'current'}`);
+    for (const error of readmeErrors) console.log(`    ${error}`);
+    console.log(`  compositions: ${compositionErrors.length ? `${compositionErrors.length} errors` : 'valid'}`);
+    for (const error of compositionErrors) console.log(`    ${error}`);
+    console.log(`  sync warnings: ${blocked.length}`);
+    console.log(`  seeded regressions: ${regressions.length - missed.length}/${regressions.length}`);
+    console.log(`  unresolved run records: ${unresolved.length}`);
+    console.log(`  skeleton artifacts: ${staleSkeleton.length ? `${staleSkeleton.length} stale` : 'current'}`);
+    console.log(`  generated surfaces: ${staleGenerated.length ? `${staleGenerated.length} stale` : 'current'}`);
+    console.log(`  theme css: ${staleThemes.length ? `${staleThemes.length} stale` : 'current'}`);
+    console.log(`  round-trip: ${roundtrip ? 'PASS' : 'FAIL'}`);
+    console.log(`  types: ${typesOutOfDate ? 'OUT OF DATE' : 'current'}`);
+    console.log(`  schemas: ${schemaResults.length ? `${schemaResults.length} invalid` : 'valid'}`);
+    for (const { file, issues } of schemaResults) {
+        for (const iss of issues) console.log(`    ${file}: ${iss.code} - ${iss.message}`);
+    }
+    if (flags.has('compile')) {
+        console.log(`  compile: ${compileErrors.length ? `${compileErrors.length} errors` : 'OK'}`);
+        for (const err of compileErrors) console.log(`    ${err.trim()}`);
+    }
+    const failed = findings.length > 0 || !registryValidation.ok || graphTruthErrors.length > 0 || readmeErrors.length > 0 || compositionErrors.length > 0 || blocked.length > 0 || missed.length > 0 || unresolved.length > 0 || staleSkeleton.length > 0 || staleGenerated.length > 0 || staleThemes.length > 0 || !roundtrip || typesOutOfDate || schemaResults.length > 0 || compileErrors.length > 0;
+    console.log(failed ? 'CHECK FAILED' : 'CHECK OK');
+    return failed ? 1 : 0;
+}

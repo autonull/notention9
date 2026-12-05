@@ -4,15 +4,22 @@
  */
 
 import { ROOT } from './paths.js';
-import { loadGraph, type UisgGraph, uiTestIds } from './cliUtils.js';
+import { loadGraph, type UisgGraph } from './cliUtils.js';
 import { flowToJourney } from './toJourney.js';
 import { buildComponentRegistry, validateAgainstRegistry } from './registry.js';
 import { emitManifest } from './manifest.js';
 import { generateTestFile } from '../journeyFileGenerator.js';
 import { getJourney } from '../registry.js';
+import { createRunId, runOptimizeTest, runOptimizeTestAsync, type RunOptions } from '../runner.js';
+import { appendRunRecord } from './records.js';
+import { getEvidenceDirSync } from '@notention/core/constants/paths.js';
+import { join } from 'node:path';
 import { existsSync, writeFileSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { JourneySpec } from '../journey.js';
+
+export { createRunId, runOptimizeTest, runOptimizeTestAsync, appendRunRecord };
+export type { RunOptions };
 
 let _cachedTestIds: Set<string> | null = null;
 
