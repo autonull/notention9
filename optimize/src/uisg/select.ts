@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { loadGraph } from './cli.js';
+import { loadGraph } from './cliUtils.js';
 import { indexGraph, queryGraph } from './query.js';
 import { validateGraph } from './validate.js';
 import { loadPriority } from './rank.js';

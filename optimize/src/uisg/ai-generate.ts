@@ -1,6 +1,6 @@
 import type { UisgGraph, UisgSurface, SurfaceVariant } from './types.js';
 import type { TemplateTarget } from './templates/render.js';
-import { loadGraph } from './cli.js';
+import { loadGraph } from './cliUtils.js';
 import { getTemplate, type Template } from './templates/index.js';
 import { resolveSurface } from './resolve.js';
 import { validateSurfaceVariant } from './validate.js';

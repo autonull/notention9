@@ -18,12 +18,16 @@ ${listCommands().map(c => `  ${c.name.padEnd(18)} ${c.description}${c.usage ? ` 
 Default graph: doc/uisg/graph.json`;
 
 async function main(): Promise<number> {
-    const [command, ...rest] = process.argv.slice(2);
+    const argv = process.argv.slice(2);
+    // Handle --help as a flag, not a command
+    const hasHelpFlag = argv.includes('--help') || argv.includes('-h');
+    const filtered = argv.filter(arg => !arg.startsWith('--') || arg === '--');
+    const [command, ...rest] = filtered;
     const { flags, positionals } = parseArgs(rest);
     const dry = flags.has('dry');
     const json = flags.has('json');
 
-    if (!command || flags.has('help')) { 
+    if (!command || hasHelpFlag || flags.has('help')) { 
         console.log(USAGE); 
         return command ? 0 : 1; 
     }

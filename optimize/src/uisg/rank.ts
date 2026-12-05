@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
-import { loadGraph } from './cli.js';
+import { loadGraph } from './cliUtils.js';
 import { indexGraph, queryGraph, edgesFrom } from './query.js';
 import { analyzeGraph } from './analyze.js';
 import { scanAll } from './scan.js';

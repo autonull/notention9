@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { loadGraph } from './cli.js';
+import { loadGraph } from './cliUtils.js';
 import { validateGraph } from './validate.js';
 import { canonicalize, diffGraphs, graphHash } from './canonicalize.js';
 import type { UisgGraph } from './types.js';

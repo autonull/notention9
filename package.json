@@ -62,7 +62,7 @@
     "optimize:validate": "pnpm --filter @notention/optimize uisg:validate",
     "optimize:ci": "pnpm optimize:validate && pnpm optimize:generate && pnpm optimize:sync-docs && pnpm check:ui",
     "loop": "tsx optimize/src/loop/cli.ts",
-    "uisg": "tsx optimize/src/uisg/cli.ts",
+    "uisg": "tsx optimize/src/uisg/cli2.ts",
     "eval:match": "tsx optimize/src/cli.ts eval:match",
     "eval:local": "tsx optimize/src/cli.ts eval:local",
     "ontology:audit": "tsx optimize/src/cli.ts ontology:audit",
@@ -77,7 +77,7 @@
     "preference-exp": "tsx scripts/run-preference-experiment.ts",
     "bench:plugins": "tsx scripts/bench-plugins.ts",
     "lint:ui-layers": "node scripts/check-ui-layers.mjs",
-    "uisg:check": "tsx optimize/src/uisg/cli.ts check",
+    "uisg:check": "tsx optimize/src/uisg/cli2.ts check",
     "phase6:deduplicate": "tsx scripts/phase6-deduplicate-graph.ts"
   },
   "dependencies": {

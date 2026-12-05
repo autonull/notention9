@@ -2,11 +2,11 @@ import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { analyzeGraph, journeyTargetDrift } from './analyze.js';
 import { validateGraph } from './validate.js';
-import { loadGraph } from './cli.js';
+import { loadGraph } from './cliUtils.js';
 import type { UisgGraph } from './types.js';
 import type { JourneySpec } from '../journey.js';
 import { getAllJourneys } from '../registry.js';
-import { uiTestIds } from './cli.js';
+import { uiTestIds } from './cliUtils.js';
 import { ROOT } from './paths.js';
 
 const METRICS_FILE = resolve(ROOT, 'doc/uisg/metrics.json');

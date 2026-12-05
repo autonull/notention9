@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync, statSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
-import { loadGraph } from './cli.js';
+import { loadGraph } from './cliUtils.js';
 import { ROOT } from './paths.js';
 
 const RUNS_FILE = resolve(ROOT, 'doc/uisg/runs.jsonl');

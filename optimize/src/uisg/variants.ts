@@ -1,7 +1,7 @@
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import type { SurfaceVariant, SurfaceVariantStatus, VariantMetrics, UisgSurface } from './types.js';
-import { loadGraph, saveGraph } from './cli.js';
+import { loadGraph, saveGraph } from './cliUtils.js';
 import { ROOT } from './paths.js';
 import {
     checkPromotionEvidence,

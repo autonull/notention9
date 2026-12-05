@@ -14,7 +14,7 @@ import { UISG_SCHEMA_VERSION, type UisgGraph } from './types.js';
 import { collectMetrics, loadMetrics } from './metrics.js';
 import { rankItems, loadPriority } from './rank.js';
 import { selectFeature, loadSelection } from './select.js';
-import { loadGraph } from './cli.js';
+import { loadGraph } from './cliUtils.js';
 import { canonicalize, roundTripTest, diffGraphs } from './canonicalize.js';
 import { appendRunRecord, loadRuns, appendDecision, loadDecisions, appendFinding, loadFindings, markFindingFixed, verifyFinding, transitionLifecycle } from './records.js';
 import { adoptFlow } from './adopt.js';

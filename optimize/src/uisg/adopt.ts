@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-import { loadGraph } from './cli.js';
+import { loadGraph } from './cliUtils.js';
 import { validateGraph } from './validate.js';
 import { compareBundles, loadBundle, type BundleComparison, type BundleSummary } from './compare.js';
 import { transitionLifecycle, appendDecision, type EvidenceBundle, type DecisionRecord } from './records.js';
