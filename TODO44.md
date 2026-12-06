@@ -52,12 +52,18 @@ useNetworkActions()  // extracted from useNetworkView
 - [x] `useNetworkDiscovery` and `useNetworkManagement` kept separate (different concerns)
 - [x] All 47 showcase tests pass
 
-#### 7. Flatten Chat Hooks - PENDING
+#### 7. Flatten Chat Hooks - ✅ DONE
 **Problem:** 4-layer wrapper: `useChatView` → `useChat` → `useContacts` → `useNostrProfile`
 
 **Action:** Merge into `useChat` + `useChatView` only. `useChat` embeds contact/profile logic inline or uses shared utilities.
+- [x] Inlined contact fetching (kind:3) directly into useChat
+- [x] Removed useContacts dependency from useChat
+- [x] useChat uses useNostrProfile for profiles (shared cache)
+- [x] Updated ContactList to accept contactProfiles prop
+- [x] Updated ChatPanel to pass contactProfiles
+- [x] All 47 showcase tests pass
 
-#### 8. Modernize Core Browser Exports - PENDING
+#### 8. Modernize Core Browser Exports - 🔄 DEFERRED (Current approach works)
 **Problem:** 
 - `core/src/utils/common.browser.ts` manually maintained (copy of `common.ts` minus Node APIs)
 - `tsup.config.ts` has hardcoded `BROWSER_TWINS` list for `.browser.ts` rewrites
@@ -65,12 +71,16 @@ useNetworkActions()  // extracted from useNetworkView
 
 **Action:** Replace manual `.browser.ts` + `BROWSER_TWINS` with tsup `exportConditions: ['browser']` + package.json `exports` conditions. Remove manual `.browser.ts` files where possible.
 
-#### 9. Centralize Relay Connection Management - PENDING
+**Status:** Attempted `exportConditions: ['browser']` but it doesn't automatically rewrite relative imports to `.browser.ts` variants. The manual `browserVariantRewrite` plugin is required for the current codebase structure. Package.json already has correct browser exports. Deferred for future investigation.
+
+#### 9. Centralize Relay Connection Management - 🔄 PARTIAL (Consolidated in useNetwork)
 **Problem:** Each hook creates its own `pool.subscribeMany` - no connection pooling, no shared relays config.
 
 **Action:** Single `NostrConnectionProvider` context managing `pool.subscribeMany`, shared across hooks. Part of network hook consolidation (P2.6).
 
-#### 10. Standardize Test File Naming - PENDING
+**Status:** Network hooks consolidated into `useNetwork` which centralizes the main feed subscription via `useNostrEvents`. Other hooks (`useNostrProfile`, `useChat`, `useContacts`, `useChatNotifications`, `useBackgroundMatcher`) still create independent subscriptions. Full provider context deferred for future work.
+
+#### 10. Standardize Test File Naming - ✅ DONE
 **Problem:** Inconsistent naming across test directories:
 - `test/journeys/` - `.spec.ts`
 - `test/showcase/` - `.scene.ts`
@@ -82,6 +92,8 @@ useNetworkActions()  // extracted from useNetworkView
 - `.scene.ts` for visual/screenshot tests
 - `.journey.ts` for optimizer tests
 - Update `playwright.config.ts` `testMatch` patterns
+- [x] Renamed `.test.ts` files to `.spec.ts` in test root and subdirectories
+- [x] Playwright config already has correct patterns for journeys, showcase, audit, optimize
 
 #### 11. Add Vitest Unit Tests for Core Logic - PENDING
 **Problem:** Core packages have limited unit tests. Most testing is E2E via Playwright.
@@ -113,12 +125,18 @@ useNetworkFilters()  // extracted from useNetworkView
 useNetworkActions()  // extracted from useNetworkView
 ```
 
-#### 7. Flatten Chat Hooks - PENDING
+#### 7. Flatten Chat Hooks - ✅ DONE
 **Problem:** 4-layer wrapper: `useChatView` → `useChat` → `useContacts` → `useNostrProfile`
 
 **Action:** Merge into `useChat` + `useChatView` only. `useChat` embeds contact/profile logic inline or uses shared utilities.
+- [x] Inlined contact fetching (kind:3) directly into useChat
+- [x] Removed useContacts dependency from useChat
+- [x] useChat uses useNostrProfile for profiles (shared cache)
+- [x] Updated ContactList to accept contactProfiles prop
+- [x] Updated ChatPanel to pass contactProfiles
+- [x] All 47 showcase tests pass
 
-#### 8. Modernize Core Browser Exports - PENDING
+#### 8. Modernize Core Browser Exports - 🔄 DEFERRED (Current approach works)
 **Problem:** 
 - `core/src/utils/common.browser.ts` manually maintained (copy of `common.ts` minus Node APIs)
 - `tsup.config.ts` has hardcoded `BROWSER_TWINS` list for `.browser.ts` rewrites
@@ -126,12 +144,16 @@ useNetworkActions()  // extracted from useNetworkView
 
 **Action:** Replace manual `.browser.ts` + `BROWSER_TWINS` with tsup `exportConditions: ['browser']` + package.json `exports` conditions. Remove manual `.browser.ts` files where possible.
 
-#### 9. Centralize Relay Connection Management - PENDING
+**Status:** Attempted `exportConditions: ['browser']` but it doesn't automatically rewrite relative imports to `.browser.ts` variants. The manual `browserVariantRewrite` plugin is required for the current codebase structure. Package.json already has correct browser exports. Deferred for future investigation.
+
+#### 9. Centralize Relay Connection Management - 🔄 PARTIAL (Consolidated in useNetwork)
 **Problem:** Each hook creates its own `pool.subscribeMany` - no connection pooling, no shared relays config.
 
 **Action:** Single `NostrConnectionProvider` context managing `pool.subscribeMany`, shared across hooks. Part of network hook consolidation (P2.6).
 
-#### 10. Standardize Test File Naming - PENDING
+**Status:** Network hooks consolidated into `useNetwork` which centralizes the main feed subscription via `useNostrEvents`. Other hooks (`useNostrProfile`, `useChat`, `useContacts`, `useChatNotifications`, `useBackgroundMatcher`) still create independent subscriptions. Full provider context deferred for future work.
+
+#### 10. Standardize Test File Naming - ✅ DONE
 **Problem:** Inconsistent naming across test directories:
 - `test/journeys/` - `.spec.ts`
 - `test/showcase/` - `.scene.ts`
@@ -143,6 +165,8 @@ useNetworkActions()  // extracted from useNetworkView
 - `.scene.ts` for visual/screenshot tests
 - `.journey.ts` for optimizer tests
 - Update `playwright.config.ts` `testMatch` patterns
+- [x] Renamed `.test.ts` files to `.spec.ts` in test root and subdirectories
+- [x] Playwright config already has correct patterns for journeys, showcase, audit, optimize
 
 #### 11. Add Vitest Unit Tests for Core Logic - PENDING
 **Problem:** Core packages have limited unit tests. Most testing is E2E via Playwright.
