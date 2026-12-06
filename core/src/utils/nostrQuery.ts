@@ -6,26 +6,11 @@ export const queryEventsWithTimeout = (
   relays: string[],
   filters: Filter[],
   timeoutMs = 5000,
-): Promise<NostrEvent[]> =>
-  new Promise((resolve) => {
-    const events: NostrEvent[] = [];
-
-    const requests = relays.flatMap(url =>
-      filters.map(filter => ({ url, filter })),
-    );
-
-    const sub = pool.subscribeMap(requests, {
-      onevent(event) {
-        events.push(event as NostrEvent);
-      },
-      oneose() {
-        sub.close();
-        resolve(events);
-      },
-    });
-
-    setTimeout(() => {
-      sub.close();
-      resolve(events);
-    }, timeoutMs);
-  });
+): Promise<NostrEvent[]> => {
+  // Use pool.querySync for each filter (more efficient than subscribeMap)
+  // querySync takes a single filter, so we call it for each filter
+  const promises = filters.map(filter =>
+    pool.querySync(relays, filter, { maxWait: timeoutMs }).catch(() => [])
+  );
+  return Promise.all(promises).then(results => results.flat() as NostrEvent[]);
+};

@@ -4,7 +4,8 @@ import {fileURLToPath} from 'url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const UI_PORT = 4199;
-const RELAY_PORT = 7000;
+const RELAY_BASE_PORT = 7000;
+const MAX_WORKERS = 4;
 const IS_CI = !!process.env.CI;
 
 // In CI, use pre-built artifacts to avoid 240s build on every run.
@@ -17,10 +18,13 @@ const uiCommand = IS_CI
     ? `pnpm --filter @notention/ui preview --port ${UI_PORT} --strictPort`
     : `VITE_ENABLE_AGENT=false VITE_LLM_SOURCE=none VITE_NEXT_STEPS_UI=true pnpm --filter @notention/ui dev --port ${UI_PORT} --strictPort`;
 
+// Generate relay ports per worker
+const relayPorts = Array.from({length: MAX_WORKERS}, (_, i) => RELAY_BASE_PORT + i);
+
 export default defineConfig({
     testDir: ROOT,
-    fullyParallel: false,
-    workers: 1,
+    fullyParallel: true,
+    workers: MAX_WORKERS,
     forbidOnly: IS_CI,
     retries: IS_CI ? 1 : 0,
     reporter: IS_CI ? [['github'], ['list']] : [['list']],
@@ -73,12 +77,25 @@ export default defineConfig({
         {
             name: 'showcase',
             testMatch: 'showcase/**/*.scene.ts',
-            // Run serially to ensure test isolation (shared relay)
-            fullyParallel: false,
+            testIgnore: ['**/demo-video.scene.ts'],
+            // Run in parallel with up to 4 workers, each with its own relay
+            fullyParallel: true,
             use: {
                 viewport: {width: 1440, height: 900},
             },
             timeout: 120_000,
+            require: ['./showcase/setup.ts'],
+        },
+        {
+            name: 'demo-video',
+            testMatch: 'showcase/demo-video.scene.ts',
+            // Run demo-video serially to avoid resource contention
+            fullyParallel: false,
+            workers: 1,
+            use: {
+                viewport: {width: 1440, height: 900},
+            },
+            timeout: 240_000,
             require: ['./showcase/setup.ts'],
         },
         {
@@ -105,13 +122,14 @@ export default defineConfig({
             timeout: IS_CI ? 60_000 : 240_000,
             cwd: path.resolve(ROOT, '../..'),
         },
-        {
-            command: `pnpm --filter @notention/agent relay -- --port ${RELAY_PORT}`,
-            port: RELAY_PORT,
+        // Start multiple relays - one per worker
+        ...relayPorts.map((port, i) => ({
+            command: `pnpm --filter @notention/agent relay -- --port ${port}`,
+            port,
             reuseExistingServer: !IS_CI,
             timeout: 60_000,
             cwd: path.resolve(ROOT, '../..'),
             env: {NOTENTION_RELAY_TEST_RESET: '1'},
-        },
+        })),
     ],
 });

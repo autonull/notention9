@@ -41,7 +41,7 @@ const encode = (dir: string, name: string) => {
     return output;
 };
 
-test.describe.configure({mode: 'serial'});
+test.describe.configure({mode: 'serial', timeout: 240_000});
 
 test.beforeEach(async ({page}) => {
     await isolateNetwork(page);

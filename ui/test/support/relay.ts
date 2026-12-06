@@ -2,7 +2,9 @@ import WebSocket from 'ws';
 import {finalizeEvent, generateSecretKey, getPublicKey, nip04} from 'nostr-tools';
 import type {Event} from 'nostr-tools';
 
-export const RELAY_URL = 'ws://localhost:7000';
+const RELAY_BASE_PORT = 7000;
+const workerIndex = parseInt(process.env.TEST_WORKER_INDEX ?? '0', 10);
+export const RELAY_URL = process.env.RELAY_URL ?? `ws://localhost:${RELAY_BASE_PORT + workerIndex}`;
 
 export interface Identity {
     secret: Uint8Array;
