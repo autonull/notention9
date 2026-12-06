@@ -1,0 +1,494 @@
+{
+  "components": {
+    "primitives-modal": {
+      "id": "primitives-modal",
+      "path": "./src/components/ui/Modal.stories.tsx",
+      "name": "Modal",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Modal",
+        "exportName": "Modal",
+        "filePath": "src/components/ui/Modal.tsx",
+        "props": {
+          "isOpen": {
+            "name": "isOpen",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/ui/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/ui/Modal.tsx"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/ui/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/ui/Modal.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/ui/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/ui/Modal.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/ui/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/ui/Modal.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/ui/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/ui/Modal.tsx"
+              }
+            ]
+          },
+          "footer": {
+            "name": "footer",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/ui/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/ui/Modal.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"full\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"xl\""
+                },
+                {
+                  "value": "\"2xl\""
+                },
+                {
+                  "value": "\"full\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/ui/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/ui/Modal.tsx"
+              }
+            ]
+          },
+          "placement": {
+            "name": "placement",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"center\" | \"top\"",
+              "value": [
+                {
+                  "value": "\"center\""
+                },
+                {
+                  "value": "\"top\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'center'"
+            },
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/ui/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/ui/Modal.tsx"
+              }
+            ]
+          },
+          "closeOnOverlayClick": {
+            "name": "closeOnOverlayClick",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/ui/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/ui/Modal.tsx"
+              }
+            ]
+          },
+          "showCloseButton": {
+            "name": "showCloseButton",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/ui/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/ui/Modal.tsx"
+              }
+            ]
+          },
+          "bodyVariant": {
+            "name": "bodyVariant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"flush\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"flush\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'default'"
+            },
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/ui/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/ui/Modal.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "''"
+            },
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/ui/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/ui/Modal.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "isOpen": {
+          "name": "isOpen",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "footer": {
+          "name": "footer",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"full\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md",
+              "lg",
+              "xl",
+              "2xl",
+              "full"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"full\""
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "placement": {
+          "name": "placement",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"center\" | \"top\"",
+            "name": "enum",
+            "value": [
+              "center",
+              "top"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"center\" | \"top\""
+            },
+            "defaultValue": {
+              "summary": "'center'"
+            }
+          }
+        },
+        "closeOnOverlayClick": {
+          "name": "closeOnOverlayClick",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "showCloseButton": {
+          "name": "showCloseButton",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "bodyVariant": {
+          "name": "bodyVariant",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"flush\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "flush"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"flush\""
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            }
+          }
+        }
+      }
+    }
+  }
+}

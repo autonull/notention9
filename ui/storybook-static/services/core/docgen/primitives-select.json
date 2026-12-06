@@ -1,0 +1,193 @@
+{
+  "components": {
+    "primitives-select": {
+      "id": "primitives-select",
+      "path": "./src/components/ui/Select.stories.tsx",
+      "name": "Select",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Select",
+        "exportName": "Select",
+        "filePath": "src/components/ui/Select.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/ui/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/ui/Select.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/ui/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/ui/Select.tsx"
+              }
+            ]
+          },
+          "options": {
+            "name": "options",
+            "required": false,
+            "type": {
+              "name": "SelectOption[]",
+              "element": {
+                "name": "SelectOption"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/ui/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/ui/Select.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "''"
+            },
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/ui/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/ui/Select.tsx"
+              }
+            ]
+          },
+          "leftIcon": {
+            "name": "leftIcon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/ui/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/ui/Select.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "options": {
+          "name": "options",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "SelectOption[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "SelectOption"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "SelectOption[]"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            }
+          }
+        },
+        "leftIcon": {
+          "name": "leftIcon",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -103,8 +103,9 @@ const namePolyfillPlugin = {
                 // Match the full polyfill: var __name = function __name(...) { ... };
                 .replace(/\b(var|let|const)\s+__name\s*=\s*function\s+__name\([^)]*\)\s*\{[\s\S]*?\};\s*/g, 'void 0;')
                 // Match standalone __name = assignments (not property assignments like obj.__name =)
-                // Only match at start of line or after ; { } ( ) , = : ? !
-                .replace(/(^|[;{}()=:,?!]\s*)__name\s*=/g, '$1void 0 =');
+                // Only match at start of line or after ; { } ( ) , = : ? ! followed by whitespace
+                // but NOT when preceded by word characters (to avoid matching object.__name =)
+                .replace(/(^|[;{}()=:,?!]\s+)__name\s*=(?!\w)/g, '$1void 0 =');
         }
         return null;
     },
@@ -285,7 +286,8 @@ export default defineConfig(({mode}) => {
             react(),
             coreBrowserVariantPlugin,
             createExcludeTestsPlugin(isDev),
-            namePolyfillPlugin,
+            // Disable name polyfill for Storybook builds (STORYBOOK env var)
+            process.env.STORYBOOK ? null : namePolyfillPlugin,
             preserveReactExportsPlugin,
             // Manifest lives in public/manifest.json; only register the SW here.
             VitePWA({

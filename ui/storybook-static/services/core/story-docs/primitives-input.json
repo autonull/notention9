@@ -1,0 +1,362 @@
+{
+  "components": {
+    "primitives-input": {
+      "id": "primitives-input",
+      "name": "Input",
+      "path": "./src/components/ui/Input.stories.tsx",
+      "import": "import { Input } from './Input';",
+      "stories": {
+        "primitives-input--default": {
+          "id": "primitives-input--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Input placeholder=\"Enter text...\" label=\"Text Input\" />;",
+          "template": [
+            "const Default = () => <Input",
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"Enter text...\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Text Input\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "primitives-input--with-label": {
+          "id": "primitives-input--with-label",
+          "name": "With Label",
+          "snippet": "const WithLabel = () => (\n  <Input\n    label=\"Email Address\"\n    type=\"email\"\n    placeholder=\"you@example.com\"\n    value=\"\"\n  />\n);",
+          "template": [
+            "const WithLabel = () => (\n  <Input",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Email Address\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n    type=\"email\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"you@example.com\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "type",
+                "placeholder",
+                "value"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "primitives-input--with-error": {
+          "id": "primitives-input--with-error",
+          "name": "With Error",
+          "snippet": "const WithError = () => (\n  <Input\n    label=\"Username\"\n    placeholder=\"Enter username\"\n    value=\"invalid@\"\n    error=\"Username must be alphanumeric\"\n  />\n);",
+          "template": [
+            "const WithError = () => (\n  <Input",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Username\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Enter username\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value=\"invalid@\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "error",
+              "text": "\n    error=\"Username must be alphanumeric\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder",
+                "value",
+                "error"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "primitives-input--with-hint": {
+          "id": "primitives-input--with-hint",
+          "name": "With Hint",
+          "snippet": "const WithHint = () => (\n  <Input\n    label=\"Password\"\n    type=\"password\"\n    placeholder=\"Enter password\"\n    hint=\"Must be at least 8 characters\"\n  />\n);",
+          "template": [
+            "const WithHint = () => (\n  <Input",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Password\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n    type=\"password\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Enter password\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hint",
+              "text": "\n    hint=\"Must be at least 8 characters\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "type",
+                "placeholder",
+                "hint"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "primitives-input--disabled": {
+          "id": "primitives-input--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <Input\n    label=\"Disabled Input\"\n    placeholder=\"Cannot edit\"\n    disabled\n    value=\"Pre-filled value\"\n  />\n);",
+          "template": [
+            "const Disabled = () => (\n  <Input",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Disabled Input\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Cannot edit\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value=\"Pre-filled value\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder",
+                "disabled",
+                "value"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "primitives-input--required": {
+          "id": "primitives-input--required",
+          "name": "Required",
+          "snippet": "const Required = () => (\n  <Input label=\"Required Field\" placeholder=\"This is required\" required />\n);",
+          "template": [
+            "const Required = () => (\n  <Input",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Required Field\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"This is required\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "required",
+              "text": " required",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder",
+                "required"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "primitives-input--small": {
+          "id": "primitives-input--small",
+          "name": "Small",
+          "snippet": "const Small = () => <Input size=\"sm\" placeholder=\"Small input\" label=\"Small\" />;",
+          "template": [
+            "const Small = () => <Input",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"sm\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"Small input\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Small\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "placeholder",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "primitives-input--large": {
+          "id": "primitives-input--large",
+          "name": "Large",
+          "snippet": "const Large = () => <Input size=\"lg\" placeholder=\"Large input\" label=\"Large\" />;",
+          "template": [
+            "const Large = () => <Input",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"lg\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"Large input\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Large\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "placeholder",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "primitives-input--all-types": {
+          "id": "primitives-input--all-types",
+          "name": "All Types",
+          "snippet": "const AllTypes = () => (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '300px' }}>\n    <Input type=\"text\" label=\"Text\" placeholder=\"Text input\" />\n    <Input type=\"email\" label=\"Email\" placeholder=\"Email input\" />\n    <Input type=\"password\" label=\"Password\" placeholder=\"Password input\" />\n    <Input type=\"number\" label=\"Number\" placeholder=\"Number input\" />\n    <Input type=\"search\" label=\"Search\" placeholder=\"Search input\" />\n    <Input type=\"url\" label=\"URL\" placeholder=\"URL input\" />\n  </div>\n);",
+          "template": [
+            "const AllTypes = () => (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '300px' }}>\n    <Input type=\"text\" label=\"Text\" placeholder=\"Text input\" />\n    <Input type=\"email\" label=\"Email\" placeholder=\"Email input\" />\n    <Input type=\"password\" label=\"Password\" placeholder=\"Password input\" />\n    <Input type=\"number\" label=\"Number\" placeholder=\"Number input\" />\n    <Input type=\"search\" label=\"Search\" placeholder=\"Search input\" />\n    <Input type=\"url\" label=\"URL\" placeholder=\"URL input\" />\n  </div>\n);"
+          ]
+        },
+        "primitives-input--form-example": {
+          "id": "primitives-input--form-example",
+          "name": "Form Example",
+          "snippet": "const FormExample = () => (\n  <form style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '320px' }}>\n    <Input\n      label=\"Full Name\"\n      placeholder=\"John Doe\"\n      required\n    />\n    <Input\n      label=\"Email\"\n      type=\"email\"\n      placeholder=\"john@example.com\"\n      required\n    />\n    <Input\n      label=\"Password\"\n      type=\"password\"\n      placeholder=\"••••••••\"\n      hint=\"At least 8 characters\"\n      required\n    />\n    <Input\n      label=\"Bio\"\n      placeholder=\"Tell us about yourself\"\n      hint=\"Optional\"\n    />\n    <button type=\"submit\" style={{ padding: '10px', background: '#0066cc', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>\n      Submit\n    </button>\n  </form>\n);",
+          "template": [
+            "const FormExample = () => (\n  <form style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '320px' }}>\n    <Input\n      label=\"Full Name\"\n      placeholder=\"John Doe\"\n      required\n    />\n    <Input\n      label=\"Email\"\n      type=\"email\"\n      placeholder=\"john@example.com\"\n      required\n    />\n    <Input\n      label=\"Password\"\n      type=\"password\"\n      placeholder=\"••••••••\"\n      hint=\"At least 8 characters\"\n      required\n    />\n    <Input\n      label=\"Bio\"\n      placeholder=\"Tell us about yourself\"\n      hint=\"Optional\"\n    />\n    <button type=\"submit\" style={{ padding: '10px', background: '#0066cc', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>\n      Submit\n    </button>\n  </form>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

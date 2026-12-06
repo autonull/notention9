@@ -1,0 +1,364 @@
+[
+  {
+    "id": "agent-capabilities",
+    "title": "Agent Capabilities",
+    "category": "advanced",
+    "description": "Understand what AI agents can do and how to configure them",
+    "tags": [
+      "agents",
+      "ai",
+      "llm",
+      "capabilities",
+      "configuration",
+      "skills"
+    ],
+    "estimatedTime": 0,
+    "difficulty": "advanced"
+  },
+  {
+    "id": "automation-basics",
+    "title": "Automation Basics",
+    "category": "advanced",
+    "description": "Create automated workflows with triggers, conditions, and actions",
+    "tags": [
+      "automation",
+      "workflows",
+      "triggers",
+      "actions",
+      "no-code",
+      "productivity"
+    ],
+    "estimatedTime": 0,
+    "difficulty": "advanced"
+  },
+  {
+    "id": "chat-basics",
+    "title": "Chat Basics",
+    "category": "network",
+    "description": "Start encrypted conversations with contacts using Nostr",
+    "tags": [
+      "chat",
+      "encrypted",
+      "nostr",
+      "messaging",
+      "contacts"
+    ],
+    "estimatedTime": 0,
+    "difficulty": "beginner"
+  },
+  {
+    "id": "connect-network",
+    "title": "Connect to the Network",
+    "category": "network",
+    "description": "Set up your Nostr identity and connect to relays for decentralized sync",
+    "tags": [
+      "network",
+      "nostr",
+      "identity",
+      "relays",
+      "sync",
+      "decentralized"
+    ],
+    "estimatedTime": 0,
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "create-first-note",
+    "title": "Create Your First Note",
+    "category": "getting-started",
+    "description": "Learn how to create and save your first note in Notention",
+    "tags": [
+      "notes",
+      "basics",
+      "quick-capture"
+    ],
+    "estimatedTime": 0,
+    "difficulty": "beginner"
+  },
+  {
+    "id": "describe-it-basics",
+    "title": "Describe It Basics",
+    "category": "ai-features",
+    "description": "Use natural language to describe what you need and let AI find or create it",
+    "tags": [
+      "describe-it",
+      "ai",
+      "natural-language",
+      "discovery",
+      "creation"
+    ],
+    "estimatedTime": 0,
+    "difficulty": "beginner"
+  },
+  {
+    "id": "edit-note-properties",
+    "title": "Edit Note Properties",
+    "category": "core-skills",
+    "description": "Add structured properties to your notes for powerful organization",
+    "tags": [
+      "properties",
+      "metadata",
+      "organization",
+      "details"
+    ],
+    "estimatedTime": 0,
+    "difficulty": "beginner"
+  },
+  {
+    "id": "encrypted-chat",
+    "title": "Encrypted Chat",
+    "category": "network",
+    "description": "Deep dive into end-to-end encrypted messaging with Nostr NIP-44",
+    "tags": [
+      "chat",
+      "encryption",
+      "nip-44",
+      "privacy",
+      "messaging",
+      "security"
+    ],
+    "estimatedTime": 0,
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "keyboard-shortcuts-reference",
+    "title": "Keyboard Shortcuts Reference",
+    "category": "reference",
+    "description": "Complete list of keyboard shortcuts for power users",
+    "tags": [
+      "shortcuts",
+      "keyboard",
+      "reference",
+      "productivity"
+    ],
+    "estimatedTime": 0,
+    "difficulty": "beginner"
+  },
+  {
+    "id": "match-explanations",
+    "title": "Understanding Match Explanations",
+    "category": "ai-features",
+    "description": "Learn how Notention explains why notes, people, and opportunities match your needs",
+    "tags": [
+      "matching",
+      "ai",
+      "explanations",
+      "semantic",
+      "network"
+    ],
+    "estimatedTime": 0,
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "metaphor-plugins",
+    "title": "Metaphors and Plugins",
+    "category": "plugins-skills",
+    "description": "Extend Notention with UI metaphors and plugins for custom workflows",
+    "tags": [
+      "metaphor",
+      "plugin",
+      "ui",
+      "extensibility",
+      "customization"
+    ],
+    "estimatedTime": 0,
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "nostr-keys",
+    "title": "Nostr Keys",
+    "category": "network",
+    "description": "Understand and manage your Nostr identity keys (nsec/npub)",
+    "tags": [
+      "nostr",
+      "keys",
+      "identity",
+      "security",
+      "nsec",
+      "npub"
+    ],
+    "estimatedTime": 0,
+    "difficulty": "beginner"
+  },
+  {
+    "id": "property-types-reference",
+    "title": "Property Types Reference",
+    "category": "reference",
+    "description": "Complete reference of property types, operators, and validation rules",
+    "tags": [
+      "properties",
+      "types",
+      "operators",
+      "reference",
+      "validation"
+    ],
+    "estimatedTime": 0,
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "quick-capture-shortcuts",
+    "title": "Quick Capture Shortcuts",
+    "category": "getting-started",
+    "description": "Master keyboard shortcuts for rapid note capture",
+    "tags": [
+      "shortcuts",
+      "keyboard",
+      "productivity",
+      "quick-capture"
+    ],
+    "estimatedTime": 0,
+    "difficulty": "beginner"
+  },
+  {
+    "id": "relay-management",
+    "title": "Relay Management",
+    "category": "network",
+    "description": "Configure and manage Nostr relays for optimal connectivity",
+    "tags": [
+      "relays",
+      "nostr",
+      "network",
+      "connectivity",
+      "redundancy"
+    ],
+    "estimatedTime": 0,
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "search-basics",
+    "title": "Search Basics",
+    "category": "core-skills",
+    "description": "Find anything instantly with powerful search and filters",
+    "tags": [
+      "search",
+      "find",
+      "filter",
+      "query",
+      "discovery"
+    ],
+    "estimatedTime": 0,
+    "difficulty": "beginner"
+  },
+  {
+    "id": "semantic-matching",
+    "title": "Semantic Matching",
+    "category": "ai-features",
+    "description": "Discover relevant connections between your notes using AI-powered semantic matching",
+    "tags": [
+      "matching",
+      "ai",
+      "semantic",
+      "discovery",
+      "connections",
+      "network"
+    ],
+    "estimatedTime": 0,
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "skill-management",
+    "title": "Skill Management",
+    "category": "advanced",
+    "description": "Install, configure, and create skills to extend agent and automation capabilities",
+    "tags": [
+      "skills",
+      "extensions",
+      "registry",
+      "marketplace",
+      "development",
+      "ai"
+    ],
+    "estimatedTime": 0,
+    "difficulty": "advanced"
+  },
+  {
+    "id": "skills-and-ontology",
+    "title": "Skills and Ontology",
+    "category": "advanced",
+    "description": "Extend Notention with custom schemas and AI skills for specialized workflows",
+    "tags": [
+      "skills",
+      "ontology",
+      "schemas",
+      "ai",
+      "extensibility",
+      "metaphor"
+    ],
+    "estimatedTime": 0,
+    "difficulty": "advanced"
+  },
+  {
+    "id": "smart-views",
+    "title": "Smart Views",
+    "category": "core-skills",
+    "description": "Create dynamic, saved views that automatically update based on filters",
+    "tags": [
+      "views",
+      "saved-views",
+      "dynamic",
+      "filters",
+      "organization"
+    ],
+    "estimatedTime": 0,
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "tags-and-filters",
+    "title": "Tags and Filters",
+    "category": "core-skills",
+    "description": "Organize and find notes using tags and advanced filters",
+    "tags": [
+      "tags",
+      "filters",
+      "search",
+      "organization",
+      "views"
+    ],
+    "estimatedTime": 0,
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "templates",
+    "title": "Note Templates",
+    "category": "core-skills",
+    "description": "Use and create templates for consistent note structures",
+    "tags": [
+      "templates",
+      "structure",
+      "consistency",
+      "quick-capture",
+      "describe-it"
+    ],
+    "estimatedTime": 0,
+    "difficulty": "beginner"
+  },
+  {
+    "id": "use-map",
+    "title": "Use the Map View",
+    "category": "views",
+    "description": "Visualize your notes on a map with location-based organization",
+    "tags": [
+      "map",
+      "location",
+      "geospatial",
+      "visualization"
+    ],
+    "estimatedTime": 0,
+    "difficulty": "beginner"
+  },
+  {
+    "id": "use-timeline",
+    "title": "Use the Timeline View",
+    "category": "views",
+    "description": "View and manage notes chronologically with the timeline",
+    "tags": [
+      "timeline",
+      "dates",
+      "chronological",
+      "scheduling",
+      "calendar"
+    ],
+    "estimatedTime": 0,
+    "difficulty": "beginner"
+  }
+]

@@ -1,0 +1,349 @@
+{
+  "components": {
+    "primitives-button": {
+      "id": "primitives-button",
+      "name": "Button",
+      "path": "./src/components/ui/Button.stories.tsx",
+      "import": "import { Button } from './Button';",
+      "stories": {
+        "primitives-button--primary": {
+          "id": "primitives-button--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <Button variant=\"primary\">Primary Button</Button>;",
+          "template": [
+            "const Primary = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Primary Button"
+            },
+            "</Button>;"
+          ]
+        },
+        "primitives-button--secondary": {
+          "id": "primitives-button--secondary",
+          "name": "Secondary",
+          "snippet": "const Secondary = () => <Button variant=\"secondary\">Secondary Button</Button>;",
+          "template": [
+            "const Secondary = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"secondary\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Secondary Button"
+            },
+            "</Button>;"
+          ]
+        },
+        "primitives-button--ghost": {
+          "id": "primitives-button--ghost",
+          "name": "Ghost",
+          "snippet": "const Ghost = () => <Button variant=\"ghost\">Ghost Button</Button>;",
+          "template": [
+            "const Ghost = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"ghost\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Ghost Button"
+            },
+            "</Button>;"
+          ]
+        },
+        "primitives-button--danger": {
+          "id": "primitives-button--danger",
+          "name": "Danger",
+          "snippet": "const Danger = () => <Button variant=\"danger\">Danger Button</Button>;",
+          "template": [
+            "const Danger = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"danger\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Danger Button"
+            },
+            "</Button>;"
+          ]
+        },
+        "primitives-button--link": {
+          "id": "primitives-button--link",
+          "name": "Link",
+          "snippet": "const Link = () => <Button variant=\"link\">Link Button</Button>;",
+          "template": [
+            "const Link = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"link\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Link Button"
+            },
+            "</Button>;"
+          ]
+        },
+        "primitives-button--small": {
+          "id": "primitives-button--small",
+          "name": "Small",
+          "snippet": "const Small = () => <Button size=\"sm\">Small Button</Button>;",
+          "template": [
+            "const Small = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"sm\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Small Button"
+            },
+            "</Button>;"
+          ]
+        },
+        "primitives-button--large": {
+          "id": "primitives-button--large",
+          "name": "Large",
+          "snippet": "const Large = () => <Button size=\"lg\">Large Button</Button>;",
+          "template": [
+            "const Large = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"lg\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Large Button"
+            },
+            "</Button>;"
+          ]
+        },
+        "primitives-button--disabled": {
+          "id": "primitives-button--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <Button disabled>Disabled Button</Button>;",
+          "template": [
+            "const Disabled = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Disabled Button"
+            },
+            "</Button>;"
+          ]
+        },
+        "primitives-button--loading": {
+          "id": "primitives-button--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => <Button loading>Loading...</Button>;",
+          "template": [
+            "const Loading = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "loading",
+              "text": " loading",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "loading",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Loading..."
+            },
+            "</Button>;"
+          ]
+        },
+        "primitives-button--full-width": {
+          "id": "primitives-button--full-width",
+          "name": "Full Width",
+          "snippet": "const FullWidth = () => <Button fullWidth>Full Width Button</Button>;",
+          "template": [
+            "const FullWidth = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "fullWidth",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Full Width Button"
+            },
+            "</Button>;"
+          ]
+        },
+        "primitives-button--all-variants": {
+          "id": "primitives-button--all-variants",
+          "name": "All Variants",
+          "snippet": "const AllVariants = () => (\n  <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>\n    <Button variant=\"primary\">Primary</Button>\n    <Button variant=\"secondary\">Secondary</Button>\n    <Button variant=\"ghost\">Ghost</Button>\n    <Button variant=\"danger\">Danger</Button>\n    <Button variant=\"link\">Link</Button>\n  </div>\n);",
+          "template": [
+            "const AllVariants = () => (\n  <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>\n    <Button variant=\"primary\">Primary</Button>\n    <Button variant=\"secondary\">Secondary</Button>\n    <Button variant=\"ghost\">Ghost</Button>\n    <Button variant=\"danger\">Danger</Button>\n    <Button variant=\"link\">Link</Button>\n  </div>\n);"
+          ]
+        },
+        "primitives-button--all-sizes": {
+          "id": "primitives-button--all-sizes",
+          "name": "All Sizes",
+          "snippet": "const AllSizes = () => (\n  <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>\n    <Button size=\"sm\">Small</Button>\n    <Button size=\"md\">Medium</Button>\n    <Button size=\"lg\">Large</Button>\n  </div>\n);",
+          "template": [
+            "const AllSizes = () => (\n  <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>\n    <Button size=\"sm\">Small</Button>\n    <Button size=\"md\">Medium</Button>\n    <Button size=\"lg\">Large</Button>\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

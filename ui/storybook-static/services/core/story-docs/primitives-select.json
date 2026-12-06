@@ -1,0 +1,631 @@
+{
+  "components": {
+    "primitives-select": {
+      "id": "primitives-select",
+      "name": "Select",
+      "path": "./src/components/ui/Select.stories.tsx",
+      "import": "import { Select } from './Select';",
+      "stories": {
+        "primitives-select--default": {
+          "id": "primitives-select--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Select\n    options={[\n      { value: 'option1', label: 'Option 1' },\n      { value: 'option2', label: 'Option 2' },\n      { value: 'option3', label: 'Option 3' },\n      { value: 'option4', label: 'Option 4' },\n      { value: 'option5', label: 'Option 5' },\n    ]}\n    placeholder=\"Select an option...\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <Select",
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": "\n    options={[\n      { value: 'option1', label: 'Option 1' },\n      { value: 'option2', label: 'Option 2' },\n      { value: 'option3', label: 'Option 3' },\n      { value: 'option4', label: 'Option 4' },\n      { value: 'option5', label: 'Option 5' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Select an option...\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "placeholder"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "primitives-select--with-label": {
+          "id": "primitives-select--with-label",
+          "name": "With Label",
+          "snippet": "const WithLabel = () => (\n  <Select\n    label=\"Choose an option\"\n    options={[\n      { value: 'option1', label: 'Option 1' },\n      { value: 'option2', label: 'Option 2' },\n      { value: 'option3', label: 'Option 3' },\n      { value: 'option4', label: 'Option 4' },\n      { value: 'option5', label: 'Option 5' },\n    ]}\n    placeholder=\"Select...\"\n  />\n);",
+          "template": [
+            "const WithLabel = () => (\n  <Select",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Choose an option\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": "\n    options={[\n      { value: 'option1', label: 'Option 1' },\n      { value: 'option2', label: 'Option 2' },\n      { value: 'option3', label: 'Option 3' },\n      { value: 'option4', label: 'Option 4' },\n      { value: 'option5', label: 'Option 5' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Select...\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "options",
+                "placeholder"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "primitives-select--with-value": {
+          "id": "primitives-select--with-value",
+          "name": "With Value",
+          "snippet": "const WithValue = () => (\n  <Select\n    options={[\n      { value: 'option1', label: 'Option 1' },\n      { value: 'option2', label: 'Option 2' },\n      { value: 'option3', label: 'Option 3' },\n      { value: 'option4', label: 'Option 4' },\n      { value: 'option5', label: 'Option 5' },\n    ]}\n    value=\"option2\"\n    placeholder=\"Select...\"\n  />\n);",
+          "template": [
+            "const WithValue = () => (\n  <Select",
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": "\n    options={[\n      { value: 'option1', label: 'Option 1' },\n      { value: 'option2', label: 'Option 2' },\n      { value: 'option3', label: 'Option 3' },\n      { value: 'option4', label: 'Option 4' },\n      { value: 'option5', label: 'Option 5' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value=\"option2\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Select...\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "value",
+                "placeholder"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "primitives-select--with-error": {
+          "id": "primitives-select--with-error",
+          "name": "With Error",
+          "snippet": "const WithError = () => (\n  <Select\n    label=\"Category\"\n    options={[\n      { value: 'option1', label: 'Option 1' },\n      { value: 'option2', label: 'Option 2' },\n      { value: 'option3', label: 'Option 3' },\n      { value: 'option4', label: 'Option 4' },\n      { value: 'option5', label: 'Option 5' },\n    ]}\n    placeholder=\"Select category\"\n    error=\"Please select a valid category\"\n    value=\"\"\n  />\n);",
+          "template": [
+            "const WithError = () => (\n  <Select",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Category\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": "\n    options={[\n      { value: 'option1', label: 'Option 1' },\n      { value: 'option2', label: 'Option 2' },\n      { value: 'option3', label: 'Option 3' },\n      { value: 'option4', label: 'Option 4' },\n      { value: 'option5', label: 'Option 5' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Select category\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "error",
+              "text": "\n    error=\"Please select a valid category\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "options",
+                "placeholder",
+                "error",
+                "value"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "primitives-select--with-hint": {
+          "id": "primitives-select--with-hint",
+          "name": "With Hint",
+          "snippet": "const WithHint = () => (\n  <Select\n    label=\"Priority\"\n    options={[\n      { value: 'low', label: 'Low Priority' },\n      { value: 'medium', label: 'Medium Priority' },\n      { value: 'high', label: 'High Priority' },\n      { value: 'urgent', label: 'Urgent' },\n    ]}\n    placeholder=\"Select priority\"\n    hint=\"High priority items are processed first\"\n  />\n);",
+          "template": [
+            "const WithHint = () => (\n  <Select",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Priority\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": "\n    options={[\n      { value: 'low', label: 'Low Priority' },\n      { value: 'medium', label: 'Medium Priority' },\n      { value: 'high', label: 'High Priority' },\n      { value: 'urgent', label: 'Urgent' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Select priority\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hint",
+              "text": "\n    hint=\"High priority items are processed first\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "options",
+                "placeholder",
+                "hint"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "primitives-select--disabled": {
+          "id": "primitives-select--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <Select\n    options={[\n      { value: 'option1', label: 'Option 1' },\n      { value: 'option2', label: 'Option 2' },\n      { value: 'option3', label: 'Option 3' },\n      { value: 'option4', label: 'Option 4' },\n      { value: 'option5', label: 'Option 5' },\n    ]}\n    placeholder=\"Disabled select\"\n    disabled\n  />\n);",
+          "template": [
+            "const Disabled = () => (\n  <Select",
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": "\n    options={[\n      { value: 'option1', label: 'Option 1' },\n      { value: 'option2', label: 'Option 2' },\n      { value: 'option3', label: 'Option 3' },\n      { value: 'option4', label: 'Option 4' },\n      { value: 'option5', label: 'Option 5' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Disabled select\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "placeholder",
+                "disabled"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "primitives-select--required": {
+          "id": "primitives-select--required",
+          "name": "Required",
+          "snippet": "const Required = () => (\n  <Select\n    label=\"Required Field\"\n    options={[\n      { value: 'option1', label: 'Option 1' },\n      { value: 'option2', label: 'Option 2' },\n      { value: 'option3', label: 'Option 3' },\n      { value: 'option4', label: 'Option 4' },\n      { value: 'option5', label: 'Option 5' },\n    ]}\n    placeholder=\"This field is required\"\n    required\n  />\n);",
+          "template": [
+            "const Required = () => (\n  <Select",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Required Field\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": "\n    options={[\n      { value: 'option1', label: 'Option 1' },\n      { value: 'option2', label: 'Option 2' },\n      { value: 'option3', label: 'Option 3' },\n      { value: 'option4', label: 'Option 4' },\n      { value: 'option5', label: 'Option 5' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"This field is required\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "required",
+              "text": "\n    required",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "options",
+                "placeholder",
+                "required"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "primitives-select--multiple": {
+          "id": "primitives-select--multiple",
+          "name": "Multiple",
+          "snippet": "const Multiple = () => (\n  <Select\n    label=\"Select multiple\"\n    options={[\n      { value: 'option1', label: 'Option 1' },\n      { value: 'option2', label: 'Option 2' },\n      { value: 'option3', label: 'Option 3' },\n      { value: 'option4', label: 'Option 4' },\n      { value: 'option5', label: 'Option 5' },\n    ]}\n    placeholder=\"Choose options...\"\n    multiple\n  />\n);",
+          "template": [
+            "const Multiple = () => (\n  <Select",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Select multiple\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": "\n    options={[\n      { value: 'option1', label: 'Option 1' },\n      { value: 'option2', label: 'Option 2' },\n      { value: 'option3', label: 'Option 3' },\n      { value: 'option4', label: 'Option 4' },\n      { value: 'option5', label: 'Option 5' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Choose options...\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "multiple",
+              "text": "\n    multiple",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "options",
+                "placeholder",
+                "multiple"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "primitives-select--searchable": {
+          "id": "primitives-select--searchable",
+          "name": "Searchable",
+          "snippet": "const Searchable = () => (\n  <Select\n    label=\"Searchable select\"\n    options={Array.from({ length: 20 }, (_, i) => ({\n      value: `option${i + 1}`,\n      label: `Option ${i + 1}`,\n    }))}\n    placeholder=\"Type to search...\"\n    searchable\n  />\n);",
+          "template": [
+            "const Searchable = () => (\n  <Select",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Searchable select\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": "\n    options={Array.from({ length: 20 }, (_, i) => ({\n      value: `option${i + 1}`,\n      label: `Option ${i + 1}`,\n    }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Type to search...\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "searchable",
+              "text": "\n    searchable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "options",
+                "placeholder",
+                "searchable"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "primitives-select--clearable": {
+          "id": "primitives-select--clearable",
+          "name": "Clearable",
+          "snippet": "const Clearable = () => (\n  <Select\n    label=\"With clear button\"\n    options={[\n      { value: 'option1', label: 'Option 1' },\n      { value: 'option2', label: 'Option 2' },\n      { value: 'option3', label: 'Option 3' },\n      { value: 'option4', label: 'Option 4' },\n      { value: 'option5', label: 'Option 5' },\n    ]}\n    placeholder=\"Select and clear\"\n    value=\"option1\"\n    clearable\n  />\n);",
+          "template": [
+            "const Clearable = () => (\n  <Select",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"With clear button\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": "\n    options={[\n      { value: 'option1', label: 'Option 1' },\n      { value: 'option2', label: 'Option 2' },\n      { value: 'option3', label: 'Option 3' },\n      { value: 'option4', label: 'Option 4' },\n      { value: 'option5', label: 'Option 5' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Select and clear\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value=\"option1\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "clearable",
+              "text": "\n    clearable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "options",
+                "placeholder",
+                "value",
+                "clearable"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "primitives-select--grouped": {
+          "id": "primitives-select--grouped",
+          "name": "Grouped",
+          "snippet": "const Grouped = () => (\n  <Select\n    label=\"Grouped options\"\n    options={[\n      { label: 'Fruits', options: [\n        { value: 'apple', label: 'Apple' },\n        { value: 'banana', label: 'Banana' },\n        { value: 'orange', label: 'Orange' },\n      ]},\n      { label: 'Vegetables', options: [\n        { value: 'carrot', label: 'Carrot' },\n        { value: 'broccoli', label: 'Broccoli' },\n        { value: 'spinach', label: 'Spinach' },\n      ]},\n      { label: 'Grains', options: [\n        { value: 'rice', label: 'Rice' },\n        { value: 'wheat', label: 'Wheat' },\n      ]},\n    ]}\n    placeholder=\"Select from groups\"\n  />\n);",
+          "template": [
+            "const Grouped = () => (\n  <Select",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Grouped options\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": "\n    options={[\n      { label: 'Fruits', options: [\n        { value: 'apple', label: 'Apple' },\n        { value: 'banana', label: 'Banana' },\n        { value: 'orange', label: 'Orange' },\n      ]},\n      { label: 'Vegetables', options: [\n        { value: 'carrot', label: 'Carrot' },\n        { value: 'broccoli', label: 'Broccoli' },\n        { value: 'spinach', label: 'Spinach' },\n      ]},\n      { label: 'Grains', options: [\n        { value: 'rice', label: 'Rice' },\n        { value: 'wheat', label: 'Wheat' },\n      ]},\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Select from groups\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "options",
+                "placeholder"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "primitives-select--small": {
+          "id": "primitives-select--small",
+          "name": "Small",
+          "snippet": "const Small = () => (\n  <Select\n    size=\"sm\"\n    options={[\n      { value: 'option1', label: 'Option 1' },\n      { value: 'option2', label: 'Option 2' },\n      { value: 'option3', label: 'Option 3' },\n      { value: 'option4', label: 'Option 4' },\n      { value: 'option5', label: 'Option 5' },\n    ]}\n    placeholder=\"Small select\"\n  />\n);",
+          "template": [
+            "const Small = () => (\n  <Select",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"sm\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": "\n    options={[\n      { value: 'option1', label: 'Option 1' },\n      { value: 'option2', label: 'Option 2' },\n      { value: 'option3', label: 'Option 3' },\n      { value: 'option4', label: 'Option 4' },\n      { value: 'option5', label: 'Option 5' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Small select\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "options",
+                "placeholder"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "primitives-select--large": {
+          "id": "primitives-select--large",
+          "name": "Large",
+          "snippet": "const Large = () => (\n  <Select\n    size=\"lg\"\n    options={[\n      { value: 'option1', label: 'Option 1' },\n      { value: 'option2', label: 'Option 2' },\n      { value: 'option3', label: 'Option 3' },\n      { value: 'option4', label: 'Option 4' },\n      { value: 'option5', label: 'Option 5' },\n    ]}\n    placeholder=\"Large select\"\n  />\n);",
+          "template": [
+            "const Large = () => (\n  <Select",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": "\n    options={[\n      { value: 'option1', label: 'Option 1' },\n      { value: 'option2', label: 'Option 2' },\n      { value: 'option3', label: 'Option 3' },\n      { value: 'option4', label: 'Option 4' },\n      { value: 'option5', label: 'Option 5' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Large select\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "options",
+                "placeholder"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "primitives-select--all-sizes": {
+          "id": "primitives-select--all-sizes",
+          "name": "All Sizes",
+          "snippet": "const AllSizes = () => (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '300px' }}>\n    <Select size=\"sm\" options={defaultOptions} placeholder=\"Small\" />\n    <Select size=\"md\" options={defaultOptions} placeholder=\"Medium\" />\n    <Select size=\"lg\" options={defaultOptions} placeholder=\"Large\" />\n  </div>\n);",
+          "template": [
+            "const AllSizes = () => (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '300px' }}>\n    <Select size=\"sm\" options={defaultOptions} placeholder=\"Small\" />\n    <Select size=\"md\" options={defaultOptions} placeholder=\"Medium\" />\n    <Select size=\"lg\" options={defaultOptions} placeholder=\"Large\" />\n  </div>\n);"
+          ]
+        },
+        "primitives-select--with-groups-and-search": {
+          "id": "primitives-select--with-groups-and-search",
+          "name": "With Groups And Search",
+          "snippet": "const WithGroupsAndSearch = () => (\n  <Select\n    label=\"Country\"\n    options={[\n      { label: 'North America', options: [\n        { value: 'us', label: 'United States' },\n        { value: 'ca', label: 'Canada' },\n        { value: 'mx', label: 'Mexico' },\n      ]},\n      { label: 'Europe', options: [\n        { value: 'de', label: 'Germany' },\n        { value: 'fr', label: 'France' },\n        { value: 'it', label: 'Italy' },\n        { value: 'es', label: 'Spain' },\n      ]},\n      { label: 'Asia', options: [\n        { value: 'jp', label: 'Japan' },\n        { value: 'cn', label: 'China' },\n        { value: 'in', label: 'India' },\n      ]},\n    ]}\n    placeholder=\"Select country...\"\n    searchable\n  />\n);",
+          "template": [
+            "const WithGroupsAndSearch = () => (\n  <Select",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Country\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": "\n    options={[\n      { label: 'North America', options: [\n        { value: 'us', label: 'United States' },\n        { value: 'ca', label: 'Canada' },\n        { value: 'mx', label: 'Mexico' },\n      ]},\n      { label: 'Europe', options: [\n        { value: 'de', label: 'Germany' },\n        { value: 'fr', label: 'France' },\n        { value: 'it', label: 'Italy' },\n        { value: 'es', label: 'Spain' },\n      ]},\n      { label: 'Asia', options: [\n        { value: 'jp', label: 'Japan' },\n        { value: 'cn', label: 'China' },\n        { value: 'in', label: 'India' },\n      ]},\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Select country...\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "searchable",
+              "text": "\n    searchable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "options",
+                "placeholder",
+                "searchable"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "primitives-select--form-example": {
+          "id": "primitives-select--form-example",
+          "name": "Form Example",
+          "snippet": "const FormExample = () => (\n  <form style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '320px' }}>\n    <Select\n      label=\"Department\"\n      placeholder=\"Select department\"\n      required\n      options={[\n        { value: 'eng', label: 'Engineering' },\n        { value: 'design', label: 'Design' },\n        { value: 'product', label: 'Product' },\n        { value: 'marketing', label: 'Marketing' },\n      ]}\n    />\n    <Select\n      label=\"Role\"\n      placeholder=\"Select role\"\n      required\n      options={[\n        { value: 'junior', label: 'Junior' },\n        { value: 'mid', label: 'Mid-level' },\n        { value: 'senior', label: 'Senior' },\n        { value: 'lead', label: 'Lead' },\n      ]}\n    />\n    <Select\n      label=\"Skills (multiple)\"\n      placeholder=\"Select skills\"\n      multiple\n      searchable\n      options={[\n        { value: 'react', label: 'React' },\n        { value: 'typescript', label: 'TypeScript' },\n        { value: 'node', label: 'Node.js' },\n        { value: 'python', label: 'Python' },\n        { value: 'go', label: 'Go' },\n        { value: 'rust', label: 'Rust' },\n      ]}\n    />\n    <button type=\"submit\" style={{ padding: '10px', background: '#0066cc', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>\n      Submit Application\n    </button>\n  </form>\n);",
+          "template": [
+            "const FormExample = () => (\n  <form style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '320px' }}>\n    <Select\n      label=\"Department\"\n      placeholder=\"Select department\"\n      required\n      options={[\n        { value: 'eng', label: 'Engineering' },\n        { value: 'design', label: 'Design' },\n        { value: 'product', label: 'Product' },\n        { value: 'marketing', label: 'Marketing' },\n      ]}\n    />\n    <Select\n      label=\"Role\"\n      placeholder=\"Select role\"\n      required\n      options={[\n        { value: 'junior', label: 'Junior' },\n        { value: 'mid', label: 'Mid-level' },\n        { value: 'senior', label: 'Senior' },\n        { value: 'lead', label: 'Lead' },\n      ]}\n    />\n    <Select\n      label=\"Skills (multiple)\"\n      placeholder=\"Select skills\"\n      multiple\n      searchable\n      options={[\n        { value: 'react', label: 'React' },\n        { value: 'typescript', label: 'TypeScript' },\n        { value: 'node', label: 'Node.js' },\n        { value: 'python', label: 'Python' },\n        { value: 'go', label: 'Go' },\n        { value: 'rust', label: 'Rust' },\n      ]}\n    />\n    <button type=\"submit\" style={{ padding: '10px', background: '#0066cc', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>\n      Submit Application\n    </button>\n  </form>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

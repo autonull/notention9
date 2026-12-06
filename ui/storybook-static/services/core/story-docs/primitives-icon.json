@@ -1,0 +1,85 @@
+{
+  "components": {
+    "primitives-icon": {
+      "id": "primitives-icon",
+      "name": "Icons.HomeIcon",
+      "path": "./src/components/ui/Icon.stories.tsx",
+      "import": "import * as Icons from './icons';",
+      "stories": {
+        "primitives-icon--default": {
+          "id": "primitives-icon--default",
+          "name": "Default",
+          "snippet": "const Default = () => <IconWrapper name=\"HomeIcon\" size=\"md\" />;",
+          "template": [
+            "const Default = () => <IconWrapper name=\"HomeIcon\" size=\"md\" />;"
+          ]
+        },
+        "primitives-icon--all-icons": {
+          "id": "primitives-icon--all-icons",
+          "name": "All Icons",
+          "snippet": "const AllIcons = () => (\n  <div style={{ \n    display: 'grid', \n    gridTemplateColumns: 'repeat(auto-fill, minmax(80px, 1fr))', \n    gap: '16px',\n    maxWidth: '800px'\n  }}>\n    {iconNames.map(name => (\n      <div key={name} style={{ \n        display: 'flex', \n        flexDirection: 'column', \n        alignItems: 'center', \n        gap: '8px',\n        padding: '12px',\n        border: '1px solid #eee',\n        borderRadius: '8px'\n      }}>\n        <IconWrapper name={name} size=\"lg\" />\n        <span style={{ fontSize: '11px', textAlign: 'center', wordBreak: 'break-word' }}>{name.replace('Icon', '')}</span>\n      </div>\n    ))}\n  </div>\n);",
+          "template": [
+            "const AllIcons = () => (\n  <div style={{ \n    display: 'grid', \n    gridTemplateColumns: 'repeat(auto-fill, minmax(80px, 1fr))', \n    gap: '16px',\n    maxWidth: '800px'\n  }}>\n    {iconNames.map(name => (\n      <div key={name} style={{ \n        display: 'flex', \n        flexDirection: 'column', \n        alignItems: 'center', \n        gap: '8px',\n        padding: '12px',\n        border: '1px solid #eee',\n        borderRadius: '8px'\n      }}>\n        <IconWrapper name={name} size=\"lg\" />\n        <span style={{ fontSize: '11px', textAlign: 'center', wordBreak: 'break-word' }}>{name.replace('Icon', '')}</span>\n      </div>\n    ))}\n  </div>\n);"
+          ]
+        },
+        "primitives-icon--common-icons": {
+          "id": "primitives-icon--common-icons",
+          "name": "Common Icons",
+          "snippet": "const CommonIcons = () => (\n  <div style={{ display: 'flex', gap: '24px', flexWrap: 'wrap', alignItems: 'center' }}>\n    <IconWrapper name=\"HomeIcon\" size=\"xl\" />\n    <IconWrapper name=\"UserIcon\" size=\"xl\" />\n    <IconWrapper name=\"SettingsIcon\" size=\"xl\" />\n    <IconWrapper name=\"SearchIcon\" size=\"xl\" />\n    <IconWrapper name=\"MenuIcon\" size=\"xl\" />\n    <IconWrapper name=\"CloseIcon\" size=\"xl\" />\n    <IconWrapper name=\"PlusIcon\" size=\"xl\" />\n    <IconWrapper name=\"MinusIcon\" size=\"xl\" />\n    <IconWrapper name=\"CheckIcon\" size=\"xl\" />\n    <IconWrapper name=\"XIcon\" size=\"xl\" />\n    <IconWrapper name=\"ArrowLeftIcon\" size=\"xl\" />\n    <IconWrapper name=\"ArrowRightIcon\" size=\"xl\" />\n    <IconWrapper name=\"ArrowUpIcon\" size=\"xl\" />\n    <IconWrapper name=\"ArrowDownIcon\" size=\"xl\" />\n  </div>\n);",
+          "template": [
+            "const CommonIcons = () => (\n  <div style={{ display: 'flex', gap: '24px', flexWrap: 'wrap', alignItems: 'center' }}>\n    <IconWrapper name=\"HomeIcon\" size=\"xl\" />\n    <IconWrapper name=\"UserIcon\" size=\"xl\" />\n    <IconWrapper name=\"SettingsIcon\" size=\"xl\" />\n    <IconWrapper name=\"SearchIcon\" size=\"xl\" />\n    <IconWrapper name=\"MenuIcon\" size=\"xl\" />\n    <IconWrapper name=\"CloseIcon\" size=\"xl\" />\n    <IconWrapper name=\"PlusIcon\" size=\"xl\" />\n    <IconWrapper name=\"MinusIcon\" size=\"xl\" />\n    <IconWrapper name=\"CheckIcon\" size=\"xl\" />\n    <IconWrapper name=\"XIcon\" size=\"xl\" />\n    <IconWrapper name=\"ArrowLeftIcon\" size=\"xl\" />\n    <IconWrapper name=\"ArrowRightIcon\" size=\"xl\" />\n    <IconWrapper name=\"ArrowUpIcon\" size=\"xl\" />\n    <IconWrapper name=\"ArrowDownIcon\" size=\"xl\" />\n  </div>\n);"
+          ]
+        },
+        "primitives-icon--all-sizes": {
+          "id": "primitives-icon--all-sizes",
+          "name": "All Sizes",
+          "snippet": "const AllSizes = () => (\n  <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>\n    <IconWrapper name=\"HomeIcon\" size=\"xs\" />\n    <IconWrapper name=\"HomeIcon\" size=\"sm\" />\n    <IconWrapper name=\"HomeIcon\" size=\"md\" />\n    <IconWrapper name=\"HomeIcon\" size=\"lg\" />\n    <IconWrapper name=\"HomeIcon\" size=\"xl\" />\n  </div>\n);",
+          "template": [
+            "const AllSizes = () => (\n  <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>\n    <IconWrapper name=\"HomeIcon\" size=\"xs\" />\n    <IconWrapper name=\"HomeIcon\" size=\"sm\" />\n    <IconWrapper name=\"HomeIcon\" size=\"md\" />\n    <IconWrapper name=\"HomeIcon\" size=\"lg\" />\n    <IconWrapper name=\"HomeIcon\" size=\"xl\" />\n  </div>\n);"
+          ]
+        },
+        "primitives-icon--with-colors": {
+          "id": "primitives-icon--with-colors",
+          "name": "With Colors",
+          "snippet": "const WithColors = () => (\n  <div style={{ display: 'flex', gap: '24px', alignItems: 'center', flexWrap: 'wrap' }}>\n    <IconWrapper name=\"HomeIcon\" size=\"xl\" color=\"#0066cc\" />\n    <IconWrapper name=\"UserIcon\" size=\"xl\" color=\"#28a745\" />\n    <IconWrapper name=\"SettingsIcon\" size=\"xl\" color=\"#dc3545\" />\n    <IconWrapper name=\"WarningIcon\" size=\"xl\" color=\"#ffc107\" />\n    <IconWrapper name=\"InfoIcon\" size=\"xl\" color=\"#17a2b8\" />\n    <IconWrapper name=\"CheckIcon\" size=\"xl\" color=\"#28a745\" />\n  </div>\n);",
+          "template": [
+            "const WithColors = () => (\n  <div style={{ display: 'flex', gap: '24px', alignItems: 'center', flexWrap: 'wrap' }}>\n    <IconWrapper name=\"HomeIcon\" size=\"xl\" color=\"#0066cc\" />\n    <IconWrapper name=\"UserIcon\" size=\"xl\" color=\"#28a745\" />\n    <IconWrapper name=\"SettingsIcon\" size=\"xl\" color=\"#dc3545\" />\n    <IconWrapper name=\"WarningIcon\" size=\"xl\" color=\"#ffc107\" />\n    <IconWrapper name=\"InfoIcon\" size=\"xl\" color=\"#17a2b8\" />\n    <IconWrapper name=\"CheckIcon\" size=\"xl\" color=\"#28a745\" />\n  </div>\n);"
+          ]
+        },
+        "primitives-icon--interactive-icons": {
+          "id": "primitives-icon--interactive-icons",
+          "name": "Interactive Icons",
+          "snippet": "const InteractiveIcons = () => (\n  <div style={{ display: 'flex', gap: '16px', alignItems: 'center', flexWrap: 'wrap' }}>\n    {['HomeIcon', 'UserIcon', 'SettingsIcon', 'SearchIcon', 'BellIcon', 'MailIcon', 'HeartIcon', 'StarIcon'].map(name => (\n      <button\n        key={name}\n        style={{\n          padding: '12px',\n          border: '1px solid #ddd',\n          borderRadius: '8px',\n          background: 'white',\n          cursor: 'pointer',\n          transition: 'all 0.2s',\n          display: 'flex',\n          alignItems: 'center',\n          justifyContent: 'center',\n        }}\n        onMouseEnter={(e) => e.currentTarget.style.background = '#f5f5f5'}\n        onMouseLeave={(e) => e.currentTarget.style.background = 'white'}\n      >\n        <IconWrapper name={name} size=\"lg\" />\n      </button>\n    ))}\n  </div>\n);",
+          "template": [
+            "const InteractiveIcons = () => (\n  <div style={{ display: 'flex', gap: '16px', alignItems: 'center', flexWrap: 'wrap' }}>\n    {['HomeIcon', 'UserIcon', 'SettingsIcon', 'SearchIcon', 'BellIcon', 'MailIcon', 'HeartIcon', 'StarIcon'].map(name => (\n      <button\n        key={name}\n        style={{\n          padding: '12px',\n          border: '1px solid #ddd',\n          borderRadius: '8px',\n          background: 'white',\n          cursor: 'pointer',\n          transition: 'all 0.2s',\n          display: 'flex',\n          alignItems: 'center',\n          justifyContent: 'center',\n        }}\n        onMouseEnter={(e) => e.currentTarget.style.background = '#f5f5f5'}\n        onMouseLeave={(e) => e.currentTarget.style.background = 'white'}\n      >\n        <IconWrapper name={name} size=\"lg\" />\n      </button>\n    ))}\n  </div>\n);"
+          ]
+        },
+        "primitives-icon--navigation-icons": {
+          "id": "primitives-icon--navigation-icons",
+          "name": "Navigation Icons",
+          "snippet": "const NavigationIcons = () => (\n  <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>\n    {[\n      { name: 'HomeIcon', label: 'Home' },\n      { name: 'CompassIcon', label: 'Explore' },\n      { name: 'MessageSquareIcon', label: 'Messages' },\n      { name: 'BellIcon', label: 'Notifications' },\n      { name: 'BookmarkIcon', label: 'Saved' },\n      { name: 'UserIcon', label: 'Profile' },\n      { name: 'SettingsIcon', label: 'Settings' },\n      { name: 'LogOutIcon', label: 'Logout' },\n    ].map(item => (\n      <div key={item.name} style={{ \n        display: 'flex', \n        flexDirection: 'column', \n        alignItems: 'center', \n        gap: '4px',\n        padding: '12px',\n        border: '1px solid #eee',\n        borderRadius: '8px',\n        minWidth: '80px'\n      }}>\n        <IconWrapper name={item.name} size=\"lg\" />\n        <span style={{ fontSize: '12px', textAlign: 'center' }}>{item.label}</span>\n      </div>\n    ))}\n  </div>\n);",
+          "template": [
+            "const NavigationIcons = () => (\n  <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>\n    {[\n      { name: 'HomeIcon', label: 'Home' },\n      { name: 'CompassIcon', label: 'Explore' },\n      { name: 'MessageSquareIcon', label: 'Messages' },\n      { name: 'BellIcon', label: 'Notifications' },\n      { name: 'BookmarkIcon', label: 'Saved' },\n      { name: 'UserIcon', label: 'Profile' },\n      { name: 'SettingsIcon', label: 'Settings' },\n      { name: 'LogOutIcon', label: 'Logout' },\n    ].map(item => (\n      <div key={item.name} style={{ \n        display: 'flex', \n        flexDirection: 'column', \n        alignItems: 'center', \n        gap: '4px',\n        padding: '12px',\n        border: '1px solid #eee',\n        borderRadius: '8px',\n        minWidth: '80px'\n      }}>\n        <IconWrapper name={item.name} size=\"lg\" />\n        <span style={{ fontSize: '12px', textAlign: 'center' }}>{item.label}</span>\n      </div>\n    ))}\n  </div>\n);"
+          ]
+        },
+        "primitives-icon--editor-icons": {
+          "id": "primitives-icon--editor-icons",
+          "name": "Editor Icons",
+          "snippet": "const EditorIcons = () => (\n  <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>\n    {[\n      'BoldIcon', 'ItalicIcon', 'UnderlineIcon', 'StrikethroughIcon',\n      'CodeIcon', 'CodeBlockIcon', 'QuoteIcon', 'Heading1Icon', 'Heading2Icon', 'Heading3Icon',\n      'ListOrderedIcon', 'ListUnorderedIcon', 'ListTodoIcon',\n      'LinkIcon', 'ImageIcon', 'TableIcon', 'DividerIcon',\n      'UndoIcon', 'RedoIcon',\n      'AlignLeftIcon', 'AlignCenterIcon', 'AlignRightIcon', 'AlignJustifyIcon',\n      'IndentIcon', 'OutdentIcon',\n    ].map(name => (\n      <button\n        key={name}\n        style={{\n          padding: '8px',\n          border: '1px solid transparent',\n          borderRadius: '4px',\n          background: 'transparent',\n          cursor: 'pointer',\n          transition: 'all 0.15s',\n        }}\n        onMouseEnter={(e) => { e.currentTarget.style.background = '#f0f0f0'; e.currentTarget.style.borderColor = '#ddd'; }}\n        onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.borderColor = 'transparent'; }}\n      >\n        <IconWrapper name={name} size=\"md\" />\n      </button>\n    ))}\n  </div>\n);",
+          "template": [
+            "const EditorIcons = () => (\n  <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>\n    {[\n      'BoldIcon', 'ItalicIcon', 'UnderlineIcon', 'StrikethroughIcon',\n      'CodeIcon', 'CodeBlockIcon', 'QuoteIcon', 'Heading1Icon', 'Heading2Icon', 'Heading3Icon',\n      'ListOrderedIcon', 'ListUnorderedIcon', 'ListTodoIcon',\n      'LinkIcon', 'ImageIcon', 'TableIcon', 'DividerIcon',\n      'UndoIcon', 'RedoIcon',\n      'AlignLeftIcon', 'AlignCenterIcon', 'AlignRightIcon', 'AlignJustifyIcon',\n      'IndentIcon', 'OutdentIcon',\n    ].map(name => (\n      <button\n        key={name}\n        style={{\n          padding: '8px',\n          border: '1px solid transparent',\n          borderRadius: '4px',\n          background: 'transparent',\n          cursor: 'pointer',\n          transition: 'all 0.15s',\n        }}\n        onMouseEnter={(e) => { e.currentTarget.style.background = '#f0f0f0'; e.currentTarget.style.borderColor = '#ddd'; }}\n        onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.borderColor = 'transparent'; }}\n      >\n        <IconWrapper name={name} size=\"md\" />\n      </button>\n    ))}\n  </div>\n);"
+          ]
+        },
+        "primitives-icon--all-icons-grid": {
+          "id": "primitives-icon--all-icons-grid",
+          "name": "All Icons Grid",
+          "snippet": "const AllIconsGrid = () => (\n  <div style={{ \n    display: 'grid', \n    gridTemplateColumns: 'repeat(auto-fill, minmax(80px, 1fr))', \n    gap: '16px',\n    maxWidth: '800px'\n  }}>\n    {iconNames.map(name => (\n      <div key={name} style={{ \n        display: 'flex', \n        flexDirection: 'column', \n        alignItems: 'center', \n        gap: '8px',\n        padding: '12px',\n        border: '1px solid #eee',\n        borderRadius: '8px'\n      }}>\n        <IconWrapper name={name} size=\"lg\" />\n        <span style={{ fontSize: '11px', textAlign: 'center', wordBreak: 'break-word' }}>{name.replace('Icon', '')}</span>\n      </div>\n    ))}\n  </div>\n);",
+          "template": [
+            "const AllIconsGrid = () => (\n  <div style={{ \n    display: 'grid', \n    gridTemplateColumns: 'repeat(auto-fill, minmax(80px, 1fr))', \n    gap: '16px',\n    maxWidth: '800px'\n  }}>\n    {iconNames.map(name => (\n      <div key={name} style={{ \n        display: 'flex', \n        flexDirection: 'column', \n        alignItems: 'center', \n        gap: '8px',\n        padding: '12px',\n        border: '1px solid #eee',\n        borderRadius: '8px'\n      }}>\n        <IconWrapper name={name} size=\"lg\" />\n        <span style={{ fontSize: '11px', textAlign: 'center', wordBreak: 'break-word' }}>{name.replace('Icon', '')}</span>\n      </div>\n    ))}\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

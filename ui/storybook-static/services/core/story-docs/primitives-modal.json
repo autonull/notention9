@@ -1,0 +1,293 @@
+{
+  "components": {
+    "primitives-modal": {
+      "id": "primitives-modal",
+      "name": "Modal",
+      "path": "./src/components/ui/Modal.stories.tsx",
+      "import": "import { Button } from './Button';\nimport { Modal } from './Modal';",
+      "stories": {
+        "primitives-modal--default": {
+          "id": "primitives-modal--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Modal onClose={() => {}}>\n    <div style={{ padding: '24px' }}>\n      <h3 style={{ margin: '0 0 16px' }}>Modal Title</h3>\n      <p style={{ margin: 0, color: '#666' }}>This is a modal dialog with some content. You can put forms, confirmations, or any other content here.</p>\n    </div>\n  </Modal>\n);",
+          "template": [
+            "const Default = () => (\n  <Modal",
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": " onClose={() => {}}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onClose",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div style={{ padding: '24px' }}>\n      <h3 style={{ margin: '0 0 16px' }}>Modal Title</h3>\n      <p style={{ margin: 0, color: '#666' }}>This is a modal dialog with some content. You can put forms, confirmations, or any other content here.</p>\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </Modal>\n);"
+          ]
+        },
+        "primitives-modal--with-actions": {
+          "id": "primitives-modal--with-actions",
+          "name": "With Actions",
+          "snippet": "const WithActions = () => (\n  <Modal onClose={() => {}}>\n    <div style={{ padding: '24px' }}>\n      <h3 style={{ margin: '0 0 16px' }}>Confirm Action</h3>\n      <p style={{ margin: '0 0 24px', color: '#666' }}>Are you sure you want to proceed? This action cannot be undone.</p>\n      <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end' }}>\n        <button onClick={() => {}} style={{ padding: '10px 20px', background: 'transparent', border: '1px solid #ddd', borderRadius: '6px', cursor: 'pointer' }}>Cancel</button>\n        <button onClick={() => {}} style={{ padding: '10px 20px', background: '#dc3545', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer' }}>Delete</button>\n      </div>\n    </div>\n  </Modal>\n);",
+          "template": [
+            "const WithActions = () => (\n  <Modal",
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": " onClose={() => {}}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onClose",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div style={{ padding: '24px' }}>\n      <h3 style={{ margin: '0 0 16px' }}>Confirm Action</h3>\n      <p style={{ margin: '0 0 24px', color: '#666' }}>Are you sure you want to proceed? This action cannot be undone.</p>\n      <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end' }}>\n        <button onClick={() => {}} style={{ padding: '10px 20px', background: 'transparent', border: '1px solid #ddd', borderRadius: '6px', cursor: 'pointer' }}>Cancel</button>\n        <button onClick={() => {}} style={{ padding: '10px 20px', background: '#dc3545', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer' }}>Delete</button>\n      </div>\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </Modal>\n);"
+          ]
+        },
+        "primitives-modal--small": {
+          "id": "primitives-modal--small",
+          "name": "Small",
+          "snippet": "const Small = () => (\n  <Modal size=\"sm\" onClose={() => {}}>\n    <div style={{ padding: '20px' }}>\n      <h4 style={{ margin: '0 0 12px' }}>Small Modal</h4>\n      <p style={{ margin: 0, color: '#666', fontSize: '14px' }}>This is a small modal for brief confirmations.</p>\n    </div>\n  </Modal>\n);",
+          "template": [
+            "const Small = () => (\n  <Modal",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"sm\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": " onClose={() => {}}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "onClose",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div style={{ padding: '20px' }}>\n      <h4 style={{ margin: '0 0 12px' }}>Small Modal</h4>\n      <p style={{ margin: 0, color: '#666', fontSize: '14px' }}>This is a small modal for brief confirmations.</p>\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </Modal>\n);"
+          ]
+        },
+        "primitives-modal--large": {
+          "id": "primitives-modal--large",
+          "name": "Large",
+          "snippet": "const Large = () => (\n  <Modal size=\"lg\" onClose={() => {}}>\n    <div style={{ padding: '24px' }}>\n      <h3 style={{ margin: '0 0 16px' }}>Large Modal</h3>\n      <p style={{ margin: '0 0 16px', color: '#666' }}>This modal is wider and suitable for forms or detailed content.</p>\n      <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>\n        <input placeholder=\"Name\" style={{ padding: '10px', border: '1px solid #ddd', borderRadius: '6px' }} />\n        <input placeholder=\"Email\" style={{ padding: '10px', border: '1px solid #ddd', borderRadius: '6px' }} />\n        <textarea placeholder=\"Message\" rows={4} style={{ padding: '10px', border: '1px solid #ddd', borderRadius: '6px', resize: 'vertical' }} />\n      </div>\n    </div>\n  </Modal>\n);",
+          "template": [
+            "const Large = () => (\n  <Modal",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"lg\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": " onClose={() => {}}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "onClose",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div style={{ padding: '24px' }}>\n      <h3 style={{ margin: '0 0 16px' }}>Large Modal</h3>\n      <p style={{ margin: '0 0 16px', color: '#666' }}>This modal is wider and suitable for forms or detailed content.</p>\n      <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>\n        <input placeholder=\"Name\" style={{ padding: '10px', border: '1px solid #ddd', borderRadius: '6px' }} />\n        <input placeholder=\"Email\" style={{ padding: '10px', border: '1px solid #ddd', borderRadius: '6px' }} />\n        <textarea placeholder=\"Message\" rows={4} style={{ padding: '10px', border: '1px solid #ddd', borderRadius: '6px', resize: 'vertical' }} />\n      </div>\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </Modal>\n);"
+          ]
+        },
+        "primitives-modal--full-screen": {
+          "id": "primitives-modal--full-screen",
+          "name": "Full Screen",
+          "snippet": "const FullScreen = () => (\n  <Modal size=\"full\" onClose={() => {}}>\n    <div style={{ padding: '24px', height: '100%', display: 'flex', flexDirection: 'column' }}>\n      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', paddingBottom: '16px', borderBottom: '1px solid #eee' }}>\n        <h3 style={{ margin: 0 }}>Full Screen Modal</h3>\n        <button onClick={() => {}} style={{ background: 'none', border: 'none', fontSize: '24px', cursor: 'pointer' }}>×</button>\n      </div>\n      <div style={{ flex: 1, overflow: 'auto' }}>\n        <p style={{ color: '#666', marginBottom: '16px' }}>This modal takes the full viewport. Great for complex workflows.</p>\n        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '16px' }}>\n          {[1,2,3,4,5,6].map(i => (\n            <div key={i} style={{ padding: '20px', background: '#f5f5f5', borderRadius: '8px', textAlign: 'center' }}>\n              Item {i}\n            </div>\n          ))}\n        </div>\n      </div>\n    </div>\n  </Modal>\n);",
+          "template": [
+            "const FullScreen = () => (\n  <Modal",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"full\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": " onClose={() => {}}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "onClose",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div style={{ padding: '24px', height: '100%', display: 'flex', flexDirection: 'column' }}>\n      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', paddingBottom: '16px', borderBottom: '1px solid #eee' }}>\n        <h3 style={{ margin: 0 }}>Full Screen Modal</h3>\n        <button onClick={() => {}} style={{ background: 'none', border: 'none', fontSize: '24px', cursor: 'pointer' }}>×</button>\n      </div>\n      <div style={{ flex: 1, overflow: 'auto' }}>\n        <p style={{ color: '#666', marginBottom: '16px' }}>This modal takes the full viewport. Great for complex workflows.</p>\n        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '16px' }}>\n          {[1,2,3,4,5,6].map(i => (\n            <div key={i} style={{ padding: '20px', background: '#f5f5f5', borderRadius: '8px', textAlign: 'center' }}>\n              Item {i}\n            </div>\n          ))}\n        </div>\n      </div>\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </Modal>\n);"
+          ]
+        },
+        "primitives-modal--no-close-button": {
+          "id": "primitives-modal--no-close-button",
+          "name": "No Close Button",
+          "snippet": "const NoCloseButton = () => (\n  <Modal\n    showCloseButton={false}\n    closeOnOverlayClick={false}\n    closeOnEscape={false}\n    onClose={() => {}}\n  >\n    <div style={{ padding: '24px', textAlign: 'center' }}>\n      <h3 style={{ margin: '0 0 16px' }}>Cannot Close</h3>\n      <p style={{ margin: '0 0 24px', color: '#666' }}>This modal cannot be closed via overlay click, escape key, or close button.</p>\n      <button onClick={() => {}} style={{ padding: '10px 24px', background: '#0066cc', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer' }}>Complete Action to Close</button>\n    </div>\n  </Modal>\n);",
+          "template": [
+            "const NoCloseButton = () => (\n  <Modal",
+            {
+              "kind": "attr",
+              "arg": "showCloseButton",
+              "text": "\n    showCloseButton={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "closeOnOverlayClick",
+              "text": "\n    closeOnOverlayClick={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "closeOnEscape",
+              "text": "\n    closeOnEscape={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": "\n    onClose={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "showCloseButton",
+                "closeOnOverlayClick",
+                "closeOnEscape",
+                "onClose",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div style={{ padding: '24px', textAlign: 'center' }}>\n      <h3 style={{ margin: '0 0 16px' }}>Cannot Close</h3>\n      <p style={{ margin: '0 0 24px', color: '#666' }}>This modal cannot be closed via overlay click, escape key, or close button.</p>\n      <button onClick={() => {}} style={{ padding: '10px 24px', background: '#0066cc', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer' }}>Complete Action to Close</button>\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </Modal>\n);"
+          ]
+        },
+        "primitives-modal--form-modal": {
+          "id": "primitives-modal--form-modal",
+          "name": "Form Modal",
+          "snippet": "const FormModal = () => (\n  <Modal size=\"md\" onClose={() => {}}>\n    <form style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>\n      <h3 style={{ margin: '0 0 8px' }}>Create New Note</h3>\n      <p style={{ margin: '0 0 16px', color: '#666', fontSize: '14px' }}>Fill in the details below to create a new note.</p>\n      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>\n        <label style={{ fontSize: '14px', fontWeight: 500 }}>Title</label>\n        <input placeholder=\"Enter title\" style={{ padding: '10px', border: '1px solid #ddd', borderRadius: '6px' }} />\n      </div>\n      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>\n        <label style={{ fontSize: '14px', fontWeight: 500 }}>Content</label>\n        <textarea placeholder=\"Write your note...\" rows={4} style={{ padding: '10px', border: '1px solid #ddd', borderRadius: '6px', resize: 'vertical' }} />\n      </div>\n      <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end', marginTop: '8px' }}>\n        <button type=\"button\" style={{ padding: '10px 20px', background: 'transparent', border: '1px solid #ddd', borderRadius: '6px', cursor: 'pointer' }}>Cancel</button>\n        <button type=\"submit\" style={{ padding: '10px 20px', background: '#0066cc', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer' }}>Create Note</button>\n      </div>\n    </form>\n  </Modal>\n);",
+          "template": [
+            "const FormModal = () => (\n  <Modal",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": " onClose={() => {}}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "onClose",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <form style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>\n      <h3 style={{ margin: '0 0 8px' }}>Create New Note</h3>\n      <p style={{ margin: '0 0 16px', color: '#666', fontSize: '14px' }}>Fill in the details below to create a new note.</p>\n      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>\n        <label style={{ fontSize: '14px', fontWeight: 500 }}>Title</label>\n        <input placeholder=\"Enter title\" style={{ padding: '10px', border: '1px solid #ddd', borderRadius: '6px' }} />\n      </div>\n      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>\n        <label style={{ fontSize: '14px', fontWeight: 500 }}>Content</label>\n        <textarea placeholder=\"Write your note...\" rows={4} style={{ padding: '10px', border: '1px solid #ddd', borderRadius: '6px', resize: 'vertical' }} />\n      </div>\n      <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end', marginTop: '8px' }}>\n        <button type=\"button\" style={{ padding: '10px 20px', background: 'transparent', border: '1px solid #ddd', borderRadius: '6px', cursor: 'pointer' }}>Cancel</button>\n        <button type=\"submit\" style={{ padding: '10px 20px', background: '#0066cc', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer' }}>Create Note</button>\n      </div>\n    </form>",
+              "space": "\n    "
+            },
+            "\n  </Modal>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

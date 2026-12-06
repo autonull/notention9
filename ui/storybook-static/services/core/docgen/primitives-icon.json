@@ -1,0 +1,109 @@
+{
+  "components": {
+    "primitives-icon": {
+      "id": "primitives-icon",
+      "path": "./src/components/ui/Icon.stories.tsx",
+      "name": "Icons.HomeIcon",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Icons.HomeIcon",
+        "exportName": "HomeIcon",
+        "filePath": "src/components/ui/icons.tsx",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "IconProps",
+              "fileName": "src/components/ui/Icon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/ui/Icon.tsx"
+              }
+            ]
+          },
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"neutral\" | \"accent\" | \"success\" | \"warning\" | \"danger\"",
+              "value": [
+                {
+                  "value": "\"neutral\""
+                },
+                {
+                  "value": "\"accent\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"danger\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "IconProps",
+              "fileName": "src/components/ui/Icon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/ui/Icon.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "tone": {
+          "name": "tone",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"neutral\" | \"accent\" | \"success\" | \"warning\" | \"danger\"",
+            "name": "enum",
+            "value": [
+              "neutral",
+              "accent",
+              "success",
+              "warning",
+              "danger"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"neutral\" | \"accent\" | \"success\" | \"warning\" | \"danger\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

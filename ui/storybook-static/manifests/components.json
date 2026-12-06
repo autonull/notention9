@@ -1,0 +1,120 @@
+{
+  "v": 1,
+  "components": {
+    "primitives-avatar": {
+      "id": "primitives-avatar",
+      "name": "Avatar",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-avatar.json#/components/primitives-avatar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-avatar.json#/components/primitives-avatar"
+      }
+    },
+    "primitives-button": {
+      "id": "primitives-button",
+      "name": "Button",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-button.json#/components/primitives-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-button.json#/components/primitives-button"
+      }
+    },
+    "primitives-card": {
+      "id": "primitives-card",
+      "name": "Card",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-card.json#/components/primitives-card"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-card.json#/components/primitives-card"
+      }
+    },
+    "primitives-icon": {
+      "id": "primitives-icon",
+      "name": "Icons.HomeIcon",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-icon.json#/components/primitives-icon"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-icon.json#/components/primitives-icon"
+      }
+    },
+    "primitives-input": {
+      "id": "primitives-input",
+      "name": "Input",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-input.json#/components/primitives-input"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-input.json#/components/primitives-input"
+      }
+    },
+    "primitives-modal": {
+      "id": "primitives-modal",
+      "name": "Modal",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-modal.json#/components/primitives-modal"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-modal.json#/components/primitives-modal"
+      }
+    },
+    "primitives-select": {
+      "id": "primitives-select",
+      "name": "Select",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-select.json#/components/primitives-select"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-select.json#/components/primitives-select"
+      }
+    },
+    "primitives-toast": {
+      "id": "primitives-toast",
+      "name": "Toast",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-toast.json#/components/primitives-toast"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-toast.json#/components/primitives-toast"
+      }
+    },
+    "example-button": {
+      "id": "example-button",
+      "name": "Button",
+      "description": "Primary UI component for user interaction",
+      "docgen": {
+        "$ref": "../services/core/docgen/example-button.json#/components/example-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/example-button.json#/components/example-button"
+      }
+    },
+    "example-header": {
+      "id": "example-header",
+      "name": "Header",
+      "docgen": {
+        "$ref": "../services/core/docgen/example-header.json#/components/example-header"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/example-header.json#/components/example-header"
+      }
+    },
+    "example-page": {
+      "id": "example-page",
+      "name": "Page",
+      "docgen": {
+        "$ref": "../services/core/docgen/example-page.json#/components/example-page"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/example-page.json#/components/example-page"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "react-component-meta",
+    "durationMs": 0
+  }
+}

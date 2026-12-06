@@ -1,0 +1,612 @@
+{
+  "components": {
+    "primitives-avatar": {
+      "id": "primitives-avatar",
+      "name": "Avatar",
+      "path": "./src/components/ui/Avatar.stories.tsx",
+      "import": "import { Avatar } from './Avatar';",
+      "stories": {
+        "primitives-avatar--default": {
+          "id": "primitives-avatar--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Avatar name=\"John Doe\" size=\"md\" />;",
+          "template": [
+            "const Default = () => <Avatar",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"John Doe\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "primitives-avatar--with-image": {
+          "id": "primitives-avatar--with-image",
+          "name": "With Image",
+          "snippet": "const WithImage = () => (\n  <Avatar\n    src=\"https://api.dicebear.com/7.x/avataaars/svg?seed=John\"\n    alt=\"John Doe\"\n    name=\"John Doe\"\n    size=\"md\"\n  />\n);",
+          "template": [
+            "const WithImage = () => (\n  <Avatar",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n    src=\"https://api.dicebear.com/7.x/avataaars/svg?seed=John\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "alt",
+              "text": "\n    alt=\"John Doe\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": "\n    name=\"John Doe\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "src",
+                "alt",
+                "name",
+                "size"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "primitives-avatar--small": {
+          "id": "primitives-avatar--small",
+          "name": "Small",
+          "snippet": "const Small = () => <Avatar name=\"JD\" size=\"sm\" />;",
+          "template": [
+            "const Small = () => <Avatar",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"JD\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"sm\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "primitives-avatar--large": {
+          "id": "primitives-avatar--large",
+          "name": "Large",
+          "snippet": "const Large = () => <Avatar name=\"Jane Smith\" size=\"lg\" />;",
+          "template": [
+            "const Large = () => <Avatar",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"Jane Smith\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"lg\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "primitives-avatar--extra-large": {
+          "id": "primitives-avatar--extra-large",
+          "name": "Extra Large",
+          "snippet": "const ExtraLarge = () => <Avatar name=\"Alex Johnson\" size=\"xl\" />;",
+          "template": [
+            "const ExtraLarge = () => <Avatar",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"Alex Johnson\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"xl\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "primitives-avatar--extra-small": {
+          "id": "primitives-avatar--extra-small",
+          "name": "Extra Small",
+          "snippet": "const ExtraSmall = () => <Avatar name=\"A\" size=\"xs\" />;",
+          "template": [
+            "const ExtraSmall = () => <Avatar",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"A\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"xs\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "primitives-avatar--all-sizes": {
+          "id": "primitives-avatar--all-sizes",
+          "name": "All Sizes",
+          "snippet": "const AllSizes = () => (\n  <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>\n    <Avatar name=\"XS\" size=\"xs\" />\n    <Avatar name=\"SM\" size=\"sm\" />\n    <Avatar name=\"MD\" size=\"md\" />\n    <Avatar name=\"LG\" size=\"lg\" />\n    <Avatar name=\"XL\" size=\"xl\" />\n  </div>\n);",
+          "template": [
+            "const AllSizes = () => (\n  <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>\n    <Avatar name=\"XS\" size=\"xs\" />\n    <Avatar name=\"SM\" size=\"sm\" />\n    <Avatar name=\"MD\" size=\"md\" />\n    <Avatar name=\"LG\" size=\"lg\" />\n    <Avatar name=\"XL\" size=\"xl\" />\n  </div>\n);"
+          ]
+        },
+        "primitives-avatar--square": {
+          "id": "primitives-avatar--square",
+          "name": "Square",
+          "snippet": "const Square = () => <Avatar name=\"Square\" shape=\"square\" size=\"md\" />;",
+          "template": [
+            "const Square = () => <Avatar",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"Square\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "text": " shape=\"square\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "shape",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "primitives-avatar--rounded": {
+          "id": "primitives-avatar--rounded",
+          "name": "Rounded",
+          "snippet": "const Rounded = () => <Avatar name=\"Rounded\" shape=\"rounded\" size=\"md\" />;",
+          "template": [
+            "const Rounded = () => <Avatar",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"Rounded\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "text": " shape=\"rounded\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "shape",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "primitives-avatar--with-status-online": {
+          "id": "primitives-avatar--with-status-online",
+          "name": "With Status Online",
+          "snippet": "const WithStatusOnline = () => (\n  <Avatar name=\"Online User\" status=\"online\" size=\"md\" />\n);",
+          "template": [
+            "const WithStatusOnline = () => (\n  <Avatar",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"Online User\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": " status=\"online\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "status",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "primitives-avatar--with-status-offline": {
+          "id": "primitives-avatar--with-status-offline",
+          "name": "With Status Offline",
+          "snippet": "const WithStatusOffline = () => (\n  <Avatar name=\"Offline User\" status=\"offline\" size=\"md\" />\n);",
+          "template": [
+            "const WithStatusOffline = () => (\n  <Avatar",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"Offline User\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": " status=\"offline\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "status",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "primitives-avatar--with-status-busy": {
+          "id": "primitives-avatar--with-status-busy",
+          "name": "With Status Busy",
+          "snippet": "const WithStatusBusy = () => (\n  <Avatar name=\"Busy User\" status=\"busy\" size=\"md\" />\n);",
+          "template": [
+            "const WithStatusBusy = () => (\n  <Avatar",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"Busy User\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": " status=\"busy\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "status",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "primitives-avatar--with-status-away": {
+          "id": "primitives-avatar--with-status-away",
+          "name": "With Status Away",
+          "snippet": "const WithStatusAway = () => (\n  <Avatar name=\"Away User\" status=\"away\" size=\"md\" />\n);",
+          "template": [
+            "const WithStatusAway = () => (\n  <Avatar",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"Away User\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": " status=\"away\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "status",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "primitives-avatar--status-positions": {
+          "id": "primitives-avatar--status-positions",
+          "name": "Status Positions",
+          "snippet": "const StatusPositions = () => (\n  <div style={{ display: 'flex', gap: '24px', alignItems: 'center' }}>\n    <Avatar name=\"BR\" status=\"online\" statusPosition=\"bottom-right\" size=\"lg\" />\n    <Avatar name=\"BL\" status=\"online\" statusPosition=\"bottom-left\" size=\"lg\" />\n    <Avatar name=\"TR\" status=\"online\" statusPosition=\"top-right\" size=\"lg\" />\n    <Avatar name=\"TL\" status=\"online\" statusPosition=\"top-left\" size=\"lg\" />\n  </div>\n);",
+          "template": [
+            "const StatusPositions = () => (\n  <div style={{ display: 'flex', gap: '24px', alignItems: 'center' }}>\n    <Avatar name=\"BR\" status=\"online\" statusPosition=\"bottom-right\" size=\"lg\" />\n    <Avatar name=\"BL\" status=\"online\" statusPosition=\"bottom-left\" size=\"lg\" />\n    <Avatar name=\"TR\" status=\"online\" statusPosition=\"top-right\" size=\"lg\" />\n    <Avatar name=\"TL\" status=\"online\" statusPosition=\"top-left\" size=\"lg\" />\n  </div>\n);"
+          ]
+        },
+        "primitives-avatar--with-border": {
+          "id": "primitives-avatar--with-border",
+          "name": "With Border",
+          "snippet": "const WithBorder = () => <Avatar name=\"Bordered\" border size=\"md\" />;",
+          "template": [
+            "const WithBorder = () => <Avatar",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"Bordered\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "border",
+              "text": " border",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "border",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "primitives-avatar--long-name": {
+          "id": "primitives-avatar--long-name",
+          "name": "Long Name",
+          "snippet": "const LongName = () => <Avatar name=\"Alexander Hamilton\" size=\"md\" />;",
+          "template": [
+            "const LongName = () => <Avatar",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"Alexander Hamilton\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "primitives-avatar--single-name": {
+          "id": "primitives-avatar--single-name",
+          "name": "Single Name",
+          "snippet": "const SingleName = () => <Avatar name=\"Cher\" size=\"md\" />;",
+          "template": [
+            "const SingleName = () => <Avatar",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"Cher\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "primitives-avatar--special-characters": {
+          "id": "primitives-avatar--special-characters",
+          "name": "Special Characters",
+          "snippet": "const SpecialCharacters = () => <Avatar name=\"José María\" size=\"md\" />;",
+          "template": [
+            "const SpecialCharacters = () => <Avatar",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"José María\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "primitives-avatar--user-list": {
+          "id": "primitives-avatar--user-list",
+          "name": "User List",
+          "snippet": "const UserList = () => (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', width: '300px' }}>\n    {[\n      { name: 'Alice Cooper', status: 'online' as const },\n      { name: 'Bob Dylan', status: 'offline' as const },\n      { name: 'Carol King', status: 'busy' as const },\n      { name: 'David Bowie', status: 'away' as const },\n      { name: 'Eve Cassidy', status: 'online' as const },\n    ].map((user, i) => (\n      <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '8px', borderRadius: '8px', background: '#f5f5f5' }}>\n        <Avatar name={user.name} status={user.status} size=\"md\" />\n        <div>\n          <div style={{ fontWeight: 500 }}>{user.name}</div>\n          <div style={{ fontSize: '12px', color: '#666', textTransform: 'capitalize' }}>{user.status}</div>\n        </div>\n      </div>\n    ))}\n  </div>\n);",
+          "template": [
+            "const UserList = () => (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', width: '300px' }}>\n    {[\n      { name: 'Alice Cooper', status: 'online' as const },\n      { name: 'Bob Dylan', status: 'offline' as const },\n      { name: 'Carol King', status: 'busy' as const },\n      { name: 'David Bowie', status: 'away' as const },\n      { name: 'Eve Cassidy', status: 'online' as const },\n    ].map((user, i) => (\n      <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '8px', borderRadius: '8px', background: '#f5f5f5' }}>\n        <Avatar name={user.name} status={user.status} size=\"md\" />\n        <div>\n          <div style={{ fontWeight: 500 }}>{user.name}</div>\n          <div style={{ fontSize: '12px', color: '#666', textTransform: 'capitalize' }}>{user.status}</div>\n        </div>\n      </div>\n    ))}\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

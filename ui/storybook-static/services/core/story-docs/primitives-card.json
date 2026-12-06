@@ -1,0 +1,231 @@
+{
+  "components": {
+    "primitives-card": {
+      "id": "primitives-card",
+      "name": "Card",
+      "path": "./src/components/ui/Card.stories.tsx",
+      "import": "import { Card } from './Card';",
+      "stories": {
+        "primitives-card--default": {
+          "id": "primitives-card--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Card>\n    <div>\n      <h3 style={{ margin: '0 0 8px', fontSize: '16px' }}>Card Title</h3>\n      <p style={{ margin: 0, color: '#666' }}>This is a basic card with some content.</p>\n    </div>\n  </Card>\n);",
+          "template": [
+            "const Default = () => (\n  <Card",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div>\n      <h3 style={{ margin: '0 0 8px', fontSize: '16px' }}>Card Title</h3>\n      <p style={{ margin: 0, color: '#666' }}>This is a basic card with some content.</p>\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </Card>\n);"
+          ]
+        },
+        "primitives-card--with-header": {
+          "id": "primitives-card--with-header",
+          "name": "With Header",
+          "snippet": "const WithHeader = () => (\n  <Card>\n    <>\n      <div style={{ padding: '16px', borderBottom: '1px solid #eee', fontWeight: 600 }}>\n        Card Header\n      </div>\n      <div style={{ padding: '16px' }}>\n        <p style={{ margin: 0 }}>Card content goes here.</p>\n      </div>\n    </>\n  </Card>\n);",
+          "template": [
+            "const WithHeader = () => (\n  <Card",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <>\n      <div style={{ padding: '16px', borderBottom: '1px solid #eee', fontWeight: 600 }}>\n        Card Header\n      </div>\n      <div style={{ padding: '16px' }}>\n        <p style={{ margin: 0 }}>Card content goes here.</p>\n      </div>\n    </>",
+              "space": "\n    "
+            },
+            "\n  </Card>\n);"
+          ]
+        },
+        "primitives-card--outlined": {
+          "id": "primitives-card--outlined",
+          "name": "Outlined",
+          "snippet": "const Outlined = () => (\n  <Card variant=\"outlined\">\n    <div style={{ padding: '16px' }}>\n      <h4 style={{ margin: '0 0 8px' }}>Outlined Card</h4>\n      <p style={{ margin: 0 }}>This card has an outlined border.</p>\n    </div>\n  </Card>\n);",
+          "template": [
+            "const Outlined = () => (\n  <Card",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"outlined\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div style={{ padding: '16px' }}>\n      <h4 style={{ margin: '0 0 8px' }}>Outlined Card</h4>\n      <p style={{ margin: 0 }}>This card has an outlined border.</p>\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </Card>\n);"
+          ]
+        },
+        "primitives-card--elevated": {
+          "id": "primitives-card--elevated",
+          "name": "Elevated",
+          "snippet": "const Elevated = () => (\n  <Card variant=\"elevated\">\n    <div style={{ padding: '16px' }}>\n      <h4 style={{ margin: '0 0 8px' }}>Elevated Card</h4>\n      <p style={{ margin: 0 }}>This card has a shadow for elevation.</p>\n    </div>\n  </Card>\n);",
+          "template": [
+            "const Elevated = () => (\n  <Card",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"elevated\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div style={{ padding: '16px' }}>\n      <h4 style={{ margin: '0 0 8px' }}>Elevated Card</h4>\n      <p style={{ margin: 0 }}>This card has a shadow for elevation.</p>\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </Card>\n);"
+          ]
+        },
+        "primitives-card--filled": {
+          "id": "primitives-card--filled",
+          "name": "Filled",
+          "snippet": "const Filled = () => (\n  <Card variant=\"filled\">\n    <div style={{ padding: '16px' }}>\n      <h4 style={{ margin: '0 0 8px', color: '#fff' }}>Filled Card</h4>\n      <p style={{ margin: 0, color: 'rgba(255,255,255,0.9)' }}>This card has a filled background.</p>\n    </div>\n  </Card>\n);",
+          "template": [
+            "const Filled = () => (\n  <Card",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"filled\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div style={{ padding: '16px' }}>\n      <h4 style={{ margin: '0 0 8px', color: '#fff' }}>Filled Card</h4>\n      <p style={{ margin: 0, color: 'rgba(255,255,255,0.9)' }}>This card has a filled background.</p>\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </Card>\n);"
+          ]
+        },
+        "primitives-card--interactive": {
+          "id": "primitives-card--interactive",
+          "name": "Interactive",
+          "snippet": "const Interactive = () => (\n  <Card interactive>\n    <div style={{ padding: '16px' }}>\n      <h4 style={{ margin: '0 0 8px' }}>Interactive Card</h4>\n      <p style={{ margin: 0 }}>Hover or focus to see the effect.</p>\n    </div>\n  </Card>\n);",
+          "template": [
+            "const Interactive = () => (\n  <Card",
+            {
+              "kind": "attr",
+              "arg": "interactive",
+              "text": " interactive",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "interactive",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div style={{ padding: '16px' }}>\n      <h4 style={{ margin: '0 0 8px' }}>Interactive Card</h4>\n      <p style={{ margin: 0 }}>Hover or focus to see the effect.</p>\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </Card>\n);"
+          ]
+        },
+        "primitives-card--card-grid": {
+          "id": "primitives-card--card-grid",
+          "name": "Card Grid",
+          "snippet": "const CardGrid = () => (\n  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px', width: '100%', maxWidth: '800px' }}>\n    <Card variant=\"default\">\n      <div style={{ padding: '16px' }}>\n        <h4 style={{ margin: '0 0 8px' }}>Card 1</h4>\n        <p style={{ margin: 0, fontSize: '14px', color: '#666' }}>Default variant with some content.</p>\n      </div>\n    </Card>\n    <Card variant=\"outlined\">\n      <div style={{ padding: '16px' }}>\n        <h4 style={{ margin: '0 0 8px' }}>Card 2</h4>\n        <p style={{ margin: 0, fontSize: '14px', color: '#666' }}>Outlined variant with border.</p>\n      </div>\n    </Card>\n    <Card variant=\"elevated\">\n      <div style={{ padding: '16px' }}>\n        <h4 style={{ margin: '0 0 8px' }}>Card 3</h4>\n        <p style={{ margin: 0, fontSize: '14px', color: '#666' }}>Elevated with shadow.</p>\n      </div>\n    </Card>\n  </div>\n);",
+          "template": [
+            "const CardGrid = () => (\n  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px', width: '100%', maxWidth: '800px' }}>\n    <Card variant=\"default\">\n      <div style={{ padding: '16px' }}>\n        <h4 style={{ margin: '0 0 8px' }}>Card 1</h4>\n        <p style={{ margin: 0, fontSize: '14px', color: '#666' }}>Default variant with some content.</p>\n      </div>\n    </Card>\n    <Card variant=\"outlined\">\n      <div style={{ padding: '16px' }}>\n        <h4 style={{ margin: '0 0 8px' }}>Card 2</h4>\n        <p style={{ margin: 0, fontSize: '14px', color: '#666' }}>Outlined variant with border.</p>\n      </div>\n    </Card>\n    <Card variant=\"elevated\">\n      <div style={{ padding: '16px' }}>\n        <h4 style={{ margin: '0 0 8px' }}>Card 3</h4>\n        <p style={{ margin: 0, fontSize: '14px', color: '#666' }}>Elevated with shadow.</p>\n      </div>\n    </Card>\n  </div>\n);"
+          ]
+        },
+        "primitives-card--with-footer": {
+          "id": "primitives-card--with-footer",
+          "name": "With Footer",
+          "snippet": "const WithFooter = () => (\n  <Card>\n    <>\n      <div style={{ padding: '16px' }}>\n        <h4 style={{ margin: '0 0 8px' }}>Card with Footer</h4>\n        <p style={{ margin: 0 }}>Content area with actions below.</p>\n      </div>\n      <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end', padding: '12px 16px', borderTop: '1px solid #eee' }}>\n        <button style={{ padding: '8px 16px', background: 'transparent', border: '1px solid #ddd', borderRadius: '4px', cursor: 'pointer' }}>Cancel</button>\n        <button style={{ padding: '8px 16px', background: '#0066cc', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>Confirm</button>\n      </div>\n    </>\n  </Card>\n);",
+          "template": [
+            "const WithFooter = () => (\n  <Card",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <>\n      <div style={{ padding: '16px' }}>\n        <h4 style={{ margin: '0 0 8px' }}>Card with Footer</h4>\n        <p style={{ margin: 0 }}>Content area with actions below.</p>\n      </div>\n      <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end', padding: '12px 16px', borderTop: '1px solid #eee' }}>\n        <button style={{ padding: '8px 16px', background: 'transparent', border: '1px solid #ddd', borderRadius: '4px', cursor: 'pointer' }}>Cancel</button>\n        <button style={{ padding: '8px 16px', background: '#0066cc', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>Confirm</button>\n      </div>\n    </>",
+              "space": "\n    "
+            },
+            "\n  </Card>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

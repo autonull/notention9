@@ -1,0 +1,378 @@
+{
+  "components": {
+    "primitives-avatar": {
+      "id": "primitives-avatar",
+      "path": "./src/components/ui/Avatar.stories.tsx",
+      "name": "Avatar",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Avatar",
+        "exportName": "Avatar",
+        "filePath": "src/components/ui/Avatar.tsx",
+        "props": {
+          "src": {
+            "name": "src",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/components/ui/Avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/components/ui/Avatar.tsx"
+              }
+            ]
+          },
+          "alt": {
+            "name": "alt",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/components/ui/Avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/components/ui/Avatar.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/components/ui/Avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/components/ui/Avatar.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\"",
+              "value": [
+                {
+                  "value": "\"xs\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"xl\""
+                },
+                {
+                  "value": "\"2xl\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/components/ui/Avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/components/ui/Avatar.tsx"
+              }
+            ]
+          },
+          "shape": {
+            "name": "shape",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"circle\" | \"square\"",
+              "value": [
+                {
+                  "value": "\"circle\""
+                },
+                {
+                  "value": "\"square\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'circle'"
+            },
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/components/ui/Avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/components/ui/Avatar.tsx"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"online\" | \"offline\" | \"busy\" | \"away\"",
+              "value": [
+                {
+                  "value": "\"online\""
+                },
+                {
+                  "value": "\"offline\""
+                },
+                {
+                  "value": "\"busy\""
+                },
+                {
+                  "value": "\"away\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/components/ui/Avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/components/ui/Avatar.tsx"
+              }
+            ]
+          },
+          "statusPosition": {
+            "name": "statusPosition",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"bottom-right\" | \"top-right\" | \"bottom-left\" | \"top-left\"",
+              "value": [
+                {
+                  "value": "\"bottom-right\""
+                },
+                {
+                  "value": "\"top-right\""
+                },
+                {
+                  "value": "\"bottom-left\""
+                },
+                {
+                  "value": "\"top-left\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'bottom-right'"
+            },
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/components/ui/Avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/components/ui/Avatar.tsx"
+              }
+            ]
+          },
+          "pubkey": {
+            "name": "pubkey",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nostr public key for profile linking",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/components/ui/Avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/components/ui/Avatar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "src": {
+          "name": "src",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "alt": {
+          "name": "alt",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\"",
+            "name": "enum",
+            "value": [
+              "xs",
+              "sm",
+              "md",
+              "lg",
+              "xl",
+              "2xl"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\""
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "shape": {
+          "name": "shape",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"circle\" | \"square\"",
+            "name": "enum",
+            "value": [
+              "circle",
+              "square"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"circle\" | \"square\""
+            },
+            "defaultValue": {
+              "summary": "'circle'"
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"online\" | \"offline\" | \"busy\" | \"away\"",
+            "name": "enum",
+            "value": [
+              "online",
+              "offline",
+              "busy",
+              "away"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"online\" | \"offline\" | \"busy\" | \"away\""
+            }
+          }
+        },
+        "statusPosition": {
+          "name": "statusPosition",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"bottom-right\" | \"top-right\" | \"bottom-left\" | \"top-left\"",
+            "name": "enum",
+            "value": [
+              "bottom-right",
+              "top-right",
+              "bottom-left",
+              "top-left"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"bottom-right\" | \"top-right\" | \"bottom-left\" | \"top-left\""
+            },
+            "defaultValue": {
+              "summary": "'bottom-right'"
+            }
+          }
+        },
+        "pubkey": {
+          "name": "pubkey",
+          "description": "Nostr public key for profile linking",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

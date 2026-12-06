@@ -1,0 +1,354 @@
+{
+  "components": {
+    "primitives-toast": {
+      "id": "primitives-toast",
+      "path": "./src/components/ui/Toast.stories.tsx",
+      "name": "Toast",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Toast",
+        "exportName": "Toast",
+        "filePath": "src/components/ui/Toast.tsx",
+        "props": {
+          "id": {
+            "name": "id",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/components/ui/Toast.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/components/ui/Toast.tsx"
+              }
+            ]
+          },
+          "message": {
+            "name": "message",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/components/ui/Toast.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/components/ui/Toast.tsx"
+              }
+            ]
+          },
+          "type": {
+            "name": "type",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"info\" | \"success\" | \"warning\" | \"error\"",
+              "value": [
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"error\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'info'"
+            },
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/components/ui/Toast.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/components/ui/Toast.tsx"
+              }
+            ]
+          },
+          "duration": {
+            "name": "duration",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "4000"
+            },
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/components/ui/Toast.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/components/ui/Toast.tsx"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": true,
+            "type": {
+              "name": "(id: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/components/ui/Toast.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/components/ui/Toast.tsx"
+              }
+            ]
+          },
+          "action": {
+            "name": "action",
+            "required": false,
+            "type": {
+              "name": "ToastAction"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/components/ui/Toast.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/components/ui/Toast.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": false,
+            "type": {
+              "name": "ToastAction[]",
+              "element": {
+                "name": "ToastAction"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/components/ui/Toast.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/components/ui/Toast.tsx"
+              }
+            ]
+          },
+          "persistent": {
+            "name": "persistent",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, toast won't auto-dismiss",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/components/ui/Toast.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/components/ui/Toast.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Custom title for the toast",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/components/ui/Toast.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/components/ui/Toast.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "id": {
+          "name": "id",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "message": {
+          "name": "message",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "type": {
+          "name": "type",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"info\" | \"success\" | \"warning\" | \"error\"",
+            "name": "enum",
+            "value": [
+              "info",
+              "success",
+              "warning",
+              "error"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"info\" | \"success\" | \"warning\" | \"error\""
+            },
+            "defaultValue": {
+              "summary": "'info'"
+            }
+          }
+        },
+        "duration": {
+          "name": "duration",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "4000"
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(id: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string) => void"
+            }
+          }
+        },
+        "action": {
+          "name": "action",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ToastAction"
+          },
+          "table": {
+            "type": {
+              "summary": "ToastAction"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "ToastAction[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ToastAction"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ToastAction[]"
+            }
+          }
+        },
+        "persistent": {
+          "name": "persistent",
+          "description": "If true, toast won't auto-dismiss",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Custom title for the toast",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

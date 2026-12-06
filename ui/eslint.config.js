@@ -1,3 +1,5 @@
+// For more info, see https://github.com/storybookjs/eslint-plugin-storybook#configuration-flat-config-format
+import storybook from 'eslint-plugin-storybook';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 import pluginReact from 'eslint-plugin-react';
@@ -7,7 +9,7 @@ import eslintConfigPrettier from 'eslint-config-prettier';
 
 export default tseslint.config(
     {
-        ignores: ['dist', 'node_modules', 'eslint.config.js', 'check_nip04.cjs', 'postcss.config.js', 'run-tests.mjs', 'dev-dist', 'eslint-rules', 'test/**', 'src/tests/**', 'src/test/**', 'eval/**', 'public/polyfills/**', 'vite.config.ts', 'verify_build.ts', 'startup-measure.ts', 'startup.bench.ts', 'startup-measure-full.mjs', 'startup-measure.mjs', 'test-agent-connection.js', 'test-bench.bench.ts', 'test-dual-mode.js', 'test-pwa-features.js', 'vitest.config.ts', '*.bench.ts', '*.config.js', '*.mjs', 'src/tests/vitest-env.d.ts', 'src/tests/**/*', 'src/test/**/*', 'src/test/**', 'src/hooks/utils/useNostrEvents.ts'],
+        ignores: ['dist', 'node_modules', 'eslint.config.js', 'check_nip04.cjs', 'postcss.config.js', 'run-tests.mjs', 'dev-dist', 'eslint-rules', 'test/**', 'src/tests/**', 'src/test/**', 'eval/**', 'public/polyfills/**', 'storybook-static/**', '.storybook/**', 'src/**/*.stories.tsx', 'src/**/*.stories.ts', '*.stories.tsx', '*.stories.ts', 'vite.config.ts', 'verify_build.ts', 'startup-measure.ts', 'startup.bench.ts', 'startup-measure-full.mjs', 'startup-measure.mjs', 'test-agent-connection.js', 'test-bench.bench.ts', 'test-dual-mode.js', 'test-pwa-features.js', 'vitest.config.ts', '*.bench.ts', '*.config.js', '*.mjs', 'src/tests/vitest-env.d.ts', 'src/tests/**/*', 'src/test/**/*', 'src/test/**', 'src/hooks/utils/useNostrEvents.ts'],
     },
     {
         files: ['src/**/*.{ts,tsx}'],
@@ -62,5 +64,6 @@ export default tseslint.config(
             },
         },
     },
-    eslintConfigPrettier
+    eslintConfigPrettier,
+    storybook.configs['flat/recommended']
 );
