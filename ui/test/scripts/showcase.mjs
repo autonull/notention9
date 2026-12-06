@@ -11,9 +11,8 @@ import {dirname, resolve} from 'node:path';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const pattern = process.argv[2];
 process.env.SCREENSHOT_ISOLATION = '1';
-// One worker keeps the shared local relay deterministic: each scene clears it
-// before seeding, so parallel workers would erase each other's public notes.
-const workers = process.env.SCREENSHOT_WORKERS ?? '1';
+// Per-worker relay isolation (ports 7000-7003) allows parallel screenshot generation
+const workers = process.env.SCREENSHOT_WORKERS ?? '4';
 
 const run = (command, args) => {
     execFileSync(command, args, {cwd: root, stdio: 'inherit'});

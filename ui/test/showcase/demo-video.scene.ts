@@ -10,7 +10,8 @@ import {demoNotes, defaultSettings} from '../fixtures/workspace';
 import {STORAGE_KEYS} from '../../src/config/storageKeys';
 
 const CLIPS = resolve('../doc/evidence/demo-2026-12-02/clips');
-const FPS = 6;
+// Reduced FPS from 6 to 3 to cut screenshot/encoding time in half
+const FPS = 3;
 
 type Page = import('@playwright/test').Page;
 
@@ -41,13 +42,13 @@ const encode = (dir: string, name: string) => {
     return output;
 };
 
-test.describe.configure({mode: 'serial', timeout: 240_000});
+test.describe.configure({timeout: 240_000});
 
 test.beforeEach(async ({page}) => {
     await isolateNetwork(page);
 });
 
-test('demo video: the loop from need to response', async ({page}) => {
+test('demo video: the loop from need to response', {tag: '@capture'}, async ({page}) => {
     const consoleErrors: string[] = [];
     page.on('console', message => {
         if (message.type() === 'error') consoleErrors.push(message.text());
@@ -121,7 +122,7 @@ test('demo video: the loop from need to response', async ({page}) => {
     console.log('CLIP', encode(dir, '01-loop.mp4'));
 });
 
-test('demo video: graph counts and check', async ({page}) => {
+test('demo video: graph counts and check', {tag: '@capture'}, async ({page}) => {
     const output = execFileSync('pnpm', ['uisg', 'check', '--compile'], {
         cwd: resolve('..'),
         encoding: 'utf8',
@@ -140,7 +141,7 @@ test('demo video: graph counts and check', async ({page}) => {
     console.log('CLIP', encode(dir, '02-check.mp4'));
 });
 
-test('demo video: stitch', async () => {
+test('demo video: stitch', {tag: '@stitch'}, async () => {
     const clips = readdirSync(CLIPS).filter(name => name.endsWith('.mp4')).sort();
     const list = resolve(CLIPS, '.concat.txt');
     writeFileSync(list, clips.map(name => `file '${resolve(CLIPS, name)}'`).join('\n'));

@@ -87,15 +87,30 @@ export default defineConfig({
             require: ['./showcase/setup.ts'],
         },
         {
-            name: 'demo-video',
+            name: 'demo-video-capture',
             testMatch: 'showcase/demo-video.scene.ts',
-            // Run demo-video serially to avoid resource contention
+            grep: /@capture/,
+            // Run capture tests (loop, check) in parallel
+            // Tests use different frame directories (.frames-loop, .frames-check) so they can run in parallel
+            fullyParallel: true,
+            workers: 2,
+            use: {
+                viewport: {width: 1440, height: 900},
+            },
+            timeout: 240_000,
+            require: ['./showcase/setup.ts'],
+        },
+        {
+            name: 'demo-video-stitch',
+            testMatch: 'showcase/demo-video.scene.ts',
+            grep: /@stitch/,
+            // Run stitch serially after capture tests complete
             fullyParallel: false,
             workers: 1,
             use: {
                 viewport: {width: 1440, height: 900},
             },
-            timeout: 240_000,
+            timeout: 60_000,
             require: ['./showcase/setup.ts'],
         },
         {
