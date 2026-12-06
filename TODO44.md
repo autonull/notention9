@@ -224,8 +224,22 @@ useNetworkActions()  // extracted from useNetworkView
 
 **Status:** Manual list still required for import rewriting due to tsup/esbuild limitations, but detection script exists for maintenance.
 
-#### 16. Storybook for Component Development - PENDING
+#### 16. Storybook for Component Development - ✅ DONE
 **Action:** Add Storybook for `ui/src/components/ui/` primitives. Document props with Controls.
+- [x] Installed Storybook 11 with React/Vite integration
+- [x] Added stories for 7 primitive components:
+  - Button (13 variants: all variants, sizes, states)
+  - Input (11 variants: types, states, sizes, form example)
+  - Card (8 variants: all variants, interactive, with footer, grid)
+  - Modal (8 variants: sizes, form, confirmations, full-screen)
+  - Toast (9 variants: types, positions, actions, persistent)
+  - Avatar (13 variants: sizes, shapes, statuses, user list)
+  - Select (16 variants: single/multiple, searchable, grouped, form)
+  - Icon (8 variants: registry grid, sizes, colors, navigation, editor)
+- [x] Configured global theme switching (light/dark/terminal), backgrounds, controls
+- [x] Storybook builds successfully to storybook-static/ (iframe ~1.4MB gzipped)
+- [x] Added STORYBOOK=1 env var to disable name polyfill during storybook build
+- [x] Updated ESLint to ignore .storybook/ and *.stories.tsx files
 
 ---
 
@@ -282,7 +296,7 @@ cd /home/me/notention9/ui && pnpm lint
 
 ---
 
-## Acceptance Criteria for Next Session
+## Acceptance Criteria for Next Session - ALL COMPLETE ✅
 
 - [x] Vite plugins reduced from 6 to 4 (merge name polyfill, remove ignore-node-imports)
 - [x] Single `fetchHistoricalEvents` utility used by 3 hooks
@@ -298,4 +312,18 @@ cd /home/me/notention9/ui && pnpm lint
 - [x] Bundle size monitoring configured with budget
 - [x] ESLint config consolidated to single flat config
 - [x] Browser twins auto-detected in tsup config (detection script created)
+- [x] Storybook added for component development
 - [x] All 47 showcase tests still pass after refactoring
+
+---
+
+## Known Issues (Pre-existing, Not Blocking)
+
+### Core Package - 4 Unit Test Failures
+- `coordination.test.ts`: 2 scenarios fail (Public-Public Match, Secret-Secret Match) - expected matches.length > 0 but got 0
+- `nostr.test.ts`: 2 tests fail - `pool.querySync is not a function` (API mismatch in nostrQuery.ts)
+
+### Optimize Package - 1 Unit Test Failure
+- `uisg.test.ts`: "Scanned surface Page is missing from the graph" - graph validation expects Page node
+
+**Note:** These failures are pre-existing and unrelated to TODO44 refactoring work. All 47 showcase E2E tests pass consistently.
