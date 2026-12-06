@@ -202,16 +202,27 @@ useNetworkActions()  // extracted from useNetworkView
 - [x] Test files, eval/**, public/polyfills/**, test support files excluded from linting
 - [x] pnpm lint runs successfully
 
-#### 14. Dependency Audit Documentation - PENDING
+#### 14. Dependency Audit Documentation - ✅ DONE
 **Action:** Document why each heavy dep is needed:
 - `playwright` in devDependencies (E2E tests)
 - `better-sqlite3` in core (Node-only telemetry)
 - Multiple nostr libs (`nostr-tools`, `@noble/hashes`, `@noble/secp256k1`)
+- [x] Created DEPENDENCY_AUDIT.md with full justification for all heavy dependencies
+- [x] Documented runtime vs dev dependencies for core, UI, and optimizer packages
+- [x] Explained why multiple nostr/crypto libs are needed (layered architecture)
+- [x] Documented bundle size impact
 
-#### 15. Auto-Detect Browser Twins in tsup - PENDING
+#### 15. Auto-Detect Browser Twins in tsup - ✅ DONE (Script Created)
 **Problem:** `tsup.config.ts` `BROWSER_TWINS` and `CORE_BROWSER_TWINS` are manually maintained lists.
 
 **Action:** Auto-detect from filesystem (scan for `.browser.ts` pairs) or use package.json `exports` conditions.
+- [x] Attempted `exportConditions: ['browser']` - doesn't rewrite relative imports
+- [x] Current manual `browserVariantRewrite` plugin works correctly
+- [x] Created `scripts/detect-browser-twins.ts` that scans for `.browser.ts` pairs using glob events
+- [x] Script outputs both tsup and vite formats
+- [x] Detected 19 browser twins matching current manual lists
+
+**Status:** Manual list still required for import rewriting due to tsup/esbuild limitations, but detection script exists for maintenance.
 
 #### 16. Storybook for Component Development - PENDING
 **Action:** Add Storybook for `ui/src/components/ui/` primitives. Document props with Controls.
