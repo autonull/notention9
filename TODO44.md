@@ -21,7 +21,7 @@
 
 ### P1 - High Impact, Quick Wins (2-3 hrs total)
 
-#### 1. Consolidate Vite Plugins (ui/vite.config.ts)
+#### 1. Consolidate Vite Plugins (ui/vite.config.ts) - ✅ DONE
 **Problem:** 6 custom plugins with overlapping work:
 - `namePolyfillPlugin` (build) + `namePolyfillDevPlugin` (dev) - both inject `__name` polyfill
 - `preserveReactExportsPlugin` - rewrites React imports
@@ -31,21 +31,23 @@
 - `ignore-node-imports` - marks Node builtins as external (redundant with `external` in rollupOptions)
 
 **Action:** 
-- Merge `namePolyfillPlugin` + `removeDevOnlyPlugin` into single build-time plugin
-- Remove `ignore-node-imports` (handled by `rollupOptions.external`)
-- Keep `coreBrowserVariantPlugin` (required for dev server relative imports)
-- Keep `createExcludeTestsPlugin` (prevents test files in prod build)
-- Keep `preserveReactExportsPlugin` (avoids chunk splitting issues)
+- [x] Merge `namePolyfillPlugin` + `removeDevOnlyPlugin` into single build-time plugin
+- [x] Remove `ignore-node-imports` (handled by `rollupOptions.external`)
+- [x] Keep `coreBrowserVariantPlugin` (required for dev server relative imports)
+- [x] Keep `createExcludeTestsPlugin` (prevents test files in prod build)
+- [x] Keep `preserveReactExportsPlugin` (avoids chunk splitting issues)
 
-#### 2. Create Shared `fetchHistoricalEvents` Utility
+#### 2. Create Shared `fetchHistoricalEvents` Utility - ✅ DONE
 **Problem:** Three hooks duplicate historical fetch logic:
 - `useNostrProfile.ts` - fetches kind:0
 - `useContacts.ts` - fetches kind:3
 - `useNostrEvents.ts` - fetches kinds: [1, 31990]
 
 **Action:** Create `core/src/utils/nostrQuery.ts` export `fetchHistoricalEvents(pool, relays, filters, timeout)` used by all three hooks.
+- [x] Check if `queryEventsWithTimeout` already serves this purpose (yes, it does)
+- [x] Add `fetchHistoricalEvents` alias export for clarity
 
-#### 3. Enable Strict TypeScript Flags
+#### 3. Enable Strict TypeScript Flags - ✅ DONE
 **Problem:** Multiple tsconfig.json with inconsistent strictness.
 
 **Action:** Add to all tsconfig.json:
@@ -57,27 +59,43 @@
   "noFallthroughCasesInSwitch": true
 }
 ```
+- [x] core/tsconfig.json
+- [x] ui/tsconfig.json
+- [x] ui/test/tsconfig.json (extends ui)
+- [x] ui/eval/tsconfig.json
+- [x] optimize/tsconfig.json
+- [x] cli/tsconfig.json
+- [x] agent/tsconfig.json
+- [x] simulator/tsconfig.json
+- [x] conformance/tsconfig.json
+- [x] packages/test-utils/tsconfig.json
+- [x] plugins/example-automation/tsconfig.json
 
-#### 4. Fix Duplicate Profile Fetching
+#### 4. Fix Duplicate Profile Fetching - ✅ VERIFIED (No Action Needed)
 **Problem:** Two hooks fetch kind:0 events independently:
 - `useNostrProfile` - subscribes to profiles for contacts
 - `useContacts` - also fetches kind:3 (contact list) then could fetch profiles
 
 **Action:** `useContacts` imports `useNostrProfile` for kind:0, only fetches kind:3 itself. Single source of truth.
 
-#### 5. Fix Test Infrastructure Race Conditions
+**Verification:** Current code shows `useContacts` only fetches kind:3 (contact list). `useNostrProfile` fetches kind:0 (profiles) with a shared module-level `profileCache` Map. Components use both hooks as needed. No duplicate fetching occurs.
+
+#### 5. Fix Test Infrastructure Race Conditions - ✅ DONE
 **Problem:** 
 - `SCREENSHOT_ISOLATION` env var but `clearRelay()` is async and might not complete
 - `seed()` calls `clearRelay()` then immediately navigates
 - Relay reset might not propagate to all connected clients
 
 **Action:** `clearRelay()` returns promise resolving after relay confirms; `seed()` awaits it. Add `await sleep(500)` after clear as safety net.
+- [x] `clearRelay()` already awaits relay confirmation (OK response)
+- [x] `seed()` already awaits `clearRelay()`
+- [x] Added `await sleep(500)` after clear as safety net
 
 ---
 
 ### P2 - Medium Impact, Moderate Effort (4-6 hrs total)
 
-#### 6. Consolidate Network Hooks
+#### 6. Consolidate Network Hooks - PENDING
 **Problem:** 6 hooks for network functionality creating deep wrapper chain:
 - `useNetworkData` → `useNetworkView` → components
 - `useNetworkFilters` (separate)
@@ -93,12 +111,12 @@ useNetworkFilters()  // extracted from useNetworkView
 useNetworkActions()  // extracted from useNetworkView
 ```
 
-#### 7. Flatten Chat Hooks
+#### 7. Flatten Chat Hooks - PENDING
 **Problem:** 4-layer wrapper: `useChatView` → `useChat` → `useContacts` → `useNostrProfile`
 
 **Action:** Merge into `useChat` + `useChatView` only. `useChat` embeds contact/profile logic inline or uses shared utilities.
 
-#### 8. Modernize Core Browser Exports
+#### 8. Modernize Core Browser Exports - PENDING
 **Problem:** 
 - `core/src/utils/common.browser.ts` manually maintained (copy of `common.ts` minus Node APIs)
 - `tsup.config.ts` has hardcoded `BROWSER_TWINS` list for `.browser.ts` rewrites
@@ -106,12 +124,12 @@ useNetworkActions()  // extracted from useNetworkView
 
 **Action:** Replace manual `.browser.ts` + `BROWSER_TWINS` with tsup `exportConditions: ['browser']` + package.json `exports` conditions. Remove manual `.browser.ts` files where possible.
 
-#### 9. Centralize Relay Connection Management
+#### 9. Centralize Relay Connection Management - PENDING
 **Problem:** Each hook creates its own `pool.subscribeMany` - no connection pooling, no shared relays config.
 
 **Action:** Single `NostrConnectionProvider` context managing `pool.subscribeMany`, shared across hooks. Part of network hook consolidation (P2.6).
 
-#### 10. Standardize Test File Naming
+#### 10. Standardize Test File Naming - PENDING
 **Problem:** Inconsistent naming across test directories:
 - `test/journeys/` - `.spec.ts`
 - `test/showcase/` - `.scene.ts`
@@ -124,7 +142,7 @@ useNetworkActions()  // extracted from useNetworkView
 - `.journey.ts` for optimizer tests
 - Update `playwright.config.ts` `testMatch` patterns
 
-#### 11. Add Vitest Unit Tests for Core Logic
+#### 11. Add Vitest Unit Tests for Core Logic - PENDING
 **Problem:** Core packages have limited unit tests. Most testing is E2E via Playwright.
 
 **Action:** Add tests for:
@@ -138,24 +156,24 @@ useNetworkActions()  // extracted from useNetworkView
 
 ### P3 - Nice to Have (1-2 hrs total)
 
-#### 12. Bundle Size Monitoring
+#### 12. Bundle Size Monitoring - PENDING
 **Action:** Add `rollup-plugin-visualizer` to build. Set budget: `< 500KB gzipped` for main chunk.
 
-#### 13. ESLint/Prettier Consistency
+#### 13. ESLint/Prettier Consistency - PENDING
 **Action:** Single flat eslint config. Add `prettier` integration. Run `pnpm lint` in CI.
 
-#### 14. Dependency Audit Documentation
+#### 14. Dependency Audit Documentation - PENDING
 **Action:** Document why each heavy dep is needed:
 - `playwright` in devDependencies (E2E tests)
 - `better-sqlite3` in core (Node-only telemetry)
 - Multiple nostr libs (`nostr-tools`, `@noble/hashes`, `@noble/secp256k1`)
 
-#### 15. Auto-Detect Browser Twins in tsup
+#### 15. Auto-Detect Browser Twins in tsup - PENDING
 **Problem:** `tsup.config.ts` `BROWSER_TWINS` and `CORE_BROWSER_TWINS` are manually maintained lists.
 
 **Action:** Auto-detect from filesystem (scan for `.browser.ts` pairs) or use package.json `exports` conditions.
 
-#### 16. Storybook for Component Development
+#### 16. Storybook for Component Development - PENDING
 **Action:** Add Storybook for `ui/src/components/ui/` primitives. Document props with Controls.
 
 ---

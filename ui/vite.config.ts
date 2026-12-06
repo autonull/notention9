@@ -22,22 +22,6 @@ const createExcludeTestsPlugin = (isDev: boolean) => ({
     },
 });
 
-// Plugin to inject __name polyfill into production JS chunks via generateBundle
-const namePolyfillPlugin = {
-    name: 'name-polyfill',
-    generateBundle(options, bundle) {
-        const polyfill = `var __name = function __name(fn, name) { try { Object.defineProperty(fn, 'name', { value: name, configurable: true }); } catch (e) {} return fn; };\n`;
-        for (const [fileName, chunk] of Object.entries(bundle)) {
-            if (fileName.endsWith('.js') && chunk.type === 'chunk') {
-                const code = chunk.code;
-                if (!/var __name\s*=\s*function __name\(/.test(code)) {
-                    chunk.code = polyfill + code;
-                }
-            }
-        }
-    },
-};
-
 // Mirror core's tsup browser-variant rewrite for the dev server:
 // Node-only core modules (fs/sqlite) must resolve to their `.browser.ts` twins.
 const CORE_BROWSER_TWINS = [
@@ -81,44 +65,47 @@ const preserveReactExportsPlugin = {
     },
 };
 
-// Plugin to inject __name polyfill in dev mode (Rollup's CommonJS helper)
-const namePolyfillDevPlugin = {
-    name: 'name-polyfill-dev',
+// Unified __name polyfill plugin: injects in dev (transform), provides in build (generateBundle)
+// Replaces: namePolyfillPlugin + namePolyfillDevPlugin + removeDevOnlyPlugin
+const namePolyfillPlugin = {
+    name: 'name-polyfill',
     enforce: 'pre',
+    // Dev: inject polyfill into modules that reference __name
     transform(code, id) {
-        // Only inject in development mode
-        // Apply to ALL modules (including node_modules) that might use __name
-        // Skip CSS and JSON files - they should not be transformed
-        // Skip entry point (index.tsx) to avoid breaking React preamble detection
         const isEntryPoint = id.endsWith('/src/index.tsx') || id.endsWith('\\src\\index.tsx') || id.includes('index.html');
-        if (!id.endsWith('.css') && !id.endsWith('.json') && !isEntryPoint && !code.includes('var __name = function __name')) {
-            // Check if this module calls __name (indicating it needs the polyfill)
-            const callsName = code.includes('__name(');
-            const hasDefineProperty = code.includes('Object.defineProperty(fn, \'name\')');
-            const notNodeModules = !id.includes('node_modules');
-            if (callsName || hasDefineProperty || notNodeModules) {
-                const polyfill = `var __name = function __name(fn, name) { try { Object.defineProperty(fn, 'name', { value: name, configurable: true }); } catch (e) {} return fn; };\n`;
-                return polyfill + code;
+        if (id.endsWith('.css') || id.endsWith('.json') || isEntryPoint) return null;
+        if (code.includes('var __name = function __name')) return null;
+        const callsName = code.includes('__name(');
+        const hasDefineProperty = code.includes("Object.defineProperty(fn, 'name')");
+        if (callsName || hasDefineProperty) {
+            const polyfill = `var __name = function __name(fn, name) { try { Object.defineProperty(fn, 'name', { value: name, configurable: true }); } catch (e) {} return fn; };\n`;
+            return polyfill + code;
+        }
+        return null;
+    },
+    // Build: prepend polyfill to every JS chunk that doesn't have it
+    generateBundle(_options, bundle) {
+        const polyfill = `var __name = function __name(fn, name) { try { Object.defineProperty(fn, 'name', { value: name, configurable: true }); } catch (e) {} return fn; };\n`;
+        for (const [fileName, chunk] of Object.entries(bundle)) {
+            if (fileName.endsWith('.js') && chunk.type === 'chunk') {
+                const code = chunk.code;
+                if (!/var __name\s*=\s*function __name\(/.test(code)) {
+                    chunk.code = polyfill + code;
+                }
             }
         }
     },
-};
-
-
-
-// Plugin to remove __name (Vite dev-only) from production builds
-const removeDevOnlyPlugin = {
-    name: 'remove-dev-only',
-    enforce: 'post',
+    // Build: remove dev-injected __name declarations/assignments from chunks
     renderChunk(code) {
         if (code.includes('__name')) {
-            // Handle var/let/const __name = ... declarations by replacing with void 0;
-            // Handle __name = ... assignments by replacing with void 0 =
-            // But don't match property assignments like globalThis.__name = or window.__name =
             return code
-                .replace(/\b(var|let|const)\s+__name\s*=[^;]*;/g, 'void 0;')
-                .replace(/(^|[^a-zA-Z_$.])__name\s*=/g, '$1void 0 =');
+                // Match the full polyfill: var __name = function __name(...) { ... };
+                .replace(/\b(var|let|const)\s+__name\s*=\s*function\s+__name\([^)]*\)\s*\{[\s\S]*?\};\s*/g, 'void 0;')
+                // Match standalone __name = assignments (not property assignments like obj.__name =)
+                // Only match at start of line or after ; { } ( ) , = : ? !
+                .replace(/(^|[;{}()=:,?!]\s*)__name\s*=/g, '$1void 0 =');
         }
+        return null;
     },
 };
 
@@ -299,7 +286,6 @@ export default defineConfig(({mode}) => {
             createExcludeTestsPlugin(isDev),
             namePolyfillPlugin,
             preserveReactExportsPlugin,
-            isDev && namePolyfillDevPlugin,
             // Manifest lives in public/manifest.json; only register the SW here.
             VitePWA({
                 registerType: 'autoUpdate',
