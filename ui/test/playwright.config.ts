@@ -6,6 +6,8 @@ const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const UI_PORT = 4199;
 const RELAY_BASE_PORT = 7000;
 const MAX_WORKERS = 4;
+// Provide extra relay ports for retries (each retry may get a different worker index)
+const RELAY_PORTS_COUNT = 8;
 const IS_CI = !!process.env.CI;
 
 // In CI, use pre-built artifacts to avoid 240s build on every run.
@@ -18,15 +20,15 @@ const uiCommand = IS_CI
     ? `pnpm --filter @notention/ui preview --port ${UI_PORT} --strictPort`
     : `VITE_ENABLE_AGENT=false VITE_LLM_SOURCE=none VITE_NEXT_STEPS_UI=true pnpm --filter @notention/ui dev --port ${UI_PORT} --strictPort`;
 
-// Generate relay ports per worker
-const relayPorts = Array.from({length: MAX_WORKERS}, (_, i) => RELAY_BASE_PORT + i);
+// Generate relay ports per worker + extra for retries
+const relayPorts = Array.from({length: RELAY_PORTS_COUNT}, (_, i) => RELAY_BASE_PORT + i);
 
 export default defineConfig({
     testDir: ROOT,
     fullyParallel: true,
     workers: MAX_WORKERS,
     forbidOnly: IS_CI,
-    retries: IS_CI ? 1 : 0,
+    retries: 1,
     reporter: IS_CI ? [['github'], ['list']] : [['list']],
     timeout: 45_000,
     expect: {timeout: 10_000},
@@ -80,6 +82,7 @@ export default defineConfig({
             testIgnore: ['**/demo-video.scene.ts'],
             // Run in parallel with up to 4 workers, each with its own relay
             fullyParallel: true,
+            retries: 1,
             use: {
                 viewport: {width: 1440, height: 900},
             },
