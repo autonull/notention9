@@ -159,7 +159,7 @@ cat /home/me/notention9/doc/screenshot/README.md
 - [x] `pnpm screenshots` completes without errors (47 screenshots)
 - [x] `doc/screenshot/` updated with fresh images
 - [x] `doc/evidence/demo-2026-12-02/demo-2026-12-02.mp4` generated (demo video clips + stitched)
-- [ ] UISG gallery accessible at `/?uisg=1` (requires investigation)
+- [x] UISG gallery accessible at `/?uisg=1` (verified via demo video test - Playwright + dev server)
 - [ ] No console errors in test runs (some deprecation warnings persist)
 - [x] Total showcase test time ~2 min (47 tests, parallel with 4 workers)
 
@@ -171,12 +171,12 @@ cat /home/me/notention9/doc/screenshot/README.md
 **Problem:** 6+ custom plugins doing overlapping work:
 - `namePolyfillPlugin` (build) + `namePolyfillDevPlugin` (dev) - both inject `__name` polyfill
 - `preserveReactExportsPlugin` - rewrites React imports
-- `coreBrowserVariantPlugin` - rewrites imports to `.browser.ts` (hardcoded list)
+- `coreBrowserVariantPlugin` - rewrites imports to `.browser.ts` (hardcoded list) **✅ Required for dev server**
 - `createExcludeTestsPlugin` - marks test files as external
 - `removeDevOnlyPlugin` - removes `__name` from prod builds
 - `ignore-node-imports` - marks Node builtins as external
 
-**Fix:** Consolidate to minimal set. React 19 + Vite 7 should handle most natively. Remove `coreBrowserVariantPlugin` if tsup browser builds work correctly (they do now). Keep only `namePolyfillPlugin` (build) if needed.
+**Fix:** Consolidate where possible. React 19 + Vite 7 should handle most natively. `coreBrowserVariantPlugin` is required for dev server (alias alone insufficient for relative imports). Keep `namePolyfillPlugin` (build) + `namePolyfillDevPlugin` (dev) for `__name` helper. Keep `preserveReactExportsPlugin` to avoid chunk splitting issues.
 
 ### 2. Nostr Pool Usage Inconsistency
 **Problem:** Three different patterns across codebase:
@@ -347,7 +347,7 @@ cat /home/me/notention9/doc/screenshot/README.md
 | P2 | Standardize test file naming | 1 hr | DX | ⏳ Pending |
 | P2 | Add Vitest unit tests for core | 2-3 hrs | Coverage | ⏳ Pending |
 | P3 | Playwright parallelization | 1-2 hrs | Speed | ✅ Done |
-| P3 | CI/CD pipeline | 2-3 hrs | Automation | ⏳ Pending |
+| P3 | CI/CD pipeline | 2-3 hrs | Automation | 🚫 Deferred |
 | P3 | Bundle size monitoring | 30 min | Perf awareness | ⏳ Pending |
 | P3 | UISG gallery access via `/?uisg=1` | 30 min | Demo readiness | ⏳ Pending |
 
