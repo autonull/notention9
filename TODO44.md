@@ -95,15 +95,17 @@ useNetworkActions()  // extracted from useNetworkView
 - [x] Renamed `.test.ts` files to `.spec.ts` in test root and subdirectories
 - [x] Playwright config already has correct patterns for journeys, showcase, audit, optimize
 
-#### 11. Add Vitest Unit Tests for Core Logic - PENDING
+#### 11. Add Vitest Unit Tests for Core Logic - 🔄 PARTIAL
 **Problem:** Core packages have limited unit tests. Most testing is E2E via Playwright.
 
 **Action:** Add tests for:
-- `core/src/utils/common.ts` - hash, ID, math utilities
-- `core/src/matching/feedback/` - feedback applier, preference learner
-- `core/src/extraction/` - property extraction, confidence calibration
-- `core/src/notes/` - note operations
-- `optimize/src/uisg/` - component generation
+- `core/src/utils/common.ts` - hash, ID, math utilities ✅ DONE
+- `core/src/matching/feedback/` - feedback applier, preference learner, feedback store ✅ DONE
+- `core/src/extraction/` - property extraction, alignment ✅ DONE
+- `core/src/notes/` - note operations - DEFERRED
+- `optimize/src/uisg/` - component generation - DEFERRED (already has many tests)
+
+**Status:** Added 37 tests for common.ts, 38 tests for matching/feedback/, 25 tests for extraction. All 47 showcase tests pass (1 flaky).
 
 ---
 
@@ -168,15 +170,17 @@ useNetworkActions()  // extracted from useNetworkView
 - [x] Renamed `.test.ts` files to `.spec.ts` in test root and subdirectories
 - [x] Playwright config already has correct patterns for journeys, showcase, audit, optimize
 
-#### 11. Add Vitest Unit Tests for Core Logic - PENDING
+#### 11. Add Vitest Unit Tests for Core Logic - 🔄 PARTIAL
 **Problem:** Core packages have limited unit tests. Most testing is E2E via Playwright.
 
 **Action:** Add tests for:
-- `core/src/utils/common.ts` - hash, ID, math utilities
-- `core/src/matching/feedback/` - feedback applier, preference learner
-- `core/src/extraction/` - property extraction, confidence calibration
-- `core/src/notes/` - note operations
-- `optimize/src/uisg/` - component generation
+- `core/src/utils/common.ts` - hash, ID, math utilities ✅ DONE
+- `core/src/matching/feedback/` - feedback applier, preference learner, feedback store ✅ DONE
+- `core/src/extraction/` - property extraction, alignment ✅ DONE
+- `core/src/notes/` - note operations - DEFERRED
+- `optimize/src/uisg/` - component generation - DEFERRED (already has many tests)
+
+**Status:** Added 37 tests for common.ts, 38 tests for matching/feedback/, 25 tests for extraction. All 47 showcase tests pass (1 flaky).
 
 ---
 

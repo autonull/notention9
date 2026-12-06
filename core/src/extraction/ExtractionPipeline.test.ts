@@ -1,0 +1,148 @@
+import { describe, it, expect } from 'vitest';
+import {
+    getStagePriority,
+    getStageConfidence,
+    EXTRACTION_STAGE_PRIORITIES,
+    EXTRACTION_STAGE_CONFIDENCE,
+    DEFAULT_EXTRACTION_OPTIONS,
+    alignToOntology,
+    explainAlignment,
+} from './ExtractionPipeline.js';
+import type { OntologyNode, Property } from '../types/index.js';
+
+const MOCK_ONTOLOGY: OntologyNode[] = [
+    {
+        id: 'test',
+        label: 'Test',
+        attributes: {
+            budget: { type: 'number', operators: { real: ['is', 'less than', 'greater than'], imaginary: [] } },
+            deadline: { type: 'date', operators: { real: ['is', 'before', 'after'], imaginary: [] } },
+            status: { type: 'enum', operators: { real: ['is', 'is not'], imaginary: [] }, options: ['active', 'done'] },
+            price: { type: 'number', operators: { real: ['is', 'less than', 'greater than'], imaginary: [] } },
+        },
+    },
+];
+
+describe('ExtractionPipeline', () => {
+    describe('stage priorities', () => {
+        it('returns correct priority for each stage', () => {
+            expect(getStagePriority('deterministic')).toBe(10);
+            expect(getStagePriority('pattern')).toBe(20);
+            expect(getStagePriority('ai')).toBe(30);
+            expect(getStagePriority('fuzzy')).toBe(40);
+        });
+
+        it('returns default priority for unknown stage', () => {
+            expect(getStagePriority('unknown' as any)).toBe(50);
+        });
+
+        it('EXTRACTION_STAGE_PRIORITIES has correct values', () => {
+            expect(EXTRACTION_STAGE_PRIORITIES.deterministic).toBe(10);
+            expect(EXTRACTION_STAGE_PRIORITIES.pattern).toBe(20);
+            expect(EXTRACTION_STAGE_PRIORITIES.ai).toBe(30);
+            expect(EXTRACTION_STAGE_PRIORITIES.fuzzy).toBe(40);
+        });
+    });
+
+    describe('stage confidence', () => {
+        it('returns correct confidence for each stage', () => {
+            expect(getStageConfidence('deterministic')).toBe(0.95);
+            expect(getStageConfidence('pattern')).toBe(0.85);
+            expect(getStageConfidence('ai')).toBe(0.8);
+            expect(getStageConfidence('fuzzy')).toBe(0.6);
+        });
+
+        it('returns default confidence for unknown stage', () => {
+            expect(getStageConfidence('unknown' as any)).toBe(0.5);
+        });
+
+        it('EXTRACTION_STAGE_CONFIDENCE has correct values', () => {
+            expect(EXTRACTION_STAGE_CONFIDENCE.deterministic).toBe(0.95);
+            expect(EXTRACTION_STAGE_CONFIDENCE.pattern).toBe(0.85);
+            expect(EXTRACTION_STAGE_CONFIDENCE.ai).toBe(0.8);
+            expect(EXTRACTION_STAGE_CONFIDENCE.fuzzy).toBe(0.6);
+        });
+    });
+
+    describe('DEFAULT_EXTRACTION_OPTIONS', () => {
+        it('has all expected options', () => {
+            expect(DEFAULT_EXTRACTION_OPTIONS.intents).toBe(true);
+            expect(DEFAULT_EXTRACTION_OPTIONS.patterns).toBe(true);
+            expect(DEFAULT_EXTRACTION_OPTIONS.ontologyKeys).toBe(true);
+            expect(DEFAULT_EXTRACTION_OPTIONS.fuzzy).toBe(true);
+            expect(DEFAULT_EXTRACTION_OPTIONS.price).toBe(true);
+            expect(DEFAULT_EXTRACTION_OPTIONS.dates).toBe(true);
+            expect(DEFAULT_EXTRACTION_OPTIONS.roles).toBe(true);
+            expect(DEFAULT_EXTRACTION_OPTIONS.ranges).toBe(true);
+            expect(DEFAULT_EXTRACTION_OPTIONS.maxProperties).toBe(50);
+            expect(DEFAULT_EXTRACTION_OPTIONS.fuzzyThreshold).toBe(0.8);
+        });
+    });
+
+    describe('alignToOntology', () => {
+        it('extracts properties from text and aligns to ontology', () => {
+            const text = 'I need a $100 budget and $50 price';
+            const aligned = alignToOntology(text, MOCK_ONTOLOGY);
+
+            // Debug: log extracted properties
+            console.log('Extracted properties:', aligned.map(p => p.key));
+            
+            expect(aligned.length).toBeGreaterThan(0);
+            const budgetProp = aligned.find(p => p.key === 'budget');
+            expect(budgetProp).toBeDefined();
+        });
+
+        it('preserves property values and confidence', () => {
+            const text = 'budget $100';
+            const aligned = alignToOntology(text, MOCK_ONTOLOGY);
+
+            const budgetProp = aligned.find(p => p.key === 'budget');
+            expect(budgetProp).toBeDefined();
+            expect(budgetProp?.values).toEqual(['100']);
+            expect(budgetProp?.confidence).toBeGreaterThan(0);
+        });
+
+        it('handles empty text', () => {
+            const aligned = alignToOntology('', MOCK_ONTOLOGY);
+            expect(aligned).toEqual([]);
+        });
+
+        it('handles empty ontology', () => {
+            const text = 'budget under 100';
+            const aligned = alignToOntology(text, []);
+            // Should still extract but not align to ontology
+            expect(Array.isArray(aligned)).toBe(true);
+        });
+    });
+
+    describe('explainAlignment', () => {
+        it('explains how properties were matched', () => {
+            const properties: Property[] = [
+                { key: 'budget', operator: 'less than', values: ['100'], confidence: 0.8, provenance: 'deterministic' },
+                { key: 'deadline', operator: 'is', values: ['2024-12-31'], confidence: 0.7, provenance: 'pattern' },
+            ];
+
+            const text = 'I need a budget under 100 by end of year';
+            const explanations = explainAlignment(text, properties);
+
+            expect(explanations).toHaveLength(2);
+            expect(explanations[0].property.key).toBe('budget');
+            expect(explanations[0].matchedBy).toBeDefined();
+            expect(explanations[1].property.key).toBe('deadline');
+        });
+
+        it('handles empty properties', () => {
+            const explanations = explainAlignment('some text', []);
+            expect(explanations).toEqual([]);
+        });
+
+        it('handles empty text', () => {
+            const properties: Property[] = [
+                { key: 'budget', operator: 'less than', values: ['100'], confidence: 0.8, provenance: 'deterministic' },
+            ];
+
+            const explanations = explainAlignment('', properties);
+            expect(explanations).toHaveLength(1);
+        });
+    });
+});
