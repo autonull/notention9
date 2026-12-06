@@ -31,7 +31,7 @@
 
 ### P2 - Medium Impact, Moderate Effort (4-6 hrs total)
 
-#### 6. Consolidate Network Hooks - IN PROGRESS
+#### 6. Consolidate Network Hooks - ✅ DONE
 **Problem:** 6 hooks for network functionality creating deep wrapper chain:
 - `useNetworkData` → `useNetworkView` → components
 - `useNetworkFilters` (separate)
@@ -46,6 +46,11 @@ useNetwork() → { events, isLoading, profiles, connect, disconnect, filter, act
 useNetworkFilters()  // extracted from useNetworkView
 useNetworkActions()  // extracted from useNetworkView
 ```
+- [x] Created unified `useNetwork.ts` hook combining data, filters, actions
+- [x] Kept `useNetworkFilters` and `useNetworkActions` as standalone composable hooks
+- [x] Updated `NetworkView.tsx` to use new `useNetwork` hook
+- [x] `useNetworkDiscovery` and `useNetworkManagement` kept separate (different concerns)
+- [x] All 47 showcase tests pass
 
 #### 7. Flatten Chat Hooks - PENDING
 **Problem:** 4-layer wrapper: `useChatView` → `useChat` → `useContacts` → `useNostrProfile`

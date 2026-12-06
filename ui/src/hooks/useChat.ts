@@ -1,9 +1,10 @@
-import {useCallback, useEffect, useMemo, useState} from 'react';
-import {nip04} from 'nostr-tools';
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
+import {getPublicKey, nip04} from 'nostr-tools';
 import type {Contact, NostrEvent} from '@notention/core';
-import {pool, resolveRelays} from '@notention/core';
-import { useContacts } from './useContacts';
-import { useSettings } from './useSettingsContext';
+import {Contact, hexToBytes, pool, queryEventsWithTimeout, resolveRelays} from '@notention/core';
+import {useNostrProfile} from './useNostrProfile';
+import {useSettings} from './useSettingsContext';
+import {nostrService} from '../services/NostrService';
 
 interface UseChatProps {
     privkey: string | null;
@@ -12,12 +13,90 @@ interface UseChatProps {
 }
 
 export function useChat({privkey, pubkey, selectedContact}: UseChatProps) {
-    const { contacts, isLoading: contactsLoading, addContact } = useContacts();
-    const { settings } = useSettings();
+    const {settings, settingsLoading} = useSettings();
     const relays = useMemo(() => resolveRelays(settings.nostr.relays), [settings.nostr.relays]);
 
+    const [contacts, setContacts] = useState<Contact[]>([]);
+    const [contactsLoading, setContactsLoading] = useState(true);
+
+    // Fetch contact list (kind:3) - inline instead of useContacts
+    useEffect(() => {
+        if (settingsLoading || !pubkey) {
+            setContactsLoading(false);
+            return;
+        }
+
+        let cancelled = false;
+
+        const runEffect = async () => {
+            try {
+                const events = await queryEventsWithTimeout(
+                    pool,
+                    relays,
+                    [{kinds: [3], authors: [pubkey], limit: 1}],
+                    5000
+                );
+                if (!cancelled && events.length > 0) {
+                    const latestEvent = events[events.length - 1];
+                    const newContacts: Contact[] = latestEvent.tags
+                        .filter((tag) => tag[0] === 'p' && tag[1])
+                        .map((tag) => ({pubkey: tag[1]}));
+                    setContacts(newContacts);
+                }
+            } catch {
+                // Ignore fetch errors, subscription will catch live events
+            }
+
+            if (cancelled) return;
+
+            const sub = pool.subscribeMany(
+                relays,
+                {kinds: [3], authors: [pubkey], limit: 1},
+                {
+                    onevent: (event) => {
+                        const newContacts: Contact[] = event.tags
+                            .filter((tag) => tag[0] === 'p' && tag[1])
+                            .map((tag) => ({pubkey: tag[1]}));
+                        setContacts(newContacts);
+                        setContactsLoading(false);
+                    },
+                    onclose: () => setContactsLoading(false),
+                }
+            );
+
+            const timer = setTimeout(() => {
+                setContactsLoading(false);
+            }, 3000);
+
+            return () => {
+                clearTimeout(timer);
+                sub.close();
+            };
+        };
+
+        const cleanup = runEffect();
+        return () => {
+            cancelled = true;
+            if (cleanup && typeof cleanup.then === 'function') {
+                cleanup.then((fn) => fn?.());
+            }
+        };
+    }, [pubkey, relays, settingsLoading]);
+
+    const addContact = useCallback(async (newPubkey: string) => {
+        await nostrService.addContact(newPubkey);
+        setContacts(prev => {
+            if (prev.some(c => c.pubkey === newPubkey)) return prev;
+            return [...prev, {pubkey: newPubkey}];
+        });
+    }, []);
+
+    // Fetch profiles for contacts - uses shared cache in useNostrProfile
+    const contactPubkeys = useMemo(() => contacts.map(c => c.pubkey), [contacts]);
+    const contactProfiles = useNostrProfile(contactPubkeys);
+
     const [messages, setMessages] = useState<
-        Record<string, (NostrEvent & { content: string })[]>
+        Record<string, (NostrEvent & {content: string})[]>
     >({});
 
     const addMessage = useCallback(
@@ -78,9 +157,10 @@ export function useChat({privkey, pubkey, selectedContact}: UseChatProps) {
 
     return {
         contacts,
+        contactProfiles,
         addContact,
         messages,
         isLoading: contactsLoading,
         addMessage,
     };
-};
+}

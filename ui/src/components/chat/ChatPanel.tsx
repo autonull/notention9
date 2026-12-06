@@ -17,6 +17,7 @@ export function ChatPanel({initialPubkey, className}: ChatPanelProps) {
         pubkey,
         localSelectedContact,
         contacts,
+        contactProfiles,
         addContact,
         messages,
         isLoading,
@@ -67,6 +68,7 @@ export function ChatPanel({initialPubkey, className}: ChatPanelProps) {
                 privkey={privkey}
                 pubkey={pubkey}
                 contacts={contacts}
+                contactProfiles={contactProfiles}
                 onAddContact={addContact}
                 selectedContact={null}
                 onSelectContact={handleSelectContact}

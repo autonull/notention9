@@ -1,7 +1,6 @@
 import React, {useMemo, useState} from 'react';
 import {nip19} from 'nostr-tools';
-import {useNostrProfile} from '../../hooks/useNostrProfile';
-import type {Contact} from '@notention/core';
+import type {Contact, NostrProfile} from '@notention/core';
 import {formatNpub, Logger} from '@notention/core';
 import {SearchIcon, UserPlusIcon} from '../ui/icons';
 import {Avatar} from '../ui/Avatar';
@@ -16,6 +15,7 @@ interface ContactListProps {
     privkey: string;
     pubkey: string;
     contacts: Contact[];
+    contactProfiles: Record<string, NostrProfile>;
     onAddContact: (pubkey: string) => Promise<void>;
     selectedContact: Contact | null;
     onSelectContact: (contact: Contact) => void;
@@ -26,6 +26,7 @@ export function ContactList({
                                 privkey,
                                 pubkey,
                                 contacts,
+                                contactProfiles,
                                 onAddContact,
                                 selectedContact,
                                 onSelectContact,
@@ -35,12 +36,6 @@ export function ContactList({
     const [error, setError] = useState<string | null>(null);
     const [searchTerm, setSearchTerm] = useState('');
     const [isAddingContact, setIsAddingContact] = useState(false);
-
-    const contactPubkeys = useMemo(
-        () => contacts.map((c) => c.pubkey),
-        [contacts]
-    );
-    const contactProfiles = useNostrProfile(contactPubkeys);
 
     const filteredContacts = useMemo(() => {
         if (!searchTerm) return contacts;

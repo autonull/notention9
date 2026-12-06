@@ -33,6 +33,7 @@ export function useChatView() {
 
     const {
         contacts,
+        contactProfiles,
         addContact,
         messages,
         isLoading,
@@ -44,6 +45,7 @@ export function useChatView() {
         pubkey,
         localSelectedContact,
         contacts,
+        contactProfiles,
         addContact,
         messages,
         isLoading,
