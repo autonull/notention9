@@ -85,7 +85,14 @@ test('network feed', async ({page}) => {
 });
 
 test('network no identity', async ({page}) => {
-    await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/notes?explore=1'});
+    await seed(page, {
+        notes: demoNotes(),
+        settings: defaultSettings({nostr: {privkey: null, relays: [RELAY_URL]}}),
+        hash: '#/notes?explore=1'
+    });
+    // Wait for command palette to open in explore mode
+    const palette = page.getByRole('dialog', {name: 'Search'});
+    await palette.waitFor({timeout: 15_000});
     await page.getByText('Read-only public feed').waitFor();
     await page.getByRole('heading', {name: /Public Feed/}).waitFor();
     await page.getByTestId('network-feed-item').first().waitFor({timeout: 20_000});

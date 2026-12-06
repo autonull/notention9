@@ -122,11 +122,16 @@ test('note-chat', async ({page}) => {
 });
 
 test('search-explore', async ({page}) => {
-    await gallery(page, {
-        name: 'search/explore',
-        hash: '#/notes?explore=1',
+    await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/notes?explore=1'});
+    // Wait for command palette to open in explore mode
+    const palette = page.getByRole('dialog', {name: 'Search'});
+    await palette.waitFor({timeout: 15_000});
+    // Wait for network view to load and show empty state
+    await page.getByText('No network notes found', {exact: false}).first().waitFor({timeout: 15_000});
+    await snap(page, {
+        area: 'search',
+        state: 'explore',
         description: 'Public notes stay reachable from the one search overlay.',
-        waitFor: 'No network notes found',
     });
 });
 

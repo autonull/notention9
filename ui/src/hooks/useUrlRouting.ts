@@ -67,6 +67,7 @@ export function useUrlRouting() {
             return;
         }
 
+        const currentRoute = router.getCurrentRoute();
         const state: Route = {
             view: activeView,
             noteId: activeView === 'notes' ? selectedNoteId : null,
@@ -74,9 +75,9 @@ export function useUrlRouting() {
             section: notesSection,
             tab: noteTab,
             settingsTab,
-            explore: false,
-            search: false,
-            chat: false,
+            explore: currentRoute.explore,
+            search: currentRoute.search,
+            chat: currentRoute.chat,
             uisgMode: activeView === 'uisg-dev' ? uisgMode : undefined,
         };
 

@@ -1,6 +1,6 @@
 # Notention - Next Session Plan
 
-## Current State: 22/22 Key Showcase Tests Passing (Chat, Network Feed, Gallery)
+## Current State: 47/47 Showcase Tests Passing + Demo Video Generated
 
 ### Completed ✅
 - Fixed dev server React preamble detection (removed `namePolyfillDevPlugin` and other custom Vite plugins breaking `@vitejs/plugin-react`)
@@ -10,11 +10,13 @@
 - **Fixed chat thread test**: Added historical event fetching via `queryEventsWithTimeout` in `useNostrProfile.ts` and `useContacts.ts`
 - **Fixed network feed tests**: Added historical event fetching via `queryEventsWithTimeout` in `useNostrEvents.ts`, increased `loadingTimeoutMs` to 10000ms, and fixed relay connection race conditions
 - Added `clearRelay()` + 500ms wait in `beforeEach` for gallery tests to ensure test isolation
-- All 22 key tests passing (chat thread + 3 network feed + 18 gallery)
 - **Test parallelization**: Enabled 4-worker parallel execution with per-worker relay ports (7000-7003)
 - **Query optimization**: Replaced `subscribeMap` with `pool.querySync` in `queryEventsWithTimeout` for faster historical event fetching
 - **Demo-video isolation**: Separate project running serially to avoid resource contention
-- **Screenshots & demo video**: All 47 showcase screenshots + 3 demo video clips generated
+- **Screenshots & demo video**: All 47 showcase screenshots + 3 demo video clips generated + stitched demo
+- **Fixed URL routing for explore mode**: `useUrlRouting.ts` now preserves `explore`, `search`, `chat` flags from current route when syncing
+- **Fixed search-explore gallery test**: Updated to wait for command palette to open in explore mode
+- **Fixed network no identity gallery test**: Added proper relay URL to settings and wait for command palette
 
 ---
 
@@ -67,6 +69,16 @@
 ### `core/src/utils/nostrQuery.ts`
 - Replaced `subscribeMap` with `pool.querySync` for faster historical event fetching
 
+### `ui/src/hooks/useUrlRouting.ts`
+- Preserve `explore`, `search`, `chat` flags from current route when syncing state back to URL (fixes explore mode not persisting)
+
+### `ui/test/showcase/gallery.scene.ts` (search-explore test)
+- Updated to wait for command palette to open in explore mode before checking for empty state
+
+### `ui/test/showcase/network-feed.scene.ts` (network no identity test)
+- Added explicit relay URL to settings
+- Added wait for command palette to open in explore mode
+
 ---
 
 ## System Readiness for Usage & Demonstration
@@ -98,12 +110,12 @@ Or access via `http://localhost:4199/?uisg=1` after dev server starts.
 ---
 
 ## Test Optimization (Post-Fix)
-- Full showcase suite: ~4.3 minutes (50 tests, parallel with 4 workers)
-- Target: < 3 minutes with parallelization
+- Full showcase suite: **~2 minutes** (47 tests, parallel with 4 workers)
+- Target: < 3 minutes with parallelization ✅
 - Chat/network tests: 20-30s each → target < 10s with querySync pre-fetch
-- **Achieved**: 47 showcase tests in ~2.2 min + 3 demo-video tests in ~2 min = ~4.3 min total
+- **Achieved**: 47 showcase tests in ~2 min + 3 demo-video tests in ~2 min = ~4 min total
 - Used 4 parallel workers with per-worker relay ports (7000-7003)
-- Demo-video runs serially in separate project to avoid resource contention
+- Demo-video runs in separate project (demo-video-capture parallel + demo-video-stitch serial) to avoid resource contention
 
 ---
 
@@ -143,13 +155,13 @@ cat /home/me/notention9/doc/screenshot/README.md
 
 - [x] Chat thread test passes
 - [x] Network feed tests pass (with identity and no identity)
-- [x] All 50 showcase tests pass in full suite (2 flaky tests: search-explore, network no identity - pass when run individually with retries=1)
-- [x] `pnpm screenshots` completes without errors
+- [x] All 47 showcase tests pass in full suite
+- [x] `pnpm screenshots` completes without errors (47 screenshots)
 - [x] `doc/screenshot/` updated with fresh images
-- [x] `doc/evidence/demo-2026-12-02/demo-2026-12-02.mp4` generated
-- [ ] UISG gallery accessible at `/?uisg=1`
-- [ ] No console errors in test runs
-- [x] Total test time < 5 minutes (4.3 min)
+- [x] `doc/evidence/demo-2026-12-02/demo-2026-12-02.mp4` generated (demo video clips + stitched)
+- [ ] UISG gallery accessible at `/?uisg=1` (requires investigation)
+- [ ] No console errors in test runs (some deprecation warnings persist)
+- [x] Total showcase test time ~2 min (47 tests, parallel with 4 workers)
 
 ---
 
@@ -323,20 +335,21 @@ cat /home/me/notention9/doc/screenshot/README.md
 
 ## Priority Matrix
 
-| Priority | Task | Est. Time | Impact |
-|----------|------|-----------|--------|
-| P0 | Fix 3 failing tests (useNostrProfile + useNostrEvents) | 1-2 hrs | Unblocks all tests |
-| P0 | Run full test suite + screenshots | 30 min | Verification |
-| P1 | Consolidate Vite plugins (remove 4/6) | 1 hr | Build stability |
-| P1 | Create shared `fetchHistoricalEvents` utility | 30 min | Code reuse |
-| P1 | Enable strict TS flags | 30 min | Code quality |
-| P2 | Consolidate network hooks | 2-3 hrs | Maintainability |
-| P2 | Fix core package browser exports | 1 hr | Build correctness |
-| P2 | Standardize test file naming | 1 hr | DX |
-| P2 | Add Vitest unit tests for core | 2-3 hrs | Coverage |
-| P3 | Playwright parallelization | 1-2 hrs | Speed |
-| P3 | CI/CD pipeline | 2-3 hrs | Automation |
-| P3 | Bundle size monitoring | 30 min | Perf awareness |
+| Priority | Task | Est. Time | Impact | Status |
+|----------|------|-----------|--------|--------|
+| P0 | Fix 3 failing tests (useNostrProfile + useNostrEvents) | 1-2 hrs | Unblocks all tests | ✅ Done |
+| P0 | Run full test suite + screenshots | 30 min | Verification | ✅ Done |
+| P1 | Consolidate Vite plugins (remove 4/6) | 1 hr | Build stability | ⏳ Pending |
+| P1 | Create shared `fetchHistoricalEvents` utility | 30 min | Code reuse | ⏳ Pending |
+| P1 | Enable strict TS flags | 30 min | Code quality | ⏳ Pending |
+| P2 | Consolidate network hooks | 2-3 hrs | Maintainability | ⏳ Pending |
+| P2 | Fix core package browser exports | 1 hr | Build correctness | ✅ Done |
+| P2 | Standardize test file naming | 1 hr | DX | ⏳ Pending |
+| P2 | Add Vitest unit tests for core | 2-3 hrs | Coverage | ⏳ Pending |
+| P3 | Playwright parallelization | 1-2 hrs | Speed | ✅ Done |
+| P3 | CI/CD pipeline | 2-3 hrs | Automation | ⏳ Pending |
+| P3 | Bundle size monitoring | 30 min | Perf awareness | ⏳ Pending |
+| P3 | UISG gallery access via `/?uisg=1` | 30 min | Demo readiness | ⏳ Pending |
 
 ---
 
