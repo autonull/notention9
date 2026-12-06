@@ -186,8 +186,13 @@ useNetworkActions()  // extracted from useNetworkView
 
 ### P3 - Nice to Have (1-2 hrs total)
 
-#### 12. Bundle Size Monitoring - PENDING
+#### 12. Bundle Size Monitoring - ✅ DONE
 **Action:** Add `rollup-plugin-visualizer` to build. Set budget: `< 500KB gzipped` for main chunk.
+- [x] Added rollup-plugin-visualizer to devDependencies
+- [x] Configured in vite.config.ts build.plugins
+- [x] Generates bundle-analysis.html on build
+- [x] Main chunk (main-*.js): ~405KB gzipped (under 500KB budget)
+- [x] Vendor-core: ~458KB gzipped
 
 #### 13. ESLint/Prettier Consistency - PENDING
 **Action:** Single flat eslint config. Add `prettier` integration. Run `pnpm lint` in CI.

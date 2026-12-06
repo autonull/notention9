@@ -5,6 +5,7 @@ import {configDefaults} from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import nodePolyfills from 'rollup-plugin-node-polyfills';
 import {VitePWA} from 'vite-plugin-pwa';
+import {visualizer} from 'rollup-plugin-visualizer';
 
 // Plugin to exclude test files from production build
 const createExcludeTestsPlugin = (isDev: boolean) => ({
@@ -359,6 +360,12 @@ export default defineConfig(({mode}) => {
                 plugins: [
                     nodePolyfills({
                         include: ['os', 'path', 'url', 'util', 'buffer', 'process', 'events', 'stream', 'crypto', 'assert', 'constants', 'querystring', 'string_decoder', 'punycode', 'sys', 'tty', 'vm', 'zlib', 'fs'],
+                    }),
+                    visualizer({
+                        filename: 'bundle-analysis.html',
+                        open: false,
+                        gzipSize: true,
+                        brotliSize: true,
                     }),
                 ],
             },
