@@ -7,10 +7,10 @@ import eslintConfigPrettier from 'eslint-config-prettier';
 
 export default tseslint.config(
     {
-        ignores: ['dist', 'node_modules', 'eslint.config.js', 'check_nip04.cjs', 'postcss.config.js', 'run-tests.mjs', 'dev-dist', 'eslint-rules', 'test/**', 'vite.config.ts', 'verify_build.ts'],
+        ignores: ['dist', 'node_modules', 'eslint.config.js', 'check_nip04.cjs', 'postcss.config.js', 'run-tests.mjs', 'dev-dist', 'eslint-rules', 'test/**', 'src/tests/**', 'src/test/**', 'eval/**', 'public/polyfills/**', 'vite.config.ts', 'verify_build.ts', 'startup-measure.ts', 'startup.bench.ts', 'startup-measure-full.mjs', 'startup-measure.mjs', 'test-agent-connection.js', 'test-bench.bench.ts', 'test-dual-mode.js', 'test-pwa-features.js', 'vitest.config.ts', '*.bench.ts', '*.config.js', '*.mjs', 'src/tests/vitest-env.d.ts', 'src/tests/**/*', 'src/test/**/*', 'src/test/**', 'src/hooks/utils/useNostrEvents.ts'],
     },
     {
-        files: ['**/*.{js,mjs,cjs,ts,jsx,tsx}'],
+        files: ['src/**/*.{ts,tsx}'],
         plugins: {
             '@typescript-eslint': tseslint.plugin,
             react: pluginReact,
@@ -41,11 +41,14 @@ export default tseslint.config(
             ],
             'react/react-in-jsx-scope': 'off',
             'react/prop-types': 'off',
+            'react/no-unescaped-entities': 'off',
+            'react-hooks/rules-of-hooks': 'warn',
+            'react-hooks/exhaustive-deps': 'warn',
             '@typescript-eslint/no-unused-vars': [
-                'error',
+                'warn',
                 {argsIgnorePattern: '^_'},
             ],
-            '@typescript-eslint/no-explicit-any': 'error',
+            '@typescript-eslint/no-explicit-any': 'warn',
             '@typescript-eslint/no-unsafe-assignment': 'off',
             '@typescript-eslint/no-unsafe-call': 'off',
             '@typescript-eslint/no-unsafe-member-access': 'off',

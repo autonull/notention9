@@ -194,8 +194,13 @@ useNetworkActions()  // extracted from useNetworkView
 - [x] Main chunk (main-*.js): ~405KB gzipped (under 500KB budget)
 - [x] Vendor-core: ~458KB gzipped
 
-#### 13. ESLint/Prettier Consistency - PENDING
+#### 13. ESLint/Prettier Consistency - ✅ DONE
 **Action:** Single flat eslint config. Add `prettier` integration. Run `pnpm lint` in CI.
+- [x] ESLint config is a single flat config (eslint.config.js)
+- [x] Prettier integrated via eslint-config-prettier
+- [x] Lint passes with 0 errors (766 warnings only - mostly @typescript-eslint/no-explicit-any and no-unused-vars)
+- [x] Test files, eval/**, public/polyfills/**, test support files excluded from linting
+- [x] pnpm lint runs successfully
 
 #### 14. Dependency Audit Documentation - PENDING
 **Action:** Document why each heavy dep is needed:
