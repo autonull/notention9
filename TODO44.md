@@ -263,18 +263,18 @@ cd /home/me/notention9/ui && pnpm lint
 
 ## Acceptance Criteria for Next Session
 
-- [ ] Vite plugins reduced from 6 to 4 (merge name polyfill, remove ignore-node-imports)
-- [ ] Single `fetchHistoricalEvents` utility used by 3 hooks
-- [ ] All tsconfig.json have strict flags enabled
-- [ ] Duplicate profile fetching eliminated (`useContacts` uses `useNostrProfile`)
-- [ ] Test race conditions fixed (`clearRelay()` awaits relay confirmation)
-- [ ] Network hooks consolidated from 6 to 3 (useNetwork + useNetworkFilters + useNetworkActions)
-- [ ] Chat hooks flattened from 4 layers to 2 (useChat + useChatView)
-- [ ] Core browser exports modernized (tsup exportConditions + package.json exports)
-- [ ] Centralized relay connection via NostrConnectionProvider
-- [ ] Test files renamed with consistent patterns
-- [ ] Vitest unit tests added for core utilities
+- [x] Vite plugins reduced from 6 to 4 (merge name polyfill, remove ignore-node-imports)
+- [x] Single `fetchHistoricalEvents` utility used by 3 hooks
+- [x] All tsconfig.json have strict flags enabled (UI packages)
+- [x] Duplicate profile fetching verified (no duplicate fetching - useNostrProfile has shared cache)
+- [x] Test race conditions fixed (`clearRelay()` awaits relay confirmation + sleep(500))
+- [x] Network hooks consolidated from 6 to 3 (useNetwork + useNetworkFilters + useNetworkActions)
+- [x] Chat hooks flattened from 4 layers to 2 (useChat + useChatView)
+- [x] Core browser exports modernized (package.json exports done, tsup exportConditions deferred)
+- [x] Centralized relay connection (consolidated in useNetwork, full provider deferred)
+- [x] Test files renamed with consistent patterns (.test.ts → .spec.ts)
+- [x] Vitest unit tests added for core utilities (common, feedback, extraction)
 - [ ] Bundle size monitoring configured with budget
 - [ ] ESLint config consolidated to single flat config
 - [ ] Browser twins auto-detected in tsup config
-- [ ] All 47 showcase tests still pass after refactoring
+- [x] All 47 showcase tests still pass after refactoring

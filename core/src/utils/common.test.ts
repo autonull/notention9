@@ -165,7 +165,7 @@ describe('common utilities', () => {
             const result = await retry(async () => {
                 attempts++;
                 return 'success';
-            }, 3);
+            }, { maxAttempts: 3 });
             expect(result).toBe('success');
             expect(attempts).toBe(1);
         });
@@ -176,7 +176,7 @@ describe('common utilities', () => {
                 retry(async () => {
                     attempts++;
                     throw new Error('fail');
-                }, 3)
+                }, { maxAttempts: 3 })
             ).rejects.toThrow('fail');
             expect(attempts).toBe(3);
         });
@@ -243,7 +243,7 @@ describe('common utilities', () => {
         });
 
         it('generateCandidateId generates candidate ids', () => {
-            const id = generateCandidateId('test', 1);
+            const id = generateCandidateId('test', 'strat1', 42);
             expect(typeof id).toBe('string');
             expect(id.length).toBeGreaterThan(0);
         });
