@@ -1,6 +1,6 @@
 import React, {useMemo, useState} from 'react';
 
-import {useNetworkView} from '../../hooks/useNetworkView';
+import {useNetwork} from '../../hooks/useNetwork';
 import type {Note} from '@notention/core';
 import {findNode, getSubtreeKeys, parseProperties} from '@notention/core';
 import {ProfileHeader} from '../network/ProfileHeader';
@@ -26,7 +26,7 @@ export function NetworkView({matchAgainst}: NetworkViewProps) {
         profiles,
         applyMatchToNote,
         forkNote,
-    } = useNetworkView({matchAgainst});
+    } = useNetwork({matchAgainst});
 
     const [activeFilterId, setActiveFilterId] = useState<string>('all');
 

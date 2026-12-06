@@ -19,77 +19,74 @@
 
 ## Remaining Work - Organized by Priority
 
-### P1 - High Impact, Quick Wins (2-3 hrs total)
+### P1 - High Impact, Quick Wins (2-3 hrs total) - ✅ ALL COMPLETE
 
 #### 1. Consolidate Vite Plugins (ui/vite.config.ts) - ✅ DONE
-**Problem:** 6 custom plugins with overlapping work:
-- `namePolyfillPlugin` (build) + `namePolyfillDevPlugin` (dev) - both inject `__name` polyfill
-- `preserveReactExportsPlugin` - rewrites React imports
-- `coreBrowserVariantPlugin` - rewrites imports to `.browser.ts` (hardcoded list) **✅ Required**
-- `createExcludeTestsPlugin` - marks test files as external
-- `removeDevOnlyPlugin` - removes `__name` from prod builds
-- `ignore-node-imports` - marks Node builtins as external (redundant with `external` in rollupOptions)
+#### 2. Create Shared `fetchHistoricalEvents` Utility - ✅ DONE
+#### 3. Enable Strict TypeScript Flags - ✅ DONE
+#### 4. Fix Duplicate Profile Fetching - ✅ VERIFIED (No Action Needed)
+#### 5. Fix Test Infrastructure Race Conditions - ✅ DONE
+
+---
+
+### P2 - Medium Impact, Moderate Effort (4-6 hrs total)
+
+#### 6. Consolidate Network Hooks - IN PROGRESS
+**Problem:** 6 hooks for network functionality creating deep wrapper chain:
+- `useNetworkData` → `useNetworkView` → components
+- `useNetworkFilters` (separate)
+- `useNetworkActions` (separate)
+- `useNetworkDiscovery` (separate)
+- `useNetworkManagement` (separate)
+
+**Action:** Consolidate into `useNetwork` with composable sub-hooks:
+```typescript
+// New structure
+useNetwork() → { events, isLoading, profiles, connect, disconnect, filter, actions, discovery }
+useNetworkFilters()  // extracted from useNetworkView
+useNetworkActions()  // extracted from useNetworkView
+```
+
+#### 7. Flatten Chat Hooks - PENDING
+**Problem:** 4-layer wrapper: `useChatView` → `useChat` → `useContacts` → `useNostrProfile`
+
+**Action:** Merge into `useChat` + `useChatView` only. `useChat` embeds contact/profile logic inline or uses shared utilities.
+
+#### 8. Modernize Core Browser Exports - PENDING
+**Problem:** 
+- `core/src/utils/common.browser.ts` manually maintained (copy of `common.ts` minus Node APIs)
+- `tsup.config.ts` has hardcoded `BROWSER_TWINS` list for `.browser.ts` rewrites
+- Some files have `.browser.ts`, others don't - inconsistent
+
+**Action:** Replace manual `.browser.ts` + `BROWSER_TWINS` with tsup `exportConditions: ['browser']` + package.json `exports` conditions. Remove manual `.browser.ts` files where possible.
+
+#### 9. Centralize Relay Connection Management - PENDING
+**Problem:** Each hook creates its own `pool.subscribeMany` - no connection pooling, no shared relays config.
+
+**Action:** Single `NostrConnectionProvider` context managing `pool.subscribeMany`, shared across hooks. Part of network hook consolidation (P2.6).
+
+#### 10. Standardize Test File Naming - PENDING
+**Problem:** Inconsistent naming across test directories:
+- `test/journeys/` - `.spec.ts`
+- `test/showcase/` - `.scene.ts`
+- `test/audit/` - `.spec.ts`
+- `test/optimize/` - `.journey.ts`
 
 **Action:** 
-- [x] Merge `namePolyfillPlugin` + `removeDevOnlyPlugin` into single build-time plugin
-- [x] Remove `ignore-node-imports` (handled by `rollupOptions.external`)
-- [x] Keep `coreBrowserVariantPlugin` (required for dev server relative imports)
-- [x] Keep `createExcludeTestsPlugin` (prevents test files in prod build)
-- [x] Keep `preserveReactExportsPlugin` (avoids chunk splitting issues)
+- `.spec.ts` for unit/integration tests
+- `.scene.ts` for visual/screenshot tests
+- `.journey.ts` for optimizer tests
+- Update `playwright.config.ts` `testMatch` patterns
 
-#### 2. Create Shared `fetchHistoricalEvents` Utility - ✅ DONE
-**Problem:** Three hooks duplicate historical fetch logic:
-- `useNostrProfile.ts` - fetches kind:0
-- `useContacts.ts` - fetches kind:3
-- `useNostrEvents.ts` - fetches kinds: [1, 31990]
+#### 11. Add Vitest Unit Tests for Core Logic - PENDING
+**Problem:** Core packages have limited unit tests. Most testing is E2E via Playwright.
 
-**Action:** Create `core/src/utils/nostrQuery.ts` export `fetchHistoricalEvents(pool, relays, filters, timeout)` used by all three hooks.
-- [x] Check if `queryEventsWithTimeout` already serves this purpose (yes, it does)
-- [x] Add `fetchHistoricalEvents` alias export for clarity
-
-#### 3. Enable Strict TypeScript Flags - ✅ DONE
-**Problem:** Multiple tsconfig.json with inconsistent strictness.
-
-**Action:** Add to all tsconfig.json:
-```json
-{
-  "exactOptionalPropertyTypes": true,
-  "noUncheckedIndexedAccess": true,
-  "noImplicitReturns": true,
-  "noFallthroughCasesInSwitch": true
-}
-```
-- [x] core/tsconfig.json
-- [x] ui/tsconfig.json
-- [x] ui/test/tsconfig.json (extends ui)
-- [x] ui/eval/tsconfig.json
-- [x] optimize/tsconfig.json
-- [x] cli/tsconfig.json
-- [x] agent/tsconfig.json
-- [x] simulator/tsconfig.json
-- [x] conformance/tsconfig.json
-- [x] packages/test-utils/tsconfig.json
-- [x] plugins/example-automation/tsconfig.json
-
-#### 4. Fix Duplicate Profile Fetching - ✅ VERIFIED (No Action Needed)
-**Problem:** Two hooks fetch kind:0 events independently:
-- `useNostrProfile` - subscribes to profiles for contacts
-- `useContacts` - also fetches kind:3 (contact list) then could fetch profiles
-
-**Action:** `useContacts` imports `useNostrProfile` for kind:0, only fetches kind:3 itself. Single source of truth.
-
-**Verification:** Current code shows `useContacts` only fetches kind:3 (contact list). `useNostrProfile` fetches kind:0 (profiles) with a shared module-level `profileCache` Map. Components use both hooks as needed. No duplicate fetching occurs.
-
-#### 5. Fix Test Infrastructure Race Conditions - ✅ DONE
-**Problem:** 
-- `SCREENSHOT_ISOLATION` env var but `clearRelay()` is async and might not complete
-- `seed()` calls `clearRelay()` then immediately navigates
-- Relay reset might not propagate to all connected clients
-
-**Action:** `clearRelay()` returns promise resolving after relay confirms; `seed()` awaits it. Add `await sleep(500)` after clear as safety net.
-- [x] `clearRelay()` already awaits relay confirmation (OK response)
-- [x] `seed()` already awaits `clearRelay()`
-- [x] Added `await sleep(500)` after clear as safety net
+**Action:** Add tests for:
+- `core/src/utils/common.ts` - hash, ID, math utilities
+- `core/src/matching/feedback/` - feedback applier, preference learner
+- `core/src/extraction/` - property extraction, confidence calibration
+- `core/src/notes/` - note operations
+- `optimize/src/uisg/` - component generation
 
 ---
 

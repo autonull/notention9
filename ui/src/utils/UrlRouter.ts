@@ -92,7 +92,9 @@ export class UrlRouter {
             const raw = hash.replace(/^#/, '').replace(/^\/+/, '');
             if (!raw) return {...DEFAULT_ROUTE};
 
-            const [pathPart, queryPart = ''] = raw.split('?');
+            const parts = raw.split('?');
+            const pathPart = parts[0] ?? '';
+            const queryPart = parts[1] ?? '';
             const segments = pathPart.split('/').filter(Boolean);
             const first = segments[0]?.toLowerCase();
             const params = new URLSearchParams(queryPart);

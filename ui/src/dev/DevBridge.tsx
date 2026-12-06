@@ -107,8 +107,8 @@ export function DevBridge() {
 function buildPropertyIndex(properties: Property[]): Record<string, string[]> {
     const index: Record<string, string[]> = {};
     for (const prop of properties) {
-        if (!index[prop.key]) index[prop.key] = [];
-        index[prop.key].push(...prop.values);
+        const arr = index[prop.key] ?? (index[prop.key] = []);
+        arr.push(...prop.values);
     }
     return index;
 }

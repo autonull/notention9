@@ -2,7 +2,11 @@ import type {RegisteredAction} from '@notention/core/ui/actionRegistry';
 
 /** First letters of each word, e.g. "Open Settings" → "os". */
 export function wordInitials(text: string): string {
-    return text.split(/[^\p{L}\p{N}]+/u).filter(Boolean).map(word => word[0].toLowerCase()).join('');
+    return text
+        .split(/[^\p{L}\p{N}]+/u)
+        .filter(Boolean)
+        .map(word => word.charAt(0).toLowerCase())
+        .join('');
 }
 
 /**

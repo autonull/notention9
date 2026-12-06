@@ -107,6 +107,7 @@ export function useTouchGestures({
         if (disabled) return;
 
         const touch = e.touches[0];
+        if (!touch) return;
         const now = Date.now();
 
         touchStartRef.current = {x: touch.clientX, y: touch.clientY, time: now};
@@ -134,6 +135,7 @@ export function useTouchGestures({
         if (disabled || !touchStartRef.current) return;
 
         const touch = e.touches[0];
+        if (!touch) return;
         touchCurrentRef.current = {x: touch.clientX, y: touch.clientY, time: Date.now()};
 
         const element = elementRef.current;
