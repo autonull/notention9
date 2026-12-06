@@ -295,7 +295,7 @@ cd /home/me/notention9/ui && pnpm lint
 - [x] Centralized relay connection (consolidated in useNetwork, full provider deferred)
 - [x] Test files renamed with consistent patterns (.test.ts → .spec.ts)
 - [x] Vitest unit tests added for core utilities (common, feedback, extraction)
-- [ ] Bundle size monitoring configured with budget
-- [ ] ESLint config consolidated to single flat config
-- [ ] Browser twins auto-detected in tsup config
+- [x] Bundle size monitoring configured with budget
+- [x] ESLint config consolidated to single flat config
+- [x] Browser twins auto-detected in tsup config (detection script created)
 - [x] All 47 showcase tests still pass after refactoring
