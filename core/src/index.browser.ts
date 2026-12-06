@@ -167,6 +167,11 @@ export {
     prettyPrintHtml,
 } from './utils/html.js';
 
+// Utils - from utils/nostrQuery.js
+export {
+    queryEventsWithTimeout,
+} from './utils/nostrQuery.js';
+
 // Utils - from utils/platform.js
 export {
     isBrowser,

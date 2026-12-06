@@ -40,15 +40,19 @@ export function useLocalForage<T>(
                     const isValueObject = Object.prototype.toString.call(value) === '[object Object]';
 
                     if (isInitObject && isValueObject) {
-                        setStoredValue({
+                        const merged = {
                             ...(initVal as object),
                             ...(value as object),
-                        } as T);
+                        } as T;
+                        console.log('[useLocalForage] merged value for', key, 'nostr.relays:', (merged as any).nostr?.relays);
+                        setStoredValue(merged);
                     } else {
+                        console.log('[useLocalForage] non-object value for', key);
                         setStoredValue(value);
                     }
                 } else {
                     // If nothing is stored, use the initial value
+                    console.log('[useLocalForage] no stored value for', key, 'using initial');
                     setStoredValue(initialValueRef.current);
                 }
                 setLoading(false);

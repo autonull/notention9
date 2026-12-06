@@ -14,6 +14,7 @@ import { NetworkView } from '../views/NetworkView';
 import { ChatPanel } from '../chat/ChatPanel';
 import { NotePreview } from './NotePreview';
 import { PALETTE_SCOPES } from '../../config/uiSurfaces';
+import { getUrlRouter } from '../../utils/UrlRouter';
 import { scoreMatch } from '../../utils/searchScore';
 import { announceToScreenReader } from '../../utils/announce';
 import { useFocusTrap } from '../ui/Overlay';
@@ -179,6 +180,16 @@ export function CommandPalette({ isOpen, onClose, onAction }: CommandPaletteProp
             window.removeEventListener('open-chat', openChat);
         };
     }, []);
+
+    // Sync scope with URL route on mount/open
+    useEffect(() => {
+        if (!isOpen) return;
+        const router = getUrlRouter();
+        const route = router.getCurrentRoute();
+        if (route.chat) setScope('chat');
+        else if (route.explore) setScope('explore');
+        else setScope('search');
+    }, [isOpen]);
 
     // Handle keyboard navigation
     useEffect(() => {

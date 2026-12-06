@@ -6,6 +6,7 @@ import {
     extractPropertiesFromTags,
     hexToBytes,
     pool,
+    queryEventsWithTimeout,
     SEMANTIC_NOTE_KIND
 } from '@notention/core';
 
@@ -127,9 +128,16 @@ export function useNostrEvents(
         }
     }, [batchMs, flushBatch]);
 
-    const connect = useCallback(() => {
+    const connect = useCallback(async () => {
         if (isConnectedRef.current) return;
         
+        // Don't connect if no relays configured
+        if (!relays || relays.length === 0) {
+            console.log('[useNostrEvents] connect skipped: no relays');
+            return;
+        }
+        
+        console.log('[useNostrEvents] connect called, relays:', relays);
         setIsLoading(true);
         setError(null);
         seenEventIdsRef.current.clear();
@@ -143,6 +151,24 @@ export function useNostrEvents(
         try {
             const {kinds: currentKinds, limit: currentLimit, filters: currentFilters} = optionsRef.current;
             
+            // Fetch historical events first (before subscribing to live events)
+            try {
+                console.log('[useNostrEvents] querying historical events...');
+                const historicalEvents = await queryEventsWithTimeout(
+                    pool,
+                    relays,
+                    [{kinds: currentKinds, limit: currentLimit, ...currentFilters}],
+                    5000
+                );
+                console.log('[useNostrEvents] historical events fetched:', historicalEvents.length);
+                for (const event of historicalEvents) {
+                    handleEvent(event);
+                }
+            } catch (e) {
+                console.log('[useNostrEvents] historical query failed:', e);
+                // Ignore fetch errors, subscription will catch live events
+            }
+
             subscriptionRef.current = pool.subscribeMany(
                 relays,
                 {kinds: currentKinds, limit: currentLimit, ...currentFilters},
@@ -150,11 +176,14 @@ export function useNostrEvents(
             );
 
             isConnectedRef.current = true;
+            console.log('[useNostrEvents] subscription created, setting loading timeout:', loadingTimeoutMs);
 
             loadingTimeoutRef.current = setTimeout(() => {
+                console.log('[useNostrEvents] loading timeout fired');
                 setIsLoading(false);
             }, loadingTimeoutMs);
         } catch (err) {
+            console.log('[useNostrEvents] connect error:', err);
             const error = err instanceof Error ? err : new Error(String(err));
             setError(error);
             setIsLoading(false);
@@ -202,13 +231,43 @@ export function useNostrEvents(
         };
     }, []); // Only run once on mount/unmount
 
-    // Reconnect when relays or kinds change
+    // Reconnect when relays or kinds change, or connect when relays become available
+    const prevRelaysRef = useRef(relays);
+    const prevKindsRef = useRef(kinds);
+    const prevLimitRef = useRef(limit);
+
+    const arraysEqual = (a: unknown[], b: unknown[]) => {
+        if (a === b) return true;
+        if (!a || !b || a.length !== b.length) return false;
+        for (let i = 0; i < a.length; i++) {
+            if (a[i] !== b[i]) return false;
+        }
+        return true;
+    };
+
     useEffect(() => {
-        if (isConnectedRef.current) {
+        const relaysChanged = prevRelaysRef.current !== relays;
+        const kindsChanged = !arraysEqual(prevKindsRef.current as unknown[], kinds as unknown[]);
+        const limitChanged = prevLimitRef.current !== limit;
+        const relaysNowAvailable = relays && relays.length > 0 && (!prevRelaysRef.current || prevRelaysRef.current.length === 0);
+
+        console.log('[useNostrEvents] reconnect check:', {relaysChanged, kindsChanged, limitChanged, relaysNowAvailable, isConnected: isConnectedRef.current, relays});
+
+        if (isConnectedRef.current && (relaysChanged || kindsChanged || limitChanged)) {
+            console.log('[useNostrEvents] reconnecting...');
+            prevRelaysRef.current = relays;
+            prevKindsRef.current = kinds;
+            prevLimitRef.current = limit;
             disconnect();
             connect();
+        } else if (relaysNowAvailable && !isConnectedRef.current) {
+            console.log('[useNostrEvents] connecting for first time (relays now available)...');
+            prevRelaysRef.current = relays;
+            prevKindsRef.current = kinds;
+            prevLimitRef.current = limit;
+            connect();
         }
-    }, [relays, kinds, limit, connect, disconnect]);
+    }, [relays, kinds, limit, disconnect, connect]);
 
     return {
         events,

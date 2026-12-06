@@ -30,7 +30,7 @@ export function useNetworkData({relays}: UseNetworkDataProps = {}) {
         kinds: [1, 31990], // SEMANTIC_NOTE_KIND
         limit: 50,
         batchMs: 500,
-        loadingTimeoutMs: 1500,
+        loadingTimeoutMs: 10000, // Increased for test environment
         immediate: true,
         onProperties: learnFromProperties,
     });

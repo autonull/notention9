@@ -34,6 +34,9 @@ export default defineConfig({
         trace: 'retain-on-failure',
         screenshot: 'only-on-failure',
         video: 'off',
+        env: {
+            SCREENSHOT_ISOLATION: '1',
+        },
         launchOptions: {
             args: [
                 '--disable-dev-shm-usage',
@@ -70,12 +73,13 @@ export default defineConfig({
         {
             name: 'showcase',
             testMatch: 'showcase/**/*.scene.ts',
-            // Scenes seed their own workspace in an isolated context, so they can run in parallel.
-            fullyParallel: true,
+            // Run serially to ensure test isolation (shared relay)
+            fullyParallel: false,
             use: {
                 viewport: {width: 1440, height: 900},
             },
             timeout: 120_000,
+            require: ['./showcase/setup.ts'],
         },
         {
             name: 'audit',
@@ -97,7 +101,7 @@ export default defineConfig({
         {
             command: uiCommand,
             url: `http://localhost:${UI_PORT}`,
-            reuseExistingServer: false,
+            reuseExistingServer: true,
             timeout: IS_CI ? 60_000 : 240_000,
             cwd: path.resolve(ROOT, '../..'),
         },

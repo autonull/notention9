@@ -5,9 +5,14 @@ import {isolateNetwork} from '../fixtures/routes';
 import {demoNotes, defaultSettings, property} from '../fixtures/workspace';
 import {generateSecretKey, getPublicKey} from 'nostr-tools';
 import {STORAGE_KEYS} from '../../src/config/storageKeys';
+import {clearRelay} from '../support/relay';
 
 test.beforeEach(async ({page}) => {
     await isolateNetwork(page);
+    // Clear relay between tests to ensure isolation
+    await clearRelay();
+    // Small wait to ensure relay is fully cleared
+    await new Promise(r => setTimeout(r, 500));
 });
 
 const gallery = async (

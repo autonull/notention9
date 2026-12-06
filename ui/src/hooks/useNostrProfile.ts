@@ -1,6 +1,6 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
 import type {NostrEvent, NostrProfile} from '@notention/core';
-import {Logger, pool, resolveRelays} from '@notention/core';
+import {Logger, pool, queryEventsWithTimeout, resolveRelays} from '@notention/core';
 import {useSettings} from './useSettingsContext';
 
 const profileCache = new Map<string, NostrProfile>();
@@ -31,60 +31,91 @@ export function useNostrProfile(
     });
 
     useEffect(() => {
-        const currentPubkeys = pubkeysRef.current;
+        let cancelled = false;
 
-        const pubkeysToFetch = currentPubkeys.filter(
-            (pk) => !profileCache.has(pk) && !requestedPubkeys.has(pk)
-        );
+        const runEffect = async () => {
+            const currentPubkeys = pubkeysRef.current;
 
-        // If nothing to fetch, just ensure we have latest from cache (in case cache updated elsewhere)
-        if (pubkeysToFetch.length === 0) {
-            setProfiles((currentProfiles) => {
-                const newProfiles: Record<string, NostrProfile> = {};
-                let hasChanged = false;
+            const pubkeysToFetch = currentPubkeys.filter(
+                (pk) => !profileCache.has(pk) && !requestedPubkeys.has(pk)
+            );
 
-                currentPubkeys.forEach((pk) => {
-                    if (profileCache.has(pk)) {
-                        newProfiles[pk] = profileCache.get(pk)!;
-                        if (currentProfiles[pk] !== newProfiles[pk]) {
-                            hasChanged = true;
+            // If nothing to fetch, just ensure we have latest from cache (in case cache updated elsewhere)
+            if (pubkeysToFetch.length === 0) {
+                setProfiles((currentProfiles) => {
+                    const newProfiles: Record<string, NostrProfile> = {};
+                    let hasChanged = false;
+
+                    currentPubkeys.forEach((pk) => {
+                        if (profileCache.has(pk)) {
+                            newProfiles[pk] = profileCache.get(pk)!;
+                            if (currentProfiles[pk] !== newProfiles[pk]) {
+                                hasChanged = true;
+                            }
                         }
+                    });
+
+                    if (
+                        hasChanged ||
+                        Object.keys(newProfiles).length !== Object.keys(currentProfiles).length
+                    ) {
+                        return newProfiles;
                     }
+                    return currentProfiles;
                 });
-
-                if (
-                    hasChanged ||
-                    Object.keys(newProfiles).length !== Object.keys(currentProfiles).length
-                ) {
-                    return newProfiles;
-                }
-                return currentProfiles;
-            });
-            return;
-        }
-
-        pubkeysToFetch.forEach((pk) => requestedPubkeys.add(pk));
-
-        const handleEvent = (event: NostrEvent) => {
-            try {
-                const profile = JSON.parse(event.content) as NostrProfile;
-                profileCache.set(event.pubkey, profile);
-                setProfiles((prev) => ({...prev, [event.pubkey]: profile}));
-            } catch (e) {
-                Logger.getInstance().warn('Failed to parse Nostr profile', e instanceof Error ? e : new Error(String(e)));
+                return;
             }
+
+            pubkeysToFetch.forEach((pk) => requestedPubkeys.add(pk));
+
+            const handleEvent = (event: NostrEvent) => {
+                try {
+                    const profile = JSON.parse(event.content) as NostrProfile;
+                    profileCache.set(event.pubkey, profile);
+                    if (!cancelled) {
+                        setProfiles((prev) => ({...prev, [event.pubkey]: profile}));
+                    }
+                } catch (e) {
+                    Logger.getInstance().warn('Failed to parse Nostr profile', e instanceof Error ? e : new Error(String(e)));
+                }
+            };
+
+            // Fetch historical profile events first (before subscribing to new ones)
+            try {
+                const events = await queryEventsWithTimeout(
+                    pool,
+                    relays,
+                    [{kinds: [0], authors: pubkeysToFetch, limit: pubkeysToFetch.length}],
+                    5000
+                );
+                for (const event of events) {
+                    handleEvent(event);
+                }
+            } catch {
+                // Ignore fetch errors, subscription will catch live events
+            }
+
+            if (cancelled) return;
+
+            const sub = pool.subscribeMany(
+                relays,
+                {kinds: [0], authors: pubkeysToFetch},
+                {
+                    onevent: handleEvent,
+                }
+            );
+
+            return () => {
+                sub.close();
+            };
         };
 
-        const sub = pool.subscribeMany(
-            relays,
-            {kinds: [0], authors: pubkeysToFetch},
-            {
-                onevent: handleEvent,
-            }
-        );
-
+        const cleanup = runEffect();
         return () => {
-            sub.close();
+            cancelled = true;
+            if (cleanup && typeof cleanup.then === 'function') {
+                cleanup.then((fn) => fn?.());
+            }
         };
     }, [pubkeysKey, relays]);
 

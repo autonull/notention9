@@ -89,7 +89,9 @@ const namePolyfillDevPlugin = {
         // Only inject in development mode
         // Apply to ALL modules (including node_modules) that might use __name
         // Skip CSS and JSON files - they should not be transformed
-        if (!id.endsWith('.css') && !id.endsWith('.json') && !code.includes('var __name = function __name')) {
+        // Skip entry point (index.tsx) to avoid breaking React preamble detection
+        const isEntryPoint = id.endsWith('/src/index.tsx') || id.endsWith('\\src\\index.tsx') || id.includes('index.html');
+        if (!id.endsWith('.css') && !id.endsWith('.json') && !isEntryPoint && !code.includes('var __name = function __name')) {
             // Check if this module calls __name (indicating it needs the polyfill)
             const callsName = code.includes('__name(');
             const hasDefineProperty = code.includes('Object.defineProperty(fn, \'name\')');

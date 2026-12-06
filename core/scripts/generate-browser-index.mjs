@@ -25,10 +25,10 @@ export * from './export/index.js';
 
 // Utils
 export * from './utils/index.js';
-export * from './utils/common.js';
 export * from './utils/html.js';
 export * from './utils/PluginSystem.js';
 export * from './utils/cliOutput.js';
+export * from './utils/nostrQuery.js';
 
 // Fixtures
 export * from './fixtures/index.js';

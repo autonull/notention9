@@ -5,6 +5,9 @@ import {isolateNetwork} from '../fixtures/routes';
 import {demoNotes, defaultSettings} from '../fixtures/workspace';
 import {clearRelay, event, identity, publish, RELAY_URL} from '../support/relay';
 
+// Prevent seed from clearing the relay - events are published in beforeAll
+process.env.SCREENSHOT_ISOLATION = '1';
+
 const now = Math.floor(Date.now() / 1000);
 
 const john = identity();

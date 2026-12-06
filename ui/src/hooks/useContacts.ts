@@ -1,11 +1,11 @@
 import { useMemo, useState, useEffect, useCallback } from 'react';
 import { getPublicKey } from 'nostr-tools';
-import { Contact, hexToBytes, pool, resolveRelays } from '@notention/core';
+import { Contact, hexToBytes, pool, queryEventsWithTimeout, resolveRelays } from '@notention/core';
 import { useSettings } from './useSettingsContext';
 import { nostrService } from '../services/NostrService';
 
 export function useContacts() {
-    const { settings } = useSettings();
+    const { settings, settingsLoading } = useSettings();
     const [contacts, setContacts] = useState<Contact[]>([]);
     const [isLoading, setIsLoading] = useState(true);
 
@@ -14,35 +14,68 @@ export function useContacts() {
     const relays = useMemo(() => resolveRelays(settings.nostr.relays), [settings.nostr.relays]);
 
     useEffect(() => {
-        if (!pubkey) {
+        if (settingsLoading || !pubkey) {
             setIsLoading(false);
             return;
         }
 
-        const sub = pool.subscribeMany(
-            relays,
-            { kinds: [3], authors: [pubkey], limit: 1 },
-            {
-                onevent: (event) => {
-                    const newContacts: Contact[] = event.tags
+        let cancelled = false;
+
+        const runEffect = async () => {
+            // Fetch historical contact list events first
+            try {
+                const events = await queryEventsWithTimeout(
+                    pool,
+                    relays,
+                    [{kinds: [3], authors: [pubkey], limit: 1}],
+                    5000
+                );
+                if (!cancelled && events.length > 0) {
+                    const latestEvent = events[events.length - 1];
+                    const newContacts: Contact[] = latestEvent.tags
                         .filter((tag) => tag[0] === 'p' && tag[1])
                         .map((tag) => ({ pubkey: tag[1] }));
                     setContacts(newContacts);
-                    setIsLoading(false);
-                },
-                onclose: () => setIsLoading(false),
+                }
+            } catch {
+                // Ignore fetch errors, subscription will catch live events
             }
-        );
 
-        const timer = setTimeout(() => {
-            setIsLoading(false);
-        }, 3000);
+            if (cancelled) return;
 
-        return () => {
-            clearTimeout(timer);
-            sub.close();
+            const sub = pool.subscribeMany(
+                relays,
+                {kinds: [3], authors: [pubkey], limit: 1},
+                {
+                    onevent: (event) => {
+                        const newContacts: Contact[] = event.tags
+                            .filter((tag) => tag[0] === 'p' && tag[1])
+                            .map((tag) => ({ pubkey: tag[1] }));
+                        setContacts(newContacts);
+                        setIsLoading(false);
+                    },
+                    onclose: () => setIsLoading(false),
+                }
+            );
+
+            const timer = setTimeout(() => {
+                setIsLoading(false);
+            }, 3000);
+
+            return () => {
+                clearTimeout(timer);
+                sub.close();
+            };
         };
-    }, [pubkey, relays]);
+
+        const cleanup = runEffect();
+        return () => {
+            cancelled = true;
+            if (cleanup && typeof cleanup.then === 'function') {
+                cleanup.then((fn) => fn?.());
+            }
+        };
+    }, [pubkey, relays, settingsLoading]);
 
     const addContact = useCallback(async (newPubkey: string) => {
         await nostrService.addContact(newPubkey);
