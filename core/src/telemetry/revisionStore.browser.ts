@@ -3,50 +3,9 @@
  * RevisionStore is Node.js only (file system)
  */
 
-export interface Revision {
-    id: string;
-    seamRole: string;
-    strategy: StrategyArtifact;
-    author: 'human' | 'model';
-    model?: string;
-    promptHash?: string;
-    parentRevisionId?: string;
-    evaluationId?: string;
-    verdict?: 'pass' | 'fail' | 'inconclusive';
-    status: RevisionStatus;
-    consentedBy?: string;
-    consentedAt?: string;
-    activatedAt?: string;
-    rolledBackAt?: string;
-    rollbackReason?: string;
-    createdAt: string;
-    updatedAt: string;
-    tags?: string[];
-}
+import type { Revision, StrategyArtifact, RevisionStatus, RevisionStoreConfig } from '../schemas/sharedTypes.js';
 
-export interface StrategyArtifact {
-    id: string;
-    seamId: string;
-    version: string;
-    params: Record<string, unknown>;
-    code?: string;
-    componentType?: string;
-}
-
-export type RevisionStatus =
-    | 'draft'
-    | 'evaluating'
-    | 'evaluated'
-    | 'awaiting-consent'
-    | 'consented'
-    | 'active'
-    | 'rolled-back'
-    | 'superseded'
-    | 'rejected';
-
-export interface RevisionStoreConfig {
-    maxRevisionsPerSeam?: number;
-}
+export type { Revision, StrategyArtifact, RevisionStatus, RevisionStoreConfig };
 
 export class RevisionStore {
     constructor() {

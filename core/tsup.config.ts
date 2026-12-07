@@ -47,7 +47,6 @@ const browserEntries = {
   'export/index': 'src/export/index.ts',
   // Utils
   'utils/index': 'src/utils/index.browser.ts',
-  'utils/common': 'src/utils/common.browser.ts',
   'utils/html': 'src/utils/html.ts',
   'utils/nostrQuery': 'src/utils/nostrQuery.ts',
   'eval/commitmentLifecycle': 'src/eval/commitmentLifecycle.ts',

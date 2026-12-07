@@ -3,54 +3,10 @@
  * Ledger is Node.js only (file system)
  */
 
-export type LedgerEventType =
-    | 'run:started'
-    | 'run:completed'
-    | 'run:failed'
-    | 'case:started'
-    | 'case:completed'
-    | 'case:failed'
-    | 'case:skipped'
-    | 'strategy:resolved'
-    | 'strategy:rendered'
-    | 'verdict:computed'
-    | 'gate:evaluated'
-    | 'revision:created'
-    | 'revision:evaluated'
-    | 'revision:consented'
-    | 'revision:activated'
-    | 'revision:rolled-back'
-    | 'revision:superseded'
-    | 'revision:rejected'
-    | 'consent:requested'
-    | 'consent:granted'
-    | 'consent:denied'
-    | 'optimizer:cycle:started'
-    | 'optimizer:cycle:completed'
-    | 'optimizer:candidate:evaluated';
+import type { LedgerEvent, LedgerEventType, LedgerPayload } from '../schemas/sharedTypes.js';
 
-export type LedgerPayload = any;
-
-export interface LedgerEvent {
-    id: string;
-    type: LedgerEventType;
-    runId?: string;
-    caseId?: string;
-    revisionId?: string;
-    evaluationId?: string;
-    actor: 'system' | 'human' | 'model';
-    userId?: string;
-    modelId?: string;
-    payload: LedgerPayload;
-    timestamp: string;
-    durationMs?: number;
-    hash: string;
-}
-
-// Runtime exports for type compatibility (values are never used in browser)
-export const LedgerEventType = {} as Record<LedgerEventType, LedgerEventType>;
-export const LedgerPayload = {} as LedgerPayload;
-export const LedgerEvent = {} as LedgerEvent;
+// Types are available from @notention/core/schemas/sharedTypes
+// Runtime stubs only - no type re-exports needed
 
 export class Ledger {
     static getInstance(): never {

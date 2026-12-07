@@ -6,19 +6,19 @@
 import { readQualityCases, type QualityCase, type ExtractionExpectation, type MatchExpectation } from './caseManifest.js';
 import { evaluateExtraction, evaluateMatch } from './verdict.js';
 
-// Type for the extraction engine (to be implemented by consumer)
-interface ExtractionEngine {
+/** Type for the extraction engine (to be implemented by consumer) */
+export interface ExtractionEngine {
     extract(input: string): Promise<Record<string, string[]>>;
 }
 
-// Type for the match engine (to be implemented by consumer)
-interface MatchEngine {
+/** Type for the match engine (to be implemented by consumer) */
+export interface QualityMatchEngine {
     match(query: string, notes: any[]): Promise<Array<{ noteId: string; score: number }>>;
 }
 
 export interface QualityRunConfig {
     extractionEngine?: ExtractionEngine;
-    matchEngine?: MatchEngine;
+    matchEngine?: QualityMatchEngine;
     notes?: any[];             // For match evaluation
     repetitions?: number;      // Default 1
 }

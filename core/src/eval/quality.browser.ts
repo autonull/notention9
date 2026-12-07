@@ -3,34 +3,9 @@
  * Quality evaluation is Node.js only
  */
 
-export interface ExtractionEngine {
-    extract(input: string): Promise<Record<string, string[]>>;
-}
+import type { ExtractionEngine, QualityMatchEngine, QualityRunConfig, QualityCaseResult } from './quality.js';
 
-export interface MatchEngine {
-    match(query: string, notes: any[]): Promise<Array<{ noteId: string; score: number }>>;
-}
-
-export interface QualityRunConfig {
-    extractionEngine?: ExtractionEngine;
-    matchEngine?: MatchEngine;
-    notes?: any[];
-    repetitions?: number;
-}
-
-export interface QualityCaseResult {
-    caseId: string;
-    qualityFamily: 'extraction' | 'match';
-    repetition: number;
-    metrics: {
-        precision?: number;
-        recall?: number;
-        f1?: number;
-    };
-    details: string[];
-    success: boolean;
-    error?: string;
-}
+export type { ExtractionEngine, QualityMatchEngine, QualityRunConfig, QualityCaseResult };
 
 export async function runQualityCase(): Promise<never> {
     throw new Error('runQualityCase is only available in Node.js');
