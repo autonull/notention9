@@ -227,7 +227,8 @@ export function scanSurfaces(): ScannedSurface[] {
         'OntologyNodeItem', 'OntologySuggestionItem', 'EnhancedPropertyValueInput',
         'LanguageSelector', 'TiptapEditor', 'HybridEditor', 'MatchList',
         'AttributeList',
-        'Page' // Storybook Page component (not a real UI surface)
+        'Page', // Storybook Page component (not a real UI surface)
+        'HelpView' // Help view (full page, not a surface)
     ]);
     
     for (const file of uiFiles) {

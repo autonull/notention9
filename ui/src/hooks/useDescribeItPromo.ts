@@ -89,7 +89,7 @@ export function useDescribeItPromo(options: UseDescribeItPromoOptions = {}): Des
   }, [variant]);
 
   const onActivate = useCallback(() => {
-    window.location.hash = '#/describe-it';
+    window.dispatchEvent(new CustomEvent('open-describe-it'));
     onDismiss();
   }, [onDismiss]);
 
@@ -105,7 +105,7 @@ export function useDescribeItPromo(options: UseDescribeItPromoOptions = {}): Des
 
 export function useDescribeItShortcut(): { onOpenDescribeIt: () => void } {
   const onOpenDescribeIt = useCallback(() => {
-    window.location.hash = '#/describe-it';
+    window.dispatchEvent(new CustomEvent('open-describe-it'));
   }, []);
 
   return { onOpenDescribeIt };
