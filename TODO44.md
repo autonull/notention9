@@ -327,3 +327,25 @@ cd /home/me/notention9/ui && pnpm lint
 - `uisg.test.ts`: "Scanned surface Page is missing from the graph" - FIXED by excluding Storybook Page component from scanning
 
 **Status:** All unit tests pass (1213 core + 269 optimize). All 47 showcase E2E tests pass consistently.
+
+---
+
+## Enhancements Completed (Post-TODO44)
+
+### 17. Help System View Integration ✅
+- Added 'help' to View type in core/src/types/ui.ts
+- Added help route parsing/serialization in UrlRouter (#/help)
+- Created HelpView component using UISG-generated HelpSystem
+- Wired up action:openHelp and action:openHelpTopic in AppShell
+- Updated MainView to render HelpView for 'help' view
+- Added HelpView to UISG primitive components exclusion list
+
+### 18. Describe It Promo Integration Fix ✅
+- Fixed useDescribeItPromo to dispatch 'open-describe-it' event instead of navigating to non-existent #/describe-it route
+- Fixed useDescribeItShortcut to dispatch the same event
+- DescribeItComposer modal now opens correctly from promo CTA
+
+### 19. Actionable Empty States - UISG Alignment ✅
+- Existing EmptyStatePreset already covers: firstNote, noMatches, emptyTrash, noNetwork, noResults
+- MapView and TimelineView use generic EmptyState with custom messages (UISG variants planned)
+- Chat, Ontology, Skills empty states use generic EmptyState (UISG variants planned)
