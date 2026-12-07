@@ -7,7 +7,7 @@ import type { Property } from '../types/index.js';
 import { addProperty, getProperties, hasProperty } from './propertyUtils.js';
 import { parseQuantity } from '../notes/quantities/index.js';
 import { OntologyService } from '../ontology/ontologyService.js';
-import { REGEX } from '../config.js';
+import { REGEX } from '../config/index.js';
 import {
     PATTERNS as CORE_PATTERNS,
     INTENTS,

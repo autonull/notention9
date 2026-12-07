@@ -7,7 +7,7 @@ import type { OntologyNode, OntologyAttribute, Property, Note, PropertyType } fr
 import { OntologyService } from '../ontology/ontologyService.js';
 import { findAttributeDef, buildAttributeIndex, traverseTree } from '../ontology/ontologyCore.js';
 import { getAllOperators } from '../ontology/operators.js';
-import { ISODATE_REGEX, GEO_REGEX, RANGE_REGEX } from '../config.js';
+import { ISODATE_REGEX, GEO_REGEX, RANGE_REGEX } from '../config/index.js';
 
 // ============================================================================
 // Types

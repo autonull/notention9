@@ -8,7 +8,7 @@ import { hexToBytes } from '../../utils/encoding.js';
 import { Logger } from '../../utils/logging.js';
 import { DEFAULT_RELAYS, resolveRelays } from '../../config/nostr.js';
 import { queryEventsWithTimeout } from '../../utils/nostrQuery.js';
-import { withTimeout } from '../../utils/common.js';
+import { withTimeout } from '../../utils/async.js';
 import { redactPIIForTransport } from '../../utils/piiRedaction.js';
 import { relayHealthManager, type RelayHealthMetrics } from './relayHealth.js';
 

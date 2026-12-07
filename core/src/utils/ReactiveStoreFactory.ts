@@ -10,6 +10,26 @@ import { createInitialState } from './ReactiveStoreTypes.js';
 import type { View, NoteMode, NotesSection, NotesGroup, SidebarViewMode, SortOrder, NoteTab, SettingsTab, AppSettings, Note } from '../types/index.js';
 import type { GeoCoords } from '../utils/geo.js';
 
+/** Create a simple setter action for a nested state path */
+function createSetter<P extends keyof ReactiveStoreState>(
+    state: ReturnType<typeof createStore<ReactiveStoreState>>,
+    parentKey: P
+): <K extends keyof ReactiveStoreState[P]>(childKey: K) => (value: ReactiveStoreState[P][K]) => void {
+    return (childKey) => (value) => state.update(s => ({
+        [parentKey]: { ...(s[parentKey] as object), [childKey]: value }
+    } as Partial<ReactiveStoreState>));
+}
+
+/** Create a simple setter action for a top-level state key */
+function createTopLevelSetter<T>(
+    state: ReturnType<typeof createStore<ReactiveStoreState>>,
+    key: keyof ReactiveStoreState
+): (value: T | ((prev: T) => T)) => void {
+    return (value) => state.update(s => ({
+        [key]: typeof value === 'function' ? (value as (prev: T) => T)(s[key] as T) : value
+    } as Partial<ReactiveStoreState>));
+}
+
 /** Create the reactive store with all selectors and actions */
 export function createReactiveStore(initialState?: Partial<ReactiveStoreState>): ReactiveStore {
     const state = createStore<ReactiveStoreState>({
@@ -51,27 +71,33 @@ export function createReactiveStore(initialState?: Partial<ReactiveStoreState>):
     const notesLoading = state.select(s => s.notesLoading);
 
     // --- Actions ---
+    const navSetter = createSetter(state, 'navigation');
+    const selSetter = createSetter(state, 'selection');
+    const notifSetter = createSetter(state, 'notification');
+    const uiSetter = createSetter(state, 'ui');
+    const locSetter = createSetter(state, 'location');
+
     const actions: ReactiveStoreActions = {
         // Navigation
-        setActiveView: (view) => state.update({ navigation: { ...state.get().navigation, activeView: view } }),
-        setSidebarViewMode: (mode) => state.update({ navigation: { ...state.get().navigation, sidebarViewMode: mode } }),
-        setIsSidebarOpen: (open) => state.update({ navigation: { ...state.get().navigation, isSidebarOpen: open } }),
-        setSearchTerm: (term) => state.update({ navigation: { ...state.get().navigation, searchTerm: term } }),
-        setSortOrder: (order) => state.update({ navigation: { ...state.get().navigation, sortOrder: order } }),
-        setNotesSection: (section) => state.update({ navigation: { ...state.get().navigation, notesSection: section } }),
-        setNotesMode: (mode) => state.update({ navigation: { ...state.get().navigation, notesMode: mode } }),
-        setNotesGroup: (group) => state.update({ navigation: { ...state.get().navigation, notesGroup: group } }),
-        setHistoryShare: (share) => state.update({ navigation: { ...state.get().navigation, historyShare: share } }),
-        setContextShare: (share) => state.update({ navigation: { ...state.get().navigation, contextShare: share } }),
-        setIsContextOpen: (open) => state.update({ navigation: { ...state.get().navigation, isContextOpen: open } }),
-        setNoteTab: (tab) => state.update({ navigation: { ...state.get().navigation, noteTab: tab } }),
-        setSettingsTab: (tab) => state.update({ navigation: { ...state.get().navigation, settingsTab: tab } }),
-        setUisgMode: (mode) => state.update({ navigation: { ...state.get().navigation, uisgMode: mode } }),
+        setActiveView: navSetter('activeView'),
+        setSidebarViewMode: navSetter('sidebarViewMode'),
+        setIsSidebarOpen: navSetter('isSidebarOpen'),
+        setSearchTerm: navSetter('searchTerm'),
+        setSortOrder: navSetter('sortOrder'),
+        setNotesSection: navSetter('notesSection'),
+        setNotesMode: navSetter('notesMode'),
+        setNotesGroup: navSetter('notesGroup'),
+        setHistoryShare: navSetter('historyShare'),
+        setContextShare: navSetter('contextShare'),
+        setIsContextOpen: navSetter('isContextOpen'),
+        setNoteTab: navSetter('noteTab'),
+        setSettingsTab: navSetter('settingsTab'),
+        setUisgMode: navSetter('uisgMode'),
 
         // Selection
-        setSelectedNoteId: (id) => state.update({ selection: { ...state.get().selection, selectedNoteId: id } }),
-        setMatchingNoteId: (id) => state.update({ selection: { ...state.get().selection, matchingNoteId: id } }),
-        setSelectedChatPubkey: (pubkey) => state.update({ selection: { ...state.get().selection, selectedChatPubkey: pubkey } }),
+        setSelectedNoteId: selSetter('selectedNoteId'),
+        setMatchingNoteId: selSetter('matchingNoteId'),
+        setSelectedChatPubkey: selSetter('selectedChatPubkey'),
 
         // Notifications
         addMatch: (note) => state.update(s => ({
@@ -92,11 +118,11 @@ export function createReactiveStore(initialState?: Partial<ReactiveStoreState>):
         }),
 
         // UI
-        setIsPaletteOpen: (open) => state.update({ ui: { ...state.get().ui, isPaletteOpen: open } }),
-        setIsHelpOpen: (open) => state.update({ ui: { ...state.get().ui, isHelpOpen: open } }),
+        setIsPaletteOpen: uiSetter('isPaletteOpen'),
+        setIsHelpOpen: uiSetter('isHelpOpen'),
 
         // Location
-        setUserLocation: (location) => state.update({ location: { ...state.get().location, userLocation: location } }),
+        setUserLocation: locSetter('userLocation'),
         refreshUserLocation: () => {
             if (typeof navigator !== 'undefined' && navigator.geolocation) {
                 navigator.geolocation.getCurrentPosition(
@@ -107,15 +133,11 @@ export function createReactiveStore(initialState?: Partial<ReactiveStoreState>):
         },
 
         // Settings
-        setSettings: (settings) => state.update(s => ({
-            settings: typeof settings === 'function' ? settings(s.settings) : settings
-        })),
+        setSettings: createTopLevelSetter<AppSettings>(state, 'settings'),
 
         // Notes
-        setNotes: (notes) => state.update(s => ({
-            notes: typeof notes === 'function' ? notes(s.notes) : notes
-        })),
-        setNotesLoading: (loading) => state.update({ notesLoading: loading }),
+        setNotes: createTopLevelSetter<Note[]>(state, 'notes'),
+        setNotesLoading: createTopLevelSetter<boolean>(state, 'notesLoading'),
         addNote: (note) => state.update(s => ({ notes: [note, ...s.notes] })),
         updateNote: (note) => state.update(s => ({
             notes: s.notes.map(n => n.id === note.id ? note : n)
@@ -161,4 +183,3 @@ export function createReactiveStore(initialState?: Partial<ReactiveStoreState>):
         actions,
     });
 }
-

@@ -1,3 +1,8 @@
+/**
+ * Utils - Main Entry Point
+ * Re-exports all utility modules
+ */
+
 export * from './errors/index.js';
 export * from './cache.js';
 export * from './common.js';
@@ -31,3 +36,13 @@ export * from './cliOutput.js';
 export * from './errorHandling.js';
 export { createObservabilityWrapper, type ObservabilityWrapper, type ObservabilityConfig } from './ObservabilityMixin.js';
 export * from '../observability/index.js';
+
+// New focused utility modules
+export * from './hashing.js';
+export * from './canonicalize.js';
+export * from './objects.js';
+export * from './async.js';
+export * from './math.js';
+export * from './random.js';
+export * from './id.js';
+export * from './node.js';

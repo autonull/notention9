@@ -194,7 +194,7 @@ export function createMockAttribute(
 /**
  * Async test helper with timeout (re-exported from utils)
  */
-export { withTimeout } from '../utils/common.js';
+export { withTimeout } from '../utils/async.js';
 
 /**
  * Creates multiple mock notes

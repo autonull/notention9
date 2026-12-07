@@ -1,6 +1,6 @@
 import type { Property, OntologyNode, ExtractedProperty } from '../../types/index.js';
 import { Logger } from '../../utils/logging.js';
-import { REGEX, SYMBOLIC_REGEXES, COMMON_WORDS } from '../../config.js';
+import { REGEX, SYMBOLIC_REGEXES, COMMON_WORDS } from '../../config/index.js';
 import { propertyNodeToHtml } from '../serialization.js';
 
 const isValidKey = (key: string): boolean => REGEX.VALID_KEY.test(key) && !COMMON_WORDS.has(key.toLowerCase());

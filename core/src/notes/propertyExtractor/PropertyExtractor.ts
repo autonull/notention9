@@ -8,7 +8,7 @@ import { ExtractionPipeline, defaultStages, ExtractionOptions } from '../../extr
 import type { ExtractionResult as PipelineExtractionResult } from '../../extraction/ExtractionPipelineTypes.js';
 import type { ExtractionResult as IExtractionResult } from '../../extraction/PropertyExtractorInterface.js';
 import { Logger } from '../../utils/logging.js';
-import { REGEX } from '../../config.js';
+import { REGEX } from '../../config/index.js';
 import { PropertyExtractor as IPropertyExtractor } from '../../extraction/PropertyExtractorInterface.js';
 
 // ============================================================================

@@ -1,5 +1,5 @@
 import type { Property, PropertyMatch, MatchDetails, MatchType } from './types.js';
-import { getCanonicalSync, NUMERIC_OPS, DATE_OPS, GEO_OPS } from '../config.js';
+import { getCanonicalSync, NUMERIC_OPS, DATE_OPS, GEO_OPS } from '../config/index.js';
 import { levenshteinDistance } from '../utils/string.js';
 import {
     normalizeTerm,
