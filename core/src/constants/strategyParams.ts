@@ -8,7 +8,7 @@
  */
 
 import type { ParamSpec, Seam } from '../ui/strategy.js';
-import { SEAM_ROLES, BUILTIN_SEAM_SPECS, toCoreSeam, type SeamSpec } from './seams.js';
+import { SEAM_ROLES, BUILTIN_SEAM_SPECS } from './seams.js';
 
 export interface StrategyParamConfig {
     id: string;
@@ -20,14 +20,14 @@ export interface StrategyParamConfig {
 
 function createStrategyParamConfig(
     id: string,
-    seamSpec: SeamSpec,
+    seamSpec: Seam,
     version: string,
     defaultProps: Record<string, unknown>,
     paramSpec: ParamSpec = {}
 ): StrategyParamConfig {
     return {
         id,
-        seam: toCoreSeam(seamSpec),
+        seam: seamSpec,
         version,
         defaultProps,
         paramSpec,

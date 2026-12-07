@@ -34,7 +34,7 @@ export const SEAM_ROLES = {
  * This is the SOURCE FOR GENERATION - scripts/generate-definitions.ts reads this.
  * At runtime, use getBuiltinSeamSpec() which reads from generated definitions.
  */
-export const BUILTIN_SEAM_SPECS: Record<string, SeamSpec> = {
+export const BUILTIN_SEAM_SPECS: Record<string, Seam> = {
     'capture-0': {
         id: 'capture-0',
         name: 'Capture',
@@ -110,15 +110,6 @@ export const BUILTIN_SEAM_SPECS: Record<string, SeamSpec> = {
     },
 } as const;
 
-export interface SeamSpec {
-    id: string;
-    name: string;
-    description: string;
-    role: SeamRole;
-    propsShape: Record<string, string>;
-    components: string[];
-}
-
 // --- Lazy-loaded generated definitions cache ---
 
 let generatedSeamDefinitions: SeamDefinition[] | null = null;
@@ -162,7 +153,7 @@ interface StrategyInfo {
 /**
  * Get built-in seam spec by dynamic seam ID (from generated definitions at runtime, from BUILTIN_SEAM_SPECS at generation time)
  */
-export function getBuiltinSeamSpec(seamId: string): SeamSpec | undefined {
+export function getBuiltinSeamSpec(seamId: string): Seam | undefined {
     const generated = getGeneratedSeams();
     if (generated.length > 0) {
         const def = generated.find(d => d.id === seamId);
@@ -183,7 +174,7 @@ export function getBuiltinSeamSpec(seamId: string): SeamSpec | undefined {
 /**
  * Get all built-in seam specs (from generated definitions at runtime, from BUILTIN_SEAM_SPECS at generation time)
  */
-export function getAllBuiltinSeamSpecs(): SeamSpec[] {
+export function getAllBuiltinSeamSpecs(): Seam[] {
     const generated = getGeneratedSeams();
     if (generated.length > 0) {
         return generated.map(def => ({
@@ -196,20 +187,6 @@ export function getAllBuiltinSeamSpecs(): SeamSpec[] {
         }));
     }
     return Object.values(BUILTIN_SEAM_SPECS);
-}
-
-/**
- * Convert SeamSpec to core Seam type
- */
-export function toCoreSeam(spec: SeamSpec): Seam {
-    return {
-        id: spec.id,
-        name: spec.name,
-        description: spec.description,
-        propsShape: spec.propsShape,
-        components: spec.components,
-        role: spec.role,
-    };
 }
 
 /**
