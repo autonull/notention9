@@ -4,35 +4,35 @@ import { Button } from '../components/ui/Button';
 import { SectionHeader } from '../components/ui/kit';
 
 // Generated item components
-const MatchCard = React.lazy(() => import('../components/items/MatchCard').then(m => ({ default: m.MatchCard })));
+const MatchCard = React.lazy(() => import('@/generated/items/MatchCard').then(m => ({ default: m.MatchCard })));
 const HandBuiltMatchItem = React.lazy(() => import('../components/match/MatchItem').then(m => ({ default: m.MatchItem })));
-const SaveState = React.lazy(() => import('../components/items/SaveState').then(m => ({ default: m.SaveState })));
-const Toast = React.lazy(() => import('../components/items/Toast').then(m => ({ default: m.Toast })));
-const CommandPalette = React.lazy(() => import('../components/items/CommandPalette').then(m => ({ default: m.CommandPalette })));
-const EmptyState = React.lazy(() => import('../components/items/EmptyState').then(m => ({ default: m.EmptyState })));
-const LoadingSpinner = React.lazy(() => import('../components/items/LoadingSpinner').then(m => ({ default: m.LoadingSpinner })));
-const ConfirmationModal = React.lazy(() => import('../components/items/ConfirmationModal').then(m => ({ default: m.ConfirmationModal })));
-const QuickCapture = React.lazy(() => import('../components/items/QuickCapture').then(m => ({ default: m.QuickCapture })));
-const TagInput = React.lazy(() => import('../components/items/TagInput').then(m => ({ default: m.TagInput })));
-const TemplateSelector = React.lazy(() => import('../components/items/TemplateSelector').then(m => ({ default: m.TemplateSelector })));
-const SettingsView = React.lazy(() => import('../components/items/SettingsView').then(m => ({ default: m.SettingsView })));
-const MainView = React.lazy(() => import('../components/items/MainView').then(m => ({ default: m.MainView })));
-const AutomationsView = React.lazy(() => import('../components/items/AutomationsView').then(m => ({ default: m.AutomationsView })));
-const OntologyView = React.lazy(() => import('../components/items/OntologyView').then(m => ({ default: m.OntologyView })));
-const NotesView = React.lazy(() => import('../components/items/NotesView').then(m => ({ default: m.NotesView })));
-const PageSurface = React.lazy(() => import('../components/items/PageSurface').then(m => ({ default: m.PageSurface })));
-const MobileCapture = React.lazy(() => import('../components/items/MobileCapture').then(m => ({ default: m.MobileCapture })));
-const RejectedDisplay = React.lazy(() => import('../components/items/RejectedDisplay').then(m => ({ default: m.RejectedDisplay })));
-const NoMatch = React.lazy(() => import('../components/items/NoMatch').then(m => ({ default: m.NoMatch })));
-const PublishReady = React.lazy(() => import('../components/items/PublishReady').then(m => ({ default: m.PublishReady })));
-const PermissionDenied = React.lazy(() => import('../components/items/PermissionDenied').then(m => ({ default: m.PermissionDenied })));
-const ErrorDisplay = React.lazy(() => import('../components/items/ErrorDisplay').then(m => ({ default: m.ErrorDisplay })));
-const AppShell = React.lazy(() => import('../components/items/AppShell').then(m => ({ default: m.AppShell })));
-const SkillManagementView = React.lazy(() => import('../components/items/SkillManagementView').then(m => ({ default: m.SkillManagementView })));
-const MapView = React.lazy(() => import('../components/items/MapView').then(m => ({ default: m.MapView })));
-const NetworkView = React.lazy(() => import('../components/items/NetworkView').then(m => ({ default: m.NetworkView })));
-const TimelineView = React.lazy(() => import('../components/items/TimelineView').then(m => ({ default: m.TimelineView })));
-const ConditionalAutomationView = React.lazy(() => import('../components/items/ConditionalAutomationView').then(m => ({ default: m.ConditionalAutomationView })));
+const SaveState = React.lazy(() => import('@/generated/items/SaveState').then(m => ({ default: m.SaveState })));
+const Toast = React.lazy(() => import('@/generated/items/Toast').then(m => ({ default: m.Toast })));
+const CommandPalette = React.lazy(() => import('@/generated/items/CommandPalette').then(m => ({ default: m.CommandPalette })));
+const EmptyState = React.lazy(() => import('@/generated/items/EmptyState').then(m => ({ default: m.EmptyState })));
+const LoadingSpinner = React.lazy(() => import('@/generated/items/LoadingSpinner').then(m => ({ default: m.LoadingSpinner })));
+const ConfirmationModal = React.lazy(() => import('@/generated/items/ConfirmationModal').then(m => ({ default: m.ConfirmationModal })));
+const QuickCapture = React.lazy(() => import('@/generated/items/QuickCapture').then(m => ({ default: m.QuickCapture })));
+const TagInput = React.lazy(() => import('@/generated/items/TagInput').then(m => ({ default: m.TagInput })));
+const TemplateSelector = React.lazy(() => import('@/generated/items/TemplateSelector').then(m => ({ default: m.TemplateSelector })));
+const SettingsView = React.lazy(() => import('@/generated/items/SettingsView').then(m => ({ default: m.SettingsView })));
+const MainView = React.lazy(() => import('@/generated/items/MainView').then(m => ({ default: m.MainView })));
+const AutomationsView = React.lazy(() => import('@/generated/items/AutomationsView').then(m => ({ default: m.AutomationsView })));
+const OntologyView = React.lazy(() => import('@/generated/items/OntologyView').then(m => ({ default: m.OntologyView })));
+const NotesView = React.lazy(() => import('@/generated/items/NotesView').then(m => ({ default: m.NotesView })));
+const PageSurface = React.lazy(() => import('@/generated/items/PageSurface').then(m => ({ default: m.PageSurface })));
+const MobileCapture = React.lazy(() => import('@/generated/items/MobileCapture').then(m => ({ default: m.MobileCapture })));
+const RejectedDisplay = React.lazy(() => import('@/generated/items/RejectedDisplay').then(m => ({ default: m.RejectedDisplay })));
+const NoMatch = React.lazy(() => import('@/generated/items/NoMatch').then(m => ({ default: m.NoMatch })));
+const PublishReady = React.lazy(() => import('@/generated/items/PublishReady').then(m => ({ default: m.PublishReady })));
+const PermissionDenied = React.lazy(() => import('@/generated/items/PermissionDenied').then(m => ({ default: m.PermissionDenied })));
+const ErrorDisplay = React.lazy(() => import('@/generated/items/ErrorDisplay').then(m => ({ default: m.ErrorDisplay })));
+const AppShell = React.lazy(() => import('@/generated/items/AppShell').then(m => ({ default: m.AppShell })));
+const SkillManagementView = React.lazy(() => import('@/generated/items/SkillManagementView').then(m => ({ default: m.SkillManagementView })));
+const MapView = React.lazy(() => import('@/generated/items/MapView').then(m => ({ default: m.MapView })));
+const NetworkView = React.lazy(() => import('@/generated/items/NetworkView').then(m => ({ default: m.NetworkView })));
+const TimelineView = React.lazy(() => import('@/generated/items/TimelineView').then(m => ({ default: m.TimelineView })));
+const ConditionalAutomationView = React.lazy(() => import('@/generated/items/ConditionalAutomationView').then(m => ({ default: m.ConditionalAutomationView })));
 
 // Generated panel components
 const LocalMatchesPanel = React.lazy(() => import('../components/panels/LocalMatchesPanel').then(m => ({ default: m.LocalMatchesPanel })));
@@ -40,9 +40,9 @@ const NoteContextRail = React.lazy(() => import('../components/panels/NoteContex
 const NoteHistoryRail = React.lazy(() => import('../components/panels/NoteHistoryRail').then(m => ({ default: m.NoteHistoryRail })));
 
 // Generated editor components
-const EditorManager = React.lazy(() => import('../components/editors/EditorManager').then(m => ({ default: m.EditorManager })));
-const PropertyEditor = React.lazy(() => import('../components/editors/PropertyEditor').then(m => ({ default: m.PropertyEditor })));
-const DescribeItComposer = React.lazy(() => import('../components/editors/DescribeItComposer').then(m => ({ default: m.DescribeItComposer })));
+const EditorManager = React.lazy(() => import('@/generated/editors/EditorManager').then(m => ({ default: m.EditorManager })));
+const PropertyEditor = React.lazy(() => import('@/generated/editors/PropertyEditor').then(m => ({ default: m.PropertyEditor })));
+const DescribeItComposer = React.lazy(() => import('@/generated/editors/DescribeItComposer').then(m => ({ default: m.DescribeItComposer })));
 
 // Generated status components
 const DegradedBanner = React.lazy(() => import('../components/status/DegradedBanner').then(m => ({ default: m.DegradedBanner })));
