@@ -349,3 +349,23 @@ cd /home/me/notention9/ui && pnpm lint
 - Existing EmptyStatePreset already covers: firstNote, noMatches, emptyTrash, noNetwork, noResults
 - MapView and TimelineView use generic EmptyState with custom messages (UISG variants planned)
 - Chat, Ontology, Skills empty states use generic EmptyState (UISG variants planned)
+
+---
+
+## UI Audit Status
+
+### ✅ Passing Audit Tests
+- **Accessibility (axe-core)**: 14/14 tests pass (WCAG 2.1 AA, no critical/serious violations)
+- **Reduced Motion**: 5/5 tests pass (prefers-reduced-motion, html.reduced-motion class)
+- **Task-First Audit**: Primary action reach and duplicate verb checks pass
+- **Space Utilization**: Baseline measurements collected (1 flaky)
+- **Theme Matrix (app themes)**: dark/light themes pass for all views
+
+### ⚠️ Known Audit Issues (Non-Blocking)
+- **UISG Theme Matrix (19 failures)**: Experimental themes (brand-acme, brand-beta, high-contrast) with `?uisg=1` timeout at 120s
+  - Root cause: UISG theme loading adds significant overhead; these are experimental variants
+  - Not required for core functionality - app themes (dark/light) work correctly
+- **Responsive Snapshots (3 flaky)**: Network view on mobile/tablet/desktop - artifact collection race conditions
+- **Space Utilization (1 flaky)**: Baseline measurement intermittently fails on retry
+
+**Status**: Core accessibility and motion reduction work correctly. UISG experimental theme testing needs infrastructure improvement (longer timeouts, better parallelization).

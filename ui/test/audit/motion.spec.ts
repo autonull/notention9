@@ -28,8 +28,8 @@ test('prefers-reduced-motion: animations disabled', async ({page}) => {
         return duration;
     });
 
-    // With reduced motion, animation duration should be 0.01ms (set in theme.css)
-    expect(animationDuration).toMatch(/0\.01ms|0s/);
+    // With reduced motion, animation duration should be near zero (0s, 0.01ms, or 1e-05s)
+    expect(animationDuration).toMatch(/0\.01ms|0s|1e-05s/);
 });
 
 test('prefers-reduced-motion: transitions disabled', async ({page}) => {
@@ -54,7 +54,7 @@ test('prefers-reduced-motion: transitions disabled', async ({page}) => {
         return duration;
     });
 
-    expect(transitionDuration).toMatch(/0\.01ms|0s/);
+    expect(transitionDuration).toMatch(/0\.01ms|0s|1e-05s/);
 });
 
 test('normal motion: animations enabled', async ({page}) => {
@@ -79,8 +79,8 @@ test('normal motion: animations enabled', async ({page}) => {
         return duration;
     });
 
-    // Normal motion should have the full duration
-    expect(animationDuration).toBe('160ms');
+    // Normal motion should have the full duration (160ms = 0.16s)
+    expect(animationDuration).toMatch(/160ms|0\.16s/);
 });
 
 test('html.reduced-motion class also disables animations', async ({page}) => {
@@ -108,7 +108,7 @@ test('html.reduced-motion class also disables animations', async ({page}) => {
         return duration;
     });
 
-    expect(animationDuration).toMatch(/0\.01ms|0s/);
+    expect(animationDuration).toMatch(/0\.01ms|0s|1e-05s/);
 });
 
 test('motion tokens available in tokens.ts', async ({page}) => {
