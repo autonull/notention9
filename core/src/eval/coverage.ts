@@ -28,7 +28,7 @@ export interface CoverageStats {
     byAttribute: AttributeCoverage[];
 }
 
-export interface NodeCoverage {
+interface NodeCoverage {
     nodeId: string;
     label: string;
     /** Required attributes for this node */

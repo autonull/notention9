@@ -3,11 +3,9 @@
  * Generates digests of new matches and pending actions
  */
 
-import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync, appendFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { getDefaultAdapter } from '../storage/Storage.js';
 
 import {
     type MatchDigestEvent,

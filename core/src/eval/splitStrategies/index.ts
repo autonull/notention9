@@ -5,7 +5,7 @@
 
 import { z } from 'zod';
 import type { IntentCase, QualityCase } from '../caseManifest.js';
-import { createInstanceRegistry, ValidationHelpers } from '../../utils/Registry.js';
+import { createInstanceRegistry } from '../../utils/Registry.js';
 import { Plugin } from '../../utils/BasePlugin.js';
 import { hashString } from '../../utils/common.js';
 import { BaseSplitStrategy } from './baseSplitStrategy.js';

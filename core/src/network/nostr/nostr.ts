@@ -1,4 +1,4 @@
-import { SimplePool, finalizeEvent, Filter } from 'nostr-tools';
+import { SimplePool, finalizeEvent } from 'nostr-tools';
 import type { NostrEvent, Note, Property, PrivacyLevel } from '../../types/index.js';
 import { NetworkGate, PrivacyError } from '../networkGate.js';
 import { createShareRequest, type ShareAudience } from '../share.js';
@@ -8,7 +8,7 @@ import { hexToBytes } from '../../utils/encoding.js';
 import { Logger } from '../../utils/logging.js';
 import { DEFAULT_RELAYS, resolveRelays } from '../../config/nostr.js';
 import { queryEventsWithTimeout } from '../../utils/nostrQuery.js';
-import { withTimeout } from '../../utils/async.js';
+import { withTimeout } from '../../utils/common.js';
 import { redactPIIForTransport } from '../../utils/piiRedaction.js';
 import { relayHealthManager, type RelayHealthMetrics } from './relayHealth.js';
 

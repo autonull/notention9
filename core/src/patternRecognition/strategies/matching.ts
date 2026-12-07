@@ -1,7 +1,7 @@
 import type { Note, Property, OntologyNode } from '../../types/index.js';
 import { MatchEngine } from '../../matching/MatchEngine.js';
 import { matchBidirectional } from '../../matching/bidirectional.js';
-import { matchValues, matchPropertySimple } from '../../matching/matchUtils.js';
+import { matchValues } from '../../matching/matchUtils.js';
 
 /**
  * Pattern Matching Utilities

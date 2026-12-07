@@ -8,7 +8,6 @@ export * from './common.js';
 export * from './logging.js';
 export * from './encoding.js';
 export * from './string.js';
-export * from './tools.js';
 export * from './commands.js';
 export * from './csvExport.js';
 export * from './markdownExport.js';
@@ -21,7 +20,6 @@ export * from './dateParsing.js';
 export * from './geo.js';
 export * from './nostrQuery.js';
 export * from './json.js';
-export * from './async.js';
 export * from './Registry.js';
 // export * from './BasePlugin.js';  // Node.js only
 export * from './resolutionUtils.js';

@@ -3,7 +3,6 @@
  * Stores aggregates only, no PII. 90-day retention, immediate purge on opt-out.
  */
 
-import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync, appendFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';

@@ -1,4 +1,4 @@
-import { UIMetaphor, MetaphorProperty } from '../../types/metaphor.js';
+import { UIMetaphor } from '../../types/metaphor.js';
 
 /**
  * Extended metaphor definition with optional UI rendering info

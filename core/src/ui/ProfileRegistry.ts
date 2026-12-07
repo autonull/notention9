@@ -6,11 +6,9 @@
  * - Revision store support
  */
 
-import { z } from 'zod';
 import { observeStrategySystem, EventSeverity, type StrategySystemEventAttributes } from '../observability/index.js';
 import { createObservabilityWrapper, type ObservabilityWrapper } from '../utils/ObservabilityMixin.js';
 import { BaseProfileRegistry, RevisionStoreLike } from './ProfileRegistry.base.js';
-import { DEFAULT_PROFILES, DEFAULT_POLICY, DEFAULT_MATCH_DISPLAY_EXPERIMENT } from './profileDefaults.js';
 import type {
     StrategyProfile,
     ProfilePolicy,
@@ -35,8 +33,6 @@ export type {
 } from './profileTypes.js';
 import type { Strategy, StrategyRegistrable, Seam, ParamSpec } from './strategy.js';
 import type { ResolutionStrategy, ResolutionContext, ResolutionStrategyConfig } from './resolutionStrategy.js';
-import { resolveSeamId } from '../constants/seams.js';
-import { assignToVariant, matchConditions, selectProfileByPolicy } from '../utils/resolutionUtils.js';
 import { Registry } from '../utils/Registry.js';
 
 // ============================================================================

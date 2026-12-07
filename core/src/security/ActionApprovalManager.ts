@@ -1,5 +1,5 @@
 import { CapabilityManager, CapabilityType } from './CapabilityManager.js';
-import { getLedger, LedgerEventType } from '../telemetry/ledger.js';
+import { LedgerEventType } from '../telemetry/ledger.js';
 import { generateId } from '../utils/common.js';
 import { EventStore } from '../schemas/sharedTypes.js';
 

@@ -2,6 +2,19 @@
  * Shared command metadata for functional parity between UI and CLI.
  */
 
+import type { Tool } from '../types/index.js';
+
+/**
+ * Creates a Tool with sensible defaults.
+ */
+export const createTool = (config: Partial<Tool> & { name: string; description: string; execute: unknown }): Tool => ({
+  id: config.id ?? config.name,
+  name: config.name,
+  description: config.description,
+  schema: config.schema ?? {},
+  execute: config.execute as any,
+});
+
 export interface CommandDefinition {
     id: string;
     label: string;

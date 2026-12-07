@@ -1,5 +1,5 @@
 import type {Note, AppSettings} from '../types/index.js';
-import { StorageError, StorageCorruptionError, StorageMigrationError, AlreadyRegisteredError } from '../utils/errors/index.js';
+import { StorageCorruptionError, StorageMigrationError, AlreadyRegisteredError } from '../utils/errors/index.js';
 
 // DO NOT BUMP VERSION until there are actual users.
 // We currently have NO users. Schema is at v0.

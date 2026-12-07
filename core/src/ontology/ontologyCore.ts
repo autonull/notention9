@@ -1,4 +1,3 @@
-import { OntologyNode, OntologyAttribute } from '../types/index.js';
 import {
     traverseTree,
     findNode,

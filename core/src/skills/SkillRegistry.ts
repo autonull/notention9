@@ -3,7 +3,7 @@ import { SkillDefinition } from './skillPatternMatcher.js';
 import { Note } from '../types/index.js';
 import { Registry, SkillRegistrable, SkillRegistryType } from '../utils/Registry.js';
 import { ValidationError } from '../utils/errors/index.js';
-import { logWarn, logError } from '../utils/logging.js';
+import { logError } from '../utils/logging.js';
 
 interface SkillWithId {
     id: string;

@@ -1,5 +1,5 @@
 import type { OntologyNode, OntologyAttribute, PropertyType } from '../types/index.js';
-import { getOntology, findNode, resetOntologyCache, loadOntology } from './loader.js';
+import { getOntology, findNode, resetOntologyCache } from './loader.js';
 import {
     buildWidgetMetadata,
     getAttributesByOperator,

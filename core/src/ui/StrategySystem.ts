@@ -12,8 +12,7 @@
  * ```
  */
 
-import { z } from 'zod';
-import { Registry, createInstanceRegistry, Resolvable } from '../utils/Registry.js';
+import { Registry } from '../utils/Registry.js';
 import { Plugin } from '../utils/BasePlugin.js';
 import { observeStrategySystem, EventSeverity, type StrategySystemEventAttributes } from '../observability/index.js';
 import { createObservabilityWrapper, type ObservabilityWrapper } from '../utils/ObservabilityMixin.js';

@@ -1,8 +1,8 @@
 import { finalizeEvent, getEventHash, verifyEvent, getPublicKey, type NostrEvent } from 'nostr-tools/pure';
-import { hexToBytes, bytesToHex } from '../../utils/encoding.js';
+import { hexToBytes } from '../../utils/encoding.js';
 import { Logger } from '../../utils/logging.js';
 import type { Note, Property } from '../../types/index.js';
-import { KIND_SEMANTIC_NOTE, KIND_TEXT_NOTE } from './nostr.js';
+
 
 const logger = Logger.create('SyncProtocol');
 

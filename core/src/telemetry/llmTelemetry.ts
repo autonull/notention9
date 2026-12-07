@@ -3,11 +3,9 @@
  * Local-only, opt-in by default. No PII.
  */
 
-import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync, appendFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { getDefaultAdapter } from '../storage/Storage.js';
 import { generateId } from '../utils/common.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));

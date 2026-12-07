@@ -13,7 +13,6 @@ import {
     type GeoJSONFeature,
     type GeoJSONFeatureCollection
 } from './survivalRouting.js';
-import { haversineDistance } from '../utils/geo.js';
 import type { OntologyNode } from '../types/index.js';
 
 // ============================================================================

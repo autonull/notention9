@@ -3,7 +3,6 @@
  * Pluggable budget allocation strategies: fixed, successive halving, Hyperband
  */
 
-import { z } from 'zod';
 import type { OptimizerCandidate, CandidateEvaluationResult, BudgetConstraints } from './candidateGenerators.js';
 import type { OptimizerConfig, BudgetAllocation, CandidateBudget, CandidateCost } from './types.js';
 import { createInstanceRegistry, ValidationHelpers } from '../utils/Registry.js';

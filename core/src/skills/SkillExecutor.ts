@@ -1,7 +1,7 @@
 import type { Note, Property } from '../types/index.js';
 import type { Skill, ActionSequence } from './types.js';
 import { SkillApprovalManager, type SkillApproval } from './skillApprovalManager.js';
-import { logInfo, logWarn, logError } from '../utils/logging.js';
+import { logInfo, logError } from '../utils/logging.js';
 
 export interface SkillExecutionResult {
     success: boolean;

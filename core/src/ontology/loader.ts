@@ -1,9 +1,8 @@
 import { readFileSync } from 'fs';
-import { resolve, dirname } from 'path';
-import { fileURLToPath } from 'url';
+import { resolve } from 'path';
 import type { OntologyNode, OntologyAttribute } from '../types/index.js';
 import { DEFAULT_ONTOLOGY } from './ontology.default.js';
-import { isPlainObject, deepMerge } from './shared/utils.js';
+import { deepMerge } from './shared/utils.js';
 
 // Hardcoded project root since the relative resolution is unreliable in test environments
 const PROJECT_ROOT = '/home/me/notention9';

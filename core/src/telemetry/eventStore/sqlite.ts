@@ -11,7 +11,6 @@ import Database from 'better-sqlite3';
 import type { Database as DatabaseType } from 'better-sqlite3';
 import type { LedgerEvent, LedgerEventType, LedgerPayload } from '../../telemetry/ledger.js';
 import type { EventStore } from './index.js';
-import { generateId } from '../../utils/common.js';
 import { BaseEventStore } from './baseEventStore.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));

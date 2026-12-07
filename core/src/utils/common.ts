@@ -352,3 +352,12 @@ export function writeJsonFile(filePath: string, data: unknown): void {
     if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
     writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf-8');
 }
+
+/**
+ * Reject with a timeout error when the promise does not settle in time.
+ */
+export const withTimeout = <T>(promise: Promise<T>, ms: number, message: string): Promise<T> =>
+  new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(message)), ms);
+    promise.then(resolve, reject).finally(() => clearTimeout(timer));
+  });

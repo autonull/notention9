@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import type { LedgerEvent, LedgerEventType, LedgerPayload } from '../../telemetry/ledger.js';
 import type { EventStore } from './index.js';
 import { logWarn } from '../../utils/logging.js';
-import { generateId, getProjectRoot } from '../../utils/common.js';
+import { getProjectRoot } from '../../utils/common.js';
 import { BaseEventStore } from './baseEventStore.js';
 
 const PROJECT_ROOT = getProjectRoot(import.meta.url);

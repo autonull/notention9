@@ -12,7 +12,6 @@ import {
     extractionSchemaToJsonSchema,
     getDefaultExamples,
 } from './shared/schemaUtils.js';
-import { z } from 'zod';
 import {
     ValidationPipeline,
     type Schema,
