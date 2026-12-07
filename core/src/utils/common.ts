@@ -23,25 +23,19 @@ const isBrowser = typeof window !== 'undefined' || typeof self !== 'undefined';
 
 /** Compute SHA256 hash of string content */
 export async function sha256(content: string): Promise<string> {
-    if (isNode) {
-        return createHash('sha256').update(content).digest('hex');
-    }
-    // Browser: use Web Crypto API
+    if (isNode) return createHash('sha256').update(content).digest('hex');
     const encoder = new TextEncoder();
-    const data = encoder.encode(content);
-    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-    const hashArray = Array.from(new Uint8Array(hashBuffer));
-    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    const hashBuffer = await crypto.subtle.digest('SHA-256', encoder.encode(content));
+    return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
 /** Compute SHA256 hash synchronously (fallback, not cryptographically secure) */
 export function sha256Sync(content: string): string {
-    // Simple hash for platform-agnostic sync use
     let hash = 0;
     for (let i = 0; i < content.length; i++) {
         const char = content.charCodeAt(i);
         hash = ((hash << 5) - hash) + char;
-        hash = hash & hash;
+        hash &= hash;
     }
     return Math.abs(hash).toString(16).padStart(8, '0');
 }
@@ -59,9 +53,7 @@ export function shortSha256(content: string): string {
 export function canonicalize(obj: unknown): string {
     return JSON.stringify(obj, (key, value) => {
         if (value && typeof value === 'object' && !Array.isArray(value)) {
-            return Object.keys(value)
-                .sort()
-                .reduce((acc, k) => ({ ...acc, [k]: value[k] }), {});
+            return Object.keys(value).sort().reduce((acc, k) => ({ ...acc, [k]: value[k] }), {});
         }
         return value;
     });
@@ -89,10 +81,26 @@ export function deepClone<T>(obj: T): T {
 
 /** Check if object is empty */
 export function isEmpty(obj: unknown): boolean {
-    if (obj === null || obj === undefined) return true;
+    if (obj == null) return true;
     if (Array.isArray(obj)) return obj.length === 0;
     if (typeof obj === 'object') return Object.keys(obj).length === 0;
     return false;
+}
+
+/** Safe get nested property */
+export function get<T>(obj: unknown, path: string, defaultValue?: T): T | undefined {
+    return path.split('.').reduce((o: any, k) => o?.[k], obj) ?? defaultValue;
+}
+
+/** Safe set nested property */
+export function set(obj: Record<string, unknown>, path: string, value: unknown): void {
+    const keys = path.split('.');
+    let current: any = obj;
+    for (let i = 0; i < keys.length - 1; i++) {
+        current[keys[i]] ??= {};
+        current = current[keys[i]];
+    }
+    current[keys[keys.length - 1]] = value;
 }
 
 // ============================================================================
@@ -127,7 +135,7 @@ export async function retry<T>(
             lastError = error as Error;
             if (attempt < maxAttempts) {
                 onRetry?.(attempt, error);
-                const delay = Math.min(baseDelay * Math.pow(2, attempt - 1), maxDelay);
+                const delay = Math.min(baseDelay * 2 ** (attempt - 1), maxDelay);
                 await sleep(delay);
             }
         }
@@ -152,8 +160,7 @@ export function clamp(value: number, min: number, max: number): number {
 
 /** Calculate average of numbers */
 export function average(values: number[]): number {
-    if (values.length === 0) return 0;
-    return values.reduce((a, b) => a + b, 0) / values.length;
+    return values.length ? values.reduce((a, b) => a + b, 0) / values.length : 0;
 }
 
 /** Check if two string arrays are equal (order-independent) */
@@ -177,25 +184,19 @@ export function hashString(str: string): number {
     for (let i = 0; i < str.length; i++) {
         const char = str.charCodeAt(i);
         hash = ((hash << 5) - hash) + char;
-        hash = hash & hash;
+        hash &= hash;
     }
     return Math.abs(hash);
 }
 
-/**
- * Validate that ratios sum to 1.0 (within epsilon)
- */
+/** Validate that ratios sum to 1.0 (within epsilon) */
 export function validateRatiosSumToOne(...ratios: number[]): { valid: boolean; errors: string[] } {
     const sum = ratios.reduce((a, b) => a + b, 0);
-    if (Math.abs(sum - 1.0) > 0.001) {
-        return { valid: false, errors: ['Ratios must sum to 1.0'] };
-    }
+    if (Math.abs(sum - 1.0) > 0.001) return { valid: false, errors: ['Ratios must sum to 1.0'] };
     return { valid: true, errors: [] };
 }
 
-/**
- * Ensure minimum array sizes by borrowing from source array
- */
+/** Ensure minimum array sizes by borrowing from source array */
 export function ensureMinimums<T>(
     source: T[],
     ...targets: Array<{ array: T[]; minSize: number }>
@@ -208,32 +209,22 @@ export function ensureMinimums<T>(
     }
 }
 
-/**
- * Deterministic shuffle using seeded random
- */
+/** Deterministic shuffle using seeded random */
 export function shuffleArray<T>(array: T[], seed: number): T[] {
     const result = [...array];
     let random = seed;
-    
     for (let i = result.length - 1; i > 0; i--) {
         random = (random * 1664525 + 1013904223) >>> 0;
         const j = Math.floor((random / 0x100000000) * (i + 1));
         [result[i], result[j]] = [result[j], result[i]];
     }
-    
     return result;
 }
 
-/**
- * Create seeded random function (LCG)
- * Uses Park-Miller LCG for deterministic randomness
- */
+/** Create seeded random function (LCG) */
 export function createSeededRandom(seed: number): () => number {
     let state = seed >>> 0;
-    return () => {
-        state = (state * 1664525 + 1013904223) >>> 0;
-        return state / 0x100000000;
-    };
+    return () => { state = (state * 1664525 + 1013904223) >>> 0; return state / 0x100000000; };
 }
 
 // ============================================================================
@@ -242,43 +233,28 @@ export function createSeededRandom(seed: number): () => number {
 
 /** ID generation options */
 export interface IdOptions {
-    /** Prefix for the ID */
     prefix?: string;
-    /** Use seeded random for reproducibility */
     seeded?: boolean;
-    /** Seed for deterministic generation */
     seed?: number;
-    /** Custom timestamp (for testing) */
     timestamp?: number;
-    /** Custom random string (for testing) */
     randomPart?: string;
 }
 
 /**
  * Generate a unique ID with configurable options
  * Consolidates generateId, generatePatternId, generateDeterministicId, generateCandidateId, generateRevisionId
- * Supports both new options object and legacy string prefix for backward compatibility
  */
 export function generateId(prefixOrOptions: string | IdOptions = ''): string {
-    // Handle legacy string prefix for backward compatibility
-    const options: IdOptions = typeof prefixOrOptions === 'string' 
-        ? { prefix: prefixOrOptions, seeded: false } 
+    const options: IdOptions = typeof prefixOrOptions === 'string'
+        ? { prefix: prefixOrOptions, seeded: false }
         : prefixOrOptions;
 
-    const {
-        prefix = '',
-        seeded = false,
-        seed = Date.now(),
-        timestamp = Date.now(),
-        randomPart
-    } = options;
-
+    const { prefix = '', seeded = false, seed = Date.now(), timestamp = Date.now(), randomPart } = options;
     const ts = timestamp.toString(36).toUpperCase().padStart(10, '0');
     
     let rand: string;
-    if (randomPart !== undefined) {
-        rand = randomPart;
-    } else if (seeded) {
+    if (randomPart !== undefined) rand = randomPart;
+    else if (seeded) {
         const random = createSeededRandom(seed);
         rand = Math.floor(random() * 0x100000000).toString(36).toUpperCase().padStart(8, '0');
     } else {
@@ -288,46 +264,27 @@ export function generateId(prefixOrOptions: string | IdOptions = ''): string {
     return `${prefix}${ts}${rand}`;
 }
 
-/**
- * Generate a pattern ID with prefix and timestamp+random suffix
- * @deprecated Use generateId({ prefix, seeded: false }) instead
- */
+/** @deprecated Use generateId({ prefix, seeded: false }) instead */
 export function generatePatternId(prefix: string): string {
     return generateId({ prefix, seeded: false });
 }
 
-/**
- * Generate a deterministic ID using seeded random
- * @deprecated Use generateId({ prefix, seeded: true, seed }) instead
- */
+/** @deprecated Use generateId({ prefix, seeded: true, seed }) instead */
 export function generateDeterministicId(prefix: string, seed: number): string {
     return generateId({ prefix, seeded: true, seed });
 }
 
-/**
- * Generate candidate ID with strategy context
- * @deprecated Use generateId({ prefix: `cand_${role}_${id}_`, seeded: true, seed }) instead
- */
-export function generateCandidateId(
-    strategyRole: string,
-    strategyId: string,
-    seed: number
-): string {
+/** @deprecated Use generateId({ prefix: `cand_${role}_${id}_`, seeded: true, seed }) instead */
+export function generateCandidateId(strategyRole: string, strategyId: string, seed: number): string {
     return generateId({ prefix: `cand_${strategyRole}_${strategyId}_`, seeded: true, seed });
 }
 
-/**
- * Generate revision ID
- * @deprecated Use generateId({ prefix: 'rev_', seeded: true, seed }) instead
- */
+/** @deprecated Use generateId({ prefix: 'rev_', seeded: true, seed }) instead */
 export function generateRevisionId(seed: number): string {
     return generateId({ prefix: 'rev_', seeded: true, seed });
 }
 
-/**
- * Check if a parameter point equals the default values
- * Used by candidate generators to skip default configurations
- */
+/** Check if a parameter point equals the default values */
 export function isDefaultPoint(
     paramSpec: Record<string, { default?: unknown }>,
     defaultProps: Record<string, unknown>,
@@ -348,17 +305,10 @@ export function getProjectRoot(importMetaUrl: string): string {
     if (!isNode) throw new Error('getProjectRoot only available in Node.js');
     const startDir = dirname(fileURLToPath(importMetaUrl));
     let currentDir = startDir;
-    
     while (currentDir !== dirname(currentDir)) {
-        try {
-            if (existsSync(join(currentDir, 'pnpm-workspace.yaml'))) {
-                return currentDir;
-            }
-        } catch {}
+        try { if (existsSync(join(currentDir, 'pnpm-workspace.yaml'))) return currentDir; } catch {}
         currentDir = dirname(currentDir);
     }
-    
-    // Fallback: go up two levels from core/src
     return resolve(dirname(fileURLToPath(importMetaUrl)), '..', '..');
 }
 
@@ -389,23 +339,16 @@ export function getCaseManifestPath(importMetaUrl: string): string {
 /** Read and parse JSON file */
 export function readJsonFile<T>(filePath: string): T {
     if (!isNode) throw new Error('readJsonFile only available in Node.js');
-    if (!existsSync(filePath)) {
-        throw new StorageCorruptionError(`File not found: ${filePath}`, filePath);
-    }
+    if (!existsSync(filePath)) throw new StorageCorruptionError(`File not found: ${filePath}`, filePath);
     const content = readFileSync(filePath, 'utf-8');
-    try {
-        return JSON.parse(content) as T;
-    } catch (e) {
-        throw new StorageCorruptionError(`Failed to parse JSON: ${filePath}`, filePath, { cause: e });
-    }
+    try { return JSON.parse(content) as T; }
+    catch (e) { throw new StorageCorruptionError(`Failed to parse JSON: ${filePath}`, filePath, { cause: e }); }
 }
 
 /** Write JSON file with directory creation */
 export function writeJsonFile(filePath: string, data: unknown): void {
     if (!isNode) throw new Error('writeJsonFile only available in Node.js');
     const dir = dirname(filePath);
-    if (!existsSync(dir)) {
-        mkdirSync(dir, { recursive: true });
-    }
+    if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
     writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf-8');
 }
