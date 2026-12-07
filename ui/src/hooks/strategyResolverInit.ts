@@ -9,6 +9,7 @@ import { strategyRegistry, createComponentStrategy, getStrategiesForSeam, getStr
 import { resolveSeamId, SEAM_ROLES, type SeamRole } from '@notention/core/constants/seams';
 import { profileRegistry } from '@notention/core/ui/ProfileRegistry';
 import { STRATEGY_CONFIGS_UI } from '../strategies/strategyConfigs';
+import { validatePatch } from '@notention/core/utils/candidateValidation';
 
 // Eagerly import all strategy components to avoid React 19 hydration error #525
 // from lazy-loaded chunks in production build
@@ -212,7 +213,7 @@ export function applyPendingRevisionParams(): void {
             }
             
             // Validate patch against paramSpec (check for invalid values)
-            const validation = validatePatchAgainstSpec(paramSpec, patch);
+            const validation = validatePatch(paramSpec, patch);
             if (!validation.valid) {
                 console.error(`[StrategySystem] ❌ Patch validation failed for ${strategyConfig.id}: ${validation.errors.join('; ')}`);
                 hadErrors = true;
@@ -264,47 +265,6 @@ export function applyPendingRevisionParams(): void {
         // For now, we log visibly
         console.error('[StrategySystem] ⚠️ Revision application completed with errors. Check console for details.');
     }
-}
-
-/**
- * Validate a patch against a ParamSpec
- * Returns { valid: boolean, errors: string[] }
- */
-function validatePatchAgainstSpec(paramSpec: Record<string, any>, patch: Record<string, unknown>): { valid: boolean; errors: string[] } {
-    const errors: string[] = [];
-    
-    for (const [key, value] of Object.entries(patch)) {
-        const def = paramSpec[key];
-        if (!def) continue; // Unknown keys handled separately
-        
-        switch (def.type) {
-            case 'number':
-                if (typeof value !== 'number') {
-                    errors.push(`${key}: expected number, got ${typeof value}`);
-                } else {
-                    if (def.min !== undefined && value < def.min) errors.push(`${key}: ${value} below minimum ${def.min}`);
-                    if (def.max !== undefined && value > def.max) errors.push(`${key}: ${value} above maximum ${def.max}`);
-                }
-                break;
-            case 'boolean':
-                if (typeof value !== 'boolean') {
-                    errors.push(`${key}: expected boolean, got ${typeof value}`);
-                }
-                break;
-            case 'enum':
-                if (!def.options?.includes(value as string)) {
-                    errors.push(`${key}: '${value}' not in allowed options [${def.options?.join(', ')}]`);
-                }
-                break;
-            case 'string':
-                if (typeof value !== 'string') {
-                    errors.push(`${key}: expected string, got ${typeof value}`);
-                }
-                break;
-        }
-    }
-    
-    return { valid: errors.length === 0, errors };
 }
 
 import { DEFAULT_PROFILES, DEFAULT_MATCH_DISPLAY_EXPERIMENT } from '@notention/core/ui/profileDefaults';
