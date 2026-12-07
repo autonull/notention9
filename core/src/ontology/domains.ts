@@ -1,5 +1,5 @@
 import type { OntologyNode } from '../types/index.js';
-import { survivalDomains } from './survivalDomains.js';
+import { survivalDomains } from './survivalDomains/index.js';
 import { governanceDomains } from './governanceDomains.js';
 
 /**
