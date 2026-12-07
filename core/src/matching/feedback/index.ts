@@ -37,3 +37,8 @@ export {
     type BoostedMatchResult,
     type ScoredMatchWithBoost,
 } from './FeedbackApplier.js';
+
+export {
+    // Cross-key utilities
+    buildCrossKeyMap,
+} from './crossKeyUtils.js';

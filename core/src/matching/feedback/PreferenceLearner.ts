@@ -6,6 +6,7 @@
 import { clamp } from '../../utils/common.js';
 import type { PreferenceWeights, FeedbackConfig, MatchFeedbackEvent, PropertyFeedback } from './FeedbackStore.js';
 import { DEFAULT_PREFERENCE_WEIGHTS } from './FeedbackStore.js';
+import { buildCrossKeyMap } from './crossKeyUtils.js';
 
 /**
  * Update preference weights based on a feedback event
@@ -43,23 +44,6 @@ export function updatePreferenceWeights(
 
     decayedWeights.updatedAt = new Date().toISOString();
     return decayedWeights;
-}
-
-/**
- * Build cross-key mapping from property matches
- * Uses requestKey !== offerKey as proxy for cross-key match
- */
-function buildCrossKeyMap(matches: PropertyFeedback[]): Record<string, string[]> {
-    const map: Record<string, string[]> = {};
-    for (const m of matches) {
-        if (m.requestKey !== m.offerKey) {
-            if (!map[m.requestKey]) map[m.requestKey] = [];
-            if (!map[m.requestKey].includes(m.offerKey)) {
-                map[m.requestKey].push(m.offerKey);
-            }
-        }
-    }
-    return map;
 }
 
 /**

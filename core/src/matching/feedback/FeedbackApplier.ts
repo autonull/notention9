@@ -6,6 +6,7 @@
 import { clamp } from '../../utils/common.js';
 import type { MatchResult, PropertyMatch } from '../types.js';
 import type { PreferenceWeights, PropertyFeedback } from './FeedbackStore.js';
+import { buildCrossKeyMap } from './crossKeyUtils.js';
 
 /** Result of applying preference boost */
 export interface BoostedMatchResult {
@@ -85,23 +86,6 @@ export function applyPreferenceBoost(
     const adjustedScore = clamp(result.score + normalizedBoost, 0, 1);
 
     return { adjustedScore, boosts };
-}
-
-/**
- * Build cross-key mapping from property matches
- * Uses requestKey !== offerKey as proxy for cross-key match
- */
-function buildCrossKeyMap(matches: PropertyMatch[]): Record<string, string[]> {
-    const map: Record<string, string[]> = {};
-    for (const m of matches) {
-        if (m.requestProp.key !== m.offerProp.key) {
-            if (!map[m.requestProp.key]) map[m.requestProp.key] = [];
-            if (!map[m.requestProp.key].includes(m.offerProp.key)) {
-                map[m.requestProp.key].push(m.offerProp.key);
-            }
-        }
-    }
-    return map;
 }
 
 /**

@@ -11,6 +11,7 @@ import { loadPreferenceWeights, type PreferenceWeights } from './feedback.js';
 import { calculatePreferenceBoost } from './feedback/FeedbackApplier.js';
 import { getEffectiveCrossKeyMap } from './crossKeyMap.js';
 import type { AppSettings } from '../types/ui.js';
+import { jaccardSimilarity } from '../utils/string.js';
 
 export interface RankingConfig {
     /** Weight for match score (0-1) */
@@ -211,34 +212,17 @@ export function rankMatchesWithPreferences(
 
 /**
  * Check if two notes are near-duplicates based on title and key properties
- * Optimized: avoids creating intermediate Sets, uses smaller array for iteration
  */
 export function areNearDuplicates(noteA: Note, noteB: Note, similarityThreshold = 0.8): boolean {
-    // Title similarity (simple Jaccard on words)
-    const titleA = noteA.title.toLowerCase().split(/\s+/).filter(w => w.length > 2);
-    const titleB = noteB.title.toLowerCase().split(/\s+/).filter(w => w.length > 2);
+    // Title similarity (Jaccard on words)
+    const titleA = new Set(noteA.title.toLowerCase().split(/\s+/).filter(w => w.length > 2));
+    const titleB = new Set(noteB.title.toLowerCase().split(/\s+/).filter(w => w.length > 2));
+    const titleSimilarity = jaccardSimilarity(titleA, titleB);
     
-    // Use smaller array for iteration, larger for lookup
-    const [smallTitle, largeTitle] = titleA.length <= titleB.length ? [titleA, titleB] : [titleB, titleA];
-    const largeTitleSet = new Set(largeTitle);
-    let titleIntersection = 0;
-    for (const word of smallTitle) {
-        if (largeTitleSet.has(word)) titleIntersection++;
-    }
-    const titleUnion = titleA.length + titleB.length - titleIntersection;
-    const titleSimilarity = titleUnion > 0 ? titleIntersection / titleUnion : 0;
-    
-    // Property key overlap
-    const keysA = noteA.properties.map(p => p.key);
-    const keysB = noteB.properties.map(p => p.key);
-    const [smallKeys, largeKeys] = keysA.length <= keysB.length ? [keysA, keysB] : [keysB, keysA];
-    const largeKeysSet = new Set(largeKeys);
-    let keyIntersection = 0;
-    for (const key of smallKeys) {
-        if (largeKeysSet.has(key)) keyIntersection++;
-    }
-    const keyUnion = keysA.length + keysB.length - keyIntersection;
-    const keySimilarity = keyUnion > 0 ? keyIntersection / keyUnion : 0;
+    // Property key overlap (Jaccard on keys)
+    const keysA = new Set(noteA.properties.map(p => p.key));
+    const keysB = new Set(noteB.properties.map(p => p.key));
+    const keySimilarity = jaccardSimilarity(keysA, keysB);
     
     // Combined similarity
     const combinedSimilarity = (titleSimilarity + keySimilarity) / 2;
