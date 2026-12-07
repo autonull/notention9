@@ -6,6 +6,7 @@
 
 import type { Note, Property } from '../types/index.js';
 import type { ScoredMatch } from './bidirectional.js';
+import { findLocalMatches, matchBidirectionalThresholded } from './bidirectional.js';
 import type { MatchResult, PropertyMatch } from './types.js';
 import { loadPreferenceWeights, type PreferenceWeights } from './feedback.js';
 import { calculatePreferenceBoost } from './feedback/FeedbackApplier.js';
@@ -295,25 +296,8 @@ export function findLocalMatchesEnhanced(
         settings
     } = options;
     
-    // Get base matches
-    const matches = localNotes
-        .filter(other => other.id !== note.id)
-        .map(other => {
-            const forward = engine.calculateMatchScore(note, other);
-            const reverse = engine.calculateMatchScore(other, note);
-            
-            if (forward.score >= reverse.score) {
-                if (forward.score > threshold) {
-                    return { note: other, result: forward, direction: 'outgoing' as const };
-                }
-            } else {
-                if (reverse.score > threshold) {
-                    return { note: other, result: reverse, direction: 'incoming' as const };
-                }
-            }
-            return null;
-        })
-        .filter((m): m is ScoredMatch => m !== null);
+    // Get base matches using shared bidirectional matching
+    const matches = findLocalMatches(engine, note, localNotes, threshold);
     
     // Rank with or without preferences
     const ranked = usePreferences

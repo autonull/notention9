@@ -1,5 +1,5 @@
 import { Note, Property, OntologyNode } from '../types/index.js';
-import { findAttributeDef, getOntology, getEffectiveOperators } from '../ontology/index.js';
+import { getOntology } from '../ontology/index.js';
 import { type PropertyMatch, type MatchResult } from './types.js';
 import { evaluateProperty } from './matchers.js';
 import { applyNeedInference } from './inference.js';
@@ -71,6 +71,8 @@ export class MatchEngine {
   private ontologyTypes: Map<string, { operators?: { real: string[]; imaginary: string[] } }>;
   private crossKeyMap: Record<string, string[]>;
   private useNeedInference: boolean;
+  /** Attribute index: attribute key -> OntologyAttribute (built once for O(1) lookups) */
+  private attributeIndex: Map<string, { type?: string }>;
 
   constructor(ontology?: OntologyNode[] | Map<string, OntologyNode>, options?: MatchEngineOptions) {
     if (ontology instanceof Map) {
@@ -82,6 +84,17 @@ export class MatchEngine {
       this.ontologyTypes = getOntology().types;
     }
     this.ontologyNodeMap = new Map(this.ontologyNodes.map(n => [n.id, n]));
+    
+    // Build attribute index for O(1) lookups instead of O(N) iteration
+    this.attributeIndex = new Map();
+    for (const node of this.ontologyNodes) {
+      for (const [attrKey, attr] of Object.entries(node.attributes ?? {})) {
+        if (!this.attributeIndex.has(attrKey)) {
+          this.attributeIndex.set(attrKey, { type: attr.type });
+        }
+      }
+    }
+    
     this.crossKeyMap = options?.crossKeyMap ?? REQUEST_TO_OFFER_KEY_MAP;
     this.useNeedInference = options?.useNeedInference ?? false;
   }
@@ -137,13 +150,23 @@ export class MatchEngine {
   }
 
   private findMatches(request: Note, offer: Note): PropertyMatch[] {
+    // Build offer property index once: key -> Property[] (handles multiple properties with same key)
+    const offerPropIndex = new Map<string, Property[]>();
+    for (const prop of offer.properties) {
+      const existing = offerPropIndex.get(prop.key);
+      if (existing) existing.push(prop);
+      else offerPropIndex.set(prop.key, [prop]);
+    }
+
     return request.properties.flatMap(reqProp => {
       // Skip marker properties - they are not constraints
       if (reqProp.role === 'marker') return [];
 
       // Collect candidate offer properties: direct key match + cross-key mappings
       const candidateKeys = [reqProp.key, ...(this.crossKeyMap[reqProp.key] ?? [])];
-      const offerProps = offer.properties.filter(p => candidateKeys.includes(p.key));
+      
+      // Fast lookup from index instead of filtering
+      const offerProps = candidateKeys.flatMap(key => offerPropIndex.get(key) ?? []);
       if (offerProps.length === 0) return [];
 
       // Evaluate against each candidate and return the best match
@@ -189,8 +212,8 @@ export class MatchEngine {
   }
 
   private evaluateConstraint(req: Property, off: Property): PropertyMatch {
-    // Use cached ontology node map for findAttributeDef
-    const attributeDef = findAttributeDef(this.ontologyNodeMap, '', req.key);
+    // Use attribute index for O(1) lookup instead of O(N) iteration
+    const attributeDef = this.attributeIndex.get(req.key);
     return evaluateProperty(req, off, attributeDef);
   }
 }
