@@ -33,6 +33,8 @@ const PALETTE_EVENTS = [
     'action:openPalette',
     'action:openSearch',
     'action:openShortcutsHelp',
+    'action:openHelp',
+    'action:openHelpTopic',
 ] as const;
 
 const CAPTURE_TITLES: Record<string, string> = {task: 'New Task', journal: 'Journal'};
@@ -220,6 +222,14 @@ export function AppShell() {
             'action:openPalette': () => setIsPaletteOpen(true),
             'action:openSearch': () => setIsPaletteOpen(true),
             'action:openShortcutsHelp': () => setIsHelpOpen(true),
+            'action:openHelp': () => setActiveView('help'),
+            'action:openHelpTopic': detail => {
+                setActiveView('help');
+                // The HelpSystem will handle opening the specific topic via URL or state
+                if (typeof detail.topicId === 'string') {
+                    window.dispatchEvent(new CustomEvent('help:openTopic', { detail: { topicId: detail.topicId } }));
+                }
+            },
         };
 
         const listeners = PALETTE_EVENTS.map(type => {

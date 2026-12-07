@@ -8,6 +8,7 @@ import {useMetaprogramming} from '../hooks/useMetaprogramming';
 import {LoadingSpinner} from './ui/icons';
 import {NotesView} from './views/NotesView';
 import {SettingsView} from './views/SettingsView';
+import {HelpView} from './views/HelpView';
 
 const GraphEditor = React.lazy(() => import('../dev/GraphEditor').then(m => ({ default: m.GraphEditor })));
 const TemplatePlayground = React.lazy(() => import('../dev/TemplatePlayground').then(m => ({ default: m.TemplatePlayground })));
@@ -36,6 +37,10 @@ export function MainView({loading = false}: MainViewProps) {
 
     if (activeView === 'settings') {
         return <SettingsView/>;
+    }
+
+    if (activeView === 'help') {
+        return <HelpView/>;
     }
 
     if (activeView === 'uisg-dev') {

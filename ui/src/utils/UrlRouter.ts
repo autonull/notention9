@@ -126,6 +126,11 @@ export class UrlRouter {
                     view: 'uisg-dev',
                     uisgMode: params.get('mode') ?? 'graph',
                 };
+            } else if (first === 'help') {
+                route = {
+                    ...DEFAULT_ROUTE,
+                    view: 'help',
+                };
             } else {
                 const legacy = first ? LEGACY_REDIRECTS[first] : undefined;
                 if (legacy) {
@@ -151,6 +156,8 @@ export class UrlRouter {
                 if (route.uisgMode && route.uisgMode !== 'graph') params.set('mode', route.uisgMode);
                 const query = params.toString();
                 result = `#/uisg-dev${query ? `?${query}` : ''}`;
+            } else if (route.view === 'help') {
+                result = '#/help';
             } else if (route.noteId) {
                 const params = new URLSearchParams();
                 if (route.tab !== 'next') params.set('tab', route.tab);
