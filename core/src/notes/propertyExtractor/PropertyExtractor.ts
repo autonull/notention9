@@ -1,12 +1,15 @@
-import { Property, Quantity, PropertyType } from '../../types/index.js';
+import { Property, Quantity, PropertyType, OntologyNode } from '../../types/index.js';
 import { OntologyService } from '../../ontology/ontologyService.js';
 import { PropertyValidationError } from '../../utils/errors/index.js';
 import { parseQuantity } from '../quantities/index.js';
 import { normalizeNoteProperties } from '../properties.js';
 import { validateProperty } from '../../utils/validation.js';
-import { ExtractionPipeline, defaultStages, ExtractionOptions, ExtractionResult } from '../../extraction/index.js';
+import { ExtractionPipeline, defaultStages, ExtractionOptions } from '../../extraction/index.js';
+import type { ExtractionResult as PipelineExtractionResult } from '../../extraction/ExtractionPipelineTypes.js';
+import type { ExtractionResult as IExtractionResult } from '../../extraction/PropertyExtractorInterface.js';
 import { Logger } from '../../utils/logging.js';
 import { REGEX } from '../../config.js';
+import { PropertyExtractor as IPropertyExtractor } from '../../extraction/PropertyExtractorInterface.js';
 
 // ============================================================================
 // Patterns & Constants
@@ -127,12 +130,12 @@ export const extractFuzzy = (text: string, ontologyService: OntologyService): Pr
 // PropertyExtractor Class
 // ============================================================================
 
-export class PropertyExtractor {
+export class PropertyExtractor implements IPropertyExtractor {
   private readonly ontologyService: OntologyService;
   private readonly logger = Logger.getInstance();
   private readonly pipeline: ExtractionPipeline;
 
-  constructor(ontology?: any, defaultOptions?: ExtractionOptions) {
+  constructor(ontology?: OntologyNode[], defaultOptions?: ExtractionOptions) {
     // Use new data-driven ontology by default, or legacy ontology if provided
     this.ontologyService = ontology
       ? new OntologyService(ontology)
@@ -143,6 +146,26 @@ export class PropertyExtractor {
     }
   }
 
+  // Interface methods
+  async extract(text: string, options?: ExtractionOptions): Promise<Property[]> {
+    return this.extractFromText(text, options);
+  }
+
+  async extractWithResult(text: string, options?: ExtractionOptions): Promise<IExtractionResult> {
+    const startTime = Date.now();
+    const pipelineResult = await this.extractFromTextWithStages(text, options);
+    return {
+      ...pipelineResult,
+      sourceText: text,
+      processingTimeMs: Date.now() - startTime,
+      warnings: pipelineResult.properties.length === 0 ? ['No properties extracted'] : [],
+    };
+  }
+
+  getOntology(): OntologyNode[] {
+    return this.ontologyService.getAllNodes();
+  }
+
   async extractFromText(text: string, options?: ExtractionOptions): Promise<Property[]> {
     const pipeline = options ? new ExtractionPipeline(defaultStages) : this.pipeline;
     const result = await pipeline.extract(text, this.ontologyService.getAllNodes(), options ?? (this.pipeline as any).defaultOptions);
@@ -151,7 +174,7 @@ export class PropertyExtractor {
     return this.normalizeProperties(properties);
   }
 
-  async extractFromTextWithStages(text: string, options?: ExtractionOptions): Promise<ExtractionResult> {
+  async extractFromTextWithStages(text: string, options?: ExtractionOptions): Promise<PipelineExtractionResult> {
     const pipeline = options ? new ExtractionPipeline(defaultStages) : this.pipeline;
     const result = await pipeline.extract(text, this.ontologyService.getAllNodes(), options ?? (this.pipeline as any).defaultOptions);
     const normalizedProperties = this.normalizeProperties(result.properties);
