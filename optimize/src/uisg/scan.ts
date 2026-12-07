@@ -226,7 +226,8 @@ export function scanSurfaces(): ScannedSurface[] {
         'NoteGridItem', 'NoteListItem', 'NetworkFeedList', 'SuggestedMatchItem',
         'OntologyNodeItem', 'OntologySuggestionItem', 'EnhancedPropertyValueInput',
         'LanguageSelector', 'TiptapEditor', 'HybridEditor', 'MatchList',
-        'AttributeList'
+        'AttributeList',
+        'Page' // Storybook Page component (not a real UI surface)
     ]);
     
     for (const file of uiFiles) {
