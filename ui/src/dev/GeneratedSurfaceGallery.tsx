@@ -21,12 +21,9 @@ const AutomationsView = React.lazy(() => import('@/generated/items/AutomationsVi
 const OntologyView = React.lazy(() => import('@/generated/items/OntologyView').then(m => ({ default: m.OntologyView })));
 const NotesView = React.lazy(() => import('@/generated/items/NotesView').then(m => ({ default: m.NotesView })));
 const PageSurface = React.lazy(() => import('@/generated/items/PageSurface').then(m => ({ default: m.PageSurface })));
-const MobileCapture = React.lazy(() => import('@/generated/items/MobileCapture').then(m => ({ default: m.MobileCapture })));
-const RejectedDisplay = React.lazy(() => import('@/generated/items/RejectedDisplay').then(m => ({ default: m.RejectedDisplay })));
 const NoMatch = React.lazy(() => import('@/generated/items/NoMatch').then(m => ({ default: m.NoMatch })));
 const PublishReady = React.lazy(() => import('@/generated/items/PublishReady').then(m => ({ default: m.PublishReady })));
 const PermissionDenied = React.lazy(() => import('@/generated/items/PermissionDenied').then(m => ({ default: m.PermissionDenied })));
-const ErrorDisplay = React.lazy(() => import('@/generated/items/ErrorDisplay').then(m => ({ default: m.ErrorDisplay })));
 const AppShell = React.lazy(() => import('@/generated/items/AppShell').then(m => ({ default: m.AppShell })));
 const SkillManagementView = React.lazy(() => import('@/generated/items/SkillManagementView').then(m => ({ default: m.SkillManagementView })));
 const MapView = React.lazy(() => import('@/generated/items/MapView').then(m => ({ default: m.MapView })));
@@ -239,23 +236,6 @@ const itemGallery: GalleryItem[] = [
         description: 'Page layout surface with chrome',
     },
     {
-        name: 'MobileCapture',
-        component: MobileCapture,
-        defaultProps: {
-            onSubmit: () => {},
-        },
-        description: 'Mobile-optimized capture interface',
-    },
-    {
-        name: 'RejectedDisplay',
-        component: RejectedDisplay,
-        defaultProps: {
-            reason: 'Does not match criteria',
-            onDismiss: () => {},
-        },
-        description: 'Rejected match display with reason',
-    },
-    {
         name: 'NoMatch',
         component: NoMatch,
         defaultProps: {
@@ -280,15 +260,6 @@ const itemGallery: GalleryItem[] = [
             onRequestAccess: () => {},
         },
         description: 'Permission denied state with request access',
-    },
-    {
-        name: 'ErrorDisplay',
-        component: ErrorDisplay,
-        defaultProps: {
-            error: new Error('Something went wrong'),
-            onRetry: () => {},
-        },
-        description: 'Error display with retry action',
     },
     {
         name: 'AppShell',

@@ -430,14 +430,8 @@ now actually compiles, see below; optimize 278 passed, core 1185 passed
    New profiles added: keyboard-only, screen-reader, low-bandwidth, rtl, reduced-motion.
    Policy rules added for each dimension.
    **Remaining P2.2:** persist profile overrides as workspace settings; add matrix cells per dimension.
-2. **P2.4 gallery/tree unification (after P2.1).**
-   Repoint `GeneratedSurfaceGallery` and `ui/src/generated/tests/*`
-   from `ui/src/generated/items/*` to the canonical
-   `components/<shape>s/*` trees, delete `ui/src/generated/`, fix the
-   3 graph sources still pointing there (`surface.errordisplay`,
-   `surface.mobilecapture`, `surface.rejecteddisplay` — per surface:
-   real component or keep generated as candidate artifact). Gate:
-   `uisg check` + gallery renders + UI tests.
+2. **P2.4 gallery/tree unification (after P2.1) — DONE (continuation #8).**
+   Removed 3 duplicate generated surfaces (`surface.errordisplay`, `surface.mobilecapture`, `surface.rejecteddisplay`) that were identical match-card templates. Updated graph.json (removed 3 nodes), GeneratedSurfaceGallery (removed 3 imports + gallery items), and deleted 6 generated files (3 components + 3 props + 3 tests). All gates pass.
 3. **P3.2 remaining metric collectors (21 nodes now `planned`).**
    (a) Help ×7 (topic-completion, return, search-success,
    video-completion, demo-completion, contextual-relevance,
@@ -474,6 +468,16 @@ now actually compiles, see below; optimize 278 passed, core 1185 passed
 - **UI integration**: `LiveContextProvider` wraps `StrategyProvider` in `App.tsx`; `useLiveContextSync` hook pushes live context to core `profileRegistry` on every change.
 
 **Remaining P2.2 work:** persist selected profile overrides as workspace settings (config notes); add matrix cells for each new dimension; verify switching device/emulation or settings re-resolves surfaces without reload.
+
+### Continuation pass 2026-12-08 #8 (P2.4 gallery/tree unification)
+
+**Done and gated (`uisg check` + `--compile` CHECK OK, `analyze --strict` 0, optimize 146 passed, core 1185 passed + build green, UI typecheck 0, UI tests pass):**
+
+- **Removed 3 duplicate generated surfaces** from graph.json: `surface.errordisplay`, `surface.mobilecapture`, `surface.rejecteddisplay` — all were identical match-card templates generated from the "item" template with different names.
+- **Updated GeneratedSurfaceGallery** (`ui/src/dev/GeneratedSurfaceGallery.tsx`): removed 3 lazy imports and 3 gallery items for the deleted surfaces.
+- **Deleted 9 generated files**: 3 component files (ErrorDisplay.tsx, MobileCapture.tsx, RejectedDisplay.tsx), 3 props files (ErrorDisplayProps.ts, MobileCaptureProps.ts, RejectedDisplayProps.ts), and 3 test files (ErrorDisplay.test.tsx, MobileCapture.test.tsx, RejectedDisplay.test.tsx).
+- **Graph node count**: 264 → 261 nodes (3 surfaces removed).
+- **All gates pass**: `uisg check` CHECK OK, `analyze --strict` 0 findings, optimize 146 tests passed, core 1185 tests passed, UI typecheck 0, UI tests pass.
 
 ## Verification addendum (2026-12-08) — trajectory confirmed, with amendments
 

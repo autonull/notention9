@@ -5,6 +5,7 @@
       "id": "surface.mobile-property-editor",
       "name": "Mobile Property Editor",
       "status": "planned",
+      "source": [],
       "type": "surface",
       "component": "PropertyEditorMobile",
       "template": "modal-fullscreen",
@@ -24,13 +25,13 @@
           "metrics": {}
         }
       },
-      "defaultVariant": "bottom-sheet",
-      "source": []
+      "defaultVariant": "bottom-sheet"
     },
     {
       "id": "surface.mobile-arrange-menu",
       "name": "Mobile Arrange Menu",
       "status": "planned",
+      "source": [],
       "type": "surface",
       "component": "ArrangeMenuMobile",
       "template": "bottom-sheet",
@@ -42,13 +43,13 @@
           "metrics": {}
         }
       },
-      "source": [],
       "defaultVariant": "default"
     },
     {
       "id": "surface.mobile-context-rail",
       "name": "Mobile Context Rail",
       "status": "planned",
+      "source": [],
       "type": "surface",
       "component": "ContextRailMobile",
       "template": "bottom-tabs",
@@ -60,13 +61,13 @@
           "metrics": {}
         }
       },
-      "source": [],
       "defaultVariant": "default"
     },
     {
       "id": "surface.mobile-map",
       "name": "Mobile Map View",
       "status": "planned",
+      "source": [],
       "type": "surface",
       "component": "MapViewMobile",
       "template": "map-full",
@@ -78,13 +79,13 @@
           "metrics": {}
         }
       },
-      "source": [],
       "defaultVariant": "default"
     },
     {
       "id": "surface.mobile-header",
       "name": "Mobile Header",
       "status": "planned",
+      "source": [],
       "type": "surface",
       "component": "HeaderMobile",
       "template": "header-compact",
@@ -96,13 +97,15 @@
           "metrics": {}
         }
       },
-      "source": [],
       "defaultVariant": "default"
     },
     {
       "id": "surface.settings-directory",
       "name": "Settings Directory",
       "status": "implemented",
+      "source": [
+        "ui/src/components/patterns/SettingsDirectory.tsx"
+      ],
       "type": "surface",
       "component": "SettingsDirectory",
       "variants": {
@@ -121,73 +124,71 @@
           "metrics": {}
         }
       },
-      "defaultVariant": "grouped",
-      "source": [
-        "ui/src/components/patterns/SettingsDirectory.tsx"
-      ]
+      "defaultVariant": "grouped"
     },
     {
       "id": "flow.help-system-completion",
       "name": "Help System Completion",
       "status": "implemented",
+      "source": [],
       "type": "flow",
       "entry": "step.help-system-completion.0",
       "outcome": "User completes a help topic from start to finish",
-      "journey": "help-system-completion",
-      "source": []
+      "journey": "help-system-completion"
     },
     {
       "id": "step.help-system-completion.0",
       "name": "open-help-system",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "open-help-system"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.help-system-completion.1",
       "name": "browse-topics",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "browse-topics"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.help-system-completion.2",
       "name": "select-topic",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "select-topic"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.help-system-completion.3",
       "name": "complete-steps",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "complete-steps"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.help-system-completion.4",
       "name": "rate-topic",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "result",
       "target": {
@@ -195,59 +196,59 @@
       },
       "action": "click",
       "statePath": "note.rate-topic",
-      "stateEquals": true,
-      "source": []
+      "stateEquals": true
     },
     {
       "id": "flow.help-search",
       "name": "Help Search",
       "status": "planned",
+      "source": [],
       "type": "flow",
       "entry": "step.help-search.0",
       "outcome": "User searches for help topic",
-      "journey": "help-search",
-      "source": []
+      "journey": "help-search"
     },
     {
       "id": "step.help-search.0",
       "name": "open-help-system",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "open-help-system"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.help-search.1",
       "name": "enter-search-query",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "enter-search-query"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.help-search.2",
       "name": "select-result",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "select-result"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.help-search.3",
       "name": "view-topic",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "result",
       "target": {
@@ -255,47 +256,47 @@
       },
       "action": "click",
       "statePath": "note.view-topic",
-      "stateEquals": true,
-      "source": []
+      "stateEquals": true
     },
     {
       "id": "flow.help-video",
       "name": "Help Video Playback",
       "status": "planned",
+      "source": [],
       "type": "flow",
       "entry": "step.help-video.0",
       "outcome": "User watches help video",
-      "journey": "help-video",
-      "source": []
+      "journey": "help-video"
     },
     {
       "id": "step.help-video.0",
       "name": "open-help-topic",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "open-help-topic"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.help-video.1",
       "name": "play-video",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "play-video"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.help-video.2",
       "name": "complete-video",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "result",
       "target": {
@@ -303,59 +304,59 @@
       },
       "action": "click",
       "statePath": "note.complete-video",
-      "stateEquals": true,
-      "source": []
+      "stateEquals": true
     },
     {
       "id": "flow.help-video-captions",
       "name": "Help Video Captions",
       "status": "planned",
+      "source": [],
       "type": "flow",
       "entry": "step.help-video-captions.0",
       "outcome": "User enables captions while watching a help video",
-      "journey": "help-video-captions",
-      "source": []
+      "journey": "help-video-captions"
     },
     {
       "id": "step.help-video-captions.0",
       "name": "open-help-topic",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "open-help-topic"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.help-video-captions.1",
       "name": "play-video",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "play-video"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.help-video-captions.2",
       "name": "toggle-captions",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "toggle-captions"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.help-video-captions.3",
       "name": "verify-caption-visible",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "result",
       "target": {
@@ -363,59 +364,59 @@
       },
       "action": "click",
       "statePath": "note.verify-caption-visible",
-      "stateEquals": true,
-      "source": []
+      "stateEquals": true
     },
     {
       "id": "flow.help-interactive",
       "name": "Help Interactive Demo",
       "status": "planned",
+      "source": [],
       "type": "flow",
       "entry": "step.help-interactive.0",
       "outcome": "User completes interactive demo",
-      "journey": "help-interactive",
-      "source": []
+      "journey": "help-interactive"
     },
     {
       "id": "step.help-interactive.0",
       "name": "open-help-topic",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "open-help-topic"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.help-interactive.1",
       "name": "start-demo",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "start-demo"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.help-interactive.2",
       "name": "complete-demo-steps",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "complete-demo-steps"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.help-interactive.3",
       "name": "finish-demo",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "result",
       "target": {
@@ -423,47 +424,47 @@
       },
       "action": "click",
       "statePath": "note.finish-demo",
-      "stateEquals": true,
-      "source": []
+      "stateEquals": true
     },
     {
       "id": "flow.help-progress",
       "name": "Help Progress Tracking",
       "status": "planned",
+      "source": [],
       "type": "flow",
       "entry": "step.help-progress.0",
       "outcome": "User tracks progress across topics",
-      "journey": "help-progress",
-      "source": []
+      "journey": "help-progress"
     },
     {
       "id": "step.help-progress.0",
       "name": "open-help-system",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "open-help-system"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.help-progress.1",
       "name": "view-progress",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "view-progress"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.help-progress.2",
       "name": "resume-topic",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "result",
       "target": {
@@ -471,59 +472,59 @@
       },
       "action": "click",
       "statePath": "note.resume-topic",
-      "stateEquals": true,
-      "source": []
+      "stateEquals": true
     },
     {
       "id": "flow.help-contextual",
       "name": "Contextual Help Trigger",
       "status": "planned",
+      "source": [],
       "type": "flow",
       "entry": "step.help-contextual.0",
       "outcome": "Help appears contextually (idle, error, feature gate)",
-      "journey": "help-contextual",
-      "source": []
+      "journey": "help-contextual"
     },
     {
       "id": "step.help-contextual.0",
       "name": "trigger-condition-met",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "trigger-condition-met"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.help-contextual.1",
       "name": "help-prompt-shown",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "help-prompt-shown"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.help-contextual.2",
       "name": "user-accepts-help",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "user-accepts-help"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.help-contextual.3",
       "name": "help-topic-opened",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "result",
       "target": {
@@ -531,47 +532,47 @@
       },
       "action": "click",
       "statePath": "note.help-topic-opened",
-      "stateEquals": true,
-      "source": []
+      "stateEquals": true
     },
     {
       "id": "flow.empty-state-notes-all",
       "name": "Empty State Notes All",
       "status": "planned",
+      "source": [],
       "type": "flow",
       "entry": "step.empty-state-notes-all.0",
       "outcome": "New user sees empty notes view",
-      "journey": "empty-state-notes-all",
-      "source": []
+      "journey": "empty-state-notes-all"
     },
     {
       "id": "step.empty-state-notes-all.0",
       "name": "view-empty-state",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "view-empty-state"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.empty-state-notes-all.1",
       "name": "click-primary-cta",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "click-primary-cta"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.empty-state-notes-all.2",
       "name": "create-first-note",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "result",
       "target": {
@@ -579,47 +580,47 @@
       },
       "action": "click",
       "statePath": "note.create-first-note",
-      "stateEquals": true,
-      "source": []
+      "stateEquals": true
     },
     {
       "id": "flow.empty-state-network",
       "name": "Empty State Network",
       "status": "planned",
+      "source": [],
       "type": "flow",
       "entry": "step.empty-state-network.0",
       "outcome": "User has no network connections",
-      "journey": "empty-state-network",
-      "source": []
+      "journey": "empty-state-network"
     },
     {
       "id": "step.empty-state-network.0",
       "name": "view-empty-state",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "view-empty-state"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.empty-state-network.1",
       "name": "click-primary-cta",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "click-primary-cta"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.empty-state-network.2",
       "name": "connect-identity",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "result",
       "target": {
@@ -627,47 +628,47 @@
       },
       "action": "click",
       "statePath": "note.connect-identity",
-      "stateEquals": true,
-      "source": []
+      "stateEquals": true
     },
     {
       "id": "flow.empty-state-matches",
       "name": "Empty State Matches",
       "status": "planned",
+      "source": [],
       "type": "flow",
       "entry": "step.empty-state-matches.0",
       "outcome": "User has no matches",
-      "journey": "empty-state-matches",
-      "source": []
+      "journey": "empty-state-matches"
     },
     {
       "id": "step.empty-state-matches.0",
       "name": "view-empty-state",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "view-empty-state"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.empty-state-matches.1",
       "name": "click-primary-cta",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "click-primary-cta"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.empty-state-matches.2",
       "name": "describe-need",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "result",
       "target": {
@@ -675,59 +676,59 @@
       },
       "action": "click",
       "statePath": "note.describe-need",
-      "stateEquals": true,
-      "source": []
+      "stateEquals": true
     },
     {
       "id": "flow.mobile-property-editor",
       "name": "Mobile Property Editor",
       "status": "planned",
+      "source": [],
       "type": "flow",
       "entry": "step.mobile-property-editor.0",
       "outcome": "User edits property on mobile",
-      "journey": "mobile-property-editor",
-      "source": []
+      "journey": "mobile-property-editor"
     },
     {
       "id": "step.mobile-property-editor.0",
       "name": "open-property-editor",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "open-property-editor"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.mobile-property-editor.1",
       "name": "fill-fields",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "fill-fields"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.mobile-property-editor.2",
       "name": "handle-virtual-keyboard",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "handle-virtual-keyboard"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.mobile-property-editor.3",
       "name": "confirm-changes",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "result",
       "target": {
@@ -735,47 +736,47 @@
       },
       "action": "click",
       "statePath": "note.confirm-changes",
-      "stateEquals": true,
-      "source": []
+      "stateEquals": true
     },
     {
       "id": "flow.mobile-arrange-menu",
       "name": "Mobile Arrange Menu",
       "status": "implemented",
+      "source": [],
       "type": "flow",
       "entry": "step.mobile-arrange-menu.0",
       "outcome": "User arranges items via bottom sheet",
-      "journey": "mobile-arrange-menu",
-      "source": []
+      "journey": "mobile-arrange-menu"
     },
     {
       "id": "step.mobile-arrange-menu.0",
       "name": "open-arrange-menu",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "open-arrange-menu"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.mobile-arrange-menu.1",
       "name": "swipe-to-reorder",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "swipe-to-reorder"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.mobile-arrange-menu.2",
       "name": "dismiss-sheet",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "result",
       "target": {
@@ -783,47 +784,47 @@
       },
       "action": "click",
       "statePath": "note.dismiss-sheet",
-      "stateEquals": true,
-      "source": []
+      "stateEquals": true
     },
     {
       "id": "flow.mobile-context-rail",
       "name": "Mobile Context Rail",
       "status": "implemented",
+      "source": [],
       "type": "flow",
       "entry": "step.mobile-context-rail.0",
       "outcome": "User navigates context rail",
-      "journey": "mobile-context-rail",
-      "source": []
+      "journey": "mobile-context-rail"
     },
     {
       "id": "step.mobile-context-rail.0",
       "name": "open-context-rail",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "open-context-rail"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.mobile-context-rail.1",
       "name": "swipe-tabs",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "swipe-tabs"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.mobile-context-rail.2",
       "name": "select-tab",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "result",
       "target": {
@@ -831,47 +832,47 @@
       },
       "action": "click",
       "statePath": "note.select-tab",
-      "stateEquals": true,
-      "source": []
+      "stateEquals": true
     },
     {
       "id": "flow.mobile-map",
       "name": "Mobile Map",
       "status": "implemented",
+      "source": [],
       "type": "flow",
       "entry": "step.mobile-map.0",
       "outcome": "User interacts with map on mobile",
-      "journey": "mobile-map",
-      "source": []
+      "journey": "mobile-map"
     },
     {
       "id": "step.mobile-map.0",
       "name": "open-map",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "open-map"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.mobile-map.1",
       "name": "tap-fab",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "tap-fab"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.mobile-map.2",
       "name": "use-geolocation",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "result",
       "target": {
@@ -879,47 +880,47 @@
       },
       "action": "click",
       "statePath": "note.use-geolocation",
-      "stateEquals": true,
-      "source": []
+      "stateEquals": true
     },
     {
       "id": "flow.mobile-header",
       "name": "Mobile Header",
       "status": "implemented",
+      "source": [],
       "type": "flow",
       "entry": "step.mobile-header.0",
       "outcome": "User opens sidebar via hamburger",
-      "journey": "mobile-header",
-      "source": []
+      "journey": "mobile-header"
     },
     {
       "id": "step.mobile-header.0",
       "name": "tap-hamburger",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "tap-hamburger"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.mobile-header.1",
       "name": "sidebar-opens",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "sidebar-opens"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.mobile-header.2",
       "name": "navigate",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "result",
       "target": {
@@ -927,59 +928,59 @@
       },
       "action": "click",
       "statePath": "note.navigate",
-      "stateEquals": true,
-      "source": []
+      "stateEquals": true
     },
     {
       "id": "flow.settings-task",
       "name": "Settings Task Completion",
       "status": "planned",
+      "source": [],
       "type": "flow",
       "entry": "step.settings-task.0",
       "outcome": "User completes a settings task",
-      "journey": "settings-task",
-      "source": []
+      "journey": "settings-task"
     },
     {
       "id": "step.settings-task.0",
       "name": "open-settings",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "open-settings"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.settings-task.1",
       "name": "search-or-browse",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "search-or-browse"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.settings-task.2",
       "name": "modify-setting",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "modify-setting"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.settings-task.3",
       "name": "verify-change",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "result",
       "target": {
@@ -987,47 +988,47 @@
       },
       "action": "click",
       "statePath": "note.verify-change",
-      "stateEquals": true,
-      "source": []
+      "stateEquals": true
     },
     {
       "id": "flow.settings-wizard",
       "name": "Settings Wizard Completion",
       "status": "planned",
+      "source": [],
       "type": "flow",
       "entry": "step.settings-wizard.0",
       "outcome": "New user completes first-run wizard",
-      "journey": "settings-wizard",
-      "source": []
+      "journey": "settings-wizard"
     },
     {
       "id": "step.settings-wizard.0",
       "name": "open-settings-first-run",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "open-settings-first-run"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.settings-wizard.1",
       "name": "complete-wizard-steps",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "complete-wizard-steps"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.settings-wizard.2",
       "name": "finish-wizard",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "result",
       "target": {
@@ -1035,95 +1036,95 @@
       },
       "action": "click",
       "statePath": "note.finish-wizard",
-      "stateEquals": true,
-      "source": []
+      "stateEquals": true
     },
     {
       "id": "flow.capture-and-edit",
       "name": "Capture and Edit Note",
       "status": "implemented",
+      "source": [],
       "type": "flow",
       "entry": "step.capture-and-edit.0",
       "outcome": "User captures a note and edits its properties",
-      "journey": "capture-and-edit",
-      "source": []
+      "journey": "capture-and-edit"
     },
     {
       "id": "step.capture-and-edit.0",
       "name": "page-add-detail",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "page-add-detail"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.capture-and-edit.1",
       "name": "fill-key",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "fill-key"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.capture-and-edit.2",
       "name": "select-operator",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "select-operator"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.capture-and-edit.3",
       "name": "fill-value",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "fill-value"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.capture-and-edit.4",
       "name": "add-detail",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "add-detail"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.capture-and-edit.5",
       "name": "save-note",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "save-note"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.capture-and-edit.6",
       "name": "verify-property",
       "status": "planned",
+      "source": [],
       "type": "step",
       "kind": "result",
       "target": {
@@ -1131,242 +1132,241 @@
       },
       "action": "click",
       "statePath": "note.verify-property",
-      "stateEquals": true,
-      "source": []
+      "stateEquals": true
     },
     {
       "id": "metric.topic-completion-rate",
       "name": "Topic Completion Rate",
       "status": "planned",
+      "source": [],
       "type": "metric",
       "expression": ">= 0.7",
-      "registryId": "topic-completion-rate",
-      "source": []
+      "registryId": "topic-completion-rate"
     },
     {
       "id": "metric.return-rate",
       "name": "Return Rate",
       "status": "planned",
+      "source": [],
       "type": "metric",
       "expression": ">= 0.3",
-      "registryId": "return-rate",
-      "source": []
+      "registryId": "return-rate"
     },
     {
       "id": "metric.search-success-rate",
       "name": "Search Success Rate",
       "status": "planned",
+      "source": [],
       "type": "metric",
       "expression": ">= 0.6",
-      "registryId": "search-success-rate",
-      "source": []
+      "registryId": "search-success-rate"
     },
     {
       "id": "metric.video-completion-rate",
       "name": "Video Completion Rate",
       "status": "planned",
+      "source": [],
       "type": "metric",
       "expression": ">= 0.5",
-      "registryId": "video-completion-rate",
-      "source": []
+      "registryId": "video-completion-rate"
     },
     {
       "id": "metric.interactive-demo-completion",
       "name": "Interactive Demo Completion",
       "status": "planned",
+      "source": [],
       "type": "metric",
       "expression": ">= 0.6",
-      "registryId": "interactive-demo-completion",
-      "source": []
+      "registryId": "interactive-demo-completion"
     },
     {
       "id": "metric.contextual-trigger-relevance",
       "name": "Contextual Trigger Relevance",
       "status": "planned",
+      "source": [],
       "type": "metric",
       "expression": ">= 0.2",
-      "registryId": "contextual-trigger-relevance",
-      "source": []
+      "registryId": "contextual-trigger-relevance"
     },
     {
       "id": "metric.feedback-positive-rate",
       "name": "Feedback Positive Rate",
       "status": "planned",
+      "source": [],
       "type": "metric",
       "expression": ">= 0.8",
-      "registryId": "feedback-positive-rate",
-      "source": []
+      "registryId": "feedback-positive-rate"
     },
     {
       "id": "metric.describe-it-discovery-rate",
       "name": "Describe It Discovery Rate",
       "status": "planned",
+      "source": [],
       "type": "metric",
       "expression": ">= 0.5",
-      "registryId": "describe-it-discovery-rate",
-      "source": []
+      "registryId": "describe-it-discovery-rate"
     },
     {
       "id": "metric.describe-it-acceptance-rate",
       "name": "Describe It Acceptance Rate",
       "status": "planned",
+      "source": [],
       "type": "metric",
       "expression": ">= 0.6",
-      "registryId": "describe-it-acceptance-rate",
-      "source": []
+      "registryId": "describe-it-acceptance-rate"
     },
     {
       "id": "metric.describe-it-time-to-first-use",
       "name": "Time to First Use",
       "status": "planned",
+      "source": [],
       "type": "metric",
       "expression": "<= 120",
-      "registryId": "describe-it-time-to-first-use",
-      "source": []
+      "registryId": "describe-it-time-to-first-use"
     },
     {
       "id": "metric.shortcut-usage-rate",
       "name": "Shortcut Usage Rate",
       "status": "planned",
+      "source": [],
       "type": "metric",
       "expression": ">= 0.1",
-      "registryId": "shortcut-usage-rate",
-      "source": []
+      "registryId": "shortcut-usage-rate"
     },
     {
       "id": "metric.command-palette-usage-rate",
       "name": "Command Palette Usage Rate",
       "status": "planned",
+      "source": [],
       "type": "metric",
       "expression": ">= 0.05",
-      "registryId": "command-palette-usage-rate",
-      "source": []
+      "registryId": "command-palette-usage-rate"
     },
     {
       "id": "metric.empty-state-cta-click-rate",
       "name": "Empty State CTA Click Rate",
       "status": "planned",
+      "source": [],
       "type": "metric",
       "expression": ">= 0.3",
-      "registryId": "empty-state-cta-click-rate",
-      "source": []
+      "registryId": "empty-state-cta-click-rate"
     },
     {
       "id": "metric.empty-state-help-click-rate",
       "name": "Empty State Help Click Rate",
       "status": "planned",
+      "source": [],
       "type": "metric",
       "expression": ">= 0.15",
-      "registryId": "empty-state-help-click-rate",
-      "source": []
+      "registryId": "empty-state-help-click-rate"
     },
     {
       "id": "metric.mobile-touch-target-compliance",
       "name": "Mobile Touch Target Compliance",
       "status": "planned",
+      "source": [],
       "type": "metric",
       "expression": "= 1.0",
-      "registryId": "mobile-touch-target-compliance",
-      "source": []
+      "registryId": "mobile-touch-target-compliance"
     },
     {
       "id": "metric.mobile-task-completion-rate",
       "name": "Mobile Task Completion Rate",
       "status": "planned",
+      "source": [],
       "type": "metric",
       "expression": ">= 0.7",
-      "registryId": "mobile-task-completion-rate",
-      "source": []
+      "registryId": "mobile-task-completion-rate"
     },
     {
       "id": "metric.settings-task-time",
       "name": "Settings Task Time",
       "status": "implemented",
+      "source": [],
       "type": "metric",
       "expression": "<= 30",
-      "registryId": "settings-task-time",
-      "source": []
+      "registryId": "settings-task-time"
     },
     {
       "id": "metric.settings-search-usage-rate",
       "name": "Settings Search Usage Rate",
       "status": "planned",
+      "source": [],
       "type": "metric",
       "expression": ">= 0.3",
-      "registryId": "settings-search-usage-rate",
-      "source": []
+      "registryId": "settings-search-usage-rate"
     },
     {
       "id": "metric.settings-wizard-completion-rate",
       "name": "Settings Wizard Completion Rate",
       "status": "planned",
+      "source": [],
       "type": "metric",
       "expression": ">= 0.8",
-      "registryId": "settings-wizard-completion-rate",
-      "source": []
+      "registryId": "settings-wizard-completion-rate"
     },
     {
       "id": "metric.settings-export-import-success",
       "name": "Settings Export/Import Success",
       "status": "planned",
+      "source": [],
       "type": "metric",
       "expression": "= 1.0",
-      "registryId": "settings-export-import-success",
-      "source": []
+      "registryId": "settings-export-import-success"
     },
     {
       "id": "metric.settings-diff-view-rate",
       "name": "Settings Diff View Rate",
       "status": "planned",
+      "source": [],
       "type": "metric",
       "expression": ">= 0.1",
-      "registryId": "settings-diff-view-rate",
-      "source": []
+      "registryId": "settings-diff-view-rate"
     },
     {
       "id": "metric.token-consistency-score",
       "name": "Token Consistency Score",
       "status": "planned",
+      "source": [],
       "type": "metric",
       "expression": "= 1.0",
-      "registryId": "token-consistency-score",
-      "source": []
+      "registryId": "token-consistency-score"
     },
     {
       "id": "metric.a11y-critical-violations",
       "name": "Critical Accessibility Violations",
       "status": "implemented",
+      "source": [],
       "type": "metric",
       "expression": "= 0",
-      "registryId": "a11y-critical-violations",
-      "source": []
+      "registryId": "a11y-critical-violations"
     },
     {
       "id": "metric.a11y-serious-violations",
       "name": "Serious Accessibility Violations",
       "status": "implemented",
+      "source": [],
       "type": "metric",
       "expression": "= 0",
-      "registryId": "a11y-serious-violations",
-      "source": []
+      "registryId": "a11y-serious-violations"
     },
     {
       "id": "metric.bundle-size",
       "name": "Bundle Size",
       "status": "implemented",
+      "source": [],
       "type": "metric",
       "expression": "<= 500",
-      "registryId": "bundle-size",
-      "source": []
+      "registryId": "bundle-size"
     },
     {
       "id": "metric.load-time",
       "name": "Load Time",
       "status": "implemented",
+      "source": [],
       "type": "metric",
       "expression": "<= 3000",
-      "registryId": "load-time",
-      "source": []
+      "registryId": "load-time"
     },
     {
       "id": "surface.match-card",
@@ -1674,16 +1674,6 @@
       "defaultVariant": "notes-all"
     },
     {
-      "id": "surface.errordisplay",
-      "name": "ErrorDisplay",
-      "status": "implemented",
-      "source": [
-        "ui/src/generated/items/ErrorDisplay.tsx"
-      ],
-      "type": "surface",
-      "component": "ErrorDisplay"
-    },
-    {
       "id": "surface.loadingspinner",
       "name": "LoadingSpinner",
       "status": "implemented",
@@ -1735,17 +1725,6 @@
         }
       },
       "defaultVariant": "dense"
-    },
-    {
-      "id": "surface.mobilecapture",
-      "name": "MobileCapture",
-      "status": "implemented",
-      "source": [
-        "ui/src/generated/items/MobileCapture.tsx"
-      ],
-      "type": "surface",
-      "component": "MobileCapture",
-      "defaultVariant": "default"
     },
     {
       "id": "surface.networkview",
@@ -1861,17 +1840,6 @@
         }
       },
       "defaultVariant": "dense"
-    },
-    {
-      "id": "surface.rejecteddisplay",
-      "name": "RejectedDisplay",
-      "status": "implemented",
-      "source": [
-        "ui/src/generated/items/RejectedDisplay.tsx"
-      ],
-      "type": "surface",
-      "component": "RejectedDisplay",
-      "defaultVariant": "default"
     },
     {
       "id": "surface.settingsview",
@@ -2010,209 +1978,210 @@
       "id": "capability.seam.capture",
       "name": "Seam capture",
       "status": "implemented",
+      "source": [],
       "type": "capability",
-      "seam": "capture",
-      "source": []
+      "seam": "capture"
     },
     {
       "id": "capability.seam.elicit",
       "name": "Seam elicit",
       "status": "implemented",
+      "source": [],
       "type": "capability",
-      "seam": "elicit",
-      "source": []
+      "seam": "elicit"
     },
     {
       "id": "capability.seam.layout",
       "name": "Seam layout",
       "status": "implemented",
+      "source": [],
       "type": "capability",
-      "seam": "layout",
-      "source": []
+      "seam": "layout"
     },
     {
       "id": "flow.capture-and-edit-keyboard",
       "name": "capture a note and edit its properties using keyboard only",
       "status": "implemented",
+      "source": [],
       "type": "flow",
       "entry": "step.capture-and-edit-keyboard.0",
       "outcome": "capture a note and edit its properties using keyboard only",
-      "journey": "capture-and-edit-keyboard",
-      "source": []
+      "journey": "capture-and-edit-keyboard"
     },
     {
       "id": "step.capture-and-edit-keyboard.0",
       "name": "seed",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "result",
       "statePath": "journey.capture-and-edit-keyboard",
-      "stateEquals": "registered",
-      "source": []
+      "stateEquals": "registered"
     },
     {
       "id": "flow.capture-and-edit-palette",
       "name": "capture a note and edit its properties through command palettes",
       "status": "implemented",
+      "source": [],
       "type": "flow",
       "entry": "step.capture-and-edit-palette.0",
       "outcome": "capture a note and edit its properties through command palettes",
-      "journey": "capture-and-edit-palette",
-      "source": []
+      "journey": "capture-and-edit-palette"
     },
     {
       "id": "step.capture-and-edit-palette.0",
       "name": "seed",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "result",
       "statePath": "journey.capture-and-edit-palette",
-      "stateEquals": "registered",
-      "source": []
+      "stateEquals": "registered"
     },
     {
       "id": "flow.publish-gate",
       "name": "verify publish gate requires confirmation for private notes",
       "status": "implemented",
+      "source": [],
       "type": "flow",
       "entry": "step.publish-gate.2",
       "outcome": "verify publish gate requires confirmation for private notes",
-      "journey": "publish-gate",
-      "source": []
+      "journey": "publish-gate"
     },
     {
       "id": "flow.ontology-conflict",
       "name": "verify ontology conflict detection",
       "status": "implemented",
+      "source": [],
       "type": "flow",
       "entry": "step.ontology-conflict.0",
       "outcome": "verify ontology conflict detection",
-      "journey": "ontology-conflict",
-      "source": []
+      "journey": "ontology-conflict"
     },
     {
       "id": "step.ontology-conflict.0",
       "name": "seed",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "result",
       "statePath": "journey.ontology-conflict",
-      "stateEquals": "registered",
-      "source": []
+      "stateEquals": "registered"
     },
     {
       "id": "flow.golden-path",
       "name": "first-time user writes a request and an offer note, sees a relevant explained match",
       "status": "implemented",
+      "source": [],
       "type": "flow",
       "entry": "step.golden-path.1",
       "outcome": "first-time user writes a request and an offer note, sees a relevant explained match",
-      "journey": "golden-path",
-      "source": []
+      "journey": "golden-path"
     },
     {
       "id": "capability.strategy.quick-capture",
       "name": "Strategy quick-capture",
       "status": "implemented",
+      "source": [],
       "type": "capability",
       "seam": "capture",
-      "strategy": "quick-capture",
-      "source": []
+      "strategy": "quick-capture"
     },
     {
       "id": "capability.strategy.property-form",
       "name": "Strategy property-form",
       "status": "implemented",
+      "source": [],
       "type": "capability",
       "seam": "capture",
-      "strategy": "property-form",
-      "source": []
+      "strategy": "property-form"
     },
     {
       "id": "capability.strategy.describe-it-composer",
       "name": "Strategy describe-it-composer",
       "status": "implemented",
+      "source": [],
       "type": "capability",
       "seam": "capture",
-      "strategy": "describe-it-composer",
-      "source": []
+      "strategy": "describe-it-composer"
     },
     {
       "id": "capability.strategy.template-selector",
       "name": "Strategy template-selector",
       "status": "implemented",
+      "source": [],
       "type": "capability",
       "seam": "capture",
-      "strategy": "template-selector",
-      "source": []
+      "strategy": "template-selector"
     },
     {
       "id": "capability.strategy.tag-input",
       "name": "Strategy tag-input",
       "status": "implemented",
+      "source": [],
       "type": "capability",
       "seam": "elicit",
-      "strategy": "tag-input",
-      "source": []
+      "strategy": "tag-input"
     },
     {
       "id": "capability.strategy.inline-detail",
       "name": "Strategy inline-detail",
       "status": "implemented",
+      "source": [],
       "type": "capability",
       "seam": "elicit",
-      "strategy": "inline-detail",
-      "source": []
+      "strategy": "inline-detail"
     },
     {
       "id": "capability.strategy.local-matches-panel",
       "name": "Strategy local-matches-panel",
       "status": "implemented",
+      "source": [],
       "type": "capability",
       "seam": "layout",
-      "strategy": "local-matches-panel",
-      "source": []
+      "strategy": "local-matches-panel"
     },
     {
       "id": "predicate.note-private",
       "name": "note-private",
       "status": "implemented",
+      "source": [],
       "type": "predicate",
       "expression": "note.privacy === \"private\"",
-      "registryId": "note-private",
-      "source": []
+      "registryId": "note-private"
     },
     {
       "id": "predicate.provider-enabled",
       "name": "provider-enabled",
       "status": "implemented",
+      "source": [],
       "type": "predicate",
       "expression": "provider.enabled",
-      "registryId": "provider-enabled",
-      "source": []
+      "registryId": "provider-enabled"
     },
     {
       "id": "predicate.share-allowed",
       "name": "share-allowed",
       "status": "implemented",
+      "source": [],
       "type": "predicate",
       "expression": "note.privacy !== \"private\" && share.recipient",
-      "registryId": "share-allowed",
-      "source": []
+      "registryId": "share-allowed"
     },
     {
       "id": "predicate.has-match",
       "name": "has-match",
       "status": "implemented",
+      "source": [],
       "type": "predicate",
       "expression": "note.matches.length > 0",
-      "registryId": "has-match",
-      "source": []
+      "registryId": "has-match"
     },
     {
       "id": "effect.publish-public",
       "name": "publish-public",
       "status": "implemented",
+      "source": [],
       "type": "effect",
       "reversibility": "compensatable",
       "risk": "consequential",
@@ -2221,13 +2190,13 @@
         "network",
         "permission"
       ],
-      "registryId": "publish-public",
-      "source": []
+      "registryId": "publish-public"
     },
     {
       "id": "effect.share-recipient",
       "name": "share-recipient",
       "status": "implemented",
+      "source": [],
       "type": "effect",
       "reversibility": "irreversible",
       "risk": "consequential",
@@ -2236,13 +2205,13 @@
         "network",
         "permission"
       ],
-      "registryId": "share-recipient",
-      "source": []
+      "registryId": "share-recipient"
     },
     {
       "id": "effect.send-response",
       "name": "send-response",
       "status": "implemented",
+      "source": [],
       "type": "effect",
       "reversibility": "irreversible",
       "risk": "caution",
@@ -2251,13 +2220,13 @@
         "network",
         "permission"
       ],
-      "registryId": "send-response",
-      "source": []
+      "registryId": "send-response"
     },
     {
       "id": "effect.delete-note",
       "name": "delete-note",
       "status": "implemented",
+      "source": [],
       "type": "effect",
       "reversibility": "irreversible",
       "risk": "destructive",
@@ -2266,13 +2235,13 @@
         "network",
         "permission"
       ],
-      "registryId": "delete-note",
-      "source": []
+      "registryId": "delete-note"
     },
     {
       "id": "step.publish-gate.2",
       "name": "click Publish",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
@@ -2280,59 +2249,59 @@
         "name": "Publish",
         "exact": true
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.publish-gate.3",
       "name": "pendingConfirmations.0.action",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "result",
       "statePath": "pendingConfirmations.0.action",
-      "stateEquals": "publish",
-      "source": []
+      "stateEquals": "publish"
     },
     {
       "id": "step.publish-gate.4",
       "name": "click cancel",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "role": "button",
         "name": "cancel"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.publish-gate.5",
       "name": "note.privacy",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "result",
       "statePath": "note.privacy",
-      "stateEquals": "private",
-      "source": []
+      "stateEquals": "private"
     },
     {
       "id": "step.golden-path.1",
       "name": "click Create your first note",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "role": "button",
         "name": "Create your first note"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.golden-path.2",
       "name": "fill Note title",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
@@ -2340,13 +2309,13 @@
         "name": "Note title"
       },
       "action": "fill",
-      "value": "Looking for a React developer in Berlin",
-      "source": []
+      "value": "Looking for a React developer in Berlin"
     },
     {
       "id": "step.golden-path.3",
       "name": "fill Note body",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
@@ -2354,50 +2323,50 @@
         "name": "Note body"
       },
       "action": "fill",
-      "value": "need a React developer in Berlin with TypeScript #request",
-      "source": []
+      "value": "need a React developer in Berlin with TypeScript #request"
     },
     {
       "id": "step.golden-path.4",
       "name": "note.propertyIndex.role",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "result",
       "statePath": "note.propertyIndex.role",
       "stateEquals": [
         "React developer"
-      ],
-      "source": []
+      ]
     },
     {
       "id": "step.golden-path.5",
       "name": "note.propertyIndex.location",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "result",
       "statePath": "note.propertyIndex.location",
       "stateEquals": [
         "Berlin"
-      ],
-      "source": []
+      ]
     },
     {
       "id": "step.golden-path.8",
       "name": "click New note",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "role": "button",
         "name": "New note"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.golden-path.9",
       "name": "fill Note title",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
@@ -2405,13 +2374,13 @@
         "name": "Note title"
       },
       "action": "fill",
-      "value": "I am a React developer in Berlin",
-      "source": []
+      "value": "I am a React developer in Berlin"
     },
     {
       "id": "step.golden-path.10",
       "name": "fill Note body",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
@@ -2419,307 +2388,306 @@
         "name": "Note body"
       },
       "action": "fill",
-      "value": "I am a React developer in Berlin with TypeScript #offer",
-      "source": []
+      "value": "I am a React developer in Berlin with TypeScript #offer"
     },
     {
       "id": "step.golden-path.11",
       "name": "note.propertyIndex.role",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "result",
       "statePath": "note.propertyIndex.role",
       "stateEquals": [
         "React developer"
-      ],
-      "source": []
+      ]
     },
     {
       "id": "step.golden-path.13",
       "name": "click Matches",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "role": "tab",
         "name": "Matches"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.golden-path.14",
       "name": "matches.length",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "result",
       "statePath": "matches.length",
-      "stateEquals": 1,
-      "source": []
+      "stateEquals": 1
     },
     {
       "id": "step.golden-path.15",
       "name": "matches.0.matched",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "result",
       "statePath": "matches.0.matched",
       "stateEquals": [
         "role",
         "careRequirements"
-      ],
-      "source": []
+      ]
     },
     {
       "id": "step.golden-path.17",
       "name": "click Respond",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "role": "button",
         "name": "Respond"
       },
-      "action": "click",
-      "source": []
+      "action": "click"
     },
     {
       "id": "step.golden-path.18",
       "name": "note.status",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "result",
       "statePath": "note.status",
-      "stateEquals": "matched",
-      "source": []
+      "stateEquals": "matched"
     },
     {
       "id": "intent.capture-note",
       "name": "Capture a note",
       "status": "implemented",
-      "type": "intent",
-      "actor": "note author",
-      "outcome": "A private note exists with prose, tags, and structured details.",
       "source": [
         "README.md",
         "ui/src/components/views/NotesView.tsx"
-      ]
+      ],
+      "type": "intent",
+      "actor": "note author",
+      "outcome": "A private note exists with prose, tags, and structured details."
     },
     {
       "id": "intent.structure-note",
       "name": "Structure a note",
       "status": "implemented",
-      "type": "intent",
-      "actor": "note author",
-      "outcome": "Intent is explicit: request constraints vs offer facts, matchable without bracket syntax.",
       "source": [
         "README.md",
         "ui/src/components/views/NotesView.tsx"
-      ]
+      ],
+      "type": "intent",
+      "actor": "note author",
+      "outcome": "Intent is explicit: request constraints vs offer facts, matchable without bracket syntax."
     },
     {
       "id": "intent.find-and-respond-to-match",
       "name": "Find and respond to a match",
       "status": "implemented",
-      "type": "intent",
-      "actor": "note author",
-      "outcome": "A relevant counterparty is found, the match is explained, and a reply can be sent.",
       "source": [
         "README.md",
         "ui/src/components/views/NotesView.tsx"
-      ]
+      ],
+      "type": "intent",
+      "actor": "note author",
+      "outcome": "A relevant counterparty is found, the match is explained, and a reply can be sent."
     },
     {
       "id": "intent.improve-note",
       "name": "Improve a note",
       "status": "implemented",
-      "type": "intent",
-      "actor": "note author",
-      "outcome": "Missing essentials (budget, deadline, contact, schedule) are filled so matching can succeed.",
       "source": [
         "README.md",
         "ui/src/components/views/NotesView.tsx"
-      ]
+      ],
+      "type": "intent",
+      "actor": "note author",
+      "outcome": "Missing essentials (budget, deadline, contact, schedule) are filled so matching can succeed."
     },
     {
       "id": "intent.organize-notes",
       "name": "Organize notes",
       "status": "implemented",
-      "type": "intent",
-      "actor": "note author",
-      "outcome": "Notes are found again across list, canvas, board, map, timeline, tags, and trash.",
       "source": [
         "README.md",
         "ui/src/components/views/NotesView.tsx"
-      ]
+      ],
+      "type": "intent",
+      "actor": "note author",
+      "outcome": "Notes are found again across list, canvas, board, map, timeline, tags, and trash."
     },
     {
       "id": "intent.publish-and-discover",
       "name": "Publish and discover",
       "status": "implemented",
-      "type": "intent",
-      "actor": "note author",
-      "outcome": "A reviewed note is published; public notes are discovered and saved locally.",
       "source": [
         "README.md",
         "ui/src/components/views/NotesView.tsx"
-      ]
+      ],
+      "type": "intent",
+      "actor": "note author",
+      "outcome": "A reviewed note is published; public notes are discovered and saved locally."
     },
     {
       "id": "intent.converse",
       "name": "Converse around a note",
       "status": "implemented",
-      "type": "intent",
-      "actor": "note author",
-      "outcome": "Replies and encrypted chat continue around a note or a contact.",
       "source": [
         "README.md",
         "ui/src/components/views/NotesView.tsx"
-      ]
+      ],
+      "type": "intent",
+      "actor": "note author",
+      "outcome": "Replies and encrypted chat continue around a note or a contact."
     },
     {
       "id": "intent.govern-ontology",
       "name": "Govern the ontology",
       "status": "implemented",
-      "type": "intent",
-      "actor": "workspace curator",
-      "outcome": "Vocabulary matches reality: aliases, conflicts, and suggestions are resolved.",
       "source": [
         "README.md",
         "ui/src/components/views/NotesView.tsx"
-      ]
+      ],
+      "type": "intent",
+      "actor": "workspace curator",
+      "outcome": "Vocabulary matches reality: aliases, conflicts, and suggestions are resolved."
     },
     {
       "id": "intent.automate-safely",
       "name": "Automate safely",
       "status": "implemented",
-      "type": "intent",
-      "actor": "workspace owner",
-      "outcome": "Skills and autonomous tasks act only with capability permission and human approval.",
       "source": [
         "README.md",
         "ui/src/components/views/NotesView.tsx"
-      ]
+      ],
+      "type": "intent",
+      "actor": "workspace owner",
+      "outcome": "Skills and autonomous tasks act only with capability permission and human approval."
     },
     {
       "id": "intent.preserve-workspace",
       "name": "Preserve the workspace",
       "status": "implemented",
-      "type": "intent",
-      "actor": "workspace owner",
-      "outcome": "Work survives loss: export, encrypted backup, restore, and corruption recovery.",
       "source": [
         "README.md",
         "ui/src/components/views/NotesView.tsx"
-      ]
+      ],
+      "type": "intent",
+      "actor": "workspace owner",
+      "outcome": "Work survives loss: export, encrypted backup, restore, and corruption recovery."
     },
     {
       "id": "intent.configure-workspace",
       "name": "Configure the workspace",
       "status": "implemented",
-      "type": "intent",
-      "actor": "workspace owner",
-      "outcome": "Identity, relays, appearance, language, data, and automation are configured without hunting.",
       "source": [
         "README.md",
         "ui/src/components/views/NotesView.tsx"
-      ]
+      ],
+      "type": "intent",
+      "actor": "workspace owner",
+      "outcome": "Identity, relays, appearance, language, data, and automation are configured without hunting."
     },
     {
       "id": "intent.learn",
       "name": "Learn Notention",
       "status": "implemented",
-      "type": "intent",
-      "actor": "new user",
-      "outcome": "A new user captures a first note and learns shortcuts and concepts in context.",
       "source": [
         "README.md",
         "ui/src/components/views/NotesView.tsx"
-      ]
+      ],
+      "type": "intent",
+      "actor": "new user",
+      "outcome": "A new user captures a first note and learns shortcuts and concepts in context."
     },
     {
       "id": "capability.match.display",
       "name": "Match seam",
       "status": "implemented",
-      "type": "capability",
       "source": [
         "ui/src/components/match/MatchItem.tsx",
         "ui/src/components/note/NoteContextRail.tsx"
       ],
+      "type": "capability",
       "seam": "match"
     },
     {
       "id": "capability.display.notes-modes",
       "name": "Display seam",
       "status": "implemented",
-      "type": "capability",
       "source": [
         "ui/src/components/views/NotesView.tsx"
       ],
+      "type": "capability",
       "seam": "display"
     },
     {
       "id": "capability.match.explain",
       "name": "Explain seam",
       "status": "implemented",
-      "type": "capability",
       "source": [
         "ui/src/components/match/MatchItem.tsx"
       ],
+      "type": "capability",
       "seam": "explain"
     },
     {
       "id": "capability.ontology.edit",
       "name": "Ontology seam",
       "status": "implemented",
-      "type": "capability",
       "source": [
         "ui/src/components/views/OntologyView.tsx"
       ],
+      "type": "capability",
       "seam": "ontology"
     },
     {
       "id": "capability.render.metaphor",
       "name": "Render seam",
       "status": "implemented",
-      "type": "capability",
       "source": [
         "ui/src/components/metaphor/MetaphorRenderer.tsx"
       ],
+      "type": "capability",
       "seam": "render"
     },
     {
       "id": "capability.match.respond",
       "name": "Respond to a match",
       "status": "implemented",
-      "type": "capability",
       "source": [
         "ui/src/components/note/NoteContextRail.tsx"
       ],
+      "type": "capability",
+      "seam": "match",
       "risk": "caution",
-      "effect": "send-response",
-      "seam": "match"
+      "effect": "send-response"
     },
     {
       "id": "capability.next-steps.apply",
       "name": "Apply a next step",
       "status": "implemented",
-      "type": "capability",
       "source": [
         "ui/src/components/next-steps/NextStepCard.tsx"
       ],
+      "type": "capability",
+      "seam": "intent",
       "risk": "caution",
-      "effect": "apply-next-step",
-      "seam": "intent"
+      "effect": "apply-next-step"
     },
     {
       "id": "capability.network.discover",
       "name": "Discover and save public notes",
       "status": "implemented",
-      "type": "capability",
       "source": [
         "ui/src/components/network/NetworkFeedList.tsx"
       ],
+      "type": "capability",
       "risk": "caution",
       "effect": "import-public-note"
     },
@@ -2727,30 +2695,30 @@
       "id": "capability.network.chat",
       "name": "Chat with a contact",
       "status": "implemented",
-      "type": "capability",
       "source": [
         "ui/src/components/chat/ChatPanel.tsx"
-      ]
+      ],
+      "type": "capability"
     },
     {
       "id": "capability.note.trash-restore",
       "name": "Trash and restore notes",
       "status": "implemented",
-      "type": "capability",
       "source": [
         "ui/src/components/views/NotesView.tsx"
       ],
+      "type": "capability",
       "risk": "caution"
     },
     {
       "id": "capability.data.backup",
       "name": "Back up and restore the workspace",
       "status": "implemented",
-      "type": "capability",
       "source": [
         "ui/src/components/settings/DataTab.tsx",
         "ui/src/components/settings/WorkspaceEncryptionSection.tsx"
       ],
+      "type": "capability",
       "risk": "caution",
       "effect": "export-workspace"
     },
@@ -2758,10 +2726,10 @@
       "id": "capability.skill.execute",
       "name": "Execute an approved skill",
       "status": "implemented",
-      "type": "capability",
       "source": [
         "ui/src/components/skills/SkillApprovalDialog.tsx"
       ],
+      "type": "capability",
       "risk": "caution",
       "effect": "execute-skill"
     },
@@ -2769,78 +2737,79 @@
       "id": "capability.config.settings",
       "name": "Configure workspace settings",
       "status": "implemented",
-      "type": "capability",
       "source": [
         "ui/src/components/views/SettingsView.tsx"
-      ]
+      ],
+      "type": "capability"
     },
     {
       "id": "capability.help.learn",
       "name": "Learn in context",
       "status": "implemented",
-      "type": "capability",
       "source": [
         "ui/src/components/views/HelpView.tsx"
-      ]
+      ],
+      "type": "capability"
     },
     {
       "id": "predicate.has-identity",
       "name": "has-identity",
       "status": "implemented",
+      "source": [],
       "type": "predicate",
       "expression": "settings.nostr.privkey != null",
-      "registryId": "has-identity",
-      "source": []
+      "registryId": "has-identity"
     },
     {
       "id": "predicate.ai-enabled",
       "name": "ai-enabled",
       "status": "implemented",
+      "source": [],
       "type": "predicate",
       "expression": "settings.aiEnabled === true",
-      "registryId": "ai-enabled",
-      "source": []
+      "registryId": "ai-enabled"
     },
     {
       "id": "predicate.suggestion-fresh",
       "name": "suggestion-fresh",
       "status": "implemented",
+      "source": [],
       "type": "predicate",
       "expression": "suggestion.stale === false",
-      "registryId": "suggestion-fresh",
-      "source": []
+      "registryId": "suggestion-fresh"
     },
     {
       "id": "predicate.skill-approved",
       "name": "skill-approved",
       "status": "implemented",
+      "source": [],
       "type": "predicate",
       "expression": "skillApproval.status === \"approved\"",
-      "registryId": "skill-approved",
-      "source": []
+      "registryId": "skill-approved"
     },
     {
       "id": "predicate.workspace-unlocked",
       "name": "workspace-unlocked",
       "status": "implemented",
+      "source": [],
       "type": "predicate",
       "expression": "workspace.unlocked === true",
-      "registryId": "workspace-unlocked",
-      "source": []
+      "registryId": "workspace-unlocked"
     },
     {
       "id": "predicate.note-not-trashed",
       "name": "note-not-trashed",
       "status": "implemented",
+      "source": [],
       "type": "predicate",
       "expression": "note.deletedAt == null",
-      "registryId": "note-not-trashed",
-      "source": []
+      "registryId": "note-not-trashed"
     },
     {
       "id": "effect.trash-note",
       "name": "trash-note",
       "status": "implemented",
+      "source": [],
       "type": "effect",
       "reversibility": "compensatable",
       "risk": "caution",
@@ -2848,13 +2817,13 @@
       "failureModes": [
         "storage"
       ],
-      "registryId": "trash-note",
-      "source": []
+      "registryId": "trash-note"
     },
     {
       "id": "effect.restore-note",
       "name": "restore-note",
       "status": "implemented",
+      "source": [],
       "type": "effect",
       "reversibility": "reversible",
       "risk": "caution",
@@ -2863,13 +2832,13 @@
         "conflict",
         "storage"
       ],
-      "registryId": "restore-note",
-      "source": []
+      "registryId": "restore-note"
     },
     {
       "id": "effect.apply-next-step",
       "name": "apply-next-step",
       "status": "implemented",
+      "source": [],
       "type": "effect",
       "reversibility": "compensatable",
       "risk": "caution",
@@ -2878,13 +2847,13 @@
         "stale-suggestion",
         "storage"
       ],
-      "registryId": "apply-next-step",
-      "source": []
+      "registryId": "apply-next-step"
     },
     {
       "id": "effect.import-public-note",
       "name": "import-public-note",
       "status": "implemented",
+      "source": [],
       "type": "effect",
       "reversibility": "compensatable",
       "risk": "caution",
@@ -2893,13 +2862,13 @@
         "duplicate",
         "network"
       ],
-      "registryId": "import-public-note",
-      "source": []
+      "registryId": "import-public-note"
     },
     {
       "id": "effect.export-workspace",
       "name": "export-workspace",
       "status": "implemented",
+      "source": [],
       "type": "effect",
       "reversibility": "reversible",
       "risk": "normal",
@@ -2908,13 +2877,13 @@
         "permission",
         "storage"
       ],
-      "registryId": "export-workspace",
-      "source": []
+      "registryId": "export-workspace"
     },
     {
       "id": "effect.encrypt-workspace",
       "name": "encrypt-workspace",
       "status": "implemented",
+      "source": [],
       "type": "effect",
       "reversibility": "compensatable",
       "risk": "destructive",
@@ -2923,13 +2892,13 @@
         "wrong-passphrase",
         "storage"
       ],
-      "registryId": "encrypt-workspace",
-      "source": []
+      "registryId": "encrypt-workspace"
     },
     {
       "id": "effect.execute-skill",
       "name": "execute-skill",
       "status": "implemented",
+      "source": [],
       "type": "effect",
       "reversibility": "irreversible",
       "risk": "consequential",
@@ -2939,285 +2908,284 @@
         "network",
         "permission"
       ],
-      "registryId": "execute-skill",
-      "source": []
+      "registryId": "execute-skill"
     },
     {
       "id": "flow.match-and-respond",
       "name": "Respond to an explained match",
       "status": "implemented",
+      "source": [],
       "type": "flow",
       "entry": "step.match-and-respond.open-matches",
       "outcome": "Respond to an explained match",
-      "journey": "match-and-respond",
-      "source": []
+      "journey": "match-and-respond"
     },
     {
       "id": "step.match-and-respond.open-matches",
       "name": "open matches",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "show",
       "target": {
         "role": "tab",
         "name": "Matches"
-      },
-      "source": []
+      }
     },
     {
       "id": "step.match-and-respond.open-why",
       "name": "open match explanation",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "role": "button",
         "name": "Why this match?"
-      },
-      "source": []
+      }
     },
     {
       "id": "step.match-and-respond.respond",
       "name": "respond",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "role": "button",
         "name": "Respond"
-      },
-      "source": []
+      }
     },
     {
       "id": "step.match-and-respond.done",
       "name": "reply recorded",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "result",
-      "statePath": "matches",
-      "source": []
+      "statePath": "matches"
     },
     {
       "id": "flow.next-steps",
       "name": "Apply a next-step suggestion",
       "status": "implemented",
+      "source": [],
       "type": "flow",
       "entry": "step.next-steps.see-suggestions",
       "outcome": "Apply a next-step suggestion",
-      "journey": "next-steps",
-      "source": []
+      "journey": "next-steps"
     },
     {
       "id": "step.next-steps.see-suggestions",
       "name": "see suggestions",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "show",
       "target": {
         "role": "tab",
         "name": "Next"
-      },
-      "source": []
+      }
     },
     {
       "id": "step.next-steps.apply",
       "name": "apply suggestion",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "role": "button",
         "name": "Add"
-      },
-      "source": []
+      }
     },
     {
       "id": "step.next-steps.done",
       "name": "detail added",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "result",
-      "statePath": "note.properties",
-      "source": []
+      "statePath": "note.properties"
     },
     {
       "id": "flow.organize-notes",
       "name": "Organize notes across modes",
       "status": "implemented",
+      "source": [],
       "type": "flow",
       "entry": "step.organize-notes.arrange",
       "outcome": "Organize notes across modes",
-      "journey": "organize-notes",
-      "source": []
+      "journey": "organize-notes"
     },
     {
       "id": "step.organize-notes.arrange",
       "name": "arrange notes",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "show",
       "target": {
         "label": "List · Updated"
-      },
-      "source": []
+      }
     },
     {
       "id": "step.organize-notes.open-trash",
       "name": "open trash",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "label": "Trash"
-      },
-      "source": []
+      }
     },
     {
       "id": "step.organize-notes.done",
       "name": "notes arranged",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "result",
-      "statePath": "notesMode",
-      "source": []
+      "statePath": "notesMode"
     },
     {
       "id": "flow.network-discover",
       "name": "Discover and save a public note",
       "status": "implemented",
+      "source": [],
       "type": "flow",
       "entry": "step.network-discover.open-feed",
       "outcome": "Discover and save a public note",
-      "journey": "network-discover",
-      "source": []
+      "journey": "network-discover"
     },
     {
       "id": "step.network-discover.open-feed",
       "name": "open public feed",
       "status": "implemented",
+      "source": [],
       "type": "step",
-      "kind": "show",
-      "source": []
+      "kind": "show"
     },
     {
       "id": "step.network-discover.save",
       "name": "save public note",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "role": "button",
         "name": "Save"
-      },
-      "source": []
+      }
     },
     {
       "id": "step.network-discover.done",
       "name": "note saved locally",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "result",
-      "statePath": "notes",
-      "source": []
+      "statePath": "notes"
     },
     {
       "id": "flow.backup-and-restore",
       "name": "Back up and restore the workspace",
       "status": "implemented",
+      "source": [],
       "type": "flow",
       "entry": "step.backup-restore.open-data",
       "outcome": "Back up and restore the workspace",
-      "journey": "backup-and-restore",
-      "source": []
+      "journey": "backup-and-restore"
     },
     {
       "id": "step.backup-restore.open-data",
       "name": "open data settings",
       "status": "implemented",
+      "source": [],
       "type": "step",
-      "kind": "show",
-      "source": []
+      "kind": "show"
     },
     {
       "id": "step.backup-restore.export",
       "name": "export workspace",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "role": "button",
         "name": "Export"
-      },
-      "source": []
+      }
     },
     {
       "id": "step.backup-restore.done",
       "name": "backup written",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "result",
-      "statePath": "settings",
-      "source": []
+      "statePath": "settings"
     },
     {
       "id": "flow.skill-approval",
       "name": "Approve and execute a skill",
       "status": "implemented",
+      "source": [],
       "type": "flow",
       "entry": "step.skill-approval.review",
       "outcome": "Approve and execute a skill",
-      "journey": "skill-approval",
-      "source": []
+      "journey": "skill-approval"
     },
     {
       "id": "step.skill-approval.review",
       "name": "review skill request",
       "status": "implemented",
+      "source": [],
       "type": "step",
-      "kind": "show",
-      "source": []
+      "kind": "show"
     },
     {
       "id": "step.skill-approval.approve",
       "name": "approve skill",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "confirm",
       "target": {
         "role": "button",
         "name": "Approve & Execute"
-      },
-      "source": []
+      }
     },
     {
       "id": "step.skill-approval.execute",
       "name": "execute skill",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "action",
       "target": {
         "testId": "skill-test-run"
-      },
-      "source": []
+      }
     },
     {
       "id": "step.skill-approval.done",
       "name": "skill result imported",
       "status": "implemented",
+      "source": [],
       "type": "step",
       "kind": "result",
-      "statePath": "skills",
-      "source": []
+      "statePath": "skills"
     },
     {
       "id": "surface.help-system",
       "name": "Help System",
       "status": "implemented",
-      "type": "surface",
-      "component": "HelpSystem",
       "source": [
         "ui/src/components/help/HelpSystem.tsx"
       ],
+      "type": "surface",
+      "component": "HelpSystem",
       "variants": {
         "default": {
           "template": "help-system",
