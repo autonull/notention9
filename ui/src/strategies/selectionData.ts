@@ -3,6 +3,7 @@
 
 export const SURFACE_SELECTION = {
   "surface.confirmationmodal": {
+    "defaultVariant": "dense",
     "generated": false,
     "component": "ConfirmationModal",
     "variants": [
@@ -13,6 +14,7 @@ export const SURFACE_SELECTION = {
     ]
   },
   "surface.describeitcomposer": {
+    "defaultVariant": "contextual-hint",
     "generated": false,
     "component": "DescribeItComposer",
     "variants": [
@@ -31,6 +33,7 @@ export const SURFACE_SELECTION = {
     ]
   },
   "surface.editormanager": {
+    "defaultVariant": "dense",
     "generated": false,
     "component": "EditorManager",
     "variants": [
@@ -41,6 +44,7 @@ export const SURFACE_SELECTION = {
     ]
   },
   "surface.emptystate": {
+    "defaultVariant": "notes-all",
     "generated": false,
     "component": "EmptyState",
     "variants": [
@@ -83,6 +87,7 @@ export const SURFACE_SELECTION = {
     ]
   },
   "surface.help-system": {
+    "defaultVariant": "default",
     "generated": false,
     "component": "HelpSystem",
     "variants": [
@@ -143,6 +148,7 @@ export const SURFACE_SELECTION = {
     ]
   },
   "surface.matchitem": {
+    "defaultVariant": "dense",
     "generated": false,
     "component": "MatchItem",
     "variants": [
@@ -153,6 +159,7 @@ export const SURFACE_SELECTION = {
     ]
   },
   "surface.mobile-arrange-menu": {
+    "defaultVariant": "default",
     "generated": false,
     "component": "ArrangeMenuMobile",
     "variants": [
@@ -163,6 +170,7 @@ export const SURFACE_SELECTION = {
     ]
   },
   "surface.mobile-context-rail": {
+    "defaultVariant": "default",
     "generated": false,
     "component": "ContextRailMobile",
     "variants": [
@@ -173,6 +181,7 @@ export const SURFACE_SELECTION = {
     ]
   },
   "surface.mobile-header": {
+    "defaultVariant": "default",
     "generated": false,
     "component": "HeaderMobile",
     "variants": [
@@ -183,6 +192,7 @@ export const SURFACE_SELECTION = {
     ]
   },
   "surface.mobile-map": {
+    "defaultVariant": "default",
     "generated": false,
     "component": "MapViewMobile",
     "variants": [
@@ -208,6 +218,7 @@ export const SURFACE_SELECTION = {
     ]
   },
   "surface.notecontextrail": {
+    "defaultVariant": "dense",
     "generated": false,
     "component": "NoteContextRail",
     "variants": [
@@ -261,6 +272,7 @@ export const SURFACE_SELECTION = {
     ]
   },
   "surface.ontologyview": {
+    "defaultVariant": "dense",
     "generated": false,
     "component": "OntologyView",
     "variants": [

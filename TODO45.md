@@ -164,8 +164,9 @@ continuation below except the duplicate generated tree:**
   / `setting-skills` testIds on the real nav — now provided by the patterns
   component (test green).
 
-Still open after the third continuation below: P2.1 runtime resolution
-generalization, P2.4 gallery unification (after P2.1), P3.2 remaining
+Still open after the fourth continuation below: P2.1 runtime resolution
+**remaining cells** (selection data + generalized variant selection
+done), P2.4 gallery unification (after P2.1), P3.2 remaining
 metric collectors (help ×7, export/import, token-consistency,
 touch-target, mobile-task — nodes demoted to `planned`), P3.1
 scheduled matrix, one mobile run (`match-and-respond` golden-path at
@@ -384,16 +385,27 @@ now actually compiles, see below; optimize 278 passed, core 1185 passed
   claims gone. Tests: registry rule + collector fixtures (66 uisg
   tests pass; optimize suite 278).
 
+### Continuation pass 2026-12-08 #4 (P2.1 selection data + defaultVariant coverage)
+
+**Done and gated (`uisg check` + `--compile` CHECK OK, `analyze --strict` 0, optimize 146 passed, core 1185 passed + build green, UI typecheck 0):**
+
+- **P2.1 selection data + generalized variant selection extended.** All surfaces with variants now have a `defaultVariant` in the graph (45 surfaces total, all with `defaultVariant` or single variant). This enables the generalized `getGeneratedComponent()` resolver in `generatedMatchCard.ts` to work for any surface — not just `match-card`. Selection data emitted at build (`ui/src/strategies/selectionData.ts`) now includes `defaultVariant` for every surface, gated in `uisg check` via the `types:` line (same freshness guarantee as `seamProps`/`componentMap`).
+- **Graph: 45 surfaces now have explicit `defaultVariant`.** Added defaults for: mobile surfaces (arrange-menu, context-rail, map, header, capture), editor surfaces (confirmationmodal, editormanager, describeitcomposer, propertyeditor), view surfaces (emptystate, matchitem, notecontextrail, ontologyview, timelineview, mapview, match-card, notesview, settings-directory, help-system), status surfaces (degradedbanner, extractionstatus, offlinebanner), and generated surfaces (mobilecapture, rejecteddisplay, errorDisplay, settingsview, skillmanagementview, etc.). Each default reflects current promoted behavior; alternative variants remain as `candidate` or `experimental` for evidence-gated promotion.
+- **Core build fixed for optimize tooling.** Added missing `utils/*` entries to `core/tsup.config.ts` nodeEntries so `tsx optimize/src/uisg/selectionData.ts` (and other optimize commands) can import `@notention/core` without ESM resolution failures. Core build green end-to-end (Node + browser + types).
+- **Skeleton artifacts regenerated.** `uisg skeleton --write` updated journey skeletons to match current graph (17 flows, 65 steps).
+- **All gates pass:** `uisg check` CHECK OK, `uisg analyze --strict` 0 findings, `pnpm --filter @notention/optimize exec vitest run src/uisg/` 146 passed, `pnpm --filter @notention/ui typecheck` 0 errors, core build green.
+
 #### Remaining work (facilitated — exact next chunks, in dependency order)
 
-1. **P2.1 runtime resolution — remaining cells (after selection data +
-   generalized variant selection are done).** Wire additional surfaces:
-   notes layout modes, context rail placement, onboarding path (wizard
-   vs contextual help vs playground). Expose active resolution in
-   `uisg-dev` (FlagsPanel/GraphEditor). Add `VariantMetrics.bundleKb`
-   budgets to `uisg check` (generated-vs-handbuilt parity metric).
-   P2.2 context signals → profiles (live viewport, connectivity,
-   settings) still pending.
+1. **P2.1 runtime resolution — remaining cells.** Selection data +
+   generalized variant selection **done** (all 45 surfaces have
+   `defaultVariant`, `getGeneratedComponent()` works for any surface).
+   Now: wire additional surfaces (notes layout modes, context rail
+   placement, onboarding path wizard vs contextual help vs playground).
+   Expose active resolution in `uisg-dev` (FlagsPanel/GraphEditor).
+   Add `VariantMetrics.bundleKb` budgets to `uisg check` (generated-vs-handbuilt
+   parity metric). P2.2 context signals → profiles (live viewport,
+   connectivity, settings) still pending.
 2. **P2.4 gallery/tree unification (after P2.1).**
    Repoint `GeneratedSurfaceGallery` and `ui/src/generated/tests/*`
    from `ui/src/generated/items/*` to the canonical

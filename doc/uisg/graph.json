@@ -42,7 +42,8 @@
           "metrics": {}
         }
       },
-      "source": []
+      "source": [],
+      "defaultVariant": "default"
     },
     {
       "id": "surface.mobile-context-rail",
@@ -59,7 +60,8 @@
           "metrics": {}
         }
       },
-      "source": []
+      "source": [],
+      "defaultVariant": "default"
     },
     {
       "id": "surface.mobile-map",
@@ -76,7 +78,8 @@
           "metrics": {}
         }
       },
-      "source": []
+      "source": [],
+      "defaultVariant": "default"
     },
     {
       "id": "surface.mobile-header",
@@ -93,7 +96,8 @@
           "metrics": {}
         }
       },
-      "source": []
+      "source": [],
+      "defaultVariant": "default"
     },
     {
       "id": "surface.settings-directory",
@@ -1433,7 +1437,8 @@
           "status": "experimental",
           "metrics": {}
         }
-      }
+      },
+      "defaultVariant": "contextual-hint"
     },
     {
       "id": "surface.templateselector",
@@ -1510,7 +1515,8 @@
           "description": "Dense list view for mobile",
           "status": "experimental"
         }
-      }
+      },
+      "defaultVariant": "dense"
     },
     {
       "id": "surface.commandpalette",
@@ -1549,7 +1555,8 @@
           "promotedAt": "2026-11-25T19:48:55.313Z",
           "metrics": {}
         }
-      }
+      },
+      "defaultVariant": "dense"
     },
     {
       "id": "surface.propertyeditor",
@@ -1663,7 +1670,8 @@
           "status": "experimental",
           "metrics": {}
         }
-      }
+      },
+      "defaultVariant": "notes-all"
     },
     {
       "id": "surface.errordisplay",
@@ -1725,7 +1733,8 @@
           "promotedAt": "2026-11-25T19:48:55.290Z",
           "metrics": {}
         }
-      }
+      },
+      "defaultVariant": "dense"
     },
     {
       "id": "surface.mobilecapture",
@@ -1735,7 +1744,8 @@
         "ui/src/generated/items/MobileCapture.tsx"
       ],
       "type": "surface",
-      "component": "MobileCapture"
+      "component": "MobileCapture",
+      "defaultVariant": "default"
     },
     {
       "id": "surface.networkview",
@@ -1745,7 +1755,8 @@
         "ui/src/components/views/NetworkView.tsx"
       ],
       "type": "surface",
-      "component": "NetworkView"
+      "component": "NetworkView",
+      "defaultVariant": "default"
     },
     {
       "id": "surface.notecontextrail",
@@ -1762,7 +1773,8 @@
           "description": "Dense list view for mobile",
           "status": "experimental"
         }
-      }
+      },
+      "defaultVariant": "dense"
     },
     {
       "id": "surface.notesview",
@@ -1847,7 +1859,8 @@
           "promotedAt": "2026-11-25T19:48:55.301Z",
           "metrics": {}
         }
-      }
+      },
+      "defaultVariant": "dense"
     },
     {
       "id": "surface.rejecteddisplay",
@@ -1857,7 +1870,8 @@
         "ui/src/generated/items/RejectedDisplay.tsx"
       ],
       "type": "surface",
-      "component": "RejectedDisplay"
+      "component": "RejectedDisplay",
+      "defaultVariant": "default"
     },
     {
       "id": "surface.settingsview",
@@ -1867,7 +1881,8 @@
         "ui/src/components/views/SettingsView.tsx"
       ],
       "type": "surface",
-      "component": "SettingsView"
+      "component": "SettingsView",
+      "defaultVariant": "default"
     },
     {
       "id": "surface.skillmanagementview",
@@ -1877,7 +1892,8 @@
         "ui/src/components/skills/SkillManagementView.tsx"
       ],
       "type": "surface",
-      "component": "SkillManagementView"
+      "component": "SkillManagementView",
+      "defaultVariant": "default"
     },
     {
       "id": "surface.timelineview",
@@ -1910,7 +1926,8 @@
         "ui/src/components/ui/Toast.tsx"
       ],
       "type": "surface",
-      "component": "Toast"
+      "component": "Toast",
+      "defaultVariant": "default"
     },
     {
       "id": "surface.sharereviewmodal",
@@ -1920,7 +1937,8 @@
         "ui/src/components/modals/ShareReviewModal.tsx"
       ],
       "type": "surface",
-      "component": "ShareReviewModal"
+      "component": "ShareReviewModal",
+      "defaultVariant": "default"
     },
     {
       "id": "surface.mobilematchrail",
@@ -1930,7 +1948,8 @@
         "ui/src/components/panels/MobileMatchRail.tsx"
       ],
       "type": "surface",
-      "component": "MobileMatchRail"
+      "component": "MobileMatchRail",
+      "defaultVariant": "default"
     },
     {
       "id": "surface.notehistoryrail",
@@ -1940,7 +1959,8 @@
         "ui/src/components/panels/NoteHistoryRail.tsx"
       ],
       "type": "surface",
-      "component": "NoteHistoryRail"
+      "component": "NoteHistoryRail",
+      "defaultVariant": "default"
     },
     {
       "id": "surface.unifiedselector",
@@ -1950,7 +1970,8 @@
         "ui/src/components/properties/UnifiedSelector.tsx"
       ],
       "type": "surface",
-      "component": "UnifiedSelector"
+      "component": "UnifiedSelector",
+      "defaultVariant": "default"
     },
     {
       "id": "surface.degradedbanner",
@@ -1960,7 +1981,8 @@
         "ui/src/components/status/DegradedBanner.tsx"
       ],
       "type": "surface",
-      "component": "DegradedBanner"
+      "component": "DegradedBanner",
+      "defaultVariant": "default"
     },
     {
       "id": "surface.extractionstatus",
@@ -1970,7 +1992,8 @@
         "ui/src/components/status/ExtractionStatus.tsx"
       ],
       "type": "surface",
-      "component": "ExtractionStatus"
+      "component": "ExtractionStatus",
+      "defaultVariant": "default"
     },
     {
       "id": "surface.offlinebanner",
@@ -1980,7 +2003,8 @@
         "ui/src/components/status/OfflineBanner.tsx"
       ],
       "type": "surface",
-      "component": "OfflineBanner"
+      "component": "OfflineBanner",
+      "defaultVariant": "default"
     },
     {
       "id": "capability.seam.capture",
@@ -3033,7 +3057,7 @@
       "type": "step",
       "kind": "show",
       "target": {
-        "label": "List \u00b7 Updated"
+        "label": "List · Updated"
       },
       "source": []
     },
@@ -3225,7 +3249,8 @@
           "status": "experimental",
           "metrics": {}
         }
-      }
+      },
+      "defaultVariant": "default"
     }
   ],
   "edges": [
