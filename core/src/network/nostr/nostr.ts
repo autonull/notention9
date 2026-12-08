@@ -20,21 +20,21 @@ export const KIND_DELETION = 5;
 
 export interface PublishOptions {
   /** Mask emails, phones, and SSNs in the event body before signing. */
-  redactPII?: boolean;
+  redactPII?: boolean | undefined;
   /** Explicit audience. Defaults to the privacy mode; non-public requires a transmit grant. */
-  audience?: ShareAudience;
+  audience?: ShareAudience | undefined;
   /** Recipient pubkey for a recipient share. */
-  recipient?: string;
+  recipient?: string | undefined;
   /** Property keys selected for the share; defaults to all. */
-  fields?: string[];
+  fields?: string[] | undefined;
   /** Human-readable reason for the share. */
-  purpose?: string;
+  purpose?: string | undefined;
   /** ISO timestamp after which relays must treat the share as expired. */
-  expiresAt?: string;
+  expiresAt?: string | undefined;
   /** @internal Sender key used to seal recipient shares. */
-  senderPrivkey?: string;
+  senderPrivkey?: string | undefined;
   /** @internal Called with the signed event before it is sent to relays. */
-  onSigned?: (event: NostrEvent) => void;
+  onSigned?: ((event: NostrEvent) => void) | undefined;
 }
 
 interface NIP07Window extends Window {
@@ -67,6 +67,7 @@ export const extractPropertiesFromTags = (tags: string[][]): Property[] => {
     const propsMap = new Map<string, Property>();
 
     tags.filter(t => t[0] === 'property').forEach(([, key, op, val]) => {
+        if (key === undefined || op === undefined || val === undefined) return;
         const existing = propsMap.get(key);
         if (existing) {
             existing.values.push(val);
@@ -86,7 +87,7 @@ export const convertEventToNote = (event: NostrEvent): Note => {
     id: event.id,
     title: '',
     content: event.content,
-    tags: event.tags.filter(t => t[0] === 't').map(t => t[1]),
+    tags: event.tags.flatMap(t => t[0] === 't' && t[1] !== undefined ? [t[1]] : []),
     publishedAt: timestamp,
     properties: extractPropertiesFromTags(event.tags),
     createdAt: timestamp,
@@ -269,8 +270,8 @@ async function publishEventToRelays(event: NostrEvent, relays: string[]): Promis
       );
 
       for (let j = 0; j < batch.length; j++) {
-        const url = batch[j];
-        const outcome = outcomes[j];
+        const url = batch[j]!;
+        const outcome = outcomes[j]!;
 
         const isConnectionFailure = (value: unknown): boolean =>
             typeof value === 'string' && value.startsWith('connection failure');
@@ -375,9 +376,10 @@ async function prepareEventPayload(note: Note, privacyMode: PrivacyLevel, option
     // Add unique t-tags
     const seenT = new Set<string>();
     const uniqueTags = tags.filter(tag => {
-        if (tag[0] === 't') {
-            if (seenT.has(tag[1])) return false;
-            seenT.add(tag[1]);
+        const value = tag[1];
+        if (tag[0] === 't' && value !== undefined) {
+            if (seenT.has(value)) return false;
+            seenT.add(value);
         }
         return true;
     });

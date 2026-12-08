@@ -3,13 +3,13 @@ import {cn} from '../../utils/ui';
 import {GlobeIcon, CpuChipIcon, ExclamationTriangleIcon, LoadingSpinner} from './icons';
 
 interface ExtractionStatusProps {
-    loading?: boolean;
-    fallbackUsed?: boolean;
-    providerUsed?: string;
-    providerKind?: string;
-    error?: Error | null;
-    onRetry?: () => void;
-    compact?: boolean;
+    loading?: boolean | undefined;
+    fallbackUsed?: boolean | undefined;
+    providerUsed?: string | undefined;
+    providerKind?: string | undefined;
+    error?: Error | null | undefined;
+    onRetry?: (() => void) | undefined;
+    compact?: boolean | undefined;
 }
 
 export function ExtractionStatus({
@@ -131,9 +131,9 @@ export function ExtractionProviderBadge({
     providerKind = 'none',
     fallbackUsed = false,
 }: {
-    providerUsed?: string;
-    providerKind?: string;
-    fallbackUsed?: boolean;
+    providerUsed?: string | undefined;
+    providerKind?: string | undefined;
+    fallbackUsed?: boolean | undefined;
 }) {
     if (providerUsed === 'none') return null;
 

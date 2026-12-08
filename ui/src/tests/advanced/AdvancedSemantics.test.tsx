@@ -37,7 +37,7 @@ describe('Advanced Semantics Integration', () => {
         const predictions = patternRecognitionService.predictUserNeeds(userId, note);
 
         expect(predictions).toHaveLength(1);
-        expect(predictions[0].predictedAction).toBe('Create Reminder Task');
+        expect(predictions[0]?.predictedAction).toBe('Create Reminder Task');
         expect(patternRecognitionService.predictUserNeeds).toHaveBeenCalledWith(userId, note);
     });
 });

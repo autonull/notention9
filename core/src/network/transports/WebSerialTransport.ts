@@ -105,7 +105,7 @@ export class WebSerialTransport implements NetworkTransport {
     private parsePacket(buffer: Uint8Array): { consumed: number; data?: Uint8Array; from: string } | null {
         if (buffer.length < 2) return null;
 
-        const length = buffer[0] | (buffer[1] << 8);
+        const length = buffer[0]! | (buffer[1]! << 8);
         if (buffer.length < 2 + length) return null;
 
         const data = buffer.slice(2, 2 + length);

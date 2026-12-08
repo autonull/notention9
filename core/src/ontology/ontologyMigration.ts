@@ -33,7 +33,7 @@ function applyChangeToProperties(
     switch (change.type) {
         case 'add': {
             // Add a new property if it doesn't exist
-            const key = rest[0] || first;
+            const key = rest[0] || first!;
             const exists = properties.some(p => p.key === key);
             if (exists) {
                 return { properties, changed: false, details: `Property ${key} already exists` };
@@ -55,13 +55,13 @@ function applyChangeToProperties(
 
         case 'modify': {
             // Modify existing property (key, operator, values, type, etc.)
-            const key = rest[0] || first;
+            const key = rest[0] || first!;
             const propIndex = properties.findIndex(p => p.key === key);
             if (propIndex === -1) {
                 return { properties, changed: false, details: `Property ${key} not found` };
             }
 
-            const prop = { ...properties[propIndex] };
+            const prop: Property = { ...properties[propIndex]! };
             let changed = false;
             const details: string[] = [];
 
@@ -106,7 +106,7 @@ function applyChangeToProperties(
 
         case 'remove': {
             // Remove a property
-            const key = rest[0] || first;
+            const key = rest[0] || first!;
             const propIndex = properties.findIndex(p => p.key === key);
             if (propIndex === -1) {
                 return { properties, changed: false, details: `Property ${key} not found` };
@@ -122,13 +122,13 @@ function applyChangeToProperties(
 
         case 'deprecate': {
             // Mark property as deprecated by changing role to 'marker' (valid PropertyRole)
-            const key = rest[0] || first;
+            const key = rest[0] || first!;
             const propIndex = properties.findIndex(p => p.key === key);
             if (propIndex === -1) {
                 return { properties, changed: false, details: `Property ${key} not found` };
             }
 
-            const prop = { ...properties[propIndex] };
+            const prop: Property = { ...properties[propIndex]! };
             if (prop.role === 'marker') {
                 return { properties, changed: false, details: `Property ${key} already deprecated` };
             }

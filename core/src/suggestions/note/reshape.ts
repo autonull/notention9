@@ -47,7 +47,8 @@ function filterSuggestions(
 
   return suggestions.filter(s => {
     if (kind && s.kind !== kind) return false;
-    if (minConfidence && s.evidence[0]?.confidence < (minConfidence as number)) return false;
+    const confidence = s.evidence[0]?.confidence;
+    if (minConfidence && confidence !== undefined && confidence < (minConfidence as number)) return false;
     if (source && s.evidence[0]?.source !== source) return false;
     return true;
   }).slice(0, (maxCount as number) || suggestions.length);

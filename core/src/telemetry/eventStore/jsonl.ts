@@ -48,7 +48,7 @@ export class JSONLEventStore extends BaseEventStore {
         
         for (let i = 0; i < lines.length; i++) {
             try {
-                const event = JSON.parse(lines[i]) as LedgerEvent;
+                const event = JSON.parse(lines[i]!) as LedgerEvent;
                 this.indexEvent(event, i);
             } catch {
                 // Skip malformed lines
@@ -135,7 +135,7 @@ export class JSONLEventStore extends BaseEventStore {
             if (skipped < offset) { skipped++; continue; }
             
             try {
-                const event = JSON.parse(lines[lineNum]) as LedgerEvent;
+                const event = JSON.parse(lines[lineNum]!) as LedgerEvent;
                 const eventTime = new Date(event.timestamp).getTime();
                 
                 if (eventTime < sinceTime || eventTime > untilTime) continue;

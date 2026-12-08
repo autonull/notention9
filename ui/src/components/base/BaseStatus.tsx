@@ -21,47 +21,47 @@ export interface BaseStatusProps {
     /** Primary message */
     message: string;
     /** Secondary detail message */
-    detail?: string;
+    detail?: string | undefined;
     /** Whether to show in compact inline mode */
-    size?: StatusSize;
+    size?: StatusSize | undefined;
     /** Callback for retry action (error/warning) */
-    onRetry?: () => void;
+    onRetry?: (() => void) | undefined;
     /** Callback for dismiss action */
-    onDismiss?: () => void;
+    onDismiss?: (() => void) | undefined;
     /** Retry button label */
-    retryLabel?: string;
+    retryLabel?: string | undefined;
     /** Dismiss button label */
-    dismissLabel?: string;
+    dismissLabel?: string | undefined;
     /** Provider info (for AI/extraction status) */
-    providerUsed?: string;
-    providerKind?: 'heuristic' | 'local-model' | 'remote';
-    fallbackUsed?: boolean;
+    providerUsed?: string | undefined;
+    providerKind?: 'heuristic' | 'local-model' | 'remote' | undefined;
+    fallbackUsed?: boolean | undefined;
     /** Show as banner (full width) vs inline */
-    banner?: boolean;
+    banner?: boolean | undefined;
     /** Additional CSS classes */
-    className?: string;
+    className?: string | undefined;
     /** Test ID for the status root */
-    testId?: string;
+    testId?: string | undefined;
     /** Custom icon map */
-    iconMap?: Partial<Record<StatusKind, React.ReactNode>>;
+    iconMap?: Partial<Record<StatusKind, React.ReactNode>> | undefined;
     /** Custom compact icon map */
-    compactIconMap?: Partial<Record<StatusKind, React.ReactNode>>;
+    compactIconMap?: Partial<Record<StatusKind, React.ReactNode>> | undefined;
     /** Custom tone map */
-    toneMap?: Partial<Record<StatusKind, keyof typeof tone>>;
+    toneMap?: Partial<Record<StatusKind, keyof typeof tone>> | undefined;
     /** Custom compact tone map */
-    compactToneMap?: Partial<Record<StatusKind, keyof typeof tone>>;
+    compactToneMap?: Partial<Record<StatusKind, keyof typeof tone>> | undefined;
     /** Custom provider icon map */
-    providerIconMap?: Partial<Record<string, React.ReactNode>>;
+    providerIconMap?: Partial<Record<string, React.ReactNode>> | undefined;
     /** Custom provider tone map */
-    providerToneMap?: Partial<Record<string, keyof typeof tone>>;
+    providerToneMap?: Partial<Record<string, keyof typeof tone>> | undefined;
     /** Whether to show actions */
-    showActions?: boolean;
+    showActions?: boolean | undefined;
     /** Custom render for provider badge */
-    renderProviderBadge?: (providerUsed: string, providerKind: string | undefined, fallbackUsed: boolean, testId: string) => React.ReactNode;
+    renderProviderBadge?: ((providerUsed: string, providerKind: string | undefined, fallbackUsed: boolean, testId: string) => React.ReactNode) | undefined;
     /** Custom render for compact mode */
-    renderCompact?: (kind: StatusKind, message: string, providerUsed: string | undefined, providerKind: string | undefined, fallbackUsed: boolean, testId: string) => React.ReactNode;
+    renderCompact?: ((kind: StatusKind, message: string, providerUsed: string | undefined, providerKind: string | undefined, fallbackUsed: boolean, testId: string) => React.ReactNode) | undefined;
     /** Custom render for default mode */
-    renderDefault?: (props: BaseStatusProps & { t: ToneTokens; isError: boolean; isWarning: boolean; isLoading: boolean; isCompact: boolean }) => React.ReactNode;
+    renderDefault?: ((props: BaseStatusProps & { t: ToneTokens; isError: boolean; isWarning: boolean; isLoading: boolean; isCompact: boolean }) => React.ReactNode) | undefined;
 }
 
 const DEFAULT_ICON_MAP: Record<StatusKind, React.ReactNode> = {

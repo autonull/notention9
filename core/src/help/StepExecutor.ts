@@ -16,8 +16,8 @@ export interface StepExecutionContext {
 
 export interface StepResult {
   success: boolean;
-  nextStepIndex?: number;
-  error?: string;
+  nextStepIndex?: number | undefined;
+  error?: string | undefined;
   shouldAutoAdvance: boolean;
 }
 

@@ -107,8 +107,8 @@ export interface HelpEngineConfig {
   topicsPath: string;
   defaultLocale: string;
   supportedLocales: string[];
-  searchIndexPath?: string;
-  videoBaseUrl?: string;
+  searchIndexPath?: string | undefined;
+  videoBaseUrl?: string | undefined;
 }
 
 export interface HelpAnalyticsEvent {

@@ -32,7 +32,7 @@ export function useSuggestionsCompositionRoot(): void {
     notes,
     skills: referenceSkillDefinitions,
     store: browserSuggestionStateStore,
-    llm: llmConfig,
+    ...(llmConfig !== undefined ? {llm: llmConfig} : {}),
   }), [settings.ontology, notes, llmConfig]);
 
   const configure = useCallback(() => {

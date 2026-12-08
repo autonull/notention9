@@ -5,7 +5,7 @@
 
 import React, { useRef, useCallback, useEffect, useState } from 'react';
 import { cn } from '../../utils/ui';
-import { Button } from '../ui/Button';
+import { Button } from '../../components/ui/Button';
 import { tone } from '../../styles/tone';
 import { CheckIcon, XMarkIcon, SparklesIcon, RefreshIcon, AlertCircleIcon } from '../../components/ui/icons';
 import type { OntologyNode } from '@notention/core';
@@ -183,7 +183,7 @@ export function DescribeItComposer({
                 <div className="mt-3 space-y-2" data-testid={testId + '-proposals'}>
                     {pendingProposals.map((proposal, i) => {
                         const prop = proposal.property;
-                        const proposalTone = PROPOSAL_TONES.pending;
+                        const proposalTone = PROPOSAL_TONES.pending ?? 'accent';
                         const t = tone[proposalTone];
                         return (
                             <div key={i} className={cn('flex items-center gap-2 p-2 rounded border', t.border, t.surface, t.text)} data-testid={testId + '-proposal-' + i}>

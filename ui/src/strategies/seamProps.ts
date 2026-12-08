@@ -2,6 +2,8 @@
 // DO NOT EDIT MANUALLY
 
 import { z } from "zod";
+import type { NextStep } from "../hooks/useNextSteps";
+import type { Note, NoteMode, NotesGroup, OntologyNode, ScoredMatch, SortOrder, UIMetaphor } from "@notention/core";
 
 export const captureSeamPropsSchema = z.object({
     placeholder: z.string().default("e.g. I need a React developer for two weeks, up to 900 USD, starting next week"),

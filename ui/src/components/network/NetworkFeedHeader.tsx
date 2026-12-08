@@ -8,13 +8,13 @@ import {cn} from '../../utils/ui';
 const VISIBLE_FILTERS = 6;
 
 interface NetworkFeedHeaderProps {
-    matchAgainstTitle?: string;
+    matchAgainstTitle?: string | undefined;
     onClearMatch: () => void;
     filter: string;
     setFilter: (filter: string) => void;
-    ontology?: OntologyNode[];
-    activeFilterId?: string;
-    setActiveFilterId?: (id: string) => void;
+    ontology?: OntologyNode[] | undefined;
+    activeFilterId?: string | undefined;
+    setActiveFilterId?: ((id: string) => void) | undefined;
 }
 
 /** One filter row: domain chips and one input. Nothing else labels the feed. */

@@ -532,19 +532,20 @@ export function createDevTools<T extends object>(store: Store<T>, maxHistory = 1
         undo: () => {
             if (devTools.index > 0) {
                 devTools.index--;
-                store.update(devTools.history[devTools.index].state);
+                const entry = devTools.history[devTools.index];
+                if (entry) store.update(entry.state);
             }
         },
         redo: () => {
             if (devTools.index < devTools.history.length - 1) {
                 devTools.index++;
-                store.update(devTools.history[devTools.index].state);
+                store.update(devTools.history[devTools.index]!.state);
             }
         },
         jump: (index: number) => {
             if (index >= 0 && index < devTools.history.length) {
                 devTools.index = index;
-                store.update(devTools.history[index].state);
+                store.update(devTools.history[index]!.state);
             }
         },
         getStateAt: (index: number) => devTools.history[index]?.state,

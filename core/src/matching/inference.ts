@@ -267,7 +267,8 @@ export function inferFromNeed(
   rules: CompiledRule[] | InferenceRule[] = COMPILED_DEFAULT_RULES
 ): Property[] {
   // Check if rules are already compiled
-  const isCompiled = Array.isArray(rules) && rules.length > 0 && 'patterns' in rules[0];
+  const firstRule = rules[0];
+  const isCompiled = Array.isArray(rules) && rules.length > 0 && firstRule !== undefined && 'patterns' in firstRule;
   const compiledRules = isCompiled
     ? (rules as CompiledRule[])
     : compileInferenceRules(rules as InferenceRule[]);

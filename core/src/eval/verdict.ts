@@ -199,8 +199,8 @@ export function computeCaseVerdict(
         
         // For now, single repetition - p-value is not meaningful
         // In real implementation with N repetitions, we'd use pairedTTest
-        const bMean = bVals[0];
-        const cMean = cVals[0];
+        const bMean = bVals[0]!;
+        const cMean = cVals[0]!;
         const delta = cMean - bMean;
         const deltaPercent = bMean !== 0 ? (delta / bMean) * 100 : (delta > 0 ? 100 : -100);
         
@@ -229,7 +229,7 @@ export function computeCaseVerdict(
         });
     }
     
-    const primaryVerdict = metricVerdicts.find(m => m.metric === config.primaryMetric) ?? metricVerdicts[0];
+    const primaryVerdict = metricVerdicts.find(m => m.metric === config.primaryMetric) ?? metricVerdicts[0]!;
     const otherMetrics = metricVerdicts.filter(m => m.metric !== config.primaryMetric);
     
     // Floor checks

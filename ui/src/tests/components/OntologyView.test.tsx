@@ -100,6 +100,7 @@ describe('OntologyView', () => {
 
         // Click Add Child on mock node
         const addBtn = screen.getAllByText('Add Child')[0];
+        if (!addBtn) throw new Error('Add Child button not found');
         fireEvent.click(addBtn);
 
         // Modal appears - check for modal title specifically
@@ -118,6 +119,7 @@ describe('OntologyView', () => {
         fireEvent.click(screen.getByRole('switch'));
 
         const delBtn = screen.getAllByText('Delete')[0];
+        if (!delBtn) throw new Error('Delete button not found');
         fireEvent.click(delBtn);
 
         // Confirm modal

@@ -21,21 +21,21 @@ import {Metrics, useMetrics} from '../../hooks/useMetrics';
 import {Modal} from '../ui/Modal';
 
 interface PropertyEditorProps {
-    initialKey?: string;
-    initialOperator?: string;
-    initialValue?: string;
-    initialPropertyId?: string;
+    initialKey?: string | undefined;
+    initialOperator?: string | undefined;
+    initialValue?: string | undefined;
+    initialPropertyId?: string | undefined;
     isAdding: boolean;
     onSave: (key: string, operator: string, value: string, propertyId?: string, icon?: string) => void;
     onCancel: () => void;
-    onPickLocation?: () => Promise<string> | void;
-    onPickTime?: (key: string) => void;
+    onPickLocation?: (() => Promise<string> | void) | undefined;
+    onPickTime?: ((key: string) => void) | undefined;
     ontology: OntologyNode[];
-    readonly?: boolean;
-    isModal?: boolean;
-    isOpen?: boolean;
-    suggestions?: SuggestedAttribute[];
-    title?: string;
+    readonly?: boolean | undefined;
+    isModal?: boolean | undefined;
+    isOpen?: boolean | undefined;
+    suggestions?: SuggestedAttribute[] | undefined;
+    title?: string | undefined;
 }
 
 const ALL_OPERATORS = [
@@ -79,8 +79,8 @@ export function PropertyEditor({
     const {alignToOntology} = useGardener();
     const {align, loading: aiLoading, error: aiError, fallbackUsed: aiFallbackUsed} = useAIAlign({
         onSuccess: (properties) => {
-            if (properties.length > 0) {
-                const property = properties[0];
+            const property = properties[0];
+            if (property) {
                 setKey(property.key);
                 setOperator(property.operator);
                 setValue(property.values.join(','));

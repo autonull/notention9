@@ -35,8 +35,8 @@ export class ValidationPipeline<T> {
     private readonly maxRepairAttempts: number;
     private readonly enableHeuristicRepair: boolean;
     private readonly enableLLMRepair: boolean;
-    private readonly llmGenerate?: (prompt: string) => Promise<string>;
-    private readonly onRepairAttempt?: (attempt: number, result: ValidationResult<T>) => void;
+    private readonly llmGenerate?: ((prompt: string) => Promise<string>) | undefined;
+    private readonly onRepairAttempt?: ((attempt: number, result: ValidationResult<T>) => void) | undefined;
 
     constructor(options: PipelineOptions<T>) {
         this.validator = createValidator(options.schema);
@@ -105,7 +105,7 @@ export class ValidationPipeline<T> {
         }
 
         // All attempts failed
-        return this.buildResult(history[history.length - 1], history, history.length);
+        return this.buildResult(history[history.length - 1]!, history, history.length);
     }
 
     private buildContext(rawInput: unknown, history: ValidationResult<T>[]): RepairContext<T> {
@@ -145,7 +145,7 @@ export function createPropertyPipeline(
     return new ValidationPipeline<PropertyItem[]>({
         ...options,
         schema: options.schema,
-        repairStrategies: [defaultRepairStrategies.properties],
+        repairStrategies: [defaultRepairStrategies.properties!],
     });
 }
 
@@ -158,7 +158,7 @@ export function createTagPipeline(
     return new ValidationPipeline<string[]>({
         ...options,
         schema: options.schema,
-        repairStrategies: [defaultRepairStrategies.tags],
+        repairStrategies: [defaultRepairStrategies.tags!],
     });
 }
 
@@ -171,7 +171,7 @@ export function createInferredAttributesPipeline(
     return new ValidationPipeline<InferredAttribute[]>({
         ...options,
         schema: options.schema,
-        repairStrategies: [defaultRepairStrategies.inferredAttributes],
+        repairStrategies: [defaultRepairStrategies.inferredAttributes!],
     });
 }
 
@@ -184,7 +184,7 @@ export function createOntologyOptimizationPipeline(
     return new ValidationPipeline<OntologyOptimization>({
         ...options,
         schema: options.schema,
-        repairStrategies: [defaultRepairStrategies.ontologyOptimization],
+        repairStrategies: [defaultRepairStrategies.ontologyOptimization!],
     });
 }
 

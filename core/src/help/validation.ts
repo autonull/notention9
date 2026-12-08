@@ -35,7 +35,7 @@ export function validateHelpTopic(topic: HelpTopic): { valid: boolean; errors: s
     errors.push('Topic must have at least one step');
   } else {
     for (let i = 0; i < topic.steps.length; i++) {
-      const stepErrors = validateHelpStep(topic.steps[i], i);
+      const stepErrors = validateHelpStep(topic.steps[i]!, i);
       errors.push(...stepErrors);
     }
   }

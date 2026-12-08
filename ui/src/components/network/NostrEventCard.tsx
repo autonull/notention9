@@ -17,8 +17,8 @@ export type ScoredNostrEvent = NostrEvent & { score?: number };
 interface NostrEventCardProps {
     event: ScoredNostrEvent;
     profile: NostrProfile | undefined;
-    onApplyMatch?: (event: ScoredNostrEvent) => void;
-    onFork?: () => void;
+    onApplyMatch?: ((event: ScoredNostrEvent) => void) | undefined;
+    onFork?: (() => void) | undefined;
 }
 
 const MAX_CHIPS = 4;

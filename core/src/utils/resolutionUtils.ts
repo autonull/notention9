@@ -29,10 +29,12 @@ export function assignToVariant(experiment: StrategyExperiment, userId: string):
     }
 
     // Fallback to first variant
+    const firstVariant = experiment.variants[0];
+    if (!firstVariant) throw new TypeError("Cannot read properties of undefined (reading 'id')");
     return {
         experimentId: experiment.id,
         userId,
-        variantId: experiment.variants[0].id,
+        variantId: firstVariant.id,
         assignedAt: new Date().toISOString(),
         exposureCount: 0,
         lastExposureAt: new Date().toISOString(),

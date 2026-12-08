@@ -118,7 +118,9 @@ export function GraphEditor(): JSX.Element {
         if (nodeIdx === -1) return;
 
         const newGraph = { ...graph };
-        newGraph.nodes[nodeIdx] = { ...newGraph.nodes[nodeIdx], defaultVariant: variantId };
+        const node = newGraph.nodes[nodeIdx];
+        if (!node) return;
+        newGraph.nodes[nodeIdx] = { ...node, defaultVariant: variantId };
 
         // In a real implementation, this would PATCH the graph.json
         console.log('Variant change:', surfaceId, variantId);

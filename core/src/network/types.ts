@@ -4,8 +4,8 @@ import type { ShareAudience, ShareDecision, ShareRequest, DeliveryReceipt } from
 
 export interface NetworkStatus {
     connected: boolean;
-    details?: string;
-    lastSeen?: number;
+    details?: string | undefined;
+    lastSeen?: number | undefined;
 }
 
 export interface EventEnvelope {

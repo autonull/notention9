@@ -31,18 +31,18 @@ export const createProperty = (rawKey: string, operator: string, value: string, 
 const parseColonFormat = (content: string, ontology?: OntologyNode[]): Property | null => {
   const parts = content.split(':');
   if (parts.length < 2) return null;
-  const rawKey = parts[0].trim();
+  const rawKey = parts[0]!.trim();
   if (!rawKey) return null;
   const hasOperator = parts.length >= 3;
-  const operator = hasOperator ? parts[1] : 'is';
-  const value = hasOperator ? parts.slice(2).join(':') : parts[1];
+  const operator = hasOperator ? parts[1]! : 'is';
+  const value = hasOperator ? parts.slice(2).join(':') : parts[1]!;
   return createProperty(rawKey, operator, value, ontology, true);
 };
 
 const parseSymbolicFormat = (content: string, ontology?: OntologyNode[]): Property | null => {
   for (const { regex, op } of SYMBOLIC_REGEXES) {
     const match = content.match(regex);
-    if (match) return createProperty(match[1], op, match[3], ontology, true);
+    if (match) return createProperty(match[1]!, op, match[3]!, ontology, true);
   }
   return null;
 };
@@ -51,12 +51,12 @@ const parseWordFormat = (content: string, ontology?: OntologyNode[]): Property |
   const wordMatch = content.match(REGEX.WORD_OP);
   if (wordMatch) {
     const [, rawKey, operator, value] = wordMatch;
-    return createProperty(rawKey, operator, value, ontology, true);
+    return createProperty(rawKey!, operator!, value!, ontology, true);
   }
   const spaceMatch = content.match(REGEX.SPACE);
   if (spaceMatch) {
     const [, rawKey, value] = spaceMatch;
-    return createProperty(rawKey, 'is', value, ontology, true);
+    return createProperty(rawKey!, 'is', value!, ontology, true);
   }
   return null;
 };
@@ -98,7 +98,7 @@ const expandMacro = (macroName: string): Property[] =>
   MACROS[macroName.toLowerCase()] || [];
 
 const extractMacros = (text: string): Property[] =>
-  Array.from(text.matchAll(REGEX.MACRO)).flatMap(m => expandMacro(m[1]));
+  Array.from(text.matchAll(REGEX.MACRO)).flatMap(m => expandMacro(m[1]!));
 
 const extractHtmlSpans = (text: string): Property[] =>
   Array.from(text.matchAll(REGEX.SPAN))
@@ -108,7 +108,7 @@ const extractHtmlSpans = (text: string): Property[] =>
       const opMatch = tag.match(REGEX.SPAN_ATTR_OP);
       const valMatch = tag.match(REGEX.SPAN_ATTR_VAL);
       if (nameMatch && valMatch) {
-        return [{ key: nameMatch[1], operator: opMatch?.[1] ?? 'is', values: parseValues(valMatch[1]) }];
+        return [{ key: nameMatch[1]!, operator: opMatch?.[1] ?? 'is', values: parseValues(valMatch[1]!) }];
       }
       return [];
     });
@@ -121,7 +121,7 @@ export const extractProperties = (text: string, ontology?: OntologyNode[]): Extr
   const matches = Array.from(text.matchAll(REGEX.BRACKET));
 
   return matches.flatMap((match) => {
-    const content = match[1];
+    const content = match[1]!;
     const parsed = parsePropertyBlock(content, ontology);
 
     if (parsed) {
@@ -131,7 +131,7 @@ export const extractProperties = (text: string, ontology?: OntologyNode[]): Extr
     // Handle nested or malformed brackets [[key:is:val]]
     const innerMatch = content.match(/\[([^\[\]]+)\]/);
     if (innerMatch) {
-      const innerParsed = parsePropertyBlock(innerMatch[1], ontology);
+      const innerParsed = parsePropertyBlock(innerMatch[1]!, ontology);
       if (innerParsed) {
         return [{
           property: innerParsed,
@@ -197,7 +197,7 @@ const findSerialization = (content: string, key: string): Serialization | null =
     }
   }
   for (const match of content.matchAll(PROPERTY_TAG)) {
-    if (parsePropertyBlock(match[1])?.key === key) {
+    if (parsePropertyBlock(match[1]!)?.key === key) {
       return { start: match.index!, end: match.index! + match[0].length, isSpan: false };
     }
   }

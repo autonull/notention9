@@ -25,9 +25,9 @@ export const BUILTIN_RELAYS = [
 export interface DiscoveredRelay {
     url: string;
     source: 'builtin' | 'user' | 'discovered' | 'nip65';
-    latencyMs?: number;
-    healthScore?: number;
-    lastChecked?: number;
+    latencyMs?: number | undefined;
+    healthScore?: number | undefined;
+    lastChecked?: number | undefined;
     metadata?: {
         name?: string;
         description?: string;
@@ -36,7 +36,7 @@ export interface DiscoveredRelay {
         supportedNips?: number[];
         software?: string;
         version?: string;
-    };
+    } | undefined;
 }
 
 export interface RelayDiscoveryOptions {
@@ -213,8 +213,9 @@ export class RelayDiscoveryService {
 
             // Try to extract URL from markdown table or plain text
             const urlMatch = trimmed.match(/(wss?:\/\/[^\s|]+)/);
-            if (urlMatch) {
-                const normalized = this.normalizeRelayUrl(urlMatch[1]);
+            const matchedUrl = urlMatch?.[1];
+            if (matchedUrl !== undefined) {
+                const normalized = this.normalizeRelayUrl(matchedUrl);
                 if (normalized) {
                     relays.push({
                         url: normalized,
@@ -260,8 +261,8 @@ export class RelayDiscoveryService {
 
         const probed: DiscoveredRelay[] = [];
         for (let i = 0; i < relays.length; i++) {
-            const result = results[i];
-            const url = relays[i];
+            const result = results[i]!;
+            const url = relays[i]!;
             const existing = this.discoveredRelays.get(url);
 
             if (result.status === 'fulfilled') {

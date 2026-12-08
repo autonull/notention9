@@ -38,7 +38,7 @@ describe('Ontology Helpers', () => {
         const newNode = {id: 'root2', label: 'Root 2'};
         const tree = addNode(initialTree, null, newNode);
         expect(tree).toHaveLength(2);
-        expect(tree[1].id).toBe('root2');
+        expect(tree[1]?.id).toBe('root2');
     });
 
     it('adds a child node', () => {
@@ -46,7 +46,7 @@ describe('Ontology Helpers', () => {
         const tree = addNode(initialTree, 'root1', newNode);
         const parent = findNode(tree, 'root1');
         expect(parent?.children).toHaveLength(2);
-        expect(parent?.children?.[1].id).toBe('child2');
+        expect(parent?.children?.[1]?.id).toBe('child2');
     });
 
     it('deletes a node', () => {
@@ -57,7 +57,7 @@ describe('Ontology Helpers', () => {
 
     it('renames a node', () => {
         const tree = renameNode(initialTree, 'root1', 'New Name');
-        expect(tree[0].label).toBe('New Name');
+        expect(tree[0]?.label).toBe('New Name');
     });
 
     it('adds an attribute', () => {

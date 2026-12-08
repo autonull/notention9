@@ -96,7 +96,7 @@ export function useNotesData(driver?: KeyValueDriver): UseNotesDataResult {
             const existingIdx = prev.findIndex((n) => n.id === normalizedNote.id);
             if (existingIdx >= 0) {
                 const existing = prev[existingIdx];
-                if (new Date(normalizedNote.updatedAt) > new Date(existing.updatedAt)) {
+                if (existing && new Date(normalizedNote.updatedAt) > new Date(existing.updatedAt)) {
                     const newNotes = [...prev];
                     newNotes[existingIdx] = normalizedNote;
                     return newNotes;
@@ -150,9 +150,11 @@ export function useNotesData(driver?: KeyValueDriver): UseNotesDataResult {
 
     const restoreNote = useCallback((id: string) => {
         setNotes((prev) => {
-            const newNotes = prev.map((n) =>
-                n.id === id ? { ...n, deletedAt: undefined, updatedAt: new Date().toISOString() } : n
-            );
+            const newNotes = prev.map((n) => {
+                if (n.id !== id) return n;
+                const {deletedAt: _deletedAt, ...rest} = n;
+                return {...rest, updatedAt: new Date().toISOString()};
+            });
             const restored = newNotes.find((n) => n.id === id);
             if (restored) persistence.persistRestore(restored);
             return newNotes;

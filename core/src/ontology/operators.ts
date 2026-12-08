@@ -23,7 +23,7 @@ export const DEFAULT_OPERATORS_BY_TYPE: Record<string, OperatorPair> = {
     relationship: { real: ['has'], imaginary: ['not has'] },
 };
 
-const FALLBACK_OPERATORS: OperatorPair = DEFAULT_OPERATORS_BY_TYPE.string;
+const FALLBACK_OPERATORS: OperatorPair = DEFAULT_OPERATORS_BY_TYPE.string!;
 
 /**
  * Resolve an attribute's operators: explicit overrides win; absent fields fall

@@ -39,14 +39,14 @@ describe('PropertyEditorMobile (generated)', () => {
         const onAccept = vi.fn();
         render(<PropertyEditorMobile proposals={mockProposals} onAcceptProposal={onAccept} />);
         fireEvent.click(screen.getByTestId('property-editor-mobile-accept-0'));
-        expect(onAccept).toHaveBeenCalledWith(mockProposals[0].property);
+        expect(onAccept).toHaveBeenCalledWith(mockProposals[0]!.property);
     });
 
     it('rejects proposal and calls onRejectProposal', () => {
         const onReject = vi.fn();
         render(<PropertyEditorMobile proposals={mockProposals} onRejectProposal={onReject} />);
         fireEvent.click(screen.getByTestId('property-editor-mobile-reject-0'));
-        expect(onReject).toHaveBeenCalledWith(mockProposals[0].property);
+        expect(onReject).toHaveBeenCalledWith(mockProposals[0]!.property);
     });
 
     it('shows loading state during suggestion', () => {

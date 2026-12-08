@@ -35,7 +35,8 @@ function findNumericWidenings(note: Note, context: CounterfactualContext): Widen
     const attr = findAttributeDef(context.ontology, prop.key);
     if (!attr || attr.type !== 'number') continue;
 
-    const currentValue = parseFloat(prop.values[0]);
+    const originalValue = prop.values[0];
+    const currentValue = parseFloat(originalValue ?? '');
     if (isNaN(currentValue)) continue;
 
     let testValues: number[] = [];
@@ -67,7 +68,7 @@ function findNumericWidenings(note: Note, context: CounterfactualContext): Widen
       if (additionalMatches > 0 && matchCount <= 10) {
         candidates.push({
           property: prop,
-          originalValue: prop.values[0],
+          originalValue: originalValue!,
           widenedValue: String(testValue),
           operator: prop.operator,
           matchCount,
@@ -97,6 +98,7 @@ function findEnumWidenings(note: Note, context: CounterfactualContext): WidenCan
     if (!attr || attr.type !== 'enum' || !attr.options) continue;
 
     const currentValue = prop.values[0];
+    if (currentValue === undefined) continue;
     const otherOptions = attr.options.filter(opt => opt !== currentValue);
 
     for (const otherValue of otherOptions.slice(0, 3)) {
@@ -141,9 +143,12 @@ function findGeoWidenings(note: Note, context: CounterfactualContext): WidenCand
     const attr = findAttributeDef(context.ontology, prop.key);
     if (!attr || attr.type !== 'geo') continue;
 
+    const originalValue = prop.values[0];
+    if (originalValue === undefined) continue;
+
     candidates.push({
       property: prop,
-      originalValue: prop.values[0],
+      originalValue,
       widenedValue: 'wider-radius',
       operator: 'near',
       matchCount: 0,
@@ -154,7 +159,7 @@ function findGeoWidenings(note: Note, context: CounterfactualContext): WidenCand
   return candidates;
 }
 
-function findAttributeDef(ontology: OntologyNode[], key: string): { type: string; options?: string[] } | null {
+function findAttributeDef(ontology: OntologyNode[], key: string): { type: string; options?: string[] | undefined } | null {
   for (const node of ontology) {
     if (node.attributes?.[key]) return node.attributes[key]!;
     if (node.children) {

@@ -8,22 +8,22 @@ export interface NextStep {
   id: string;
   title: string;
   evidence: string;
-  why?: string;
+  why?: string | undefined;
   source: NextStepSource;
   state: 'active' | 'stale' | 'applied';
-  actionLabel?: string;
-  apply?: () => void;
-  dismiss?: () => void;
-  undo?: () => void;
+  actionLabel?: string | undefined;
+  apply?: (() => void) | undefined;
+  dismiss?: (() => void) | undefined;
+  undo?: (() => void) | undefined;
   // Skill approval fields
-  skillId?: string;
-  skillName?: string;
-  skillDescription?: string;
-  skillActions?: Array<{ type: string; description: string; url?: string; selector?: string }>;
-  skillDomains?: string[];
-  skillRequiresAuth?: boolean;
-  skillExpectedOutcome?: string;
-  skillPreview?: string;
+  skillId?: string | undefined;
+  skillName?: string | undefined;
+  skillDescription?: string | undefined;
+  skillActions?: Array<{ type: string; description: string; url?: string | undefined; selector?: string | undefined }> | undefined;
+  skillDomains?: string[] | undefined;
+  skillRequiresAuth?: boolean | undefined;
+  skillExpectedOutcome?: string | undefined;
+  skillPreview?: string | undefined;
 }
 
 export interface SkillApprovalState {

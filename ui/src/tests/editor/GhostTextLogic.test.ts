@@ -5,7 +5,7 @@ function getGhostTextReplacement(text: string): string | null {
     const match = text.match(/^(Buy|Call|Email|Meet) (.+)$/i);
     if (!match) return null;
 
-    const action = match[1].toLowerCase();
+    const action = match[1]?.toLowerCase();
     const object = match[2];
 
     if (action === 'buy') {

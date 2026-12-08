@@ -89,13 +89,13 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
 
     const handlePrevious = useCallback(() => {
         if (hasPrevious && sortedNotes) {
-            setSelectedNoteId(sortedNotes[currentIndex - 1].id);
+            setSelectedNoteId(sortedNotes[currentIndex - 1]!.id);
         }
     }, [hasPrevious, sortedNotes, currentIndex, setSelectedNoteId]);
 
     const handleNext = useCallback(() => {
         if (hasNext && sortedNotes) {
-            setSelectedNoteId(sortedNotes[currentIndex + 1].id);
+            setSelectedNoteId(sortedNotes[currentIndex + 1]!.id);
         }
     }, [hasNext, sortedNotes, currentIndex, setSelectedNoteId]);
 

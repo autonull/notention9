@@ -12,10 +12,10 @@ interface AttributeEditorModalProps {
     initialValues?: {
         key: string;
         type: string;
-        description?: string;
-        aliases?: string[];
-    };
-    title?: string;
+        description?: string | undefined;
+        aliases?: string[] | undefined;
+    } | undefined;
+    title?: string | undefined;
 }
 
 const ATTRIBUTE_TYPES = ['string', 'number', 'date', 'datetime', 'geo', 'enum', 'relationship'];

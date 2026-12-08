@@ -101,7 +101,7 @@ export class PropertyIndex {
         const candidateIds = new Set(sets[0]);
         for (let i = 1; i < sets.length; i++) {
             if (candidateIds.size === 0) break;
-            const currentSet = sets[i];
+            const currentSet = sets[i]!;
             for (const id of candidateIds) {
                 if (!currentSet.has(id)) {
                     candidateIds.delete(id);

@@ -172,7 +172,7 @@ export function ChatWindow({
                 )}
                 {!isLoading && messages.map((msg, idx) => {
                     const isMe = msg.pubkey === pubkey;
-                    const showTime = idx === messages.length - 1 || (idx < messages.length - 1 && messages[idx + 1].pubkey !== msg.pubkey);
+                    const showTime = idx === messages.length - 1 || (idx < messages.length - 1 && messages[idx + 1]!.pubkey !== msg.pubkey);
 
                     return (
                         <div

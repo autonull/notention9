@@ -18,8 +18,9 @@ export function useAgentSync(
                         const merged = [...prev];
                         remoteNotes.forEach((rNote) => {
                             const idx = merged.findIndex((l) => l.id === rNote.id);
+                            const existing = merged[idx];
                             if (idx >= 0) {
-                                if (new Date(rNote.updatedAt) > new Date(merged[idx].updatedAt)) {
+                                if (existing && new Date(rNote.updatedAt) > new Date(existing.updatedAt)) {
                                     merged[idx] = rNote;
                                 }
                             } else {

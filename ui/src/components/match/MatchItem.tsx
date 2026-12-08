@@ -21,17 +21,17 @@ import {formatPropertyRange, formatPropertyValue} from '../../utils/propertyDisp
 interface MatchItemProps {
     match: ScoredMatch;
     isLocal: boolean;
-    isContact?: boolean;
-    onClick?: () => void;
-    onConnect?: () => void;
-    onChat?: () => void;
-    onRespond?: () => void;
-    onFollowThrough?: (action: FollowThroughAction) => void;
-    receiptState?: MatchState;
-    receiptEventId?: string;
-    onView?: () => void;
-    onExplanation?: (action: 'explained' | 'dismissed') => void;
-    onCorrect?: (key: string) => void;
+    isContact?: boolean | undefined;
+    onClick?: (() => void) | undefined;
+    onConnect?: (() => void) | undefined;
+    onChat?: (() => void) | undefined;
+    onRespond?: (() => void) | undefined;
+    onFollowThrough?: ((action: FollowThroughAction) => void) | undefined;
+    receiptState?: MatchState | undefined;
+    receiptEventId?: string | undefined;
+    onView?: (() => void) | undefined;
+    onExplanation?: ((action: 'explained' | 'dismissed') => void) | undefined;
+    onCorrect?: ((key: string) => void) | undefined;
 }
 
 function getMatchTypeLabel(details?: MatchDetails): string {

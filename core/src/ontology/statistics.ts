@@ -10,7 +10,7 @@ export interface SuggestedAttribute {
     type: string;
     frequency: number;
     confidence: number;
-    parentContext?: string;
+    parentContext?: string | undefined;
 }
 
 /**

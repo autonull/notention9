@@ -11,10 +11,8 @@ export function OntologyConflicts({conflicts, onSelectNote}: OntologyConflictsPr
     const groupedConflicts = useMemo(() => {
         const groups: Record<string, Conflict[]> = {};
         conflicts.forEach(c => {
-            if (!groups[c.noteId]) {
-                groups[c.noteId] = [];
-            }
-            groups[c.noteId].push(c);
+            const group = groups[c.noteId] ?? (groups[c.noteId] = []);
+            group.push(c);
         });
         return groups;
     }, [conflicts]);

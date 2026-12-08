@@ -1133,7 +1133,7 @@
     {
       "id": "metric.topic-completion-rate",
       "name": "Topic Completion Rate",
-      "status": "implemented",
+      "status": "planned",
       "type": "metric",
       "expression": ">= 0.7",
       "registryId": "topic-completion-rate",
@@ -1142,7 +1142,7 @@
     {
       "id": "metric.return-rate",
       "name": "Return Rate",
-      "status": "implemented",
+      "status": "planned",
       "type": "metric",
       "expression": ">= 0.3",
       "registryId": "return-rate",
@@ -1151,7 +1151,7 @@
     {
       "id": "metric.search-success-rate",
       "name": "Search Success Rate",
-      "status": "implemented",
+      "status": "planned",
       "type": "metric",
       "expression": ">= 0.6",
       "registryId": "search-success-rate",
@@ -1160,7 +1160,7 @@
     {
       "id": "metric.video-completion-rate",
       "name": "Video Completion Rate",
-      "status": "implemented",
+      "status": "planned",
       "type": "metric",
       "expression": ">= 0.5",
       "registryId": "video-completion-rate",
@@ -1169,7 +1169,7 @@
     {
       "id": "metric.interactive-demo-completion",
       "name": "Interactive Demo Completion",
-      "status": "implemented",
+      "status": "planned",
       "type": "metric",
       "expression": ">= 0.6",
       "registryId": "interactive-demo-completion",
@@ -1178,7 +1178,7 @@
     {
       "id": "metric.contextual-trigger-relevance",
       "name": "Contextual Trigger Relevance",
-      "status": "implemented",
+      "status": "planned",
       "type": "metric",
       "expression": ">= 0.2",
       "registryId": "contextual-trigger-relevance",
@@ -1187,7 +1187,7 @@
     {
       "id": "metric.feedback-positive-rate",
       "name": "Feedback Positive Rate",
-      "status": "implemented",
+      "status": "planned",
       "type": "metric",
       "expression": ">= 0.8",
       "registryId": "feedback-positive-rate",
@@ -1196,7 +1196,7 @@
     {
       "id": "metric.describe-it-discovery-rate",
       "name": "Describe It Discovery Rate",
-      "status": "implemented",
+      "status": "planned",
       "type": "metric",
       "expression": ">= 0.5",
       "registryId": "describe-it-discovery-rate",
@@ -1205,7 +1205,7 @@
     {
       "id": "metric.describe-it-acceptance-rate",
       "name": "Describe It Acceptance Rate",
-      "status": "implemented",
+      "status": "planned",
       "type": "metric",
       "expression": ">= 0.6",
       "registryId": "describe-it-acceptance-rate",
@@ -1214,7 +1214,7 @@
     {
       "id": "metric.describe-it-time-to-first-use",
       "name": "Time to First Use",
-      "status": "implemented",
+      "status": "planned",
       "type": "metric",
       "expression": "<= 120",
       "registryId": "describe-it-time-to-first-use",
@@ -1223,7 +1223,7 @@
     {
       "id": "metric.shortcut-usage-rate",
       "name": "Shortcut Usage Rate",
-      "status": "implemented",
+      "status": "planned",
       "type": "metric",
       "expression": ">= 0.1",
       "registryId": "shortcut-usage-rate",
@@ -1232,7 +1232,7 @@
     {
       "id": "metric.command-palette-usage-rate",
       "name": "Command Palette Usage Rate",
-      "status": "implemented",
+      "status": "planned",
       "type": "metric",
       "expression": ">= 0.05",
       "registryId": "command-palette-usage-rate",
@@ -1241,7 +1241,7 @@
     {
       "id": "metric.empty-state-cta-click-rate",
       "name": "Empty State CTA Click Rate",
-      "status": "implemented",
+      "status": "planned",
       "type": "metric",
       "expression": ">= 0.3",
       "registryId": "empty-state-cta-click-rate",
@@ -1250,7 +1250,7 @@
     {
       "id": "metric.empty-state-help-click-rate",
       "name": "Empty State Help Click Rate",
-      "status": "implemented",
+      "status": "planned",
       "type": "metric",
       "expression": ">= 0.15",
       "registryId": "empty-state-help-click-rate",
@@ -1259,7 +1259,7 @@
     {
       "id": "metric.mobile-touch-target-compliance",
       "name": "Mobile Touch Target Compliance",
-      "status": "implemented",
+      "status": "planned",
       "type": "metric",
       "expression": "= 1.0",
       "registryId": "mobile-touch-target-compliance",
@@ -1268,7 +1268,7 @@
     {
       "id": "metric.mobile-task-completion-rate",
       "name": "Mobile Task Completion Rate",
-      "status": "implemented",
+      "status": "planned",
       "type": "metric",
       "expression": ">= 0.7",
       "registryId": "mobile-task-completion-rate",
@@ -1286,7 +1286,7 @@
     {
       "id": "metric.settings-search-usage-rate",
       "name": "Settings Search Usage Rate",
-      "status": "implemented",
+      "status": "planned",
       "type": "metric",
       "expression": ">= 0.3",
       "registryId": "settings-search-usage-rate",
@@ -1295,7 +1295,7 @@
     {
       "id": "metric.settings-wizard-completion-rate",
       "name": "Settings Wizard Completion Rate",
-      "status": "implemented",
+      "status": "planned",
       "type": "metric",
       "expression": ">= 0.8",
       "registryId": "settings-wizard-completion-rate",
@@ -1304,7 +1304,7 @@
     {
       "id": "metric.settings-export-import-success",
       "name": "Settings Export/Import Success",
-      "status": "implemented",
+      "status": "planned",
       "type": "metric",
       "expression": "= 1.0",
       "registryId": "settings-export-import-success",
@@ -1313,7 +1313,7 @@
     {
       "id": "metric.settings-diff-view-rate",
       "name": "Settings Diff View Rate",
-      "status": "implemented",
+      "status": "planned",
       "type": "metric",
       "expression": ">= 0.1",
       "registryId": "settings-diff-view-rate",
@@ -1322,7 +1322,7 @@
     {
       "id": "metric.token-consistency-score",
       "name": "Token Consistency Score",
-      "status": "implemented",
+      "status": "planned",
       "type": "metric",
       "expression": "= 1.0",
       "registryId": "token-consistency-score",

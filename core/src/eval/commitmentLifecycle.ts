@@ -27,13 +27,13 @@ export type CommitmentTransition =
 
 export interface CommitmentState {
     status: NoteStatus;
-    committedAt?: string;
-    expectedCompletion?: string;
-    completedAt?: string;
-    lapsedAt?: string;
-    cancelledAt?: string;
-    deadline?: string;
-    relatedNoteIds?: string[];
+    committedAt?: string | undefined;
+    expectedCompletion?: string | undefined;
+    completedAt?: string | undefined;
+    lapsedAt?: string | undefined;
+    cancelledAt?: string | undefined;
+    deadline?: string | undefined;
+    relatedNoteIds?: string[] | undefined;
 }
 
 export interface CommitmentEvent {
@@ -43,7 +43,7 @@ export interface CommitmentEvent {
     toStatus: NoteStatus;
     trigger: CommitmentTransition['trigger'];
     timestamp: string;
-    metadata?: Record<string, unknown>;
+    metadata?: Record<string, unknown> | undefined;
 }
 
 export interface CommitmentLifecycleConfig {
@@ -321,8 +321,8 @@ export class CommitmentLifecycle {
         completedCount: number;
         lapsedCount: number;
         cancelledCount: number;
-        avgTimeToCommit?: number;
-        avgTimeToComplete?: number;
+        avgTimeToCommit?: number | undefined;
+        avgTimeToComplete?: number | undefined;
     } {
         const byStatus: Record<NoteStatus, number> = {
             open: 0,

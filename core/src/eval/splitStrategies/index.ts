@@ -21,7 +21,7 @@ import { HoldoutRotationSplitStrategy } from './holdoutRotation.js';
 
 export interface SplitStrategyConfig {
     // Common config
-    seed?: number;
+    seed?: number | undefined;
     // Strategy-specific
     [key: string]: unknown;
 }

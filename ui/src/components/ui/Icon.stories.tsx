@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import * as Icons from './icons'
 
 const iconComponents = Object.entries(Icons).filter(([key, value]) => 

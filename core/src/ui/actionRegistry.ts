@@ -54,7 +54,7 @@ export interface Action {
 
 export interface RegisteredAction extends Action {
     /** Normalized shortcut string for display (e.g., 'Ctrl+K') */
-    shortcutDisplay?: string;
+    shortcutDisplay?: string | undefined;
     /** Whether shortcut is a chord (sequence) */
     isChord?: boolean;
 }

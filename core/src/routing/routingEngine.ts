@@ -505,8 +505,8 @@ function buildResult(
     const toleranceBreaches: ToleranceBreach[] = [];
     
     for (let i = 0; i < path.length - 1; i++) {
-        const fromId = path[i];
-        const toId = path[i + 1];
+        const fromId = path[i]!;
+        const toId = path[i + 1]!;
         const fromNode = nodes.get(fromId)!;
         const toNode = nodes.get(toId)!;
         const edge = edges.get(fromId)?.find(e => e.to === toId);
@@ -579,10 +579,11 @@ function buildResult(
     }
     
     // Final arrival
-    const lastNode = nodes.get(path[path.length - 1])!;
+    const lastNodeId = path[path.length - 1]!;
+    const lastNode = nodes.get(lastNodeId)!;
     timeline.push({
         time: lastNode.time,
-        nodeId: path[path.length - 1],
+        nodeId: lastNodeId,
         eventType: 'arrive',
         description: 'Arrived at destination',
         data: { location: lastNode.location }

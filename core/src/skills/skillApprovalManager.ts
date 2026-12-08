@@ -25,11 +25,11 @@ export class SkillApprovalManager {
     private approvals: Map<string, SkillApproval> = new Map();
 
     // Callbacks for user prompts
-    private onApprovalRequest?: (
+    private onApprovalRequest?: ((
         skill: Skill,
         match: ApprovalSkillMatch,
         reason: string
-    ) => Promise<boolean>;
+    ) => Promise<boolean>) | undefined;
 
     constructor(
         onApprovalRequest?: (

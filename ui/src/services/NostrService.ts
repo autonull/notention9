@@ -12,6 +12,7 @@ import {
     NetworkDiscoveryService,
     ScoredMatch,
     OntologyNode,
+    pool as corePool,
     queryEvents
 } from '@notention/core';
 
@@ -92,15 +93,16 @@ class NostrService {
 
         try {
             // Fetch existing contacts (Kind 3)
-            const events = await queryEvents(this.pool, this.relays, [
+            const events = await queryEvents(corePool, this.relays, [
                 { kinds: [3], authors: [this.pubkey], limit: 1 }
             ]);
 
+            const firstEvent = events[0];
             let currentTags: string[][] = [];
-            if (events.length > 0) {
+            if (firstEvent) {
                 // Keep existing tags (not just 'p', but usually kind 3 is mostly p and relays)
                 // We should preserve all tags actually, to not lose relay lists (which are often stored in content or tags)
-                currentTags = events[0].tags;
+                currentTags = firstEvent.tags;
             }
 
             // Check if already exists
@@ -117,7 +119,7 @@ class NostrService {
                     kind: 3,
                     created_at: Math.floor(Date.now() / 1000),
                     tags: newTags,
-                    content: events.length > 0 ? events[0].content : '', // Preserve content (often relay list)
+                    content: firstEvent?.content ?? '', // Preserve content (often relay list)
                 },
                 hexToBytes(this.privkey)
             );

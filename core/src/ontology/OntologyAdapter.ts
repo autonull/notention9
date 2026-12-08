@@ -65,7 +65,7 @@ export interface OntologyChange {
 
 export interface OntologyVersion {
   version: string;
-  baseVersion?: string;
+  baseVersion?: string | undefined;
   changes: OntologyChange[];
   testResults?: Record<string, ScenarioTestResult>;
   approvedBy?: string;

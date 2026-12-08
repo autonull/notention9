@@ -42,6 +42,7 @@ export function FeedbackWidget({entityId, entityType = 'note', onFeedback, class
             const timer = setTimeout(() => setShowThanks(false), 2000);
             return () => clearTimeout(timer);
         }
+        return undefined;
     }, [showThanks]);
 
     return (

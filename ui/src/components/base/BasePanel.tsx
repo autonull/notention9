@@ -7,54 +7,54 @@ import { Input } from '../ui/Input';
 export interface PanelTab {
     id: string;
     label: string;
-    count?: number;
-    icon?: React.ReactNode;
+    count?: number | undefined;
+    icon?: React.ReactNode | undefined;
 }
 
 export interface PanelItem {
     id: string;
-    title?: string;
-    subtitle?: string;
-    onClick?: () => void;
+    title?: string | undefined;
+    subtitle?: string | undefined;
+    onClick?: (() => void) | undefined;
 }
 
 export interface BasePanelProps {
     /** Primary content to render in the panel */
-    content?: React.ReactNode;
+    content?: React.ReactNode | undefined;
     /** Optional title for the panel */
-    title?: string;
+    title?: string | undefined;
     /** Whether the panel is open */
-    isOpen?: boolean;
+    isOpen?: boolean | undefined;
     /** Callback when panel open state changes */
-    onOpenChange?: (open: boolean) => void;
+    onOpenChange?: ((open: boolean) => void) | undefined;
     /** Tab configuration */
-    tabs?: PanelTab[];
+    tabs?: PanelTab[] | undefined;
     /** Active tab ID */
-    activeTab?: string;
+    activeTab?: string | undefined;
     /** Callback when tab changes */
-    onTabChange?: (tabId: string) => void;
+    onTabChange?: ((tabId: string) => void) | undefined;
     /** Items to render in list tabs (e.g., matches, replies) */
-    items?: PanelItem[];
+    items?: PanelItem[] | undefined;
     /** Empty state message */
-    emptyMessage?: string;
+    emptyMessage?: string | undefined;
     /** Additional CSS classes */
-    className?: string;
+    className?: string | undefined;
     /** Test ID for the panel root */
-    testId?: string;
+    testId?: string | undefined;
     /** Default tabs if none provided */
-    defaultTabs?: PanelTab[];
+    defaultTabs?: PanelTab[] | undefined;
     /** Default open state */
-    defaultOpen?: boolean;
+    defaultOpen?: boolean | undefined;
     /** Render custom list item */
-    renderItem?: (item: PanelItem, testId: string) => React.ReactNode;
+    renderItem?: ((item: PanelItem, testId: string) => React.ReactNode) | undefined;
     /** Render custom empty state */
-    renderEmpty?: (testId: string, emptyMessage: string) => React.ReactNode;
+    renderEmpty?: ((testId: string, emptyMessage: string) => React.ReactNode) | undefined;
     /** Render custom content tab */
-    renderContent?: (testId: string, content?: React.ReactNode) => React.ReactNode;
+    renderContent?: ((testId: string, content?: React.ReactNode) => React.ReactNode) | undefined;
     /** Render custom other tab */
-    renderOtherTab?: (testId: string, tabId: string, content?: React.ReactNode) => React.ReactNode;
+    renderOtherTab?: ((testId: string, tabId: string, content?: React.ReactNode) => React.ReactNode) | undefined;
     /** Custom panel root className */
-    panelClassName?: string;
+    panelClassName?: string | undefined;
 }
 
 const DEFAULT_TABS: PanelTab[] = [

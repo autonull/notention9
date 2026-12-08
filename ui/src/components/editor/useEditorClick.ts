@@ -6,8 +6,8 @@ interface InitialModalData {
     key: string;
     operator: string;
     value: string;
-    icon?: string;
-    propertyId?: string;
+    icon?: string | undefined;
+    propertyId?: string | undefined;
 }
 
 import {View} from '@notention/core';

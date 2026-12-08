@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Avatar } from './Avatar'
 
 const meta: Meta<typeof Avatar> = {
@@ -21,7 +21,7 @@ const meta: Meta<typeof Avatar> = {
     },
     shape: {
       control: 'select',
-      options: ['circle', 'square', 'rounded'],
+      options: ['circle', 'square'],
       description: 'Avatar shape',
     },
     src: { control: 'text', description: 'Image URL' },
@@ -37,7 +37,6 @@ const meta: Meta<typeof Avatar> = {
       options: ['bottom-right', 'bottom-left', 'top-right', 'top-left'],
       description: 'Position of status indicator',
     },
-    border: { control: 'boolean', description: 'Show border around avatar' },
   },
 }
 
@@ -111,7 +110,7 @@ export const Square: Story = {
 export const Rounded: Story = {
   args: {
     name: 'Rounded',
-    shape: 'rounded',
+    shape: 'circle',
     size: 'md',
   },
 }
@@ -162,7 +161,7 @@ export const StatusPositions: Story = {
 export const WithBorder: Story = {
   args: {
     name: 'Bordered',
-    border: true,
+    className: 'border-2 border-[var(--app-line)]',
     size: 'md',
   },
 }

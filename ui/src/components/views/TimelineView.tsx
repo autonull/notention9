@@ -97,6 +97,7 @@ export function TimelineView() {
 
             const start = getDate(['startDateTime', 'startDate', 'start', 'startTime', 'date', 'time', 'datetime', 'begin']);
             const end = getDate(['endDateTime', 'endDate', 'end', 'endTime', 'deadline', 'dueDate', 'finish']);
+            const location = props.find(p => ['location', 'geo', 'place'].includes(p.key))?.values[0];
 
             if (start) {
                 evts.push({
@@ -105,7 +106,7 @@ export function TimelineView() {
                     start: start,
                     end: end || new Date(start.getTime() + 60 * 60 * 1000), // Default 1h
                     allDay: false,
-                    location: props.find(p => ['location', 'geo', 'place'].includes(p.key))?.values[0]
+                    ...(location !== undefined ? {location} : {})
                 });
             } else if (end) {
                 evts.push({
@@ -114,7 +115,7 @@ export function TimelineView() {
                     start: new Date(end.getTime() - 60 * 60 * 1000), // 1h before deadline
                     end: end,
                     allDay: false,
-                    location: props.find(p => ['location', 'geo', 'place'].includes(p.key))?.values[0]
+                    ...(location !== undefined ? {location} : {})
                 });
             }
         });

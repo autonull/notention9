@@ -195,7 +195,7 @@ export class BayesianVerdictEngine extends BaseVerdictEngine {
             });
         }
         
-        const primaryMetric = enhancedMetrics.find(m => m.metric === config.primaryMetric) ?? enhancedMetrics[0];
+        const primaryMetric = enhancedMetrics.find(m => m.metric === config.primaryMetric) ?? enhancedMetrics[0]!;
         const otherMetrics = enhancedMetrics.filter(m => m.metric !== config.primaryMetric);
         
         const allFloorsPass = baseVerdict.floors.every(f => f.pass);

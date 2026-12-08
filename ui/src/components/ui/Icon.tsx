@@ -11,6 +11,10 @@ const TONE_TEXT: Record<Tone, string> = {
     danger: 'text-red-400',
 };
 
+type BaseIconProps = {
+    [K in keyof IconProps]?: IconProps[K] | undefined;
+} & { children: React.ReactNode; fill?: string | undefined; stroke?: string | undefined; viewBox?: string | undefined };
+
 export function BaseIcon({
     className,
     children,
@@ -19,7 +23,7 @@ export function BaseIcon({
     stroke = "currentColor",
     viewBox = "0 0 24 24",
     ...props
-}: IconProps & { children: React.ReactNode; fill?: string; stroke?: string }) { return (
+}: BaseIconProps) { return (
     <svg
         xmlns="http://www.w3.org/2000/svg"
         className={[tone ? TONE_TEXT[tone] : '', className].filter(Boolean).join(' ')}
@@ -33,10 +37,10 @@ export function BaseIcon({
     </svg>
 ); }
 
-export function OutlineIcon(props: IconProps & { children: React.ReactNode }) { return (
-    <BaseIcon fill="none" stroke="currentColor" {...props} />
+export function OutlineIcon({children, ...props}: IconProps & { children: React.ReactNode }) { return (
+    <BaseIcon fill="none" stroke="currentColor" {...props}>{children}</BaseIcon>
 ); }
 
-export function SolidIcon(props: IconProps & { children: React.ReactNode }) { return (
-    <BaseIcon fill="currentColor" stroke="none" {...props} />
+export function SolidIcon({children, ...props}: IconProps & { children: React.ReactNode }) { return (
+    <BaseIcon fill="currentColor" stroke="none" {...props}>{children}</BaseIcon>
 ); }

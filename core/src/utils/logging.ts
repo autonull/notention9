@@ -5,7 +5,7 @@ export interface LogEntry {
   level: LogLevel;
   message: string;
   context?: unknown;
-  error?: Error;
+  error?: Error | undefined;
 }
 
 const LOG_LEVELS: LogLevel[] = ['debug', 'info', 'warn', 'error'];

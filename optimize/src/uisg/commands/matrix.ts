@@ -11,6 +11,7 @@ import { listThemes } from '../themes.js';
 import { listProfiles as listContextProfiles } from '../contexts.js';
 import { buildMatrixCells, runMatrix, writeMatrixReport, type MatrixConfig, type MatrixJourney, estimateMatrixDuration, getAffectedMatrixCells } from '../matrix.js';
 import { createRunId, appendRunRecord, grepFor, dimensionEnv, buildOptimize, journeyTestFile, runOptimizeTestAsync } from '../commandHelpers.js';
+import { collectBundleMetrics, collectRuntimeMetrics } from '../metrics.js';
 import { getEvidenceDirSync } from '@notention/core/constants/paths';
 import { join } from 'node:path';
 import { cpus } from 'node:os';
@@ -192,7 +193,18 @@ export async function runMatrixCmd(
                 dimensions: { viewport: cell.viewport, theme: cell.theme, profile: cell.profile, variant: cell.variant },
             });
         }
-        return { status: status === 0 ? 'passed' : 'failed', runId, bundlePath: skipPlaywright ? '' : join(getEvidenceDirSync(), runId, 'bundle.json') };
+        const bundlePath = skipPlaywright ? '' : join(getEvidenceDirSync(), runId, 'bundle.json');
+        // Populate cell metrics from the run bundle (bundle-size / load-time /
+        // settings-task-time graph metrics read these via collectGraphMetrics).
+        let metrics: Record<string, number> | undefined;
+        if (bundlePath && existsSync(bundlePath)) {
+            const [bundle, runtime] = await Promise.all([
+                collectBundleMetrics(bundlePath),
+                collectRuntimeMetrics(bundlePath),
+            ]);
+            metrics = {...bundle, ...runtime};
+        }
+        return { status: status === 0 ? 'passed' : 'failed', runId, bundlePath, metrics };
     });
 
     const { jsonPath, htmlPath } = writeMatrixReport(result);

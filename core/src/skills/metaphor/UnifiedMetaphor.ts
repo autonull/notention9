@@ -23,16 +23,16 @@ import { UIMetaphor } from '../../types/metaphor.js';
  */
 export interface UnifiedMetaphor extends UIMetaphor {
     /** Optional React component for rendering this metaphor in UI */
-    uiView?: React.ComponentType<{ note: any; metaphor?: UnifiedMetaphor }>;
+    uiView?: React.ComponentType<{ note: any; metaphor?: UnifiedMetaphor }> | undefined;
     
     /** Optional React component for preview/editor */
-    uiPreview?: React.ComponentType<{ metaphor: UnifiedMetaphor; onChange: (props: Partial<UnifiedMetaphor>) => void }>;
+    uiPreview?: React.ComponentType<{ metaphor: UnifiedMetaphor; onChange: (props: Partial<UnifiedMetaphor>) => void }> | undefined;
     
     /** Default property values for UI form */
-    uiDefaults?: Record<string, any>;
+    uiDefaults?: Record<string, any> | undefined;
     
     /** Validation function for UI form */
-    uiValidate?: (props: Record<string, any>) => string[]; // Returns error messages
+    uiValidate?: ((props: Record<string, any>) => string[]) | undefined; // Returns error messages
 }
 
 /**

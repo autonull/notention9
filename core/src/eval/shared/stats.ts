@@ -57,7 +57,7 @@ function logGamma(z: number): number {
     z -= 1;
     let x = 0.99999999999980993;
     for (let i = 0; i < p.length; i++) {
-        x += p[i] / (z + i + 1);
+        x += p[i]! / (z + i + 1);
     }
     
     const t = z + p.length - 0.5;
@@ -109,7 +109,7 @@ export function pairedTTest(baseline: number[], candidate: number[]): number {
     }
     
     const n = baseline.length;
-    const diffs = baseline.map((b, i) => candidate[i] - b);
+    const diffs = baseline.map((b, i) => candidate[i]! - b);
     const meanDiff = mean(diffs);
     const stdDiff = std(diffs);
     
@@ -129,7 +129,7 @@ export function pairedTTest(baseline: number[], candidate: number[]): number {
  * Confidence interval for mean difference (paired)
  */
 export function pairedConfidenceInterval(baseline: number[], candidate: number[], confidence = 0.95): [number, number] {
-    const diffs = baseline.map((b, i) => candidate[i] - b);
+    const diffs = baseline.map((b, i) => (candidate[i] ?? Number.NaN) - b);
     const n = diffs.length;
     const meanDiff = mean(diffs);
     const stdDiff = std(diffs);

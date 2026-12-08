@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Card } from './Card'
 
 const meta: Meta<typeof Card> = {
@@ -16,17 +16,13 @@ const meta: Meta<typeof Card> = {
   argTypes: {
     variant: {
       control: 'select',
-      options: ['default', 'outlined', 'elevated', 'filled'],
+      options: ['default', 'outlined', 'elevated', 'gradient'],
       description: 'Card visual variant',
     },
     padding: {
       control: 'select',
       options: ['none', 'sm', 'md', 'lg'],
       description: 'Internal padding',
-    },
-    interactive: {
-      control: 'boolean',
-      description: 'Enable hover/focus states',
     },
     className: { control: 'text' },
   },
@@ -87,7 +83,7 @@ export const Elevated: Story = {
 
 export const Filled: Story = {
   args: {
-    variant: 'filled',
+    variant: 'gradient',
     children: (
       <div style={{ padding: '16px' }}>
         <h4 style={{ margin: '0 0 8px', color: '#fff' }}>Filled Card</h4>
@@ -99,7 +95,7 @@ export const Filled: Story = {
 
 export const Interactive: Story = {
   args: {
-    interactive: true,
+    hover: true,
     children: (
       <div style={{ padding: '16px' }}>
         <h4 style={{ margin: '0 0 8px' }}>Interactive Card</h4>

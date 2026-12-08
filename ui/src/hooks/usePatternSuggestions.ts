@@ -13,9 +13,12 @@ function parsePropertyAction(action: string): {key: string; operator: string; va
     const content = action.slice(PROPERTY_ACTION_PREFIX.length, -PROPERTY_ACTION_SUFFIX.length);
     const parts = content.split(':');
     if (parts.length < 3) return null;
+    const key = parts[0];
+    const operator = parts[1];
+    if (key === undefined || operator === undefined) return null;
     return {
-        key: parts[0],
-        operator: parts[1],
+        key,
+        operator,
         value: parts.slice(2).join(':')
     };
 }

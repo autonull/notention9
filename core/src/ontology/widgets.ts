@@ -22,8 +22,8 @@ export type WidgetType = typeof WidgetType[keyof typeof WidgetType];
  */
 type WidgetMetadata = {
     type: WidgetType;
-    icon?: string;
-    options?: string[];  // For dropdowns
+    icon?: string | undefined;
+    options?: string[] | undefined;  // For dropdowns
     operators: string[];
 };
 

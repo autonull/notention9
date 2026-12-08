@@ -38,7 +38,8 @@ export function RelayManagementSection({settings, setSettings}: RelayManagementS
                 const { nostrRelayHealth } = await import('@notention/core');
                 const health: Record<string, RelayHealthInfo> = {};
                 for (const url of currentRelays) {
-                    health[url] = nostrRelayHealth.relayHealthManager.getStatus(url);
+                    const {lastError, ...status} = nostrRelayHealth.relayHealthManager.getStatus(url);
+                    health[url] = {...status, ...(lastError !== undefined ? {lastError} : {})};
                 }
                 setRelayHealth(health);
             } catch (e) {
@@ -110,13 +111,15 @@ export function RelayManagementSection({settings, setSettings}: RelayManagementS
             nostrRelayHealth.relayHealthManager.recordConnect(url, latency, true);
             addToast(`${url} - Connected in ${latency}ms`, 'success');
             // Refresh health
-            const health = nostrRelayHealth.relayHealthManager.getStatus(url);
+            const {lastError, ...status} = nostrRelayHealth.relayHealthManager.getStatus(url);
+            const health = {...status, ...(lastError !== undefined ? {lastError} : {})};
             setRelayHealth(prev => ({ ...prev, [url]: health }));
         } catch (e) {
             const latency = Date.now() - start;
             nostrRelayHealth.relayHealthManager.recordConnect(url, latency, false, String(e));
             addToast(`${url} - Failed: ${String(e)}`, 'error');
-            const health = nostrRelayHealth.relayHealthManager.getStatus(url);
+            const {lastError, ...status} = nostrRelayHealth.relayHealthManager.getStatus(url);
+            const health = {...status, ...(lastError !== undefined ? {lastError} : {})};
             setRelayHealth(prev => ({ ...prev, [url]: health }));
         } finally {
             setTestingRelay(null);

@@ -8,6 +8,7 @@ import type { JourneySpec } from '../journey.js';
 import { getAllJourneys } from '../registry.js';
 import { uiTestIds } from './cliUtils.js';
 import { ROOT } from './paths.js';
+import { METRIC_COLLECTORS } from './registry.js';
 
 const METRICS_FILE = resolve(ROOT, 'doc/uisg/metrics.json');
 const QUALITY_CACHE_FILE = resolve(ROOT, 'doc/uisg/quality-cache.json');
@@ -122,8 +123,11 @@ export async function collectQualityMetrics(surfacePath: string): Promise<{ tone
     }
 
     try {
-        const { stdout } = await runCommand('pnpm', ['axe', surfacePath], ROOT);
-        accessibilityViolations = (stdout.match(/violation/g) ?? []).length;
+        // axe counts come from the axe-audit Playwright spec, which appends
+        // one JSON line per view to doc/uisg/axe-audit.jsonl (there is no
+        // `pnpm axe` script; the previous call silently produced 0).
+        const totals = readAxeAuditTotals(resolve(ROOT, 'doc/uisg'));
+        accessibilityViolations = totals.critical + totals.serious;
     } catch {
         // ignore
     }
@@ -168,6 +172,84 @@ export async function collectCellMetrics(
         accessibilityViolations: quality.accessibilityViolations,
         ...match,
     };
+}
+
+export interface GraphMetricValue {
+    value: number;
+    unit: string;
+    source: string;
+}
+
+const AXE_AUDIT_FILE = 'axe-audit.jsonl';
+
+export function readAxeAuditTotals(dir: string): { critical: number; serious: number; lines: number } {
+    // axe-audit.spec.ts appends one JSON line per view per run; sum only the
+    // last 24h so stale lines from earlier runs don't inflate the totals.
+    const totals = { critical: 0, serious: 0, lines: 0 };
+    const since = Date.now() - 24 * 60 * 60 * 1000;
+    try {
+        const raw = readFileSync(resolve(dir, AXE_AUDIT_FILE), 'utf8');
+        for (const line of raw.split('\n')) {
+            if (!line.trim()) continue;
+            const entry = JSON.parse(line) as { critical?: number; serious?: number; at?: string };
+            const at = entry.at ? new Date(entry.at).getTime() : 0;
+            if (!(at >= since)) continue;
+            totals.critical += entry.critical ?? 0;
+            totals.serious += entry.serious ?? 0;
+            totals.lines += 1;
+        }
+    } catch {
+        // No audit run yet — totals stay zero and lines stays 0.
+    }
+    return totals;
+}
+
+interface MatrixCellLike {
+    journey?: string;
+    durationMs?: number;
+    metrics?: Record<string, number>;
+}
+
+/**
+ * Values for graph metric.* nodes that have a collector (METRIC_COLLECTORS).
+ * Reads the newest matrix run artifact plus axe-audit.jsonl; metrics whose
+ * source data is absent are omitted (never fabricated as 0).
+ */
+export function collectGraphMetrics(dir: string = resolve(ROOT, 'doc/uisg')): Record<string, GraphMetricValue> {
+    const out: Record<string, GraphMetricValue> = {};
+    const put = (registryId: string, value: number) => {
+        const collector = METRIC_COLLECTORS[registryId];
+        if (collector) out[registryId] = { value, unit: collector.unit, source: collector.source };
+    };
+
+    try {
+        const files = readdirSync(dir)
+            .filter(f => f.startsWith('matrix-') && f.endsWith('.json') && f !== 'matrix-cache.json')
+            .map(f => ({ path: resolve(dir, f), mtime: statSync(resolve(dir, f)).mtimeMs }))
+            .sort((a, b) => b.mtime - a.mtime);
+        if (files[0]) {
+            const cells = (JSON.parse(readFileSync(files[0].path, 'utf8')) as { cells?: MatrixCellLike[] }).cells ?? [];
+            const bundleSizes = cells.map(c => c.metrics?.bundleSizeKb ?? 0).filter(v => v > 0);
+            if (bundleSizes.length) put('bundle-size', Math.max(...bundleSizes));
+            const durations = cells.map(c => c.durationMs ?? 0).filter(v => v > 0);
+            if (durations.length) put('load-time', Math.max(...durations));
+            const settingsMs = cells
+                .filter(c => (c.journey ?? '').includes('settings'))
+                .map(c => c.metrics?.taskTimeMs ?? 0)
+                .filter(v => v > 0);
+            if (settingsMs.length) put('settings-task-time', Math.max(...settingsMs) / 1000);
+        }
+    } catch {
+        // No matrix artifact yet.
+    }
+
+    const axe = readAxeAuditTotals(dir);
+    if (axe.lines > 0) {
+        put('a11y-critical-violations', axe.critical);
+        put('a11y-serious-violations', axe.serious);
+    }
+
+    return out;
 }
 
 export interface FrictionEntry {
@@ -235,6 +317,7 @@ export interface MetricsData {
     uxEvaluate: UxEvaluateEntry[];
     driftFindings: DriftFinding[];
     failingAssertions: FailingAssertion[];
+    graphMetrics: Record<string, GraphMetricValue>;
 }
 
 function readJsonSafe<T>(file: string, fallback: T): T {
@@ -386,6 +469,7 @@ export function collectMetrics(days: number = 7, file: string = METRICS_FILE): M
         uxEvaluate,
         driftFindings,
         failingAssertions,
+        graphMetrics: collectGraphMetrics(),
     };
 
     writeFileSync(file, JSON.stringify(metrics, null, 2) + '\n');
@@ -393,5 +477,7 @@ export function collectMetrics(days: number = 7, file: string = METRICS_FILE): M
 }
 
 export function loadMetrics(file: string = METRICS_FILE): MetricsData | null {
-    return readJsonSafe(file, null);
+    const data = readJsonSafe<MetricsData | null>(file, null);
+    if (data) data.graphMetrics ??= {};
+    return data;
 }

@@ -5,9 +5,9 @@ import {CheckCircleIcon, CodeBracketsIcon, ExclamationTriangleIcon, LoadingSpinn
 
 interface EditorStatusBarProps {
     editor: Editor | null;
-    saveStatus?: 'saved' | 'saving' | 'error';
-    viewMode?: 'rich' | 'code';
-    onToggleViewMode?: () => void;
+    saveStatus?: 'saved' | 'saving' | 'error' | undefined;
+    viewMode?: 'rich' | 'code' | undefined;
+    onToggleViewMode?: (() => void) | undefined;
 }
 
 export function EditorStatusBar({editor, saveStatus, viewMode = 'rich', onToggleViewMode}: EditorStatusBarProps) {

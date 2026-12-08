@@ -56,9 +56,9 @@ export function useFocusTrap(
 export interface TooltipProps {
     content: React.ReactNode;
     children: React.ReactElement;
-    position?: 'top' | 'bottom' | 'left' | 'right';
-    delay?: number;
-    className?: string;
+    position?: 'top' | 'bottom' | 'left' | 'right' | undefined;
+    delay?: number | undefined;
+    className?: string | undefined;
 }
 
 export function Tooltip({content, children, position = 'top', delay = 200, className = ''}: TooltipProps) {

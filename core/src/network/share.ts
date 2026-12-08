@@ -11,8 +11,8 @@ export interface ShareRequest {
     purpose: string;
     fields: string[];
     transport: string;
-    recipient?: string;
-    expiresAt?: string;
+    recipient?: string | undefined;
+    expiresAt?: string | undefined;
 }
 
 export interface DisclosureField {
@@ -54,10 +54,10 @@ export interface DeliveryReceipt {
 export interface CreateShareOptions {
     audience: ShareAudience;
     transport: string;
-    purpose?: string;
-    fields?: string[];
-    recipient?: string;
-    expiresAt?: string;
+    purpose?: string | undefined;
+    fields?: string[] | undefined;
+    recipient?: string | undefined;
+    expiresAt?: string | undefined;
 }
 
 export function createShareRequest(note: Note, options: CreateShareOptions): ShareRequest {

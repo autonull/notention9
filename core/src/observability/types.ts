@@ -127,9 +127,9 @@ export interface ObservableSpan {
 /** Tracer interface (subset of OpenTelemetry Tracer) */
 export interface ObservableTracer {
     /** Start a new span */
-    startSpan(name: string, options?: { attributes?: Record<string, string | number | boolean> }): ObservableSpan;
+    startSpan(name: string, options?: { attributes?: Record<string, string | number | boolean> | undefined }): ObservableSpan;
     /** Start active span */
-    startActiveSpan<T>(name: string, fn: (span: ObservableSpan) => T, options?: { attributes?: Record<string, string | number | boolean> }): T;
+    startActiveSpan<T>(name: string, fn: (span: ObservableSpan) => T, options?: { attributes?: Record<string, string | number | boolean> | undefined }): T;
 }
 
 /** Meter interface (subset of OpenTelemetry Meter) */

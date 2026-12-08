@@ -1,13 +1,13 @@
 import { Logger } from '../utils/logging.js';
 
 export interface RobustWebSocketOptions {
-  url?: string;
-  maxReconnectAttempts?: number;
-  reconnectInterval?: number;
-  onOpen?: (event: Event) => void;
-  onClose?: (event: CloseEvent) => void;
-  onError?: (event: Event) => void;
-  onMessage?: (event: MessageEvent) => void;
+  url?: string | undefined;
+  maxReconnectAttempts?: number | undefined;
+  reconnectInterval?: number | undefined;
+  onOpen?: ((event: Event) => void) | undefined;
+  onClose?: ((event: CloseEvent) => void) | undefined;
+  onError?: ((event: Event) => void) | undefined;
+  onMessage?: ((event: MessageEvent) => void) | undefined;
 }
 
 type EventHandler = (event: any) => void;
@@ -20,10 +20,10 @@ export class RobustWebSocket {
   private reconnectAttempts = 0;
   protected readonly logger = Logger.getInstance();
   private readonly handlers: {
-    onOpen?: (event: Event) => void;
-    onClose?: (event: CloseEvent) => void;
-    onError?: (event: Event) => void;
-    onMessage?: (event: MessageEvent) => void;
+    onOpen?: ((event: Event) => void) | undefined;
+    onClose?: ((event: CloseEvent) => void) | undefined;
+    onError?: ((event: Event) => void) | undefined;
+    onMessage?: ((event: MessageEvent) => void) | undefined;
   };
   private shouldReconnect = true;
   private eventListeners: Map<string, Set<EventHandler>> = new Map();

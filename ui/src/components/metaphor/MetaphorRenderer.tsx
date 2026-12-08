@@ -35,7 +35,7 @@ export function MetaphorRenderer({note, metaphor}: MetaphorRendererProps) {
     );
 }
 
-const MetaphorProperty: React.FC<{ label: string; match?: Property }> = ({label, match}) => (
+const MetaphorProperty: React.FC<{ label: string; match?: Property | undefined }> = ({label, match}) => (
     <div className="flex flex-col bg-[var(--app-hover)] p-2 rounded">
  <span className="text-xs text-[var(--app-muted)] font-medium">{label}</span>
         <span className={`text-sm ${match ? 'text-[var(--app-text)]' : 'text-[var(--app-muted)] italic'}`}>

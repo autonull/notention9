@@ -39,7 +39,7 @@ export class UiComponentRegistry {
             }
         }
 
-        this.uiComponents.set(key, { name, component, seamId, priority, pluginId });
+        this.uiComponents.set(key, { name, component, ...(seamId !== undefined ? { seamId } : {}), priority, pluginId });
         this.logger.info(`UI component registered: ${key}`);
     }
 

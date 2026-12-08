@@ -3,7 +3,7 @@ import type {OntologyAttribute} from '@notention/core';
 
 interface AttributeListProps {
     attributes: Record<string, OntologyAttribute>;
-    usageStats?: Map<string, number>;
+    usageStats?: Map<string, number> | undefined;
 }
 
 export function AttributeList({attributes, usageStats}: AttributeListProps) {

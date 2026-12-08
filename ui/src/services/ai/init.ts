@@ -28,20 +28,20 @@ const LOCAL_MODEL_CAPABILITIES: ModelCapabilities = {
 };
 
 export interface AIInitOptions {
-    remoteApiKey?: string;
-    webllmModelId?: string;
-    enableRemote?: boolean;
-    enableWebLLM?: boolean;
-    enableHeuristic?: boolean;
-    piiRedactionEnabled?: boolean;
-    piiOverrideEnabled?: boolean;
+    remoteApiKey?: string | undefined;
+    webllmModelId?: string | undefined;
+    enableRemote?: boolean | undefined;
+    enableWebLLM?: boolean | undefined;
+    enableHeuristic?: boolean | undefined;
+    piiRedactionEnabled?: boolean | undefined;
+    piiOverrideEnabled?: boolean | undefined;
 }
 
 /** Signature of the provider set a configuration asks for. */
 function configSignature(options: AIInitOptions): string {
     return JSON.stringify([
         options.remoteApiKey ?? '',
-        options.webllmModelId ?? AVAILABLE_MODELS[0].id,
+        options.webllmModelId ?? AVAILABLE_MODELS[0]?.id ?? '',
         options.enableRemote ?? true,
         options.enableWebLLM ?? true,
         options.enableHeuristic ?? true,
@@ -74,7 +74,7 @@ export function initializeAI(options: AIInitOptions = {}): Promise<void> {
 async function applyProviders(options: AIInitOptions): Promise<void> {
     const {
         remoteApiKey,
-        webllmModelId = AVAILABLE_MODELS[0].id,
+        webllmModelId = AVAILABLE_MODELS[0]?.id ?? '',
         enableRemote = true,
         enableWebLLM = true,
         enableHeuristic = true,

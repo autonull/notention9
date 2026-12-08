@@ -20,8 +20,8 @@ export interface PredictionTrackingRecord {
   prediction: Prediction;
   actualOutcome?: string; // What the user actually did
   wasAccurate: boolean;
-  feedback?: string; // User feedback on the prediction
-  satisfactionRating?: number; // 1-5 scale
+  feedback?: string | undefined; // User feedback on the prediction
+  satisfactionRating?: number | undefined; // 1-5 scale
   timestamp: number;
   reviewed: boolean; // Whether this has been analyzed
 }
@@ -74,7 +74,7 @@ export class PredictionAccuracyTracker extends BaseService {
       const recordIndex = this.trackingRecords.findIndex(r => r.id === recordId);
 
       if (recordIndex !== -1) {
-        const record = this.trackingRecords[recordIndex];
+        const record = this.trackingRecords[recordIndex]!;
         record.actualOutcome = actualOutcome;
         record.wasAccurate = wasAccurate;
         record.feedback = feedback;

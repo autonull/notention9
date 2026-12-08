@@ -81,7 +81,7 @@ export const DEFAULT_CALIBRATION_CONFIG: CalibrationConfig = {
 
 export class CalibrationTracker {
     private config: CalibrationConfig;
-    private eventStore?: EventStore;
+    private eventStore?: EventStore | undefined;
     private records: CalibrationRecord[] = [];
     private initialized = false;
     

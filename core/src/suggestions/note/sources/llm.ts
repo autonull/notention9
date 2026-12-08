@@ -68,6 +68,7 @@ export class LlmSource implements SourcePlugin {
     if (!typeProp) return [];
 
     const nodeType = typeProp.values[0];
+    if (nodeType === undefined) return [];
     const ontologyService = this.extractor.getOntologyService();
     const node = ontologyService.getNode(nodeType);
     if (!node?.requiredAttributes) return [];

@@ -15,9 +15,9 @@ export const levenshteinDistance = (a: string, b: string): number => {
         previousDiagonal = i - 1;
         currentRowValue = i;
         for (let j = 1; j <= a.length; j++) {
-            const temp = previousRow[j];
+            const temp = previousRow[j]!;
             if (b[i - 1] === a[j - 1]) currentRowValue = previousDiagonal;
-            else currentRowValue = Math.min(previousDiagonal + 1, previousRow[j] + 1, currentRowValue + 1);
+            else currentRowValue = Math.min(previousDiagonal + 1, previousRow[j]! + 1, currentRowValue + 1);
             previousRow[j] = currentRowValue;
             previousDiagonal = temp;
         }
@@ -96,7 +96,7 @@ export function hasMatch(haystack: string, needle: string, caseSensitive = false
 export function fuzzyMatchScore(
     a: string,
     b: string,
-    options?: { maxAllowedDist?: (maxLen: number) => number }
+    options?: { maxAllowedDist?: ((maxLen: number) => number) | undefined }
 ): { score: number; distance: number; maxLen: number } {
     const dist = levenshteinDistance(a, b);
     const maxLen = Math.max(a.length, b.length);

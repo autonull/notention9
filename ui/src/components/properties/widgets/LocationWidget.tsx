@@ -12,7 +12,7 @@ export function LocationWidget({
     helperText,
     validate,
     disabled,
-}: WidgetProps & {error?: string; required?: boolean; label?: string; helperText?: string; validate?: (value: string) => string | undefined; disabled?: boolean}) {
+}: WidgetProps & {error?: string | undefined; required?: boolean | undefined; label?: string | undefined; helperText?: string | undefined; validate?: ((value: string) => string | undefined) | undefined; disabled?: boolean | undefined}) {
     const [suggestions, setSuggestions] = useState<string[]>([]);
     const {displayValue, handleChange, handleFocus, handleBlur} = useBasePropertyWidget({
         value,

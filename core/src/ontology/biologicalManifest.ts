@@ -49,7 +49,7 @@ export interface BiologicalTolerance {
     /** Whether tolerance is currently breached */
     breached: boolean;
     /** Consequence of breach */
-    consequence?: string;
+    consequence?: string | undefined;
     /** Notes */
     notes?: string;
     /** Ontology attribute key for matching */

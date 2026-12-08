@@ -102,9 +102,10 @@ export class NoteFilter {
         // 1. Basic filter (trash) and augmentation
         const activeNotes = notes.filter(n => showTrash ? !!n.deletedAt : !n.deletedAt);
 
-        const notesWithMetadata = activeNotes.map(note => {
-            if (cache[note.id]?.updatedAt === note.updatedAt) {
-                return { ...note, ...cache[note.id] };
+        const notesWithMetadata = activeNotes.map((note): Note & NoteMetadata => {
+            const cached = cache[note.id];
+            if (cached && cached.updatedAt === note.updatedAt) {
+                return { ...note, ...cached };
             }
             const metadata = augmentNote(note);
             cache[note.id] = metadata;

@@ -13,7 +13,7 @@ import {DropdownMenu, type DropdownMenuItem} from '../ui/Primitives';
 import type {FormatAction} from './formatCommands';
 
 /** One quiet block-format menu in the bar; the bubble and slash stay primary. */
-export function FormatMenu({onFormat}: {onFormat?: (action: FormatAction) => void}) {
+export function FormatMenu({onFormat}: {onFormat?: ((action: FormatAction) => void) | undefined}) {
     if (!onFormat) return null;
 
     const items: DropdownMenuItem[] = [

@@ -6,7 +6,7 @@ import {useMatching} from '../components/contexts/MatchingContext';
 interface UseNetworkFiltersProps {
     events: NostrEvent[];
     filter: string;
-    matchAgainst?: Note | null;
+    matchAgainst?: Note | null | undefined;
 }
 
 export function useNetworkFilters({events, filter, matchAgainst}: UseNetworkFiltersProps) {

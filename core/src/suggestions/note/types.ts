@@ -46,8 +46,8 @@ export interface NoteSuggestion {
   skillId?: string;
   createdAt: number;
   updatedAt: number;
-  appliedAt?: number;
-  dismissedAt?: number;
+  appliedAt?: number | undefined;
+  dismissedAt?: number | undefined;
   generationId: string;
 }
 
@@ -55,7 +55,7 @@ export interface PropertyChange {
   type: 'add' | 'modify' | 'remove';
   property?: Property;
   previousProperty?: Property;
-  placeholder?: string;
+  placeholder?: string | undefined;
 }
 
 export interface SuggestionRule {

@@ -9,12 +9,12 @@ interface UseTiptapConfigProps {
     content: string;
     onUpdate: (content: string) => void;
     ontology: OntologyNode[];
-    templates?: Template[];
-    minimal?: boolean;
-    notes?: Note[];
-    onOpenPropertyModal?: (key: string) => void;
-    onMagic?: () => void;
-    suggestions?: SuggestedAttribute[];
+    templates?: Template[] | undefined;
+    minimal?: boolean | undefined;
+    notes?: Note[] | undefined;
+    onOpenPropertyModal?: ((key: string) => void) | undefined;
+    onMagic?: (() => void) | undefined;
+    suggestions?: SuggestedAttribute[] | undefined;
 }
 
 /**

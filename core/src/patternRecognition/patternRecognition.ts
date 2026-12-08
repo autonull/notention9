@@ -98,7 +98,7 @@ export class PatternRecognitionService extends BaseService {
 			logInfo(`Generated ${predictions.length} predictions for user ${userId}`, {
 				userId,
 				noteId: currentNote.id,
-				highestConfidence: predictions.length > 0 ? predictions[0].confidence : 0,
+				highestConfidence: predictions.length > 0 ? predictions[0]!.confidence : 0,
 				serviceId: this.id
 			});
 			return predictions;

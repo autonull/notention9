@@ -94,7 +94,7 @@ function useVirtualization<T>(
     for (let i = startIndex; i <= endIndex; i++) {
         virtualItems.push({
             index: i,
-            item: items[i],
+            item: items[i]!,
             top: i * itemHeight,
             height: itemHeight,
         });
@@ -175,19 +175,19 @@ export function BaseList<T>({
         switch (e.key) {
             case 'ArrowDown':
                 e.preventDefault();
-                newFocusedId = getKey(items[Math.min(currentIndex + 1, items.length - 1)]);
+                newFocusedId = getKey(items[Math.min(currentIndex + 1, items.length - 1)]!);
                 break;
             case 'ArrowUp':
                 e.preventDefault();
-                newFocusedId = getKey(items[Math.max(currentIndex - 1, 0)]);
+                newFocusedId = getKey(items[Math.max(currentIndex - 1, 0)]!);
                 break;
             case 'Home':
                 e.preventDefault();
-                newFocusedId = getKey(items[0]);
+                newFocusedId = getKey(items[0]!);
                 break;
             case 'End':
                 e.preventDefault();
-                newFocusedId = getKey(items[items.length - 1]);
+                newFocusedId = getKey(items[items.length - 1]!);
                 break;
             case 'Enter':
             case ' ':

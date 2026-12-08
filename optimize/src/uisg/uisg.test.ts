@@ -1,6 +1,7 @@
-import { readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, rmSync, writeFileSync, existsSync, mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { resolve, dirname } from 'node:path';
+import { resolve, dirname, join } from 'node:path';
 import { JourneySpecSchema } from '../journey.js';
 import '../journeys.js';
 import { getAllJourneys, getJourney } from '../registry.js';
@@ -11,7 +12,7 @@ import { indexGraph, queryGraph, flowSteps } from './query.js';
 import { flowToJourney } from './toJourney.js';
 import { validateGraph } from './validate.js';
 import { UISG_SCHEMA_VERSION, type UisgGraph } from './types.js';
-import { collectMetrics, loadMetrics } from './metrics.js';
+import { collectMetrics, collectGraphMetrics, loadMetrics } from './metrics.js';
 import { rankItems, loadPriority } from './rank.js';
 import { selectFeature, loadSelection } from './select.js';
 import { loadGraph } from './cliUtils.js';
@@ -20,7 +21,7 @@ import { appendRunRecord, loadRuns, appendDecision, loadDecisions, appendFinding
 import { adoptFlow } from './adopt.js';
 import { loadRegressionCatalogue, runSeededRegressions } from './regressions.js';
 import { buildManifest, loadManifest } from './manifest.js';
-import { buildComponentRegistry, validateAgainstRegistry } from './registry.js';
+import { buildComponentRegistry, validateAgainstRegistry, METRIC_COLLECTORS } from './registry.js';
 import { syncGraphWithCode, journeyStepsToGraph, validateGraphTruth, checkReadmeCounts } from './sync.js';
 import { isConsequentialEffect } from '@notention/core';
 
@@ -288,6 +289,45 @@ describe('collectMetrics', () => {
         expect(Array.isArray(metrics.uxEvaluate)).toBe(true);
         expect(Array.isArray(metrics.driftFindings)).toBe(true);
         expect(Array.isArray(metrics.failingAssertions)).toBe(true);
+        expect(metrics.graphMetrics).toBeTypeOf('object');
+    });
+
+    it('collects graph metrics from matrix cells and axe-audit lines', () => {
+        const dir = mkdtempSync(join(tmpdir(), 'uisg-graph-metrics-'));
+        try {
+            writeFileSync(resolve(dir, 'matrix-run1.json'), JSON.stringify({
+                cells: [
+                    { journey: 'settings-task', durationMs: 1200, metrics: { bundleSizeKb: 420, taskTimeMs: 8000 } },
+                    { journey: 'next-steps', durationMs: 3400, metrics: { bundleSizeKb: 500, taskTimeMs: 3000 } },
+                    { journey: 'empty', durationMs: 0, metrics: {} },
+                ],
+            }));
+            const now = new Date().toISOString();
+            const stale = new Date(Date.now() - 48 * 3600_000).toISOString();
+            writeFileSync(resolve(dir, 'axe-audit.jsonl'), [
+                JSON.stringify({ at: now, theme: 'dark', view: 'Notes', critical: 1, serious: 2 }),
+                JSON.stringify({ at: stale, theme: 'dark', view: 'Settings', critical: 5, serious: 5 }),
+            ].join('\n') + '\n');
+
+            const graphMetrics = collectGraphMetrics(dir);
+            expect(graphMetrics['bundle-size'].value).toBe(500);
+            expect(graphMetrics['bundle-size'].unit).toBe(METRIC_COLLECTORS['bundle-size'].unit);
+            expect(graphMetrics['load-time'].value).toBe(3400);
+            expect(graphMetrics['settings-task-time'].value).toBe(8);
+            expect(graphMetrics['a11y-critical-violations'].value).toBe(1);
+            expect(graphMetrics['a11y-serious-violations'].value).toBe(2);
+        } finally {
+            rmSync(dir, { recursive: true, force: true });
+        }
+    });
+
+    it('omits graph metrics when no source data exists', () => {
+        const dir = mkdtempSync(join(tmpdir(), 'uisg-graph-metrics-empty-'));
+        try {
+            expect(collectGraphMetrics(dir)).toEqual({});
+        } finally {
+            rmSync(dir, { recursive: true, force: true });
+        }
     });
 
     it('loads metrics from file', () => {
@@ -736,6 +776,18 @@ describe('registry validation', () => {
         expect(validateAgainstRegistry(graph, registry).errors).toEqual([
             'Duplicate surface id surface.duplicate',
             'Duplicate component MatchItem on surface.duplicate and surface.duplicate',
+        ]);
+    });
+
+    it('requires a registered collector for implemented metrics only', () => {
+        const graph = clone();
+        graph.nodes.push(
+            { id: 'metric.wired', type: 'metric', name: 'Wired', status: 'implemented', registryId: 'bundle-size' },
+            { id: 'metric.unwired', type: 'metric', name: 'Unwired', status: 'implemented', registryId: 'no-collector' },
+            { id: 'metric.planned', type: 'metric', name: 'Planned', status: 'planned', registryId: 'no-collector' },
+        );
+        expect(validateAgainstRegistry(graph, registry).errors).toEqual([
+            'Metric metric.unwired is implemented but has no collector for no-collector',
         ]);
     });
 

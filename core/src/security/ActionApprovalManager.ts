@@ -49,8 +49,8 @@ export interface ActionApprovalDecision {
     requestId: string;
     decision: 'approve' | 'deny';
     decidedAt: string;
-    reason?: string;
-    scope?: string; // Optional: narrowed scope (e.g., specific domain instead of '*')
+    reason?: string | undefined;
+    scope?: string | undefined; // Optional: narrowed scope (e.g., specific domain instead of '*')
     undoUntil?: string; // ISO timestamp for undo window
 }
 
@@ -74,7 +74,7 @@ export class ActionApprovalManager {
     private capabilityManager = new CapabilityManager();
     private pendingRequests = new Map<string, ActionApprovalRequest>();
     private auditLog: ActionAuditEntry[] = [];
-    private eventStore?: EventStore;
+    private eventStore?: EventStore | undefined;
     private defaultExpiryMs = 5 * 60 * 1000; // 5 minutes
     private defaultUndoWindowMs = 30 * 1000; // 30 seconds
 

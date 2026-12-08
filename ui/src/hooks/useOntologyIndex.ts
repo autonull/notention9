@@ -6,7 +6,7 @@ export function useOntologyIndex(ontology: OntologyNode[]) {
     return useMemo(() => {
         const safeOntology = Array.isArray(ontology) ? ontology : [];
 
-        const tags = new Set<{ id: string; label: string; description?: string }>();
+        const tags = new Set<{ id: string; label: string; description?: string | undefined }>();
         const templates =
             safeOntology.find((n) => n.id === 'templates')?.children || [];
 

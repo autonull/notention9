@@ -15,15 +15,15 @@ export const parseSuffixUnits = (clean: string): Quantity | null => {
   if (!match) return null;
 
   const [, valStr, rawUnit] = match;
-  const val = parseFloat(valStr.replace(/,/g, ''));
+  const val = parseFloat(valStr!.replace(/,/g, ''));
   if (isNaN(val)) return null;
 
-  if (rawUnit.includes('/')) {
-    const [u1, u2] = rawUnit.split('/');
-    return createCompoundQuantityResult(val, normalizeUnit(u1), normalizeUnit(u2));
+  if (rawUnit!.includes('/')) {
+    const [u1, u2] = rawUnit!.split('/');
+    return createCompoundQuantityResult(val, normalizeUnit(u1!), normalizeUnit(u2!));
   }
 
-  const unit = normalizeUnit(rawUnit);
+  const unit = normalizeUnit(rawUnit!);
   return {
     value: val,
     unit,

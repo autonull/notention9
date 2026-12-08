@@ -23,14 +23,14 @@ interface TiptapEditorProps {
     note: Note;
     onSave: (updatedContent: string) => void;
     ontology: OntologyNode[];
-    templates?: Template[];
-    minimal?: boolean;
-    onMagic?: () => void;
-    notes?: Note[];
-    onPickLocation?: () => Promise<string>;
-    saveStatus?: 'saved' | 'saving' | 'error';
-    children?: React.ReactNode;
-    topContent?: React.ReactNode;
+    templates?: Template[] | undefined;
+    minimal?: boolean | undefined;
+    onMagic?: (() => void) | undefined;
+    notes?: Note[] | undefined;
+    onPickLocation?: (() => Promise<string>) | undefined;
+    saveStatus?: 'saved' | 'saving' | 'error' | undefined;
+    children?: React.ReactNode | undefined;
+    topContent?: React.ReactNode | undefined;
 }
 
 export interface TiptapEditorRef {

@@ -20,7 +20,7 @@ export const divideQuantities = (a: Quantity, b: Quantity): Quantity => {
       semanticType,
     };
   } else if (a.unit) {
-    return { value, unit: a.unit, unitType: a.unitType, semanticType: a.semanticType || 'other' };
+    return { value, unit: a.unit, ...(a.unitType ? { unitType: a.unitType } : {}), semanticType: a.semanticType || 'other' };
   } else if (b.unit) {
     return { value, unit: `1/${b.unit}`, unitType: 'compound', semanticType: 'other' };
   }

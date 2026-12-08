@@ -72,14 +72,14 @@ export function computeDistanceScore(request: Note, offer: Note, maxKm: number =
     // Parse "lat,lon" or "lat, lon" format
     const parseCoord = (val: string): { lat: number; lon: number } | null => {
         const parts = val.split(',').map(s => parseFloat(s.trim()));
-        if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) {
-            return { lat: parts[0], lon: parts[1] };
+        if (parts.length === 2 && !isNaN(parts[0]!) && !isNaN(parts[1]!)) {
+            return { lat: parts[0]!, lon: parts[1]! };
         }
         return null;
     };
     
-    const reqCoord = parseCoord(reqLoc.values[0]);
-    const offCoord = parseCoord(offLoc.values[0]);
+    const reqCoord = parseCoord(reqLoc.values[0] ?? '');
+    const offCoord = parseCoord(offLoc.values[0] ?? '');
     
     if (!reqCoord || !offCoord) return null;
     
@@ -252,14 +252,14 @@ export function deduplicateMatches(
     for (let i = 0; i < ranked.length; i++) {
         if (used.has(i)) continue;
         
-        const cluster: ScoredMatch[] = [ranked[i]];
+        const cluster: ScoredMatch[] = [ranked[i]!];
         used.add(i);
         
         for (let j = i + 1; j < ranked.length; j++) {
             if (used.has(j)) continue;
             
-            if (areNearDuplicates(ranked[i].note, ranked[j].note, similarityThreshold)) {
-                cluster.push(ranked[j]);
+            if (areNearDuplicates(ranked[i]!.note, ranked[j]!.note, similarityThreshold)) {
+                cluster.push(ranked[j]!);
                 used.add(j);
             }
         }
@@ -268,7 +268,7 @@ export function deduplicateMatches(
     }
     
     // Keep only the best (first) from each cluster
-    return clusters.map(cluster => cluster[0]);
+    return clusters.map(cluster => cluster[0]!);
 }
 
 /**

@@ -211,7 +211,7 @@ export class SkillExecutor {
             const response = await fetch(action.url, {
                 method: action.method || 'GET',
                 headers: action.headers,
-                body: action.body ? JSON.stringify(action.body) : undefined
+                ...(action.body ? { body: JSON.stringify(action.body) } : {})
             });
             return response.json();
         }

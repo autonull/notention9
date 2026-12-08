@@ -30,10 +30,11 @@ export function set(obj: Record<string, unknown>, path: string, value: unknown):
     const keys = path.split('.');
     let current: any = obj;
     for (let i = 0; i < keys.length - 1; i++) {
-        current[keys[i]] ??= {};
-        current = current[keys[i]];
+        const key = keys[i]!;
+        current[key] ??= {};
+        current = current[key];
     }
-    current[keys[keys.length - 1]] = value;
+    current[keys[keys.length - 1]!] = value;
 }
 
 /** Check if two string arrays are equal (order-independent) */

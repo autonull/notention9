@@ -59,7 +59,7 @@ const isRangeRequest = (request: Property): boolean =>
     request.operator === 'between' ||
     request.operator === 'range' ||
     request.values.length >= 2 ||
-    (request.values[0]?.includes('-') && /^\d+(\.\d+)?\s*-\s*\d+(\.\d+)?$/.test(request.values[0]));
+    Boolean(request.values[0]?.includes('-') && /^\d+(\.\d+)?\s*-\s*\d+(\.\d+)?$/.test(request.values[0]));
 
 /**
  * Number matcher - handles numeric comparisons and ranges
@@ -76,8 +76,8 @@ export const evaluateNumber = (request: Property, offer: Property): PropertyMatc
     }
 
     // Try to parse as quantities first (for dimensional comparison)
-    const requestQuantity = request.quantity ?? parseQuantity(request.values[0]);
-    const offerQuantity = offer.quantity ?? parseQuantity(offer.values[0]);
+    const requestQuantity = request.quantity ?? parseQuantity(request.values[0] ?? '');
+    const offerQuantity = offer.quantity ?? parseQuantity(offer.values[0] ?? '');
 
     // If both have quantities with units, use dimensional comparison
     if (requestQuantity && offerQuantity && requestQuantity.unit && offerQuantity.unit) {
@@ -117,14 +117,14 @@ export const evaluateNumber = (request: Property, offer: Property): PropertyMatc
     }
 
     // Fall back to magnitude-only comparison (existing behavior)
-    const offerValue = parseNumber(offer.values[0]);
+    const offerValue = parseNumber(offer.values[0] ?? '');
     if (offerValue === null) return createMatch(request, offer, 0, 'Invalid number');
 
     if (isRangeRequest(request)) {
         return evaluateNumberRange(request, offer, offerValue);
     }
 
-    const requestValue = parseNumber(request.values[0]);
+    const requestValue = parseNumber(request.values[0] ?? '');
     if (requestValue === null) return createMatch(request, offer, 0, 'Invalid comparison value');
 
     return evaluateNumberMagnitude(request, offer, offerValue, requestValue);
@@ -145,12 +145,12 @@ export const evaluateNumberRange = (request: Property, offer: Property, offerVal
     let max: number | null = null;
 
     if (request.values.length >= 2) {
-        min = parseNumber(request.values[0]);
-        max = parseNumber(request.values[1]);
+        min = parseNumber(request.values[0]!);
+        max = parseNumber(request.values[1]!);
     } else if (request.values[0]?.includes('-')) {
         const parts = request.values[0].split('-');
-        min = parseNumber(parts[0]);
-        max = parseNumber(parts[1]);
+        min = parseNumber(parts[0]!);
+        max = parseNumber(parts[1]!);
     } else {
         return createMatch(request, offer, 0, 'Invalid range format');
     }
@@ -225,8 +225,8 @@ export const evaluateGeo = (request: Property, offer: Property): PropertyMatch =
         return createMatch(request, offer, 0, 'Geo operator not supported');
     }
 
-    const offerCoords = parseGeo(offer.values[0]);
-    const centerCoords = parseGeo(request.values[0]);
+    const offerCoords = parseGeo(offer.values[0] ?? '');
+    const centerCoords = parseGeo(request.values[0] ?? '');
 
     if (!offerCoords || !centerCoords) return createMatch(request, offer, 0, 'Invalid coordinates');
 
@@ -244,8 +244,8 @@ export const evaluateGeo = (request: Property, offer: Property): PropertyMatch =
  * Date matcher - handles before/after date comparisons
  */
 export const evaluateDate = (request: Property, offer: Property): PropertyMatch => {
-    const reqTime = new Date(request.values[0]).getTime();
-    const offTime = new Date(offer.values[0]).getTime();
+    const reqTime = new Date(request.values[0] ?? '').getTime();
+    const offTime = new Date(offer.values[0] ?? '').getTime();
 
     if (isNaN(reqTime) || isNaN(offTime)) return createMatch(request, offer, 0, 'Invalid date');
 
@@ -277,7 +277,7 @@ export const evaluateEnum = (request: Property, offer: Property): PropertyMatch 
     const reqVal = request.values[0];
 
     const canonical = getCanonicalSync();
-    const normalizedOffer = normalizeTerm(offerVal, canonical);
+    const normalizedOffer = normalizeTerm(offerVal ?? '', canonical);
     const normalizedReq = normalizeTerm(reqVal, canonical);
 
     if (normalizedOffer === normalizedReq) {

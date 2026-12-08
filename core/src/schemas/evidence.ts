@@ -24,8 +24,8 @@ export interface JudgeProvenance {
     judgeId: string;           // 'human:alice', 'model:gpt-4o', 'mcnemar:v1', 'bayesian:v2'
     judgeType: 'human' | 'model' | 'statistical';
     timestamp: string;         // ISO timestamp
-    confidence?: number;       // 0-1 confidence score
-    metadata?: Record<string, unknown>;
+    confidence?: number | undefined;       // 0-1 confidence score
+    metadata?: Record<string, unknown> | undefined;
 }
 
 export const judgeProvenanceSchema = z.object({

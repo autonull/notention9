@@ -30,7 +30,7 @@ export function MapPickerModal({
     const initialLatLng = useMemo(() => {
         if (initialValue) {
             const [lat, lng] = initialValue.split(',').map(parseFloat);
-            if (!isNaN(lat) && !isNaN(lng)) {
+            if (lat !== undefined && lng !== undefined && !isNaN(lat) && !isNaN(lng)) {
                 return new L.LatLng(lat, lng);
             }
         }

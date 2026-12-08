@@ -8,7 +8,7 @@ import {builtInSelectors} from '../properties/NicheSelectors';
 import type {Note} from '@notention/core';
 
 interface HybridEditorProps extends React.ComponentProps<typeof TiptapEditor> {
-    onNoteUpdate?: (note: Partial<Note>) => void;
+    onNoteUpdate?: ((note: Partial<Note>) => void) | undefined;
 }
 
 export const HybridEditor = forwardRef<TiptapEditorRef, HybridEditorProps>((props, ref) => {

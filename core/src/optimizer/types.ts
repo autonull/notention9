@@ -20,7 +20,7 @@ export interface OptimizerConfig {
     useSuccessiveHalving: boolean;
     initialSliceFraction: number;
     minPromote: number;
-    maxIntentCases?: number;
+    maxIntentCases?: number | undefined;
     useFrictionCandidates?: boolean;
 }
 

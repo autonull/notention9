@@ -55,7 +55,7 @@ export class CapabilityManager {
             if (prop.key === 'permission' && prop.operator === 'grant') {
                 if (prop.values.length >= 2) {
                     const type = prop.values[0] as CapabilityType;
-                    const scope = prop.values[1];
+                    const scope = prop.values[1]!;
 
                     if (this.isValidCapability(type)) {
                         permissions.push({
@@ -79,7 +79,7 @@ export class CapabilityManager {
                  // If we find key='allow', we check values.
                  if (prop.values.length > 0) {
                      // Try to parse "browser:navigate:indeed.com"
-                     const parts = prop.values[0].split(':');
+                     const parts = prop.values[0]!.split(':');
                      if (parts.length >= 2) {
                          const type = `${parts[0]}:${parts[1]}` as CapabilityType;
                          const scope = parts.slice(2).join(':'); // rest is scope

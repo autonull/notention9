@@ -39,14 +39,14 @@ describe('EditorManager (generated)', () => {
         const onAccept = vi.fn();
         render(<EditorManager proposals={mockProposals} onAcceptProposal={onAccept} />);
         fireEvent.click(screen.getByTestId('editor-manager-accept-0'));
-        expect(onAccept).toHaveBeenCalledWith(mockProposals[0].property);
+        expect(onAccept).toHaveBeenCalledWith(mockProposals[0]!.property);
     });
 
     it('rejects proposal and calls onRejectProposal', () => {
         const onReject = vi.fn();
         render(<EditorManager proposals={mockProposals} onRejectProposal={onReject} />);
         fireEvent.click(screen.getByTestId('editor-manager-reject-0'));
-        expect(onReject).toHaveBeenCalledWith(mockProposals[0].property);
+        expect(onReject).toHaveBeenCalledWith(mockProposals[0]!.property);
     });
 
     it('shows loading state during suggestion', () => {

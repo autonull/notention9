@@ -157,7 +157,7 @@ export function useNostrEvents(
                 const historicalEvents = await queryEventsWithTimeout(
                     pool,
                     relays,
-                    [{kinds: currentKinds, limit: currentLimit, ...currentFilters}],
+                    [{...(currentKinds !== undefined ? {kinds: currentKinds} : {}), ...(currentLimit !== undefined ? {limit: currentLimit} : {}), ...currentFilters}],
                     5000
                 );
                 console.log('[useNostrEvents] historical events fetched:', historicalEvents.length);
@@ -171,7 +171,7 @@ export function useNostrEvents(
 
             subscriptionRef.current = pool.subscribeMany(
                 relays,
-                {kinds: currentKinds, limit: currentLimit, ...currentFilters},
+                {...(currentKinds !== undefined ? {kinds: currentKinds} : {}), ...(currentLimit !== undefined ? {limit: currentLimit} : {}), ...currentFilters},
                 {onevent: handleEvent}
             );
 

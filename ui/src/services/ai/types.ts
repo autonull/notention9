@@ -50,7 +50,7 @@ export interface AIProvider {
 export interface InferredAttribute {
     key: string;
     type: OntologyAttribute['type'];
-    description?: string;
+    description?: string | undefined;
     usageCount: number;
     sampleValues: string[];
 }
@@ -70,5 +70,5 @@ export interface PropertyProposal {
     confidence: number;
     source: ProviderKind;
     role: PropertyRole;
-    sourceSpan?: PropertySourceSpan;
+    sourceSpan?: PropertySourceSpan | undefined;
 }

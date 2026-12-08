@@ -4,10 +4,10 @@ import {LoadingSpinner, SparklesIcon, TagIcon, XMarkIcon, PlusIcon} from '../ui/
 interface TagInputProps {
     tags: string[];
     onChange: (tags: string[]) => void;
-    onAutoTag?: () => void;
-    isAutoTagging?: boolean;
-    autoFocus?: boolean;
-    className?: string;
+    onAutoTag?: (() => void) | undefined;
+    isAutoTagging?: boolean | undefined;
+    autoFocus?: boolean | undefined;
+    className?: string | undefined;
 }
 
 export function TagInput({

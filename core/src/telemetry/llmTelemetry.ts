@@ -97,7 +97,7 @@ export interface LLMCallEvent {
         prompt: number;
         completion: number;
         total: number;
-    };
+    } | undefined;
     /** Session identifier */
     sessionId: string;
     /** Bucket for daily aggregation (YYYY-MM-DD) */
@@ -176,7 +176,7 @@ function saveConfig(config: LLMTelemetryConfig): void {
 function percentile(sortedValues: number[], p: number): number {
     if (sortedValues.length === 0) return 0;
     const index = Math.ceil(p / 100 * sortedValues.length) - 1;
-    return sortedValues[Math.max(0, index)];
+    return sortedValues[Math.max(0, index)]!;
 }
 
 // --- Telemetry class (Node.js) ---
@@ -227,7 +227,7 @@ export class LLMTelemetry {
         if (Math.random() > this.config.sampleRate) return;
 
         const now = new Date();
-        const bucket = now.toISOString().split('T')[0]; // YYYY-MM-DD
+        const bucket = now.toISOString().split('T')[0]!; // YYYY-MM-DD
         const fullEvent: LLMCallEvent = {
             ...event,
             timestamp: now.toISOString(),
@@ -402,7 +402,7 @@ export class LLMTelemetry {
         const telemetryFile = getTelemetryFile();
         if (!existsSync(telemetryFile)) return 0;
 
-        const cutoff = new Date(Date.now() - this.config.retentionDays * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+        const cutoff = new Date(Date.now() - this.config.retentionDays * 24 * 60 * 60 * 1000).toISOString().split('T')[0]!;
         const content = readFileSync(telemetryFile, 'utf-8');
         const lines = content.trim().split('\n').filter(l => l.length > 0);
 

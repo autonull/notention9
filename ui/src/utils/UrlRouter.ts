@@ -11,7 +11,7 @@ export interface Route {
     explore: boolean;
     search: boolean;
     chat: boolean;
-    uisgMode?: string;
+    uisgMode?: string | undefined;
 }
 
 export const DEFAULT_ROUTE: Route = {
@@ -80,7 +80,7 @@ export class UrlRouter {
     private routeAttrs(route: Route): Partial<UrlRouterEventAttributes> {
         return {
             'urlrouter.route.view': route.view,
-            'urlrouter.route.noteId': route.noteId ?? undefined,
+            ...(route.noteId !== null ? {'urlrouter.route.noteId': route.noteId} : {}),
             'urlrouter.route.mode': route.mode,
             'urlrouter.route.section': route.section,
             'urlrouter.route.tab': route.tab,

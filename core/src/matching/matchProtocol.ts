@@ -31,10 +31,10 @@ export interface MatchReceipt {
     noteId: string;
     matchId: string;
     actorPubkey: string;
-    targetPubkey?: string;
-    previousEventId?: string;
+    targetPubkey?: string | undefined;
+    previousEventId?: string | undefined;
     timestamp: number;
-    metadata?: Record<string, unknown>;
+    metadata?: Record<string, unknown> | undefined;
 }
 
 export interface SignedReceiptEvent {
@@ -194,7 +194,7 @@ export function extractReceiptFromEvent(event: SignedReceiptEvent): MatchReceipt
         }
 
         const dTag = event.tags.find(t => t[0] === 'd');
-        if (!dTag || !dTag[1].startsWith(`match_${receipt.action}_`)) {
+        if (!dTag || !dTag[1]?.startsWith(`match_${receipt.action}_`)) {
             logger.warn('Receipt d-tag mismatch');
             return null;
         }
@@ -278,7 +278,7 @@ export function buildReceiptChain(events: SignedReceiptEvent[]): ReceiptChain {
         };
     }
 
-    const matchId = matchEvents[0].tags.find(t => t[0] === 'match')?.[1] ?? '';
+    const matchId = matchEvents[0]!.tags.find(t => t[0] === 'match')?.[1] ?? '';
     if (!matchId) {
         errors.push('No matchId in first event');
     }
@@ -346,7 +346,7 @@ function getActionTTL(action: MatchAction, metadata?: Record<string, unknown>): 
 export function isMatchExpired(chain: ReceiptChain, now: number = Date.now()): boolean {
     if (chain.receipts.length === 0) return false;
     
-    const lastReceipt = chain.receipts[chain.receipts.length - 1];
+    const lastReceipt = chain.receipts[chain.receipts.length - 1]!;
     const receiptData = extractReceiptFromEvent(lastReceipt);
     if (!receiptData) return false;
 
@@ -360,7 +360,7 @@ export function isMatchExpired(chain: ReceiptChain, now: number = Date.now()): b
 export function getMatchExpiration(chain: ReceiptChain): number | null {
     if (chain.receipts.length === 0) return null;
     
-    const lastReceipt = chain.receipts[chain.receipts.length - 1];
+    const lastReceipt = chain.receipts[chain.receipts.length - 1]!;
     const receiptData = extractReceiptFromEvent(lastReceipt);
     if (!receiptData) return null;
 

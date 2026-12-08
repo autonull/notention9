@@ -46,7 +46,7 @@ export class PluginBuilder {
     }
     
     configSchema(schema: UiPluginDefinition['configSchema']): this {
-        this.definition.configSchema = schema;
+        if (schema !== undefined) this.definition.configSchema = schema;
         return this;
     }
     

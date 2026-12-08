@@ -1,7 +1,7 @@
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {getPublicKey, nip04} from 'nostr-tools';
 import type {Contact, NostrEvent} from '@notention/core';
-import {Contact, hexToBytes, pool, queryEventsWithTimeout, resolveRelays} from '@notention/core';
+import {hexToBytes, pool, queryEventsWithTimeout, resolveRelays} from '@notention/core';
 import {useNostrProfile} from './useNostrProfile';
 import {useSettings} from './useSettingsContext';
 import {nostrService} from '../services/NostrService';
@@ -36,11 +36,13 @@ export function useChat({privkey, pubkey, selectedContact}: UseChatProps) {
                     [{kinds: [3], authors: [pubkey], limit: 1}],
                     5000
                 );
-                if (!cancelled && events.length > 0) {
-                    const latestEvent = events[events.length - 1];
+                const latestEvent = events[events.length - 1];
+                if (!cancelled && latestEvent) {
                     const newContacts: Contact[] = latestEvent.tags
-                        .filter((tag) => tag[0] === 'p' && tag[1])
-                        .map((tag) => ({pubkey: tag[1]}));
+                        .flatMap((tag) => {
+                            const pubkey = tag[1];
+                            return tag[0] === 'p' && pubkey ? [{pubkey}] : [];
+                        });
                     setContacts(newContacts);
                 }
             } catch {
@@ -55,8 +57,10 @@ export function useChat({privkey, pubkey, selectedContact}: UseChatProps) {
                 {
                     onevent: (event) => {
                         const newContacts: Contact[] = event.tags
-                            .filter((tag) => tag[0] === 'p' && tag[1])
-                            .map((tag) => ({pubkey: tag[1]}));
+                            .flatMap((tag) => {
+                                const pubkey = tag[1];
+                                return tag[0] === 'p' && pubkey ? [{pubkey}] : [];
+                            });
                         setContacts(newContacts);
                         setContactsLoading(false);
                     },

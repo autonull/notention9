@@ -204,7 +204,7 @@ describe('correctionSuggestions', () => {
             const suggestions = getCorrectionSuggestions(property, [property], MOCK_ONTOLOGY);
             
             for (let i = 1; i < suggestions.length; i++) {
-                expect(suggestions[i].confidence).toBeLessThanOrEqual(suggestions[i - 1].confidence);
+                expect(suggestions[i]!.confidence).toBeLessThanOrEqual(suggestions[i - 1]!.confidence);
             }
         });
     });

@@ -13,13 +13,13 @@ export interface SkillApprovalDialogProps {
     actions: Array<{
         type: string;
         description: string;
-        url?: string;
-        selector?: string;
+        url?: string | undefined;
+        selector?: string | undefined;
     }>;
     domains: string[];
     requiresAuth: boolean;
-    expectedOutcome?: string;
-    preview?: string;
+    expectedOutcome?: string | undefined;
+    preview?: string | undefined;
 }
 
 const PANEL = 'rounded-lg border border-[var(--app-line)] bg-[var(--app-raised)] p-3';

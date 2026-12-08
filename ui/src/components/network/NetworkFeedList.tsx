@@ -11,7 +11,7 @@ interface NetworkFeedListProps {
     isLoading: boolean;
     sortedEvents: NostrEvent[];
     profiles: Record<string, NostrProfile>;
-    onApplyMatch?: (event: NostrEvent) => void;
+    onApplyMatch?: ((event: NostrEvent) => void) | undefined;
     onFork: (event: NostrEvent) => void;
 }
 

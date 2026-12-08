@@ -1466,14 +1466,19 @@ const { hasVariant } = await import('./resolve.js');
                 // ignore
             }
 
-            // Compile check: typecheck generated artifacts
+            // Compile check: typecheck the optimize and UI programs (see
+            // commands/check.ts — `tsc` at the repo root checks nothing).
             let compileErrors: string[] = [];
+            let compileErrorCount = 0;
             if (flags.has('compile')) {
                 const { spawnSync } = await import('node:child_process');
-                const result = spawnSync('pnpm', ['tsc', '--noEmit'], { cwd: ROOT, encoding: 'utf8', stdio: 'pipe' });
-                if (result.status !== 0) {
-                    compileErrors = result.stdout.split('\n').filter(l => l.includes('error TS')).slice(0, 20);
+                for (const pkg of ['@notention/optimize', '@notention/ui']) {
+                    const result = spawnSync('pnpm', ['--filter', pkg, 'exec', 'tsc', '--noEmit', '--pretty', 'false'], { cwd: ROOT, encoding: 'utf8', stdio: 'pipe' });
+                    const lines = `${result.stdout ?? ''}\n${result.stderr ?? ''}`.split('\n').filter(l => l.includes('error TS'));
+                    compileErrors.push(...lines.map(l => `[${pkg}] ${l.trim()}`));
                 }
+                compileErrorCount = compileErrors.length;
+                compileErrors = compileErrors.slice(0, 20);
             }
 
             console.log(`  findings: ${findings.length}`);
@@ -1498,7 +1503,7 @@ const { hasVariant } = await import('./resolve.js');
                 for (const iss of issues) console.log(`    ${file}: ${iss.code} - ${iss.message}`);
             }
             if (flags.has('compile')) {
-                console.log(`  compile: ${compileErrors.length ? `${compileErrors.length} errors` : 'OK'}`);
+                console.log(`  compile: ${compileErrorCount ? `${compileErrorCount} errors` : 'OK'}`);
                 for (const err of compileErrors) console.log(`    ${err.trim()}`);
             }
             const failed = findings.length > 0 || !registryValidation.ok || graphTruthErrors.length > 0 || readmeErrors.length > 0 || compositionErrors.length > 0 || blocked.length > 0 || missed.length > 0 || unresolved.length > 0 || staleSkeleton.length > 0 || staleGenerated.length > 0 || staleThemes.length > 0 || !roundtrip || typesOutOfDate || schemaResults.length > 0 || compileErrors.length > 0;

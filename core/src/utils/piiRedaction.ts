@@ -54,7 +54,9 @@ export const DEFAULT_MASKS: Record<PIIKind, string> = {
  */
 export const MASK_GENERATORS: Record<PIIKind, (match: string) => string> = {
     email: (match) => {
-        const [local, domain] = match.split('@');
+        const [localPart, domainPart] = match.split('@');
+        const local = localPart ?? '';
+        const domain = domainPart ?? '';
         const maskedLocal = local.length > 2
             ? local[0] + '*'.repeat(local.length - 2) + local[local.length - 1]
             : '*'.repeat(local.length);
@@ -116,9 +118,9 @@ export function detectPII(text: string): PIIMatch[] {
 export function redactPII(
     text: string,
     options: {
-        customMasks?: Partial<Record<PIIKind, string>>;
-        maskGenerators?: Partial<Record<PIIKind, (match: string) => string>>;
-        kinds?: PIIKind[];
+        customMasks?: Partial<Record<PIIKind, string>> | undefined;
+        maskGenerators?: Partial<Record<PIIKind, (match: string) => string>> | undefined;
+        kinds?: PIIKind[] | undefined;
     } = {}
 ): RedactionResult {
     const { customMasks, maskGenerators, kinds = ['email', 'phone', 'ssn'] } = options;

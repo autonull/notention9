@@ -3,17 +3,17 @@ import { cn } from '../../utils/ui';
 import { componentTokens } from '../../styles/tokens';
 
 export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
-    label?: string;
-    error?: string;
-    hint?: string;
-    leftIcon?: React.ReactNode;
-    rightIcon?: React.ReactNode;
+    label?: string | undefined;
+    error?: string | undefined;
+    hint?: string | undefined;
+    leftIcon?: React.ReactNode | undefined;
+    rightIcon?: React.ReactNode | undefined;
     /** Icon component to render on the left (alternative to leftIcon) */
-    icon?: React.ComponentType<{ className?: string }> | React.ReactNode;
-    fullWidth?: boolean;
-    touchTarget?: boolean;
+    icon?: React.ComponentType<{ className?: string }> | React.ReactNode | undefined;
+    fullWidth?: boolean | undefined;
+    touchTarget?: boolean | undefined;
     /** Applied to the wrapper, so a labeled field can size itself inside a row. */
-    wrapperClassName?: string;
+    wrapperClassName?: string | undefined;
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(({

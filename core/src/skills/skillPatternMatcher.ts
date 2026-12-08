@@ -205,7 +205,7 @@ export class SkillPatternMatcher {
      */
     getBestMatch(note: Note): SkillMatch | null {
         const matches = this.matchSkills(note);
-        return matches.length > 0 ? matches[0] : null;
+        return matches.length > 0 ? matches[0]! : null;
     }
 
     /**

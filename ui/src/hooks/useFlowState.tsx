@@ -8,11 +8,11 @@ export interface FlowState {
     completedEffects: Set<string>;
     isComplete: boolean;
     isBlocked: boolean;
-    blockReason?: string;
+    blockReason?: string | undefined;
 }
 
 export type FlowAction =
-    | { type: 'ADVANCE'; condition?: string }
+    | { type: 'ADVANCE'; condition?: string | undefined }
     | { type: 'SATISFY_GUARD'; guardId: string }
     | { type: 'COMPLETE_EFFECT'; effectId: string }
     | { type: 'RESET' }
@@ -96,7 +96,7 @@ function flowReducerFactory(reducer: FlowReducer) {
                     const matchingTransition = transitions.find(t => t.when === condition);
                     nextStep = matchingTransition?.to;
                 } else if (transitions.length === 1) {
-                    nextStep = transitions[0].to;
+                    nextStep = transitions[0]?.to;
                 } else if (transitions.length > 1) {
                     // Multiple transitions need a condition
                     return {

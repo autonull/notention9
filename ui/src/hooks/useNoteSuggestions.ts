@@ -10,7 +10,7 @@ export interface AppliedSuggestion {
   suggestion: NoteSuggestion;
   appliedAt: number;
   resultNoteIds: string[];
-  fitCount?: number;
+  fitCount?: number | undefined;
 }
 
 export interface UseNoteSuggestionsReturn {

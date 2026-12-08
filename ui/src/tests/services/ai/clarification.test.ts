@@ -39,7 +39,7 @@ describe('Clarification Questions (L16)', () => {
         // Location = medium gain
         
         for (let i = 0; i < questions.length - 1; i++) {
-            expect(questions[i].informationGain).toBeGreaterThanOrEqual(questions[i + 1].informationGain);
+            expect(questions[i]!.informationGain).toBeGreaterThanOrEqual(questions[i + 1]!.informationGain);
         }
     });
 

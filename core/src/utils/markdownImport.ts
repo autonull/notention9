@@ -10,10 +10,10 @@ export interface ParsedNote {
     privacy: 'private' | 'public';
     createdAt: number;
     updatedAt: number;
-    publishedAt?: number;
-    deadline?: number;
+    publishedAt?: number | undefined;
+    deadline?: number | undefined;
     priority: number;
-    status?: string;
+    status?: string | undefined;
 }
 
 export interface MarkdownImportResult {
@@ -56,12 +56,13 @@ function parsePropertyLine(line: string): Property | null {
     const match = line.match(/^-\s*\*\*(.+?)\*\*(?:\s*\((.+?)\))?:\s*(.+)$/);
     if (!match) return null;
 
-    const key = unescapeMarkdown(match[1].trim());
-    const operator = match[2] ? unescapeMarkdown(match[2].trim()) : 'is';
-    const valuesPart = unescapeMarkdown(match[3].trim());
+    const key = unescapeMarkdown(match[1]!.trim());
+    const operatorGroup = match[2];
+    const operator = operatorGroup ? unescapeMarkdown(operatorGroup.trim()) : 'is';
+    const valuesPart = unescapeMarkdown(match[3]!.trim());
 
     const unitMatch = valuesPart.match(/^(.+?)\s+(\S+)$/);
-    const values = unitMatch ? unitMatch[1].split(',').map(v => v.trim()) : valuesPart.split(',').map(v => v.trim());
+    const values = unitMatch ? unitMatch[1]!.split(',').map(v => v.trim()) : valuesPart.split(',').map(v => v.trim());
     const unit = unitMatch ? unitMatch[2] : undefined;
 
     return { key, operator, values, unit };
@@ -75,8 +76,8 @@ function parseFrontmatter(content: string): { data: Record<string, string>; body
 
     let i = 1;
     const data: Record<string, string> = {};
-    while (i < lines.length && lines[i].trim() !== '---') {
-        const line = lines[i];
+    while (i < lines.length && lines[i]?.trim() !== '---') {
+        const line = lines[i]!;
         const colonIndex = line.indexOf(':');
         if (colonIndex > 0) {
             const key = line.slice(0, colonIndex).trim();
@@ -108,7 +109,7 @@ function parseObsidianFrontmatter(fm: Record<string, string>): Partial<ParsedNot
     return {
         tags,
         properties,
-        title: fm.title,
+        ...(fm.title !== undefined ? { title: fm.title } : {}),
         createdAt: fm.created ? new Date(fm.created).getTime() : Date.now(),
         updatedAt: fm.updated ? new Date(fm.updated).getTime() : Date.now(),
         publishedAt: fm.published ? new Date(fm.published).getTime() : undefined,
@@ -160,8 +161,8 @@ export function parseNotentionMarkdown(markdown: string): MarkdownImportResult {
             } else if (!inProperties && line.startsWith('- **')) {
                 const metaMatch = line.match(/^-\s*\*\*(.+?:)\*\*\s*(.+)$/);
                 if (metaMatch) {
-                    const key = metaMatch[1].replace(/:$/, '').trim();
-                    let value = metaMatch[2].trim();
+                    const key = metaMatch[1]!.replace(/:$/, '').trim();
+                    let value = metaMatch[2]!.trim();
 
                     if (key === 'ID') {
                         value = value.replace(/^`|`$/g, '');
@@ -258,8 +259,8 @@ export function importNotesFromMarkdown(markdown: string): { notes: Note[]; erro
                 properties: parsed.properties,
                 createdAt: new Date(parsed.createdAt).toISOString(),
                 updatedAt: new Date(parsed.updatedAt).toISOString(),
-                publishedAt: parsed.publishedAt ? new Date(parsed.publishedAt).toISOString() : undefined,
-                deadline: parsed.deadline ? new Date(parsed.deadline).toISOString() : undefined,
+                ...(parsed.publishedAt ? { publishedAt: new Date(parsed.publishedAt).toISOString() } : {}),
+                ...(parsed.deadline ? { deadline: new Date(parsed.deadline).toISOString() } : {}),
                 priority: parsed.priority,
                 status: (parsed.status as NoteStatus) ?? 'open',
                 privacy: parsed.privacy,

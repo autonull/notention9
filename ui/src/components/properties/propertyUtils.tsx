@@ -3,23 +3,23 @@ import {OntologyNode, SuggestedAttribute, OntologyAttribute} from '@notention/co
 
 export interface PropertyOption {
     key: string;
-    icon?: string;
-    description?: string;
-    isLearned?: boolean;
-    frequency?: number;
-    attributeDef?: OntologyAttribute;
-    nodeLabel?: string;
-    nodePath?: string[];
-    depth?: number;
+    icon?: string | undefined;
+    description?: string | undefined;
+    isLearned?: boolean | undefined;
+    frequency?: number | undefined;
+    attributeDef?: OntologyAttribute | undefined;
+    nodeLabel?: string | undefined;
+    nodePath?: string[] | undefined;
+    depth?: number | undefined;
 }
 
 export interface BuildPropertyOptionsConfig {
-    defaults?: Array<{key: string; icon?: string; description?: string}>;
+    defaults?: Array<{key: string; icon?: string; description?: string}> | undefined;
     ontology: OntologyNode[];
-    suggestions?: SuggestedAttribute[];
-    recentKeys?: string[];
-    includeRecentInOptions?: boolean;
-    includeDefaults?: boolean;
+    suggestions?: SuggestedAttribute[] | undefined;
+    recentKeys?: string[] | undefined;
+    includeRecentInOptions?: boolean | undefined;
+    includeDefaults?: boolean | undefined;
 }
 
 /**

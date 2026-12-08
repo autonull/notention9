@@ -13,7 +13,7 @@ export function TextWidget({
     helperText,
     validate,
     disabled,
-}: TextWidgetProps & {error?: string; required?: boolean; label?: string; helperText?: string; validate?: (value: string) => string | undefined; disabled?: boolean}) {
+}: TextWidgetProps & {error?: string | undefined; required?: boolean | undefined; label?: string | undefined; helperText?: string | undefined; validate?: ((value: string) => string | undefined) | undefined; disabled?: boolean | undefined}) {
     const {displayValue, handleChange, handleFocus, handleBlur} = useBasePropertyWidget({
         value,
         onChange,

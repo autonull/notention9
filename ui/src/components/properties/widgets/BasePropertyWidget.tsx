@@ -15,21 +15,21 @@ import type {WidgetProps} from './types';
 
 export interface BasePropertyWidgetProps extends WidgetProps {
     /** Error message to display */
-    error?: string;
+    error?: string | undefined;
     /** Whether the field is required */
-    required?: boolean;
+    required?: boolean | undefined;
     /** Label for accessibility */
-    label?: string;
+    label?: string | undefined;
     /** Helper text */
-    helperText?: string;
+    helperText?: string | undefined;
     /** Whether the widget is disabled */
-    disabled?: boolean;
+    disabled?: boolean | undefined;
     /** Custom validation function */
-    validate?: (value: string) => string | undefined;
+    validate?: ((value: string) => string | undefined) | undefined;
     /** Format value for display */
-    format?: (value: string) => string;
+    format?: ((value: string) => string) | undefined;
     /** Parse formatted value back to raw */
-    parse?: (value: string) => string;
+    parse?: ((value: string) => string) | undefined;
 }
 
 export interface BasePropertyWidgetState {
@@ -94,19 +94,19 @@ export function useBasePropertyWidget(props: BasePropertyWidgetProps) {
  * Uses a simplified prop interface that expects string-based onChange
  */
 interface BaseInputProps {
-    type?: string;
+    type?: string | undefined;
     value: string;
-    onChange?: (value: string) => void;
-    onFocus?: () => void;
-    onBlur?: () => void;
-    onKeyDown?: (e: React.KeyboardEvent) => void;
-    placeholder?: string;
-    disabled?: boolean;
-    required?: boolean;
-    error?: string;
-    id?: string;
+    onChange?: ((value: string) => void) | undefined;
+    onFocus?: (() => void) | undefined;
+    onBlur?: (() => void) | undefined;
+    onKeyDown?: ((e: React.KeyboardEvent) => void) | undefined;
+    placeholder?: string | undefined;
+    disabled?: boolean | undefined;
+    required?: boolean | undefined;
+    error?: string | undefined;
+    id?: string | undefined;
     'aria-describedby'?: string;
-    className?: string;
+    className?: string | undefined;
 }
 
 export function BaseInput({
@@ -154,16 +154,16 @@ export function BaseInput({
  */
 interface BaseSelectProps {
     value: string;
-    onChange?: (value: string) => void;
-    onFocus?: () => void;
-    onBlur?: () => void;
-    onKeyDown?: (e: React.KeyboardEvent) => void;
-    disabled?: boolean;
-    required?: boolean;
-    error?: string;
-    id?: string;
+    onChange?: ((value: string) => void) | undefined;
+    onFocus?: (() => void) | undefined;
+    onBlur?: (() => void) | undefined;
+    onKeyDown?: ((e: React.KeyboardEvent) => void) | undefined;
+    disabled?: boolean | undefined;
+    required?: boolean | undefined;
+    error?: string | undefined;
+    id?: string | undefined;
     'aria-describedby'?: string;
-    className?: string;
+    className?: string | undefined;
     children: React.ReactNode;
 }
 
@@ -209,7 +209,7 @@ export function BaseSelect({
 /**
  * Error message component
  */
-export function ErrorMessage({error, id}: {error?: string; id: string}) {
+export function ErrorMessage({error, id}: {error?: string | undefined; id: string}) {
     if (!error) return null;
     return (
         <div id={`${id}-error`} className={ERROR_MESSAGE_CLASSES} role="alert" aria-live="polite">
@@ -221,7 +221,7 @@ export function ErrorMessage({error, id}: {error?: string; id: string}) {
 /**
  * Helper text component
  */
-export function HelperText({text, id}: {text?: string; id: string}) {
+export function HelperText({text, id}: {text?: string | undefined; id: string}) {
     if (!text) return null;
     return (
         <div id={`${id}-helper`} className={HELPER_TEXT_CLASSES}>
@@ -233,7 +233,7 @@ export function HelperText({text, id}: {text?: string; id: string}) {
 /**
  * Label component
  */
-export function WidgetLabel({label, required, htmlFor}: {label?: string; required?: boolean; htmlFor: string}) {
+export function WidgetLabel({label, required, htmlFor}: {label?: string | undefined; required?: boolean | undefined; htmlFor: string}) {
     if (!label) return null;
     return (
         <label htmlFor={htmlFor} className="block text-xs font-medium text-[var(--app-text-secondary)] mb-1">
@@ -256,12 +256,12 @@ export function PropertyWidgetWrapper({
     className = '',
 }: {
     children: React.ReactElement;
-    label?: string;
-    helperText?: string;
-    error?: string;
-    required?: boolean;
-    id?: string;
-    className?: string;
+    label?: string | undefined;
+    helperText?: string | undefined;
+    error?: string | undefined;
+    required?: boolean | undefined;
+    id?: string | undefined;
+    className?: string | undefined;
 }) {
     const generatedId = useId();
     const id = providedId ?? generatedId;

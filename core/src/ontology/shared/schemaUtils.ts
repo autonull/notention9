@@ -17,7 +17,7 @@ export interface ExtractionSchema {
 
 export interface PropertySchema {
     type: 'string' | 'number' | 'boolean' | 'array' | 'object';
-    description?: string;
+    description?: string | undefined;
     enum?: string[];
     items?: PropertySchema;
     properties?: Record<string, PropertySchema>;

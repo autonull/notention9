@@ -39,27 +39,27 @@ export interface BaseEditorProps<T> {
     /** Called to save data */
     onSave: (data: T) => Promise<void> | void;
     /** Called when data changes */
-    onChange?: (data: T) => void;
+    onChange?: ((data: T) => void) | undefined;
     /** Called when dirty state changes */
-    onDirtyChange?: (isDirty: boolean) => void;
+    onDirtyChange?: ((isDirty: boolean) => void) | undefined;
     /** Called when save completes */
-    onSaved?: (data: T) => void;
+    onSaved?: ((data: T) => void) | undefined;
     /** Called when save fails */
-    onSaveError?: (error: Error) => void;
+    onSaveError?: ((error: Error) => void) | undefined;
     /** Called when cancel/discard */
-    onCancel?: () => void;
+    onCancel?: (() => void) | undefined;
     /** Validate data */
-    validate?: (data: T) => Record<string, string>;
+    validate?: ((data: T) => Record<string, string>) | undefined;
     /** Autosave delay in ms (0 = disabled) */
-    autosaveDelay?: number;
+    autosaveDelay?: number | undefined;
     /** Maximum history size for undo/redo */
-    maxHistorySize?: number;
+    maxHistorySize?: number | undefined;
     /** Enable keyboard shortcuts */
-    keyboardShortcuts?: boolean;
+    keyboardShortcuts?: boolean | undefined;
     /** Initial edit mode */
-    defaultEditing?: boolean;
+    defaultEditing?: boolean | undefined;
     /** Additional className */
-    className?: string;
+    className?: string | undefined;
     /** Render editor content */
     children: (state: EditorState<T>, actions: EditorActions<T>) => React.ReactNode;
 }
@@ -282,7 +282,7 @@ function useEditor<T>({
         if (historyIndex > 0) {
             const newIndex = historyIndex - 1;
             setHistoryIndex(newIndex);
-            setDataState(history[newIndex]);
+            setDataState(history[newIndex]!);
         }
     }, [historyIndex, history]);
 
@@ -290,7 +290,7 @@ function useEditor<T>({
         if (historyIndex < history.length - 1) {
             const newIndex = historyIndex + 1;
             setHistoryIndex(newIndex);
-            setDataState(history[newIndex]);
+            setDataState(history[newIndex]!);
         }
     }, [historyIndex, history]);
 

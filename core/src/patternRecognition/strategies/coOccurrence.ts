@@ -47,7 +47,7 @@ export function discoverCoOccurrencePatterns(
         }));
 
     for (let i = 0; i < frequentProps.length; i++) {
-        const propA = frequentProps[i];
+        const propA = frequentProps[i]!;
         for (const propB of frequentProps.slice(i + 1)) {
             if (propA.timestamps.length === 0 || propB.timestamps.length === 0) continue;
 
@@ -93,16 +93,16 @@ function countCloseOccurrences(
     let j = 0;
     
     for (let i = 0; i < sortedA.length; i++) {
-        const timeA = sortedA[i];
+        const timeA = sortedA[i]!;
         
         // Move j forward while B[j] is too far before A[i]
-        while (j < sortedB.length && sortedB[j] < timeA - windowMs) {
+        while (j < sortedB.length && sortedB[j]! < timeA - windowMs) {
             j++;
         }
         
         // Check if any B within window
         let k = j;
-        while (k < sortedB.length && sortedB[k] <= timeA + windowMs) {
+        while (k < sortedB.length && sortedB[k]! <= timeA + windowMs) {
             count++;
             k++;
         }
@@ -139,8 +139,8 @@ function createCoOccurrencePattern(
         name: `Co-occurrence: ${propA.key} & ${propB.key}`,
         description: `Pattern detected: ${propA.key} often appears with ${propB.key}`,
         conditions: [
-            { key: keyA, operator: opA, values: Object.keys(propA.values) },
-            { key: keyB, operator: opB, values: Object.keys(propB.values) }
+            { key: keyA ?? '', operator: opA ?? '', values: Object.keys(propA.values) },
+            { key: keyB ?? '', operator: opB ?? '', values: Object.keys(propB.values) }
         ],
         predictedActions: [
             `Create note with ${propB.key}`,

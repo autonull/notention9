@@ -10,8 +10,8 @@ export function usePropertyInsertion() {
         key: string;
         operator: string;
         value: string;
-        icon?: string;
-        propertyId?: string;
+        icon?: string | undefined;
+        propertyId?: string | undefined;
     } | undefined>(undefined);
 
     const handleOpenPropertyModal = useCallback((key?: string, propertyId?: string, initial?: {operator?: string; value?: string}) => {

@@ -23,3 +23,6 @@ export * from './loopSchema.js';
 
 // Settings Schema (for validation)
 export * from './settingsSchema.js';
+
+// Note-Based Configuration (config extracted from note properties)
+export * from './NoteBasedConfig.js';

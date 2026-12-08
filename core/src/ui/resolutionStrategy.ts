@@ -62,7 +62,7 @@ export interface ResolutionContext {
     strategyRegistry: Registry<StrategyRegistrable>;
     revisionStore?: {
         getActive(seamRole: string): Promise<Revision | undefined>;
-    } | null;
+    } | null | undefined;
 }
 
 // --- Base Resolution Strategy Plugin ---
@@ -101,7 +101,7 @@ export class OverrideResolutionStrategy extends BaseResolutionStrategyPlugin {
         const { userConfig, seamRole, seamId, strategyRegistry } = context;
         const overrideId = (userConfig.overrides.overrides as Record<string, string>)[seamRole];
         const strategy = overrideId ? getStrategy(seamId, overrideId) : undefined;
-        return strategy ? { 
+        return strategy && overrideId ? { 
             strategy, 
             reason: { kind: 'override', strategyId: overrideId },
             resolvedParams: strategy.getDefaultProps() as ResolvedStrategy['resolvedParams'],

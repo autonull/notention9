@@ -255,7 +255,15 @@ export interface RoutingMetadata {
 /**
  * Default vehicle profiles
  */
-export const DEFAULT_VEHICLES: Record<string, VehicleProfile> = {
+export interface DefaultVehicles extends Record<string, VehicleProfile> {
+    foot: VehicleProfile;
+    bicycle: VehicleProfile;
+    motorcycle: VehicleProfile;
+    car: VehicleProfile;
+    truck: VehicleProfile;
+}
+
+export const DEFAULT_VEHICLES: DefaultVehicles = {
     foot: {
         type: 'foot',
         speedKph: 5,

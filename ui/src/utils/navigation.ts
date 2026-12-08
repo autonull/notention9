@@ -10,7 +10,7 @@ export interface Route {
     explore: boolean;
     search: boolean;
     chat: boolean;
-    uisgMode?: string;
+    uisgMode?: string | undefined;
 }
 
 export const DEFAULT_ROUTE: Route = {
@@ -62,7 +62,7 @@ export function parseRoute(hash: string): Route {
     const raw = hash.replace(/^#/, '').replace(/^\/+/, '');
     if (!raw) return {...DEFAULT_ROUTE};
 
-    const [pathPart, queryPart = ''] = raw.split('?');
+    const [pathPart = '', queryPart = ''] = raw.split('?');
     const segments = pathPart.split('/').filter(Boolean);
     const first = segments[0]?.toLowerCase();
     const params = new URLSearchParams(queryPart);

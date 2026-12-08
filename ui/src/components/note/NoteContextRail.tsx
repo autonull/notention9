@@ -230,11 +230,13 @@ export function NoteContextRail({
                         ) : matches.map(match => {
                             const chain = receiptChainFor(note.id, match.note.id);
                             const generated = resolveGeneratedSurface('surface.match-card', !!chain);
+                            const {author, ...noteWithoutAuthor} = match.note;
+                            const matchCardNote = {...noteWithoutAuthor, ...(author !== undefined ? {author} : {})};
                             if (generated.component === 'MatchCard') {
                                 return (
                                     <MatchCard
                                         key={match.note.id}
-                                        match={match}
+                                        match={{...match, note: matchCardNote}}
                                         isLocal
                                         isContact={false}
                                         onRespond={() => onRespond(match)}

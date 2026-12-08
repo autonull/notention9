@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import { Modal } from './Modal'
 import { Button } from './Button'
@@ -16,7 +16,7 @@ const meta: Meta<typeof Modal> = {
   },
   tags: ['autodocs'],
   argTypes: {
-    open: { control: 'boolean' },
+    isOpen: { control: 'boolean' },
     size: {
       control: 'select',
       options: ['sm', 'md', 'lg', 'xl', 'full'],
@@ -25,10 +25,6 @@ const meta: Meta<typeof Modal> = {
     closeOnOverlayClick: {
       control: 'boolean',
       description: 'Close when clicking overlay',
-    },
-    closeOnEscape: {
-      control: 'boolean',
-      description: 'Close on Escape key',
     },
     showCloseButton: {
       control: 'boolean',
@@ -41,7 +37,7 @@ const meta: Meta<typeof Modal> = {
       return (
         <div>
           <Button onClick={() => setOpen(true)}>Open Modal</Button>
-          <Story open={open} onClose={() => setOpen(false)} />
+          <Story isOpen={open} onClose={() => setOpen(false)} />
         </div>
       )
     },
@@ -139,7 +135,6 @@ export const NoCloseButton: Story = {
   args: {
     showCloseButton: false,
     closeOnOverlayClick: false,
-    closeOnEscape: false,
     children: (
       <div style={{ padding: '24px', textAlign: 'center' }}>
         <h3 style={{ margin: '0 0 16px' }}>Cannot Close</h3>

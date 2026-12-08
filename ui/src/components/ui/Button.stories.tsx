@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button } from './Button'
 
 const meta: Meta<typeof Button> = {
@@ -16,7 +16,7 @@ const meta: Meta<typeof Button> = {
   argTypes: {
     variant: {
       control: 'select',
-      options: ['primary', 'secondary', 'ghost', 'danger', 'link'],
+      options: ['primary', 'secondary', 'ghost', 'danger'],
       description: 'Visual style variant',
     },
     size: {
@@ -74,7 +74,7 @@ export const Danger: Story = {
 export const Link: Story = {
   args: {
     children: 'Link Button',
-    variant: 'link',
+    variant: 'ghost',
   },
 }
 
@@ -127,7 +127,7 @@ export const AllVariants: Story = {
       <Button variant="secondary">Secondary</Button>
       <Button variant="ghost">Ghost</Button>
       <Button variant="danger">Danger</Button>
-      <Button variant="link">Link</Button>
+      <Button variant="ghost">Link</Button>
     </div>
   ),
 }

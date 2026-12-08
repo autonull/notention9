@@ -11,7 +11,7 @@ const options = [
 const renderTabs = (value: 'next' | 'matches' | 'replies' = 'next', disabled?: (id: string) => boolean) => {
     const onChange = vi.fn();
     const {getAllByRole} = render(
-        <Tabs options={options} value={value} onChange={onChange} label="Note context" disabled={disabled}/>,
+        <Tabs options={options} value={value} onChange={onChange} label="Note context" {...(disabled !== undefined ? {disabled} : {})}/>,
     );
     return {tabs: getAllByRole('tab') as HTMLButtonElement[], onChange};
 };
@@ -29,30 +29,36 @@ describe('Tabs keyboard', () => {
 
     it('moves with arrows and wraps', () => {
         const {tabs, onChange} = renderTabs('next');
-        tabs[0].focus();
-        fireEvent.keyDown(tabs[0], {key: 'ArrowRight'});
-        expect(document.activeElement).toBe(tabs[1]);
+        const [firstTab, secondTab, thirdTab] = tabs;
+        if (!firstTab || !secondTab || !thirdTab) throw new Error('expected three tabs');
+        firstTab.focus();
+        fireEvent.keyDown(firstTab, {key: 'ArrowRight'});
+        expect(document.activeElement).toBe(secondTab);
         expect(onChange).toHaveBeenCalledWith('matches');
 
-        fireEvent.keyDown(tabs[1], {key: 'ArrowLeft'});
-        expect(document.activeElement).toBe(tabs[0]);
+        fireEvent.keyDown(secondTab, {key: 'ArrowLeft'});
+        expect(document.activeElement).toBe(firstTab);
 
-        fireEvent.keyDown(tabs[0], {key: 'ArrowLeft'});
-        expect(document.activeElement).toBe(tabs[2]);
+        fireEvent.keyDown(firstTab, {key: 'ArrowLeft'});
+        expect(document.activeElement).toBe(thirdTab);
     });
 
     it('jumps to the ends with Home and End', () => {
         const {tabs} = renderTabs('matches');
-        fireEvent.keyDown(tabs[1], {key: 'End'});
-        expect(document.activeElement).toBe(tabs[2]);
+        const [firstTab, secondTab, thirdTab] = tabs;
+        if (!firstTab || !secondTab || !thirdTab) throw new Error('expected three tabs');
+        fireEvent.keyDown(secondTab, {key: 'End'});
+        expect(document.activeElement).toBe(thirdTab);
 
-        fireEvent.keyDown(tabs[2], {key: 'Home'});
-        expect(document.activeElement).toBe(tabs[0]);
+        fireEvent.keyDown(thirdTab, {key: 'Home'});
+        expect(document.activeElement).toBe(firstTab);
     });
 
     it('skips disabled tabs', () => {
         const {tabs} = renderTabs('next', id => id === 'matches');
-        fireEvent.keyDown(tabs[0], {key: 'ArrowRight'});
-        expect(document.activeElement).toBe(tabs[2]);
+        const [firstTab, , thirdTab] = tabs;
+        if (!firstTab || !thirdTab) throw new Error('expected three tabs');
+        fireEvent.keyDown(firstTab, {key: 'ArrowRight'});
+        expect(document.activeElement).toBe(thirdTab);
     });
 });

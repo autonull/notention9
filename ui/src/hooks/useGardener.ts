@@ -88,7 +88,7 @@ export function useGardener() {
             for (const attr of newAttributes) {
                 newAttrsMap[attr.key] = {
                     type: attr.type,
-                    description: attr.description,
+                    ...(attr.description !== undefined ? {description: attr.description} : {}),
                     operators: {
                         real: ['is', 'is not'],
                         imaginary: attr.type === 'number' || attr.type === 'date'
@@ -127,7 +127,7 @@ export function useGardener() {
 
                 // Also check if we already added it to newAttrsMap in this batch (though usually duplicates are filtered upstream or just overwritten)
                 if (!keyExists && !newAttrsMap[prop.key]) {
-                    const val = prop.values[0];
+                    const val = prop.values[0] ?? '';
                     let type: 'string' | 'number' | 'date' = 'string';
 
                     if (!isNaN(parseFloat(val))) type = 'number';

@@ -157,7 +157,8 @@ export function summarizeMatch(result: {
     const assumed = result.assumptions ?? [];
     const parts = [`Matched ${matched} of ${required} requirements`];
     if (missing.length > 0) parts.push(`missing ${missing.slice(0, 2).join(', ')}`);
-    if (assumed.length > 0) parts.push(`assumed ${assumed[0].key} from ${assumed[0].source}`);
+    const firstAssumed = assumed[0];
+    if (firstAssumed) parts.push(`assumed ${firstAssumed.key} from ${firstAssumed.source}`);
     return `${parts.join('; ')}.`;
 }
 

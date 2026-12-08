@@ -39,7 +39,7 @@ const CATEGORIES: { id: string; label: string; icon: LucideIcon; order: number }
 ];
 
 function getCategoryInfo(category?: string) {
-    return CATEGORIES.find(c => c.id === category) ?? CATEGORIES[CATEGORIES.length - 1];
+    return CATEGORIES.find(c => c.id === category) ?? CATEGORIES[CATEGORIES.length - 1]!;
 }
 
 function formatShortcut(shortcut?: { key: string; ctrl?: boolean; meta?: boolean; shift?: boolean; alt?: boolean }) {

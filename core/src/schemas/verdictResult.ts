@@ -98,7 +98,7 @@ export interface ExtendedRunVerdict extends Omit<RunVerdict, 'caseVerdicts' | 'p
         judgeProvenance: JudgeProvenance;
     };
     governanceGatePassed: boolean;    // Only 'measured' can auto-activate
-    governanceReason?: string;
+    governanceReason?: string | undefined;
 }
 
 export const extendedRunVerdictSchema = z.object({

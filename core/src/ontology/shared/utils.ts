@@ -10,10 +10,10 @@ import { deepClone } from '../../utils/common.js';
 
 export interface TreeNode {
     id: string;
-    label?: string;
-    children?: TreeNode[];
-    attributes?: Record<string, unknown>;
-    requiredAttributes?: string[];
+    label?: string | undefined;
+    children?: TreeNode[] | undefined;
+    attributes?: Record<string, unknown> | undefined;
+    requiredAttributes?: string[] | undefined;
 }
 
 export const traverseTree = (

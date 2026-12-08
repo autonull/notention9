@@ -8,12 +8,12 @@ import {applyFormat, type FormatAction} from './formatCommands';
 import type {Note, Template} from '@notention/core';
 
 interface GetExtensionsProps {
-    getProperties: () => { id: string; label: string; description?: string }[];
-    getTags: () => { id: string; label: string; description?: string }[];
+    getProperties: () => { id: string; label: string; description?: string | undefined }[];
+    getTags: () => { id: string; label: string; description?: string | undefined }[];
     getNotes: () => Note[];
     getTemplates: () => Template[];
-    onOpenPropertyModal?: (key: string) => void;
-    onMagic?: () => void;
+    onOpenPropertyModal?: ((key: string) => void) | undefined;
+    onMagic?: (() => void) | undefined;
 }
 
 interface SlashCommandAttrs extends MentionNodeAttrs {

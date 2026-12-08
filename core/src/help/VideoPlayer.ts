@@ -182,7 +182,7 @@ export class VideoPlayer {
     for (const line of lines) {
       const timeMatch = line.match(/(\d{2}:\d{2}:\d{2}\.\d{3}) --> (\d{2}:\d{2}:\d{2}\.\d{3})/);
       if (timeMatch) {
-        currentTime = this.parseTime(timeMatch[1]);
+        currentTime = this.parseTime(timeMatch[1]!);
         currentText = '';
       } else if (line.trim() && !line.startsWith('WEBVTT') && !line.startsWith('NOTE')) {
         currentText += (currentText ? ' ' : '') + line.trim();
@@ -193,7 +193,7 @@ export class VideoPlayer {
 
   private parseTime(timeStr: string): number {
     const [hours, minutes, seconds] = timeStr.split(':');
-    return parseInt(hours) * 3600 + parseInt(minutes) * 60 + parseFloat(seconds);
+    return parseInt(hours ?? '') * 3600 + parseInt(minutes ?? '') * 60 + parseFloat(seconds ?? '');
   }
 
   private clearCaptionInterval(): void {

@@ -99,4 +99,5 @@ data/*
 !data/skills/manifest.json
 optimize/test-*.mjs
 doc/uisg/matrix-*
+doc/uisg/axe-audit.jsonl
 core/src/generated/

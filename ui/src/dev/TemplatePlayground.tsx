@@ -180,7 +180,7 @@ export function TemplatePlayground(): JSX.Element {
     }
 
     function generateMockComponent(surface: SurfaceData, shape: string, target: string): string {
-        const componentName = surface.component ?? surface.id.replace('surface.', '').replace(/-./g, m => m[1].toUpperCase());
+        const componentName = surface.component ?? surface.id.replace('surface.', '').replace(/-./g, m => (m[1] ?? '').toUpperCase());
         
         if (target === 'react') {
             return `// Generated React Component for ${surface.id} (${shape})
@@ -238,7 +238,7 @@ function PropsPanel({ props }: { props: any }) {
     }
 
     function generateMockTest(surface: SurfaceData, shape: string, target: string): string {
-        const componentName = surface.component ?? surface.id.replace('surface.', '').replace(/-./g, m => m[1].toUpperCase());
+        const componentName = surface.component ?? surface.id.replace('surface.', '').replace(/-./g, m => (m[1] ?? '').toUpperCase());
         
         if (target === 'react') {
             return `// Generated Test for ${surface.id} (${shape})

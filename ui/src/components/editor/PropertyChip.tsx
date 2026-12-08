@@ -45,7 +45,7 @@ export function PropertyChip({node}: PropertyViewProps) {
 
     // Use icon from definition if available, fallback to node attr or default
     const effectiveIcon = definition?.icon || icon;
-    const IconComponent = effectiveIcon && effectiveIcon in ICON_MAP ? ICON_MAP[effectiveIcon] : TagIcon;
+    const IconComponent = (effectiveIcon ? ICON_MAP[effectiveIcon] : undefined) ?? TagIcon;
 
     const validation = useMemo(() => {
         return validateAttributeValue(name, operator, value, definition);

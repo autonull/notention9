@@ -33,8 +33,8 @@ export function discoverSequentialPatterns(
     );
 
     for (let i = 0; i < sortedNotes.length - 1; i++) {
-        const currentNote = sortedNotes[i];
-        const nextNote = sortedNotes[i + 1];
+        const currentNote = sortedNotes[i]!;
+        const nextNote = sortedNotes[i + 1]!;
 
         const timeDiff = new Date(nextNote.updatedAt).getTime() - new Date(currentNote.updatedAt).getTime();
 

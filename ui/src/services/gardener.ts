@@ -48,7 +48,7 @@ export class Gardener {
 export type AttributeDefinition = {
     key: string;
     type: OntologyAttribute['type'];
-    description?: string;
+    description?: string | undefined;
     usageCount: number;
     sampleValues: string[];
 };

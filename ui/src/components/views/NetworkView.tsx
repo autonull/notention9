@@ -26,7 +26,7 @@ export function NetworkView({matchAgainst}: NetworkViewProps) {
         profiles,
         applyMatchToNote,
         forkNote,
-    } = useNetwork({matchAgainst});
+    } = useNetwork(matchAgainst === undefined ? {} : {matchAgainst});
 
     const [activeFilterId, setActiveFilterId] = useState<string>('all');
 
@@ -81,7 +81,7 @@ export function NetworkView({matchAgainst}: NetworkViewProps) {
                     isLoading={isLoading}
                     sortedEvents={filteredEvents}
                     profiles={profiles}
-                    onApplyMatch={matchAgainst ? applyMatchToNote : undefined}
+                    onApplyMatch={matchAgainst ? (event) => void applyMatchToNote(matchAgainst, event) : undefined}
                     onFork={forkNote}
                 />
             </div>

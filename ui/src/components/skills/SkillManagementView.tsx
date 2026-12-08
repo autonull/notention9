@@ -18,7 +18,7 @@ interface SkillDisplay {
     autoExecute: boolean;
     domains: string[];
     requiresAuth: boolean;
-    lastExecuted?: number;
+    lastExecuted?: number | undefined;
     executionCount: number;
     successCount: number;
 }
@@ -58,7 +58,7 @@ export function SkillManagementView() {
                     autoExecute: approval?.autoExecute ?? false,
                     domains: skill.metadata?.domains || [],
                     requiresAuth: skill.metadata?.requiresAuth || false,
-                    lastExecuted: skillHistory.length > 0 ? skillHistory[skillHistory.length - 1].timestamp : undefined,
+                    lastExecuted: skillHistory.length > 0 ? skillHistory[skillHistory.length - 1]!.timestamp : undefined,
                     executionCount: skillHistory.length,
                     successCount: skillHistory.filter(h => h.success).length
                 };
@@ -82,7 +82,7 @@ export function SkillManagementView() {
                 ...skill,
                 approved: approval?.autoExecute ?? false,
                 autoExecute: approval?.autoExecute ?? false,
-                lastExecuted: skillHistory.length > 0 ? skillHistory[skillHistory.length - 1].timestamp : undefined,
+                lastExecuted: skillHistory.length > 0 ? skillHistory[skillHistory.length - 1]!.timestamp : undefined,
                 executionCount: skillHistory.length,
                 successCount: skillHistory.filter(h => h.success).length
             };

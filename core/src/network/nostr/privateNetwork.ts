@@ -11,7 +11,7 @@ export interface NetworkInvite {
     name: string;
     relays: string[];
     adminPubkey: string;
-    nip42Token?: string;
+    nip42Token?: string | undefined;
     createdAt: number;
     version: number;
 }
@@ -30,7 +30,7 @@ export interface NetworkState {
     relays: string[];
     adminPubkey: string;
     members: Map<string, NetworkMember>;
-    nip42Token?: string;
+    nip42Token?: string | undefined;
     createdAt: number;
     updatedAt: number;
 }
@@ -267,7 +267,8 @@ export function verifyInviteEvent(event: SignedInviteEvent): boolean {
     if (event.kind !== 35001) return false;
     if (!verifyEvent(event)) return false;
     const dTag = event.tags.find(t => t[0] === 'd');
-    if (!dTag || !dTag[1].startsWith('invite_')) return false;
+    const dValue = dTag?.[1];
+    if (dValue === undefined || !dValue.startsWith('invite_')) return false;
     return true;
 }
 
@@ -275,7 +276,8 @@ export function verifyMemberEvent(event: SignedMemberEvent): boolean {
     if (event.kind !== 35002) return false;
     if (!verifyEvent(event)) return false;
     const dTag = event.tags.find(t => t[0] === 'd');
-    if (!dTag || !dTag[1].startsWith('member_')) return false;
+    const dValue = dTag?.[1];
+    if (dValue === undefined || !dValue.startsWith('member_')) return false;
     return true;
 }
 
@@ -283,7 +285,8 @@ export function verifyRelayEvent(event: SignedRelayEvent): boolean {
     if (event.kind !== 35003) return false;
     if (!verifyEvent(event)) return false;
     const dTag = event.tags.find(t => t[0] === 'd');
-    if (!dTag || !dTag[1].startsWith('relay_')) return false;
+    const dValue = dTag?.[1];
+    if (dValue === undefined || !dValue.startsWith('relay_')) return false;
     return true;
 }
 
@@ -291,7 +294,8 @@ export function verifyRevokeEvent(event: SignedRevokeEvent): boolean {
     if (event.kind !== 35004) return false;
     if (!verifyEvent(event)) return false;
     const dTag = event.tags.find(t => t[0] === 'd');
-    if (!dTag || !dTag[1].startsWith('revoke_')) return false;
+    const dValue = dTag?.[1];
+    if (dValue === undefined || !dValue.startsWith('revoke_')) return false;
     return true;
 }
 
@@ -356,7 +360,7 @@ export class PrivateNetworkManager {
 
         const invite = generateInvite(name, relays, adminPrivkey, nip42Token);
         
-        this.network = {
+        const network: NetworkState = {
             id: `net_${adminPubkey}_${invite.createdAt}`,
             name: invite.name,
             relays: [...invite.relays],
@@ -366,8 +370,9 @@ export class PrivateNetworkManager {
             createdAt: invite.createdAt,
             updatedAt: invite.createdAt,
         };
+        this.network = network;
 
-        this.network.members.set(adminPubkey, {
+        network.members.set(adminPubkey, {
             npub: npubEncode(adminPubkey),
             pubkey: adminPubkey,
             role: 'admin',
@@ -381,26 +386,25 @@ export class PrivateNetworkManager {
         const memberPubkey = getPublicKey(hexToBytes(memberPrivkey));
         const memberNpub = npubEncode(memberPubkey);
 
-        if (!this.network) {
-            this.network = {
-                id: `net_${invite.adminPubkey}_${invite.createdAt}`,
-                name: invite.name,
-                relays: [...invite.relays],
-                adminPubkey: invite.adminPubkey,
-                members: new Map(),
-                nip42Token: invite.nip42Token,
-                createdAt: invite.createdAt,
-                updatedAt: Date.now(),
-            };
-        }
+        const network: NetworkState = this.network ?? {
+            id: `net_${invite.adminPubkey}_${invite.createdAt}`,
+            name: invite.name,
+            relays: [...invite.relays],
+            adminPubkey: invite.adminPubkey,
+            members: new Map(),
+            nip42Token: invite.nip42Token,
+            createdAt: invite.createdAt,
+            updatedAt: Date.now(),
+        };
+        this.network = network;
 
-        if (this.network.adminPubkey !== invite.adminPubkey) {
+        if (network.adminPubkey !== invite.adminPubkey) {
             throw new Error('Invite admin mismatch');
         }
 
-        const existingMember = this.network.members.get(memberPubkey);
+        const existingMember = network.members.get(memberPubkey);
         if (existingMember) {
-            return this.network;
+            return network;
         }
 
         const member: NetworkMember = {
@@ -411,12 +415,12 @@ export class PrivateNetworkManager {
             invitedBy: invite.adminPubkey,
         };
 
-        this.network.members.set(memberPubkey, member);
-        this.network.updatedAt = Date.now();
+        network.members.set(memberPubkey, member);
+        network.updatedAt = Date.now();
 
         this.emit('member_added', member);
 
-        return this.network;
+        return network;
     }
 
     getNetwork(): NetworkState | null {

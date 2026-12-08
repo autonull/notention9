@@ -18,17 +18,17 @@ export interface EditorControlsProps {
     isPublishing: boolean;
     isPublished: boolean;
     actionLabel: string;
-    onSaveTemplate?: () => void;
-    onExport?: () => void;
-    onCopyContent?: () => void;
-    onMagic?: () => void;
-    onInsertTemplate?: () => void;
-    canUndo?: boolean;
-    canRedo?: boolean;
-    onUndo?: () => void;
-    onRedo?: () => void;
-    onAutoTag?: () => void;
-    isAutoTagging?: boolean;
+    onSaveTemplate?: (() => void) | undefined;
+    onExport?: (() => void) | undefined;
+    onCopyContent?: (() => void) | undefined;
+    onMagic?: (() => void) | undefined;
+    onInsertTemplate?: (() => void) | undefined;
+    canUndo?: boolean | undefined;
+    canRedo?: boolean | undefined;
+    onUndo?: (() => void) | undefined;
+    onRedo?: (() => void) | undefined;
+    onAutoTag?: (() => void) | undefined;
+    isAutoTagging?: boolean | undefined;
 }
 
 /** Publish is the note's one primary. Everything else is overflow. */

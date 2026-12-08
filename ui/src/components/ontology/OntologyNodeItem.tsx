@@ -7,10 +7,10 @@ import {IconButton} from '../ui/Button';
 interface OntologyNodeProps {
     node: OntologyNode;
     level: number;
-    usageStats?: Map<string, number>;
-    isEditing?: boolean;
-    onAddChild?: (parentId: string) => void;
-    onDeleteNode?: (nodeId: string) => void;
+    usageStats?: Map<string, number> | undefined;
+    isEditing?: boolean | undefined;
+    onAddChild?: ((parentId: string) => void) | undefined;
+    onDeleteNode?: ((nodeId: string) => void) | undefined;
 }
 
 export function OntologyNodeItem({

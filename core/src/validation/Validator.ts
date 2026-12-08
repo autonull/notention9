@@ -324,7 +324,7 @@ export function createValidator<T>(schema: Schema<T>): Validator<T> {
  */
 export function composeValidators<T>(...validators: Validator<T>[]): Validator<T> {
     return {
-        schema: validators[0].schema, // Use first schema as reference
+        schema: validators[0]!.schema, // Use first schema as reference
         validate(data: unknown): ValidationResult<T> {
             let allIssues: ValidationIssue[] = [];
             let repaired = false;
@@ -355,7 +355,7 @@ export function composeValidators<T>(...validators: Validator<T>[]): Validator<T
  */
 export function fallbackValidators<T>(...validators: Validator<T>[]): Validator<T> {
     return {
-        schema: validators[0].schema,
+        schema: validators[0]!.schema,
         validate(data: unknown): ValidationResult<T> {
             for (const validator of validators) {
                 const result = validator.validate(data);
@@ -364,7 +364,7 @@ export function fallbackValidators<T>(...validators: Validator<T>[]): Validator<
                 }
             }
             // Return last failure
-            return validators[validators.length - 1].validate(data);
+            return validators[validators.length - 1]!.validate(data);
         },
     };
 }

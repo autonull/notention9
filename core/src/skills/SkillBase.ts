@@ -70,8 +70,9 @@ export abstract class SkillBase implements Skill {
       p.key === 'name' || p.key === 'title' || p.key === 'role'
     );
 
-    if (titleProps.length > 0 && titleProps[0].values.length > 0) {
-      return titleProps[0].values[0];
+    const firstTitleProp = titleProps[0];
+    if (firstTitleProp && firstTitleProp.values.length > 0) {
+      return firstTitleProp.values[0]!;
     }
 
     return `Result from ${this.name}`;

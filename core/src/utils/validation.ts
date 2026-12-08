@@ -78,7 +78,7 @@ function validateNumber(value: string, definition: OntologyAttribute, operator: 
     if ((operator === 'between' || operator === 'is') && RANGE_REGEX.test(value)) {
         const [rMin, rMax] = value.split('-').map(v => parseFloat(v.trim()));
         const range = (definition as OntologyAttribute & { range?: [number, number] }).range;
-        if (range && (rMin < range[0] || rMax > range[1])) return { isValid: false, message: `Range must be within ${range[0]}-${range[1]}` };
+        if (range && rMin !== undefined && rMax !== undefined && (rMin < range[0] || rMax > range[1])) return { isValid: false, message: `Range must be within ${range[0]}-${range[1]}` };
         return { isValid: true, message: '' };
     }
     if (value.trim() === '' || isNaN(Number(value))) return { isValid: false, message: 'Value must be a number' };
@@ -136,7 +136,7 @@ function validateNumericValues(property: Property): string[] {
         const value = property.values[0];
         if (value?.includes('-')) {
             const [min, max] = value.split('-').map(parseFloat);
-            if (isNaN(min) || isNaN(max)) return [`Invalid range format: "${value}". Expected "min-max" numbers.`];
+            if (min === undefined || max === undefined || isNaN(min) || isNaN(max)) return [`Invalid range format: "${value}". Expected "min-max" numbers.`];
         }
         return [];
     }
@@ -199,7 +199,10 @@ export function validateNote(note: Note, ontology: OntologyNode[]): NoteValidati
 
     const context = createValidationContext(ontology);
     const propertyResults = note.properties.map(p => validatePropertyCore(p, context, false));
-    errors.push(...propertyResults.flatMap((r, i) => r.isValid ? [] : r.errors.map(e => `Property '${note.properties[i].key}': ${e}`)));
+    errors.push(...propertyResults.flatMap((r, i) => {
+        const prop = note.properties[i];
+        return r.isValid || !prop ? [] : r.errors.map(e => `Property '${prop.key}': ${e}`);
+    }));
     warnings.push(...propertyResults.flatMap(r => r.warnings ?? []));
 
     const noteCanonicalKeys = new Set(note.properties.map(p => p.key));

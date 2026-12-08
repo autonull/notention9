@@ -15,7 +15,7 @@ export interface PropertyMatch {
     offerProp: Property;
     compatibility: number;
     reason: string;
-    details?: MatchDetails;
+    details?: MatchDetails | undefined;
 }
 
 export interface ScoreBreakdown {

@@ -153,6 +153,7 @@ export function NotesView() {
         if (undoStack.length === 0) return;
         
         const lastAction = undoStack[undoStack.length - 1];
+        if (!lastAction) return;
         setUndoStack(prev => prev.slice(0, -1));
         
         if (lastAction.action === 'delete') {
@@ -318,7 +319,7 @@ export function NotesView() {
                     <div className="flex items-center gap-2 px-4 py-3 rounded-lg border border-[var(--app-line)] bg-[var(--app-panel)] shadow-[var(--app-shadow)]">
                         <RefreshIcon className="h-5 w-5 text-[var(--app-accent)]" />
                         <span className="text-sm text-[var(--app-text)]">
-                            {undoStack[undoStack.length - 1].action === 'delete' ? 'Note deleted' : 'Note restored'}
+                            {undoStack[undoStack.length - 1]!.action === 'delete' ? 'Note deleted' : 'Note restored'}
                         </span>
                         <Button
                             size="sm"

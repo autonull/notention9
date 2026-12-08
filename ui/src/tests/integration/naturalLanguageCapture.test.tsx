@@ -89,7 +89,9 @@ describe('Natural Language Capture End-to-End (P1)', () => {
             });
 
             // Accept the first suggestion
-            fireEvent.click(screen.getAllByTestId('describe-it-accept')[0]);
+            const acceptBtn = screen.getAllByTestId('describe-it-accept')[0];
+            if (!acceptBtn) throw new Error('accept button not found');
+            fireEvent.click(acceptBtn);
 
             // Apply accepted
             fireEvent.click(screen.getByTestId('describe-it-apply'));
@@ -123,7 +125,9 @@ describe('Natural Language Capture End-to-End (P1)', () => {
 
             // Reject the first suggestion
             const before = screen.getAllByTestId('describe-it-suggestion').length;
-            fireEvent.click(screen.getAllByTestId('describe-it-reject')[0]);
+            const rejectBtn = screen.getAllByTestId('describe-it-reject')[0];
+            if (!rejectBtn) throw new Error('reject button not found');
+            fireEvent.click(rejectBtn);
 
             await waitFor(() => {
                 expect(screen.queryAllByTestId('describe-it-suggestion')).toHaveLength(before - 1);

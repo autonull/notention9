@@ -43,7 +43,7 @@ function generateReferenceContent(node: OntologyNode): string {
         const relevantKeys = [...required];
 
         Object.keys(node.attributes).filter(key => required.includes(key)).forEach(key => {
-            const attr = node.attributes![key];
+            const attr = node.attributes![key]!;
             content += `<p>${propertyToHtml({
                 key,
                 operator: getDefaultOperator(attr),
@@ -78,7 +78,7 @@ function getDefaultValue(attr: OntologyAttribute): string {
         case 'number': return '0';
         case 'date': return 'YYYY-MM-DD';
         case 'datetime': return 'YYYY-MM-DD HH:mm';
-        case 'enum': return attr.options ? attr.options[0] : 'value';
+        case 'enum': return attr.options?.[0] ?? 'value';
         case 'geo': return 'Location';
         case 'string': return 'text';
         default: return 'value';

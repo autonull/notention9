@@ -1,8 +1,23 @@
 import {test, expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import {appendFileSync} from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {seed} from '../support/seed';
 import {settle} from '../support/settle';
 import {defaultSettings, demoNotes} from '../fixtures/workspace';
+
+// Evidence for metric.a11y-critical/serious-violations: one JSON line per
+// view appended to doc/uisg/axe-audit.jsonl; `collectGraphMetrics` sums
+// the last 24h.
+const AXE_AUDIT_FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../../doc/uisg/axe-audit.jsonl');
+const recordAxe = (view: string, theme: string, critical: number, serious: number) => {
+    try {
+        appendFileSync(AXE_AUDIT_FILE, JSON.stringify({at: new Date().toISOString(), theme, view, critical, serious}) + '\n');
+    } catch {
+        // Evidence write must never fail the audit itself.
+    }
+};
 
 const VIEWS = [
     {name: 'Notes', hash: '#/notes'},
@@ -41,6 +56,8 @@ for (const theme of ['dark', 'light'] as const) {
                 }
             }
 
+            recordAxe(view.name, theme, critical.length, serious.length);
+
             expect(critical.length, `Critical violations on ${theme} ${view.name}`).toBe(0);
             expect(serious.length, `Serious violations on ${theme} ${view.name}`).toBe(0);
         });
@@ -70,6 +87,8 @@ for (const theme of ['dark', 'light'] as const) {
                 }
             }
         }
+
+        recordAxe('Note with rail open', theme, critical.length, serious.length);
 
         expect(critical.length, `Critical violations on ${theme} Note with rail open`).toBe(0);
         expect(serious.length, `Serious violations on ${theme} Note with rail open`).toBe(0);

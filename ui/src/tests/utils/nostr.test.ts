@@ -31,8 +31,8 @@ describe('utils/nostr', () => {
             ];
             const props = extractPropertiesFromTags(tags);
             expect(props).toHaveLength(1);
-            expect(props[0].values).toContain('react');
-            expect(props[0].values).toContain('node');
+            expect(props[0]?.values).toContain('react');
+            expect(props[0]?.values).toContain('node');
         });
     });
 
@@ -57,7 +57,7 @@ describe('utils/nostr', () => {
             expect(note.content).toBe('Hello World');
             expect(note.tags).toEqual(['tag1']);
             expect(note.properties).toHaveLength(1);
-            expect(note.properties[0].key).toBe('prop1');
+            expect(note.properties[0]?.key).toBe('prop1');
             expect(note.nostrEventId).toBe('123');
             expect(note.createdAt).toBe(new Date(1672531200 * 1000).toISOString());
         });

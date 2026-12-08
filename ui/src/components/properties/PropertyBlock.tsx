@@ -212,7 +212,7 @@ export function PropertyBlock({
                                 className="p-1 text-[var(--app-muted)] hover:text-[var(--color-success-text)] hover:bg-[var(--color-success-bg)] rounded transition-colors"
                                 onClick={(e) => {
                                     e.stopPropagation();
-                                    recordFriction({ workflow: 'match', seam: 'property', kind: 'match_accepted', count: 1, noteId: property.sourceSpan ? undefined : undefined });
+                                    recordFriction({ workflow: 'match', seam: 'property', kind: 'match_accepted', count: 1 });
                                 }}
                                 title="Accept property"
                             >

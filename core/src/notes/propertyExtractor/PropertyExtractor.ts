@@ -65,11 +65,11 @@ export const extractRegexProps = (text: string, ontologyService: OntologyService
   const props: Property[] = [];
 
   const sendToMatch = text.match(PATTERNS.SEND_TO);
-  if (sendToMatch) props.push({ key: 'to', operator: 'send to', values: [sendToMatch[1]] });
+  if (sendToMatch) props.push({ key: 'to', operator: 'send to', values: [sendToMatch[1]!] });
 
   const channelMatch = text.match(PATTERNS.CHANNEL);
   if (channelMatch) {
-    const channel = channelMatch[1].toLowerCase();
+    const channel = channelMatch[1]!.toLowerCase();
     if (ontologyService.getEnumOptions('channel')?.includes(channel)) {
       props.push({ key: 'channel', operator: 'is', values: [channel] });
     }
@@ -77,15 +77,15 @@ export const extractRegexProps = (text: string, ontologyService: OntologyService
 
   const phoneMatch = text.match(REGEX.PHONE);
   if (phoneMatch && !props.some(p => p.key === 'to')) {
-    props.push({ key: 'from', operator: 'is', values: [phoneMatch[1]] });
+    props.push({ key: 'from', operator: 'is', values: [phoneMatch[1]!] });
   }
 
   const emailMatch = text.match(REGEX.EMAIL);
-  if (emailMatch) props.push({ key: 'email', operator: 'is', values: [emailMatch[1]] });
+  if (emailMatch) props.push({ key: 'email', operator: 'is', values: [emailMatch[1]!] });
 
   const budgetMatch = text.match(REGEX.BUDGET);
   if (budgetMatch) {
-    const amount = (budgetMatch[1] || budgetMatch[2]).replace(/,/g, '');
+    const amount = (budgetMatch[1] || budgetMatch[2])!.replace(/,/g, '');
     props.push({ key: 'budget', operator: 'is', values: [amount] });
   }
 
@@ -105,7 +105,7 @@ export const extractDate = (text: string): Property[] => {
 
   const date = new Date();
   date.setDate(date.getDate() + pattern.offset);
-  return [{ key: 'date', operator: 'is', values: [date.toISOString().split('T')[0]] }];
+  return [{ key: 'date', operator: 'is', values: [date.toISOString().split('T')[0]!] }];
 };
 
 export const extractFuzzy = (text: string, ontologyService: OntologyService): Property[] => {
@@ -118,7 +118,7 @@ export const extractFuzzy = (text: string, ontologyService: OntologyService): Pr
     if (!match || existingKeys.has(match)) return [];
 
     const nextWord = words[i + 1];
-    if (nextWord.length > 2 && !STOP_WORDS.has(nextWord.toLowerCase())) {
+    if (nextWord && nextWord.length > 2 && !STOP_WORDS.has(nextWord.toLowerCase())) {
       existingKeys.add(match);
       return [{ key: match, operator: 'contains', values: [nextWord] }];
     }

@@ -5,6 +5,19 @@ import { ROOT } from './paths.js';
 import { EFFECT_ACTIONS } from '@notention/core';
 
 
+/**
+ * Graph metrics with a real collector (see metrics.ts collectGraphMetrics).
+ * An `implemented` metric node must appear here; planned/candidate nodes
+ * are targets that may not have a collector yet.
+ */
+export const METRIC_COLLECTORS: Record<string, { unit: string; source: string }> = {
+    'bundle-size': { unit: 'KB', source: 'matrix cell metrics.bundleSizeKb' },
+    'load-time': { unit: 'ms', source: 'matrix cell durationMs' },
+    'settings-task-time': { unit: 's', source: 'matrix settings-journey metrics.taskTimeMs' },
+    'a11y-critical-violations': { unit: 'count', source: 'axe-audit.jsonl (axe-audit.spec.ts)' },
+    'a11y-serious-violations': { unit: 'count', source: 'axe-audit.jsonl (axe-audit.spec.ts)' },
+};
+
 export interface ComponentRegistry {
     components: Map<string, { file: string; exports: string[] }>;
     duplicates: string[];
@@ -109,6 +122,9 @@ export function validateAgainstRegistry(
         }
         if (node.type === 'effect' && !(node.registryId in EFFECT_ACTIONS)) {
             errors.push(`Effect ${node.id} has no runtime definition for ${node.registryId}`);
+        }
+        if (node.type === 'metric' && node.status === 'implemented' && !(node.registryId in METRIC_COLLECTORS)) {
+            errors.push(`Metric ${node.id} is implemented but has no collector for ${node.registryId}`);
         }
     }
 

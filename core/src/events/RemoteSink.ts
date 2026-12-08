@@ -21,7 +21,7 @@ export class RemoteSink implements EventSink {
     enabled: boolean;
     sampleRate: number;
     private endpoint: string;
-    private apiKey?: string;
+    private apiKey?: string | undefined;
     private batchSize: number;
     private flushIntervalMs: number;
     private timeoutMs: number;

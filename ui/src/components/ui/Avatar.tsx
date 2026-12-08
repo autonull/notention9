@@ -3,15 +3,15 @@ import { cn } from '../../utils/ui';
 import { componentTokens, colors } from '../../styles/tokens';
 
 export interface AvatarProps extends React.HTMLAttributes<HTMLDivElement> {
-    src?: string;
-    alt?: string;
-    name?: string;
-    size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
-    shape?: 'circle' | 'square';
-    status?: 'online' | 'offline' | 'busy' | 'away';
-    statusPosition?: 'bottom-right' | 'top-right' | 'bottom-left' | 'top-left';
+    src?: string | undefined;
+    alt?: string | undefined;
+    name?: string | undefined;
+    size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | undefined;
+    shape?: 'circle' | 'square' | undefined;
+    status?: 'online' | 'offline' | 'busy' | 'away' | undefined;
+    statusPosition?: 'bottom-right' | 'top-right' | 'bottom-left' | 'top-left' | undefined;
     /** Nostr public key for profile linking */
-    pubkey?: string;
+    pubkey?: string | undefined;
 }
 
 export function Avatar({

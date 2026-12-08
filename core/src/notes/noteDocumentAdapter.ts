@@ -167,7 +167,7 @@ const pmNodeToBlock = (
 
       block.content.push({
         text: child.text || '',
-        marks: runMarks.length > 0 ? runMarks : undefined,
+        ...(runMarks.length > 0 ? { marks: runMarks } : {}),
       });
       charOffset += child.text?.length || 0;
     }
@@ -185,13 +185,14 @@ const pmNodeToBlock = (
  */
 const pmMarkToMark = (pmMark: PMMark): Mark => {
   if (pmMark.type === 'propertyRef') {
+    const propertyId = pmMark.attrs?.propertyId;
     return {
       type: 'propertyRef',
-      propertyId: pmMark.attrs?.propertyId as string,
-      attrs: pmMark.attrs,
+      ...(propertyId !== undefined ? { propertyId: propertyId as string } : {}),
+      ...(pmMark.attrs ? { attrs: pmMark.attrs } : {}),
     };
   }
-  return { type: pmMark.type as MarkType, attrs: pmMark.attrs };
+  return { type: pmMark.type as MarkType, ...(pmMark.attrs ? { attrs: pmMark.attrs } : {}) };
 };
 
 /**
@@ -292,10 +293,11 @@ const parseDOMToBlocks = (node: Node, blocks: Block[], listParentType?: 'ul' | '
       const text = child.textContent?.trim();
       if (text) {
         // Add as paragraph if no current block or last block is not a paragraph
-        if (blocks.length === 0 || blocks[blocks.length - 1].type !== 'paragraph') {
+        const lastBlock = blocks[blocks.length - 1];
+        if (!lastBlock || lastBlock.type !== 'paragraph') {
           blocks.push({ id: generateId(), type: 'paragraph', content: [{ text }] });
         } else {
-          blocks[blocks.length - 1].content.push({ text });
+          lastBlock.content.push({ text });
         }
       }
     } else if (child.nodeType === Node.ELEMENT_NODE) {
@@ -312,7 +314,7 @@ const parseDOMToBlocks = (node: Node, blocks: Block[], listParentType?: 'ul' | '
           blocks.push({
             id: generateId(),
             type: 'heading',
-            level: parseInt(tagName[1]),
+            level: parseInt(tagName.charAt(1)),
             content: [{ text: element.textContent?.trim() || '' }],
           });
           break;
@@ -357,8 +359,9 @@ const parseDOMToBlocks = (node: Node, blocks: Block[], listParentType?: 'ul' | '
           break;
         case 'br':
           // Force new paragraph
-          if (blocks.length > 0 && blocks[blocks.length - 1].type === 'paragraph') {
-            blocks[blocks.length - 1].content.push({ text: '\n' });
+          const lastBlock = blocks[blocks.length - 1];
+          if (lastBlock && lastBlock.type === 'paragraph') {
+            lastBlock.content.push({ text: '\n' });
           } else {
             blocks.push({ id: generateId(), type: 'paragraph', content: [{ text: '' }] });
           }
@@ -377,7 +380,7 @@ const parseDOMToBlocks = (node: Node, blocks: Block[], listParentType?: 'ul' | '
 const parseHtmlRegexToBlocks = (html: string, blocks: Block[]): void => {
   // Simple regex-based block parsing
   const blockPatterns = [
-    { regex: /<h([1-6])[^>]*>(.*?)<\/h[1-6]>/gis, type: 'heading' as const, levelExtractor: (match: RegExpMatchArray) => parseInt(match[1]) },
+    { regex: /<h([1-6])[^>]*>(.*?)<\/h[1-6]>/gis, type: 'heading' as const, levelExtractor: (match: RegExpMatchArray) => parseInt(match[1]!) },
     { regex: /<p[^>]*>(.*?)<\/p>/gis, type: 'paragraph' as const },
     { regex: /<ul[^>]*>(.*?)<\/ul>/gis, type: 'list' as const, listType: 'bullet' as const },
     { regex: /<ol[^>]*>(.*?)<\/ol>/gis, type: 'list' as const, listType: 'ordered' as const },

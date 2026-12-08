@@ -50,7 +50,7 @@ export interface CaseVerdict {
     otherMetrics: MetricVerdict[];
     floors: FloorCheck[];
     excluded: boolean;
-    excludeReason?: string;
+    excludeReason?: string | undefined;
 }
 
 export interface RunVerdict {

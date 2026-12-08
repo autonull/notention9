@@ -10,7 +10,7 @@ export interface FlagDefinition {
     alias?: string;
     type: 'boolean' | 'string' | 'number';
     description: string;
-    default?: boolean | string | number;
+    default?: boolean | string | number | undefined;
 }
 
 export interface ParsedArgs {
@@ -19,12 +19,12 @@ export interface ParsedArgs {
 }
 
 export interface FlagMaps {
-    flagMap: Map<string, { type: 'boolean' | 'string' | 'number'; default?: boolean | string | number }>;
+    flagMap: Map<string, { type: 'boolean' | 'string' | 'number'; default?: boolean | string | number | undefined }>;
     aliasMap: Map<string, string>;
 }
 
 export function buildFlagMaps(flagDefinitions: FlagDefinition[]): FlagMaps {
-    const flagMap = new Map<string, { type: 'boolean' | 'string' | 'number'; default?: boolean | string | number }>();
+    const flagMap = new Map<string, { type: 'boolean' | 'string' | 'number'; default?: boolean | string | number | undefined }>();
     const aliasMap = new Map<string, string>();
 
     for (const flag of flagDefinitions) {
@@ -42,7 +42,7 @@ export function parseArgs(rawArgs: string[], { flagMap, aliasMap }: FlagMaps): P
     const flags: Record<string, boolean | string | number> = {};
 
     for (let i = 0; i < rawArgs.length; i++) {
-        const arg = rawArgs[i];
+        const arg = rawArgs[i]!;
 
         if (arg.startsWith('--')) {
             const flagName = arg.slice(2);
@@ -55,8 +55,8 @@ export function parseArgs(rawArgs: string[], { flagMap, aliasMap }: FlagMaps): P
 
             if (flagDef.type === 'boolean') {
                 flags[flagName] = true;
-            } else if (i + 1 < rawArgs.length && !rawArgs[i + 1].startsWith('-')) {
-                const value = rawArgs[++i];
+            } else if (i + 1 < rawArgs.length && !rawArgs[i + 1]!.startsWith('-')) {
+                const value = rawArgs[++i]!;
                 flags[flagName] = parseFlagValue(value, flagDef.type);
             } else if (flagDef.default !== undefined) {
                 flags[flagName] = flagDef.default;
@@ -65,7 +65,7 @@ export function parseArgs(rawArgs: string[], { flagMap, aliasMap }: FlagMaps): P
             }
         } else if (arg.startsWith('-') && arg.length === 2) {
             // Short flag
-            const alias = arg[1];
+            const alias = arg.charAt(1);
             const flagName = aliasMap.get(alias);
             if (!flagName) {
                 positional.push(arg);
@@ -74,8 +74,8 @@ export function parseArgs(rawArgs: string[], { flagMap, aliasMap }: FlagMaps): P
             const flagDef = flagMap.get(flagName)!;
             if (flagDef.type === 'boolean') {
                 flags[flagName] = true;
-            } else if (i + 1 < rawArgs.length && !rawArgs[i + 1].startsWith('-')) {
-                const value = rawArgs[++i];
+            } else if (i + 1 < rawArgs.length && !rawArgs[i + 1]!.startsWith('-')) {
+                const value = rawArgs[++i]!;
                 flags[flagName] = parseFlagValue(value, flagDef.type);
             } else if (flagDef.default !== undefined) {
                 flags[flagName] = flagDef.default;

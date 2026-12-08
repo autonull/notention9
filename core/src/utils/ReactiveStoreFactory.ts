@@ -146,7 +146,12 @@ export function createReactiveStore(initialState?: Partial<ReactiveStoreState>):
             notes: s.notes.map(n => n.id === id ? { ...n, deletedAt: new Date().toISOString() } : n)
         })),
         restoreNote: (id) => state.update(s => ({
-            notes: s.notes.map(n => n.id === id ? { ...n, deletedAt: undefined } : n)
+            notes: s.notes.map(n => {
+                if (n.id !== id) return n;
+                const copy = { ...n };
+                delete copy.deletedAt;
+                return copy;
+            })
         })),
         permanentlyDeleteNote: (id) => state.update(s => ({
             notes: s.notes.filter(n => n.id !== id)

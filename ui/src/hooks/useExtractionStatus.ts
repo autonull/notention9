@@ -16,6 +16,9 @@ function getBestProviderStatus(providers: ProviderConfig[]): {status: Extraction
         return {status: 'degraded', providerName: 'none', providerKind: 'heuristic'};
     }
     const best = providers[0];
+    if (!best) {
+        return {status: 'degraded', providerName: 'none', providerKind: 'heuristic'};
+    }
     if (best.kind === 'heuristic') {
         return {status: 'degraded', providerName: best.name, providerKind: best.kind};
     }

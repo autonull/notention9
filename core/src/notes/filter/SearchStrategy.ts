@@ -76,7 +76,7 @@ export class PropertySearchStrategy implements SearchStrategy {
       .filter(p => p.includes(':'))
       .map(p => {
         const [key, value] = p.split(':', 2);
-        return { key, value: value.replace(/"/g, '') };
+        return { key, value: (value ?? '').replace(/"/g, '') };
       });
 
     if (queries.length === 0) return notes;

@@ -17,8 +17,8 @@ interface SelectableAttribute {
     nodeId: string;
     nodeLabel: string;
     key: string;
-    description?: string;
-    score?: number; // Similarity score (0-1)
+    description?: string | undefined;
+    score?: number | undefined; // Similarity score (0-1)
 }
 
 export function OntologyAliasLinkModal({
@@ -76,6 +76,7 @@ export function OntologyAliasLinkModal({
     const handleConfirm = () => {
         if (!selectedAttribute) return;
         const [nodeId, key] = selectedAttribute.split(':');
+        if (!nodeId || !key) return;
         onConfirm(nodeId, key);
         onClose();
     };

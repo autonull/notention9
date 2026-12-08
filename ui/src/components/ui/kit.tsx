@@ -85,7 +85,7 @@ export function Segmented<T extends string>({
     );
 }
 
-export type TabOption<T extends string> = UiOption<T> & {count?: number};
+export type TabOption<T extends string> = UiOption<T> & {count?: number | undefined};
 
 interface TabsProps<T extends string> {
     options: Array<TabOption<T>>;

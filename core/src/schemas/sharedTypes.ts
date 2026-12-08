@@ -80,7 +80,7 @@ export interface LedgerEvent {
     revisionId?: string;
     evaluationId?: string;
     actor: 'system' | 'human' | 'model';
-    userId?: string;
+    userId?: string | undefined;
     modelId?: string;
     payload: LedgerPayload;
     timestamp: string;
@@ -164,8 +164,8 @@ export type LedgerPayload =
     | { type: 'revision:created'; revision: Revision }
     | { type: 'revision:evaluated'; revisionId: string; evaluationId: string; verdict: 'pass' | 'fail' | 'inconclusive' }
     | { type: 'revision:consented'; revisionId: string; userId: string }
-    | { type: 'revision:activated'; revisionId: string; previousRevisionId?: string }
-    | { type: 'revision:rolled-back'; revisionId: string; reason: string; rolledBackToRevisionId?: string }
+    | { type: 'revision:activated'; revisionId: string; previousRevisionId?: string | undefined }
+    | { type: 'revision:rolled-back'; revisionId: string; reason: string; rolledBackToRevisionId?: string | undefined }
     | { type: 'revision:superseded'; revisionId: string; supersededByRevisionId: string }
     | { type: 'revision:rejected'; revisionId: string; reason: string }
     | { type: 'consent:requested'; revisionId: string; userId: string }
@@ -175,11 +175,11 @@ export type LedgerPayload =
     | { type: 'optimizer:cycle:completed'; candidatesEvaluated: number; winners: number; losers: number; inconclusive: number; totalCost: OptimizerCost }
     | { type: 'optimizer:candidate:evaluated'; candidateId: string; seamRole: string; strategyId: string; verdict: string; primaryDelta: number }
     | { type: 'calibration:recorded'; record: CalibrationRecord }
-    | { type: 'match:accepted'; requestNoteId: string; offerNoteId: string; responseNoteId: string; score: number; userId?: string }
-    | { type: 'match:withdrawn'; responseNoteId: string; requestNoteId: string; offerNoteId: string; userId?: string }
-    | { type: 'match:rejected'; requestNoteId: string; offerNoteId: string; userId?: string }
-    | { type: 'action:approval'; request: { id: string; kind: string; scope: string; preview: string; capabilities: Array<{ type: string; scope: string }>; requestedAt: string; expiresAt: string; status: string; noteId?: string }; decision: { requestId: string; decision: 'approve' | 'deny'; decidedAt: string; reason?: string; scope?: string; undoUntil?: string } }
-    | { type: 'action:execution'; approvalId: string; requestId: string; kind: string; scope: string; executed: boolean; error?: string };
+    | { type: 'match:accepted'; requestNoteId: string; offerNoteId: string; responseNoteId: string; score: number; userId?: string | undefined }
+    | { type: 'match:withdrawn'; responseNoteId: string; requestNoteId: string; offerNoteId: string; userId?: string | undefined }
+    | { type: 'match:rejected'; requestNoteId: string; offerNoteId: string; userId?: string | undefined }
+    | { type: 'action:approval'; request: { id: string; kind: string; scope: string; preview: string; capabilities: Array<{ type: string; scope: string }>; requestedAt: string; expiresAt: string; status: string; noteId?: string }; decision: { requestId: string; decision: 'approve' | 'deny'; decidedAt: string; reason?: string | undefined; scope?: string | undefined; undoUntil?: string | undefined } }
+    | { type: 'action:execution'; approvalId: string; requestId: string; kind: string; scope: string; executed: boolean; error?: string | undefined };
 
 // --- Revision Store Types ---
 

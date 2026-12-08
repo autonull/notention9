@@ -22,18 +22,18 @@ export function getUpdatedSettings(notes: Note[], currentSettings: AppSettings):
         for (const prop of note.properties) {
             // Theme
             if (prop.key === 'theme' && prop.values.length > 0) {
-                const val = prop.values[0].toLowerCase();
+                const val = (prop.values[0] ?? '').toLowerCase();
                 if (val === 'light' || val === 'dark') {
                     desiredState.theme = val;
                 }
             }
             // Developer Mode
             if (prop.key === 'developer_mode' && prop.values.length > 0) {
-                desiredState.developerMode = prop.values[0].toLowerCase() === 'true';
+                desiredState.developerMode = (prop.values[0] ?? '').toLowerCase() === 'true';
             }
             // AI Enabled
             if (prop.key === 'ai_enabled' && prop.values.length > 0) {
-                desiredState.aiEnabled = prop.values[0].toLowerCase() === 'true';
+                desiredState.aiEnabled = (prop.values[0] ?? '').toLowerCase() === 'true';
             }
         }
     }

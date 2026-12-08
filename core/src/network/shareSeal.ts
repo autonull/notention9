@@ -13,8 +13,8 @@ export interface SealedSharePayload {
 
 export interface SealOptions {
     senderPrivkey: string;
-    recipientPubkey?: string;
-    expiresAt?: string;
+    recipientPubkey?: string | undefined;
+    expiresAt?: string | undefined;
 }
 
 export interface OpenOptions {
@@ -27,8 +27,8 @@ interface SealedEnvelope {
     audience: ShareAudience;
     envelope: ShareEnvelopeKind;
     hash: string;
-    expiresAt?: string;
-    payload?: string;
+    expiresAt?: string | undefined;
+    payload?: string | undefined;
 }
 
 const parseExpiry = (expiresAt?: string): number | null => {
@@ -91,9 +91,9 @@ export function sealShare(note: Note, disclosure: ShareDisclosure, options: Seal
 export function openShare(content: string, options?: OpenOptions): {
     envelope: ShareEnvelopeKind;
     body: string | null;
-    hash?: string;
-    expiresAt?: string;
-    fields?: Array<{key: string; values: string[]}>;
+    hash?: string | undefined;
+    expiresAt?: string | undefined;
+    fields?: Array<{key: string; values: string[]}> | undefined;
 } {
     if (!content.startsWith(SHARE_SEAL_PREFIX)) {
         return {envelope: 'public', body: content};

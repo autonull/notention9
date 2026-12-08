@@ -17,8 +17,8 @@ import { FuzzyMatcher } from '../utils/matching.js';
  */
 type WidgetMetadata = {
     type: WidgetType;
-    icon?: string;
-    options?: string[];
+    icon?: string | undefined;
+    options?: string[] | undefined;
     operators: string[];
 };
 

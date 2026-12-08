@@ -16,5 +16,5 @@ export const multiplyQuantities = (a: Quantity, b: Quantity): Quantity => {
   const unit = a.unit || b.unit;
   const semanticType = a.semanticType || b.semanticType || 'other';
 
-  return { value, unit, unitType: a.unit ? a.unitType : b.unitType, semanticType };
+  return { value, unit: unit as string, ...(a.unit ? (a.unitType ? { unitType: a.unitType } : {}) : (b.unitType ? { unitType: b.unitType } : {})), semanticType };
 };

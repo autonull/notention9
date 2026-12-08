@@ -22,7 +22,7 @@ export function ConflictGroup({noteId, conflicts, onSelectNote}: ConflictGroupPr
             <div className="bg-[var(--app-panel)] p-3 border-b border-[var(--app-line)] flex justify-between items-center">
                 <h4 className="font-bold text-[var(--app-text)] flex items-center gap-2">
                     <span className="text-[var(--app-muted)]">Note:</span>
-                    {conflicts[0].noteTitle || 'Untitled note'}
+                    {conflicts[0]?.noteTitle || 'Untitled note'}
                 </h4>
                 <button
                     onClick={() => onSelectNote(noteId)}

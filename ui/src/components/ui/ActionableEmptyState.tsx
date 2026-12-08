@@ -92,6 +92,7 @@ export function ActionableEmptyState(props: ActionableEmptyStateProps) {
   const help = useHelp();
   const variant = props.variant ?? 'notes-all';
   const config = EMPTY_STATE_CONFIGS[variant] ?? EMPTY_STATE_CONFIGS['notes-all'];
+  if (!config) return null;
   const helpTopicId = config.helpTopicId;
   return (
     <div className="empty-state" data-testid="empty-state-actionable" data-variant={variant}>

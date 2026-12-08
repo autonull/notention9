@@ -9,23 +9,27 @@ interface GhostPattern {
 
 const property = (key: string, values: string[], operator = 'is'): Property => ({key, operator, values});
 
+const capture = (match: RegExpMatchArray, index: number): string => match[index] ?? '';
+
 const GHOST_PATTERNS: GhostPattern[] = [
-    {regex: /^(Buy|Get|Purchase) (.+)$/i, properties: m => [property('task', ['buy']), property('item', [m[2]])]},
-    {regex: /^(Call|Phone|Ring) (.+)$/i, properties: m => [property('task', ['call']), property('person', [m[2]])]},
-    {regex: /^(Email|Mail|Write to) (.+)$/i, properties: m => [property('task', ['email']), property('person', [m[2]])]},
-    {regex: /^(Meet|Meeting with) (.+)$/i, properties: m => [property('task', ['meeting']), property('attendee', [m[2]])]},
-    {regex: /^(Remind me to|Task) (.+)$/i, properties: m => [property('task', ['todo']), property('description', [m[2]])]},
-    {regex: /^(Research|Look up) (.+)$/i, properties: m => [property('task', ['research']), property('topic', [m[2]])]},
-    {regex: /^(Idea|Note) (.+)$/i, properties: m => [property('type', ['idea']), property('content', [m[2]])]},
-    {regex: /^(Schedule|Book) (.+) at (.+)$/i, properties: m => [property('action', [m[1].toLowerCase()]), property('event', [m[2]]), property('time', [m[3]])]},
-    {regex: /^(Go to|Travel to|Visit) (.+)$/i, properties: m => [property('action', ['travel']), property('destination', [m[2]])]},
+    {regex: /^(Buy|Get|Purchase) (.+)$/i, properties: m => [property('task', ['buy']), property('item', [capture(m, 2)])]},
+    {regex: /^(Call|Phone|Ring) (.+)$/i, properties: m => [property('task', ['call']), property('person', [capture(m, 2)])]},
+    {regex: /^(Email|Mail|Write to) (.+)$/i, properties: m => [property('task', ['email']), property('person', [capture(m, 2)])]},
+    {regex: /^(Meet|Meeting with) (.+)$/i, properties: m => [property('task', ['meeting']), property('attendee', [capture(m, 2)])]},
+    {regex: /^(Remind me to|Task) (.+)$/i, properties: m => [property('task', ['todo']), property('description', [capture(m, 2)])]},
+    {regex: /^(Research|Look up) (.+)$/i, properties: m => [property('task', ['research']), property('topic', [capture(m, 2)])]},
+    {regex: /^(Idea|Note) (.+)$/i, properties: m => [property('type', ['idea']), property('content', [capture(m, 2)])]},
+    {regex: /^(Schedule|Book) (.+) at (.+)$/i, properties: m => [property('action', [capture(m, 1).toLowerCase()]), property('event', [capture(m, 2)]), property('time', [capture(m, 3)])]},
+    {regex: /^(Go to|Travel to|Visit) (.+)$/i, properties: m => [property('action', ['travel']), property('destination', [capture(m, 2)])]},
 ];
 
-const propertyNodes = (schema: Schema, properties: Property[]): ProseMirrorNode[] =>
-    properties.flatMap(p => [
-        schema.nodes.property.create({name: p.key, operator: p.operator, value: p.values.join(', ')}),
+const propertyNodes = (schema: Schema, properties: Property[]): ProseMirrorNode[] => {
+    const propertyNode = schema.nodes.property;
+    return propertyNode ? properties.flatMap(p => [
+        propertyNode.create({name: p.key, operator: p.operator, value: p.values.join(', ')}),
         schema.text(' '),
-    ]);
+    ]) : [];
+};
 
 export const GhostTextExtension = Extension.create({
     name: 'ghostText',

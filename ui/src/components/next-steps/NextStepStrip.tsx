@@ -7,10 +7,10 @@ import styles from './NextStepStrip.module.css';
 interface NextStepStripProps {
   note: Note | null;
   model: UseNextStepsReturn;
-  onOpenDrawer?: () => void;
+  onOpenDrawer?: (() => void) | undefined;
 }
 
-function DrawerButton({count, onOpenDrawer}: {count: number; onOpenDrawer?: () => void}) {
+function DrawerButton({count, onOpenDrawer}: {count: number; onOpenDrawer?: (() => void) | undefined}) {
   if (!onOpenDrawer || count <= 1) return null;
   return (
     <button
@@ -25,7 +25,7 @@ function DrawerButton({count, onOpenDrawer}: {count: number; onOpenDrawer?: () =
   );
 }
 
-function AppliedHint({step, count, onOpenDrawer}: {step: NextStep; count: number; onOpenDrawer?: () => void}) {
+function AppliedHint({step, count, onOpenDrawer}: {step: NextStep; count: number; onOpenDrawer?: (() => void) | undefined}) {
   return (
     <div className={styles.strip} role="region" aria-label="Next steps" data-testid="next-step-strip">
       <div className={`${styles.hint} ${styles.appliedHint}`} data-testid={`next-step-card-${step.id}`}>

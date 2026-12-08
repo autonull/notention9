@@ -17,10 +17,12 @@ interface UseCommandsProps {
 }
 
 interface PaletteCommand {
-    label: string;
+    id?: string | undefined;
+    label?: string | undefined;
+    description?: string | undefined;
     icon: React.ReactNode;
     action: () => void;
-    shortcut?: string;
+    shortcut?: string | undefined;
 }
 
 export function useCommands({setIsHelpOpen}: UseCommandsProps) {

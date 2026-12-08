@@ -98,6 +98,7 @@ export class NetworkDiscoveryService {
                 for (const t of event.tags) {
                     if (t[0] === 'property-secret') {
                         const hash = t[1];
+                        if (hash === undefined) continue;
                         const original = secretHashToProp.get(hash);
                         if (original) {
                             remoteNote.properties.push(original.p);

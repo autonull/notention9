@@ -51,7 +51,8 @@ export const mergeProperties = (existing: Property[], explicit: Property[], impl
       merged.push(property);
       return;
     }
-    if (overwrite) merged[at] = { ...merged[at], operator: property.operator, values: property.values };
+    const existing = merged[at];
+    if (overwrite && existing) merged[at] = { ...existing, operator: property.operator, values: property.values };
   };
 
   existing.forEach(property => put(property, false));
@@ -71,7 +72,7 @@ export const arePropertiesEqual = (p1: Property | null, p2: Property | null): bo
 };
 
 export const arePropertyArraysEqual = (a: Property[], b: Property[]): boolean =>
-  a === b || (a.length === b.length && a.every((p, i) => arePropertiesEqual(p, b[i])));
+  a === b || (a.length === b.length && a.every((p, i) => arePropertiesEqual(p, b[i] ?? null)));
 
 /**
  * Coerce a stored privacy value to the current two-level model.

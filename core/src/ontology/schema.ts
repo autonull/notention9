@@ -143,7 +143,7 @@ export async function repairExtraction(
         const jsonMatch = rawOutput.match(/(\[[\s\S]*\]|\{[\s\S]*\})/);
         if (jsonMatch) {
             try {
-                parsed = JSON.parse(jsonMatch[1]);
+                parsed = JSON.parse(jsonMatch[1]!);
             } catch {
                 parsed = rawOutput;
             }

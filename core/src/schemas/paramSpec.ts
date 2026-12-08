@@ -166,7 +166,7 @@ export function sampleSearchSpace(space: SearchSpace, random = Math.random): Rec
 export function gridSearchSpace(space: SearchSpace, stepsPerDim = 5): Record<string, unknown>[] {
     if (space.dimensions.length === 0) return [{}];
     
-    const dim = space.dimensions[0];
+    const dim = space.dimensions[0]!;
     const rest = { dimensions: space.dimensions.slice(1) };
     const restGrid = gridSearchSpace(rest, stepsPerDim);
     const results: Record<string, unknown>[] = [];

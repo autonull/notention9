@@ -100,7 +100,7 @@ export function recordMatchEvent(event: Omit<MatchDigestEvent, 'bucket'>): void 
     if (!matchDigestConfig.enabled) return;
 
     const now = new Date();
-    const bucket = now.toISOString().split('T')[0]; // YYYY-MM-DD
+    const bucket = now.toISOString().split('T')[0]!; // YYYY-MM-DD
 
     const fullEvent: MatchDigestEvent = {
         ...event,

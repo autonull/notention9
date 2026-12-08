@@ -11,12 +11,12 @@ interface NoteListItemProps {
     note: Note;
     isSelected: boolean;
     onSelect: () => void;
-    onDelete?: () => void;
-    onPin?: () => void;
-    isTrash?: boolean;
-    onRestore?: () => void;
-    searchTerm?: string;
-    tabIndex?: 0 | -1;
+    onDelete?: (() => void) | undefined;
+    onPin?: (() => void) | undefined;
+    isTrash?: boolean | undefined;
+    onRestore?: (() => void) | undefined;
+    searchTerm?: string | undefined;
+    tabIndex?: 0 | -1 | undefined;
 }
 
 export const NoteListItem = React.memo(({

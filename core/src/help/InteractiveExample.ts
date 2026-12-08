@@ -54,7 +54,8 @@ export class InteractiveExample {
     try {
       await this.mountComponent();
       this.state.mounted = true;
-      this.emit('onStepStart', config.validationSteps[0], 0);
+      const firstStep = config.validationSteps[0];
+      if (firstStep) this.emit('onStepStart', firstStep, 0);
     } catch (error) {
       this.state.error = error instanceof Error ? error.message : String(error);
       this.emit('onError', this.state.error);
@@ -85,15 +86,16 @@ export class InteractiveExample {
     if (!this.config || this.state.mounted === false) {
       throw new Error('Demo not loaded');
     }
-    this.emit('onStepStart', this.config.validationSteps[0], 0);
+    const firstStep = this.config.validationSteps[0];
+    if (firstStep) this.emit('onStepStart', firstStep, 0);
   }
 
   async executeStep(stepIndex: number): Promise<{ success: boolean; error?: string }> {
-    if (!this.config || stepIndex >= this.config.validationSteps.length) {
+    if (!this.config || stepIndex < 0 || stepIndex >= this.config.validationSteps.length) {
       return { success: false, error: 'Invalid step index' };
     }
 
-    const step = this.config.validationSteps[stepIndex];
+    const step = this.config.validationSteps[stepIndex]!;
     this.state.stepIndex = stepIndex;
     this.emit('onStepStart', step, stepIndex);
 

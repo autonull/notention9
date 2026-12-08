@@ -98,7 +98,7 @@ function isCalendarDate(year: number, month: number, day: number): boolean {
     if (month < 1 || month > 12 || day < 1) return false;
     const leapYear = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
     const days = [31, leapYear ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-    return day <= days[month - 1];
+    return day <= days[month - 1]!;
 }
 
 function isValidBucket(value: unknown): value is string {
@@ -318,7 +318,7 @@ export function computeWeight(
     config: DigestConfig = DEFAULT_DIGEST_CONFIG
 ): number {
     const classWeight = config.evidenceClassWeights[evidenceClass] ?? config.evidenceClassWeights.asserted;
-    const baseWeight = classWeight * logCount(count);
+    const baseWeight = (classWeight ?? Number.NaN) * logCount(count);
     const decayFactor = decay(ageDays, config.decayHalfLifeDays);
     return baseWeight * decayFactor;
 }

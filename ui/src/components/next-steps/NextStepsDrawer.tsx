@@ -47,11 +47,14 @@ export function NextStepsDrawer({isOpen, onClose, model}: NextStepsDrawerProps) 
 
   const touchStartRef = useRef<number | null>(null);
   const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartRef.current = e.touches[0].clientY;
+    const touch = e.touches[0];
+    if (touch) touchStartRef.current = touch.clientY;
   };
   const handleTouchMove = (e: React.TouchEvent) => {
     if (touchStartRef.current === null) return;
-    const delta = e.touches[0].clientY - touchStartRef.current;
+    const touch = e.touches[0];
+    if (!touch) return;
+    const delta = touch.clientY - touchStartRef.current;
     if (delta > 100) {
       onClose();
       touchStartRef.current = null;

@@ -8,7 +8,7 @@ import {TextWidget} from './TextWidget';
 import type {WidgetProps} from './types';
 
 type WidgetComponent = React.ComponentType<
-    WidgetProps & {type?: string; options?: string[]; placeholder?: string; operator?: string}
+    WidgetProps & {type?: string | undefined; options?: string[] | undefined; placeholder?: string | undefined; operator?: string | undefined}
 >;
 
 const WIDGET_COMPONENTS: Record<WidgetType, WidgetComponent> = {
@@ -22,9 +22,9 @@ const WIDGET_COMPONENTS: Record<WidgetType, WidgetComponent> = {
 };
 
 export interface AttributeWidgetProps extends WidgetProps {
-    attribute?: OntologyAttribute;
-    operator?: string;
-    placeholder?: string;
+    attribute?: OntologyAttribute | undefined;
+    operator?: string | undefined;
+    placeholder?: string | undefined;
 }
 
 export function AttributeWidget({attribute, ...props}: AttributeWidgetProps) {

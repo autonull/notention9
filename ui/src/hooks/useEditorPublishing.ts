@@ -126,9 +126,9 @@ export function useEditorPublishing({
                 source: 'ui',
                 intent: 'note.publish',
                 confirmations: [{action: 'publish', outcome: 'granted'}],
-                stateChanges: dirtyNote.privacy !== 'public'
-                    ? [{path: 'privacy', from: dirtyNote.privacy, to: 'public'}]
-                    : undefined,
+                ...(dirtyNote.privacy !== 'public'
+                    ? {stateChanges: [{path: 'privacy', from: dirtyNote.privacy, to: 'public'}]}
+                    : {}),
                 outcome: 'ok',
             });
         } catch (e) {

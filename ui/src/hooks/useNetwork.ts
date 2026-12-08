@@ -65,7 +65,7 @@ export function useNetwork({relays, matchAgainst}: UseNetworkProps = {}) {
     const allAuthorPubkeys = useMemo(() => {
         const pubkeys = new Set(authorPubkeys);
         if (pubkey) pubkeys.add(pubkey);
-        if (matchAgainst) pubkeys.add(matchAgainst.pubkey);
+        if (matchAgainst?.author) pubkeys.add(matchAgainst.author);
         return Array.from(pubkeys);
     }, [authorPubkeys, pubkey, matchAgainst]);
 

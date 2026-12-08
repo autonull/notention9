@@ -30,11 +30,13 @@ export function useContacts() {
                     [{kinds: [3], authors: [pubkey], limit: 1}],
                     5000
                 );
-                if (!cancelled && events.length > 0) {
-                    const latestEvent = events[events.length - 1];
+                const latestEvent = events[events.length - 1];
+                if (!cancelled && latestEvent) {
                     const newContacts: Contact[] = latestEvent.tags
-                        .filter((tag) => tag[0] === 'p' && tag[1])
-                        .map((tag) => ({ pubkey: tag[1] }));
+                        .flatMap((tag) => {
+                            const tagPubkey = tag[1];
+                            return tag[0] === 'p' && tagPubkey ? [{pubkey: tagPubkey}] : [];
+                        });
                     setContacts(newContacts);
                 }
             } catch {
@@ -49,8 +51,10 @@ export function useContacts() {
                 {
                     onevent: (event) => {
                         const newContacts: Contact[] = event.tags
-                            .filter((tag) => tag[0] === 'p' && tag[1])
-                            .map((tag) => ({ pubkey: tag[1] }));
+                            .flatMap((tag) => {
+                                const tagPubkey = tag[1];
+                                return tag[0] === 'p' && tagPubkey ? [{pubkey: tagPubkey}] : [];
+                            });
                         setContacts(newContacts);
                         setIsLoading(false);
                     },

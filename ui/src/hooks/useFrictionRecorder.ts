@@ -26,17 +26,17 @@ export function useFrictionRecorder(workflow: string, seam: string) {
     /**
      * Record a friction event with optional duration tracking
      */
-    const record = useCallback((kind: FrictionKind, options?: { durationBucket?: DurationBucket; count?: number; noteId?: string }) => {
+    const record = useCallback((kind: FrictionKind, options?: { durationBucket?: DurationBucket | undefined; count?: number | undefined; noteId?: string | undefined }) => {
         const startTime = startTimes.current.get(kind);
         const durationBucket = options?.durationBucket ?? (startTime ? getDurationBucket(startTime) : undefined);
-        
+
         recordFriction({
             workflow,
             seam,
             kind,
             count: options?.count ?? 1,
-            durationBucket,
-            noteId: options?.noteId,
+            ...(durationBucket !== undefined ? {durationBucket} : {}),
+            ...(options?.noteId !== undefined ? {noteId: options.noteId} : {}),
         });
         
         // Clear start time after recording (for non-continuous events)

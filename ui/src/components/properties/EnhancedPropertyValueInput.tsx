@@ -8,17 +8,17 @@ import {MapIcon} from '../ui/icons';
 interface EnhancedPropertyValueInputProps {
     value: string;
     onChange: (value: string) => void;
-    attributeDef?: OntologyAttribute;
-    operator?: string;
-    onPickLocation?: () => Promise<string> | void;
-    onPickTime?: (key: string) => void;
-    readonly?: boolean;
-    numericOptions?: OntologyAttribute['numericOptions'];
-    selectOptions?: string[];
-    affinityOptions?: OntologyAttribute['affinityOptions'];
-    arity?: OntologyAttribute['arity'];
-    testId?: string;
-    id?: string;
+    attributeDef?: OntologyAttribute | undefined;
+    operator?: string | undefined;
+    onPickLocation?: (() => Promise<string> | void) | undefined;
+    onPickTime?: ((key: string) => void) | undefined;
+    readonly?: boolean | undefined;
+    numericOptions?: OntologyAttribute['numericOptions'] | undefined;
+    selectOptions?: string[] | undefined;
+    affinityOptions?: OntologyAttribute['affinityOptions'] | undefined;
+    arity?: OntologyAttribute['arity'] | undefined;
+    testId?: string | undefined;
+    id?: string | undefined;
 }
 
 export function EnhancedPropertyValueInput({

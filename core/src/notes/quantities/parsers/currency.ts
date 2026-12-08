@@ -7,10 +7,10 @@ export const parseCurrency = (clean: string): Quantity | null => {
   if (!match) return null;
 
   const [, symbol, valStr, suffix] = match;
-  const val = parseFloat(valStr.replace(/,/g, ''));
+  const val = parseFloat(valStr!.replace(/,/g, ''));
   if (isNaN(val)) return null;
 
-  const baseUnit = normalizeUnit(symbol);
+  const baseUnit = normalizeUnit(symbol!);
   const trimmedSuffix = suffix ? suffix.trim() : '';
 
   if (trimmedSuffix.startsWith('/')) {

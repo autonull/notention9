@@ -52,8 +52,8 @@ export interface InferenceResult<T> {
     latencyMs: number;
     retries: number;
     fallbackUsed: boolean;
-    validation?: PipelineResult<T>;
-    redactionInfo?: RedactionInfo;
+    validation?: PipelineResult<T> | undefined;
+    redactionInfo?: RedactionInfo | undefined;
 }
 
 /**
@@ -254,6 +254,7 @@ export class InferenceRouter {
 
         for (let i = 0; i < providers.length; i++) {
             const config = providers[i];
+            if (!config) continue;
             const provider = this.providers.get(config.name);
             if (!provider) continue;
 

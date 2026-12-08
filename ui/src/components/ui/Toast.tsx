@@ -7,15 +7,15 @@ import type {ToastAction} from '../contexts/ToastContext';
 export interface ToastProps {
     id: string;
     message: string;
-    type?: 'info' | 'success' | 'warning' | 'error';
-    duration?: number;
+    type?: 'info' | 'success' | 'warning' | 'error' | undefined;
+    duration?: number | undefined;
     onClose: (id: string) => void;
-    action?: ToastAction;
-    actions?: ToastAction[];
+    action?: ToastAction | undefined;
+    actions?: ToastAction[] | undefined;
     /** If true, toast won't auto-dismiss */
-    persistent?: boolean;
+    persistent?: boolean | undefined;
     /** Custom title for the toast */
-    title?: string;
+    title?: string | undefined;
 }
 
 export function Toast({ id, message, type = 'info', duration = 4000, onClose, action, actions, persistent = false, title }: ToastProps) {
@@ -54,7 +54,7 @@ export function Toast({ id, message, type = 'info', duration = 4000, onClose, ac
 
     const tokens = componentTokens.toast;
     const buttonTokens = componentTokens.button;
-    const toastTone: Tone = ({info: 'accent', success: 'success', warning: 'warning', error: 'danger'} as Record<string, Tone>)[type];
+    const toastTone: Tone = ({info: 'accent', success: 'success', warning: 'warning', error: 'danger'} as Record<NonNullable<ToastProps['type']>, Tone>)[type] ?? 'accent';
 
     const icons = {
         info: (

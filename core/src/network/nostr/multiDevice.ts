@@ -73,7 +73,7 @@ export interface LinkedDevice {
     lastSeen: number;
     relays: string[];
     isCurrent: boolean;
-    sessionPubkey?: string;
+    sessionPubkey?: string | undefined;
 }
 
 export interface MultiDeviceConfig {
@@ -209,7 +209,8 @@ export function verifyDeviceListEvent(event: NostrEvent): boolean {
     if (event.kind !== KIND_DEVICE_LIST) return false;
     if (!verifyEvent(event)) return false;
     const dTag = event.tags.find(t => t[0] === 'd');
-    if (!dTag || !dTag[1].startsWith('devices_')) return false;
+    const dValue = dTag?.[1];
+    if (dValue === undefined || !dValue.startsWith('devices_')) return false;
     return true;
 }
 
@@ -217,7 +218,8 @@ export function verifyDeviceSessionEvent(event: NostrEvent): boolean {
     if (event.kind !== KIND_DEVICE_SESSION) return false;
     if (!verifyEvent(event)) return false;
     const dTag = event.tags.find(t => t[0] === 'd');
-    if (!dTag || !dTag[1].startsWith('session_')) return false;
+    const dValue = dTag?.[1];
+    if (dValue === undefined || !dValue.startsWith('session_')) return false;
     return true;
 }
 

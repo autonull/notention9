@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import { Toast } from './Toast'
 import { ToastProvider } from '../contexts/ToastProvider'
@@ -44,15 +44,9 @@ const meta: Meta<typeof Toast> = {
       control: 'number',
       description: 'Auto-dismiss duration in ms (0 = no auto-dismiss)',
     },
-    position: {
-      control: 'select',
-      options: ['top-right', 'top-left', 'bottom-right', 'bottom-left', 'top-center', 'bottom-center'],
-      description: 'Toast position',
-    },
     title: { control: 'text' },
     message: { control: 'text' },
     action: { control: 'text' },
-    onAction: { action: 'action clicked' },
   },
 }
 
@@ -104,9 +98,8 @@ export const WithAction: Story = {
     type: 'info',
     title: 'Update Available',
     message: 'A new version of the app is ready.',
-    action: 'Refresh',
+    action: { label: 'Refresh', onClick: () => {} },
     duration: 0,
-    onAction: () => {},
     onClose: () => {},
   },
 }
@@ -117,8 +110,7 @@ export const Persistent: Story = {
     title: 'Unsaved Changes',
     message: 'You have unsaved changes that will be lost if you leave.',
     duration: 0,
-    action: 'Save Now',
-    onAction: () => {},
+    action: { label: 'Save Now', onClick: () => {} },
     onClose: () => {},
   },
 }
@@ -127,10 +119,10 @@ export const AllVariants: Story = {
   render: () => (
     <ToastProvider>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', width: '350px' }}>
-        <Toast type="success" title="Success" message="Operation completed successfully" duration={5000} onClose={() => {}} />
-        <Toast type="error" title="Error" message="Something went wrong" duration={5000} onClose={() => {}} />
-        <Toast type="warning" title="Warning" message="Please review your input" duration={5000} onClose={() => {}} />
-        <Toast type="info" title="Info" message="New update available" duration={5000} onClose={() => {}} />
+        <Toast id="success" type="success" title="Success" message="Operation completed successfully" duration={5000} onClose={() => {}} />
+        <Toast id="error" type="error" title="Error" message="Something went wrong" duration={5000} onClose={() => {}} />
+        <Toast id="warning" type="warning" title="Warning" message="Please review your input" duration={5000} onClose={() => {}} />
+        <Toast id="info" type="info" title="Info" message="New update available" duration={5000} onClose={() => {}} />
       </div>
     </ToastProvider>
   ),
@@ -140,22 +132,22 @@ export const DifferentPositions: Story = {
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px' }}>
       <ToastProvider>
-        <Toast type="success" title="Top Right" message="Default position" position="top-right" duration={8000} onClose={() => {}} />
+        <Toast id="top-right" type="success" title="Top Right" message="Default position" duration={8000} onClose={() => {}} />
       </ToastProvider>
       <ToastProvider>
-        <Toast type="success" title="Top Left" message="Left aligned" position="top-left" duration={8000} onClose={() => {}} />
+        <Toast id="top-left" type="success" title="Top Left" message="Left aligned" duration={8000} onClose={() => {}} />
       </ToastProvider>
       <ToastProvider>
-        <Toast type="info" title="Bottom Right" message="Bottom right corner" position="bottom-right" duration={8000} onClose={() => {}} />
+        <Toast id="bottom-right" type="info" title="Bottom Right" message="Bottom right corner" duration={8000} onClose={() => {}} />
       </ToastProvider>
       <ToastProvider>
-        <Toast type="info" title="Bottom Left" message="Bottom left corner" position="bottom-left" duration={8000} onClose={() => {}} />
+        <Toast id="bottom-left" type="info" title="Bottom Left" message="Bottom left corner" duration={8000} onClose={() => {}} />
       </ToastProvider>
       <ToastProvider>
-        <Toast type="warning" title="Top Center" message="Centered at top" position="top-center" duration={8000} onClose={() => {}} />
+        <Toast id="top-center" type="warning" title="Top Center" message="Centered at top" duration={8000} onClose={() => {}} />
       </ToastProvider>
       <ToastProvider>
-        <Toast type="warning" title="Bottom Center" message="Centered at bottom" position="bottom-center" duration={8000} onClose={() => {}} />
+        <Toast id="bottom-center" type="warning" title="Bottom Center" message="Centered at bottom" duration={8000} onClose={() => {}} />
       </ToastProvider>
     </div>
   ),

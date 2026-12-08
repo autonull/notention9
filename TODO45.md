@@ -164,11 +164,13 @@ continuation below except the duplicate generated tree:**
   / `setting-skills` testIds on the real nav — now provided by the patterns
   component (test green).
 
-Still open after the second continuation below: P0.2 UI-program lots
-(782 errors, `core/src/network` first), P2.1 runtime resolution
-generalization, P2.2–2.4, P3.1 scheduled matrix, P3.2 metric wiring
-per the audit decision list + volunteer funnel + simulator scenarios,
-one mobile run (`match-and-respond` golden-path at 390), P4/P5.
+Still open after the third continuation below: P2.1 runtime resolution
+generalization, P2.4 gallery unification (after P2.1), P3.2 remaining
+metric collectors (help ×7, export/import, token-consistency,
+touch-target, mobile-task — nodes demoted to `planned`), P3.1
+scheduled matrix, one mobile run (`match-and-respond` golden-path at
+390), volunteer funnel + simulator scenarios, P4/P5. P0.2 is complete:
+both typecheck programs at zero and gated.
 See "Remaining work (facilitated)" at the end of Current state.
 
 ---
@@ -321,24 +323,70 @@ suites pass, core build green):**
     synthetic personas only — keep only if simulator wiring lands).
   Facilitated wiring order is in Remaining work #4 below.
 
+### Continuation pass 2026-12-08 #3 (P0.2 complete, P3.2 synthetic metric wiring)
+
+**Done and gated (`uisg check` + `--compile` CHECK OK — the compile gate
+now actually compiles, see below; optimize 278 passed, core 1185 passed
++ build green, UI batched suites pass):**
+
+- **P0.2 ✓ complete — both typecheck programs at zero.** UI program
+  782 → **0** (core: network 102, routing+matching+patternRecognition
+  77, notes+utils 106, rest+types 153; UI: components 181 hand-built,
+  hooks/services/tests/stories/utils/dev/plugins 135; generated
+  subtrees cleared via hand-built-side widenings). Method held:
+  systemic `| undefined` widenings, bounded `!` only where proven,
+  local guards elsewhere, zero casts/suppressions in the diff.
+  Behavior fixes the strictness surfaced (all previously broken at
+  runtime): `NetworkView` `onApplyMatch` was invoked as
+  `applyMatchToNote(event, undefined)` — now binds the matching note;
+  `useNetwork` read nonexistent `matchAgainst.pubkey` — now
+  `matchAgainst.author`; `NostrService` duplicate nostr-tools pool
+  types — now passes core's singleton pool; malformed-tag paths in
+  network/extraction now skip/return-null instead of crashing.
+  Stories rewritten to classic CSF (the `.meta()` factory inference
+  collapsed args to `never`; props corrected to the real APIs).
+- **Vacuous `--compile` gate repaired.** It ran `tsc` at the repo root
+  (no tsconfig) and only failed on `error TS` stdout lines — i.e. it
+  never compiled anything. Both copies (`commands/check.ts`,
+  legacy `cli.ts`) now run the optimize + UI programs via
+  `pnpm --filter … exec tsc`, with a true error count. Negative-tested
+  with a probe file (fails), removed (passes). Note for the record:
+  last pass's "`--compile` passes" claim was vacuous in exactly this
+  way; the optimize zero itself was verified by direct `tsc`.
+- **Generator fixes.** `seamProps.ts` generator now emits type imports
+  for propsShape identifiers (11 UI errors → 0; canonical fix, not
+  hand-edits). Editor template tone-index + generated-test index
+  guards fixed; old-tree `generated/editors` files hand-fixed to match
+  (Button import depth, tone guard) — superseded by P2.4 deletion.
+  Proper fix replacing a workaround: `core/src/config/index.ts` now
+  re-exports `NoteBasedConfig`, ui tsconfig `@notention/core/config`
+  path points at the real `config/index.ts` (was nonexistent
+  `config.ts`), and the components-lot's `coreModuleAugmentations.ts`
+  shim is deleted.
+- **P3.2 synthetic metric wiring ✓.** `METRIC_COLLECTORS` registry in
+  `registry.ts` + validation rule (implemented metric without a
+  collector = check error, mirroring predicates/effects). Collectors
+  in `metrics.ts` (`collectGraphMetrics`): bundle-size (max cell
+  `metrics.bundleSizeKb`), load-time (max cell `durationMs`),
+  settings-task-time (settings-journey `taskTimeMs`, seconds),
+  a11y-critical/serious (summed from `axe-audit.jsonl`). Absent source
+  data → metric omitted, never fabricated. Producers wired:
+  matrix runner now populates `cell.metrics` from run bundles
+  (`collectBundleMetrics`/`collectRuntime` were dead code);
+  `axe-audit.spec.ts` appends one JSON line per view (verified
+  end-to-end: 10/10 pass, JSONL → `metrics.json` graphMetrics);
+  dead `pnpm axe` call in `collectQualityMetrics` replaced with the
+  JSONL reader. The other 21 metric nodes demoted
+  implemented→`planned` (help ×7, describe-it ×3, shortcut/palette
+  usage, empty-state ×2, settings-search/wizard/diff-view,
+  export/import success, token-consistency, touch-target,
+  mobile-task) — targets remain on the map, false `implemented`
+  claims gone. Tests: registry rule + collector fixtures (66 uisg
+  tests pass; optimize suite 278).
+
 #### Remaining work (facilitated — exact next chunks, in dependency order)
 
-1. **P0.2 UI-program lots (782 errors; optimize program is at 0 and
-   `uisg check --compile` is wired).** Same method, by directory lot in
-   size order: `core/src/network` (~102: `nostr/nostr.ts` 24,
-   `nostr/syncProtocol.ts` 22, `nostr/privateNetwork.ts` 14), then
-   `core/src/routing` (`routingEngine.ts` 16), `core/src/matching`
-   (`matchers.ts` 15 + pre-existing `inference.ts:287` knock-on),
-   `core/src/notes` (`parsing.ts` 14 + `properties.ts:54`),
-   `core/src/utils` (`flagParsing`/`markdownImport` 14 ea),
-   `src/components` (181), `src/hooks` (61), `src/tests` (32).
-   Discipline: stash A/B before blaming a widening for knock-ons (last
-   pass's apparent knock-ons were pre-existing); type-only widenings in
-   coupled type files are acceptable when reported. Gate per lot: UI
-   `tsc` count for the lot = 0, monotonic total decrease, core build +
-   core/UI suites green. End state: wire UI `tsc` into `uisg check
-   --compile` (today it compiles the optimize program only).
-2. **P2.1 runtime resolution generalization** (existing chunk list in
+1. **P2.1 runtime resolution generalization** (existing chunk list in
    §2.1, unchanged): emit graph selection data at build (gate freshness
    in `check` like `types:`), generalize the generated-surface flag to
    per-surface variant selection via the existing StrategyResolver
@@ -346,37 +394,38 @@ suites pass, core build green):**
    `VariantMetrics.bundleKb` in `check`. Prerequisite satisfied:
    settings-directory is a real implemented surface with a promoted
    hand-built variant for onboarding/layout flips.
-3. **P2.4 gallery/tree unification (after P2.1, as sequenced).**
+2. **P2.4 gallery/tree unification (after P2.1, as sequenced).**
    Repoint `GeneratedSurfaceGallery` and `ui/src/generated/tests/*`
    from `ui/src/generated/items/*` to the canonical
    `components/<shape>s/*` trees, delete `ui/src/generated/`, fix the
    3 graph sources still pointing there (`surface.errordisplay`,
    `surface.mobilecapture`, `surface.rejecteddisplay` — per surface:
    real component or keep generated as candidate artifact). Gate:
-   `uisg check` + gallery renders + UI tests.
-4. **P3.2 metric wiring per audit (decision list above).** In order:
-   (a) register collectors for the synthetic-evidence metrics —
-   `bundle-size`/`load-time` from matrix bundles (`CellMetrics`),
-   `a11y-critical/serious-violations` from axe-audit counts by impact
-   (and fix/delete the dead `pnpm axe` call in
-   `collectQualityMetrics`), `settings-task-time` from settings-journey
-   `taskTimeMs` — recorded keyed by `registryId` in `metrics.json`, and
-   validate metric registryIds in `registry.ts` like predicates/
-   effects; (b) ship the 7 help metrics: export help analytics events/
-   `getMetrics()` snapshot to `metrics.json` collection (in-app events
-   exist; nothing collects them); (c) delete the 11 no-source nodes
-   (describe-it ×3, shortcut/palette usage, empty-state clicks,
-   settings-search/wizard/diff-view, mobile-task-completion unless
-   simulator wiring in §3.3 lands first) or instrument them — deleting
-   is the honest default; (d) `settings-export-import-success` follows
-   the `useMetrics` consent queue once a collector exists.
-5. **P3.1 scheduled matrix + P1.1 mobile remainder.** Nightly CI cells
+   `uisg check` + gallery renders + UI tests. (Old-tree editors were
+   hand-fixed this pass to keep the UI program at zero; the deletion
+   supersedes those edits.)
+3. **P3.2 remaining metric collectors (21 nodes now `planned`).**
+   (a) Help ×7 (topic-completion, return, search-success,
+   video-completion, demo-completion, contextual-relevance,
+   feedback-positive): build the export path — help events exist in
+   `useHelpAnalytics`/progressStore, `getMetrics()` is dead code;
+   ship a snapshot (MetricsTab export or Playwright-seeded collection)
+   into `collectGraphMetrics`, register collectors, flip nodes back
+   to `implemented`. (b) `settings-export-import-success` from the
+   `useMetrics` consent queue (same export-path problem). (c) Decide
+   per node — instrument or delete from graph: describe-it ×3,
+   shortcut/palette usage, empty-state clicks, settings-search/
+   wizard/diff-view, token-consistency (collector could wrap
+   `lint:type`), mobile-touch-target-compliance (axe/48px audit),
+   mobile-task-completion (only with §3.3 simulator wiring).
+4. **P3.1 scheduled matrix + P1.1 mobile remainder.** Nightly CI cells
    per §3.1 (implemented flows × {1440, 390} × themes/contexts, bundles
-   + baseline compare); full golden-path mobile-390 run for
+   + baseline compare — cell metrics now populated, so bundles carry
+   evidence); full golden-path mobile-390 run for
    `match-and-respond` (the one promoted flow without a mobile run).
    Also: auto-demotion on drift, volunteer funnel + simulator
    scenarios (§3.2/§3.3). Tiered policy itself is implemented/tested.
-6. **P4/P5** unchanged (graph-first per tier; kernels gated as written).
+5. **P4/P5** unchanged (graph-first per tier; kernels gated as written).
 
 ## Verification addendum (2026-12-08) — trajectory confirmed, with amendments
 
@@ -541,15 +590,13 @@ different tabs; wizard scenes, if kept, are one deliberate scene.
   step once a lot is clean; shrink the error budget monotonically.
 **Acceptance:** error count only decreases per merged change; CI fails on
 increase in the gated slice.
-**Status 2026-12-08 (continuation #2): optimize program 610 → 0**
-(all lots: uisg slice, then discovery/synthesis/optimizer/rest);
-`pnpm uisg check --compile` passes. UI program 848 → 782
-(`core/src/extraction` lot zeroed; remaining lots are
-`core/src/network`, `routing`, `matching`, `notes`, `utils`,
-`src/components`, `src/hooks` — see Remaining work #1). The
-acceptance gate (CI fails on increase in the gated slice) holds for
-the optimize program via `--compile`; extend it to the UI program
-when its lots reach zero directory-by-directory.
+**Status 2026-12-08 (continuation #3): both programs at zero.**
+Optimize 610 → 0 (continuation #2); UI 848 → 0 (continuation #3: all
+core lots + UI components/hooks/tests/stories, incl. generated-tree
+files). `pnpm uisg check --compile` now actually runs both programs
+(it previously ran `tsc` at the repo root with no tsconfig and passed
+vacuously — repaired + negative-tested). Monotonic-decrease
+acceptance holds via `--compile` in CI.
 
 ### 0.3 One journey universe
 **Problem:** `analyze` (legacy `cli.ts` path) and `check`
@@ -774,10 +821,10 @@ tiers by effect risk (normal→reversible incl. automated-a11y label;
 caution→+simulated ≥2 contexts; destructive/consequential→human),
 marks synthetic/simulated verdicts `provisional`, and records
 tier/provisional in `decisions.jsonl` via `promoteVariant`; `decide`
-reads `hardGates.effectRisk`. Remaining: wire the 26 `metric.*` graph
-nodes to collectors or delete them (audit done 2026-12-08 #2 — all 26
-are orphans; per-node source reality and wiring order in Current
-state + Remaining work #4), auto-demotion when a later matrix run
+reads `hardGates.effectRisk`. Remaining: the 5 synthetic metrics are
+wired (registry + collectors + producers, 2026-12-08 #3); the other
+21 nodes sit at `planned` pending collectors or deletion (Remaining
+work #3). Also remaining: auto-demotion when a later matrix run
 drifts below baseline, volunteer funnel (FeedbackWidget→note) and
 simulator scenarios (§3.3).
 Amend `evidenceGate.ts` (today: promotable iff `evidenceClass: human` +
@@ -808,9 +855,9 @@ effect risk — evidence producible by the system itself carries the loop:
   artifacts (Movie Studio recordings + gallery) as the top of funnel.
   Consented completions enter as `human` evidence retroactively.
 - [ ] Target metric set already in graph (26 `metric.*` nodes): wire each
-  to a collector or delete it — no orphan metrics. (Audit done:
-  7 collectable from matrix/axe, 7 computable in-app but uncollected,
-  1 telemetry-emitted, 11 no-source; see Remaining work #4.)
+  to a collector or delete it — no orphan metrics. (Audit done; the 5
+  synthetic-evidence metrics are wired + registry-validated, the other
+  21 demoted to `planned` — see Remaining work #3.)
 
 ### 3.3 Simulator as graph rehearsal
 - [ ] Generate/record simulator scenarios *from* implemented flows

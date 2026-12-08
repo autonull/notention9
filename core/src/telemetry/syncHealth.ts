@@ -182,7 +182,7 @@ export class SyncHealthMonitor extends EventEmitter {
         }
 
         return {
-            current: pendingValues[pendingValues.length - 1],
+            current: pendingValues[pendingValues.length - 1]!,
             avg: pendingValues.reduce((a, b) => a + b, 0) / pendingValues.length,
             max: Math.max(...pendingValues),
             min: Math.min(...pendingValues),
@@ -234,10 +234,10 @@ export class SyncHealthMonitor extends EventEmitter {
             if (samples.length === 0) continue;
 
             const latencies = samples.map(s => s.latencyMs);
-            const latest = samples[samples.length - 1];
+            const latest = samples[samples.length - 1]!;
 
             result.set(url, {
-                current: latencies[latencies.length - 1],
+                current: latencies[latencies.length - 1]!,
                 avg: latencies.reduce((a, b) => a + b, 0) / latencies.length,
                 max: Math.max(...latencies),
                 min: Math.min(...latencies),

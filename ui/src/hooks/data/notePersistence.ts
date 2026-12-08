@@ -6,14 +6,14 @@ import { createScopedLogger } from '../logging.js';
 const log = createScopedLogger('notePersistence');
 
 interface NostrSettings {
-    privkey?: string;
-    relays?: string[];
+    privkey?: string | undefined;
+    relays?: string[] | undefined;
 }
 
 interface PersistenceContext {
     settingsOntology: OntologyNode[];
-    settingsNostr?: NostrSettings;
-    log?: typeof log;
+    settingsNostr?: NostrSettings | undefined;
+    log?: typeof log | undefined;
 }
 
 /**

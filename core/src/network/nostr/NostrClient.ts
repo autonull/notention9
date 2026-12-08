@@ -11,7 +11,7 @@ export interface RelayHealth {
     url: string;
     connected: boolean;
     lastConnected?: number;
-    lastError?: string;
+    lastError?: string | undefined;
     failureCount: number;
     latency?: number;
 }
@@ -37,7 +37,7 @@ export interface SubscriptionHandle {
 
 export interface OutboxStats {
     queueDepth: number;
-    oldestEntryAge?: number;
+    oldestEntryAge?: number | undefined;
     pendingRetries: number;
 }
 
@@ -161,7 +161,7 @@ export class NostrClient {
             const failedRelays: string[] = [];
 
             results.forEach((result, index) => {
-                const relayUrl = healthyRelays[index];
+                const relayUrl = healthyRelays[index]!;
                 if (result.status === 'fulfilled') {
                     if (typeof result.value === 'string' && result.value.startsWith('connection failure')) {
                         this.recordFailure(relayUrl, result.value);

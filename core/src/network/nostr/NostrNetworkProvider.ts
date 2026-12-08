@@ -429,11 +429,12 @@ export class NostrNetworkProvider extends BaseNetworkProvider implements Network
 
                 // Build batch within size limit
                 while (i < events.length) {
-                    const eventSize = calculateBatchSize([events[i]], config.compress);
+                    const event = events[i]!;
+                    const eventSize = calculateBatchSize([event], config.compress);
                     if (batchBytes + eventSize > maxPayload && batch.length > 0) {
                         break;
                     }
-                    batch.push(events[i]);
+                    batch.push(event);
                     batchBytes += eventSize;
                     i++;
                 }
@@ -497,8 +498,8 @@ export class NostrNetworkProvider extends BaseNetworkProvider implements Network
                     const outcomes = await Promise.allSettled(pubs);
 
                     for (let j = 0; j < batch.length; j++) {
-                        const url = batch[j];
-                        const outcome = outcomes[j];
+                        const url = batch[j]!;
+                        const outcome = outcomes[j]!;
 
                         if (outcome.status === 'fulfilled') {
                             deliveredCount++;

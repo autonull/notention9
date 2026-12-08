@@ -19,9 +19,9 @@ export interface NoteRevision {
     properties: Property[];
     updatedAt: string;
     author: string;
-    prevRevisionId?: string;
+    prevRevisionId?: string | undefined;
     isDeleted: boolean;
-    deletedAt?: string;
+    deletedAt?: string | undefined;
 }
 
 export interface NoteHead {
@@ -37,7 +37,7 @@ export interface SyncConflict {
     noteId: string;
     localRevision: NoteRevision;
     remoteRevision: NoteRevision;
-    commonAncestor?: NoteRevision;
+    commonAncestor?: NoteRevision | undefined;
 }
 
 export interface SyncState {
@@ -55,9 +55,9 @@ interface RevisionInput {
     properties: Property[];
     updatedAt: string;
     author: string;
-    prevRevisionId?: string;
+    prevRevisionId?: string | undefined;
     isDeleted: boolean;
-    deletedAt?: string;
+    deletedAt?: string | undefined;
 }
 
 export function createRevisionEvent(revision: RevisionInput, privkeyHex: string): NostrEvent {
@@ -142,7 +142,10 @@ export function parseRevisionEvent(event: NostrEvent): NoteRevision | null {
     const deletedAtTag = event.tags.find(t => t[0] === 'deletedAt');
     const prevRevisionTag = event.tags.find(t => t[0] === 'e' && t[3] === 'rev');
 
-    if (!noteTag || !revisionTag || !updatedTag) return null;
+    const noteId = noteTag?.[1];
+    const revisionValue = revisionTag?.[1];
+    const updatedAt = updatedTag?.[1];
+    if (noteId === undefined || revisionValue === undefined || updatedAt === undefined) return null;
 
     let parsedContent: {
         title: string;
@@ -158,14 +161,14 @@ export function parseRevisionEvent(event: NostrEvent): NoteRevision | null {
     }
 
     return {
-        noteId: noteTag[1],
-        revision: parseInt(revisionTag[1], 10),
+        noteId,
+        revision: parseInt(revisionValue, 10),
         revisionId: event.id,
         content: parsedContent.content,
         title: parsedContent.title,
         tags: parsedContent.tags,
         properties: parsedContent.properties,
-        updatedAt: updatedTag[1],
+        updatedAt,
         author: event.pubkey,
         prevRevisionId: prevRevisionTag?.[1],
         isDeleted: deletedTag?.[1] === 'true',
@@ -183,13 +186,17 @@ export function parseHeadEvent(event: NostrEvent): NoteHead | null {
     const updatedTag = event.tags.find(t => t[0] === 'updated');
     const deletedTag = event.tags.find(t => t[0] === 'deleted');
 
-    if (!noteTag || !revisionTag || !revisionIdTag || !updatedTag) return null;
+    const noteId = noteTag?.[1];
+    const revisionValue = revisionTag?.[1];
+    const revisionId = revisionIdTag?.[1];
+    const updatedAt = updatedTag?.[1];
+    if (noteId === undefined || revisionValue === undefined || revisionId === undefined || updatedAt === undefined) return null;
 
     return {
-        noteId: noteTag[1],
-        revision: parseInt(revisionTag[1], 10),
-        revisionId: revisionIdTag[1],
-        updatedAt: updatedTag[1],
+        noteId,
+        revision: parseInt(revisionValue, 10),
+        revisionId,
+        updatedAt,
         author: event.pubkey,
         isDeleted: deletedTag?.[1] === 'true',
     };
@@ -224,7 +231,7 @@ export function revisionToNote(revision: NoteRevision): Note {
         privacy: 'private',
         priority: 1,
         source: { type: 'import', identifier: 'nostr-sync', timestamp: Date.now() },
-        deletedAt: revision.isDeleted ? revision.deletedAt : undefined,
+        ...(revision.isDeleted && revision.deletedAt !== undefined ? {deletedAt: revision.deletedAt} : {}),
     };
 }
 
@@ -570,7 +577,7 @@ export class SyncEngine {
             throw new Error(`No pending conflict for note ${noteId}`);
         }
 
-        const conflict = this.state.pendingConflicts[conflictIndex];
+        const conflict = this.state.pendingConflicts[conflictIndex]!;
         let resolvedRevision: NoteRevision;
 
         if (resolution === 'local') {

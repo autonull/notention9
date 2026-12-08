@@ -89,7 +89,8 @@ export class LocalRelay {
 
             if (filter['#d']) {
                 const dTag = event.tags.find(t => t[0] === 'd');
-                if (!dTag || !filter['#d'].includes(dTag[1])) return false;
+                const dValue = dTag?.[1];
+                if (dValue === undefined || !filter['#d'].includes(dValue)) return false;
             }
 
             for (const [key, values] of Object.entries(filter)) {

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Input } from './Input'
 
 const meta: Meta<typeof Input> = {
@@ -111,17 +111,17 @@ export const Required: Story = {
 
 export const Small: Story = {
   args: {
-    size: 'sm',
     placeholder: 'Small input',
     label: 'Small',
+    wrapperClassName: 'max-w-[160px]',
   },
 }
 
 export const Large: Story = {
   args: {
-    size: 'lg',
     placeholder: 'Large input',
     label: 'Large',
+    wrapperClassName: 'max-w-[320px]',
   },
 }
 

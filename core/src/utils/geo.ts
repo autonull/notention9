@@ -8,6 +8,7 @@ const toRad = (val: number): number => val * Math.PI / 180;
 export const parseGeo = (value: string): GeoCoords | null => {
   if (!value || typeof value !== 'string') return null;
   const [latStr, lngStr] = value.split(',').map(s => s.trim());
+  if (latStr === undefined || lngStr === undefined) return null;
   const lat = Number.parseFloat(latStr);
   const lng = Number.parseFloat(lngStr);
   if (Number.isNaN(lat) || Number.isNaN(lng)) return null;
@@ -17,13 +18,18 @@ export const parseGeo = (value: string): GeoCoords | null => {
 export const parseGeoFromValues = (values: string[]): GeoCoords | null => {
   if (!values || values.length === 0) return null;
   if (values.length >= 2) {
-    const lat = Number.parseFloat(values[0]);
-    const lng = Number.parseFloat(values[1]);
-    if (!Number.isNaN(lat) && !Number.isNaN(lng)) {
-      return { lat, lng };
+    const latStr = values[0];
+    const lngStr = values[1];
+    if (latStr !== undefined && lngStr !== undefined) {
+      const lat = Number.parseFloat(latStr);
+      const lng = Number.parseFloat(lngStr);
+      if (!Number.isNaN(lat) && !Number.isNaN(lng)) {
+        return { lat, lng };
+      }
     }
   }
-  return parseGeo(values[0]);
+  const first = values[0];
+  return first !== undefined ? parseGeo(first) : null;
 };
 
 export const haversineDistance = (coords1: GeoCoords, coords2: GeoCoords): number => {

@@ -187,7 +187,7 @@ export function useInfiniteScroll<T>(
         observerRef.current = new IntersectionObserver(
             entries => {
                 const [entry] = entries;
-                if (entry.isIntersecting && hasMoreRef.current && !isLoadingRef.current) {
+                if (entry?.isIntersecting && hasMoreRef.current && !isLoadingRef.current) {
                     paginated.loadMore();
                 }
             },

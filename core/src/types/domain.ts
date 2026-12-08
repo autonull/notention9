@@ -20,45 +20,45 @@ export interface Note {
 
   createdAt: string;
   updatedAt: string;
-  publishedAt?: string;
-  pinned?: boolean;
-  deletedAt?: string;
+  publishedAt?: string | undefined;
+  pinned?: boolean | undefined;
+  deletedAt?: string | undefined;
 
-  nostrEventId?: string;
+  nostrEventId?: string | undefined;
   source: NoteSource;
 
   privacy: PrivacyLevel;
   priority: number;
-  author?: string;
+  author?: string | undefined;
 
   /** Lifecycle status for intent tracking and commitments */
-  status?: NoteStatus;
+  status?: NoteStatus | undefined;
   
   /** Deadline for committed items */
-  deadline?: string;
+  deadline?: string | undefined;
   
   /** Commitment metadata */
   commitment?: {
-    committedAt?: string;
-    expectedCompletion?: string;
-    completedAt?: string;
-    lapsedAt?: string;
-    cancelledAt?: string;
-    relatedNoteIds?: string[];
+    committedAt?: string | undefined;
+    expectedCompletion?: string | undefined;
+    completedAt?: string | undefined;
+    lapsedAt?: string | undefined;
+    cancelledAt?: string | undefined;
+    relatedNoteIds?: string[] | undefined;
   };
 
   /** Canonical structured document (JSON) - new source of truth */
-  document?: NoteDocument;
+  document?: NoteDocument | undefined;
   
   /** HTML export for Nostr, clipboard, preview - derived from document */
-  contentHtml?: string;
+  contentHtml?: string | undefined;
 }
 
 export type NoteSource = {
   type: 'user' | 'import' | 'agent' | 'skill' | 'inference';
   identifier: string;
   timestamp: number;
-  url?: string;
+  url?: string | undefined;
 };
 
 export type PropertyRole = 'constraint' | 'fact' | 'marker';
@@ -95,34 +95,34 @@ export type PropertyType = 'quantity' | 'number' | 'date' | 'datetime' | 'geo' |
 export interface OntologyNode {
   id: string;
   label: string;
-  description?: string;
-  abstract?: boolean;
-  requiredAttributes?: string[];
-  attributes?: Record<string, OntologyAttribute>;
-  children?: OntologyNode[];
-  actionLabel?: string;
-  extends?: string[];
-  suggestions?: import('../suggestions/note/types.js').SuggestionRule[];
+  description?: string | undefined;
+  abstract?: boolean | undefined;
+  requiredAttributes?: string[] | undefined;
+  attributes?: Record<string, OntologyAttribute> | undefined;
+  children?: OntologyNode[] | undefined;
+  actionLabel?: string | undefined;
+  extends?: string[] | undefined;
+  suggestions?: import('../suggestions/note/types.js').SuggestionRule[] | undefined;
 }
 
 export interface OntologyAttribute {
   type: string;
-  description?: string;
-  icon?: string;
+  description?: string | undefined;
+  icon?: string | undefined;
   /** Optional override. If omitted, uses type defaults from DEFAULT_OPERATORS_BY_TYPE. */
   operators?: {
     real?: string[];
     imaginary?: string[];
   };
-  options?: string[];
-  aliases?: string[];
-  referenceType?: string;
+  options?: string[] | undefined;
+  aliases?: string[] | undefined;
+  referenceType?: string | undefined;
   numericOptions?: {unit?: string; precision?: number; min?: number; max?: number};
   affinityOptions?: {bipolar?: boolean; targetType?: 'tag' | 'ontology_class' | 'peer'};
   arity?: {min: number; max: number};
   readonly?: boolean;
   /** Role in matching: constraint (requirement), fact (attribute), marker (direction/lifecycle) */
-  role?: PropertyRole;
+  role?: PropertyRole | undefined;
 }
 
 export interface Template {

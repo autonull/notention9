@@ -107,7 +107,7 @@ export interface AppSettings {
     passphrase?: string;
     rotationCount: number;  // number of backups to keep
     lastBackupAt?: string;  // ISO timestamp
-    nextBackupAt?: string;  // ISO timestamp
+    nextBackupAt?: string | undefined;  // ISO timestamp
   };
   /** User-defined cross-key mappings for matching custom properties */
   customCrossKeyMappings?: Record<string, string[]>;

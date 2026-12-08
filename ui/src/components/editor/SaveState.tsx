@@ -3,9 +3,9 @@ import {CheckCircleIcon, ExclamationTriangleIcon, LoadingSpinner} from '../ui/ic
 import {cn} from '../../utils/ui';
 
 interface SaveStateProps {
-    status?: 'saved' | 'saving' | 'error';
-    showSaved?: boolean;
-    className?: string;
+    status?: 'saved' | 'saving' | 'error' | undefined;
+    showSaved?: boolean | undefined;
+    className?: string | undefined;
 }
 
 /** Transient save state. "Saved" is permanent only at the page end. */

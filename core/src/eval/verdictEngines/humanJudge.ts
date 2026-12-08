@@ -43,7 +43,7 @@ export class HumanJudgeVerdictEngine extends BaseVerdictEngine {
     readonly evidenceClass: EvidenceClass = 'observed';
     readonly configSchema = humanJudgeConfigSchema;
     
-    private reviewCallback?: (caseId: string, paired: PairedRunResult, config: VerdictEngineConfig) => Promise<HumanReview>;
+    private reviewCallback?: ((caseId: string, paired: PairedRunResult, config: VerdictEngineConfig) => Promise<HumanReview>) | undefined;
     
     constructor(reviewCallback?: (caseId: string, paired: PairedRunResult, config: VerdictEngineConfig) => Promise<HumanReview>) {
         super();

@@ -9,14 +9,14 @@ import {buildWidgetMetadata} from '@notention/core';
 
 interface UnifiedSelectorOption {
     key: string;
-    icon?: string;
-    description?: string;
-    isLearned?: boolean;
-    frequency?: number;
-    attributeDef?: OntologyAttribute;
-    nodeLabel?: string;
-    nodePath?: string[];
-    depth?: number;
+    icon?: string | undefined;
+    description?: string | undefined;
+    isLearned?: boolean | undefined;
+    frequency?: number | undefined;
+    attributeDef?: OntologyAttribute | undefined;
+    nodeLabel?: string | undefined;
+    nodePath?: string[] | undefined;
+    depth?: number | undefined;
 }
 
 interface UnifiedSelectorProps {
@@ -24,9 +24,9 @@ interface UnifiedSelectorProps {
     onClose: () => void;
     onInsert: (key: string) => void;
     ontology: OntologyNode[];
-    suggestions?: Array<{key: string; frequency: number}>;
-    recentKeys?: string[];
-    note?: Note;
+    suggestions?: Array<{key: string; frequency: number}> | undefined;
+    recentKeys?: string[] | undefined;
+    note?: Note | undefined;
 }
 
 function flattenOntology(

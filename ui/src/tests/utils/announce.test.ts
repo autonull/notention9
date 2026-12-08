@@ -11,8 +11,8 @@ describe('announceToScreenReader', () => {
     announceToScreenReader('World');
     const regions = document.querySelectorAll('#a11y-announcer');
     expect(regions).toHaveLength(1);
-    expect(regions[0].getAttribute('role')).toBe('status');
-    expect(regions[0].getAttribute('aria-live')).toBe('polite');
+    expect(regions[0]?.getAttribute('role')).toBe('status');
+    expect(regions[0]?.getAttribute('aria-live')).toBe('polite');
   });
 
   it('writes the message and updates priority', () => {

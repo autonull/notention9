@@ -205,7 +205,7 @@ export function ${componentName}({
                 <div className="mt-3 space-y-2" data-testid={testId + '-proposals'}>
                     {pendingProposals.map((proposal, i) => {
                         const prop = proposal.property;
-                        const proposalTone = PROPOSAL_TONES.pending;
+                        const proposalTone = PROPOSAL_TONES.pending ?? 'accent';
                         const t = tone[proposalTone];
                         return (
                             <div key={i} className={cn('flex items-center gap-2 p-2 rounded border', t.border, t.surface, t.text)} data-testid={testId + '-proposal-' + i}>
@@ -341,14 +341,14 @@ describe('${componentName} (generated)', () => {
         const onAccept = vi.fn();
         render(<${componentName} proposals={mockProposals} onAcceptProposal={onAccept} />);
         fireEvent.click(screen.getByTestId('${testId}-accept-0'));
-        expect(onAccept).toHaveBeenCalledWith(mockProposals[0].property);
+        expect(onAccept).toHaveBeenCalledWith(mockProposals[0]!.property);
     });
 
     it('rejects proposal and calls onRejectProposal', () => {
         const onReject = vi.fn();
         render(<${componentName} proposals={mockProposals} onRejectProposal={onReject} />);
         fireEvent.click(screen.getByTestId('${testId}-reject-0'));
-        expect(onReject).toHaveBeenCalledWith(mockProposals[0].property);
+        expect(onReject).toHaveBeenCalledWith(mockProposals[0]!.property);
     });
 
     it('shows loading state during suggestion', () => {

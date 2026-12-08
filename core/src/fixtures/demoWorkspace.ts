@@ -20,7 +20,7 @@ const DAY = 24 * HOUR;
 
 const property = (key: string, values: string[], operator = 'is', role?: 'constraint' | 'fact' | 'marker', unit?: string): Property => ({key, operator, values, role, unit});
 
-const formatDate = (date: Date): string => date.toISOString().split('T')[0];
+const formatDate = (date: Date): string => date.toISOString().split('T')[0]!;
 const formatDateTime = (date: Date): string => date.toISOString().slice(0, 16);
 
 const buildNote = (

@@ -19,7 +19,7 @@ export interface RelayHealthMetrics {
     /** Last successful publish timestamp */
     lastPublishOk?: number;
     /** Last error message */
-    lastError?: string;
+    lastError?: string | undefined;
     /** Last check timestamp */
     lastChecked: number;
 }
@@ -160,7 +160,7 @@ export class RelayHealthManager {
         latency: number;
         successRate: number;
         healthy: boolean;
-        lastError?: string;
+        lastError?: string | undefined;
     } {
         const metrics = this.getMetrics(url);
         return {

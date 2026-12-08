@@ -132,7 +132,7 @@ export class TagArrayRepairStrategy implements RepairStrategy<string[]> {
 export interface InferredAttribute {
     key: string;
     type: 'string' | 'number' | 'date' | 'enum' | 'geo';
-    description?: string;
+    description?: string | undefined;
     usageCount: number;
     sampleValues: string[];
 }
@@ -235,9 +235,10 @@ export class LLMBasedRepairStrategy<T> implements RepairStrategy<T> {
         // Only attempt LLM repair if we have repair attempts remaining and previous attempts failed
         // previousAttempts includes initial validation + repair attempts, so repair attempts so far = length - 1
         const repairAttemptsSoFar = context.previousAttempts.length - 1;
+        const lastAttempt = context.previousAttempts[context.previousAttempts.length - 1];
         return repairAttemptsSoFar >= 0 && 
                repairAttemptsSoFar < context.maxAttempts &&
-               !context.previousAttempts[context.previousAttempts.length - 1].success;
+               lastAttempt !== undefined && !lastAttempt.success;
     }
 
     async repair(context: RepairContext<T>): Promise<T | null> {
@@ -246,7 +247,7 @@ export class LLMBasedRepairStrategy<T> implements RepairStrategy<T> {
             ? context.rawInput 
             : JSON.stringify(context.rawInput);
 
-        const repairPrompt = this.buildRepairPrompt(invalidOutput, context.schema, lastAttempt.issues);
+        const repairPrompt = this.buildRepairPrompt(invalidOutput, context.schema, lastAttempt?.issues ?? []);
         const repairedOutput = await this.llmGenerate(repairPrompt);
 
         // Try to parse the repaired output

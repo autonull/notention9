@@ -199,8 +199,9 @@ export function AppShell() {
             },
             'action:newNote': detail => {
                 const type = typeof detail.type === 'string' && detail.type in CAPTURE_TITLES ? detail.type : undefined;
+                const captureTitle = type ? CAPTURE_TITLES[type] : undefined;
                 const note = addNote({
-                    title: type ? CAPTURE_TITLES[type] : '',
+                    title: captureTitle ?? '',
                     content: '',
                     ...(type ? {tags: [type]} : {}),
                 });
@@ -272,13 +273,13 @@ export function AppShell() {
         onPreviousNote: () => {
             if (sortedNotes.length > 0 && selectedNoteId) {
                 const currentIndex = sortedNotes.findIndex(note => note.id === selectedNoteId);
-                if (currentIndex > 0) setSelectedNoteId(sortedNotes[currentIndex - 1].id);
+                if (currentIndex > 0) setSelectedNoteId(sortedNotes[currentIndex - 1]!.id);
             }
         },
         onNextNote: () => {
             if (sortedNotes.length > 0 && selectedNoteId) {
                 const currentIndex = sortedNotes.findIndex(note => note.id === selectedNoteId);
-                if (currentIndex < sortedNotes.length - 1) setSelectedNoteId(sortedNotes[currentIndex + 1].id);
+                if (currentIndex < sortedNotes.length - 1) setSelectedNoteId(sortedNotes[currentIndex + 1]!.id);
             }
         },
         onBackToList: () => setSelectedNoteId(null),

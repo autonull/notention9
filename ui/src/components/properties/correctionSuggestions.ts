@@ -94,7 +94,8 @@ export function getCorrectionSuggestions(
         if (!existingKeys.has(suggestedKey)) {
             // Check if the value would be valid for the suggested key
             const attrDef = findAttributeDef(suggestedKey, ontology);
-            if (attrDef && isValueValidForAttribute(property.values[0], attrDef)) {
+            const firstValue = property.values[0];
+            if (attrDef && firstValue !== undefined && isValueValidForAttribute(firstValue, attrDef)) {
                 suggestions.push({
                     type: 'key',
                     message: `Did you mean "${suggestedKey}"?`,

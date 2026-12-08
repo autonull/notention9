@@ -56,7 +56,9 @@ describe('property chip', () => {
             if (node.type.name === 'property') ids.push(node.attrs.propertyId);
         });
 
-        const found = findPropertyNode(editor, ids[0]);
+        const propertyId = ids[0];
+        if (!propertyId) throw new Error('expected a property node');
+        const found = findPropertyNode(editor, propertyId);
 
         expect(found?.attrs.name).toBe('skill');
         expect(found?.attrs.value).toBe('React');

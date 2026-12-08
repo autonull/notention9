@@ -25,6 +25,7 @@ export function MapView() {
             mapRef.current.on('click', onDropPin);
             return () => mapRef.current?.off('click', onDropPin);
         }
+        return undefined;
     }, [onDropPin]);
 
     return (
