@@ -2839,7 +2839,8 @@
       "status": "candidate",
       "type": "flow",
       "entry": "step.organize-notes.arrange",
-      "outcome": "Organize notes across modes"
+      "outcome": "Organize notes across modes",
+      "journey": "organize-notes"
     },
     {
       "id": "step.organize-notes.arrange",
@@ -2848,7 +2849,7 @@
       "type": "step",
       "kind": "show",
       "target": {
-        "label": "List \u00b7 Updated"
+        "label": "List · Updated"
       }
     },
     {
@@ -2875,7 +2876,8 @@
       "status": "candidate",
       "type": "flow",
       "entry": "step.network-discover.open-feed",
-      "outcome": "Discover and save a public note"
+      "outcome": "Discover and save a public note",
+      "journey": "network-discover"
     },
     {
       "id": "step.network-discover.open-feed",
@@ -2909,7 +2911,8 @@
       "status": "candidate",
       "type": "flow",
       "entry": "step.backup-restore.open-data",
-      "outcome": "Back up and restore the workspace"
+      "outcome": "Back up and restore the workspace",
+      "journey": "backup-and-restore"
     },
     {
       "id": "step.backup-restore.open-data",
@@ -2943,7 +2946,8 @@
       "status": "candidate",
       "type": "flow",
       "entry": "step.skill-approval.review",
-      "outcome": "Approve and execute a skill"
+      "outcome": "Approve and execute a skill",
+      "journey": "skill-approval"
     },
     {
       "id": "step.skill-approval.review",

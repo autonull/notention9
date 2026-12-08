@@ -597,3 +597,130 @@ register(
         .build()
 );
 
+// --- Candidate Flow Journeys (TODO45 P1.1) ---
+
+// Sample notes for organize-notes
+const organizeNotes: Note[] = [
+    testNote,
+    {
+        ...testNote,
+        id: 'organize-note-2',
+        title: 'Task: Review PR',
+        tags: ['task'],
+        properties: [{ key: 'type', operator: 'is', values: ['work/task'] }],
+    },
+    {
+        ...testNote,
+        id: 'organize-note-3',
+        title: 'Idea: New feature',
+        tags: ['idea'],
+        properties: [{ key: 'type', operator: 'is', values: ['personal/idea'] }],
+    },
+];
+
+const organizeBase: { notes: Note[]; settings: Partial<AppSettings> } = { notes: organizeNotes, settings: baseSettings };
+
+register(
+    journey()
+        .id('organize-notes')
+        .intent('Organize notes across modes')
+        .version(1)
+        .journeysTouched('organize', 'layout', 'trash')
+        .seed(organizeBase)
+        .navigate('#/notes')
+        // Switch to board mode
+        .act(makeTarget('testId', 'arrange-trigger'), 'click')
+        .wait('arrange-dialog', true, 3000)
+        .act(makeTarget('role', 'button', { name: 'Board' }), 'click')
+        .wait('notesMode', 'board', 3000)
+        .assert('notesMode', 'board')
+        // Switch to map mode
+        .act(makeTarget('testId', 'arrange-trigger'), 'click')
+        .wait('arrange-dialog', true, 3000)
+        .act(makeTarget('role', 'button', { name: 'Map' }), 'click')
+        .wait('notesMode', 'map', 3000)
+        .assert('notesMode', 'map')
+        // Switch to timeline mode
+        .act(makeTarget('testId', 'arrange-trigger'), 'click')
+        .wait('arrange-dialog', true, 3000)
+        .act(makeTarget('role', 'button', { name: 'Timeline' }), 'click')
+        .wait('notesMode', 'timeline', 3000)
+        .assert('notesMode', 'timeline')
+        // Go to trash section
+        .act(makeTarget('role', 'tab', { name: 'Trash' }), 'click')
+        .wait('notesSection', 'trash', 3000)
+        .assert('notesSection', 'trash')
+        // Back to all
+        .act(makeTarget('role', 'tab', { name: 'All' }), 'click')
+        .wait('notesSection', 'all', 3000)
+        .assert('notesSection', 'all')
+        .capture('notes-organized')
+        .status('ready')
+        .build()
+);
+
+// Network discover - needs network notes to be available
+const networkBase: { notes: Note[]; settings: Partial<AppSettings> } = { notes: [], settings: { ...demoSettings, ontology: DEFAULT_ONTOLOGY } };
+
+register(
+    journey()
+        .id('network-discover')
+        .intent('Discover and save a public note')
+        .version(1)
+        .journeysTouched('network', 'discover')
+        .seed(networkBase)
+        .navigate('#/network')
+        .wait('networkFeed.length', 1, 15000)
+        .act(makeTarget('testId', 'network-feed-item'), 'click', 0) // Click first feed item
+        .wait('forkConfirmation', true, 5000)
+        .act(makeTarget('role', 'button', { name: 'Save' }), 'click')
+        .wait('notes.length', 1, 5000)
+        .assert('notes.length', 1)
+        .capture('network-note-saved')
+        .status('ready')
+        .build()
+);
+
+// Backup and restore
+const backupBase: { notes: Note[]; settings: Partial<AppSettings> } = { notes: [testNote], settings: baseSettings };
+
+register(
+    journey()
+        .id('backup-and-restore')
+        .intent('Back up and restore the workspace')
+        .version(1)
+        .journeysTouched('settings', 'data', 'backup')
+        .seed(backupBase)
+        .navigate('#/settings')
+        .act(makeTarget('testId', 'settings-search'), 'fill', 'data')
+        .act(makeTarget('role', 'tab', { name: 'Data' }), 'click')
+        .act(makeTarget('testId', 'settings-export'), 'click')
+        .wait('exportBlob', true, 10000)
+        .assert('exportBlob', true)
+        .capture('workspace-exported')
+        .status('ready')
+        .build()
+);
+
+// Skill approval
+const skillBase: { notes: Note[]; settings: Partial<AppSettings> } = { notes: [], settings: { ...baseSettings, aiEnabled: true } };
+
+register(
+    journey()
+        .id('skill-approval')
+        .intent('Approve and execute a skill')
+        .version(1)
+        .journeysTouched('skills', 'approval')
+        .seed(skillBase)
+        .navigate('#/settings')
+        .act(makeTarget('testId', 'settings-search'), 'fill', 'skills')
+        .act(makeTarget('role', 'tab', { name: 'Skills' }), 'click')
+        .wait('skillDialogOpen', true, 15000) // Wait for a skill approval dialog
+        .act(makeTarget('role', 'button', { name: 'Approve & Execute' }), 'click')
+        .wait('skillExecutionComplete', true, 30000)
+        .assert('skillExecutionComplete', true)
+        .capture('skill-approved-executed')
+        .status('ready')
+        .build()
+);
+

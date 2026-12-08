@@ -29,7 +29,7 @@ const minimal: UisgGraph = {
     nodes: [
         { id: 'intent.test', type: 'intent', name: 'Test intent', status: 'implemented' },
         { id: 'cap.test', type: 'capability', name: 'Test capability', status: 'implemented', seam: 'elicit', source: ['optimize/src/uisg/types.ts'] },
-        { id: 'flow.test', type: 'flow', name: 'Test flow', status: 'implemented', entry: 'step.act', outcome: 'Done.' },
+        { id: 'flow.test', type: 'flow', name: 'Test flow', status: 'implemented', entry: 'step.act', outcome: 'Done.', journey: 'test' },
         { id: 'step.act', type: 'step', name: 'Act', status: 'implemented', kind: 'action', action: 'click', target: { testId: 'go' } },
         { id: 'step.done', type: 'step', name: 'Done', status: 'implemented', kind: 'result', statePath: 'note.title', stateEquals: 'x' },
         { id: 'surface.test', type: 'surface', name: 'Test surface', status: 'implemented', component: 'NotesView', route: '#/notes' },
@@ -221,6 +221,8 @@ describe('journeyTargetDrift', () => {
             { kind: 'act', target: { testId: 'sidebar-topic-create-first-note' }, action: 'click' },
             { kind: 'act', target: { role: 'button', name: 'Go' }, action: 'click' },
         ],
+        teardown: [],
+        dimensions: { viewport: '', theme: '', profile: '', context: '', conditions: [] },
     });
 
     it('flags missing testIds of ready journeys once per journey and ignores present ones', () => {
@@ -380,7 +382,7 @@ describe('selectFeature', () => {
 const testGraph: UisgGraph = {
     version: UISG_SCHEMA_VERSION,
     nodes: [
-        { id: 'flow.test', type: 'flow', name: 'Test flow', status: 'candidate', entry: 'step.act', outcome: 'Done.' },
+        { id: 'flow.test', type: 'flow', name: 'Test flow', status: 'candidate', entry: 'step.act', outcome: 'Done.', journey: 'test' },
         { id: 'cap.test', type: 'capability', name: 'Test capability', status: 'implemented', seam: 'elicit', source: [] },
     ],
     edges: [
@@ -497,7 +499,7 @@ describe('records', () => {
             .toThrow(/Invalid lifecycle transition/);
 
         // Invalid transition: removed -> anything (not allowed)
-        const removedGraph = { ...testGraph, nodes: [...testGraph.nodes, { id: 'flow.removed', type: 'flow' as const, name: 'Removed', status: 'removed' as const, entry: 'step.x', outcome: 'x' }] };
+        const removedGraph = { ...testGraph, nodes: [...testGraph.nodes, { id: 'flow.removed', type: 'flow' as const, name: 'Removed', status: 'removed' as const, entry: 'step.x', outcome: 'x', journey: 'test' }] };
         expect(() => transitionLifecycle(removedGraph, 'flow.removed', 'implemented', 'actor', 'reason', testEvidence, 'impact'))
             .toThrow(/Invalid lifecycle transition/);
     });
@@ -506,7 +508,7 @@ describe('records', () => {
         const graph: UisgGraph = {
             version: UISG_SCHEMA_VERSION,
             nodes: [
-                { id: 'flow.transition', type: 'flow', name: 'Transition flow', status: 'planned', entry: 'step.act', outcome: 'Done.' },
+                { id: 'flow.transition', type: 'flow', name: 'Transition flow', status: 'planned', entry: 'step.act', outcome: 'Done.', journey: 'test' },
             ],
             edges: [],
             hyperedges: [],
@@ -644,7 +646,8 @@ describe('manifest determinism', () => {
         const graph = validateGraph(JSON.parse(readFileSync(file, 'utf8'))).graph!;
         const manifest = loadManifest('flow.golden-path');
         expect(manifest).not.toBeNull();
-        const spec = flowToJourney(graph, 'flow.golden-path', { seed: getJourney('golden-path')!.seed });
+        const conditions = [...new Set(graph.edges.filter(e => e.type === 'next' && e.when).map(e => e.when!))];
+        const spec = flowToJourney(graph, 'flow.golden-path', { seed: getJourney('golden-path')!.seed, conditions });
         expect(manifest!.spec).toEqual(spec);
         expect(manifest!.contentHash).toBe(buildManifest('flow.golden-path', spec).contentHash);
     });

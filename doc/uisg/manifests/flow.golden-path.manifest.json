@@ -10525,12 +10525,22 @@
         "equals": "matched"
       }
     ],
-    "status": "draft"
+    "teardown": [],
+    "status": "draft",
+    "dimensions": {
+      "viewport": "",
+      "theme": "",
+      "profile": "",
+      "context": "",
+      "conditions": [
+        "ok"
+      ]
+    }
   },
   "journeyFile": "ui/test/optimize/golden-path.journey.ts",
   "compilerVersion": "1.0.0",
   "warnings": [],
   "sourceMap": "",
-  "generatedAt": "2026-12-03T08:55:55.056Z",
-  "contentHash": "6769c4f4"
+  "generatedAt": "2026-12-08T12:03:50.962Z",
+  "contentHash": "1dc58d40"
 }
