@@ -108,6 +108,69 @@ export const BUILTIN_SEAM_SPECS: Record<string, Seam> = {
         },
         components: ['LocalMatchesPanel'],
     },
+    'display-0': {
+        id: 'display-0',
+        name: 'Display',
+        description: 'Notes browse-mode and arrangement display interface',
+        role: 'display',
+        propsShape: {
+            mode: 'NoteMode',
+            onModeChange: '(mode: NoteMode) => void',
+            sortOrder: 'SortOrder',
+            onSortOrderChange: '(order: SortOrder) => void',
+            group: 'NotesGroup',
+            onGroupChange: '(group: NotesGroup) => void',
+        },
+        components: ['NotesView', 'ArrangeMenu'],
+    },
+    'explain-0': {
+        id: 'explain-0',
+        name: 'Explain',
+        description: 'Match explanation interface: why two notes matched, and how to correct it',
+        role: 'explain',
+        propsShape: {
+            match: 'ScoredMatch',
+            isLocal: 'boolean',
+            onExplanation: '(action: "explained" | "dismissed") => void',
+            onCorrect: '(key: string) => void',
+            onRespond: '() => void',
+        },
+        components: ['MatchItem'],
+    },
+    'ontology-0': {
+        id: 'ontology-0',
+        name: 'Ontology',
+        description: 'Ontology browsing and editing interface',
+        role: 'ontology',
+        propsShape: {
+            ontology: 'OntologyNode[]',
+        },
+        components: ['OntologyView'],
+    },
+    'intent-0': {
+        id: 'intent-0',
+        name: 'Intent',
+        description: 'Inferred next-step intent interface: suggested action, why, apply/dismiss/undo',
+        role: 'intent',
+        propsShape: {
+            step: 'NextStep',
+            onApply: '(stepId: string) => void',
+            onDismiss: '(stepId: string) => void',
+            onUndo: '(stepId: string) => void',
+        },
+        components: ['NextStepCard'],
+    },
+    'render-0': {
+        id: 'render-0',
+        name: 'Render',
+        description: 'Metaphor rendering interface: a note rendered through a UI metaphor',
+        role: 'render',
+        propsShape: {
+            note: 'Note',
+            metaphor: 'UIMetaphor',
+        },
+        components: ['MetaphorRenderer'],
+    },
 } as const;
 
 // --- Lazy-loaded generated definitions cache ---

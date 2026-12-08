@@ -83,19 +83,36 @@ export function saveGraph(graph: UisgGraph, file?: string): void {
 
 const _testIdsCache: TestIdsCache = { ids: null };
 
-/** Collect all data-testid and testId values from UI source files */
+/**
+ * Collect all data-testid and testId values from UI source files.
+ * The single scanner for every command (the cli.ts and commandHelpers
+ * copies that used to disagree with this one are gone).
+ *
+ * Covers the shapes the UI actually writes:
+ * - literals: `data-testid="x"`, `testId="x"`
+ * - expressions: `data-testid={cond ? 'a' : 'b'}`, `data-testid={'x'}`
+ * - templates: `` data-testid={`prefix-${id}`} `` — stored as `prefix*`
+ *   (a template-family marker; journeyTargetDrift matches by prefix).
+ */
 export function uiTestIds(): Set<string> {
     if (_testIdsCache.ids) return _testIdsCache.ids;
-    
+
     const ids = new Set<string>();
+    const addExpression = (expr: string) => {
+        for (const [, tpl] of expr.matchAll(/`([^`]*)`/g)) {
+            const prefix = tpl.split('${')[0];
+            if (prefix) ids.add(tpl.includes('${') ? `${prefix}*` : tpl);
+        }
+        for (const m of expr.matchAll(/'([^']+)'|"([^"]+)"/g)) ids.add(m[1] ?? m[2]);
+    };
     const walk = (dir: string) => {
         for (const entry of readdirSync(dir, { withFileTypes: true })) {
             const path = join(dir, entry.name);
             if (entry.isDirectory()) walk(path);
             else if (/\.tsx?$/.test(entry.name)) {
                 const source = readFileSync(path, 'utf8');
-                for (const [, id] of source.matchAll(/data-testid="([^"]+)"/g)) ids.add(id);
-                for (const [, id] of source.matchAll(/\btestId="([^"]+)"/g)) ids.add(id);
+                for (const [, id] of source.matchAll(/(?:data-testid|testId)="([^"]+)"/g)) ids.add(id);
+                for (const [, expr] of source.matchAll(/(?:data-testid|testId)=\{((?:[^{}]|\{[^{}]*\})*)\}/g)) addExpression(expr);
             }
         }
     };

@@ -39,7 +39,7 @@ export interface Action {
     /** Category for grouping in palette */
     category?: string;
     /** Keyboard shortcut */
-    shortcut?: ActionShortcut;
+    shortcut?: ActionShortcut | undefined;
     /** Handler function */
     run: ActionHandler;
     /** Whether action is enabled (can be dynamic) */

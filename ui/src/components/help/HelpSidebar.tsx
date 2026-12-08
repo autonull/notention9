@@ -77,7 +77,7 @@ export function HelpSidebar({ className, onTopicSelect, onSearch }: HelpSidebarP
 
   if (showSearchResults && searchQuery.trim()) {
     return (
-      <div className={cn('help-sidebar', className)}>
+      <div className={cn('help-sidebar', className)} data-testid="help-sidebar">
         <div className="p-4 border-b border-[var(--app-line)]">
           <h3 className="text-sm font-semibold text-[var(--app-text)] mb-2">Search Results</h3>
           <div className="space-y-1 max-h-60 overflow-y-auto">
@@ -103,7 +103,7 @@ export function HelpSidebar({ className, onTopicSelect, onSearch }: HelpSidebarP
   }
 
   return (
-    <div className={cn('help-sidebar flex flex-col', className)}>
+    <div className={cn('help-sidebar flex flex-col', className)} data-testid="help-sidebar">
       <div className="p-4 border-b border-[var(--app-line)]">
         <label htmlFor="sidebar-search" className="sr-only">Search help</label>
         <div className="relative">

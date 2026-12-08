@@ -60,6 +60,7 @@ const NodeSchema = z.discriminatedUnion('type', [
     z.object({ ...baseFields, type: z.literal('surface'), component: z.string().optional(), route: z.string().optional(), configKey: z.string().optional(), seam: SeamRoleSchema.optional(), template: z.string().optional(), propsSchema: z.record(z.unknown()).optional(), generatedFrom: z.string().optional(), generated: z.boolean().optional(), category: z.string().optional(), variants: z.record(z.string(), SurfaceVariantSchema).optional(), defaultVariant: z.string().optional() }),
     z.object({ ...baseFields, type: z.literal('predicate'), expression: z.string().min(1), registryId: z.string().min(1) }),
     z.object({ ...baseFields, type: z.literal('effect'), reversibility: ReversibilitySchema, risk: EffectRiskSchema, confirmationRequired: z.boolean(), failureModes: z.array(z.string()), registryId: z.string().min(1) }),
+    z.object({ ...baseFields, type: z.literal('metric'), expression: z.string().optional(), registryId: z.string().min(1), unit: z.string().optional() }),
 ]);
 
 const EdgeSchema = z.object({
@@ -165,6 +166,8 @@ function semanticIssues(graph: UisgGraph): GraphIssue[] {
     }
     const inFlow = new Set([...contained.values()].flatMap(set => [...set]));
     for (const node of graph.nodes) {
+        if (node.type === 'surface' && node.id.startsWith('variant.'))
+            issues.push(issue('error', 'variant-as-surface', `Surface ${node.id} uses the variant. prefix; variants belong in the parent surface's variants record`, node.id));
         if (node.type === 'step' && !inFlow.has(node.id)) issues.push(issue('warning', 'orphan-step', `Step ${node.id} is not contained in any flow`, node.id));
         if (node.type !== 'flow') continue;
         const steps = contained.get(node.id) ?? new Set<string>();

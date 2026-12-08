@@ -24,8 +24,8 @@ export function PageSurface({children, className}: PageSurfaceProps) {
 interface PageTitleProps {
     title: string;
     onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
-    autoFocus?: boolean;
-    readOnly?: boolean;
+    autoFocus?: boolean | undefined;
+    readOnly?: boolean | undefined;
 }
 
 /** The document owns its name; the bar does not. */

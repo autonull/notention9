@@ -14,7 +14,7 @@ interface SettingsSectionProps {
 export function SettingsSection({title, description, actions, children, className}: SettingsSectionProps) {
     return (
         <section className={cn('space-y-3', className)}>
-            <SectionHeader title={title} description={description} actions={actions}/>
+            <SectionHeader title={title} {...(description !== undefined ? {description} : {})} {...(actions !== undefined ? {actions} : {})}/>
             {children}
         </section>
     );

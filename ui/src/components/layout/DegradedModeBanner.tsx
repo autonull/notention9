@@ -75,6 +75,7 @@ export function DegradedModeBanner() {
         >
             {degradedModes.map((mode) => {
                 const config = MODE_CONFIG[mode.type];
+                if (!config) return null;
                 const modeTone = TONES[config.color];
 
                 return (

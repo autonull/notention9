@@ -8,7 +8,7 @@ import { loadGraph, type UisgGraph, uiTestIds } from '../cliUtils.js';
 import { validateAgainstRegistry, buildComponentRegistry } from '../registry.js';
 import { validateGraph } from '../validate.js';
 import { validateGraphTruth, checkReadmeCounts } from '../sync.js';
-import { analyzeGraph, journeyTargetDrift } from '../analyze.js';
+import { collectFindings } from '../analyze.js';
 import { syncGraphWithCode } from '../sync.js';
 import { buildSkeleton, skeletonOutputs } from '../skeleton.js';
 import { staleGeneratedSurfaces } from '../codegen.js';
@@ -42,7 +42,7 @@ export async function runCheck(
         validateComposition(composition).map(error => `${name}: ${error}`)
     );
     const journeyIds = new Set(getAllJourneys().map(({ id }) => id));
-    const findings = [...analyzeGraph(graph, { journeyIds }), ...journeyTargetDrift(getAllJourneys(), uiTestIds())];
+    const findings = collectFindings(graph, getAllJourneys(), uiTestIds(), true);
     const sync = syncGraphWithCode(graph);
     
     // Run seeded regressions against the legacy graph fixture

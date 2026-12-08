@@ -14,6 +14,9 @@ const BROWSER_TWINS = [
     'telemetry/llmTelemetry',
     'ui/ProfileRegistry',
     'extraction/confidenceCalibration',
+    'config/canonical',
+    'config/loopSchema',
+    'utils/common',
 ];
 const browserVariantRewrite = {
     name: 'browser-variant-rewrite',
@@ -68,6 +71,7 @@ const browserEntries = {
   'feedback/index': 'src/feedback/index.ts',
   // Extensibility
   'suggestions/note/index': 'src/suggestions/note/index.ts',
+  'suggestions/note/signature': 'src/suggestions/note/signature.ts',
   'validation/index': 'src/validation/index.ts',
   'events/index': 'src/events/index.ts',
   'help/index': 'src/help/index.ts',
@@ -102,6 +106,7 @@ const browserEntries = {
   'types/index': 'src/types/index.ts',
   // Utils exports
   'utils/csvExport': 'src/utils/csvExport.ts',
+  'utils/candidateValidation': 'src/utils/candidateValidation.ts',
   'utils/markdownExport': 'src/utils/markdownExport.ts',
   'utils/cliOutput': 'src/utils/cliOutput.ts',
 };
@@ -151,8 +156,7 @@ const nodeEntries = [
   // Fixtures & Feedback
   'src/fixtures/index.ts',
   'src/feedback/index.ts',
-  // Root config
-  'src/config.ts',
+  // Root config (src/config/index.ts entry above/below)
   'src/skills/index.ts',
   'src/extraction/index.ts',
   'src/constants/index.ts',

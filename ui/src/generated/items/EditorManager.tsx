@@ -4,7 +4,7 @@
 // Source surface: surface.editormanager
 
 import React, { useState } from 'react';
-import { Card, Button } from '../ui/Primitives';
+import { Card, Button } from '../../components/ui/Primitives';
 import {
     SparklesIcon, TagIcon, NetworkIcon, UserPlusIcon, ChatIcon, ClockIcon,
     CheckCircleIcon, ExclamationTriangleIcon, QuestionMarkCircleIcon,

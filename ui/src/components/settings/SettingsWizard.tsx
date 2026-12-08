@@ -60,14 +60,14 @@ export function SettingsWizard({ onComplete, onSkip }: SettingsWizardProps) {
   const [currentStep, setCurrentStep] = useState(0);
   const [completedSteps, setCompletedSteps] = useState<Set<string>>(new Set());
 
-  const step = WIZARD_STEPS[currentStep];
+  const step = WIZARD_STEPS[currentStep]!;
   const isFirstStep = currentStep === 0;
   const isLastStep = currentStep === WIZARD_STEPS.length - 1;
   const progress = ((currentStep + 1) / WIZARD_STEPS.length) * 100;
 
   const handleNext = useCallback(() => {
     if (currentStep < WIZARD_STEPS.length - 1) {
-      setCompletedSteps(prev => new Set([...prev, WIZARD_STEPS[currentStep].id]));
+      setCompletedSteps(prev => new Set([...prev, step.id]));
       setCurrentStep(prev => prev + 1);
     } else {
       onComplete();
@@ -279,19 +279,17 @@ export function SettingsWizard({ onComplete, onSkip }: SettingsWizardProps) {
       <div className="relative w-full max-w-md rounded-xl border border-[var(--app-line)] bg-[var(--app-panel)] shadow-[var(--app-shadow)] overflow-hidden animate-scale-in-bounce">
         <div className="flex items-center justify-between p-4 border-b border-[var(--app-line)]">
           <h2 className="font-semibold text-[var(--app-text)]">Setup Wizard</h2>
-          {!isFirstStep && !isLastStep && (
-            <button
-              onClick={handleSkip}
-              className="text-sm text-[var(--app-muted)] hover:text-[var(--app-text)] transition-colors"
-              data-testid="wizard-skip"
-            >
-              Skip
-            </button>
-          )}
+          <button
+            onClick={handleSkip}
+            className="text-sm text-[var(--app-muted)] hover:text-[var(--app-text)] transition-colors"
+            data-testid="wizard-skip"
+          >
+            Skip
+          </button>
         </div>
 
         <div className="px-4 py-3 border-b border-[var(--app-line)]">
-          <div className="flex items-center gap-2 mb-2">
+          <div className="flex items-center gap-2 mb-2" role="img" aria-label={`Setup progress: step ${currentStep + 1} of ${WIZARD_STEPS.length}, ${WIZARD_STEPS[currentStep]?.title ?? ''}`}>
             {WIZARD_STEPS.map((s, i) => (
               <div key={s.id} className="flex items-center gap-1 flex-1">
                 <div
@@ -308,7 +306,7 @@ export function SettingsWizard({ onComplete, onSkip }: SettingsWizardProps) {
             ))}
           </div>
           <div className="text-xs text-[var(--app-muted)]">
-            Step {currentStep + 1} of {WIZARD_STEPS.length}
+            Step {currentStep + 1} of {WIZARD_STEPS.length} — {WIZARD_STEPS[currentStep]?.title}
           </div>
         </div>
 
@@ -322,7 +320,7 @@ export function SettingsWizard({ onComplete, onSkip }: SettingsWizardProps) {
               Back
             </Button>
           )}
-          <div className="flex gap-2">
+          <div className="flex gap-2 ml-auto">
             {isLastStep ? (
               <Button onClick={handleNext} data-testid="wizard-finish">
                 Get Started

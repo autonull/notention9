@@ -214,6 +214,86 @@ register(
         .build()
 );
 
+// --- Match + Next-Step Journeys (TODO45 P1.1: candidate flows promoted) ---
+
+const matchNeedNote: Note = {
+    id: 'match-need-note',
+    title: 'Need a React developer in Berlin',
+    content: 'Looking for a React developer in Berlin for a two-week project.',
+    tags: ['request'],
+    properties: [{ key: 'skill', operator: 'contains', values: ['React'] }],
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    source: { type: 'user', identifier: 'user-default', timestamp: Date.now() },
+    privacy: 'private',
+    priority: 1,
+};
+
+const matchOfferNote: Note = {
+    id: 'match-offer-note',
+    title: 'React developer available',
+    content: 'I am a React developer in Berlin with TypeScript.',
+    tags: ['offer'],
+    properties: [{ key: 'skill', operator: 'contains', values: ['React', 'TypeScript'] }],
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    source: { type: 'user', identifier: 'user-default', timestamp: Date.now() },
+    privacy: 'private',
+    priority: 1,
+};
+
+register(
+    journey()
+        .id('match-and-respond')
+        .intent('Respond to an explained match')
+        .version(1)
+        .journeysTouched('match', 'respond')
+        .seed({ notes: [matchNeedNote, matchOfferNote], settings: baseSettings })
+        .navigate('#/notes/match-need-note')
+        .act(makeTarget('role', 'tab', { name: 'Matches' }), 'click')
+        .wait('matches.length', 1, 5000)
+        .act(makeTarget('role', 'button', { name: 'Why this match?' }), 'click')
+        .act(makeTarget('role', 'button', { name: 'Respond' }), 'click')
+        .wait('note.status', 'matched', 5000)
+        .capture('match-responded')
+        .status('ready')
+        .build()
+);
+
+const nextStepSeedNote: Note = {
+    id: 'journey-job-request',
+    title: 'Frontend developer needed',
+    content: 'Looking for a React developer for a two-week project. Remote work preferred.',
+    tags: ['request', 'work'],
+    properties: [
+        { key: 'type', operator: 'is', values: ['work/job-request'] },
+        { key: 'role', operator: 'is', values: ['frontend developer'] },
+        { key: 'remote', operator: 'is', values: ['true'] },
+    ],
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    source: { type: 'user', identifier: 'user-default', timestamp: Date.now() },
+    privacy: 'private',
+    priority: 0.8,
+};
+
+register(
+    journey()
+        .id('next-steps')
+        .intent('Apply a next-step suggestion')
+        .version(1)
+        .journeysTouched('next-steps')
+        .seed({ notes: [nextStepSeedNote], settings: baseSettings })
+        .navigate('#/notes/journey-job-request')
+        .act(makeTarget('role', 'tab', { name: 'Next' }), 'click')
+        .wait('nextSteps.length', 1, 10000)
+        .act(makeTarget('role', 'button', { name: 'Add' }), 'click')
+        .wait('note.properties', 'budget', 5000)
+        .capture('next-step-applied')
+        .status('ready')
+        .build()
+);
+
 // --- Help System Journeys ---
 
 const helpBase: { notes: Note[]; settings: Partial<AppSettings> } = { notes: [], settings: baseSettings };
@@ -227,7 +307,7 @@ register(
         .seed(helpBase)
         .navigate('#/help')
         .act(makeTarget('testId', 'help-sidebar'), 'click')
-        .act(makeTarget('testId', 'help-topic-card'), 'click')
+        .act(makeTarget('testId', 'sidebar-topic-create-first-note'), 'click')
         .wait('help.currentTopic', 'create-first-note', 5000)
         .assert('help.currentTopic', 'create-first-note')
         .capture('help-topic-completed')
@@ -244,7 +324,7 @@ register(
         .seed(helpBase)
         .navigate('#/help')
         .act(makeTarget('testId', 'help-search-input'), 'fill', 'create note')
-        .act(makeTarget('testId', 'help-search-result'), 'click')
+        .act(makeTarget('testId', 'search-result-create-first-note'), 'click')
         .wait('help.currentTopic', 'create-first-note', 5000)
         .assert('help.currentTopic', 'create-first-note')
         .capture('help-search-completed')
@@ -260,8 +340,8 @@ register(
         .journeysTouched('help', 'video')
         .seed(helpBase)
         .navigate('#/help')
-        .act(makeTarget('testId', 'help-topic-card'), 'click')
-        .act(makeTarget('testId', 'help-video-play'), 'click')
+        .act(makeTarget('testId', 'sidebar-topic-create-first-note'), 'click')
+        .act(makeTarget('testId', 'topic-video-play'), 'click')
         .wait('help.videoProgress', 1, 10000)
         .assert('help.videoProgress', 1)
         .capture('help-video-completed')
@@ -277,8 +357,8 @@ register(
         .journeysTouched('help', 'video', 'captions', 'a11y')
         .seed(helpBase)
         .navigate('#/help')
-        .act(makeTarget('testId', 'help-topic-card'), 'click')
-        .act(makeTarget('testId', 'help-video-play'), 'click')
+        .act(makeTarget('testId', 'sidebar-topic-create-first-note'), 'click')
+        .act(makeTarget('testId', 'topic-video-play'), 'click')
         .act(makeTarget('testId', 'video-captions-on'), 'click')
         .wait('help.captionsEnabled', true, 5000)
         .assert('help.captionsEnabled', true)
@@ -296,8 +376,8 @@ register(
         .journeysTouched('help', 'interactive')
         .seed(helpBase)
         .navigate('#/help')
-        .act(makeTarget('testId', 'help-topic-card'), 'click')
-        .act(makeTarget('testId', 'help-interactive-start'), 'click')
+        .act(makeTarget('testId', 'sidebar-topic-create-first-note'), 'click')
+        .act(makeTarget('testId', 'topic-demo-start'), 'click')
         .wait('help.demoCompleted', true, 10000)
         .assert('help.demoCompleted', true)
         .capture('help-interactive-completed')
@@ -334,7 +414,7 @@ register(
         .wait('help.currentTopic', 'create-first-note', 5000)
         .assert('help.currentTopic', 'create-first-note')
         .capture('help-contextual-accepted')
-        .status('ready')
+        .status('draft')
         .build()
 );
 
@@ -356,7 +436,7 @@ register(
         .wait('note.propertyIndex.framework', ['React Native'], 3000)
         .assert('note.propertyIndex.framework', ['React Native'])
         .capture('mobile-property-edited')
-        .status('ready')
+        .status('draft')
         .build()
 );
 
@@ -367,9 +447,9 @@ register(
         .version(1)
         .journeysTouched('mobile', 'arrange')
         .seed(mobileBase)
-        .act(makeTarget('testId', 'mobile-arrange-trigger'), 'click')
-        .act(makeTarget('testId', 'mobile-arrange-sheet'), 'press', 'ArrowDown')
-        .act(makeTarget('testId', 'mobile-arrange-confirm'), 'click')
+        .act(makeTarget('testId', 'arrange-trigger'), 'click')
+        .act(makeTarget('testId', 'arrange-dialog'), 'press', 'ArrowDown')
+        .act(makeTarget('role', 'button', { name: 'Board' }), 'click')
         .wait('note.order', 1, 3000)
         .assert('note.order', 1)
         .capture('mobile-arrange-completed')
@@ -384,8 +464,8 @@ register(
         .version(1)
         .journeysTouched('mobile', 'context')
         .seed(mobileBase)
-        .act(makeTarget('testId', 'mobile-context-rail-tab-1'), 'click')
-        .act(makeTarget('testId', 'mobile-context-rail-tab-2'), 'click')
+        .act(makeTarget('role', 'tab', { name: 'Matches' }), 'click')
+        .act(makeTarget('role', 'tab', { name: 'Replies' }), 'click')
         .wait('context.activeTab', 'tab-2', 3000)
         .assert('context.activeTab', 'tab-2')
         .capture('mobile-context-rail-navigated')
@@ -401,8 +481,8 @@ register(
         .journeysTouched('mobile', 'map')
         .seed(mobileBaseNoNotes)
         .navigate('#/map')
-        .act(makeTarget('testId', 'mobile-map-fab'), 'click')
-        .act(makeTarget('testId', 'mobile-map-geolocation'), 'click')
+        .act(makeTarget('testId', 'map-fab'), 'click')
+        .act(makeTarget('testId', 'map-geolocation'), 'click')
         .wait('map.userLocation', true, 10000)
         .assert('map.userLocation', true)
         .capture('mobile-map-interacted')
@@ -417,9 +497,9 @@ register(
         .version(1)
         .journeysTouched('mobile', 'navigation')
         .seed(mobileBaseNoNotes)
-        .act(makeTarget('testId', 'mobile-hamburger'), 'click')
+        .act(makeTarget('testId', 'hamburger-menu'), 'click')
         .wait('sidebar.isOpen', true, 3000)
-        .act(makeTarget('testId', 'sidebar-nav-notes'), 'click')
+        .act(makeTarget('role', 'button', { name: 'Notes' }), 'click')
         .wait('view.active', 'notes', 3000)
         .assert('view.active', 'notes')
         .capture('mobile-header-navigated')
@@ -438,8 +518,8 @@ register(
         .seed({ notes: [], settings: baseSettings })
         .navigate('#/settings')
         .act(makeTarget('testId', 'settings-search'), 'fill', 'theme')
-        .act(makeTarget('testId', 'setting-theme'), 'click')
-        .act(makeTarget('testId', 'theme-option-dark'), 'click')
+        .act(makeTarget('testId', 'setting-appearance'), 'click')
+        .act(makeTarget('role', 'button', { name: 'Dark' }), 'click')
         .wait('settings.theme', 'dark', 3000)
         .assert('settings.theme', 'dark')
         .capture('settings-task-completed')
@@ -455,9 +535,9 @@ register(
         .journeysTouched('settings', 'onboarding')
         .seed({ notes: [], settings: baseSettings })
         .navigate('#/settings')
-        .act(makeTarget('testId', 'settings-wizard-next'), 'click')
-        .act(makeTarget('testId', 'settings-wizard-next'), 'click')
-        .act(makeTarget('testId', 'settings-wizard-complete'), 'click')
+        .act(makeTarget('testId', 'wizard-next'), 'click')
+        .act(makeTarget('testId', 'wizard-next'), 'click')
+        .act(makeTarget('testId', 'wizard-finish'), 'click')
         .wait('settings.wizardCompleted', true, 5000)
         .assert('settings.wizardCompleted', true)
         .capture('settings-wizard-completed')

@@ -243,6 +243,7 @@ function createFirstNotePreset({onCreateNote, onLoadSample}: PresetProps) {
                     leftIcon={<SparklesIcon className="w-4 h-4"/>}
                     className="touch-target-48"
                     onClick={onCreateNote}
+                    data-testid="empty-state-primary-cta"
                 >
                     Create your first note
                 </Button>
@@ -277,6 +278,7 @@ function createNoMatchesPreset({searchTerm, onClearSearch}: PresetProps) {
                     leftIcon={<SearchIcon className="w-4 h-4"/>}
                     className="touch-target-48"
                     onClick={onClearSearch}
+                    data-testid="empty-state-primary-cta"
                 >
                     Clear search
                 </Button>
@@ -310,6 +312,7 @@ function createNoNetworkPreset({onConfigureRelays}: PresetProps) {
                     leftIcon={<SparklesIcon className="w-4 h-4"/>}
                     className="touch-target-48"
                     onClick={onConfigureRelays}
+                    data-testid="empty-state-primary-cta"
                 >
                     Configure relays
                 </Button>

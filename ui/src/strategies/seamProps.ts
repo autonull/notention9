@@ -27,6 +27,24 @@ export interface CaptureSeamProps {
   onTemplateClick?: (type: string) => void;
 }
 
+export const displaySeamPropsSchema = z.object({
+    mode: z.string(),
+    onModeChange: z.function().args(z.unknown()).returns(z.unknown()),
+    sortOrder: z.string(),
+    onSortOrderChange: z.function().args(z.unknown()).returns(z.unknown()),
+    group: z.string(),
+    onGroupChange: z.function().args(z.unknown()).returns(z.unknown()),
+});
+
+export interface DisplaySeamProps {
+  mode?: NoteMode;
+  onModeChange?: (mode: NoteMode) => void;
+  sortOrder?: SortOrder;
+  onSortOrderChange?: (order: SortOrder) => void;
+  group?: NotesGroup;
+  onGroupChange?: (group: NotesGroup) => void;
+}
+
 export const elicitSeamPropsSchema = z.object({
     autoFocus: z.boolean().default(false),
     onInsert: z.function().args(z.unknown()).returns(z.unknown()),
@@ -53,20 +71,126 @@ export interface ElicitSeamProps {
   suggestions?: any[];
 }
 
+export const explainSeamPropsSchema = z.object({
+    match: z.string(),
+    isLocal: z.string(),
+    onExplanation: z.function().args(z.unknown()).returns(z.unknown()),
+    onCorrect: z.function().args(z.unknown()).returns(z.unknown()),
+    onRespond: z.function().args(z.unknown()).returns(z.unknown()),
+});
+
+export interface ExplainSeamProps {
+  match?: ScoredMatch;
+  isLocal?: boolean;
+  onExplanation?: (action: "explained" | "dismissed") => void;
+  onCorrect?: (key: string) => void;
+  onRespond?: () => void;
+}
+
+export const intentSeamPropsSchema = z.object({
+    step: z.string(),
+    onApply: z.function().args(z.unknown()).returns(z.unknown()),
+    onDismiss: z.function().args(z.unknown()).returns(z.unknown()),
+    onUndo: z.function().args(z.unknown()).returns(z.unknown()),
+});
+
+export interface IntentSeamProps {
+  step?: NextStep;
+  onApply?: (stepId: string) => void;
+  onDismiss?: (stepId: string) => void;
+  onUndo?: (stepId: string) => void;
+}
+
 export const layoutSeamPropsSchema = z.object({
     groupBySeam: z.boolean().default(true).optional(),
     showScores: z.boolean().default(true).optional(),
+    properties: z.array(z.unknown()),
+    isAddingProperty: z.string(),
+    setIsAddingProperty: z.function().args(z.unknown()).returns(z.unknown()),
+    editingPropertyIndex: z.string(),
+    setEditingPropertyIndex: z.function().args(z.unknown()).returns(z.unknown()),
+    propertyToDelete: z.string(),
+    setPropertyToDelete: z.function().args(z.unknown()).returns(z.unknown()),
+    onSaveProperty: z.function().args(z.unknown()).returns(z.unknown()),
+    onCancelEdit: z.function().args(z.unknown()).returns(z.unknown()),
+    onAcceptReview: z.function().args(z.unknown()).returns(z.unknown()),
+    propertyReview: z.string(),
+    onDeleteProperty: z.function().args(z.unknown()).returns(z.unknown()),
+    onPickLocation: z.function().args(z.unknown()).returns(z.unknown()),
+    onPickTime: z.function().args(z.unknown()).returns(z.unknown()),
+    ontology: z.array(z.unknown()),
+    localMatches: z.array(z.unknown()),
+    contacts: z.array(z.unknown()),
+    onSelect: z.function().args(z.unknown()).returns(z.unknown()),
 });
 
 export interface LayoutSeamProps {
   groupBySeam?: boolean;
   showScores?: boolean;
+  properties?: any[];
+  isAddingProperty?: boolean;
+  setIsAddingProperty?: (adding: boolean) => void;
+  editingPropertyIndex?: number | null;
+  setEditingPropertyIndex?: (index: number | null) => void;
+  propertyToDelete?: any | null;
+  setPropertyToDelete?: (prop: any | null) => void;
+  onSaveProperty?: (key: string, op: string, value: string) => void;
+  onCancelEdit?: () => void;
+  onAcceptReview?: (item: any) => void;
+  propertyReview?: any | null;
+  onDeleteProperty?: () => void;
+  onPickLocation?: () => void;
+  onPickTime?: (key: string) => void;
+  ontology?: any[];
+  localMatches?: any[];
+  contacts?: any[];
+  onSelect?: (match: any) => void;
 }
 
-export type SeamRole = "capture" | "elicit" | "layout";
+export const matchSeamPropsSchema = z.object({
+    match: z.unknown(),
+    onSelectNote: z.function().args(z.unknown()).returns(z.unknown()),
+    onRejectMatch: z.function().args(z.unknown()).returns(z.unknown()),
+    onReviseRequest: z.function().args(z.unknown()).returns(z.unknown()),
+    notes: z.array(z.unknown()),
+});
+
+export interface MatchSeamProps {
+  match?: any;
+  onSelectNote?: (noteId: string) => void;
+  onRejectMatch?: (matchId: string) => void;
+  onReviseRequest?: () => void;
+  notes?: any[];
+}
+
+export const ontologySeamPropsSchema = z.object({
+    ontology: z.array(z.unknown()),
+});
+
+export interface OntologySeamProps {
+  ontology?: OntologyNode[];
+}
+
+export const renderSeamPropsSchema = z.object({
+    note: z.string(),
+    metaphor: z.string(),
+});
+
+export interface RenderSeamProps {
+  note?: Note;
+  metaphor?: UIMetaphor;
+}
+
+export type SeamRole = "capture" | "display" | "elicit" | "explain" | "intent" | "layout" | "match" | "ontology" | "render";
 
 export type SeamPropsMap = {
   capture: CaptureSeamProps;
+  display: DisplaySeamProps;
   elicit: ElicitSeamProps;
+  explain: ExplainSeamProps;
+  intent: IntentSeamProps;
   layout: LayoutSeamProps;
+  match: MatchSeamProps;
+  ontology: OntologySeamProps;
+  render: RenderSeamProps;
 };

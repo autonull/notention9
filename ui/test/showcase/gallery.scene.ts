@@ -17,14 +17,21 @@ test.beforeEach(async ({page}) => {
 
 const gallery = async (
     page: import('@playwright/test').Page,
-    options: {name: string; hash: string; description: string; notes?: boolean; viewport?: 'desktop' | 'mobile'; contextOpen?: boolean; waitFor?: string}
+    options: {name: string; hash: string; description: string; notes?: boolean; viewport?: 'desktop' | 'mobile'; contextOpen?: boolean; waitFor?: string; theme?: 'light' | 'dark'}
 ) => {
     await seed(page, {
         notes: options.notes === false ? [] : demoNotes(),
-        settings: defaultSettings(),
+        settings: defaultSettings(options.theme ? {theme: options.theme} : {}),
         hash: options.hash,
         storage: options.contextOpen ? {[STORAGE_KEYS.contextOpen]: true} : undefined,
     });
+    if (options.name.startsWith('settings/')) {
+        // Returning-user scene: the first-run wizard key lives in localStorage,
+        // outside the seeded localforage store.
+        await page.evaluate(() => localStorage.setItem('notention:settings:wizard:completed', 'true'));
+        await page.reload();
+        await page.waitForSelector('[data-ready]');
+    }
     if (options.waitFor) {
         await page.getByText(options.waitFor, {exact: false}).first().waitFor({timeout: 15_000});
     }
@@ -156,6 +163,15 @@ test('settings-appearance', async ({page}) => {
         name: 'settings/appearance',
         hash: '#/settings/appearance',
         description: 'Appearance stays a settings tab, including the light theme option.',
+    });
+});
+
+test('settings-appearance-light', async ({page}) => {
+    await gallery(page, {
+        name: 'settings/appearance-light',
+        hash: '#/settings/appearance',
+        description: 'Appearance tab rendered in the light theme (appearance matrix).',
+        theme: 'light',
     });
 });
 

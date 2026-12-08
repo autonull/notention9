@@ -219,6 +219,25 @@ function buildSeamDefinitions(
         }
     }
 
+    // Seams without strategies are definitions too: every builtin spec
+    // emits, so the generated file is the complete seam registry
+    // (scanSeams/graph coverage see all roles, not only strategy-bound ones).
+    for (const [specId, spec] of Object.entries(builtinSeamSpecs)) {
+        if (seamMap.has(specId)) continue;
+        seamMap.set(specId, {
+            id: specId,
+            name: spec.name,
+            description: spec.description,
+            role: spec.role,
+            propsShape: spec.propsShape ?? {},
+            components: new Set(spec.components ?? []),
+            paramSpecs: new Map(),
+            evaluator: getEvaluatorForRole(spec.role),
+            governanceLevel: 'config' as GovernanceLevel,
+            evidenceClasses: ['measured', 'observed'] as EvidenceClass[],
+        });
+    }
+
     const now = new Date().toISOString();
 
     return Array.from(seamMap.values()).map(seam => {

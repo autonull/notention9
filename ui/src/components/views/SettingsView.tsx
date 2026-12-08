@@ -43,13 +43,16 @@ export function SettingsView() {
     );
 
     useEffect(() => {
-        const hasCompletedWizard = localStorage.getItem(FIRST_RUN_KEY);
-        if (!hasCompletedWizard) {
+        // First-run wizard only on the default landing tab. A deep link to a
+        // named tab is an explicit destination and must not be hijacked.
+        if (settingsTab !== 'general') return;
+        if (!localStorage.getItem(FIRST_RUN_KEY)) {
             setShowWizard(true);
         }
-    }, []);
+    }, [settingsTab]);
 
     const selectTab = (id: SettingsTab) => {
+        setShowWizard(false);
         setSettingsTab(id);
         setActiveView('settings');
     };

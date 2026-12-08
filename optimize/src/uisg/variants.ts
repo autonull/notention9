@@ -5,6 +5,7 @@ import { loadGraph, saveGraph } from './cliUtils.js';
 import { ROOT } from './paths.js';
 import {
     checkPromotionEvidence,
+    type EffectRisk,
     type EvidenceRequirements,
     type VariantEvidence,
 } from './evidenceGate.js';
@@ -122,12 +123,14 @@ export interface PromoteVariantOptions {
     metrics?: VariantMetrics;
     evidence?: Partial<VariantEvidence>;
     requirements?: EvidenceRequirements;
+    /** Effect risk of the surface's capabilities; selects the evidence tier (default consequential). */
+    effectRisk?: EffectRisk;
 }
 
 export function promoteVariant(surface: string, id: string, options: PromoteVariantOptions = {}): VariantRecord {
     const data = loadVariants();
     const record = findVariant(data, surface, id);
-    const verdict = checkPromotionEvidence(options.evidence, options.requirements);
+    const verdict = checkPromotionEvidence(options.evidence, options.requirements, options.effectRisk);
     if (verdict.status !== 'promotable') {
         throw new Error(`Promotion denied for ${surface}/${id}: ${verdict.reasons.join(', ')}`);
     }
@@ -159,6 +162,8 @@ export function promoteVariant(surface: string, id: string, options: PromoteVari
         runId: verdict.evidence.runId,
         sampleCount: verdict.evidence.sampleCount,
         evidenceClass: verdict.evidence.evidenceClass,
+        tier: verdict.tier,
+        provisional: verdict.provisional,
         gates: verdict.evidence.gates,
         at: now,
     }) + '\n');

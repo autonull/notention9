@@ -69,7 +69,7 @@ const VIEW_SHORTCUTS: Record<string, Array<{ keys: string; label: string; icon: 
 };
 
 export function HelpShortcutCard({ view, className }: HelpShortcutCardProps) {
-    const shortcuts = VIEW_SHORTCUTS[view] || VIEW_SHORTCUTS.notes;
+    const shortcuts = VIEW_SHORTCUTS[view] ?? VIEW_SHORTCUTS.notes ?? [];
 
     return (
         <div className={cn('help-shortcut-card rounded-xl border border-[var(--app-line)] bg-[var(--app-surface)] p-4', className)} data-testid={`help-shortcut-card-${view}`}>

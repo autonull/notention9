@@ -5,7 +5,10 @@
       "id": "reg-integrity-duplicate-id",
       "family": "integrity",
       "description": "A node id appears twice; references become ambiguous.",
-      "mutation": { "kind": "duplicate-node", "nodeId": "step.detail.open" },
+      "mutation": {
+        "kind": "duplicate-node",
+        "nodeId": "step.detail.open"
+      },
       "expectedCode": "duplicate-id"
     },
     {
@@ -14,7 +17,11 @@
       "description": "An edge targets a node that does not exist.",
       "mutation": {
         "kind": "dangling-edge",
-        "edge": { "from": "flow.capture-and-edit", "type": "contains", "to": "step.missing" }
+        "edge": {
+          "from": "flow.capture-and-edit",
+          "type": "contains",
+          "to": "step.missing"
+        }
       },
       "expectedCode": "dangling-edge"
     },
@@ -24,7 +31,11 @@
       "description": "A contains edge starts at a step instead of a flow.",
       "mutation": {
         "kind": "wrong-edge-direction",
-        "edge": { "from": "step.detail.open", "type": "contains", "to": "step.detail.fill" }
+        "edge": {
+          "from": "step.detail.open",
+          "type": "contains",
+          "to": "step.detail.fill"
+        }
       },
       "expectedCode": "edge-direction"
     },
@@ -32,22 +43,42 @@
       "id": "reg-traceability-stale-journey",
       "family": "traceability",
       "description": "A flow links a journey id that is not registered.",
-      "mutation": { "kind": "retarget-journey", "nodeId": "flow.capture-and-edit", "journey": "nonexistent-journey" },
+      "mutation": {
+        "kind": "retarget-journey",
+        "nodeId": "flow.capture-and-edit",
+        "journey": "nonexistent-journey"
+      },
       "expectedCode": "stale-journey-link"
     },
     {
       "id": "reg-a11y-orphan-step",
       "family": "a11y-ergonomics",
       "description": "A step is detached from every flow.",
-      "mutation": { "kind": "detach-step", "nodeId": "step.detail.open" },
+      "mutation": {
+        "kind": "detach-step",
+        "nodeId": "step.detail.open"
+      },
       "expectedCode": "orphan-step"
     },
     {
       "id": "reg-flow-state-downgrade-confirm",
       "family": "flow-state",
       "description": "A confirm step is downgraded to action, removing the recovery gate.",
-      "mutation": { "kind": "downgrade-confirm", "nodeId": "step.pub.decide" },
+      "mutation": {
+        "kind": "downgrade-confirm",
+        "nodeId": "step.pub.decide"
+      },
       "expectedCode": "missing-confirmation"
+    },
+    {
+      "id": "reg-integrity-variant-as-surface",
+      "family": "integrity",
+      "description": "A variant is modeled as its own surface node (variant.* id) instead of a record on the parent surface.",
+      "mutation": {
+        "kind": "variant-as-surface",
+        "nodeId": "surface.editormanager"
+      },
+      "expectedCode": "variant-as-surface"
     }
   ]
 }

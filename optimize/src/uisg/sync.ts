@@ -3,10 +3,12 @@ import { resolve } from 'node:path';
 import { indexGraph, queryGraph } from './query.js';
 import { validateGraph } from './validate.js';
 import { scanAll } from './scan.js';
+import { collectFindings } from './analyze.js';
+import { uiTestIds } from './cliUtils.js';
 import type { UisgGraph, UisgNode, UisgNodeType, UisgBaseNode, UisgStep, UisgFlow } from './types.js';
 import type { SeamRole } from '@notention/core/ui/strategy';
 import type { JourneySpec, Step as JourneyStep, Target } from '../journey.js';
-import { getReadyJourneys } from '../registry.js';
+import { getAllJourneys, getReadyJourneys } from '../registry.js';
 import { ROOT } from './paths.js';
 
 
@@ -106,7 +108,7 @@ export function graphCounts(graph: UisgGraph): {
     seams: number;
     strategies: number;
 } {
-    const surfaces = graph.nodes.filter(node => node.type === 'surface' && !node.id.startsWith('variant.'));
+    const surfaces = graph.nodes.filter(node => node.type === 'surface');
     const flows = graph.nodes.filter(node => node.type === 'flow');
     const seams = new Set(graph.nodes.flatMap(node => node.type === 'capability' && node.seam ? [node.seam] : []));
     const strategies = new Set(graph.nodes.flatMap(node => node.type === 'capability' && node.strategy ? [node.strategy] : []));
@@ -123,6 +125,12 @@ export function graphCounts(graph: UisgGraph): {
 const README_COUNTS_START = '<!-- uisg:counts -->';
 const README_COUNTS_END = '<!-- /uisg:counts -->';
 
+/** Findings count for the generated README status block: computed by the
+ * same collectFindings pipeline as `analyze`/`check`, never hand-asserted. */
+export function readmeFindingsCount(graph: UisgGraph): number {
+    return collectFindings(graph, getAllJourneys(), uiTestIds(), true).length;
+}
+
 export function emitReadmeCounts(graph: UisgGraph): string {
     const counts = graphCounts(graph);
     return [
@@ -133,6 +141,7 @@ export function emitReadmeCounts(graph: UisgGraph): string {
         `flows: ${counts.flows}`,
         `seams: ${counts.seams}`,
         `strategies: ${counts.strategies}`,
+        `findings: ${readmeFindingsCount(graph)}`,
         README_COUNTS_END,
     ].join('\n');
 }
@@ -512,9 +521,12 @@ export function syncGraphWithCode(
         }
     }
 
-    // Check for stale journeys in graph
+    // Check for stale journeys in graph. A draft journey is a registered
+    // candidate (planned flow), not a stale link; only journeys absent
+    // from the registry entirely are stale.
+    const registeredJourneyIds = new Set(getAllJourneys().map(s => s.id));
     for (const [id, graphJourney] of graphJourneys) {
-        const exists = readyJourneys.some(s => s.id === id);
+        const exists = readyJourneys.some(s => s.id === id) || registeredJourneyIds.has(id);
         if (!exists) {
             proposals.push({
                 type: 'remove-stale',
@@ -594,7 +606,7 @@ export function syncGraphWithCode(
             graphSeams: graphSeams.size,
             scanSeams: scanSeams.size,
             graphJourneys: graphJourneys.size,
-            scanJourneys: readyJourneys.length,
+            scanJourneys: registeredJourneyIds.size, // registry source counts draft candidates too
             graphStrategies: graphStrategies.size,
             scanStrategies: scan.strategies.length,
         },

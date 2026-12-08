@@ -88,17 +88,18 @@ it automatically (`--no-build` skips). Journey edits outside `uisg run` need
 ## Status
 
 <!-- uisg:counts -->
-nodes: 223
-edges: 176
-surfaces: 44
-flows: 23
-seams: 3
+nodes: 264
+edges: 273
+surfaces: 45
+flows: 29
+seams: 9
 strategies: 7
+findings: 0
 <!-- /uisg:counts -->
 
-The generated counts above are authoritative. Every ready journey is linked; seams and
-strategies match the code scan. `uisg check` is green: 0 findings, 0 sync warnings,
-5/5 seeded regressions, round-trip PASS, generated skeleton current.
+The generated counts above are authoritative (findings computed by the same
+pipeline as `analyze`/`check`; `checkReadmeCounts` fails the gate when they go
+stale). Every ready journey is linked; seams and strategies match the code scan.
 
 ## Runtime boundary
 

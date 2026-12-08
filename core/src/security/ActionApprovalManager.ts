@@ -17,6 +17,7 @@ export type ActionKind =
     | 'network:share-recipient'
     | 'network:send-response'
     | 'network:delete-note'
+    | 'skill:execute-skill'
     | 'filesystem:read'
     | 'filesystem:write'
     | 'system:exec';

@@ -28,7 +28,7 @@ const SettingRow = ({ setting }: { setting: { id: string; label: string } }) => 
   <div className="setting-row" data-testid={`setting-${setting.id}`}>{setting.label}</div>
 );
 
-const SettingsWizard = ({ onComplete, onSkip }: { onComplete?: () => void; onSkip?: () => void }) => (
+const SettingsWizard = ({ onComplete, onSkip }: { onComplete?: (() => void) | undefined; onSkip?: (() => void) | undefined }) => (
   <div data-testid="settings-wizard">
     <p>Setup Wizard</p>
     <button onClick={onComplete}>Complete</button>

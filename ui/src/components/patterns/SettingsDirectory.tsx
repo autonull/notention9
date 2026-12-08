@@ -29,7 +29,8 @@ export function SettingsDirectory({value, onSelect, rtl = false, className}: Set
             event.key === 'End' ? tabs.length - 1 : -1;
         if (next < 0) return;
         event.preventDefault();
-        select(tabs[(next + tabs.length) % tabs.length].id);
+        const tab = tabs[(next + tabs.length) % tabs.length];
+        if (tab) select(tab.id);
     };
 
     return (

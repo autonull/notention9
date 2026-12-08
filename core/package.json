@@ -52,7 +52,7 @@
     "./config": {
       "import": "./dist/config.js",
       "node": "./dist/config.js",
-      "browser": "./dist/browser/config/index.js"
+      "browser": "./dist/browser/config.js"
     },
     "./suggestions": {
       "import": "./dist/suggestions/note/index.js",

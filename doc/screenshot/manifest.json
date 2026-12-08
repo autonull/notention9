@@ -239,6 +239,13 @@
   },
   {
     "area": "settings",
+    "state": "appearance-light",
+    "file": "settings/appearance-light.png",
+    "viewport": "desktop",
+    "description": "Appearance tab rendered in the light theme (appearance matrix)."
+  },
+  {
+    "area": "settings",
     "state": "appearance",
     "file": "settings/appearance.png",
     "viewport": "desktop",

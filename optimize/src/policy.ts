@@ -15,6 +15,7 @@ export const CONSEQUENTIAL = new Set([
     'share-recipient',
     'send-response',
     'delete-note',
+    'execute-skill',
 ]);
 
 export const EFFECT_ACTIONS = {
@@ -22,6 +23,13 @@ export const EFFECT_ACTIONS = {
     'share-recipient': 'network:share-recipient',
     'send-response': 'network:send-response',
     'delete-note': 'network:delete-note',
+    'trash-note': 'note:trash-note',
+    'restore-note': 'note:restore-note',
+    'apply-next-step': 'note:apply-next-step',
+    'import-public-note': 'network:import-public-note',
+    'export-workspace': 'data:export-workspace',
+    'encrypt-workspace': 'data:encrypt-workspace',
+    'execute-skill': 'skill:execute-skill',
 } as const;
 
 export type EffectAction = (typeof EFFECT_ACTIONS)[keyof typeof EFFECT_ACTIONS];

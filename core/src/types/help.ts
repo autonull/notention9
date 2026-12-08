@@ -113,7 +113,7 @@ export interface HelpEngineConfig {
 
 export interface HelpAnalyticsEvent {
   type: 'topic_start' | 'topic_complete' | 'step_complete' | 'step_fail' | 'search' | 'video_play' | 'video_complete' | 'demo_start' | 'demo_complete' | 'feedback_submit' | 'contextual_trigger' | 'contextual_accept' | 'contextual_dismiss';
-  topicId?: string;
+  topicId?: string | undefined;
   stepId?: string;
   timestamp: number;
   metadata?: Record<string, unknown>;

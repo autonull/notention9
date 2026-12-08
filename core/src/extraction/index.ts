@@ -5,7 +5,7 @@ export {
 } from './ExtractionPipeline.js';
 
 export {
-    PropertyExtractor as PropertyExtractorInterface,
+    type PropertyExtractor as PropertyExtractorInterface,
     type ExtractionResult as PropertyExtractorResult,
 } from './PropertyExtractorInterface.js';
 

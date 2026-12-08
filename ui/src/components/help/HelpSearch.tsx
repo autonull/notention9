@@ -100,11 +100,13 @@ export function HelpSearch({
         e.preventDefault();
         if (selectedIndex >= 0) {
           if (selectedIndex < results.length) {
-            handleSelectResult(results[selectedIndex], selectedIndex);
+            const result = results[selectedIndex];
+            if (result) handleSelectResult(result, selectedIndex);
           } else {
             const recentIndex = selectedIndex - results.length;
-            if (recentIndex < recentSearches.length) {
-              handleSearch(recentSearches[recentIndex]);
+            const recent = recentSearches[recentIndex];
+            if (recent !== undefined) {
+              handleSearch(recent);
               setSelectedIndex(-1);
             }
           }

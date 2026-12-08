@@ -12,7 +12,7 @@ export interface Seam {
     description: string;
     propsShape: Record<string, string>;
     components: string[];
-    role: 'capture' | 'elicit' | 'match' | 'display' | 'layout' | 'explain' | 'ontology' | 'intent';
+    role: 'capture' | 'elicit' | 'match' | 'display' | 'layout' | 'explain' | 'ontology' | 'intent' | 'render';
 }
 
 export type SeamRole = Seam['role'];

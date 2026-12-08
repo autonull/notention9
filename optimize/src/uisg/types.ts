@@ -118,7 +118,14 @@ export interface UisgEffect extends UisgBaseNode {
     registryId: string;
 }
 
-export type UisgNode = UisgIntent | UisgCapability | UisgFlow | UisgStep | UisgSurface | UisgPredicate | UisgEffect;
+export interface UisgMetric extends UisgBaseNode {
+    type: 'metric';
+    expression?: string;
+    registryId: string;
+    unit?: string;
+}
+
+export type UisgNode = UisgIntent | UisgCapability | UisgFlow | UisgStep | UisgSurface | UisgPredicate | UisgEffect | UisgMetric;
 
 export interface UisgEdge {
     from: string;

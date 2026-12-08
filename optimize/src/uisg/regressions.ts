@@ -17,7 +17,8 @@ export type MutationKind =
     | 'downgrade-confirm'
     | 'rename-cancel-branch'
     | 'strip-result-assertion'
-    | 'strip-surface-grounding';
+    | 'strip-surface-grounding'
+    | 'variant-as-surface';
 
 export interface RegressionMutation {
     kind: MutationKind;
@@ -118,6 +119,12 @@ export function applyMutation(graph: UisgGraph, mutation: RegressionMutation): U
             );
             break;
         }
+        case 'variant-as-surface': {
+            const node = next.nodes.find(n => n.id === nodeId);
+            if (node) node.id = `variant.${node.id.replace(/^surface\./, '')}`;
+            break;
+        }
+        
     }
     return next;
 }

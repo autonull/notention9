@@ -37,14 +37,11 @@ export function AutoBackupSection({onBackupDue}: AutoBackupSectionProps) {
         rotationCount: 7,
     };
 
-    const updateAutoBackup = (updates: Partial<typeof autoBackup>) => {
-        setSettings(s => ({
-            ...s,
-            autoBackup: {
-                ...autoBackup,
-                ...updates,
-            },
-        }));
+    const updateAutoBackup = (updates: Partial<Omit<typeof autoBackup, 'lastBackupAt' | 'nextBackupAt'>> & {lastBackupAt?: string | undefined; nextBackupAt?: string | undefined}) => {
+        const merged = {...autoBackup, ...updates};
+        if (merged.lastBackupAt === undefined) delete merged.lastBackupAt;
+        if (merged.nextBackupAt === undefined) delete merged.nextBackupAt;
+        setSettings(s => ({...s, autoBackup: merged as typeof autoBackup}));
     };
 
     const nextBackupAt = useMemo(() => calculateNextBackup(settings), [settings.autoBackup]);

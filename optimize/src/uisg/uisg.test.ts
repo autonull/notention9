@@ -4,7 +4,7 @@ import { resolve, dirname } from 'node:path';
 import { JourneySpecSchema } from '../journey.js';
 import '../journeys.js';
 import { getAllJourneys, getJourney } from '../registry.js';
-import { analyzeGraph, journeyTargetDrift } from './analyze.js';
+import { analyzeGraph, journeyTargetDrift, testIdPresent } from './analyze.js';
 import { compareBundles } from './compare.js';
 import type { EvidenceBundle } from '../evidence.js';
 import { indexGraph, queryGraph, flowSteps } from './query.js';
@@ -143,6 +143,26 @@ describe('analyzeGraph', () => {
         expect(issues).toEqual(expect.arrayContaining(['missing-confirmation', 'missing-recovery']));
     });
 
+    it('flags metrics modeled as predicates and intentless flows', () => {
+        const graph = clone();
+        graph.edges = graph.edges.filter(({ type }) => type !== 'supports');
+        graph.nodes.push({ id: 'metric.test-rate', type: 'predicate', name: 'Test Rate', status: 'implemented', expression: '>= 0.5', registryId: 'test-rate' });
+        const issues = analyzeGraph(graph).map(({ issue }) => issue);
+        expect(issues).toEqual(expect.arrayContaining(['metric-as-predicate', 'intentless-flow']));
+        const typed = clone();
+        typed.nodes.push({ id: 'metric.test-rate', type: 'metric', name: 'Test Rate', status: 'implemented', expression: '>= 0.5', registryId: 'test-rate' });
+        typed.edges.push({ from: 'flow.test', type: 'satisfies', to: 'intent.test' });
+        expect(analyzeGraph(typed).map(({ issue }) => issue)).not.toContain('metric-as-predicate');
+        expect(analyzeGraph(typed).map(({ issue }) => issue)).not.toContain('intentless-flow');
+        expect(validateGraph(typed).ok).toBe(true);
+    });
+
+    it('flags seam roles without an implemented capability only when coverage is required', () => {
+        const issues = analyzeGraph(clone(), { requireSeamCoverage: true }).map(({ issue }) => issue);
+        expect(issues).toContain('seam-without-capability');
+        expect(analyzeGraph(clone()).map(({ issue }) => issue)).not.toContain('seam-without-capability');
+    });
+
     it('flags untargeted steps and stale journey links', () => {
         const graph = clone();
         (graph.nodes[3] as { target?: unknown }).target = undefined;
@@ -191,21 +211,33 @@ describe('compareBundles', () => {
 });
 
 describe('journeyTargetDrift', () => {
-    it('flags missing testIds once per journey and ignores present ones', () => {
-        const spec = JourneySpecSchema.parse({
-            id: 'drift-test', version: 1, intent: 'test', journeysTouched: [],
-            seed: { notes: [], settings: {} }, status: 'draft',
-            steps: [
-                { kind: 'act', target: { testId: 'gone' }, action: 'click' },
-                { kind: 'act', target: { testId: 'gone' }, action: 'fill', value: 'x' },
-                { kind: 'act', target: { testId: 'here' }, action: 'click' },
-                { kind: 'act', target: { role: 'button', name: 'Go' }, action: 'click' },
-            ],
-        });
-        const findings = journeyTargetDrift([spec], new Set(['here']));
+    const spec = (status: 'draft' | 'ready') => JourneySpecSchema.parse({
+        id: 'drift-test', version: 1, intent: 'test', journeysTouched: [],
+        seed: { notes: [], settings: {} }, status,
+        steps: [
+            { kind: 'act', target: { testId: 'gone' }, action: 'click' },
+            { kind: 'act', target: { testId: 'gone' }, action: 'fill', value: 'x' },
+            { kind: 'act', target: { testId: 'here' }, action: 'click' },
+            { kind: 'act', target: { testId: 'sidebar-topic-create-first-note' }, action: 'click' },
+            { kind: 'act', target: { role: 'button', name: 'Go' }, action: 'click' },
+        ],
+    });
+
+    it('flags missing testIds of ready journeys once per journey and ignores present ones', () => {
+        const findings = journeyTargetDrift([spec('ready')], new Set(['here', 'sidebar-topic-*']));
         expect(findings).toHaveLength(1);
         expect(findings[0]).toMatchObject({ issue: 'journey-target-drift', severity: 'high', nodeId: 'drift-test' });
-        expect(journeyTargetDrift([spec], new Set(['here', 'gone']))).toEqual([]);
+        expect(journeyTargetDrift([spec('ready')], new Set(['here', 'gone', 'sidebar-topic-*']))).toEqual([]);
+    });
+
+    it('treats template families (prefix*) as covering concrete ids', () => {
+        expect(testIdPresent('sidebar-topic-create-first-note', new Set(['sidebar-topic-*']))).toBe(true);
+        expect(testIdPresent('sidebar-topic-create-first-note', new Set(['sidebar-*']))).toBe(true);
+        expect(testIdPresent('other-id', new Set(['sidebar-topic-*']))).toBe(false);
+    });
+
+    it('does not flag draft journeys: candidates may target unbuilt surfaces', () => {
+        expect(journeyTargetDrift([spec('draft')], new Set())).toEqual([]);
     });
 });
 

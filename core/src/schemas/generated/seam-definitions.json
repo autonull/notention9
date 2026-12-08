@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-23T20:52:03.922Z",
-  "hash": "9e3f0c31ae0fce2a",
+  "generatedAt": "2026-12-08T01:21:42.754Z",
+  "hash": "63c60f2e",
   "strategies": [
     {
       "id": "quick-capture",
@@ -9,7 +9,7 @@
       "seamName": "capture",
       "seamRole": "capture",
       "version": "1.0.0",
-      "componentPath": "../components/dashboard/QuickCapture",
+      "componentPath": "ui/src/components/dashboard/QuickCapture",
       "componentName": "QuickCapture",
       "paramSpec": {
         "placeholder": {
@@ -81,7 +81,7 @@
       "seamName": "extraction",
       "seamRole": "capture",
       "version": "1.0.0",
-      "componentPath": "../components/editor/DescribeItComposer",
+      "componentPath": "ui/src/components/editor/DescribeItComposer",
       "componentName": "DescribeItComposer",
       "paramSpec": {
         "placeholder": {
@@ -106,7 +106,7 @@
       "seamName": "template-selection",
       "seamRole": "capture",
       "version": "1.0.0",
-      "componentPath": "../components/editor/TemplateSelector",
+      "componentPath": "ui/src/components/editor/TemplateSelector",
       "componentName": "TemplateSelector",
       "paramSpec": {},
       "defaultProps": {}
@@ -117,7 +117,7 @@
       "seamName": "Elicit",
       "seamRole": "elicit",
       "version": "1.0.0",
-      "componentPath": "../components/editor/TagInput",
+      "componentPath": "ui/src/components/editor/TagInput",
       "componentName": "TagInput",
       "paramSpec": {
         "autoFocus": {
@@ -136,7 +136,7 @@
       "seamName": "Elicit",
       "seamRole": "elicit",
       "version": "1.0.0",
-      "componentPath": "../strategies/InlineDetailStrategy",
+      "componentPath": "ui/src/strategies/InlineDetailStrategy",
       "componentName": "InlineDetailStrategy",
       "paramSpec": {
         "autoFocus": {
@@ -155,7 +155,7 @@
       "seamName": "matches-panel",
       "seamRole": "layout",
       "version": "1.0.0",
-      "componentPath": "../components/assistant/LocalMatchesPanel",
+      "componentPath": "ui/src/components/assistant/LocalMatchesPanel",
       "componentName": "LocalMatchesPanel",
       "paramSpec": {
         "groupBySeam": {
@@ -241,8 +241,8 @@
         "observed"
       ],
       "version": "1.0.0",
-      "createdAt": "2026-11-23T20:52:03.922Z",
-      "updatedAt": "2026-11-23T20:52:03.922Z"
+      "createdAt": "2026-12-08T01:21:42.754Z",
+      "updatedAt": "2026-12-08T01:21:42.754Z"
     },
     {
       "id": "extraction-0",
@@ -287,8 +287,8 @@
         "observed"
       ],
       "version": "1.0.0",
-      "createdAt": "2026-11-23T20:52:03.922Z",
-      "updatedAt": "2026-11-23T20:52:03.922Z"
+      "createdAt": "2026-12-08T01:21:42.754Z",
+      "updatedAt": "2026-12-08T01:21:42.754Z"
     },
     {
       "id": "template-0",
@@ -322,8 +322,8 @@
         "observed"
       ],
       "version": "1.0.0",
-      "createdAt": "2026-11-23T20:52:03.922Z",
-      "updatedAt": "2026-11-23T20:52:03.922Z"
+      "createdAt": "2026-12-08T01:21:42.754Z",
+      "updatedAt": "2026-12-08T01:21:42.754Z"
     },
     {
       "id": "elicit-0",
@@ -374,8 +374,8 @@
         "observed"
       ],
       "version": "1.0.0",
-      "createdAt": "2026-11-23T20:52:03.922Z",
-      "updatedAt": "2026-11-23T20:52:03.922Z"
+      "createdAt": "2026-12-08T01:21:42.754Z",
+      "updatedAt": "2026-12-08T01:21:42.754Z"
     },
     {
       "id": "matches-panel-0",
@@ -409,8 +409,237 @@
         "observed"
       ],
       "version": "1.0.0",
-      "createdAt": "2026-11-23T20:52:03.922Z",
-      "updatedAt": "2026-11-23T20:52:03.922Z"
+      "createdAt": "2026-12-08T01:21:42.754Z",
+      "updatedAt": "2026-12-08T01:21:42.754Z"
+    },
+    {
+      "id": "match-0",
+      "name": "Match Display",
+      "description": "Match explanation and selection interface",
+      "role": "match",
+      "propsShape": {
+        "match": "any",
+        "onSelectNote": "(noteId: string) => void",
+        "onRejectMatch": "(matchId: string) => void",
+        "onReviseRequest": "() => void",
+        "notes": "any[]"
+      },
+      "components": [
+        "LocalMatchPreview",
+        "DashboardLocalMatch"
+      ],
+      "paramSpec": {},
+      "evaluator": {
+        "type": "match",
+        "qualityFamily": "match",
+        "metrics": [
+          "recall",
+          "precision",
+          "f1"
+        ],
+        "primaryMetric": "f1",
+        "mde": {
+          "f1": 0.05
+        },
+        "floors": {
+          "f1": 0.6
+        }
+      },
+      "governanceLevel": "config",
+      "evidenceClasses": [
+        "measured",
+        "observed"
+      ],
+      "version": "1.0.0",
+      "createdAt": "2026-12-08T01:21:42.754Z",
+      "updatedAt": "2026-12-08T01:21:42.754Z"
+    },
+    {
+      "id": "layout-0",
+      "name": "Layout",
+      "description": "Workspace layout and panel arrangement",
+      "role": "layout",
+      "propsShape": {
+        "properties": "any[]",
+        "isAddingProperty": "boolean",
+        "setIsAddingProperty": "(adding: boolean) => void",
+        "editingPropertyIndex": "number | null",
+        "setEditingPropertyIndex": "(index: number | null) => void",
+        "propertyToDelete": "any | null",
+        "setPropertyToDelete": "(prop: any | null) => void",
+        "onSaveProperty": "(key: string, op: string, value: string) => void",
+        "onCancelEdit": "() => void",
+        "onAcceptReview": "(item: any) => void",
+        "propertyReview": "any | null",
+        "onDeleteProperty": "() => void",
+        "onPickLocation": "() => void",
+        "onPickTime": "(key: string) => void",
+        "ontology": "any[]",
+        "localMatches": "any[]",
+        "contacts": "any[]",
+        "onSelect": "(match: any) => void"
+      },
+      "components": [
+        "LocalMatchesPanel"
+      ],
+      "paramSpec": {},
+      "evaluator": {
+        "type": "custom",
+        "metrics": [],
+        "primaryMetric": ""
+      },
+      "governanceLevel": "config",
+      "evidenceClasses": [
+        "measured",
+        "observed"
+      ],
+      "version": "1.0.0",
+      "createdAt": "2026-12-08T01:21:42.754Z",
+      "updatedAt": "2026-12-08T01:21:42.754Z"
+    },
+    {
+      "id": "display-0",
+      "name": "Display",
+      "description": "Notes browse-mode and arrangement display interface",
+      "role": "display",
+      "propsShape": {
+        "mode": "NoteMode",
+        "onModeChange": "(mode: NoteMode) => void",
+        "sortOrder": "SortOrder",
+        "onSortOrderChange": "(order: SortOrder) => void",
+        "group": "NotesGroup",
+        "onGroupChange": "(group: NotesGroup) => void"
+      },
+      "components": [
+        "NotesView",
+        "ArrangeMenu"
+      ],
+      "paramSpec": {},
+      "evaluator": {
+        "type": "custom",
+        "metrics": [],
+        "primaryMetric": ""
+      },
+      "governanceLevel": "config",
+      "evidenceClasses": [
+        "measured",
+        "observed"
+      ],
+      "version": "1.0.0",
+      "createdAt": "2026-12-08T01:21:42.754Z",
+      "updatedAt": "2026-12-08T01:21:42.754Z"
+    },
+    {
+      "id": "explain-0",
+      "name": "Explain",
+      "description": "Match explanation interface: why two notes matched, and how to correct it",
+      "role": "explain",
+      "propsShape": {
+        "match": "ScoredMatch",
+        "isLocal": "boolean",
+        "onExplanation": "(action: \"explained\" | \"dismissed\") => void",
+        "onCorrect": "(key: string) => void",
+        "onRespond": "() => void"
+      },
+      "components": [
+        "MatchItem"
+      ],
+      "paramSpec": {},
+      "evaluator": {
+        "type": "custom",
+        "metrics": [],
+        "primaryMetric": ""
+      },
+      "governanceLevel": "config",
+      "evidenceClasses": [
+        "measured",
+        "observed"
+      ],
+      "version": "1.0.0",
+      "createdAt": "2026-12-08T01:21:42.754Z",
+      "updatedAt": "2026-12-08T01:21:42.754Z"
+    },
+    {
+      "id": "ontology-0",
+      "name": "Ontology",
+      "description": "Ontology browsing and editing interface",
+      "role": "ontology",
+      "propsShape": {
+        "ontology": "OntologyNode[]"
+      },
+      "components": [
+        "OntologyView"
+      ],
+      "paramSpec": {},
+      "evaluator": {
+        "type": "custom",
+        "metrics": [],
+        "primaryMetric": ""
+      },
+      "governanceLevel": "config",
+      "evidenceClasses": [
+        "measured",
+        "observed"
+      ],
+      "version": "1.0.0",
+      "createdAt": "2026-12-08T01:21:42.754Z",
+      "updatedAt": "2026-12-08T01:21:42.754Z"
+    },
+    {
+      "id": "intent-0",
+      "name": "Intent",
+      "description": "Inferred next-step intent interface: suggested action, why, apply/dismiss/undo",
+      "role": "intent",
+      "propsShape": {
+        "step": "NextStep",
+        "onApply": "(stepId: string) => void",
+        "onDismiss": "(stepId: string) => void",
+        "onUndo": "(stepId: string) => void"
+      },
+      "components": [
+        "NextStepCard"
+      ],
+      "paramSpec": {},
+      "evaluator": {
+        "type": "custom",
+        "metrics": [],
+        "primaryMetric": ""
+      },
+      "governanceLevel": "config",
+      "evidenceClasses": [
+        "measured",
+        "observed"
+      ],
+      "version": "1.0.0",
+      "createdAt": "2026-12-08T01:21:42.754Z",
+      "updatedAt": "2026-12-08T01:21:42.754Z"
+    },
+    {
+      "id": "render-0",
+      "name": "Render",
+      "description": "Metaphor rendering interface: a note rendered through a UI metaphor",
+      "role": "render",
+      "propsShape": {
+        "note": "Note",
+        "metaphor": "UIMetaphor"
+      },
+      "components": [
+        "MetaphorRenderer"
+      ],
+      "paramSpec": {},
+      "evaluator": {
+        "type": "custom",
+        "metrics": [],
+        "primaryMetric": ""
+      },
+      "governanceLevel": "config",
+      "evidenceClasses": [
+        "measured",
+        "observed"
+      ],
+      "version": "1.0.0",
+      "createdAt": "2026-12-08T01:21:42.754Z",
+      "updatedAt": "2026-12-08T01:21:42.754Z"
     }
   ]
 }

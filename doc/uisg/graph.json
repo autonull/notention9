@@ -32,7 +32,15 @@
       "status": "planned",
       "type": "surface",
       "component": "ArrangeMenuMobile",
-      "template": "bottom-sheet"
+      "template": "bottom-sheet",
+      "variants": {
+        "default": {
+          "template": "bottom-sheet",
+          "description": "Standard bottom sheet",
+          "status": "experimental",
+          "metrics": {}
+        }
+      }
     },
     {
       "id": "surface.mobile-context-rail",
@@ -40,7 +48,15 @@
       "status": "planned",
       "type": "surface",
       "component": "ContextRailMobile",
-      "template": "bottom-tabs"
+      "template": "bottom-tabs",
+      "variants": {
+        "default": {
+          "template": "bottom-tabs",
+          "description": "Standard bottom tabs",
+          "status": "experimental",
+          "metrics": {}
+        }
+      }
     },
     {
       "id": "surface.mobile-map",
@@ -48,7 +64,15 @@
       "status": "planned",
       "type": "surface",
       "component": "MapViewMobile",
-      "template": "map-full"
+      "template": "map-full",
+      "variants": {
+        "default": {
+          "template": "map-full",
+          "description": "Standard mobile map",
+          "status": "experimental",
+          "metrics": {}
+        }
+      }
     },
     {
       "id": "surface.mobile-header",
@@ -56,7 +80,15 @@
       "status": "planned",
       "type": "surface",
       "component": "HeaderMobile",
-      "template": "header-compact"
+      "template": "header-compact",
+      "variants": {
+        "default": {
+          "template": "header-compact",
+          "description": "Standard compact header",
+          "status": "experimental",
+          "metrics": {}
+        }
+      }
     },
     {
       "id": "surface.settings-directory",
@@ -592,7 +624,7 @@
     {
       "id": "flow.mobile-property-editor",
       "name": "Mobile Property Editor",
-      "status": "implemented",
+      "status": "planned",
       "type": "flow",
       "entry": "step.mobile-property-editor.0",
       "outcome": "User edits property on mobile",
@@ -1011,7 +1043,7 @@
       "id": "metric.topic-completion-rate",
       "name": "Topic Completion Rate",
       "status": "implemented",
-      "type": "predicate",
+      "type": "metric",
       "expression": ">= 0.7",
       "registryId": "topic-completion-rate"
     },
@@ -1019,7 +1051,7 @@
       "id": "metric.return-rate",
       "name": "Return Rate",
       "status": "implemented",
-      "type": "predicate",
+      "type": "metric",
       "expression": ">= 0.3",
       "registryId": "return-rate"
     },
@@ -1027,7 +1059,7 @@
       "id": "metric.search-success-rate",
       "name": "Search Success Rate",
       "status": "implemented",
-      "type": "predicate",
+      "type": "metric",
       "expression": ">= 0.6",
       "registryId": "search-success-rate"
     },
@@ -1035,7 +1067,7 @@
       "id": "metric.video-completion-rate",
       "name": "Video Completion Rate",
       "status": "implemented",
-      "type": "predicate",
+      "type": "metric",
       "expression": ">= 0.5",
       "registryId": "video-completion-rate"
     },
@@ -1043,7 +1075,7 @@
       "id": "metric.interactive-demo-completion",
       "name": "Interactive Demo Completion",
       "status": "implemented",
-      "type": "predicate",
+      "type": "metric",
       "expression": ">= 0.6",
       "registryId": "interactive-demo-completion"
     },
@@ -1051,7 +1083,7 @@
       "id": "metric.contextual-trigger-relevance",
       "name": "Contextual Trigger Relevance",
       "status": "implemented",
-      "type": "predicate",
+      "type": "metric",
       "expression": ">= 0.2",
       "registryId": "contextual-trigger-relevance"
     },
@@ -1059,7 +1091,7 @@
       "id": "metric.feedback-positive-rate",
       "name": "Feedback Positive Rate",
       "status": "implemented",
-      "type": "predicate",
+      "type": "metric",
       "expression": ">= 0.8",
       "registryId": "feedback-positive-rate"
     },
@@ -1067,7 +1099,7 @@
       "id": "metric.describe-it-discovery-rate",
       "name": "Describe It Discovery Rate",
       "status": "implemented",
-      "type": "predicate",
+      "type": "metric",
       "expression": ">= 0.5",
       "registryId": "describe-it-discovery-rate"
     },
@@ -1075,7 +1107,7 @@
       "id": "metric.describe-it-acceptance-rate",
       "name": "Describe It Acceptance Rate",
       "status": "implemented",
-      "type": "predicate",
+      "type": "metric",
       "expression": ">= 0.6",
       "registryId": "describe-it-acceptance-rate"
     },
@@ -1083,7 +1115,7 @@
       "id": "metric.describe-it-time-to-first-use",
       "name": "Time to First Use",
       "status": "implemented",
-      "type": "predicate",
+      "type": "metric",
       "expression": "<= 120",
       "registryId": "describe-it-time-to-first-use"
     },
@@ -1091,7 +1123,7 @@
       "id": "metric.shortcut-usage-rate",
       "name": "Shortcut Usage Rate",
       "status": "implemented",
-      "type": "predicate",
+      "type": "metric",
       "expression": ">= 0.1",
       "registryId": "shortcut-usage-rate"
     },
@@ -1099,7 +1131,7 @@
       "id": "metric.command-palette-usage-rate",
       "name": "Command Palette Usage Rate",
       "status": "implemented",
-      "type": "predicate",
+      "type": "metric",
       "expression": ">= 0.05",
       "registryId": "command-palette-usage-rate"
     },
@@ -1107,7 +1139,7 @@
       "id": "metric.empty-state-cta-click-rate",
       "name": "Empty State CTA Click Rate",
       "status": "implemented",
-      "type": "predicate",
+      "type": "metric",
       "expression": ">= 0.3",
       "registryId": "empty-state-cta-click-rate"
     },
@@ -1115,7 +1147,7 @@
       "id": "metric.empty-state-help-click-rate",
       "name": "Empty State Help Click Rate",
       "status": "implemented",
-      "type": "predicate",
+      "type": "metric",
       "expression": ">= 0.15",
       "registryId": "empty-state-help-click-rate"
     },
@@ -1123,7 +1155,7 @@
       "id": "metric.mobile-touch-target-compliance",
       "name": "Mobile Touch Target Compliance",
       "status": "implemented",
-      "type": "predicate",
+      "type": "metric",
       "expression": "= 1.0",
       "registryId": "mobile-touch-target-compliance"
     },
@@ -1131,7 +1163,7 @@
       "id": "metric.mobile-task-completion-rate",
       "name": "Mobile Task Completion Rate",
       "status": "implemented",
-      "type": "predicate",
+      "type": "metric",
       "expression": ">= 0.7",
       "registryId": "mobile-task-completion-rate"
     },
@@ -1139,7 +1171,7 @@
       "id": "metric.settings-task-time",
       "name": "Settings Task Time",
       "status": "implemented",
-      "type": "predicate",
+      "type": "metric",
       "expression": "<= 30",
       "registryId": "settings-task-time"
     },
@@ -1147,7 +1179,7 @@
       "id": "metric.settings-search-usage-rate",
       "name": "Settings Search Usage Rate",
       "status": "implemented",
-      "type": "predicate",
+      "type": "metric",
       "expression": ">= 0.3",
       "registryId": "settings-search-usage-rate"
     },
@@ -1155,7 +1187,7 @@
       "id": "metric.settings-wizard-completion-rate",
       "name": "Settings Wizard Completion Rate",
       "status": "implemented",
-      "type": "predicate",
+      "type": "metric",
       "expression": ">= 0.8",
       "registryId": "settings-wizard-completion-rate"
     },
@@ -1163,7 +1195,7 @@
       "id": "metric.settings-export-import-success",
       "name": "Settings Export/Import Success",
       "status": "implemented",
-      "type": "predicate",
+      "type": "metric",
       "expression": "= 1.0",
       "registryId": "settings-export-import-success"
     },
@@ -1171,7 +1203,7 @@
       "id": "metric.settings-diff-view-rate",
       "name": "Settings Diff View Rate",
       "status": "implemented",
-      "type": "predicate",
+      "type": "metric",
       "expression": ">= 0.1",
       "registryId": "settings-diff-view-rate"
     },
@@ -1179,7 +1211,7 @@
       "id": "metric.token-consistency-score",
       "name": "Token Consistency Score",
       "status": "implemented",
-      "type": "predicate",
+      "type": "metric",
       "expression": "= 1.0",
       "registryId": "token-consistency-score"
     },
@@ -1187,7 +1219,7 @@
       "id": "metric.a11y-critical-violations",
       "name": "Critical Accessibility Violations",
       "status": "implemented",
-      "type": "predicate",
+      "type": "metric",
       "expression": "= 0",
       "registryId": "a11y-critical-violations"
     },
@@ -1195,7 +1227,7 @@
       "id": "metric.a11y-serious-violations",
       "name": "Serious Accessibility Violations",
       "status": "implemented",
-      "type": "predicate",
+      "type": "metric",
       "expression": "= 0",
       "registryId": "a11y-serious-violations"
     },
@@ -1203,7 +1235,7 @@
       "id": "metric.bundle-size",
       "name": "Bundle Size",
       "status": "implemented",
-      "type": "predicate",
+      "type": "metric",
       "expression": "<= 500",
       "registryId": "bundle-size"
     },
@@ -1211,184 +1243,9 @@
       "id": "metric.load-time",
       "name": "Load Time",
       "status": "implemented",
-      "type": "predicate",
+      "type": "metric",
       "expression": "<= 3000",
       "registryId": "load-time"
-    },
-    {
-      "id": "variant.help-system.default",
-      "name": "Standard help system",
-      "status": "experimental",
-      "type": "surface",
-      "template": "help-system"
-    },
-    {
-      "id": "variant.help-system.interactive",
-      "name": "Interactive help variant with step-by-step guidance",
-      "status": "experimental",
-      "type": "surface",
-      "template": "help-system"
-    },
-    {
-      "id": "variant.help-system.video",
-      "name": "Video-first help variant",
-      "status": "experimental",
-      "type": "surface",
-      "template": "help-system"
-    },
-    {
-      "id": "variant.help-system.searchable",
-      "name": "Search-optimized help variant",
-      "status": "experimental",
-      "type": "surface",
-      "template": "help-system"
-    },
-    {
-      "id": "variant.help-system.contextual",
-      "name": "Contextual help variant with proactive triggers",
-      "status": "experimental",
-      "type": "surface",
-      "template": "help-system"
-    },
-    {
-      "id": "variant.describe-it-promo.pulse",
-      "name": "Pulsing animation variant",
-      "status": "experimental",
-      "type": "surface",
-      "template": "inline-promo"
-    },
-    {
-      "id": "variant.describe-it-promo.tooltip",
-      "name": "Tooltip on hover variant",
-      "status": "experimental",
-      "type": "surface",
-      "template": "inline-promo"
-    },
-    {
-      "id": "variant.describe-it-promo.contextual-hint",
-      "name": "Contextual hint based on user behavior",
-      "status": "experimental",
-      "type": "surface",
-      "template": "inline-promo"
-    },
-    {
-      "id": "variant.empty-state-actionable.notes-all",
-      "name": "Notes view - all notes empty",
-      "status": "experimental",
-      "type": "surface",
-      "template": "empty-state"
-    },
-    {
-      "id": "variant.empty-state-actionable.notes-search",
-      "name": "Notes view - search results empty",
-      "status": "experimental",
-      "type": "surface",
-      "template": "empty-state"
-    },
-    {
-      "id": "variant.empty-state-actionable.network",
-      "name": "Network view - no connections",
-      "status": "experimental",
-      "type": "surface",
-      "template": "empty-state"
-    },
-    {
-      "id": "variant.empty-state-actionable.map",
-      "name": "Map view - no locations",
-      "status": "experimental",
-      "type": "surface",
-      "template": "empty-state"
-    },
-    {
-      "id": "variant.empty-state-actionable.timeline",
-      "name": "Timeline view - no dates",
-      "status": "experimental",
-      "type": "surface",
-      "template": "empty-state"
-    },
-    {
-      "id": "variant.empty-state-actionable.matches",
-      "name": "Matches view - no matches",
-      "status": "experimental",
-      "type": "surface",
-      "template": "empty-state"
-    },
-    {
-      "id": "variant.empty-state-actionable.chat",
-      "name": "Chat view - no conversations",
-      "status": "experimental",
-      "type": "surface",
-      "template": "empty-state"
-    },
-    {
-      "id": "variant.empty-state-actionable.ontology",
-      "name": "Ontology view - no schemas",
-      "status": "experimental",
-      "type": "surface",
-      "template": "empty-state"
-    },
-    {
-      "id": "variant.empty-state-actionable.skills",
-      "name": "Skills view - no skills",
-      "status": "experimental",
-      "type": "surface",
-      "template": "empty-state"
-    },
-    {
-      "id": "variant.mobile-property-editor.bottom-sheet",
-      "name": "Bottom sheet variant",
-      "status": "experimental",
-      "type": "surface",
-      "template": "modal-fullscreen"
-    },
-    {
-      "id": "variant.mobile-property-editor.fullscreen-modal",
-      "name": "Full-screen modal variant",
-      "status": "experimental",
-      "type": "surface",
-      "template": "modal-fullscreen"
-    },
-    {
-      "id": "variant.mobile-arrange-menu.default",
-      "name": "Standard bottom sheet",
-      "status": "experimental",
-      "type": "surface",
-      "template": "bottom-sheet"
-    },
-    {
-      "id": "variant.mobile-context-rail.default",
-      "name": "Standard bottom tabs",
-      "status": "experimental",
-      "type": "surface",
-      "template": "bottom-tabs"
-    },
-    {
-      "id": "variant.mobile-map.default",
-      "name": "Standard mobile map",
-      "status": "experimental",
-      "type": "surface",
-      "template": "map-full"
-    },
-    {
-      "id": "variant.mobile-header.default",
-      "name": "Standard compact header",
-      "status": "experimental",
-      "type": "surface",
-      "template": "header-compact"
-    },
-    {
-      "id": "variant.settings-directory.grouped",
-      "name": "Grouped collapsible sections",
-      "status": "experimental",
-      "type": "surface",
-      "template": "settings-wizard"
-    },
-    {
-      "id": "variant.settings-directory.wizard",
-      "name": "First-run wizard",
-      "status": "experimental",
-      "type": "surface",
-      "template": "settings-wizard"
     },
     {
       "id": "surface.match-card",
@@ -1401,7 +1258,25 @@
       "component": "MatchCard",
       "template": "item",
       "generated": true,
-      "category": "match"
+      "category": "match",
+      "variants": {
+        "compact": {
+          "description": "Current generated match card: compact, reason truncated.",
+          "status": "experimental",
+          "metrics": {}
+        },
+        "expanded-reason": {
+          "description": "Candidate: reason expanded inline.",
+          "status": "candidate",
+          "metrics": {}
+        },
+        "popover-reason": {
+          "description": "Candidate: reason in a popover on demand.",
+          "status": "candidate",
+          "metrics": {}
+        }
+      },
+      "defaultVariant": "compact"
     },
     {
       "id": "surface.quickcapture",
@@ -1421,7 +1296,27 @@
         "ui/src/components/editor/DescribeItComposer.tsx"
       ],
       "type": "surface",
-      "component": "DescribeItComposer"
+      "component": "DescribeItComposer",
+      "variants": {
+        "pulse": {
+          "template": "inline-promo",
+          "description": "Pulsing animation variant",
+          "status": "experimental",
+          "metrics": {}
+        },
+        "tooltip": {
+          "template": "inline-promo",
+          "description": "Tooltip on hover variant",
+          "status": "experimental",
+          "metrics": {}
+        },
+        "contextual-hint": {
+          "template": "inline-promo",
+          "description": "Contextual hint based on user behavior",
+          "status": "experimental",
+          "metrics": {}
+        }
+      }
     },
     {
       "id": "surface.templateselector",
@@ -1553,8 +1448,19 @@
           "template": "item",
           "description": "Dense list view for mobile",
           "status": "experimental"
+        },
+        "value-raw": {
+          "description": "Current behavior: raw storage values (coordinates, ISO ranges, relative dates).",
+          "status": "promoted",
+          "metrics": {}
+        },
+        "value-humanized": {
+          "description": "Fix candidate: ontology-aware humanized rendering (place names over coordinates, ranges as spans, absolute dates).",
+          "status": "candidate",
+          "metrics": {}
         }
-      }
+      },
+      "defaultVariant": "value-raw"
     },
     {
       "id": "surface.savestate",
@@ -1584,7 +1490,63 @@
         "ui/src/components/items/EmptyState.tsx"
       ],
       "type": "surface",
-      "component": "EmptyState"
+      "component": "EmptyState",
+      "variants": {
+        "notes-all": {
+          "template": "empty-state",
+          "description": "Notes view - all notes empty",
+          "status": "experimental",
+          "metrics": {}
+        },
+        "notes-search": {
+          "template": "empty-state",
+          "description": "Notes view - search results empty",
+          "status": "experimental",
+          "metrics": {}
+        },
+        "network": {
+          "template": "empty-state",
+          "description": "Network view - no connections",
+          "status": "experimental",
+          "metrics": {}
+        },
+        "map": {
+          "template": "empty-state",
+          "description": "Map view - no locations",
+          "status": "experimental",
+          "metrics": {}
+        },
+        "timeline": {
+          "template": "empty-state",
+          "description": "Timeline view - no dates",
+          "status": "experimental",
+          "metrics": {}
+        },
+        "matches": {
+          "template": "empty-state",
+          "description": "Matches view - no matches",
+          "status": "experimental",
+          "metrics": {}
+        },
+        "chat": {
+          "template": "empty-state",
+          "description": "Chat view - no conversations",
+          "status": "experimental",
+          "metrics": {}
+        },
+        "ontology": {
+          "template": "empty-state",
+          "description": "Ontology view - no schemas",
+          "status": "experimental",
+          "metrics": {}
+        },
+        "skills": {
+          "template": "empty-state",
+          "description": "Skills view - no skills",
+          "status": "experimental",
+          "metrics": {}
+        }
+      }
     },
     {
       "id": "surface.errordisplay",
@@ -1614,7 +1576,20 @@
         "ui/src/components/items/MapView.tsx"
       ],
       "type": "surface",
-      "component": "MapView"
+      "component": "MapView",
+      "variants": {
+        "map-pin-first": {
+          "description": "Current behavior: map controls precede the empty-state action in tab order.",
+          "status": "promoted",
+          "metrics": {}
+        },
+        "map-list-first": {
+          "description": "Fix candidate: empty-state action/list first, map controls after.",
+          "status": "candidate",
+          "metrics": {}
+        }
+      },
+      "defaultVariant": "map-pin-first"
     },
     {
       "id": "surface.matchitem",
@@ -1709,8 +1684,34 @@
           },
           "description": "Dense list view for mobile",
           "status": "experimental"
+        },
+        "sidebar-docked": {
+          "description": "Audit finding: canvas mode duplicates the sidebar list (~22% width saying the same thing). Current behavior.",
+          "status": "promoted",
+          "metrics": {}
+        },
+        "sidebar-collapsed": {
+          "description": "Fix candidate: collapse the sidebar list in canvas mode.",
+          "status": "candidate",
+          "metrics": {}
+        },
+        "sidebar-tabs": {
+          "description": "Fix candidate: sidebar as switchable tabs instead of a second list.",
+          "status": "candidate",
+          "metrics": {}
+        },
+        "board-scroll": {
+          "description": "Current behavior: board columns scroll horizontally and overflow.",
+          "status": "promoted",
+          "metrics": {}
+        },
+        "board-fit-columns": {
+          "description": "Fix candidate: fit columns to width instead of horizontal overflow.",
+          "status": "candidate",
+          "metrics": {}
         }
-      }
+      },
+      "defaultVariant": "sidebar-docked"
     },
     {
       "id": "surface.ontologyview",
@@ -1769,7 +1770,20 @@
         "ui/src/components/items/TimelineView.tsx"
       ],
       "type": "surface",
-      "component": "TimelineView"
+      "component": "TimelineView",
+      "variants": {
+        "timeline-dated-only": {
+          "description": "Current behavior: undated notes are invisible in timeline.",
+          "status": "promoted",
+          "metrics": {}
+        },
+        "timeline-undated-lane": {
+          "description": "Fix candidate: explicit undated lane with count + filter release.",
+          "status": "candidate",
+          "metrics": {}
+        }
+      },
+      "defaultVariant": "timeline-dated-only"
     },
     {
       "id": "surface.toast",
@@ -2293,6 +2307,718 @@
       "kind": "result",
       "statePath": "note.status",
       "stateEquals": "matched"
+    },
+    {
+      "id": "intent.capture-note",
+      "name": "Capture a note",
+      "status": "implemented",
+      "type": "intent",
+      "actor": "note author",
+      "outcome": "A private note exists with prose, tags, and structured details.",
+      "source": [
+        "README.md",
+        "ui/src/components/views/NotesView.tsx"
+      ]
+    },
+    {
+      "id": "intent.structure-note",
+      "name": "Structure a note",
+      "status": "implemented",
+      "type": "intent",
+      "actor": "note author",
+      "outcome": "Intent is explicit: request constraints vs offer facts, matchable without bracket syntax.",
+      "source": [
+        "README.md",
+        "ui/src/components/views/NotesView.tsx"
+      ]
+    },
+    {
+      "id": "intent.find-and-respond-to-match",
+      "name": "Find and respond to a match",
+      "status": "implemented",
+      "type": "intent",
+      "actor": "note author",
+      "outcome": "A relevant counterparty is found, the match is explained, and a reply can be sent.",
+      "source": [
+        "README.md",
+        "ui/src/components/views/NotesView.tsx"
+      ]
+    },
+    {
+      "id": "intent.improve-note",
+      "name": "Improve a note",
+      "status": "implemented",
+      "type": "intent",
+      "actor": "note author",
+      "outcome": "Missing essentials (budget, deadline, contact, schedule) are filled so matching can succeed.",
+      "source": [
+        "README.md",
+        "ui/src/components/views/NotesView.tsx"
+      ]
+    },
+    {
+      "id": "intent.organize-notes",
+      "name": "Organize notes",
+      "status": "implemented",
+      "type": "intent",
+      "actor": "note author",
+      "outcome": "Notes are found again across list, canvas, board, map, timeline, tags, and trash.",
+      "source": [
+        "README.md",
+        "ui/src/components/views/NotesView.tsx"
+      ]
+    },
+    {
+      "id": "intent.publish-and-discover",
+      "name": "Publish and discover",
+      "status": "implemented",
+      "type": "intent",
+      "actor": "note author",
+      "outcome": "A reviewed note is published; public notes are discovered and saved locally.",
+      "source": [
+        "README.md",
+        "ui/src/components/views/NotesView.tsx"
+      ]
+    },
+    {
+      "id": "intent.converse",
+      "name": "Converse around a note",
+      "status": "implemented",
+      "type": "intent",
+      "actor": "note author",
+      "outcome": "Replies and encrypted chat continue around a note or a contact.",
+      "source": [
+        "README.md",
+        "ui/src/components/views/NotesView.tsx"
+      ]
+    },
+    {
+      "id": "intent.govern-ontology",
+      "name": "Govern the ontology",
+      "status": "implemented",
+      "type": "intent",
+      "actor": "workspace curator",
+      "outcome": "Vocabulary matches reality: aliases, conflicts, and suggestions are resolved.",
+      "source": [
+        "README.md",
+        "ui/src/components/views/NotesView.tsx"
+      ]
+    },
+    {
+      "id": "intent.automate-safely",
+      "name": "Automate safely",
+      "status": "implemented",
+      "type": "intent",
+      "actor": "workspace owner",
+      "outcome": "Skills and autonomous tasks act only with capability permission and human approval.",
+      "source": [
+        "README.md",
+        "ui/src/components/views/NotesView.tsx"
+      ]
+    },
+    {
+      "id": "intent.preserve-workspace",
+      "name": "Preserve the workspace",
+      "status": "implemented",
+      "type": "intent",
+      "actor": "workspace owner",
+      "outcome": "Work survives loss: export, encrypted backup, restore, and corruption recovery.",
+      "source": [
+        "README.md",
+        "ui/src/components/views/NotesView.tsx"
+      ]
+    },
+    {
+      "id": "intent.configure-workspace",
+      "name": "Configure the workspace",
+      "status": "implemented",
+      "type": "intent",
+      "actor": "workspace owner",
+      "outcome": "Identity, relays, appearance, language, data, and automation are configured without hunting.",
+      "source": [
+        "README.md",
+        "ui/src/components/views/NotesView.tsx"
+      ]
+    },
+    {
+      "id": "intent.learn",
+      "name": "Learn Notention",
+      "status": "implemented",
+      "type": "intent",
+      "actor": "new user",
+      "outcome": "A new user captures a first note and learns shortcuts and concepts in context.",
+      "source": [
+        "README.md",
+        "ui/src/components/views/NotesView.tsx"
+      ]
+    },
+    {
+      "id": "capability.match.display",
+      "name": "Match seam",
+      "status": "implemented",
+      "type": "capability",
+      "source": [
+        "ui/src/components/match/MatchItem.tsx",
+        "ui/src/components/note/NoteContextRail.tsx"
+      ],
+      "seam": "match"
+    },
+    {
+      "id": "capability.display.notes-modes",
+      "name": "Display seam",
+      "status": "implemented",
+      "type": "capability",
+      "source": [
+        "ui/src/components/views/NotesView.tsx"
+      ],
+      "seam": "display"
+    },
+    {
+      "id": "capability.match.explain",
+      "name": "Explain seam",
+      "status": "implemented",
+      "type": "capability",
+      "source": [
+        "ui/src/components/match/MatchItem.tsx"
+      ],
+      "seam": "explain"
+    },
+    {
+      "id": "capability.ontology.edit",
+      "name": "Ontology seam",
+      "status": "implemented",
+      "type": "capability",
+      "source": [
+        "ui/src/components/views/OntologyView.tsx"
+      ],
+      "seam": "ontology"
+    },
+    {
+      "id": "capability.render.metaphor",
+      "name": "Render seam",
+      "status": "implemented",
+      "type": "capability",
+      "source": [
+        "ui/src/components/metaphor/MetaphorRenderer.tsx"
+      ],
+      "seam": "render"
+    },
+    {
+      "id": "capability.match.respond",
+      "name": "Respond to a match",
+      "status": "implemented",
+      "type": "capability",
+      "source": [
+        "ui/src/components/note/NoteContextRail.tsx"
+      ],
+      "risk": "caution",
+      "effect": "send-response",
+      "seam": "match"
+    },
+    {
+      "id": "capability.next-steps.apply",
+      "name": "Apply a next step",
+      "status": "implemented",
+      "type": "capability",
+      "source": [
+        "ui/src/components/next-steps/NextStepCard.tsx"
+      ],
+      "risk": "caution",
+      "effect": "apply-next-step",
+      "seam": "intent"
+    },
+    {
+      "id": "capability.network.discover",
+      "name": "Discover and save public notes",
+      "status": "implemented",
+      "type": "capability",
+      "source": [
+        "ui/src/components/network/NetworkFeedList.tsx"
+      ],
+      "risk": "caution",
+      "effect": "import-public-note"
+    },
+    {
+      "id": "capability.network.chat",
+      "name": "Chat with a contact",
+      "status": "implemented",
+      "type": "capability",
+      "source": [
+        "ui/src/components/chat/ChatPanel.tsx"
+      ]
+    },
+    {
+      "id": "capability.note.trash-restore",
+      "name": "Trash and restore notes",
+      "status": "implemented",
+      "type": "capability",
+      "source": [
+        "ui/src/components/views/NotesView.tsx"
+      ],
+      "risk": "caution"
+    },
+    {
+      "id": "capability.data.backup",
+      "name": "Back up and restore the workspace",
+      "status": "implemented",
+      "type": "capability",
+      "source": [
+        "ui/src/components/settings/DataTab.tsx",
+        "ui/src/components/settings/WorkspaceEncryptionSection.tsx"
+      ],
+      "risk": "caution",
+      "effect": "export-workspace"
+    },
+    {
+      "id": "capability.skill.execute",
+      "name": "Execute an approved skill",
+      "status": "implemented",
+      "type": "capability",
+      "source": [
+        "ui/src/components/skills/SkillApprovalDialog.tsx"
+      ],
+      "risk": "caution",
+      "effect": "execute-skill"
+    },
+    {
+      "id": "capability.config.settings",
+      "name": "Configure workspace settings",
+      "status": "implemented",
+      "type": "capability",
+      "source": [
+        "ui/src/components/views/SettingsView.tsx"
+      ]
+    },
+    {
+      "id": "capability.help.learn",
+      "name": "Learn in context",
+      "status": "implemented",
+      "type": "capability",
+      "source": [
+        "ui/src/components/views/HelpView.tsx"
+      ]
+    },
+    {
+      "id": "predicate.has-identity",
+      "name": "has-identity",
+      "status": "implemented",
+      "type": "predicate",
+      "expression": "settings.nostr.privkey != null",
+      "registryId": "has-identity"
+    },
+    {
+      "id": "predicate.ai-enabled",
+      "name": "ai-enabled",
+      "status": "implemented",
+      "type": "predicate",
+      "expression": "settings.aiEnabled === true",
+      "registryId": "ai-enabled"
+    },
+    {
+      "id": "predicate.suggestion-fresh",
+      "name": "suggestion-fresh",
+      "status": "implemented",
+      "type": "predicate",
+      "expression": "suggestion.stale === false",
+      "registryId": "suggestion-fresh"
+    },
+    {
+      "id": "predicate.skill-approved",
+      "name": "skill-approved",
+      "status": "implemented",
+      "type": "predicate",
+      "expression": "skillApproval.status === \"approved\"",
+      "registryId": "skill-approved"
+    },
+    {
+      "id": "predicate.workspace-unlocked",
+      "name": "workspace-unlocked",
+      "status": "implemented",
+      "type": "predicate",
+      "expression": "workspace.unlocked === true",
+      "registryId": "workspace-unlocked"
+    },
+    {
+      "id": "predicate.note-not-trashed",
+      "name": "note-not-trashed",
+      "status": "implemented",
+      "type": "predicate",
+      "expression": "note.deletedAt == null",
+      "registryId": "note-not-trashed"
+    },
+    {
+      "id": "effect.trash-note",
+      "name": "trash-note",
+      "status": "implemented",
+      "type": "effect",
+      "reversibility": "compensatable",
+      "risk": "caution",
+      "confirmationRequired": false,
+      "failureModes": [
+        "storage"
+      ],
+      "registryId": "trash-note"
+    },
+    {
+      "id": "effect.restore-note",
+      "name": "restore-note",
+      "status": "implemented",
+      "type": "effect",
+      "reversibility": "reversible",
+      "risk": "caution",
+      "confirmationRequired": false,
+      "failureModes": [
+        "conflict",
+        "storage"
+      ],
+      "registryId": "restore-note"
+    },
+    {
+      "id": "effect.apply-next-step",
+      "name": "apply-next-step",
+      "status": "implemented",
+      "type": "effect",
+      "reversibility": "compensatable",
+      "risk": "caution",
+      "confirmationRequired": false,
+      "failureModes": [
+        "stale-suggestion",
+        "storage"
+      ],
+      "registryId": "apply-next-step"
+    },
+    {
+      "id": "effect.import-public-note",
+      "name": "import-public-note",
+      "status": "implemented",
+      "type": "effect",
+      "reversibility": "compensatable",
+      "risk": "caution",
+      "confirmationRequired": false,
+      "failureModes": [
+        "duplicate",
+        "network"
+      ],
+      "registryId": "import-public-note"
+    },
+    {
+      "id": "effect.export-workspace",
+      "name": "export-workspace",
+      "status": "implemented",
+      "type": "effect",
+      "reversibility": "reversible",
+      "risk": "normal",
+      "confirmationRequired": false,
+      "failureModes": [
+        "permission",
+        "storage"
+      ],
+      "registryId": "export-workspace"
+    },
+    {
+      "id": "effect.encrypt-workspace",
+      "name": "encrypt-workspace",
+      "status": "implemented",
+      "type": "effect",
+      "reversibility": "compensatable",
+      "risk": "destructive",
+      "confirmationRequired": true,
+      "failureModes": [
+        "wrong-passphrase",
+        "storage"
+      ],
+      "registryId": "encrypt-workspace"
+    },
+    {
+      "id": "effect.execute-skill",
+      "name": "execute-skill",
+      "status": "implemented",
+      "type": "effect",
+      "reversibility": "irreversible",
+      "risk": "consequential",
+      "confirmationRequired": true,
+      "failureModes": [
+        "approval-denied",
+        "network",
+        "permission"
+      ],
+      "registryId": "execute-skill"
+    },
+    {
+      "id": "flow.match-and-respond",
+      "name": "Respond to an explained match",
+      "status": "implemented",
+      "type": "flow",
+      "entry": "step.match-and-respond.open-matches",
+      "outcome": "Respond to an explained match",
+      "journey": "match-and-respond"
+    },
+    {
+      "id": "step.match-and-respond.open-matches",
+      "name": "open matches",
+      "status": "implemented",
+      "type": "step",
+      "kind": "show",
+      "target": {
+        "role": "tab",
+        "name": "Matches"
+      }
+    },
+    {
+      "id": "step.match-and-respond.open-why",
+      "name": "open match explanation",
+      "status": "implemented",
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "role": "button",
+        "name": "Why this match?"
+      }
+    },
+    {
+      "id": "step.match-and-respond.respond",
+      "name": "respond",
+      "status": "implemented",
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "role": "button",
+        "name": "Respond"
+      }
+    },
+    {
+      "id": "step.match-and-respond.done",
+      "name": "reply recorded",
+      "status": "implemented",
+      "type": "step",
+      "kind": "result",
+      "statePath": "matches"
+    },
+    {
+      "id": "flow.next-steps",
+      "name": "Apply a next-step suggestion",
+      "status": "implemented",
+      "type": "flow",
+      "entry": "step.next-steps.see-suggestions",
+      "outcome": "Apply a next-step suggestion",
+      "journey": "next-steps"
+    },
+    {
+      "id": "step.next-steps.see-suggestions",
+      "name": "see suggestions",
+      "status": "implemented",
+      "type": "step",
+      "kind": "show",
+      "target": {
+        "role": "tab",
+        "name": "Next"
+      }
+    },
+    {
+      "id": "step.next-steps.apply",
+      "name": "apply suggestion",
+      "status": "implemented",
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "role": "button",
+        "name": "Add"
+      }
+    },
+    {
+      "id": "step.next-steps.done",
+      "name": "detail added",
+      "status": "implemented",
+      "type": "step",
+      "kind": "result",
+      "statePath": "note.properties"
+    },
+    {
+      "id": "flow.organize-notes",
+      "name": "Organize notes across modes",
+      "status": "candidate",
+      "type": "flow",
+      "entry": "step.organize-notes.arrange",
+      "outcome": "Organize notes across modes"
+    },
+    {
+      "id": "step.organize-notes.arrange",
+      "name": "arrange notes",
+      "status": "candidate",
+      "type": "step",
+      "kind": "show",
+      "target": {
+        "label": "List \u00b7 Updated"
+      }
+    },
+    {
+      "id": "step.organize-notes.open-trash",
+      "name": "open trash",
+      "status": "candidate",
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "label": "Trash"
+      }
+    },
+    {
+      "id": "step.organize-notes.done",
+      "name": "notes arranged",
+      "status": "candidate",
+      "type": "step",
+      "kind": "result",
+      "statePath": "notesMode"
+    },
+    {
+      "id": "flow.network-discover",
+      "name": "Discover and save a public note",
+      "status": "candidate",
+      "type": "flow",
+      "entry": "step.network-discover.open-feed",
+      "outcome": "Discover and save a public note"
+    },
+    {
+      "id": "step.network-discover.open-feed",
+      "name": "open public feed",
+      "status": "candidate",
+      "type": "step",
+      "kind": "show"
+    },
+    {
+      "id": "step.network-discover.save",
+      "name": "save public note",
+      "status": "candidate",
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "role": "button",
+        "name": "Save"
+      }
+    },
+    {
+      "id": "step.network-discover.done",
+      "name": "note saved locally",
+      "status": "candidate",
+      "type": "step",
+      "kind": "result",
+      "statePath": "notes"
+    },
+    {
+      "id": "flow.backup-and-restore",
+      "name": "Back up and restore the workspace",
+      "status": "candidate",
+      "type": "flow",
+      "entry": "step.backup-restore.open-data",
+      "outcome": "Back up and restore the workspace"
+    },
+    {
+      "id": "step.backup-restore.open-data",
+      "name": "open data settings",
+      "status": "candidate",
+      "type": "step",
+      "kind": "show"
+    },
+    {
+      "id": "step.backup-restore.export",
+      "name": "export workspace",
+      "status": "candidate",
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "role": "button",
+        "name": "Export"
+      }
+    },
+    {
+      "id": "step.backup-restore.done",
+      "name": "backup written",
+      "status": "candidate",
+      "type": "step",
+      "kind": "result",
+      "statePath": "settings"
+    },
+    {
+      "id": "flow.skill-approval",
+      "name": "Approve and execute a skill",
+      "status": "candidate",
+      "type": "flow",
+      "entry": "step.skill-approval.review",
+      "outcome": "Approve and execute a skill"
+    },
+    {
+      "id": "step.skill-approval.review",
+      "name": "review skill request",
+      "status": "candidate",
+      "type": "step",
+      "kind": "show"
+    },
+    {
+      "id": "step.skill-approval.approve",
+      "name": "approve skill",
+      "status": "candidate",
+      "type": "step",
+      "kind": "confirm",
+      "target": {
+        "role": "button",
+        "name": "Approve"
+      }
+    },
+    {
+      "id": "step.skill-approval.execute",
+      "name": "execute skill",
+      "status": "candidate",
+      "type": "step",
+      "kind": "action"
+    },
+    {
+      "id": "step.skill-approval.done",
+      "name": "skill result imported",
+      "status": "candidate",
+      "type": "step",
+      "kind": "result",
+      "statePath": "skills"
+    },
+    {
+      "id": "surface.help-system",
+      "name": "Help System",
+      "status": "implemented",
+      "type": "surface",
+      "component": "HelpSystem",
+      "source": [
+        "ui/src/components/help/HelpSystem.tsx"
+      ],
+      "variants": {
+        "default": {
+          "template": "help-system",
+          "description": "Standard help system",
+          "status": "experimental",
+          "metrics": {}
+        },
+        "interactive": {
+          "template": "help-system",
+          "description": "Interactive help variant with step-by-step guidance",
+          "status": "experimental",
+          "metrics": {}
+        },
+        "video": {
+          "template": "help-system",
+          "description": "Video-first help variant",
+          "status": "experimental",
+          "metrics": {}
+        },
+        "searchable": {
+          "template": "help-system",
+          "description": "Search-optimized help variant",
+          "status": "experimental",
+          "metrics": {}
+        },
+        "contextual": {
+          "template": "help-system",
+          "description": "Contextual help variant with proactive triggers",
+          "status": "experimental",
+          "metrics": {}
+        }
+      }
     }
   ],
   "edges": [
@@ -2902,46 +3628,6 @@
       "to": "step.capture-and-edit.6"
     },
     {
-      "from": "surface.mobile-property-editor",
-      "type": "variantOf",
-      "to": "variant.mobile-property-editor.bottom-sheet"
-    },
-    {
-      "from": "surface.mobile-property-editor",
-      "type": "variantOf",
-      "to": "variant.mobile-property-editor.fullscreen-modal"
-    },
-    {
-      "from": "surface.mobile-arrange-menu",
-      "type": "variantOf",
-      "to": "variant.mobile-arrange-menu.default"
-    },
-    {
-      "from": "surface.mobile-context-rail",
-      "type": "variantOf",
-      "to": "variant.mobile-context-rail.default"
-    },
-    {
-      "from": "surface.mobile-map",
-      "type": "variantOf",
-      "to": "variant.mobile-map.default"
-    },
-    {
-      "from": "surface.mobile-header",
-      "type": "variantOf",
-      "to": "variant.mobile-header.default"
-    },
-    {
-      "from": "surface.settings-directory",
-      "type": "variantOf",
-      "to": "variant.settings-directory.grouped"
-    },
-    {
-      "from": "surface.settings-directory",
-      "type": "variantOf",
-      "to": "variant.settings-directory.wizard"
-    },
-    {
       "from": "flow.capture-and-edit-keyboard",
       "type": "contains",
       "to": "step.capture-and-edit-keyboard.0"
@@ -3175,7 +3861,587 @@
       "from": "step.golden-path.17",
       "type": "next",
       "to": "step.golden-path.18"
+    },
+    {
+      "from": "capability.match.display",
+      "type": "supports",
+      "to": "intent.find-and-respond-to-match"
+    },
+    {
+      "from": "capability.display.notes-modes",
+      "type": "supports",
+      "to": "intent.organize-notes"
+    },
+    {
+      "from": "capability.match.explain",
+      "type": "supports",
+      "to": "intent.find-and-respond-to-match"
+    },
+    {
+      "from": "capability.ontology.edit",
+      "type": "supports",
+      "to": "intent.govern-ontology"
+    },
+    {
+      "from": "capability.render.metaphor",
+      "type": "supports",
+      "to": "intent.organize-notes"
+    },
+    {
+      "from": "capability.match.respond",
+      "type": "supports",
+      "to": "intent.find-and-respond-to-match"
+    },
+    {
+      "from": "capability.next-steps.apply",
+      "type": "supports",
+      "to": "intent.improve-note"
+    },
+    {
+      "from": "capability.network.discover",
+      "type": "supports",
+      "to": "intent.publish-and-discover"
+    },
+    {
+      "from": "capability.network.chat",
+      "type": "supports",
+      "to": "intent.converse"
+    },
+    {
+      "from": "capability.note.trash-restore",
+      "type": "supports",
+      "to": "intent.organize-notes"
+    },
+    {
+      "from": "capability.data.backup",
+      "type": "supports",
+      "to": "intent.preserve-workspace"
+    },
+    {
+      "from": "capability.skill.execute",
+      "type": "supports",
+      "to": "intent.automate-safely"
+    },
+    {
+      "from": "capability.config.settings",
+      "type": "supports",
+      "to": "intent.configure-workspace"
+    },
+    {
+      "from": "capability.help.learn",
+      "type": "supports",
+      "to": "intent.learn"
+    },
+    {
+      "from": "capability.seam.capture",
+      "type": "supports",
+      "to": "intent.capture-note"
+    },
+    {
+      "from": "capability.seam.elicit",
+      "type": "supports",
+      "to": "intent.structure-note"
+    },
+    {
+      "from": "capability.seam.layout",
+      "type": "supports",
+      "to": "intent.organize-notes"
+    },
+    {
+      "from": "capability.strategy.quick-capture",
+      "type": "supports",
+      "to": "intent.capture-note"
+    },
+    {
+      "from": "capability.strategy.property-form",
+      "type": "supports",
+      "to": "intent.structure-note"
+    },
+    {
+      "from": "capability.strategy.describe-it-composer",
+      "type": "supports",
+      "to": "intent.structure-note"
+    },
+    {
+      "from": "capability.strategy.template-selector",
+      "type": "supports",
+      "to": "intent.capture-note"
+    },
+    {
+      "from": "capability.strategy.tag-input",
+      "type": "supports",
+      "to": "intent.structure-note"
+    },
+    {
+      "from": "capability.strategy.inline-detail",
+      "type": "supports",
+      "to": "intent.structure-note"
+    },
+    {
+      "from": "capability.strategy.local-matches-panel",
+      "type": "supports",
+      "to": "intent.find-and-respond-to-match"
+    },
+    {
+      "from": "capability.next-steps.apply",
+      "type": "effects",
+      "to": "effect.apply-next-step"
+    },
+    {
+      "from": "capability.network.discover",
+      "type": "effects",
+      "to": "effect.import-public-note"
+    },
+    {
+      "from": "capability.data.backup",
+      "type": "effects",
+      "to": "effect.export-workspace"
+    },
+    {
+      "from": "capability.data.backup",
+      "type": "effects",
+      "to": "effect.encrypt-workspace"
+    },
+    {
+      "from": "capability.skill.execute",
+      "type": "effects",
+      "to": "effect.execute-skill"
+    },
+    {
+      "from": "capability.note.trash-restore",
+      "type": "effects",
+      "to": "effect.trash-note"
+    },
+    {
+      "from": "capability.note.trash-restore",
+      "type": "effects",
+      "to": "effect.restore-note"
+    },
+    {
+      "from": "capability.match.respond",
+      "type": "effects",
+      "to": "effect.send-response"
+    },
+    {
+      "from": "flow.capture-and-edit",
+      "type": "satisfies",
+      "to": "intent.capture-note"
+    },
+    {
+      "from": "flow.capture-and-edit-keyboard",
+      "type": "satisfies",
+      "to": "intent.capture-note"
+    },
+    {
+      "from": "flow.capture-and-edit-palette",
+      "type": "satisfies",
+      "to": "intent.capture-note"
+    },
+    {
+      "from": "flow.golden-path",
+      "type": "satisfies",
+      "to": "intent.find-and-respond-to-match"
+    },
+    {
+      "from": "flow.publish-gate",
+      "type": "satisfies",
+      "to": "intent.publish-and-discover"
+    },
+    {
+      "from": "flow.ontology-conflict",
+      "type": "satisfies",
+      "to": "intent.govern-ontology"
+    },
+    {
+      "from": "flow.help-system-completion",
+      "type": "satisfies",
+      "to": "intent.learn"
+    },
+    {
+      "from": "flow.mobile-property-editor",
+      "type": "satisfies",
+      "to": "intent.structure-note"
+    },
+    {
+      "from": "flow.mobile-arrange-menu",
+      "type": "satisfies",
+      "to": "intent.organize-notes"
+    },
+    {
+      "from": "flow.mobile-context-rail",
+      "type": "satisfies",
+      "to": "intent.find-and-respond-to-match"
+    },
+    {
+      "from": "flow.mobile-map",
+      "type": "satisfies",
+      "to": "intent.organize-notes"
+    },
+    {
+      "from": "flow.mobile-header",
+      "type": "satisfies",
+      "to": "intent.organize-notes"
+    },
+    {
+      "from": "flow.match-and-respond",
+      "type": "satisfies",
+      "to": "intent.find-and-respond-to-match"
+    },
+    {
+      "from": "flow.match-and-respond",
+      "type": "contains",
+      "to": "step.match-and-respond.open-matches"
+    },
+    {
+      "from": "flow.match-and-respond",
+      "type": "contains",
+      "to": "step.match-and-respond.open-why"
+    },
+    {
+      "from": "flow.match-and-respond",
+      "type": "contains",
+      "to": "step.match-and-respond.respond"
+    },
+    {
+      "from": "flow.match-and-respond",
+      "type": "contains",
+      "to": "step.match-and-respond.done"
+    },
+    {
+      "from": "step.match-and-respond.open-matches",
+      "type": "next",
+      "to": "step.match-and-respond.open-why",
+      "when": "ok"
+    },
+    {
+      "from": "step.match-and-respond.open-why",
+      "type": "next",
+      "to": "step.match-and-respond.respond",
+      "when": "ok"
+    },
+    {
+      "from": "step.match-and-respond.respond",
+      "type": "next",
+      "to": "step.match-and-respond.done",
+      "when": "ok"
+    },
+    {
+      "from": "step.match-and-respond.open-matches",
+      "type": "renders",
+      "to": "surface.notecontextrail"
+    },
+    {
+      "from": "step.match-and-respond.open-why",
+      "type": "guards",
+      "to": "predicate.has-match"
+    },
+    {
+      "from": "step.match-and-respond.respond",
+      "type": "invokes",
+      "to": "capability.match.respond"
+    },
+    {
+      "from": "step.match-and-respond.respond",
+      "type": "guards",
+      "to": "predicate.has-identity"
+    },
+    {
+      "from": "step.match-and-respond.respond",
+      "type": "effects",
+      "to": "effect.send-response"
+    },
+    {
+      "from": "flow.next-steps",
+      "type": "satisfies",
+      "to": "intent.improve-note"
+    },
+    {
+      "from": "flow.next-steps",
+      "type": "contains",
+      "to": "step.next-steps.see-suggestions"
+    },
+    {
+      "from": "flow.next-steps",
+      "type": "contains",
+      "to": "step.next-steps.apply"
+    },
+    {
+      "from": "flow.next-steps",
+      "type": "contains",
+      "to": "step.next-steps.done"
+    },
+    {
+      "from": "step.next-steps.see-suggestions",
+      "type": "next",
+      "to": "step.next-steps.apply",
+      "when": "ok"
+    },
+    {
+      "from": "step.next-steps.apply",
+      "type": "next",
+      "to": "step.next-steps.done",
+      "when": "ok"
+    },
+    {
+      "from": "step.next-steps.see-suggestions",
+      "type": "renders",
+      "to": "surface.notecontextrail"
+    },
+    {
+      "from": "step.next-steps.apply",
+      "type": "invokes",
+      "to": "capability.next-steps.apply"
+    },
+    {
+      "from": "step.next-steps.apply",
+      "type": "guards",
+      "to": "predicate.suggestion-fresh"
+    },
+    {
+      "from": "step.next-steps.apply",
+      "type": "effects",
+      "to": "effect.apply-next-step"
+    },
+    {
+      "from": "flow.organize-notes",
+      "type": "satisfies",
+      "to": "intent.organize-notes"
+    },
+    {
+      "from": "flow.organize-notes",
+      "type": "contains",
+      "to": "step.organize-notes.arrange"
+    },
+    {
+      "from": "flow.organize-notes",
+      "type": "contains",
+      "to": "step.organize-notes.open-trash"
+    },
+    {
+      "from": "flow.organize-notes",
+      "type": "contains",
+      "to": "step.organize-notes.done"
+    },
+    {
+      "from": "step.organize-notes.arrange",
+      "type": "next",
+      "to": "step.organize-notes.open-trash",
+      "when": "ok"
+    },
+    {
+      "from": "step.organize-notes.open-trash",
+      "type": "next",
+      "to": "step.organize-notes.done",
+      "when": "ok"
+    },
+    {
+      "from": "step.organize-notes.arrange",
+      "type": "renders",
+      "to": "surface.notesview"
+    },
+    {
+      "from": "step.organize-notes.open-trash",
+      "type": "invokes",
+      "to": "capability.note.trash-restore"
+    },
+    {
+      "from": "flow.network-discover",
+      "type": "satisfies",
+      "to": "intent.publish-and-discover"
+    },
+    {
+      "from": "flow.network-discover",
+      "type": "contains",
+      "to": "step.network-discover.open-feed"
+    },
+    {
+      "from": "flow.network-discover",
+      "type": "contains",
+      "to": "step.network-discover.save"
+    },
+    {
+      "from": "flow.network-discover",
+      "type": "contains",
+      "to": "step.network-discover.done"
+    },
+    {
+      "from": "step.network-discover.open-feed",
+      "type": "next",
+      "to": "step.network-discover.save",
+      "when": "ok"
+    },
+    {
+      "from": "step.network-discover.save",
+      "type": "next",
+      "to": "step.network-discover.done",
+      "when": "ok"
+    },
+    {
+      "from": "step.network-discover.open-feed",
+      "type": "renders",
+      "to": "surface.networkview"
+    },
+    {
+      "from": "step.network-discover.save",
+      "type": "invokes",
+      "to": "capability.network.discover"
+    },
+    {
+      "from": "step.network-discover.save",
+      "type": "effects",
+      "to": "effect.import-public-note"
+    },
+    {
+      "from": "flow.backup-and-restore",
+      "type": "satisfies",
+      "to": "intent.preserve-workspace"
+    },
+    {
+      "from": "flow.backup-and-restore",
+      "type": "contains",
+      "to": "step.backup-restore.open-data"
+    },
+    {
+      "from": "flow.backup-and-restore",
+      "type": "contains",
+      "to": "step.backup-restore.export"
+    },
+    {
+      "from": "flow.backup-and-restore",
+      "type": "contains",
+      "to": "step.backup-restore.done"
+    },
+    {
+      "from": "step.backup-restore.open-data",
+      "type": "next",
+      "to": "step.backup-restore.export",
+      "when": "ok"
+    },
+    {
+      "from": "step.backup-restore.export",
+      "type": "next",
+      "to": "step.backup-restore.done",
+      "when": "ok"
+    },
+    {
+      "from": "step.backup-restore.open-data",
+      "type": "renders",
+      "to": "surface.settingsview"
+    },
+    {
+      "from": "step.backup-restore.export",
+      "type": "invokes",
+      "to": "capability.data.backup"
+    },
+    {
+      "from": "step.backup-restore.export",
+      "type": "effects",
+      "to": "effect.export-workspace"
+    },
+    {
+      "from": "flow.skill-approval",
+      "type": "satisfies",
+      "to": "intent.automate-safely"
+    },
+    {
+      "from": "flow.skill-approval",
+      "type": "contains",
+      "to": "step.skill-approval.review"
+    },
+    {
+      "from": "flow.skill-approval",
+      "type": "contains",
+      "to": "step.skill-approval.approve"
+    },
+    {
+      "from": "flow.skill-approval",
+      "type": "contains",
+      "to": "step.skill-approval.execute"
+    },
+    {
+      "from": "flow.skill-approval",
+      "type": "contains",
+      "to": "step.skill-approval.done"
+    },
+    {
+      "from": "step.skill-approval.review",
+      "type": "next",
+      "to": "step.skill-approval.approve",
+      "when": "ok"
+    },
+    {
+      "from": "step.skill-approval.approve",
+      "type": "next",
+      "to": "step.skill-approval.execute",
+      "when": "ok"
+    },
+    {
+      "from": "step.skill-approval.execute",
+      "type": "next",
+      "to": "step.skill-approval.done",
+      "when": "ok"
+    },
+    {
+      "from": "step.skill-approval.review",
+      "type": "renders",
+      "to": "surface.skillmanagementview"
+    },
+    {
+      "from": "step.skill-approval.execute",
+      "type": "invokes",
+      "to": "capability.skill.execute"
+    },
+    {
+      "from": "step.skill-approval.execute",
+      "type": "guards",
+      "to": "predicate.skill-approved"
+    },
+    {
+      "from": "step.skill-approval.execute",
+      "type": "effects",
+      "to": "effect.execute-skill"
     }
   ],
-  "hyperedges": []
+  "hyperedges": [
+    {
+      "id": "hyperedge.publish-requires-all",
+      "type": "requiresAll",
+      "nodes": [
+        "predicate.has-identity",
+        "predicate.share-allowed",
+        "effect.publish-public"
+      ],
+      "roles": {
+        "identity": "predicate.has-identity",
+        "permission": "predicate.share-allowed",
+        "effect": "effect.publish-public"
+      }
+    },
+    {
+      "id": "hyperedge.respond-requires-all",
+      "type": "requiresAll",
+      "nodes": [
+        "predicate.has-match",
+        "predicate.has-identity",
+        "effect.send-response"
+      ],
+      "roles": {
+        "match": "predicate.has-match",
+        "identity": "predicate.has-identity",
+        "effect": "effect.send-response"
+      }
+    },
+    {
+      "id": "hyperedge.skill-execution-requires-all",
+      "type": "requiresAll",
+      "nodes": [
+        "predicate.skill-approved",
+        "effect.execute-skill"
+      ],
+      "roles": {
+        "approval": "predicate.skill-approved",
+        "effect": "effect.execute-skill"
+      }
+    }
+  ]
 }

@@ -27,7 +27,7 @@ export const HYPEREDGE_MIN_NODES: Record<(typeof HYPEREDGE_TYPES)[number], numbe
 };
 
 export const NODE_TYPES = [
-    'intent', 'capability', 'flow', 'step', 'surface', 'predicate', 'effect',
+    'intent', 'capability', 'flow', 'step', 'surface', 'predicate', 'effect', 'metric',
 ] as const;
 
 export const STATUS_VALUES = [

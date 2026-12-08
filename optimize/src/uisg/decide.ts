@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { ROOT } from './paths.js';
 import {
     checkPromotionEvidence,
+    type EffectRisk,
     type EvidenceRequirements,
     type PromotionGate,
     type PromotionStatus,
@@ -27,6 +28,8 @@ export interface DecisionPolicy {
         actionEffectsValid: boolean;
         manualA11yReview: boolean;
         humanSessions: number;
+        /** Effect risk tiering the evidence gate; absent = consequential (human evidence required). */
+        effectRisk?: EffectRisk;
     };
     softGates: {
         taskTimeMs: { weight: number; target: number };
@@ -301,7 +304,7 @@ export function decide(
         const hardGateFailures = checkHardGates(cell.metrics, baseline, cellPolicy);
         const softScore = calculateSoftScore(cell.metrics, baseline, cellPolicy);
         const visualPass = cell.visualPass ?? visualBaselineMap.get(cell.journey) ?? true;
-        const verdict = checkPromotionEvidence(evidence[`${cell.journey}/${cell.variant}`], requirementsFrom(cellPolicy));
+        const verdict = checkPromotionEvidence(evidence[`${cell.journey}/${cell.variant}`], requirementsFrom(cellPolicy), cellPolicy.hardGates.effectRisk);
         const gateFailures = [
             ...hardGateFailures,
             ...verdict.failures.map(gate => `Evidence gate failed: ${gate}`),

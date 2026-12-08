@@ -12,14 +12,15 @@ import { generateTestFile } from '../journeyFileGenerator.js';
 import { createRunId, runOptimizeTest, runOptimizeTestAsync } from '../runner.js';
 import type { EvidenceBundle } from '../evidence.js';
 import type { JourneySpec } from '../journey.js';
-import { analyzeGraph, journeyTargetDrift } from './analyze.js';
+import { collectFindings } from './analyze.js';
+import { uiTestIds } from './cliUtils.js';
 import { compareBundles } from './compare.js';
 import { indexGraph, queryGraph } from './query.js';
 import { flowToJourney } from './toJourney.js';
 import { validateGraph } from './validate.js';
 import { buildComponentRegistry, validateAgainstRegistry } from './registry.js';
 import { emitManifest } from './manifest.js';
-import { scanAll } from './scan.js';
+import { scanAll, scanSeams } from './scan.js';
 import { syncGraphWithCode, syncReadmeCounts, validateGraphTruth, checkReadmeCounts } from './sync.js';
 import { collectMetrics, loadMetrics } from './metrics.js';
 import { rankItems, loadPriority } from './rank.js';
@@ -156,28 +157,6 @@ export function saveGraph(graph: UisgGraph, file?: string): void {
     }
 }
 
-let _cachedTestIds: Set<string> | null = null;
-
-export function uiTestIds(): Set<string> {
-    if (_cachedTestIds) return _cachedTestIds;
-    
-    const ids = new Set<string>();
-    const walk = (dir: string) => {
-        for (const entry of readdirSync(dir, { withFileTypes: true })) {
-            const path = join(dir, entry.name);
-            if (entry.isDirectory()) walk(path);
-            else if (/\.tsx?$/.test(entry.name)) {
-                const source = readFileSync(path, 'utf8');
-                for (const [, id] of source.matchAll(/data-testid="([^"]+)"/g)) ids.add(id);
-                for (const [, id] of source.matchAll(/\btestId="([^"]+)"/g)) ids.add(id);
-            }
-        }
-    };
-    walk(resolve(ROOT, 'ui/src'));
-    _cachedTestIds = ids;
-    return ids;
-}
-
 function compileFlow(flowId: string, flags: Map<string, string>): JourneySpec {
     const graph = loadGraph(flags);
     const flow = graph.nodes.find(node => node.id === flowId);
@@ -310,9 +289,7 @@ async function main(): Promise<number> {
         }
         case 'analyze': {
             const graph = loadGraph(flags);
-            const journeys = getAllJourneys();
-            const journeyIds = new Set(journeys.map(({ id }) => id));
-            const findings = [...analyzeGraph(graph, { journeyIds }), ...journeyTargetDrift(journeys, uiTestIds())];
+            const findings = collectFindings(graph, getAllJourneys(), uiTestIds(), true);
             const highFindings = findings.filter(f => f.severity === 'high');
             for (const { severity, issue, evidence, impact, suggestedChange } of findings)
                 console.log(`[${severity}] ${issue}\n  evidence: ${evidence.join(', ')}\n  impact: ${impact}\n  change: ${suggestedChange}`);
@@ -1403,7 +1380,7 @@ const { hasVariant } = await import('./resolve.js');
                 validateComposition(composition).map(error => `${name}: ${error}`)
             );
             const journeyIds = new Set(getAllJourneys().map(({ id }) => id));
-            const findings = analyzeGraph(graph, { journeyIds });
+            const findings = collectFindings(graph, getAllJourneys(), uiTestIds(), true);
             const sync = syncGraphWithCode(graph);
             // Run seeded regressions against the legacy graph fixture (same as test)
             const legacyGraphFile = resolve(ROOT, 'optimize/src/uisg/__fixtures__/legacy-graph.json');

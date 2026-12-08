@@ -25,6 +25,7 @@ const NODE_FIELDS: Record<UisgNode['type'], readonly string[]> = {
     surface: ['component', 'route', 'configKey', 'seam', 'template', 'propsSchema', 'generatedFrom', 'variants', 'defaultVariant'],
     predicate: ['expression', 'registryId'],
     effect: ['reversibility', 'risk', 'confirmationRequired', 'failureModes', 'registryId'],
+    metric: ['expression', 'registryId', 'unit'],
 };
 const EDGE_FIELDS = ['from', 'type', 'to', 'when', 'notes', 'weight', 'confidence'];
 const HYPEREDGE_FIELDS = ['id', 'type', 'nodes', 'roles', 'when', 'notes', 'weight', 'confidence'];
@@ -143,6 +144,14 @@ function canonicalizeNode(node: UisgNode, options: CanonicalizeOptions): UisgNod
                 confirmationRequired: node.confirmationRequired,
                 failureModes: node.failureModes?.length ? stableSort(node.failureModes, s => s) : [],
                 registryId: node.registryId,
+            };
+        case 'metric':
+            return {
+                ...base,
+                type: 'metric',
+                expression: node.expression ?? undefined,
+                registryId: node.registryId,
+                unit: node.unit ?? undefined,
             };
     }
 }

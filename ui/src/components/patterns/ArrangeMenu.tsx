@@ -79,6 +79,7 @@ export function ArrangeMenu({
                 aria-haspopup="dialog"
                 aria-expanded={isOpen}
                 aria-label={`Arrange notes: ${browseModeLabel(mode)}, ${sortOrderLabel(sortOrder)}${activeOrder?.direction ? `, ${activeOrder.direction === 'asc' ? 'ascending' : 'descending'}` : ''}`}
+                data-testid="arrange-trigger"
                 className="inline-flex h-7 max-w-full items-center gap-1 rounded-md border border-[var(--app-line)] bg-[var(--app-surface)] px-2 text-[12px] font-medium text-[var(--app-text-secondary)] transition-colors hover:border-[var(--app-line-strong)] hover:text-[var(--app-text)]"
             >
                 <span className="truncate">{browseModeLabel(mode)} · {sortOrderLabel(sortOrder)}</span>
@@ -90,6 +91,7 @@ export function ArrangeMenu({
                 <div
                     role="dialog"
                     aria-label="Arrange notes"
+                    data-testid="arrange-dialog"
                     className="absolute left-0 top-9 z-50 w-64 rounded-xl border border-[var(--app-line)] bg-[var(--app-panel)] p-2 shadow-[var(--app-shadow)]"
                 >
                     <ArrangeSection label="Layout">

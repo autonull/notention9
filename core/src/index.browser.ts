@@ -303,10 +303,10 @@ export {
     type SignedReceiptEvent,
 } from './matching/matchProtocol.js';
 
-// Status constants - from config.js
+// Status constants - from config/semantic.js
 export {
     NOTE_STATUS,
-} from './config.js';
+} from './config/semantic.js';
 
 // Geo helpers - from utils/geo.js
 export {
@@ -331,10 +331,10 @@ export {
     parseNaturalDate,
 } from './utils/dateParsing.js';
 
-// Date property keys - from config.js
+// Date property keys - from config/semantic.js
 export {
     DATE_PROPERTY_KEYS,
-} from './config.js';
+} from './config/semantic.js';
 
 // CSV Export - from utils/csvExport.js
 export {
@@ -421,13 +421,13 @@ export {
     parseConfigFromNote,
 } from './config/NoteBasedConfig.js';
 
-// Config - from config.ts
+// Config - from config/semantic.js
 export {
     EMERGENT_NODE_ID,
     EMERGENT_NODE_LABEL,
     SUGGESTION_THRESHOLD,
     SEMANTIC_NOTE_KIND,
-} from './config.js';
+} from './config/semantic.js';
 
 // Storage - from storage/recovery.js
 export {

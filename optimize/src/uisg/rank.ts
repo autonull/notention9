@@ -254,7 +254,7 @@ export function rankItems(weightProfile: PriorityData['weightProfile'] = 'defaul
     }
 
     // Sort by score descending, tie-break: user-visible first (flows > capabilities > surfaces > steps)
-    const typeOrder: Record<UisgNodeType, number> = { flow: 0, capability: 1, surface: 2, step: 3, intent: 4, predicate: 5, effect: 6 };
+    const typeOrder: Record<UisgNodeType, number> = { flow: 0, capability: 1, surface: 2, step: 3, intent: 4, predicate: 5, effect: 6, metric: 7 };
     items.sort((a, b) => {
         if (b.score !== a.score) return b.score - a.score;
         return (typeOrder[a.type] ?? 99) - (typeOrder[b.type] ?? 99);

@@ -76,6 +76,7 @@ export function HelpInteractiveDemo({ className, topicId }: HelpInteractiveDemoP
         componentSandbox.unmount();
       };
     }
+    return undefined;
   }, [demoConfig, demo, topic?.id, validationSteps.length, trackDemoStart, trackDemoComplete, recordEvent]);
 
   useEffect(() => {

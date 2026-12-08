@@ -83,7 +83,7 @@ export function AITab({settings, setSettings}: AITabProps) {
                     <>
                         <Select
                             label="Local Model"
-                            value={settings.aiModel || AVAILABLE_MODELS[0].id}
+                            value={settings.aiModel || AVAILABLE_MODELS[0]?.id || ''}
                             onChange={(e) => setSettings(prev => ({...prev, aiModel: e.target.value}))}
                             options={AVAILABLE_MODELS.map(m => ({value: m.id, label: m.label}))}
                             className="mb-4"

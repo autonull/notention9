@@ -13,14 +13,14 @@ interface SwipeDirection {
 }
 
 interface UseTouchGesturesOptions {
-    onSwipeLeft?: () => void;
-    onSwipeRight?: () => void;
-    onSwipeUp?: () => void;
-    onSwipeDown?: () => void;
-    onPullToRefresh?: () => Promise<void>;
-    onLongPress?: () => void;
-    onTap?: () => void;
-    onDoubleTap?: () => void;
+    onSwipeLeft?: (() => void) | undefined;
+    onSwipeRight?: (() => void) | undefined;
+    onSwipeUp?: (() => void) | undefined;
+    onSwipeDown?: (() => void) | undefined;
+    onPullToRefresh?: (() => Promise<void>) | undefined;
+    onLongPress?: (() => void) | undefined;
+    onTap?: (() => void) | undefined;
+    onDoubleTap?: (() => void) | undefined;
     swipeThreshold?: number;
     velocityThreshold?: number;
     longPressDelay?: number;
@@ -338,14 +338,18 @@ export function useSwipeActions({
     );
 
     const handleTouchStart = useCallback((e: TouchEvent) => {
-        startXRef.current = e.touches[0].clientX;
+        const touch = e.touches[0];
+        if (!touch) return;
+        startXRef.current = touch.clientX;
         isDraggingRef.current = true;
     }, []);
 
     const handleTouchMove = useCallback((e: TouchEvent) => {
         if (!isDraggingRef.current) return;
+        const touch = e.touches[0];
+        if (!touch) return;
 
-        const deltaX = e.touches[0].clientX - startXRef.current;
+        const deltaX = touch.clientX - startXRef.current;
         let newOffset = 0;
 
         if (deltaX > 0 && leftActions.length > 0) {
@@ -435,14 +439,14 @@ export function useGestureNavigation(
 
         const handleTouchStart = (e: TouchEvent) => {
             if (e.touches.length !== 1) return;
-            startX = e.touches[0].clientX;
+            startX = e.touches[0]?.clientX ?? 0;
             isTracking = startX < 30 || startX > window.innerWidth - 30;
         };
 
         const handleTouchMove = (e: TouchEvent) => {
             if (!isTracking || e.touches.length !== 1) return;
 
-            const currentX = e.touches[0].clientX;
+            const currentX = e.touches[0]?.clientX ?? startX;
             const delta = currentX - startX;
 
             if ((startX < 30 && delta > 0) || (startX > window.innerWidth - 30 && delta < 0)) {

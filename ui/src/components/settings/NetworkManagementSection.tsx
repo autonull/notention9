@@ -36,6 +36,7 @@ export function NetworkManagementSection() {
             provider.on('error', errorHandler);
             return () => provider.off('error', errorHandler);
         }
+        return undefined;
     }, [addToast]);
 
     useEffect(() => {

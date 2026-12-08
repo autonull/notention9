@@ -106,7 +106,7 @@ export function CapabilitiesPanel({onGrantViewed, onRevoked}: CapabilitiesPanelP
                         >
                             <div className="flex items-center gap-3">
                                 <InformationCircleIcon className="h-5 w-5 text-[var(--app-muted)]"/>
-                                <span className="font-medium text-[var(--app-text)] truncate">{noteGrants[0].noteTitle}</span>
+                                <span className="font-medium text-[var(--app-text)] truncate">{noteGrants[0]?.noteTitle}</span>
                                 <Badge variant="secondary" className="text-xs">{noteGrants.length} grant{noteGrants.length > 1 ? 's' : ''}</Badge>
                             </div>
                             <InformationCircleIcon

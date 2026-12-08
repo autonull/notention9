@@ -1,6 +1,7 @@
 import type { JourneySpec } from '../journey.js';
 import { edgesFrom, indexGraph, type GraphIndex } from './query.js';
 import { validateGraph } from './validate.js';
+import { SEAM_ROLE_VALUES } from './constants.js';
 import type { UisgCapability, UisgFlow, UisgGraph, UisgStep } from './types.js';
 
 export interface GraphFinding {
@@ -14,6 +15,7 @@ export interface GraphFinding {
 
 export interface AnalyzeOptions {
     journeyIds?: ReadonlySet<string>;
+    requireSeamCoverage?: boolean | readonly string[];
 }
 
 const finding = (severity: GraphFinding['severity'], issue: string, evidence: string[], impact: string, suggestedChange: string, nodeId?: string): GraphFinding =>
@@ -48,7 +50,15 @@ export function analyzeGraph(graph: UisgGraph, options: AnalyzeOptions = {}): Gr
 
     const index = indexGraph(graph);
     for (const node of graph.nodes) {
+        if (node.type === 'predicate' && node.id.startsWith('metric.'))
+            findings.push(finding('medium', 'metric-as-predicate', [node.id], 'Metric is modeled as a predicate guard; thresholds cannot be targeted, ranked, or evidenced as measurements.', 'Retype the node as metric.', node.id));
         if (node.type === 'flow' && isImplemented(node)) {
+            const directIntent = edgesFrom(index, node.id, 'satisfies').some(({ to }) => index.byId.get(to)?.type === 'intent');
+            const viaCapability = edgesFrom(index, node.id, 'uses')
+                .flatMap(({ to }) => edgesFrom(index, to, 'supports'))
+                .some(({ to }) => index.byId.get(to)?.type === 'intent');
+            if (!directIntent && !viaCapability)
+                findings.push(finding('medium', 'intentless-flow', [node.id], 'Implemented flow serves no intent; the user outcome it exists for is unrecorded.', 'Add an intent node and a satisfies edge from the flow.', node.id));
             findings.push(...recoveryFindings(index, node));
             if (!node.journey)
                 findings.push(finding('medium', 'unexecutable-flow', [node.id], 'Implemented flow has no JourneySpec link; it cannot be simulated or compared.', 'Compile it with to-journey or link an existing journey.', node.id));
@@ -66,18 +76,32 @@ export function analyzeGraph(graph: UisgGraph, options: AnalyzeOptions = {}): Gr
         if (node.type === 'surface' && isImplemented(node) && !node.component && !node.route && !node.configKey)
             findings.push(finding('low', 'ungrounded-surface', [node.id], 'Surface has no component, route, or configuration key.', 'Reference the view component, hash route, or uiSurfaces key.', node.id));
     }
+    if (options.requireSeamCoverage) {
+        const covered = new Set(graph.nodes.flatMap(node => node.type === 'capability' && isImplemented(node) && node.seam ? [node.seam] : []));
+        for (const role of (Array.isArray(options.requireSeamCoverage) ? options.requireSeamCoverage : SEAM_ROLE_VALUES))
+            if (!covered.has(role))
+                findings.push(finding('medium', 'seam-without-capability', [role], `Seam role ${role} has no implemented capability; flows through this seam are invisible to ranking and simulation.`, `Ground a capability in seam '${role}'.`, `capability.seam.${role}`));
+    }
     return findings;
 }
+
+/** Exact id, or a `prefix*` template-family marker from uiTestIds(). */
+export const testIdPresent = (testId: string, presentTestIds: ReadonlySet<string>): boolean =>
+    presentTestIds.has(testId) || [...presentTestIds].some(id => id.endsWith('*') && testId.startsWith(id.slice(0, -1)));
 
 export function journeyTargetDrift(journeys: JourneySpec[], presentTestIds: ReadonlySet<string>): GraphFinding[] {
     const seen = new Set<string>();
     const findings: GraphFinding[] = [];
     for (const journey of journeys) {
+        // Draft journeys are candidates, not executable claims: their
+        // targets may legitimately not exist yet. Only ready journeys
+        // promise a runnable path, so only they can drift.
+        if (journey.status !== 'ready') continue;
         for (const step of journey.steps) {
             if (!('target' in step) || !('testId' in step.target)) continue;
             const { testId } = step.target;
             const key = `${journey.id}:${testId}`;
-            if (presentTestIds.has(testId) || seen.has(key)) continue;
+            if (testIdPresent(testId, presentTestIds) || seen.has(key)) continue;
             seen.add(key);
             findings.push(finding('high', 'journey-target-drift', [journey.id, testId],
                 `Journey ${journey.id} targets testId ${testId}, which is absent from the current UI.`,
@@ -85,4 +109,24 @@ export function journeyTargetDrift(journeys: JourneySpec[], presentTestIds: Read
         }
     }
     return findings;
+}
+
+/**
+ * The one findings pipeline for `analyze`, `check`, and metrics:
+ * graph analysis (with seam coverage over the scanned roles) plus
+ * journey-target drift over the single journey registry and the
+ * single testId scanner. The cli.ts copies that computed a different
+ * set (check without drift, analyze without seam coverage) are gone.
+ */
+export function collectFindings(
+    graph: UisgGraph,
+    journeys: readonly JourneySpec[],
+    presentTestIds: ReadonlySet<string>,
+    seamRoles?: readonly string[]
+): GraphFinding[] {
+    const journeyIds = new Set(journeys.map(({ id }) => id));
+    return [
+        ...analyzeGraph(graph, { journeyIds, requireSeamCoverage: seamRoles }),
+        ...journeyTargetDrift([...journeys], presentTestIds),
+    ];
 }

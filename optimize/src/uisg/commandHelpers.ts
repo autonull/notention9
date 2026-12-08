@@ -4,7 +4,7 @@
  */
 
 import { ROOT } from './paths.js';
-import { loadGraph, type UisgGraph } from './cliUtils.js';
+import { loadGraph, uiTestIds, type UisgGraph } from './cliUtils.js';
 import { flowToJourney } from './toJourney.js';
 import { buildComponentRegistry, validateAgainstRegistry } from './registry.js';
 import { emitManifest } from './manifest.js';
@@ -21,26 +21,9 @@ import type { JourneySpec } from '../journey.js';
 export { createRunId, runOptimizeTest, runOptimizeTestAsync, appendRunRecord };
 export type { RunOptions };
 
-let _cachedTestIds: Set<string> | null = null;
-
+/** @deprecated Use uiTestIds from cliUtils.js (the single scanner). Kept for compatibility. */
 export function uiTestIdsCached(): Set<string> {
-    if (_cachedTestIds) return _cachedTestIds;
-    
-    const ids = new Set<string>();
-    const walk = (dir: string) => {
-        for (const entry of require('node:fs').readdirSync(dir, { withFileTypes: true })) {
-            const path = require('node:path').join(dir, entry.name);
-            if (entry.isDirectory()) walk(path);
-            else if (/\.tsx?$/.test(entry.name)) {
-                const source = readFileSync(path, 'utf8');
-                for (const [, id] of source.matchAll(/data-testid="([^"]+)"/g)) ids.add(id);
-                for (const [, id] of source.matchAll(/\btestId="([^"]+)"/g)) ids.add(id);
-            }
-        }
-    };
-    walk(resolve(ROOT, 'ui/src'));
-    _cachedTestIds = ids;
-    return ids;
+    return uiTestIds();
 }
 
 export function compileFlow(flowId: string, flags: Map<string, string>): JourneySpec {

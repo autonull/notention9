@@ -2134,6 +2134,16 @@
       "type": "alternative",
       "to": "flow.capture-and-edit-palette",
       "notes": "palette path, same outcome"
+    },
+    {
+      "from": "flow.capture-and-edit-keyboard",
+      "type": "satisfies",
+      "to": "intent.structured-note"
+    },
+    {
+      "from": "flow.capture-and-edit-palette",
+      "type": "satisfies",
+      "to": "intent.structured-note"
     }
   ],
   "hyperedges": []

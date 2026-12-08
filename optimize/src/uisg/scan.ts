@@ -203,7 +203,7 @@ export function scanSurfaces(): ScannedSurface[] {
     
     // Also scan for page-level surfaces (Views, Pages, etc.) and common UI components
     const uiFiles = walkDir(resolve(ROOT, 'ui/src'), f => 
-        f.endsWith('View.tsx') || f.endsWith('Page.tsx') || f.endsWith('Shell.tsx') || 
+        f.endsWith('View.tsx') || f.endsWith('Page.tsx') || f.endsWith('Shell.tsx') || f.endsWith('System.tsx') || 
         f.endsWith('Rail.tsx') || f.endsWith('Panel.tsx') || f.endsWith('Dialog.tsx') ||
         f.endsWith('Modal.tsx') || f.endsWith('Status.tsx') || f.endsWith('State.tsx') ||
         f.endsWith('Editor.tsx') || f.endsWith('Manager.tsx') || f.endsWith('Composer.tsx') ||
@@ -237,7 +237,7 @@ export function scanSurfaces(): ScannedSurface[] {
         const uiExports = exports.filter(e =>
             e[0] === e[0].toUpperCase() &&
             !primitiveComponents.has(e) &&
-            (e.endsWith('View') || e.endsWith('Page') || e.endsWith('Shell') || 
+            (e.endsWith('View') || e.endsWith('Page') || e.endsWith('Shell') || e.endsWith('System') || 
              e.endsWith('Rail') || e.endsWith('Panel') || e.endsWith('Dialog') || 
              e.endsWith('Modal') || e.endsWith('Status') || e.endsWith('State') ||
              e.endsWith('Editor') || e.endsWith('Manager') || e.endsWith('Composer') ||

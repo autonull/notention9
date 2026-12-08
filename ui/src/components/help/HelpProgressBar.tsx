@@ -39,7 +39,7 @@ export function HelpProgressBar({
 
   if (compact) {
     return (
-      <div className={cn('help-progress-bar-compact', className)}>
+      <div className={cn('help-progress-bar-compact', className)} data-testid="help-progress-bar">
         {topic && (
           <div className="flex items-center gap-2">
             <div className="w-24 h-1.5 bg-[var(--app-line)] rounded-full overflow-hidden flex-1">
@@ -71,7 +71,7 @@ export function HelpProgressBar({
   }
 
   return (
-    <div className={cn('help-progress-bar space-y-4', className)}>
+    <div className={cn('help-progress-bar space-y-4', className)} data-testid="help-progress-bar">
       {topic && (
         <div className="p-4 rounded-lg bg-[var(--app-surface)] border border-[var(--app-line)]">
           <div className="flex items-center justify-between mb-2">

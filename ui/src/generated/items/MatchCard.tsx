@@ -5,7 +5,7 @@
 
 import React, { useState } from 'react';
 import { cn } from '../../utils/ui';
-import { Button } from '../ui/Button';
+import { Button } from '../../components/ui/Button';
 import { tone } from '../../styles/tone';
 import { CheckCircleIcon, XCircleIcon, InfoIcon, ChevronDownIcon, ExternalLinkIcon, MessageSquareIcon, UserPlusIcon } from '../../components/ui/icons';
 import type { Note, ScoredMatch, PropertyMatch, Property } from '@notention/core';

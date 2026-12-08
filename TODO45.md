@@ -61,31 +61,109 @@ without an enumerated alternative and a promotion path.
 
 ## Current state
 
-Done in the 2026-12-08 pass (see audit doc for detail):
+Progress in the 2026-12-08 continuation pass (on top of the earlier
+2026-12-08 graph-completion pass: 288 nodes then, now 264 after P1.2):
 
-- `metric` node type added; 26 mis-typed predicates retyped; 12 intents,
-  seam/activity capabilities, 6 guard predicates, 7 effects (with runtime
-  `EFFECT_ACTIONS` definitions), 6 candidate flows, 3 hyperedges modeled.
-  Graph: 288 nodes / 281 edges / 29 flows. `pnpm uisg check` → **CHECK OK**,
-  135 UISG tests pass.
-- Settings-wizard trap fixed (deep links reach their tab; Skip always
-  visible; labelled progress); 2 journeys added (unexecuted — see P0.1).
+**Done and gated (`pnpm uisg check` + `uisg:check` both CHECK OK,
+`uisg analyze --strict` 0 findings, optimize tests 275 passed):**
 
-Still open / carried over:
+- **P0.1 ✓** Core ESM barrel type-only re-export fixed (audit found
+  exactly 2 suspects; `WidgetType` is a real const). Browser build
+  unblocked: `config.browser.ts` repointed to `config/index.js` (was
+  stale `./config.js`), browser twins added for `config/canonical`
+  (bundled JSON), `config/loopSchema`, and `utils/common` (the missing
+  twin that broke UI dev dep-scan); stale `src/config.ts` tsup entry
+  removed; `utils/candidateValidation` + `suggestions/note/signature`
+  browser entries added (Vite dev was failing import-analysis on them).
+  `pnpm --filter @notention/core build` green end-to-end (tsup + types
+  + browser index); built ESM entries smoke-imported.
+- **P0.3 ✓** One findings pipeline: `collectFindings()` in
+  `optimize/src/uisg/analyze.ts` is now the single implementation used
+  by legacy `cli.ts` analyze/check, `commands/analyze`, `commands/check`,
+  and metrics — the legacy check that hid journey drift is gone. One
+  testId scanner (`uiTestIds` in `cliUtils.ts`, upgraded for ternary
+  literals and template-prefix families `prefix*`); the cli.ts and
+  commandHelpers copies deleted/delegated. 31 journey drifts resolved:
+  journeys retargeted to real UI testIds/roles, missing testIds added
+  to real components (HelpSidebar, HelpProgressBar, ArrangeMenu,
+  empty-state preset CTAs), and `help-contextual` +
+  `mobile-property-editor` retired to draft (features absent; draft
+  journeys no longer drift-flagged). `flow.mobile-property-editor`
+  downgraded implemented→planned to match.
+- **P0.4 ✓** Generated surfaces committed (`ui/src/components/items/`,
+  `ui/src/tests/generated/`, skeleton journey files). README status
+  block is generated: `findings:` count computed by the same
+  `collectFindings` pipeline (`readmeFindingsCount` in `sync.ts`);
+  hand-asserted prose numbers removed.
+- **P1.2 ✓** All 25 `variant.*` surface nodes collapsed into parent
+  `surface.variants` records (21 migrated; 4 duplicates where the
+  parent record was already promoted kept the record, nodes deleted).
+  Created missing parent `surface.help-system`. `graphCounts` prefix
+  hack removed (45 real surfaces). Validate rule `variant-as-surface`
+  + regression seed `reg-integrity-variant-as-surface` (7/7 seeds pass).
+- **P1.3 ✓** All nine seam roles defined in `BUILTIN_SEAM_SPECS`
+  grounded in real components (display→NotesView/ArrangeMenu,
+  explain→MatchItem, ontology→OntologyView, intent→NextStepCard,
+  render→MetaphorRenderer; core `Seam.role` union gained `render`).
+  Seven graph capabilities bound to their seams. Coverage now runs
+  over the full enum (`requireSeamCoverage: true`). Generator emits
+  definitions for all specs (12 seams), so scan/graph agree 9=9.
+  Decision record: `doc/decisions/020-seam-roles.md`.
+- **P1.4 (graph) ✓** Six audit defects modeled as variants: notesview
+  sidebar-{docked,collapsed,tabs} + board-{scroll,fit-columns},
+  mapview map-{pin-first,list-first}, timelineview
+  timeline-{dated-only,undated-lane}, match-card
+  {compact,expanded-reason,popover-reason}, propertyeditor
+  value-{raw,humanized}. Current behavior promoted/default, fix is
+  candidate. Matrix runs per variant still pending (P3.1).
+- **P1.1 (partial)** `flow.next-steps` and `flow.match-and-respond`
+  promoted candidate→implemented with registered ready JourneySpecs
+  mirroring the green Playwright evidence (next-steps.spec.ts 8/8;
+  golden-path 15 passed + parity test fixed and green). Remaining
+  four candidate flows below.
+- **P3.2 (policy) ✓** `evidenceGate.ts` tiered by effect risk:
+  normal→reversible (synthetic + automated-a11y label suffices),
+  caution→synthetic + simulated in ≥2 contexts, destructive/
+  consequential→human only. Synthetic/simulated verdicts carry
+  `provisional: true` with tier provenance; wired through
+  `decide` (`hardGates.effectRisk`) and `promoteVariant`, recorded in
+  `decisions.jsonl`. Tests cover every tier.
+- **P0.2 (slice)** UI typecheck 944 → 848. Plan-touched lots
+  (help/settings/patterns/layout + useTouchGestures) cleaned to zero
+  via systemic `| undefined` widenings (touch-gesture options,
+  HelpAnalyticsEvent.topicId, Action.shortcut) plus guards. Remaining
+  ~849 are core-src (504) and generated/editor/hooks lots.
 
-- Dev server + screenshot regeneration blocked by pre-existing core breakage
-  (extraction barrel ESM error; incomplete `core/dist/browser` build).
-- UI `typecheck` baseline red: 947 errors (mostly
-  `exactOptionalPropertyTypes` + cascading core types).
-- `pnpm uisg analyze` reports 31 high `journey-target-drift` findings that
-  `uisg check` does not — two journey/testId universes.
-- 25 `variant.*` nodes still typed as `surface`; 6 `SeamRole` values have
-  no seam definitions; generated `MatchCard`/`MatchItem` artifacts untracked.
-- TODO44 leftovers: browser-export modernization (P2.8, deferred),
-  relay-connection centralization (P2.9, partial), core unit-test gaps (P2.11).
-- README2 Tiers 0–3 unbuilt: canonical CBOR, content-addressed NoteID,
-  signing, typed property values, SealedNote, transition notes, trust,
-  payments/escrow, mesh/HTTP/libp2p bindings, CRDT sync.
+**Visual loop restored:** settings journeys 4/4 green; settings
+screenshots regenerated (7 scenes, six distinct tabs) plus a new
+light-theme scene (`settings/appearance-light`).
+
+**Known defects found this pass (not yet fixed):**
+
+- Settings desktop nav is the generated scaffold
+  (`components/settings/SettingsDirectory.tsx`): rows are non-clickable
+  divs and search does not filter; the real nav
+  (`components/patterns/SettingsDirectory.tsx`) is unused by
+  SettingsView. Wire one, delete the other.
+- `core/package.json` exports map lists 39 browser targets that are
+  never built (only `candidateValidation`/`signature`/`config` fixed —
+  the ones the UI imports). Audit/regenerate the map.
+- `ui/src/generated/items/*` (old flat codegen tree the dev gallery
+  imports) vs canonical per-shape trees (`components/items|status|…`):
+  import paths in the old tree fixed this pass, but the duplicate
+  tree should be deleted (P2.4).
+- Pre-existing core test failures (untouched code): `survivalDomains`
+  tests import a module deleted in d6248738; `generateDeterministicId`
+  test is timestamp-flaky (`seeded` still uses `Date.now()`).
+- `pnpm uisg run` (optimizer journey execution) is blocked by
+  pre-existing optimize typecheck debt (`src/uiuxEvaluator.ts`
+  exactOptional errors fail the optimize build it triggers).
+- golden-path "chat and public notes stay reachable" flaked once.
+
+Still open: P0.2 remaining lots, P1.1 four candidate flows, P2.1
+runtime resolution generalization, P2.2–2.4, P3.1 scheduled matrix,
+P3.2 metric-collector wiring + volunteer funnel + simulator
+scenarios, P4/P5.
 
 ---
 
@@ -229,15 +307,16 @@ servers. `tsup` browser build fails resolving `./config.js`, leaving
 `core/dist/browser` incomplete. Playwright journeys and `pnpm screenshots`
 cannot run.
 **Action:**
-- [ ] Mark type-only re-exports (`export type`) in extraction barrel; audit
-  other barrels for the same pattern.
-- [ ] Fix `config.browser.ts` resolution in `core/tsup.config.ts`; verify
+- [x] Mark type-only re-exports (`export type`) in extraction barrel; audit
+  other barrels for the same pattern. (Done: 2 suspects, 1 real const.)
+- [x] Fix `config.browser.ts` resolution in `core/tsup.config.ts`; verify
   `pnpm --filter @notention/core build` green end-to-end (tsup + types +
-  browser index).
-- [ ] Run new settings journeys (`ui/test/journeys/settings.spec.ts`):
-  deep-link not hijacked; wizard Skip/labels.
-- [ ] Regenerate gallery incl. settings scenes; add light-theme scenes
-  (appearance matrix claimed but never photographed).
+  browser index). (Done, plus canonical/loopSchema/common browser twins.)
+- [x] Run new settings journeys (`ui/test/journeys/settings.spec.ts`):
+  deep-link not hijacked; wizard Skip/labels. (4/4 green.)
+- [x] Regenerate gallery incl. settings scenes; add light-theme scenes
+  (appearance matrix claimed but never photographed). (7 settings scenes +
+  `settings/appearance-light`; gallery 48.)
 **Acceptance:** `pnpm screenshots` green; `settings/*.png` show six
 different tabs; wizard scenes, if kept, are one deliberate scene.
 
@@ -257,11 +336,14 @@ increase in the gated slice.
 (`commands/check.ts`) build findings from different journey sets —
 31 phantom/non-phantom drifts (help/mobile/settings testIds absent from UI).
 **Action:**
-- [ ] Delete or delegate the legacy analyze path so one implementation and
+- [x] Delete or delegate the legacy analyze path so one implementation and
   one journey registry (`getAllJourneys`) serve both commands.
-- [ ] For each drifted testId: add it to the product UI where the flow is
+  (`collectFindings` shared by cli.ts, commands/*, metrics, README counts.)
+- [x] For each drifted testId: add it to the product UI where the flow is
   real (help system, mobile surfaces already exist as components) or retire
   the planned journey to `candidate` with the missing surface noted.
+  (31→0: retargets + added testIds; help-contextual & mobile-property-editor
+  retired to draft — no such surfaces in product UI.)
 **Acceptance:** `pnpm uisg analyze --strict` and `check` agree; zero drift
 highs or an explicit, dated exception list in the audit doc.
 
@@ -270,11 +352,12 @@ highs or an explicit, dated exception list in the audit doc.
 files under `ui/src/components/items/` + `ui/src/tests/generated/`.
 Fresh clones fail both.
 **Action:**
-- [ ] Recommended: commit generated surfaces (they are promotion
+- [x] Recommended: commit generated surfaces (they are promotion
   candidates, like `GeneratedSkeleton`); add a `skeleton --check`-style
-  parity step to CI either way.
-- [ ] Generate `doc/uisg/README.md` status prose from `check` output
+  parity step to CI either way. (Committed; parity already in `uisg check`.)
+- [x] Generate `doc/uisg/README.md` status prose from `check` output
   instead of hand-asserted "check is green" (audit finding 9).
+  (`findings:` line in the counts block, computed by `collectFindings`.)
 **Acceptance:** fresh-clone `pnpm uisg check` passes or fails only on
 real findings.
 
@@ -283,6 +366,17 @@ real findings.
 ## P1 — Complete the map before building more UI (week)
 
 ### 1.1 Promote the six candidate flows to journeys
+**Status 2026-12-08:** 2/6 promoted — `flow.next-steps` and
+`flow.match-and-respond` are implemented with ready JourneySpecs
+(evidence: next-steps.spec.ts 8/8, golden-path green incl. match-card
+parity). Remaining: organize-notes (NotesView arrange/trash specs?),
+network-discover (network-feed.scene + two-client-relay.spec.ts),
+backup-and-restore (export-import.spec.ts), skill-approval
+(publish.spec.ts). Each needs: JourneySpec mirroring the Playwright
+spec, flow+steps promotion, skeleton regen. Blocker for optimizer-side
+execution evidence: `uisg run` triggers the optimize build, which
+fails on pre-existing exactOptional debt in `optimize/src/uiuxEvaluator.ts`
+— fix that lot first (P0.2-style) to unblock.
 **Problem:** match-and-respond, next-steps, organize-notes,
 network-discover, backup-and-restore, skill-approval are modeled but not
 executable — no JourneySpec, no evidence path.
@@ -294,6 +388,14 @@ organize → network-discover → backup → skill-approval. Reuse existing
 has a green journey on desktop + mobile-390.
 
 ### 1.2 Collapse `variant.*` surface nodes into `surface.variants`
+**Status 2026-12-08: done.** 25 nodes collapsed (21 migrated, 4 dup
+records kept), `surface.help-system` created as parent, counts hack
+removed, `variant-as-surface` validate rule + regression seed added.
+Sequencing note: deletion proceeded on the strength of existing
+promoted records for the 4 duplicates and experimental status for the
+rest — no evidence-backed variant was destroyed; `syncVariants()`
+tiered-evidence step from TODO41 Phase 6 remains applicable to
+promoting the new candidate variants recorded under P1.4.
 **Problem:** 25 nodes typed `surface` are really variants (help-system,
 empty-state-actionable, describe-it-promo families); `graphCounts`
 special-cases them. The metamodel already has the right field.
@@ -307,6 +409,13 @@ exclusion hack; regression seed added. **Sequencing (TODO41 Phase 6):**
   before evidence would destroy the variants being judged.
 
 ### 1.3 Decide the six undefined seams
+**Status 2026-12-08: done.** All nine roles defined in
+`BUILTIN_SEAM_SPECS` (display/explain/ontology/intent/render added,
+grounded in NotesView+ArrangeMenu / MatchItem / OntologyView /
+NextStepCard / MetaphorRenderer); core `Seam.role` union gained
+`render`; 7 capabilities seam-bound in the graph; coverage runs over
+the full enum; generator emits all specs (12 definitions). Record:
+`doc/decisions/020-seam-roles.md`.
 **Problem:** `SeamRole` promises match/display/explain/ontology/intent/
 render; `SEAM_DEFINITIONS` defines only capture/elicit/layout. Every
 strategy claim beyond those three is currently ungrounded prose.
@@ -320,6 +429,11 @@ Record the decision per role in `doc/decisions/`.
 `requireSeamCoverage: true` (the full enum, not just scanned subset).
 
 ### 1.4 Enum-hook the canvas defects as variants, don't fix them once
+**Status 2026-12-08: graph-modelled.** All six dimensions are
+`surface.variants` records (current promoted/default, fix candidate)
+on notesview (sidebar×3 + board×2), mapview, timelineview, match-card,
+propertyeditor. Remaining: `uisg matrix` runs per variant (needs
+P3.1) and promotions via the tiered gate (P3.2 done).
 **Problem:** audit screenshot findings (sidebar/canvas duplication, board
 overflow, map empty-state tab depth, timeline undated invisibility,
 cramped context rail, raw coordinate/range rendering) are each one-off
@@ -344,6 +458,18 @@ as the mechanism: the hand-built UI doesn't get replaced; it becomes the
 promoted variant set the resolver selects from.
 
 ### 2.1 Runtime resolution: `select()` inside the app
+**Status 2026-12-08: not yet generalized.** What exists today:
+single-surface generated flag (`ui/src/dev/generatedMatchCard.ts`:
+`?generated=match-card` / `VITE_UISG_GENERATED_SURFACE=1`),
+`useStrategyResolver` hook + tests, offline `pnpm uisg select` writing
+`doc/uisg/selection.json`, dev FlagsPanel/GraphEditor. Next chunk, in
+order: (1) emit selection data from the graph at build (extend
+`emitSeamProps`/`emitComponentMap`-style generator; gate its freshness
+in `uisg check` like `types:`), (2) generalize the generated-surface
+flag to per-surface variant selection read by the existing
+StrategyResolver (match card first — parity test is green), then
+notes layout/rail placement, (3) feed context profiles from live
+signals (P2.2), (4) `VariantMetrics.bundleKb` budget in `check`.
 **Problem:** `pnpm uisg select <intent> --context <profile>` computes the
 right flow/surface/variant offline; the app never calls it.
 **Action:**
@@ -419,6 +545,15 @@ The machinery exists (`matrix`, `metrics`, `rank`, `predict`, `decide`,
   and UISG evidence are one record.
 
 ### 3.2 Tiered promotion — synthetic first, humans when they appear
+**Status 2026-12-08: policy implemented.** `evidenceGate.ts` now
+tiers by effect risk (normal→reversible incl. automated-a11y label;
+caution→+simulated ≥2 contexts; destructive/consequential→human),
+marks synthetic/simulated verdicts `provisional`, and records
+tier/provisional in `decisions.jsonl` via `promoteVariant`; `decide`
+reads `hardGates.effectRisk`. Remaining: wire the 26 `metric.*` graph
+nodes to collectors or delete them (audit `metrics.ts` collectors vs
+nodes), auto-demotion when a later matrix run drifts below baseline,
+volunteer funnel (FeedbackWidget→note) and simulator scenarios (§3.3).
 Amend `evidenceGate.ts` (today: promotable iff `evidenceClass: human` +
 sampleCount ≥ 1 + all four gates). New policy, keyed to the target's
 effect risk — evidence producible by the system itself carries the loop:
