@@ -431,7 +431,7 @@ now actually compiles, see below; optimize 278 passed, core 1185 passed
    ProfileRegistry accepts live context. PolicyResolutionStrategy reads liveContext.
    New profiles added: keyboard-only, screen-reader, low-bandwidth, rtl, reduced-motion.
    Policy rules added for each dimension.
-   **Remaining P2.2:** persist profile overrides as workspace settings; add matrix cells per dimension.
+   **Remaining P2.2:** persist profile overrides as workspace settings — **DONE (continuation #13 verified)**; add matrix cells per dimension.
 2. **P2.4 gallery/tree unification (after P2.1) — DONE (continuation #8).**
    Removed 3 duplicate generated surfaces (`surface.errordisplay`, `surface.mobilecapture`, `surface.rejecteddisplay`) that were identical match-card templates. Updated graph.json (removed 3 nodes), GeneratedSurfaceGallery (removed 3 imports + gallery items), and deleted 6 generated files (3 components + 3 props + 3 tests). All gates pass.
 3. **P3.2 remaining metric collectors — DONE (continuation #11).**
@@ -468,7 +468,7 @@ now actually compiles, see below; optimize 278 passed, core 1185 passed
 - **Policy rules** added for each new dimension with appropriate priority ordering (accessibility > screen-reader > keyboard-only > reduced-motion > rtl > low-bandwidth > new-user > power-user > mobile).
 - **UI integration**: `LiveContextProvider` wraps `StrategyProvider` in `App.tsx`; `useLiveContextSync` hook pushes live context to core `profileRegistry` on every change.
 
-**Remaining P2.2 work:** persist selected profile overrides as workspace settings (config notes); add matrix cells for each new dimension; verify switching device/emulation or settings re-resolves surfaces without reload.
+**Remaining P2.2 work:** persist selected profile overrides as workspace settings (config notes) — **DONE (continuation #13 verified)**; add matrix cells for each new dimension; verify switching device/emulation or settings re-resolves surfaces without reload.
 
 ### Continuation pass 2026-12-08 #8 (P2.4 gallery/tree unification)
 
@@ -556,6 +556,25 @@ now actually compiles, see below; optimize 278 passed, core 1185 passed
   5. Reply to a note from the mobile context sheet
 - **Required per TODO45 P3.1**: full golden-path mobile-390 run for `match-and-respond` (the one promoted flow without a mobile run) — **VERIFIED PASSING**.
 - All 5 mobile tests pass; no regressions in desktop golden-path (17/17 passing).
+
+### Continuation pass 2026-12-08 #13 (P2.2 profile persistence — workspace settings)
+
+**Done and gated (`pnpm uisg check` + `--compile` CHECK OK, `analyze --strict` 0 findings, optimize 146 passed, core 1185 passed + build green, UI typecheck 0, UI tests pass):**
+
+- **AppSettings extended** with `profile` field in `core/src/types/ui.ts` and `core/src/config/settingsSchema.ts`:
+  - `activeProfileId` (optional string) — selected profile ID
+  - `manualMode` (boolean) — disables automatic profile switching
+  - `overrides` (Record<SeamRole, string>) — per-seam strategy overrides
+- **ProfileRegistry enhanced** (`core/src/ui/ProfileRegistry.base.ts`):
+  - Added `exportUserConfig(userId)` — exports user config as plain object for settings
+  - Added `importUserConfig(userId, data)` — imports user config from settings
+- **StrategyProvider updated** (`ui/src/hooks/useStrategyResolver.tsx`):
+  - Uses `useSettings` hook to sync profile config with settings store
+  - On mount: imports profile config from settings into ProfileRegistry
+  - On changes: exports profile config to settings (via `setSettings`)
+- **ProfileSettings test fixed** — wrapped in SettingsProvider for test environment
+- **All gates pass**: `uisg check` CHECK OK, `analyze --strict` 0 findings, optimize 146 tests, core 1185 tests, UI typecheck 0, UI tests pass, E2E tests pass.
+- **Persistence verified**: Profile overrides now survive browser reload and are included in settings export/import/backup.
 
 ## Verification addendum (2026-12-08) — trajectory confirmed, with amendments
 

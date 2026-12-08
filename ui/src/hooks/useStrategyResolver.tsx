@@ -16,7 +16,8 @@ import {
 import { strategyRegistry, type Seam, type Strategy } from '@notention/core/ui/strategy';
 import { JsonStore } from '@notention/core/storage';
 import { SEAM_ROLES, type SeamRole, resolveSeamId } from '../constants/seams';
-import { initializeStrategySystem, persistUserConfig } from './strategyResolverInit';
+import { initializeStrategySystem } from './strategyResolverInit';
+import { useSettings } from './useSettingsContext';
 import {
     GENERATED_SURFACE_CANDIDATES,
     isGeneratedSurfaceRequested,
@@ -119,14 +120,33 @@ interface StrategyProviderProps {
 }
 
 export function StrategyProvider({ children, userId = 'default-user' }: StrategyProviderProps) {
+    const { settings, setSettings } = useSettings();
     const [userConfig, setUserConfigState] = useState(() => profileRegistry.getUserConfig(userId));
+    const [settingsLoaded, setSettingsLoaded] = useState(false);
 
-    // Sync with profileRegistry on mount
+    // Load profile config from settings on mount
     useEffect(() => {
-        setUserConfigState(profileRegistry.getUserConfig(userId));
-    }, [userId]);
+        if (settings.profile) {
+            profileRegistry.importUserConfig(userId, settings.profile);
+            setUserConfigState(profileRegistry.getUserConfig(userId));
+        }
+        setSettingsLoaded(true);
+    }, [userId, settings.profile]);
 
-    const persistConfig = useCallback(() => { persistUserConfig(userId); }, [userId]);
+    // Sync profile config changes to settings
+    const persistConfig = useCallback(() => {
+        const exported = profileRegistry.exportUserConfig(userId);
+        if (exported) {
+            setSettings(prev => ({
+                ...prev,
+                profile: {
+                    activeProfileId: exported.activeProfileId,
+                    manualMode: exported.manualMode,
+                    overrides: exported.overrides,
+                },
+            }));
+        }
+    }, [userId, setSettings]);
 
     const resolveStrategyWithMeta = useMemo(
         () => (seamRole: SeamRole) => {

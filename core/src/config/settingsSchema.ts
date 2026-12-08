@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { AppSettings, Template } from '../types/index.js';
+import type { AppSettings, Template, SeamRole } from '../types/index.js';
 
 /**
  * Zod schema for AppSettings.
@@ -79,6 +79,11 @@ export const AppSettingsSchema = z.object({
         totalBytesSynced: z.number().optional(),
         totalNotesSynced: z.number().optional(),
     }).optional(),
+    profile: z.object({
+        activeProfileId: z.string().optional(),
+        manualMode: z.boolean().optional(),
+        overrides: z.record(z.string()).optional(),
+    }).optional(),
 });
 
 /** Inferred TypeScript type from the schema (should match AppSettings) */
@@ -130,6 +135,10 @@ export const DEFAULT_APP_SETTINGS: AppSettings = {
         intervalMinutes: 0,
         compress: true,
         trackMetrics: true,
+    },
+    profile: {
+        manualMode: false,
+        overrides: {},
     },
 };
 

@@ -4,6 +4,7 @@ import {ProfileSettings} from '../../../components/settings/ProfileSettings';
 import {profileRegistry, DEFAULT_PROFILES, DEFAULT_POLICY, DEFAULT_MATCH_DISPLAY_EXPERIMENT} from '@notention/core/ui/profile';
 import {strategyRegistry} from '@notention/core/ui/strategy';
 import {StrategyProvider} from '../../../hooks/useStrategyResolver';
+import {SettingsProvider} from '../../../components/contexts/SettingsContext';
 
 // Mock the strategy resolver hook
 vi.mock('../hooks/useStrategyResolver', async (importOriginal) => {
@@ -25,6 +26,14 @@ vi.mock('../hooks/useStrategyResolver', async (importOriginal) => {
     };
 });
 
+const TestWrapper = ({children}: {children: React.ReactNode}) => (
+    <SettingsProvider>
+        <StrategyProvider>
+            {children}
+        </StrategyProvider>
+    </SettingsProvider>
+);
+
 describe('ProfileSettings', () => {
     beforeEach(() => {
         // Reset registry
@@ -33,9 +42,9 @@ describe('ProfileSettings', () => {
 
     it('renders profile settings panel', () => {
         render(
-            <StrategyProvider>
+            <TestWrapper>
                 <ProfileSettings />
-            </StrategyProvider>
+            </TestWrapper>
         );
 
         expect(screen.getByRole('heading', {name: 'Profile and strategy'})).toBeInTheDocument();
@@ -45,9 +54,9 @@ describe('ProfileSettings', () => {
 
     it('shows available profiles', () => {
         render(
-            <StrategyProvider>
+            <TestWrapper>
                 <ProfileSettings />
-            </StrategyProvider>
+            </TestWrapper>
         );
 
         expect(screen.getByText('Default')).toBeInTheDocument();
@@ -58,9 +67,9 @@ describe('ProfileSettings', () => {
 
     it('shows strategy overrides section', () => {
         render(
-            <StrategyProvider>
+            <TestWrapper>
                 <ProfileSettings />
-            </StrategyProvider>
+            </TestWrapper>
         );
 
         expect(screen.getByText('Strategy overrides')).toBeInTheDocument();
@@ -68,9 +77,9 @@ describe('ProfileSettings', () => {
 
     it('shows available profiles in details', () => {
         render(
-            <StrategyProvider>
+            <TestWrapper>
                 <ProfileSettings />
-            </StrategyProvider>
+            </TestWrapper>
         );
 
         // Click details

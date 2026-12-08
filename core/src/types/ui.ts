@@ -1,4 +1,5 @@
 import type { Template } from './domain.js';
+import type { SeamRole } from '../ui/strategy.js';
 
 export type View = 'notes' | 'settings' | 'uisg-dev' | 'help';
 
@@ -136,5 +137,15 @@ export interface AppSettings {
     totalBytesSynced?: number;
     /** Cumulative notes synced */
     totalNotesSynced?: number;
+  };
+
+  /** Profile/strategy resolution overrides */
+  profile?: {
+    /** Active profile ID (from registered profiles) */
+    activeProfileId?: string;
+    /** Manual mode disables automatic profile switching */
+    manualMode?: boolean;
+    /** Per-seam strategy overrides (seamRole -> strategyId) */
+    overrides?: Partial<Record<SeamRole, string>>;
   };
 }

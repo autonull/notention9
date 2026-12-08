@@ -334,6 +334,52 @@ export class BaseProfileRegistry {
         };
     }
 
+    /**
+     * Export user config for a specific user as a plain object
+     * For persistence in settings (single-user)
+     */
+    exportUserConfig(userId: string): {
+        activeProfileId: string;
+        manualMode: boolean;
+        overrides: Partial<Record<SeamRole, string>>;
+        updatedAt: string;
+    } | undefined {
+        const config = this.userConfigs.get(userId);
+        if (!config) return undefined;
+        return {
+            activeProfileId: config.activeProfileId,
+            manualMode: config.manualMode,
+            overrides: config.overrides.overrides,
+            updatedAt: config.updatedAt,
+        };
+    }
+
+    /**
+     * Import user config for a specific user from a plain object
+     * For loading from settings (single-user)
+     */
+    importUserConfig(userId: string, data: {
+        activeProfileId?: string;
+        manualMode?: boolean;
+        overrides?: Partial<Record<SeamRole, string>>;
+        updatedAt?: string;
+    }): void {
+        const existing = this.getUserConfig(userId);
+        const overrides = data.overrides ?? {};
+        const updatedOverrides: UserStrategyOverrides = {
+            userId,
+            overrides,
+            updatedAt: data.updatedAt ?? new Date().toISOString(),
+        };
+        this.userConfigs.set(userId, {
+            userId,
+            activeProfileId: data.activeProfileId ?? existing.activeProfileId,
+            overrides: updatedOverrides,
+            manualMode: data.manualMode ?? existing.manualMode,
+            updatedAt: data.updatedAt ?? new Date().toISOString(),
+        });
+    }
+
     static fromJSON(data: {
         profiles: StrategyProfile[];
         policies: ProfilePolicy[];
