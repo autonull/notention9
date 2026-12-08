@@ -70,6 +70,7 @@ Commands:
   decide --matrix <runId> [--baseline <runId>] [--policy <file>] [--evidence <file>]
                                             Evaluate variants against policy; no human evidence stays candidate
   auto-promote [--decision <runId>]        Promote PASS variants that carry human evidence
+  auto-demote [--decision <runId>] [--dry-run]  Demote promoted variants that no longer pass decision criteria (drift detection)
   baselines <list|show|update> [journey] [variant] [--matrix <runId>]  Manage per-journey baselines (doc/uisg/baselines/)
   visual-diff --baseline=<runId> --compare=<runId> [--contexts c|all] [--themes t|all] [--threshold=0.99] [--update-baselines]
                                             Visual regression test with pixelmatch
@@ -832,6 +833,10 @@ const { hasVariant } = await import('./resolve.js');
             }
             console.log(`Auto-promotion complete: ${promotedCount}/${decision.promoted.length} promoted`);
             return promotedCount === decision.promoted.length ? 0 : 1;
+        }
+        case 'auto-demote': {
+            const { runAutoDemote } = await import('./commands/autoDemote.js');
+            return runAutoDemote(flags, positionals, flags.has('dry-run'), flags.has('json'));
         }
         case 'baselines': {
             const [action, journey, variant] = positionals;

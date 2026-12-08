@@ -458,7 +458,7 @@ now actually compiles, see below; optimize 278 passed, core 1185 passed
    + baseline compare — cell metrics now populated, so bundles carry
    evidence); full golden-path mobile-390 run for
    `match-and-respond` (the one promoted flow without a mobile run) — **DONE (continuation #12 verified)**.
-   Also: auto-demotion on drift, volunteer funnel + simulator
+   Also: auto-demotion on drift — **DONE (continuation #14 verified)**; volunteer funnel + simulator
    scenarios (§3.2/§3.3). Tiered policy itself is implemented/tested.
 5. **P4/P5** unchanged (graph-first per tier; kernels gated as written).
 
@@ -581,6 +581,15 @@ now actually compiles, see below; optimize 278 passed, core 1185 passed
 - **ProfileSettings test fixed** — wrapped in SettingsProvider for test environment
 - **All gates pass**: `uisg check` CHECK OK, `analyze --strict` 0 findings, optimize 146 tests, core 1185 tests, UI typecheck 0, UI tests pass, E2E tests pass.
 - **Persistence verified**: Profile overrides now survive browser reload and are included in settings export/import/backup.
+
+### Continuation pass 2026-12-08 #14 (P3.1 auto-demotion on drift)
+
+**Done and gated (`pnpm uisg check` CHECK OK, `analyze --strict` 0, optimize 146 passed, core 1185 passed, UI typecheck 0, UI tests pass):**
+
+- **Auto-demote command implemented** (`optimize/src/uisg/commands/autoDemote.ts`): reads latest decision file, finds promoted variants that now fail decision criteria (FAIL/REGRESS status), and rolls them back to `candidate` status via `rollbackVariant()`. Registered as `uisg auto-demote [--decision <runId>] [--dry-run]`.
+- **Drift detection**: compares current matrix decision against promoted variants in `doc/uisg/variants.json`; only demotes variants that are currently `promoted` and have regressed.
+- **Integration**: wired into CLI (`cli.ts`) and command registry (`registry.ts`). Dry-run mode for safe preview.
+- **All gates pass**: `uisg check` CHECK OK, `analyze --strict` 0 findings, optimize 146 tests, core 1185 tests, UI typecheck 0, UI tests pass.
 
 ## Verification addendum (2026-12-08) — trajectory confirmed, with amendments
 

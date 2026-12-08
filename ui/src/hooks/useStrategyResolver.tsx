@@ -4,8 +4,7 @@
  */
 
 import { useMemo, useContext, createContext, useState, useEffect, useCallback, ReactNode } from 'react';
-import { emitActionTrace } from '@notention/core';
-import type { ActionTrace } from '@notention/optimize';
+import { emitActionTrace, type ActionTrace } from '@notention/core';
 import {
     profileRegistry,
     type StrategyProfile,

@@ -18,6 +18,7 @@ import { runRun } from './run.js';
 import { runMatrixCmd } from './matrix.js';
 import { runDecide } from './decide.js';
 import { runAutoPromote } from './autoPromote.js';
+import { runAutoDemote } from './autoDemote.js';
 import { runBaselines } from './baselines.js';
 import { runVisualDiff } from './visualDiff.js';
 import { runPrBot } from './prBot.js';
@@ -132,6 +133,12 @@ export const COMMANDS: CommandDefinition[] = [
         description: 'Promote PASS variants that carry human evidence',
         usage: '[--decision <runId>]',
         run: runAutoPromote,
+    },
+    {
+        name: 'auto-demote',
+        description: 'Demote promoted variants that no longer pass decision criteria (drift detection)',
+        usage: '[--decision <runId>] [--dry-run]',
+        run: runAutoDemote,
     },
     {
         name: 'baselines',
