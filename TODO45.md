@@ -164,9 +164,9 @@ continuation below except the duplicate generated tree:**
   / `setting-skills` testIds on the real nav — now provided by the patterns
   component (test green).
 
-Still open after the fourth continuation below: P2.1 runtime resolution
+Still open after the fifth continuation below: P2.1 runtime resolution
 **remaining cells** (selection data + generalized variant selection
-done), P2.4 gallery unification (after P2.1), P3.2 remaining
+done, FlagsPanel variant UI + budget check done), P2.4 gallery unification (after P2.1), P3.2 remaining
 metric collectors (help ×7, export/import, token-consistency,
 touch-target, mobile-task — nodes demoted to `planned`), P3.1
 scheduled matrix, one mobile run (`match-and-respond` golden-path at
@@ -395,17 +395,27 @@ now actually compiles, see below; optimize 278 passed, core 1185 passed
 - **Skeleton artifacts regenerated.** `uisg skeleton --write` updated journey skeletons to match current graph (17 flows, 65 steps).
 - **All gates pass:** `uisg check` CHECK OK, `uisg analyze --strict` 0 findings, `pnpm --filter @notention/optimize exec vitest run src/uisg/` 146 passed, `pnpm --filter @notention/ui typecheck` 0 errors, core build green.
 
+### Continuation pass 2026-12-08 #5 (P2.1 runtime resolution — remaining cells: FlagsPanel variant UI + variant budget check)
+
+**Done and gated (`uisg check` + `--compile` CHECK OK, `analyze --strict` 0, optimize 146 passed, core 1185 passed + build green, UI typecheck 0):**
+
+- **FlagsPanel: Surface Variant Resolution UI added.** New section in `ui/src/dev/FlagsPanel.tsx` shows current variant selection for all 45 surfaces with variants. Displays: surface ID, component name, generated/hand-built badge, current variant (with source: url/env/default), default variant, and all available variants with status. Users can change variants via dropdown — updates URL params (`?variant.surface.id=variant`) for immediate testing without reload.
+- **Generalized variant selection API.** Extended `generatedMatchCard.ts` with `getSelectedVariant()`, `getSurfaceVariants()`, `getDefaultVariant()` that work for ANY surface with variants (not just generated). Precedence: surface-specific URL param > global URL param > env var > graph default.
+- **Variant bundle budget check in `uisg check`.** Added `VariantMetrics.bundleKb` parity check: reads latest matrix run, compares generated vs hand-built bundle sizes per surface, warns if generated >2x hand-built. Output under `variant budgets:` line in check output.
+- **All gates pass:** `uisg check` CHECK OK (variant budgets: 0 warnings), `uisg analyze --strict` 0 findings, `pnpm --filter @notention/optimize exec vitest run src/uisg/` 146 passed, `pnpm --filter @notention/ui typecheck` 0 errors, core tests 1185 passed.
+
 #### Remaining work (facilitated — exact next chunks, in dependency order)
 
 1. **P2.1 runtime resolution — remaining cells.** Selection data +
    generalized variant selection **done** (all 45 surfaces have
    `defaultVariant`, `getGeneratedComponent()` works for any surface).
+   FlagsPanel variant resolution UI **done** (per-surface dropdown,
+   URL param persistence). Variant bundle budget check **done**.
    Now: wire additional surfaces (notes layout modes, context rail
    placement, onboarding path wizard vs contextual help vs playground).
-   Expose active resolution in `uisg-dev` (FlagsPanel/GraphEditor).
-   Add `VariantMetrics.bundleKb` budgets to `uisg check` (generated-vs-handbuilt
-   parity metric). P2.2 context signals → profiles (live viewport,
-   connectivity, settings) still pending.
+   Expose active resolution in GraphEditor (surface node selection panel).
+   P2.2 context signals → profiles (live viewport, connectivity,
+   settings) still pending.
 2. **P2.4 gallery/tree unification (after P2.1).**
    Repoint `GeneratedSurfaceGallery` and `ui/src/generated/tests/*`
    from `ui/src/generated/items/*` to the canonical

@@ -1,6 +1,13 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import type { JSX } from 'react';
 import { useUisgFlags, useUisgFlagActions, resolveFlagsFromContext } from '../hooks/useUisgFlags';
+import {
+    SURFACE_SELECTION,
+    getSelectedVariant,
+    getSurfaceVariants,
+    getDefaultVariant,
+    type SurfaceSelectionId,
+} from '../dev/generatedMatchCard';
 
 const KNOWN_FLAGS = [
     { id: 'swipe-actions', label: 'Swipe Actions', description: 'Enable swipe-to-action gestures on list items' },
@@ -33,6 +40,32 @@ export function FlagsPanel(): JSX.Element {
     const { setFlags, setExperimentalFlags, toggleExperimentalFlag } = useUisgFlagActions();
     const [contextPreset, setContextPreset] = useState<keyof typeof CONTEXT_PRESETS>('desktop');
     const [urlFlagsParam, setUrlFlagsParam] = useState('');
+
+    // Build surface variant data for display
+    const surfaceVariantData = useMemo(() => {
+        return Object.entries(SURFACE_SELECTION)
+            .filter(([, selection]) => selection.variants && selection.variants.length > 0)
+            .sort(([a], [b]) => a.localeCompare(b))
+            .map(([surfaceId, selection]) => {
+                const currentVariant = getSelectedVariant(surfaceId);
+                const defaultVariant = getDefaultVariant(surfaceId);
+                const variants = getSurfaceVariants(surfaceId);
+                return { surfaceId, selection, currentVariant, defaultVariant, variants };
+            });
+    }, []);
+
+    const handleVariantChange = (surfaceId: string, variant: string | null) => {
+        const url = new URL(window.location.href);
+        const paramKey = `variant.${surfaceId}`;
+        if (variant) {
+            url.searchParams.set(paramKey, variant);
+        } else {
+            url.searchParams.delete(paramKey);
+        }
+        window.history.replaceState({}, '', url.toString());
+        // Force re-render by updating URL flags param
+        setUrlFlagsParam(url.searchParams.get('flags') || '');
+    };
 
     const handleContextChange = (context: keyof typeof CONTEXT_PRESETS) => {
         setContextPreset(context);
@@ -224,6 +257,47 @@ export function FlagsPanel(): JSX.Element {
             </div>
 
             <div style={styles.section}>
+                <h3 style={styles.sectionTitle}>Surface Variant Resolution</h3>
+                <p style={styles.caption}>
+                    Current variant selection per surface. Change via URL params:
+                    <code>?variant=compact</code> (global) or <code>?variant.surface.id=variant</code> (per-surface).
+                    Env vars: <code>VITE_UISG_VARIANT_SURFACE_ID</code>.
+                </p>
+                <div style={styles.variantsGrid}>
+                    {surfaceVariantData.map(({ surfaceId, selection, currentVariant, defaultVariant, variants }) => (
+                        <div key={surfaceId} style={styles.variantCard}>
+                            <div style={styles.variantHeader}>
+                                <strong style={styles.variantLabel}>{surfaceId}</strong>
+                                <span style={styles.variantBadge}>
+                                    {selection.generated ? 'generated' : 'hand-built'}
+                                </span>
+                            </div>
+                            <p style={styles.variantDesc}>Component: {selection.component}</p>
+                            <div style={styles.variantSelect}>
+                                <label style={styles.variantSelectLabel}>Current: </label>
+                                <select
+                                    style={styles.variantSelectInput}
+                                    value={currentVariant || ''}
+                                    onChange={e => handleVariantChange(surfaceId, e.target.value || null)}
+                                >
+                                    <option value="">(default: {defaultVariant || 'none'})</option>
+                                    {variants.map(v => (
+                                        <option key={v.id} value={v.id}>
+                                            {v.id} ({v.status})
+                                        </option>
+                                    ))}
+                                </select>
+                            </div>
+                            <p style={styles.variantSource}>
+                                Source: {currentVariant ? 'url/env' : 'default'}
+                                {currentVariant === defaultVariant && ' (matches default)'}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+            <div style={styles.section}>
                 <h3 style={styles.sectionTitle}>Test in Generated Component</h3>
                 <p style={styles.caption}>
                     In a generated component, use:
@@ -382,5 +456,64 @@ const styles: Record<string, React.CSSProperties> = {
         border: 'none',
         borderRadius: '6px',
         cursor: 'pointer',
+    },
+    variantsGrid: {
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
+        gap: '0.75rem',
+    },
+    variantCard: {
+        padding: '0.75rem',
+        background: 'white',
+        border: '1px solid #e8e8e4',
+        borderRadius: '6px',
+    },
+    variantHeader: {
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        marginBottom: '0.5rem',
+    },
+    variantLabel: {
+        fontSize: '0.9rem',
+    },
+    variantBadge: {
+        padding: '0.125rem 0.375rem',
+        fontSize: '0.7rem',
+        fontWeight: 600,
+        borderRadius: '9999px',
+        background: '#e0e7ff',
+        color: '#3730a3',
+    },
+    variantDesc: {
+        margin: '0.375rem 0 0',
+        fontSize: '0.8rem',
+        color: '#5a5f69',
+        fontFamily: 'ui-monospace, monospace',
+    },
+    variantSelect: {
+        marginTop: '0.5rem',
+        display: 'flex',
+        alignItems: 'center',
+        gap: '0.5rem',
+    },
+    variantSelectLabel: {
+        fontSize: '0.8rem',
+        fontWeight: 500,
+        color: '#3a3d44',
+    },
+    variantSelectInput: {
+        flex: 1,
+        padding: '0.375rem 0.5rem',
+        fontSize: '0.85rem',
+        border: '1px solid #d8d8d2',
+        borderRadius: '4px',
+        background: 'white',
+    },
+    variantSource: {
+        margin: '0.375rem 0 0',
+        fontSize: '0.75rem',
+        color: '#8a8d96',
+        fontFamily: 'ui-monospace, monospace',
     },
 };

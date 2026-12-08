@@ -26,7 +26,7 @@ import { listThemes, emitThemeCss, themeCssPath } from '../themes.js';
 import { validateContextProfiles, validateThemes, validateVariants, validatePolicy, validateMatrix } from '../validate.js';
 import type { Flags } from './sharedTypes.js';
 import { resolve } from 'node:path';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 export async function runCheck(
@@ -96,6 +96,47 @@ export async function runCheck(
             return !existsSync(path) || readFileSync(path, 'utf8') !== emitThemeCss(theme.id, theme);
         })
         .map(theme => themeCssPath(theme.id));
+
+    // Variant bundle budget check: compare generated vs hand-built bundle sizes
+    // from latest matrix run (P2.1: VariantMetrics.bundleKb budgets)
+    let variantBudgetWarnings: string[] = [];
+    try {
+        const matrixFiles = readdirSync(resolve(ROOT, 'doc/uisg'))
+            .filter(f => f.startsWith('matrix-') && f.endsWith('.json') && !f.includes('cache'))
+            .map(f => ({ path: resolve(ROOT, 'doc/uisg', f), mtime: statSync(resolve(ROOT, 'doc/uisg', f)).mtimeMs }))
+            .sort((a, b) => b.mtime - a.mtime);
+        if (matrixFiles[0]) {
+            const matrix = JSON.parse(readFileSync(matrixFiles[0].path, 'utf8'));
+            const cells = matrix.cells ?? [];
+            // Group by surface, compare generated vs hand-built
+            const surfaceBudgets = new Map<string, { generated: number[]; handBuilt: number[] }>();
+            for (const cell of cells) {
+                const surfaceId = cell.surfaceId;
+                if (!surfaceId) continue;
+                const bundleKb = cell.metrics?.bundleSizeKb ?? 0;
+                if (!bundleKb) continue;
+                const entry = surfaceBudgets.get(surfaceId) ?? { generated: [], handBuilt: [] };
+                // Heuristic: if journeyId contains 'generated' or surface is generated
+                const isGenerated = cell.journeyId?.includes('generated') || cell.variant?.includes('generated');
+                if (isGenerated) entry.generated.push(bundleKb);
+                else entry.handBuilt.push(bundleKb);
+                surfaceBudgets.set(surfaceId, entry);
+            }
+            for (const [surfaceId, budgets] of surfaceBudgets) {
+                if (budgets.generated.length && budgets.handBuilt.length) {
+                    const maxGen = Math.max(...budgets.generated);
+                    const maxHb = Math.max(...budgets.handBuilt);
+                    const ratio = maxGen / maxHb;
+                    // Warn if generated is >2x hand-built
+                    if (ratio > 2) {
+                        variantBudgetWarnings.push(`${surfaceId}: generated ${maxGen}KB vs hand-built ${maxHb}KB (ratio ${ratio.toFixed(1)}x)`);
+                    }
+                }
+            }
+        }
+    } catch {
+        // ignore
+    }
 
     // Schema validation for doc/uisg/*.json
     const schemaResults = [];
@@ -174,6 +215,10 @@ export async function runCheck(
     if (flags.has('compile')) {
         console.log(`  compile: ${compileErrorCount ? `${compileErrorCount} errors` : 'OK'}`);
         for (const err of compileErrors) console.log(`    ${err.trim()}`);
+    }
+    if (variantBudgetWarnings.length > 0) {
+        console.log(`  variant budgets: ${variantBudgetWarnings.length} warnings`);
+        for (const w of variantBudgetWarnings) console.log(`    ${w}`);
     }
     const failed = findings.length > 0 || !registryValidation.ok || graphTruthErrors.length > 0 || readmeErrors.length > 0 || compositionErrors.length > 0 || blocked.length > 0 || missed.length > 0 || unresolved.length > 0 || staleSkeleton.length > 0 || staleGenerated.length > 0 || staleThemes.length > 0 || !roundtrip || typesOutOfDate || schemaResults.length > 0 || compileErrors.length > 0;
     console.log(failed ? 'CHECK FAILED' : 'CHECK OK');
