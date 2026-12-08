@@ -3,7 +3,7 @@ import { useLocalForage } from '../../hooks/useLocalForage';
 import type { NoteMode, NoteTab, NotesGroup, NotesSection, SettingsTab, SidebarViewMode, SortOrder, View } from '@notention/core';
 import { STORAGE_KEYS } from '../../config/storageKeys';
 import { getUrlRouter } from '../../utils/UrlRouter';
-import { getSelectedVariant, getDefaultVariant } from '../../dev/generatedMatchCard';
+import { getSelectedVariant, getDefaultVariant, getSurfaceVariants } from '../../dev/generatedMatchCard';
 import type { AppSettings } from '@notention/core';
 import { useSettings } from '../../hooks/useSettingsContext';
 
@@ -99,6 +99,36 @@ export function ViewNavigationProvider({ children }: { children: ReactNode }) {
         }
         // If user has a stored preference (not at defaults), keep it - don't override
     }, []); // Run once on mount
+
+    // Initialize notecontextrail variant (context rail placement/density)
+    useEffect(() => {
+        const resolvedVariant = getSelectedVariant('surface.notecontextrail');
+        const defaultVariant = getDefaultVariant('surface.notecontextrail');
+        
+        const variant = resolvedVariant ?? defaultVariant;
+        if (variant) {
+            // Apply context rail variant - currently only 'dense' variant exists
+            // This could map to density settings or rail width in the future
+            if (variant === 'dense') {
+                setSettings(prev => ({ ...prev, density: 'compact' }));
+            }
+        }
+    }, []);
+
+    // Initialize help-system variant (onboarding path)
+    useEffect(() => {
+        const resolvedVariant = getSelectedVariant('surface.help-system');
+        const defaultVariant = getDefaultVariant('surface.help-system');
+        
+        const variant = resolvedVariant ?? defaultVariant;
+        if (variant) {
+            // Store the help system variant for use by HelpSystem component
+            // This could be read via a context or directly from URL/env
+            if (typeof window !== 'undefined') {
+                localStorage.setItem('notention:help-variant', variant);
+            }
+        }
+    }, []);
 
     // Helper to map graph variant to view settings
     function applyVariantToView(

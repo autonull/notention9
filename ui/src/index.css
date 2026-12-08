@@ -263,3 +263,48 @@ html.high-contrast :focus-visible { outline-width: 3px; outline-color: #fff; }
     header, aside, .skip-link, nav { display: none !important; }
     .ProseMirror { max-width: none; padding: 0; color: #111; }
 }
+
+/* NoteContextRail dense variant */
+.note-rail-dense {
+    --rail-width: 280px;
+}
+
+.note-rail-dense .custom-scrollbar {
+    padding: 0.5rem;
+}
+
+.note-rail-dense .space-y-3 > * + * {
+    margin-top: 0.5rem;
+}
+
+.note-rail-dense .space-y-2 > * + * {
+    margin-top: 0.375rem;
+}
+
+.note-rail-dense .p-3 {
+    padding: 0.5rem;
+}
+
+.note-rail-dense .px-1\.5 {
+    padding-inline: 0.25rem;
+}
+
+.note-rail-dense .py-1\.5 {
+    padding-block: 0.25rem;
+}
+
+.note-rail-dense .px-2\.5 {
+    padding-inline: 0.375rem;
+}
+
+.note-rail-dense .text-\[11px\] {
+    font-size: 10px;
+}
+
+.note-rail-dense .text-\[12px\] {
+    font-size: 11px;
+}
+
+.note-rail-dense .leading-5 {
+    line-height: 1.1;
+}

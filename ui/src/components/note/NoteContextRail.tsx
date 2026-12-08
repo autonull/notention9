@@ -19,7 +19,7 @@ import {cn} from '../../utils/ui';
 import {NextStepStrip} from '../next-steps';
 import {MatchItem} from '../match/MatchItem';
 import {MatchCard} from '../items/MatchCard';
-import {resolveGeneratedSurface} from '../../hooks/useStrategyResolver';
+import {resolveGeneratedSurface, useSurfaceVariant} from '../../hooks/useStrategyResolver';
 import {ChatPanel} from '../chat/ChatPanel';
 import {NOTE_RAIL_TABS} from '../../config/uiSurfaces';
 import {appendReceipt, projectReceiptChain, receiptChainFor, receiptTimelineFor} from '../../services/matchReceipts';
@@ -58,6 +58,8 @@ export function NoteContextRail({
     const {notes, addNote, updateNote} = useNotes();
     const {addToast} = useToast();
     const {settings} = useSettings();
+    const railVariant = useSurfaceVariant('surface.notecontextrail');
+    const isDense = railVariant === 'dense';
     const matches = useMatches(note);
     const {missingDetailKey, actionLabel} = useOntologyMatching({
         tags: note.tags,
@@ -134,7 +136,7 @@ export function NoteContextRail({
 
     return (
         <aside
-            className={cn('flex h-full min-h-0 flex-col bg-[var(--app-panel)]', className)}
+            className={cn('flex h-full min-h-0 flex-col bg-[var(--app-panel)]', className, isDense && 'note-rail-dense')}
             aria-label="Note context"
         >
             <Tabs
