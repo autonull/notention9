@@ -20,6 +20,7 @@ import { loadRegressionCatalogue, runSeededRegressions } from '../regressions.js
 import { roundTripTest } from '../canonicalize.js';
 import { emitSeamProps } from '../seamProps.js';
 import { emitComponentMap } from '../componentMap.js';
+import { emitSelectionData } from '../selectionData.js';
 import { checkAllParity } from '../codegen.js';
 import { listThemes, emitThemeCss, themeCssPath } from '../themes.js';
 import { validateContextProfiles, validateThemes, validateVariants, validatePolicy, validateMatrix } from '../validate.js';
@@ -68,9 +69,12 @@ export async function runCheck(
     const currentComponentMap = existsSync(resolve(ROOT, 'ui/src/strategies/componentMap.ts'))
         ? readFileSync(resolve(ROOT, 'ui/src/strategies/componentMap.ts'), 'utf8')
         : '';
+    const currentSelectionData = existsSync(resolve(ROOT, 'ui/src/strategies/selectionData.ts'))
+        ? readFileSync(resolve(ROOT, 'ui/src/strategies/selectionData.ts'), 'utf8')
+        : '';
     const expectedSeamProps = emitSeamProps();
     const expectedComponentMap = emitComponentMap();
-    const typesOutOfDate = currentSeamProps !== expectedSeamProps || currentComponentMap !== expectedComponentMap;
+    const typesOutOfDate = currentSeamProps !== expectedSeamProps || currentComponentMap !== expectedComponentMap || currentSelectionData !== emitSelectionData();
     
     // Check generated surfaces parity
     const parityResults = checkAllParity(graph);

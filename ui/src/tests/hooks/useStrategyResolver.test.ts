@@ -36,8 +36,8 @@ describe('resolveGeneratedSurface', () => {
 
     afterEach(() => selectCandidate(''));
 
-    it('selects the generated component through the resolver order', () => {
-        selectCandidate('?generated=match-card');
+    it('selects the generated component via variant param', () => {
+        selectCandidate('?variant=compact');
         const resolution = resolveGeneratedSurface('surface.match-card', false);
         expect(resolution.component).toBe('MatchCard');
         expect(resolution.fallback).toBeUndefined();
@@ -46,7 +46,7 @@ describe('resolveGeneratedSurface', () => {
     });
 
     it('falls back to the hand-built card when callbacks are hand-built only', () => {
-        selectCandidate('?generated=match-card');
+        selectCandidate('?variant=compact');
         const resolution = resolveGeneratedSurface('surface.match-card', true);
         expect(resolution.component).toBeNull();
         expect(resolution.fallback).toBe('hand-built-only-callbacks');
@@ -54,14 +54,14 @@ describe('resolveGeneratedSurface', () => {
         expect(paths(resolution.trace)['uisg.component']).toBe('hand-built');
     });
 
-    it('keeps the hand-built card when no candidate is requested', () => {
+    it('selects default variant from graph when no URL params', () => {
         const resolution = resolveGeneratedSurface('surface.match-card', false);
-        expect(resolution.component).toBeNull();
-        expect(resolution.fallback).toBe('not-requested');
+        expect(resolution.component).toBe('MatchCard');
+        expect(resolution.fallback).toBeUndefined();
     });
 
     it('rejects an unknown surface', () => {
-        selectCandidate('?generated=match-card');
+        selectCandidate('?variant=compact');
         expect(resolveGeneratedSurface('surface.unknown', false).component).toBeNull();
     });
 });

@@ -41,6 +41,7 @@ import { flowToReducer, emitReducer } from './flowToReducer.js';
 import { emitSeamProps, writeSeamProps } from './seamProps.js';
 import { COMPOSITIONS, validateComposition } from './compose.js';
 import { emitComponentMap, writeComponentMap } from './componentMap.js';
+import { emitSelectionData, writeSelectionData } from './selectionData.js';
 import { generateSurface, generateAllSurfaces, checkParity, checkAllParity, staleGeneratedSurfaces } from './codegen.js';
 import { buildMatrixCells, runMatrix, writeMatrixReport, type MatrixConfig, type MatrixJourney } from './matrix.js';
 import type { SurfaceVariantStatus, UisgGraph, UisgSurface } from './types.js';
@@ -1404,9 +1405,12 @@ const { hasVariant } = await import('./resolve.js');
             const currentComponentMap = existsSync(resolve(ROOT, 'ui/src/strategies/componentMap.ts'))
                 ? readFileSync(resolve(ROOT, 'ui/src/strategies/componentMap.ts'), 'utf8')
                 : '';
+            const currentSelectionData = existsSync(resolve(ROOT, 'ui/src/strategies/selectionData.ts'))
+                ? readFileSync(resolve(ROOT, 'ui/src/strategies/selectionData.ts'), 'utf8')
+                : '';
             const expectedSeamProps = emitSeamProps();
             const expectedComponentMap = emitComponentMap();
-            const typesOutOfDate = currentSeamProps !== expectedSeamProps || currentComponentMap !== expectedComponentMap;
+            const typesOutOfDate = currentSeamProps !== expectedSeamProps || currentComponentMap !== expectedComponentMap || currentSelectionData !== emitSelectionData();
             // Check generated surfaces parity (only flag non-deterministic as stale)
             const { checkAllParity } = await import('./codegen.js');
             const parityResults = checkAllParity(graph);
@@ -1595,8 +1599,12 @@ const { hasVariant } = await import('./resolve.js');
                 const currentComponentMap = existsSync(resolve(ROOT, 'ui/src/strategies/componentMap.ts'))
                     ? readFileSync(resolve(ROOT, 'ui/src/strategies/componentMap.ts'), 'utf8')
                     : '';
+                const currentSelectionData = existsSync(resolve(ROOT, 'ui/src/strategies/selectionData.ts'))
+                    ? readFileSync(resolve(ROOT, 'ui/src/strategies/selectionData.ts'), 'utf8')
+                    : '';
                 const expectedSeamProps = emitSeamProps();
                 const expectedComponentMap = emitComponentMap();
+                const expectedSelectionData = emitSelectionData();
                 let failed = false;
                 if (currentSeamProps !== expectedSeamProps) {
                     console.error('seamProps.ts is out of date');
@@ -1606,16 +1614,21 @@ const { hasVariant } = await import('./resolve.js');
                     console.error('componentMap.ts is out of date');
                     failed = true;
                 }
+                if (currentSelectionData !== expectedSelectionData) {
+                    console.error('selectionData.ts is out of date');
+                    failed = true;
+                }
                 if (failed) {
                     console.log('Run "pnpm uisg types" to regenerate');
                     return 1;
                 }
-                console.log('seamProps.ts and componentMap.ts are up to date');
+                console.log('seamProps.ts, componentMap.ts and selectionData.ts are up to date');
                 return 0;
             }
             writeSeamProps();
             writeComponentMap();
-            console.log('Generated seamProps.ts and componentMap.ts');
+            writeSelectionData();
+            console.log('Generated seamProps.ts, componentMap.ts and selectionData.ts');
             return 0;
         }
         case 'seam-props': {

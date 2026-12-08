@@ -20,6 +20,7 @@ import { initializeStrategySystem, persistUserConfig } from './strategyResolverI
 import {
     GENERATED_SURFACE_CANDIDATES,
     isGeneratedSurfaceRequested,
+    getGeneratedComponent,
     type GeneratedSurfaceId,
 } from '../dev/generatedMatchCard';
 
@@ -79,13 +80,13 @@ export function resolveGeneratedSurface(
     surfaceId: string,
     hasHandBuiltOnlyCallbacks: boolean,
 ): GeneratedSurfaceResolution {
-    const candidate = GENERATED_SURFACE_CANDIDATES[surfaceId as GeneratedSurfaceId];
-    if (!candidate || !isGeneratedSurfaceRequested(surfaceId)) {
+    const component = getGeneratedComponent(surfaceId);
+    if (!component) {
         return generatedSurfaceResolution(surfaceId, null, 'not-requested');
     }
     return hasHandBuiltOnlyCallbacks
         ? generatedSurfaceResolution(surfaceId, null, 'hand-built-only-callbacks')
-        : generatedSurfaceResolution(surfaceId, candidate.component);
+        : generatedSurfaceResolution(surfaceId, component);
 }
 
 interface StrategyContextValue {

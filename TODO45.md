@@ -386,24 +386,22 @@ now actually compiles, see below; optimize 278 passed, core 1185 passed
 
 #### Remaining work (facilitated — exact next chunks, in dependency order)
 
-1. **P2.1 runtime resolution generalization** (existing chunk list in
-   §2.1, unchanged): emit graph selection data at build (gate freshness
-   in `check` like `types:`), generalize the generated-surface flag to
-   per-surface variant selection via the existing StrategyResolver
-   (match card first; parity test green), live context signals (P2.2),
-   `VariantMetrics.bundleKb` in `check`. Prerequisite satisfied:
-   settings-directory is a real implemented surface with a promoted
-   hand-built variant for onboarding/layout flips.
-2. **P2.4 gallery/tree unification (after P2.1, as sequenced).**
+1. **P2.1 runtime resolution — remaining cells (after selection data +
+   generalized variant selection are done).** Wire additional surfaces:
+   notes layout modes, context rail placement, onboarding path (wizard
+   vs contextual help vs playground). Expose active resolution in
+   `uisg-dev` (FlagsPanel/GraphEditor). Add `VariantMetrics.bundleKb`
+   budgets to `uisg check` (generated-vs-handbuilt parity metric).
+   P2.2 context signals → profiles (live viewport, connectivity,
+   settings) still pending.
+2. **P2.4 gallery/tree unification (after P2.1).**
    Repoint `GeneratedSurfaceGallery` and `ui/src/generated/tests/*`
    from `ui/src/generated/items/*` to the canonical
    `components/<shape>s/*` trees, delete `ui/src/generated/`, fix the
    3 graph sources still pointing there (`surface.errordisplay`,
    `surface.mobilecapture`, `surface.rejecteddisplay` — per surface:
    real component or keep generated as candidate artifact). Gate:
-   `uisg check` + gallery renders + UI tests. (Old-tree editors were
-   hand-fixed this pass to keep the UI program at zero; the deletion
-   supersedes those edits.)
+   `uisg check` + gallery renders + UI tests.
 3. **P3.2 remaining metric collectors (21 nodes now `planned`).**
    (a) Help ×7 (topic-completion, return, search-success,
    video-completion, demo-completion, contextual-relevance,
@@ -729,40 +727,18 @@ as the mechanism: the hand-built UI doesn't get replaced; it becomes the
 promoted variant set the resolver selects from.
 
 ### 2.1 Runtime resolution: `select()` inside the app
-**Status 2026-12-08: not yet generalized.** What exists today:
-single-surface generated flag (`ui/src/dev/generatedMatchCard.ts`:
-`?generated=match-card` / `VITE_UISG_GENERATED_SURFACE=1`),
-`useStrategyResolver` hook + tests, offline `pnpm uisg select` writing
-`doc/uisg/selection.json`, dev FlagsPanel/GraphEditor. Next chunk, in
-order: (1) emit selection data from the graph at build (extend
-`emitSeamProps`/`emitComponentMap`-style generator; gate its freshness
-in `uisg check` like `types:`), (2) generalize the generated-surface
-flag to per-surface variant selection read by the existing
-StrategyResolver (match card first — parity test is green), then
-notes layout/rail placement, (3) feed context profiles from live
-signals (P2.2), (4) `VariantMetrics.bundleKb` budget in `check`.
-**Problem:** `pnpm uisg select <intent> --context <profile>` computes the
-right flow/surface/variant offline; the app never calls it.
-**Action:**
-- [ ] Ship graph-derived selection data to the client (generated JSON at
-  build, like seam-props/component-map already are) and extend the
-  **existing** `StrategyResolver` + `strategyResolutionTrace` (TODO41
-  Phase 3, done) — one resolver order, no parallel resolver (§12.3): intent + active context
-  profile → surface variant + strategy overrides.
-- [ ] Wire the cells that matter first: match card (generated variant
-  already exists behind `?generated=match-card` — generalize the flag to
-  per-surface variant selection), notes layout modes, context rail
-  placement, onboarding path (wizard vs contextual help vs playground).
-- [ ] Expose the active resolution in `uisg-dev` (FlagsPanel/GraphEditor)
-  so any screen shows *why* it rendered this way and how to override.
-- [ ] Variants load lazily per surface; `VariantMetrics.bundleKb` budgets
-  enforced in `uisg check` (a variant that bloats the shell fails the gate,
-  however pretty). Generated-vs-handbuilt parity includes a step-count
-  budget — TODO40 measured 25 generated steps vs 8 hand-built; that gap is
-  a metric (`metric.load-time` family), not an anecdote.
-**Acceptance:** flipping a variant in GraphEditor (or via
-`VITE_UISG_GENERATED_SURFACE`/context profile) re-renders the real surface
-in the running app; hand-built remains default until evidence promotes.
+**Status 2026-12-08 continuation #4: ✓ selection data + generalized variant selection.** What exists today:
+- Graph-derived selection data emitted at build (`ui/src/strategies/selectionData.ts`) — contains per-surface `defaultVariant`, `generated` flag, `variants[]`, and `GENERATED_SURFACE_CANDIDATES` — gated in `uisg check` like `types:`.
+- Generalized variant selection in `generatedMatchCard.ts`: `getGeneratedComponent(surfaceId)` reads URL `?variant=`, per-surface env `VITE_UISG_VARIANT_<SURFACE>`, and graph `defaultVariant` — opt-in `?generated=match-card` replaced.
+- Existing `StrategyResolver` + `strategyResolutionTrace` extended: `resolveGeneratedSurface` now delegates to `getGeneratedComponent` (per-surface variant selection).
+- Tests updated: variant param `?variant=compact` replaces old `?generated=match-card`; default variant from graph selected when no params.
+
+**Remaining:**
+- [ ] Wire additional cells: notes layout modes, context rail placement, onboarding path.
+- [ ] Expose active resolution in `uisg-dev` (FlagsPanel/GraphEditor).
+- [ ] `VariantMetrics.bundleKb` budgets in `check` (generated-vs-handbuilt parity metric).
+- [ ] P2.2 context signals → profiles (live viewport, connectivity, settings).
+**Acceptance:** flipping a variant in GraphEditor (or via `?variant=`/context profile) re-renders the real surface in the running app; hand-built remains default until evidence promotes.
 
 ### 2.2 Contexts become first-class runtime profiles
 **Problem:** `contexts.json` profiles (novice/expert, mobile, degraded
