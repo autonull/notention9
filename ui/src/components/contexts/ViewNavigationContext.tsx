@@ -1,8 +1,11 @@
-import React, { createContext, ReactNode, useState } from 'react';
+import React, { createContext, ReactNode, useState, useEffect } from 'react';
 import { useLocalForage } from '../../hooks/useLocalForage';
 import type { NoteMode, NoteTab, NotesGroup, NotesSection, SettingsTab, SidebarViewMode, SortOrder, View } from '@notention/core';
 import { STORAGE_KEYS } from '../../config/storageKeys';
 import { getUrlRouter } from '../../utils/UrlRouter';
+import { getSelectedVariant, getDefaultVariant } from '../../dev/generatedMatchCard';
+import type { AppSettings } from '@notention/core';
+import { useSettings } from '../../hooks/useSettingsContext';
 
 export type { NoteMode, NoteTab, NotesSection, SettingsTab };
 
@@ -77,6 +80,59 @@ export function ViewNavigationProvider({ children }: { children: ReactNode }) {
     const [noteTab, setNoteTab] = useState<NoteTab>('next');
     const [settingsTab, setSettingsTab] = useState<SettingsTab>(getInitialSettingsTab);
     const [uisgMode, setUisgMode] = useState<string>('graph');
+
+    // Access settings for density
+    const { setSettings } = useSettings();
+
+    // Initialize notesMode from UISG variant resolution on first render
+    // Priority: URL/env override > stored preference > graph default
+    useEffect(() => {
+        const resolvedVariant = getSelectedVariant('surface.notesview');
+        const defaultVariant = getDefaultVariant('surface.notesview');
+        
+        if (resolvedVariant && resolvedVariant !== defaultVariant) {
+            // URL or env override - apply immediately (don't persist to localForage)
+            applyVariantToView(resolvedVariant, setNotesMode, setNotesGroup, setSidebarViewMode, setSettings);
+        } else if (defaultVariant && notesMode === 'list' && notesGroup === 'status' && sidebarViewMode === 'list') {
+            // No user preference stored yet (still at defaults), apply graph default
+            applyVariantToView(defaultVariant, setNotesMode, setNotesGroup, setSidebarViewMode, setSettings);
+        }
+        // If user has a stored preference (not at defaults), keep it - don't override
+    }, []); // Run once on mount
+
+    // Helper to map graph variant to view settings
+    function applyVariantToView(
+        variant: string,
+        setNotesMode: (mode: NoteMode) => void,
+        setNotesGroup: (group: NotesGroup) => void,
+        setSidebarViewMode: (mode: SidebarViewMode) => void,
+        setSettings: (settings: AppSettings | ((prev: AppSettings) => AppSettings)) => void
+    ) {
+        const layoutMap: Record<string, { mode?: NoteMode; group?: NotesGroup; sidebar?: SidebarViewMode }> = {
+            'sidebar-docked': { mode: 'list', group: 'status', sidebar: 'list' },
+            'sidebar-collapsed': { mode: 'list', group: 'status', sidebar: 'list' }, // collapsed is UI state, not persisted
+            'sidebar-tabs': { mode: 'list', group: 'status', sidebar: 'list' },
+            'board-scroll': { mode: 'board', group: 'status', sidebar: 'list' },
+            'board-fit-columns': { mode: 'board', group: 'status', sidebar: 'list' },
+        };
+        const densityMap: Record<string, AppSettings['density']> = {
+            'compact': 'compact',
+            'dense': 'compact',
+            'dense-ai': 'compact',
+            'ai-dense-v2': 'compact',
+        };
+
+        const layout = layoutMap[variant];
+        if (layout) {
+            if (layout.mode) setNotesMode(layout.mode);
+            if (layout.group) setNotesGroup(layout.group);
+            if (layout.sidebar) setSidebarViewMode(layout.sidebar);
+        }
+        const density = densityMap[variant];
+        if (density) {
+            setSettings(prev => ({ ...prev, density }));
+        }
+    }
 
     return (
         <ViewNavigationContext.Provider

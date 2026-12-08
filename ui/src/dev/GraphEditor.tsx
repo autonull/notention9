@@ -1,7 +1,17 @@
 // ui/src/dev/GraphEditor.tsx - Visual UISG Graph Editor (lazy-loaded)
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useMemo } from 'react';
 import type { JSX } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import {
+    getSelectedVariant,
+    getDefaultVariant,
+    getSurfaceVariants,
+} from '../dev/generatedMatchCard';
+
+interface SurfaceVariant {
+    id: string;
+    status: string;
+}
 
 interface GraphNode {
     id: string;
@@ -365,18 +375,71 @@ function CytoscapeGraph({
 }
 
 function SurfacePreview({ surfaceId }: { surfaceId: string }) {
-    // In a real implementation, this would render the actual surface component
-    // For now, show a placeholder with surface info
+    const currentVariant = useMemo(() => getSelectedVariant(surfaceId), [surfaceId]);
+    const defaultVariant = useMemo(() => getDefaultVariant(surfaceId), [surfaceId]);
+    const variants = useMemo(() => getSurfaceVariants(surfaceId) as SurfaceVariant[], [surfaceId]);
+    const isOverridden = currentVariant !== null && currentVariant !== defaultVariant;
+
     return (
         <div style={styles.preview}>
             <div style={styles.previewHeader}>
                 <strong>Surface:</strong> {surfaceId}
+                {currentVariant && (
+                    <span style={styles.variantBadge}>
+                        {currentVariant} {isOverridden ? '(override)' : '(default)'}
+                    </span>
+                )}
             </div>
             <div style={styles.previewContent}>
                 <p>Live preview would render the surface component here.</p>
-                <p>Context: <select style={styles.select}><option>desktop</option><option>mobile</option></select></p>
-                <p>Theme: <select style={styles.select}><option>default</option><option>dark</option><option>light</option></select></p>
-                <p>Viewport: <select style={styles.select}><option>desktop-1440</option><option>mobile-390</option></select></p>
+                <div style={styles.resolutionInfo}>
+                    <div style={styles.resolutionField}>
+                        <strong>Resolved Variant:</strong> {currentVariant || '—'}
+                    </div>
+                    <div style={styles.resolutionField}>
+                        <strong>Graph Default:</strong> {defaultVariant || '—'}
+                    </div>
+                    <div style={styles.resolutionField}>
+                        <strong>Source:</strong> {isOverridden ? 'URL / env override' : 'graph default'}
+                    </div>
+                    <div style={styles.resolutionField}>
+                        <strong>Available Variants:</strong>
+                        {variants.length > 0 ? (
+                            <ul style={styles.variantList}>
+                                {variants.map(v => (
+                                    <li key={v.id} style={v.id === currentVariant ? styles.activeVariant : {}}>
+                                        {v.id} ({v.status})
+                                    </li>
+                                ))}
+                            </ul>
+                        ) : (
+                            '—'
+                        )}
+                    </div>
+                </div>
+                <div style={styles.testControls}>
+                    <strong>Test Override:</strong>
+                    <select
+                        value={currentVariant || ''}
+                        onChange={e => {
+                            const url = new URL(window.location.href);
+                            const paramKey = `variant.${surfaceId}`;
+                            if (e.target.value) {
+                                url.searchParams.set(paramKey, e.target.value);
+                            } else {
+                                url.searchParams.delete(paramKey);
+                            }
+                            window.history.replaceState({}, '', url.toString());
+                            window.location.reload();
+                        }}
+                        style={styles.select}
+                    >
+                        <option value="">(use default)</option>
+                        {variants.map(v => (
+                            <option key={v.id} value={v.id}>{v.id} ({v.status})</option>
+                        ))}
+                    </select>
+                </div>
             </div>
         </div>
     );
@@ -447,8 +510,14 @@ const styles: Record<string, React.CSSProperties> = {
     select: { marginLeft: '0.5rem', padding: '0.25rem 0.5rem', border: '1px solid #d1d5db', borderRadius: '4px', fontSize: '0.875rem' },
     promoteBtn: { marginLeft: '0.5rem', padding: '0.25rem 0.5rem', background: '#6366f1', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer', fontSize: '0.875rem' },
     preview: { padding: '1rem', background: '#f9fafb', borderRadius: '8px' },
-    previewHeader: { marginBottom: '1rem', paddingBottom: '0.5rem', borderBottom: '1px solid #e5e5e5', fontSize: '0.875rem' },
+    previewHeader: { marginBottom: '1rem', paddingBottom: '0.5rem', borderBottom: '1px solid #e5e5e5', fontSize: '0.875rem', display: 'flex', alignItems: 'center', gap: '0.5rem' },
     previewContent: { fontSize: '0.875rem', color: '#6b7280' },
+    variantBadge: { padding: '0.125rem 0.375rem', fontSize: '0.7rem', fontWeight: 600, borderRadius: '9999px', background: '#e0e7ff', color: '#3730a3' },
+    resolutionInfo: { marginTop: '0.75rem', padding: '0.75rem', background: '#fff', borderRadius: '6px', border: '1px solid #e5e5e5' },
+    resolutionField: { marginBottom: '0.5rem', fontSize: '0.8rem' },
+    variantList: { margin: '0.25rem 0 0 1rem', padding: 0, fontSize: '0.75rem', color: '#6b7280' },
+    activeVariant: { fontWeight: 600, color: '#1b1d21' },
+    testControls: { marginTop: '1rem', paddingTop: '0.75rem', borderTop: '1px solid #e5e5e5' },
 };
 
 export default GraphEditor;

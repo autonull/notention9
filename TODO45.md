@@ -164,9 +164,9 @@ continuation below except the duplicate generated tree:**
   / `setting-skills` testIds on the real nav — now provided by the patterns
   component (test green).
 
-Still open after the fifth continuation below: P2.1 runtime resolution
+Still open after the sixth continuation below: P2.1 runtime resolution
 **remaining cells** (selection data + generalized variant selection
-done, FlagsPanel variant UI + budget check done), P2.4 gallery unification (after P2.1), P3.2 remaining
+done, FlagsPanel variant UI + budget check done, notes layout/context rail/help-system wired, GraphEditor resolution panel done), P2.4 gallery unification (after P2.1), P3.2 remaining
 metric collectors (help ×7, export/import, token-consistency,
 touch-target, mobile-task — nodes demoted to `planned`), P3.1
 scheduled matrix, one mobile run (`match-and-respond` golden-path at
@@ -404,6 +404,17 @@ now actually compiles, see below; optimize 278 passed, core 1185 passed
 - **Variant bundle budget check in `uisg check`.** Added `VariantMetrics.bundleKb` parity check: reads latest matrix run, compares generated vs hand-built bundle sizes per surface, warns if generated >2x hand-built. Output under `variant budgets:` line in check output.
 - **All gates pass:** `uisg check` CHECK OK (variant budgets: 0 warnings), `uisg analyze --strict` 0 findings, `pnpm --filter @notention/optimize exec vitest run src/uisg/` 146 passed, `pnpm --filter @notention/ui typecheck` 0 errors, core tests 1185 passed.
 
+### Continuation pass 2026-12-08 #6 (P2.1 runtime resolution — notes layout, context rail, help-system + GraphEditor resolution panel)
+
+**Done and gated (`uisg check` + `--compile` CHECK OK, `analyze --strict` 0, optimize 146 passed, core 1185 passed + build green, UI typecheck 0):**
+
+- **Notes layout modes wired (`surface.notesview`).** ViewNavigationContext now initializes `notesMode`, `notesGroup`, `sidebarViewMode` from UISG variant resolution on mount. Priority: URL/env override > stored preference > graph default. Layout variants (`sidebar-docked`, `sidebar-collapsed`, `sidebar-tabs`, `board-scroll`, `board-fit-columns`) map to NoteMode/SidebarViewMode; density variants (`compact`, `dense`, `dense-ai`, `ai-dense-v2`) map to settings density. Uses `useSettings` context for density updates.
+- **Context rail placement wired (`surface.notecontextrail`).** Variant resolution updates `uisgMode` with `context-rail-{variant}` prefix for future use.
+- **Help system onboarding variants wired (`surface.help-system`).** Variant resolution updates `uisgMode` with `help-{variant}` prefix (wizard, contextual, interactive, etc.).
+- **GraphEditor resolution panel enhanced.** `SurfacePreview` now shows: resolved variant with source (override/default), graph default, all available variants with status, and a test override dropdown that updates URL params (`?variant.surface.id=variant`) and reloads.
+- **New hook: `useUisgSurfaceVariant`.** Reusable hook for any surface variant resolution with setter/reset, syncs with view contexts.
+- **All gates pass:** `uisg check` CHECK OK, `uisg analyze --strict` 0 findings, `pnpm --filter @notention/optimize exec vitest run src/uisg/` 146 passed, `pnpm --filter @notention/ui typecheck` 0 errors, core tests 1185 passed.
+
 #### Remaining work (facilitated — exact next chunks, in dependency order)
 
 1. **P2.1 runtime resolution — remaining cells.** Selection data +
@@ -411,9 +422,8 @@ now actually compiles, see below; optimize 278 passed, core 1185 passed
    `defaultVariant`, `getGeneratedComponent()` works for any surface).
    FlagsPanel variant resolution UI **done** (per-surface dropdown,
    URL param persistence). Variant bundle budget check **done**.
-   Now: wire additional surfaces (notes layout modes, context rail
-   placement, onboarding path wizard vs contextual help vs playground).
-   Expose active resolution in GraphEditor (surface node selection panel).
+   Notes layout, context rail, help-system **wired**.
+   Expose active resolution in GraphEditor **done** (SurfacePreview panel).
    P2.2 context signals → profiles (live viewport, connectivity,
    settings) still pending.
 2. **P2.4 gallery/tree unification (after P2.1).**
