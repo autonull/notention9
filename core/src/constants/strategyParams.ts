@@ -39,6 +39,7 @@ const captureSpec = BUILTIN_SEAM_SPECS['capture-0']!;
 const elicitSpec = BUILTIN_SEAM_SPECS['elicit-0']!;
 const matchSpec = BUILTIN_SEAM_SPECS['match-0']!;
 const layoutSpec = BUILTIN_SEAM_SPECS['layout-0']!;
+const intentSpec = BUILTIN_SEAM_SPECS['intent-0']!;
 
 // --- ParamSpecs ---
 
@@ -137,6 +138,76 @@ export const localMatchesPanelParamSpec: ParamSpec = {
     },
 };
 
+/** MatchCard - match display interface */
+export const matchCardParamSpec: ParamSpec = {
+    variant: { 
+        type: 'enum', 
+        description: 'Match card variant', 
+        default: 'compact', 
+        options: ['compact', 'expanded-reason', 'popover-reason'],
+        mechanism: 'MatchCard.tsx reads this prop to determine layout variant. Affects: information density, explanation visibility, user decision speed.'
+    },
+    showScore: { 
+        type: 'boolean', 
+        description: 'Show match score', 
+        default: true,
+        mechanism: 'MatchCard.tsx conditionally renders score badge. Affects: transparency of match quality, user trust.'
+    },
+    showExplanation: { 
+        type: 'boolean', 
+        description: 'Show match explanation by default', 
+        default: false,
+        mechanism: 'MatchCard.tsx uses this to control initial explanation visibility. Affects: cognitive load, time-to-understand.'
+    },
+};
+
+/** NotesView - notes layout interface */
+export const notesViewParamSpec: ParamSpec = {
+    variant: { 
+        type: 'enum', 
+        description: 'Notes view variant', 
+        default: 'sidebar-docked', 
+        options: ['sidebar-docked', 'sidebar-collapsed', 'sidebar-tabs', 'board-scroll', 'board-fit-columns', 'dense', 'compact', 'dense-ai', 'ai-dense-v2'],
+        mechanism: 'NotesView.tsx reads this prop to determine layout variant. Affects: information density, navigation pattern, screen real estate usage.'
+    },
+    defaultMode: { 
+        type: 'enum', 
+        description: 'Default browse mode', 
+        default: 'list', 
+        options: ['list', 'grid', 'board', 'timeline', 'map'],
+        mechanism: 'NotesView.tsx uses this for initial mode state. Affects: first impression, workflow alignment.'
+    },
+    showSidebar: { 
+        type: 'boolean', 
+        description: 'Show sidebar by default', 
+        default: true,
+        mechanism: 'NotesView.tsx controls sidebar visibility. Affects: navigation access, focus vs context tradeoff.'
+    },
+};
+
+/** NextStepCard - intent/onboarding interface */
+export const nextStepCardParamSpec: ParamSpec = {
+    variant: { 
+        type: 'enum', 
+        description: 'Next step card variant', 
+        default: 'default', 
+        options: ['default', 'compact', 'detailed'],
+        mechanism: 'NextStepCard.tsx reads this prop for layout variant. Affects: prominence, information density, user action speed.'
+    },
+    showReason: { 
+        type: 'boolean', 
+        description: 'Show reason for suggestion', 
+        default: true,
+        mechanism: 'NextStepCard.tsx conditionally renders reason text. Affects: transparency, trust, dismissal rate.'
+    },
+    showConfidence: { 
+        type: 'boolean', 
+        description: 'Show confidence score', 
+        default: false,
+        mechanism: 'NextStepCard.tsx conditionally renders confidence indicator. Affects: user calibration, over/under-reliance.'
+    },
+};
+
 // --- Strategy Configs ---
 
 export const STRATEGY_PARAM_CONFIGS: StrategyParamConfig[] = [
@@ -186,7 +257,14 @@ export const STRATEGY_PARAM_CONFIGS: StrategyParamConfig[] = [
         inlineDetailParamSpec
     ),
 
-    // Match strategies (consolidated into MatchItem)
+    // Match strategies
+    createStrategyParamConfig(
+        'match-card',
+        matchSpec,
+        '1.0.0',
+        { variant: 'compact', showScore: true, showExplanation: false },
+        matchCardParamSpec
+    ),
 
     // Layout strategies
     createStrategyParamConfig(
@@ -195,6 +273,22 @@ export const STRATEGY_PARAM_CONFIGS: StrategyParamConfig[] = [
         '1.0.0',
         {},
         localMatchesPanelParamSpec
+    ),
+    createStrategyParamConfig(
+        'notes-view',
+        layoutSpec,
+        '1.0.0',
+        { variant: 'sidebar-docked', defaultMode: 'list', showSidebar: true },
+        notesViewParamSpec
+    ),
+
+    // Intent strategies
+    createStrategyParamConfig(
+        'next-step-card',
+        intentSpec,
+        '1.0.0',
+        { variant: 'default', showReason: true, showConfidence: false },
+        nextStepCardParamSpec
     ),
 ];
 

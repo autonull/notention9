@@ -90,6 +90,9 @@ export interface ExplainSeamProps {
 }
 
 export const intentSeamPropsSchema = z.object({
+    variant: z.enum(["default", "compact", "detailed"]),
+    showReason: z.boolean().default(true),
+    showConfidence: z.boolean().default(false),
     step: z.string(),
     onApply: z.function().args(z.unknown()).returns(z.unknown()),
     onDismiss: z.function().args(z.unknown()).returns(z.unknown()),
@@ -97,6 +100,9 @@ export const intentSeamPropsSchema = z.object({
 });
 
 export interface IntentSeamProps {
+  variant?: "default" | "compact" | "detailed";
+  showReason?: boolean;
+  showConfidence?: boolean;
   step?: NextStep;
   onApply?: (stepId: string) => void;
   onDismiss?: (stepId: string) => void;
@@ -106,6 +112,9 @@ export interface IntentSeamProps {
 export const layoutSeamPropsSchema = z.object({
     groupBySeam: z.boolean().default(true).optional(),
     showScores: z.boolean().default(true).optional(),
+    variant: z.enum(["sidebar-docked", "sidebar-collapsed", "sidebar-tabs", "board-scroll", "board-fit-columns", "dense", "compact", "dense-ai", "ai-dense-v2"]),
+    defaultMode: z.enum(["list", "grid", "board", "timeline", "map"]),
+    showSidebar: z.boolean().default(true),
     properties: z.array(z.unknown()),
     isAddingProperty: z.string(),
     setIsAddingProperty: z.function().args(z.unknown()).returns(z.unknown()),
@@ -129,6 +138,9 @@ export const layoutSeamPropsSchema = z.object({
 export interface LayoutSeamProps {
   groupBySeam?: boolean;
   showScores?: boolean;
+  variant?: "sidebar-docked" | "sidebar-collapsed" | "sidebar-tabs" | "board-scroll" | "board-fit-columns" | "dense" | "compact" | "dense-ai" | "ai-dense-v2";
+  defaultMode?: "list" | "grid" | "board" | "timeline" | "map";
+  showSidebar?: boolean;
   properties?: any[];
   isAddingProperty?: boolean;
   setIsAddingProperty?: (adding: boolean) => void;
@@ -150,6 +162,9 @@ export interface LayoutSeamProps {
 }
 
 export const matchSeamPropsSchema = z.object({
+    variant: z.enum(["compact", "expanded-reason", "popover-reason"]),
+    showScore: z.boolean().default(true),
+    showExplanation: z.boolean().default(false),
     match: z.unknown(),
     onSelectNote: z.function().args(z.unknown()).returns(z.unknown()),
     onRejectMatch: z.function().args(z.unknown()).returns(z.unknown()),
@@ -158,6 +173,9 @@ export const matchSeamPropsSchema = z.object({
 });
 
 export interface MatchSeamProps {
+  variant?: "compact" | "expanded-reason" | "popover-reason";
+  showScore?: boolean;
+  showExplanation?: boolean;
   match?: any;
   onSelectNote?: (noteId: string) => void;
   onRejectMatch?: (matchId: string) => void;

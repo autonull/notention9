@@ -72,8 +72,8 @@ export const SEAM_DEFINITIONS: SeamDefinition[] = [
             "observed"
         ],
         "version": "1.0.0",
-        "createdAt": "2026-12-08T10:22:19.773Z",
-        "updatedAt": "2026-12-08T10:22:19.773Z"
+        "createdAt": "2026-12-08T18:50:03.571Z",
+        "updatedAt": "2026-12-08T18:50:03.571Z"
     },
     {
         "id": "extraction-0",
@@ -118,8 +118,8 @@ export const SEAM_DEFINITIONS: SeamDefinition[] = [
             "observed"
         ],
         "version": "1.0.0",
-        "createdAt": "2026-12-08T10:22:19.773Z",
-        "updatedAt": "2026-12-08T10:22:19.773Z"
+        "createdAt": "2026-12-08T18:50:03.571Z",
+        "updatedAt": "2026-12-08T18:50:03.571Z"
     },
     {
         "id": "template-0",
@@ -153,8 +153,8 @@ export const SEAM_DEFINITIONS: SeamDefinition[] = [
             "observed"
         ],
         "version": "1.0.0",
-        "createdAt": "2026-12-08T10:22:19.773Z",
-        "updatedAt": "2026-12-08T10:22:19.773Z"
+        "createdAt": "2026-12-08T18:50:03.571Z",
+        "updatedAt": "2026-12-08T18:50:03.571Z"
     },
     {
         "id": "elicit-0",
@@ -205,8 +205,70 @@ export const SEAM_DEFINITIONS: SeamDefinition[] = [
             "observed"
         ],
         "version": "1.0.0",
-        "createdAt": "2026-12-08T10:22:19.773Z",
-        "updatedAt": "2026-12-08T10:22:19.773Z"
+        "createdAt": "2026-12-08T18:50:03.571Z",
+        "updatedAt": "2026-12-08T18:50:03.571Z"
+    },
+    {
+        "id": "match-0",
+        "name": "Match Display",
+        "description": "Match explanation and selection interface",
+        "role": "match",
+        "propsShape": {
+            "match": "any",
+            "onSelectNote": "(noteId: string) => void",
+            "onRejectMatch": "(matchId: string) => void",
+            "onReviseRequest": "() => void",
+            "notes": "any[]"
+        },
+        "components": [
+            "MatchCard"
+        ],
+        "paramSpec": {
+            "variant": {
+                "type": "enum",
+                "description": "Match card variant",
+                "default": "compact",
+                "options": [
+                    "compact",
+                    "expanded-reason",
+                    "popover-reason"
+                ]
+            },
+            "showScore": {
+                "type": "boolean",
+                "description": "Show match score",
+                "default": true
+            },
+            "showExplanation": {
+                "type": "boolean",
+                "description": "Show match explanation by default",
+                "default": false
+            }
+        },
+        "evaluator": {
+            "type": "match",
+            "qualityFamily": "match",
+            "metrics": [
+                "recall",
+                "precision",
+                "f1"
+            ],
+            "primaryMetric": "f1",
+            "mde": {
+                "f1": 0.05
+            },
+            "floors": {
+                "f1": 0.6
+            }
+        },
+        "governanceLevel": "config",
+        "evidenceClasses": [
+            "measured",
+            "observed"
+        ],
+        "version": "1.0.0",
+        "createdAt": "2026-12-08T18:50:03.571Z",
+        "updatedAt": "2026-12-08T18:50:03.571Z"
     },
     {
         "id": "matches-panel-0",
@@ -240,50 +302,8 @@ export const SEAM_DEFINITIONS: SeamDefinition[] = [
             "observed"
         ],
         "version": "1.0.0",
-        "createdAt": "2026-12-08T10:22:19.773Z",
-        "updatedAt": "2026-12-08T10:22:19.773Z"
-    },
-    {
-        "id": "match-0",
-        "name": "Match Display",
-        "description": "Match explanation and selection interface",
-        "role": "match",
-        "propsShape": {
-            "match": "any",
-            "onSelectNote": "(noteId: string) => void",
-            "onRejectMatch": "(matchId: string) => void",
-            "onReviseRequest": "() => void",
-            "notes": "any[]"
-        },
-        "components": [
-            "LocalMatchPreview",
-            "DashboardLocalMatch"
-        ],
-        "paramSpec": {},
-        "evaluator": {
-            "type": "match",
-            "qualityFamily": "match",
-            "metrics": [
-                "recall",
-                "precision",
-                "f1"
-            ],
-            "primaryMetric": "f1",
-            "mde": {
-                "f1": 0.05
-            },
-            "floors": {
-                "f1": 0.6
-            }
-        },
-        "governanceLevel": "config",
-        "evidenceClasses": [
-            "measured",
-            "observed"
-        ],
-        "version": "1.0.0",
-        "createdAt": "2026-12-08T10:22:19.773Z",
-        "updatedAt": "2026-12-08T10:22:19.773Z"
+        "createdAt": "2026-12-08T18:50:03.571Z",
+        "updatedAt": "2026-12-08T18:50:03.571Z"
     },
     {
         "id": "layout-0",
@@ -311,9 +331,43 @@ export const SEAM_DEFINITIONS: SeamDefinition[] = [
             "onSelect": "(match: any) => void"
         },
         "components": [
-            "LocalMatchesPanel"
+            "NotesView"
         ],
-        "paramSpec": {},
+        "paramSpec": {
+            "variant": {
+                "type": "enum",
+                "description": "Notes view variant",
+                "default": "sidebar-docked",
+                "options": [
+                    "sidebar-docked",
+                    "sidebar-collapsed",
+                    "sidebar-tabs",
+                    "board-scroll",
+                    "board-fit-columns",
+                    "dense",
+                    "compact",
+                    "dense-ai",
+                    "ai-dense-v2"
+                ]
+            },
+            "defaultMode": {
+                "type": "enum",
+                "description": "Default browse mode",
+                "default": "list",
+                "options": [
+                    "list",
+                    "grid",
+                    "board",
+                    "timeline",
+                    "map"
+                ]
+            },
+            "showSidebar": {
+                "type": "boolean",
+                "description": "Show sidebar by default",
+                "default": true
+            }
+        },
         "evaluator": {
             "type": "custom",
             "metrics": [],
@@ -325,8 +379,58 @@ export const SEAM_DEFINITIONS: SeamDefinition[] = [
             "observed"
         ],
         "version": "1.0.0",
-        "createdAt": "2026-12-08T10:22:19.773Z",
-        "updatedAt": "2026-12-08T10:22:19.773Z"
+        "createdAt": "2026-12-08T18:50:03.571Z",
+        "updatedAt": "2026-12-08T18:50:03.571Z"
+    },
+    {
+        "id": "intent-0",
+        "name": "Intent",
+        "description": "Inferred next-step intent interface: suggested action, why, apply/dismiss/undo",
+        "role": "intent",
+        "propsShape": {
+            "step": "NextStep",
+            "onApply": "(stepId: string) => void",
+            "onDismiss": "(stepId: string) => void",
+            "onUndo": "(stepId: string) => void"
+        },
+        "components": [
+            "NextStepCard"
+        ],
+        "paramSpec": {
+            "variant": {
+                "type": "enum",
+                "description": "Next step card variant",
+                "default": "default",
+                "options": [
+                    "default",
+                    "compact",
+                    "detailed"
+                ]
+            },
+            "showReason": {
+                "type": "boolean",
+                "description": "Show reason for suggestion",
+                "default": true
+            },
+            "showConfidence": {
+                "type": "boolean",
+                "description": "Show confidence score",
+                "default": false
+            }
+        },
+        "evaluator": {
+            "type": "custom",
+            "metrics": [],
+            "primaryMetric": ""
+        },
+        "governanceLevel": "config",
+        "evidenceClasses": [
+            "measured",
+            "observed"
+        ],
+        "version": "1.0.0",
+        "createdAt": "2026-12-08T18:50:03.571Z",
+        "updatedAt": "2026-12-08T18:50:03.571Z"
     },
     {
         "id": "display-0",
@@ -357,8 +461,8 @@ export const SEAM_DEFINITIONS: SeamDefinition[] = [
             "observed"
         ],
         "version": "1.0.0",
-        "createdAt": "2026-12-08T10:22:19.773Z",
-        "updatedAt": "2026-12-08T10:22:19.773Z"
+        "createdAt": "2026-12-08T18:50:03.571Z",
+        "updatedAt": "2026-12-08T18:50:03.571Z"
     },
     {
         "id": "explain-0",
@@ -387,8 +491,8 @@ export const SEAM_DEFINITIONS: SeamDefinition[] = [
             "observed"
         ],
         "version": "1.0.0",
-        "createdAt": "2026-12-08T10:22:19.773Z",
-        "updatedAt": "2026-12-08T10:22:19.773Z"
+        "createdAt": "2026-12-08T18:50:03.571Z",
+        "updatedAt": "2026-12-08T18:50:03.571Z"
     },
     {
         "id": "ontology-0",
@@ -413,37 +517,8 @@ export const SEAM_DEFINITIONS: SeamDefinition[] = [
             "observed"
         ],
         "version": "1.0.0",
-        "createdAt": "2026-12-08T10:22:19.773Z",
-        "updatedAt": "2026-12-08T10:22:19.773Z"
-    },
-    {
-        "id": "intent-0",
-        "name": "Intent",
-        "description": "Inferred next-step intent interface: suggested action, why, apply/dismiss/undo",
-        "role": "intent",
-        "propsShape": {
-            "step": "NextStep",
-            "onApply": "(stepId: string) => void",
-            "onDismiss": "(stepId: string) => void",
-            "onUndo": "(stepId: string) => void"
-        },
-        "components": [
-            "NextStepCard"
-        ],
-        "paramSpec": {},
-        "evaluator": {
-            "type": "custom",
-            "metrics": [],
-            "primaryMetric": ""
-        },
-        "governanceLevel": "config",
-        "evidenceClasses": [
-            "measured",
-            "observed"
-        ],
-        "version": "1.0.0",
-        "createdAt": "2026-12-08T10:22:19.773Z",
-        "updatedAt": "2026-12-08T10:22:19.773Z"
+        "createdAt": "2026-12-08T18:50:03.571Z",
+        "updatedAt": "2026-12-08T18:50:03.571Z"
     },
     {
         "id": "render-0",
@@ -469,8 +544,8 @@ export const SEAM_DEFINITIONS: SeamDefinition[] = [
             "observed"
         ],
         "version": "1.0.0",
-        "createdAt": "2026-12-08T10:22:19.773Z",
-        "updatedAt": "2026-12-08T10:22:19.773Z"
+        "createdAt": "2026-12-08T18:50:03.571Z",
+        "updatedAt": "2026-12-08T18:50:03.571Z"
     }
 ];
 
@@ -622,6 +697,42 @@ export const STRATEGY_CONFIGS = [
         }
     },
     {
+        "id": "match-card",
+        "seamId": "match-0",
+        "seamName": "Match Display",
+        "seamRole": "match",
+        "version": "1.0.0",
+        "componentPath": "ui/src/components/items/MatchCard",
+        "componentName": "MatchCard",
+        "paramSpec": {
+            "variant": {
+                "type": "enum",
+                "description": "Match card variant",
+                "default": "compact",
+                "options": [
+                    "compact",
+                    "expanded-reason",
+                    "popover-reason"
+                ]
+            },
+            "showScore": {
+                "type": "boolean",
+                "description": "Show match score",
+                "default": true
+            },
+            "showExplanation": {
+                "type": "boolean",
+                "description": "Show match explanation by default",
+                "default": false
+            }
+        },
+        "defaultProps": {
+            "variant": "compact",
+            "showScore": true,
+            "showExplanation": false
+        }
+    },
+    {
         "id": "local-matches-panel",
         "seamId": "matches-panel-0",
         "seamName": "matches-panel",
@@ -642,5 +753,90 @@ export const STRATEGY_CONFIGS = [
             }
         },
         "defaultProps": {}
+    },
+    {
+        "id": "notes-view",
+        "seamId": "layout-0",
+        "seamName": "Layout",
+        "seamRole": "layout",
+        "version": "1.0.0",
+        "componentPath": "ui/src/components/views/NotesView",
+        "componentName": "NotesView",
+        "paramSpec": {
+            "variant": {
+                "type": "enum",
+                "description": "Notes view variant",
+                "default": "sidebar-docked",
+                "options": [
+                    "sidebar-docked",
+                    "sidebar-collapsed",
+                    "sidebar-tabs",
+                    "board-scroll",
+                    "board-fit-columns",
+                    "dense",
+                    "compact",
+                    "dense-ai",
+                    "ai-dense-v2"
+                ]
+            },
+            "defaultMode": {
+                "type": "enum",
+                "description": "Default browse mode",
+                "default": "list",
+                "options": [
+                    "list",
+                    "grid",
+                    "board",
+                    "timeline",
+                    "map"
+                ]
+            },
+            "showSidebar": {
+                "type": "boolean",
+                "description": "Show sidebar by default",
+                "default": true
+            }
+        },
+        "defaultProps": {
+            "variant": "sidebar-docked",
+            "defaultMode": "list",
+            "showSidebar": true
+        }
+    },
+    {
+        "id": "next-step-card",
+        "seamId": "intent-0",
+        "seamName": "Intent",
+        "seamRole": "intent",
+        "version": "1.0.0",
+        "componentPath": "ui/src/components/next-steps/NextStepCard",
+        "componentName": "NextStepCard",
+        "paramSpec": {
+            "variant": {
+                "type": "enum",
+                "description": "Next step card variant",
+                "default": "default",
+                "options": [
+                    "default",
+                    "compact",
+                    "detailed"
+                ]
+            },
+            "showReason": {
+                "type": "boolean",
+                "description": "Show reason for suggestion",
+                "default": true
+            },
+            "showConfidence": {
+                "type": "boolean",
+                "description": "Show confidence score",
+                "default": false
+            }
+        },
+        "defaultProps": {
+            "variant": "default",
+            "showReason": true,
+            "showConfidence": false
+        }
     }
 ];

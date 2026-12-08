@@ -116,6 +116,9 @@ function scanStrategies(): ScannedStrategy[] {
         resolve(ROOT, 'ui/src/components/editor'),
         resolve(ROOT, 'ui/src/components/dashboard'),
         resolve(ROOT, 'ui/src/components/assistant'),
+        resolve(ROOT, 'ui/src/components/items'),
+        resolve(ROOT, 'ui/src/components/views'),
+        resolve(ROOT, 'ui/src/components/next-steps'),
     ];
 
     let cacheValid = _cachedScannedStrategies.length > 0;
@@ -139,7 +142,8 @@ function scanStrategies(): ScannedStrategy[] {
     const strategies: ScannedStrategy[] = [];
     const knownStrategyNames = new Set([
         'QuickCapture', 'PropertyForm', 'DescribeItComposer', 'TemplateSelector',
-        'TagInput', 'InlineDetailStrategy', 'LocalMatchesPanel'
+        'TagInput', 'InlineDetailStrategy', 'LocalMatchesPanel',
+        'MatchCard', 'NotesView', 'NextStepCard'
     ]);
 
     for (const dir of strategyDirs) {

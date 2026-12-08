@@ -19,6 +19,9 @@ import { DescribeItComposer } from '../components/editor/DescribeItComposer';
 import { TemplateSelector } from '../components/editor/TemplateSelector';
 import { TagInput } from '../components/editor/TagInput';
 import { LocalMatchesPanel } from '../components/assistant/LocalMatchesPanel';
+import { MatchCard } from '../components/items/MatchCard';
+import { NotesView } from '../components/views/NotesView';
+import { NextStepCard } from '../components/next-steps/NextStepCard';
 
 // Use STRATEGY_CONFIGS_UI directly (synchronous, no async loading)
 const getAllStrategyConfigs = (): typeof STRATEGY_CONFIGS_UI => STRATEGY_CONFIGS_UI;
@@ -51,6 +54,36 @@ type LocalMatchesPanelComponent = React.ComponentType<{
     localMatches: any[];
     contacts: any[];
     onSelect: (match: any) => void;
+}>;
+
+type MatchCardComponent = React.ComponentType<{
+    match: {
+        note: { id: string; title?: string; content?: string; author?: string };
+        result: {
+            score: number;
+            matches: any[];
+            conflicts?: any[] | undefined;
+            missing?: any[] | undefined;
+        };
+        direction?: string | undefined;
+    };
+    isLocal: boolean;
+    isContact?: boolean | undefined;
+    onClick?: () => void | undefined;
+    onConnect?: () => void | undefined;
+    onChat?: () => void | undefined;
+    onRespond?: () => void | undefined;
+    onView?: () => void | undefined;
+    onExplanation?: (action: 'explained' | 'dismissed') => void | undefined;
+}>;
+
+type NotesViewComponent = React.ComponentType<{}>;
+
+type NextStepCardComponent = React.ComponentType<{
+    step: any;
+    onApply: (stepId: string) => void;
+    onDismiss: (stepId: string) => void;
+    onUndo: (stepId: string) => void;
 }>;
 
 // Strategy component factories for re-registration with revised params
@@ -101,6 +134,9 @@ export async function registerUIStrategies(): Promise<void> {
         'quick-capture': QuickCapture,
         'inline-detail': () => null, // placeholder - component registered via InlineDetailStrategy
         'local-matches-panel': LocalMatchesPanel,
+        'match-card': MatchCard,
+        'notes-view': NotesView,
+        'next-step-card': NextStepCard,
     };
 
     // Register all strategies from generated configs

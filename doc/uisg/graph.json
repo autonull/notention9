@@ -3219,6 +3219,54 @@
         }
       },
       "defaultVariant": "default"
+    },
+    {
+      "id": "capability.strategy.match-card",
+      "name": "Strategy match-card",
+      "status": "implemented",
+      "type": "capability",
+      "seam": "match",
+      "strategy": "match-card"
+    },
+    {
+      "id": "capability.seam.match",
+      "name": "Seam match",
+      "status": "implemented",
+      "type": "capability",
+      "seam": "match"
+    },
+    {
+      "id": "capability.strategy.notes-view",
+      "name": "Strategy notes-view",
+      "status": "implemented",
+      "type": "capability",
+      "seam": "layout",
+      "strategy": "notes-view"
+    },
+    {
+      "id": "capability.strategy.next-step-card",
+      "name": "Strategy next-step-card",
+      "status": "implemented",
+      "type": "capability",
+      "seam": "intent",
+      "strategy": "next-step-card"
+    },
+    {
+      "id": "capability.seam.intent",
+      "name": "Seam intent",
+      "status": "implemented",
+      "type": "capability",
+      "seam": "intent"
+    },
+    {
+      "id": "surface.nextstepcard",
+      "name": "NextStepCard",
+      "status": "implemented",
+      "source": [
+        "ui/src/components/next-steps/NextStepCard.tsx"
+      ],
+      "type": "surface",
+      "component": "NextStepCard"
     }
   ],
   "edges": [
@@ -4600,6 +4648,21 @@
       "from": "step.skill-approval.execute",
       "type": "effects",
       "to": "effect.execute-skill"
+    },
+    {
+      "from": "capability.seam.match",
+      "type": "provides",
+      "to": "capability.strategy.match-card"
+    },
+    {
+      "from": "capability.seam.layout",
+      "type": "provides",
+      "to": "capability.strategy.notes-view"
+    },
+    {
+      "from": "capability.seam.intent",
+      "type": "provides",
+      "to": "capability.strategy.next-step-card"
     }
   ],
   "hyperedges": [

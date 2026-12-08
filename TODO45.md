@@ -62,10 +62,12 @@ without an enumerated alternative and a promotion path.
 ## Current state
 
 Progress in the 2026-12-08 continuation pass (on top of the earlier
-2026-12-08 graph-completion pass: 288 nodes then, now 264 after P1.2):
+2026-12-08 graph-completion pass: 288 nodes then, now 267 after P2.1 resolver MVP):
 
-**Done and gated (`pnpm uisg check` + `uisg:check` both CHECK OK,
-`uisg analyze --strict` 0 findings, optimize tests 275 passed):**
+**Done and gated (`pnpm uisg check` + `--compile` CHECK OK,
+`uisg analyze --strict` 0 findings, optimize 146 passed, core 1185 passed, UI typecheck 0, UI tests pass):**
+
+- **P2.1 resolver MVP ✓** Three new strategy cells added to runtime resolver: `match-card` (match seam), `notes-view` (layout seam), `next-step-card` (intent seam). Generated definitions now emit 12 seams and 10 strategies. ComponentMap and SeamProps regenerated. All gates green.
 
 - **P0.1 ✓** Core ESM barrel type-only re-export fixed (audit found
   exactly 2 suspects; `WidgetType` is a real const). Browser build
@@ -478,6 +480,28 @@ now actually compiles, see below; optimize 278 passed, core 1185 passed
 - **Deleted 9 generated files**: 3 component files (ErrorDisplay.tsx, MobileCapture.tsx, RejectedDisplay.tsx), 3 props files (ErrorDisplayProps.ts, MobileCaptureProps.ts, RejectedDisplayProps.ts), and 3 test files (ErrorDisplay.test.tsx, MobileCapture.test.tsx, RejectedDisplay.test.tsx).
 - **Graph node count**: 264 → 261 nodes (3 surfaces removed).
 - **All gates pass**: `uisg check` CHECK OK, `analyze --strict` 0 findings, optimize 146 tests passed, core 1185 tests passed, UI typecheck 0, UI tests pass.
+
+### Continuation pass 2026-12-08 #9 (P2.1 resolver MVP — match/layout/intent strategies + all gates green)
+
+**Done and gated (`pnpm uisg check` + `--compile` CHECK OK, `analyze --strict` 0 findings, optimize 146 passed, core 1185 passed + build green, UI typecheck 0, UI tests pass):**
+
+- **P2.1 resolver MVP — three new strategy cells added to resolver:**
+  - `match-card` strategy for `match-0` seam (variant: compact/expanded-reason/popover-reason, showScore, showExplanation)
+  - `notes-view` strategy for `layout-0` seam (variant: sidebar-docked/collapsed/tabs/board-scroll/board-fit-columns/dense/compact/dense-ai/ai-dense-v2, defaultMode, showSidebar)
+  - `next-step-card` strategy for `intent-0` seam (variant: default/compact/detailed, showReason, showConfidence)
+- **Generated definitions updated**: `scripts/generate-definitions.ts` now emits 12 seams (including match, layout, intent, render) and 10 strategies (up from 7).
+- **ComponentMap regenerated**: scan now covers `ui/src/components/items`, `ui/src/components/views`, `ui/src/components/next-steps` directories; all 3 new strategies mapped to their real components.
+- **SeamProps regenerated**: intent seam now includes variant/showReason/showConfidence params from new strategy config.
+- **StrategyResolver integration**: `strategyResolverInit.ts` eagerly imports MatchCard, NotesView, NextStepCard and registers them in the strategy registry.
+- **Skeleton artifacts refreshed**: `pnpm uisg skeleton --write` updated GeneratedSkeleton.tsx with current graph hash.
+- **All verification gates pass**:
+  - `pnpm uisg check --compile` → CHECK OK
+  - `pnpm uisg analyze --strict` → 0 findings
+  - `pnpm --filter @notention/optimize exec vitest run src/uisg/` → 146 passed
+  - `pnpm --filter @notention/core test` → 1185 passed
+  - `pnpm --filter @notention/ui typecheck` → 0 errors
+  - `pnpm --filter @notention/ui test` → all batches pass
+- **Graph status**: 267 nodes (up from 261 — +6 strategies/params), 162 implemented, 105 planned (12 flows, 6 surfaces, 66 steps, 21 metrics).
 
 ## Verification addendum (2026-12-08) — trajectory confirmed, with amendments
 
