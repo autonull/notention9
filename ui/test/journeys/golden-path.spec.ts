@@ -210,7 +210,8 @@ test('legacy hashes redirect to one canonical destination', async ({page}) => {
 });
 
 test('generated match card keeps parity with the hand-built card', async ({page}) => {
-    await page.goto('/?uisg=1&parity=1');
+    const baseURL = process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:4199';
+    await page.goto(`${baseURL}/?uisg=1&parity=1`);
 
     const parity = page.getByTestId('match-card-parity');
     await expect(parity).toBeVisible();

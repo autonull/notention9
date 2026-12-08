@@ -45,11 +45,10 @@ function AppContent() {
     useAutoBackup();
     // Apply theme, density, and accent color
     useTheme();
-    // Sync live context (viewport, connectivity, settings, modality) to profile registry
-    useLiveContextSync();
 
     return (
         <LiveContextProvider>
+            <LiveContextSync/>
             <StrategyProvider>
                 <>
                     <SkipLink targetId="main-content" />
@@ -60,6 +59,13 @@ function AppContent() {
             </StrategyProvider>
         </LiveContextProvider>
     );
+}
+
+function LiveContextSync() {
+    // Sync live context (viewport, connectivity, settings, modality) to profile registry
+    // Must be inside LiveContextProvider
+    useLiveContextSync();
+    return null;
 }
 
 export default App;

@@ -80,6 +80,13 @@ export {
     type Computed,
 } from './utils/signals.js';
 
+// Utils - from utils/ReactiveStore.js
+export {
+    createReactiveDevTools,
+    getReactiveStore,
+    createReactiveStore,
+} from './utils/ReactiveStore.js';
+
 // Utils - from utils/singleton.js
 export {
     getSingleton,

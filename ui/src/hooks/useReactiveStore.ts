@@ -17,7 +17,8 @@
  */
 
 import { useSyncExternalStore, useMemo, useCallback, useEffect } from 'react';
-import { getReactiveStore, createReactiveStore, ReactiveStore, ReactiveStoreState, createReactiveDevTools, createSignal, createComputed, createEffect, batch } from '@notention/core';
+import { getReactiveStore, createReactiveStore, createReactiveDevTools, createSignal, createComputed, createEffect, batch } from '@notention/core';
+import type { ReactiveStore, ReactiveStoreState } from '@notention/core';
 
 // ============================================================================
 // Types

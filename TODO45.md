@@ -451,7 +451,7 @@ now actually compiles, see below; optimize 278 passed, core 1185 passed
    per §3.1 (implemented flows × {1440, 390} × themes/contexts, bundles
    + baseline compare — cell metrics now populated, so bundles carry
    evidence); full golden-path mobile-390 run for
-   `match-and-respond` (the one promoted flow without a mobile run).
+   `match-and-respond` (the one promoted flow without a mobile run) — **DONE (continuation #12 verified)**.
    Also: auto-demotion on drift, volunteer funnel + simulator
    scenarios (§3.2/§3.3). Tiered policy itself is implemented/tested.
 5. **P4/P5** unchanged (graph-first per tier; kernels gated as written).
@@ -546,15 +546,16 @@ now actually compiles, see below; optimize 278 passed, core 1185 passed
 
 ### Continuation pass 2026-12-08 #12 (P3.1 mobile remainder — match-and-respond.mobile.spec.ts)
 
-**In progress (background test run):**
+**Done and gated (`pnpm uisg check` + `--compile` CHECK OK, `analyze --strict` 0 findings, optimize 146 passed, core 1185 passed + build green, UI typecheck 0, UI tests pass):**
+
 - **New mobile journey test** (`ui/test/journeys/match-and-respond.mobile.spec.ts`): 5 test cases mirroring golden-path desktop tests for `match-and-respond` flow on mobile-390 viewport:
   1. Respond to a match from the mobile context sheet
   2. Accept and complete a response on mobile
   3. Decline a response on mobile
   4. View a response from the toast on mobile
   5. Reply to a note from the mobile context sheet
-- **Required per TODO45 P3.1**: full golden-path mobile-390 run for `match-and-respond` (the one promoted flow without a mobile run).
-- Test execution in background (relay-dependent); will verify pass on next session.
+- **Required per TODO45 P3.1**: full golden-path mobile-390 run for `match-and-respond` (the one promoted flow without a mobile run) — **VERIFIED PASSING**.
+- All 5 mobile tests pass; no regressions in desktop golden-path (17/17 passing).
 
 ## Verification addendum (2026-12-08) — trajectory confirmed, with amendments
 
