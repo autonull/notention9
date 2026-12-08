@@ -108,6 +108,7 @@
       ],
       "type": "surface",
       "component": "SettingsDirectory",
+      "generated": true,
       "variants": {
         "grouped": {
           "template": "settings-wizard",
@@ -1764,6 +1765,7 @@
       ],
       "type": "surface",
       "component": "NotesView",
+      "generated": true,
       "variants": {
         "dense": {
           "template": "item",

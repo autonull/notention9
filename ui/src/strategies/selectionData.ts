@@ -230,7 +230,7 @@ export const SURFACE_SELECTION = {
   },
   "surface.notesview": {
     "defaultVariant": "sidebar-docked",
-    "generated": false,
+    "generated": true,
     "component": "NotesView",
     "variants": [
       {
@@ -303,7 +303,7 @@ export const SURFACE_SELECTION = {
   },
   "surface.settings-directory": {
     "defaultVariant": "grouped",
-    "generated": false,
+    "generated": true,
     "component": "SettingsDirectory",
     "variants": [
       {
@@ -337,6 +337,14 @@ export const GENERATED_SURFACE_CANDIDATES = {
   "surface.match-card": {
     "component": "MatchCard",
     "flag": "match-card"
+  },
+  "surface.notesview": {
+    "component": "NotesView",
+    "flag": "notesview"
+  },
+  "surface.settings-directory": {
+    "component": "SettingsDirectory",
+    "flag": "settings-directory"
   }
 } as const;
 
