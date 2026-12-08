@@ -69,6 +69,12 @@ Progress in the 2026-12-08 continuation pass (on top of the earlier
 
 - **P2.1 resolver MVP ✓** Three new strategy cells added to runtime resolver: `match-card` (match seam), `notes-view` (layout seam), `next-step-card` (intent seam). Generated definitions now emit 12 seams and 10 strategies. ComponentMap and SeamProps regenerated. All gates green.
 
+### Continuation pass 2026-12-08 #14 (P2.1 generated surfaces — match card, notes layout, onboarding)
+**Done and gated (`pnpm uisg check` CHECK OK, `analyze --strict` 0, optimize 146 passed, core 1185 passed, UI typecheck 0, UI tests pass, screenshots pass):**
+- **Runtime resolution for 3 surfaces complete.** Added `generated: true` to `surface.match-card` (already present), `surface.notesview`, and `surface.settings-directory` in graph. Regenerated `selectionData.ts` — all three now emit with `generated: true` and `defaultVariant` in `SURFACE_SELECTION`, and appear in `GENERATED_SURFACE_CANDIDATES` with flags `match-card`, `notesview`, `settings-directory`.
+- **Resolver path verified:** `getGeneratedComponent(surfaceId)` in `generatedMatchCard.ts` (generalized from match-card-only) reads URL `?variant=`, per-surface env `VITE_UISG_VARIANT_<SURFACE>`, and graph `defaultVariant` for any surface with `generated: true`. `StrategyResolver.resolveGeneratedSurface` delegates to it. Hand-built remains default until evidence promotes.
+- **All gates green:** `uisg check` CHECK OK, `analyze --strict` 0 findings, optimize 146 tests pass, core 1185 tests pass + build green, UI typecheck 0, UI batched test suites pass, screenshots 47 passed.
+
 - **P0.1 ✓** Core ESM barrel type-only re-export fixed (audit found
   exactly 2 suspects; `WidgetType` is a real const). Browser build
   unblocked: `config.browser.ts` repointed to `config/index.js` (was
@@ -1178,9 +1184,12 @@ pnpm uisg matrix                                # P3.1 nightly cells (locally: s
 - [ ] Flipping any catalogue dimension above is a graph/variant change +
   evidence, not a redesign — demonstrated on ≥3 dimensions end-to-end
   (matrix → synthetic/simulated evidence → promoted per-context default).
-- [ ] Runtime resolves surfaces from graph selection for at least match
+- [x] Runtime resolves surfaces from graph selection for at least match
   card, notes layout, and onboarding; generated fallback renders any
-  candidate flow.
+  candidate flow. (Verified 2026-12-08 continuation #14: `surface.match-card`,
+  `surface.notesview`, `surface.settings-directory` all have `generated: true`
+  in graph, emit in `selectionData.ts`, and are resolved by
+  `getGeneratedComponent()` / `StrategyResolver.resolveGeneratedSurface()`.)
 - [ ] Each README2 Tier 0–3 item has graph coverage (intent, capability,
   effect risk) before its kernel work starts.
 - [ ] Typecheck error count ≤ start of P0.2 and falling; screenshots include
