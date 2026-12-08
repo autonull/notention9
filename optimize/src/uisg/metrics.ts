@@ -181,6 +181,8 @@ export interface GraphMetricValue {
 }
 
 const AXE_AUDIT_FILE = 'axe-audit.jsonl';
+const HELP_ANALYTICS_FILE = 'help-analytics.jsonl';
+const SETTINGS_METRICS_FILE = 'settings-metrics.jsonl';
 
 export function readAxeAuditTotals(dir: string): { critical: number; serious: number; lines: number } {
     // axe-audit.spec.ts appends one JSON line per view per run; sum only the
@@ -200,6 +202,86 @@ export function readAxeAuditTotals(dir: string): { critical: number; serious: nu
         }
     } catch {
         // No audit run yet — totals stay zero and lines stays 0.
+    }
+    return totals;
+}
+
+function readHelpAnalytics(dir: string): {
+    topicCompletionRate: number;
+    returnRate: number;
+    searchSuccessRate: number;
+    videoCompletionRate: number;
+    interactiveDemoCompletion: number;
+    contextualTriggerRelevance: number;
+    feedbackPositiveRate: number;
+    lines: number;
+} {
+    const totals = {
+        topicCompletionRate: 0,
+        returnRate: 0,
+        searchSuccessRate: 0,
+        videoCompletionRate: 0,
+        interactiveDemoCompletion: 0,
+        contextualTriggerRelevance: 0,
+        feedbackPositiveRate: 0,
+        lines: 0,
+    };
+    const since = Date.now() - 24 * 60 * 60 * 1000;
+    try {
+        const raw = readFileSync(resolve(dir, HELP_ANALYTICS_FILE), 'utf8');
+        const entries = raw.split('\n')
+            .filter(l => l.trim())
+            .map(l => JSON.parse(l) as { topicCompletionRate?: number; returnRate?: number; searchSuccessRate?: number; videoCompletionRate?: number; interactiveDemoCompletion?: number; contextualTriggerRelevance?: number; feedbackPositiveRate?: number; at?: string });
+        let count = 0;
+        for (const entry of entries) {
+            const at = entry.at ? new Date(entry.at).getTime() : 0;
+            if (!(at >= since)) continue;
+            if (entry.topicCompletionRate !== undefined) totals.topicCompletionRate += entry.topicCompletionRate;
+            if (entry.returnRate !== undefined) totals.returnRate += entry.returnRate;
+            if (entry.searchSuccessRate !== undefined) totals.searchSuccessRate += entry.searchSuccessRate;
+            if (entry.videoCompletionRate !== undefined) totals.videoCompletionRate += entry.videoCompletionRate;
+            if (entry.interactiveDemoCompletion !== undefined) totals.interactiveDemoCompletion += entry.interactiveDemoCompletion;
+            if (entry.contextualTriggerRelevance !== undefined) totals.contextualTriggerRelevance += entry.contextualTriggerRelevance;
+            if (entry.feedbackPositiveRate !== undefined) totals.feedbackPositiveRate += entry.feedbackPositiveRate;
+            count++;
+        }
+        if (count > 0) {
+            totals.topicCompletionRate /= count;
+            totals.returnRate /= count;
+            totals.searchSuccessRate /= count;
+            totals.videoCompletionRate /= count;
+            totals.interactiveDemoCompletion /= count;
+            totals.contextualTriggerRelevance /= count;
+            totals.feedbackPositiveRate /= count;
+        }
+        totals.lines = count;
+    } catch {
+        // No help analytics yet.
+    }
+    return totals;
+}
+
+function readSettingsMetrics(dir: string): { exportImportSuccessRate: number; lines: number } {
+    const totals = { exportImportSuccessRate: 0, lines: 0 };
+    const since = Date.now() - 24 * 60 * 60 * 1000;
+    try {
+        const raw = readFileSync(resolve(dir, SETTINGS_METRICS_FILE), 'utf8');
+        const entries = raw.split('\n')
+            .filter(l => l.trim())
+            .map(l => JSON.parse(l) as { exportImportSuccessRate?: number; at?: string });
+        let count = 0;
+        for (const entry of entries) {
+            const at = entry.at ? new Date(entry.at).getTime() : 0;
+            if (!(at >= since)) continue;
+            if (entry.exportImportSuccessRate !== undefined) totals.exportImportSuccessRate += entry.exportImportSuccessRate;
+            count++;
+        }
+        if (count > 0) {
+            totals.exportImportSuccessRate /= count;
+        }
+        totals.lines = count;
+    } catch {
+        // No settings metrics yet.
     }
     return totals;
 }
@@ -247,6 +329,22 @@ export function collectGraphMetrics(dir: string = resolve(ROOT, 'doc/uisg')): Re
     if (axe.lines > 0) {
         put('a11y-critical-violations', axe.critical);
         put('a11y-serious-violations', axe.serious);
+    }
+
+    const help = readHelpAnalytics(dir);
+    if (help.lines > 0) {
+        put('topic-completion-rate', help.topicCompletionRate);
+        put('return-rate', help.returnRate);
+        put('search-success-rate', help.searchSuccessRate);
+        put('video-completion-rate', help.videoCompletionRate);
+        put('interactive-demo-completion', help.interactiveDemoCompletion);
+        put('contextual-trigger-relevance', help.contextualTriggerRelevance);
+        put('feedback-positive-rate', help.feedbackPositiveRate);
+    }
+
+    const settings = readSettingsMetrics(dir);
+    if (settings.lines > 0) {
+        put('settings-export-import-success', settings.exportImportSuccessRate);
     }
 
     return out;

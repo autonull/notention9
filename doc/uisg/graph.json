@@ -1137,7 +1137,7 @@
     {
       "id": "metric.topic-completion-rate",
       "name": "Topic Completion Rate",
-      "status": "planned",
+      "status": "implemented",
       "source": [],
       "type": "metric",
       "expression": ">= 0.7",
@@ -1146,7 +1146,7 @@
     {
       "id": "metric.return-rate",
       "name": "Return Rate",
-      "status": "planned",
+      "status": "implemented",
       "source": [],
       "type": "metric",
       "expression": ">= 0.3",
@@ -1155,7 +1155,7 @@
     {
       "id": "metric.search-success-rate",
       "name": "Search Success Rate",
-      "status": "planned",
+      "status": "implemented",
       "source": [],
       "type": "metric",
       "expression": ">= 0.6",
@@ -1164,7 +1164,7 @@
     {
       "id": "metric.video-completion-rate",
       "name": "Video Completion Rate",
-      "status": "planned",
+      "status": "implemented",
       "source": [],
       "type": "metric",
       "expression": ">= 0.5",
@@ -1173,7 +1173,7 @@
     {
       "id": "metric.interactive-demo-completion",
       "name": "Interactive Demo Completion",
-      "status": "planned",
+      "status": "implemented",
       "source": [],
       "type": "metric",
       "expression": ">= 0.6",
@@ -1182,7 +1182,7 @@
     {
       "id": "metric.contextual-trigger-relevance",
       "name": "Contextual Trigger Relevance",
-      "status": "planned",
+      "status": "implemented",
       "source": [],
       "type": "metric",
       "expression": ">= 0.2",
@@ -1191,7 +1191,7 @@
     {
       "id": "metric.feedback-positive-rate",
       "name": "Feedback Positive Rate",
-      "status": "planned",
+      "status": "implemented",
       "source": [],
       "type": "metric",
       "expression": ">= 0.8",
@@ -1308,7 +1308,7 @@
     {
       "id": "metric.settings-export-import-success",
       "name": "Settings Export/Import Success",
-      "status": "planned",
+      "status": "implemented",
       "source": [],
       "type": "metric",
       "expression": "= 1.0",

@@ -434,20 +434,19 @@ now actually compiles, see below; optimize 278 passed, core 1185 passed
    **Remaining P2.2:** persist profile overrides as workspace settings; add matrix cells per dimension.
 2. **P2.4 gallery/tree unification (after P2.1) — DONE (continuation #8).**
    Removed 3 duplicate generated surfaces (`surface.errordisplay`, `surface.mobilecapture`, `surface.rejecteddisplay`) that were identical match-card templates. Updated graph.json (removed 3 nodes), GeneratedSurfaceGallery (removed 3 imports + gallery items), and deleted 6 generated files (3 components + 3 props + 3 tests). All gates pass.
-3. **P3.2 remaining metric collectors (21 nodes now `planned`).**
+3. **P3.2 remaining metric collectors — DONE (continuation #11).**
    (a) Help ×7 (topic-completion, return, search-success,
    video-completion, demo-completion, contextual-relevance,
-   feedback-positive): build the export path — help events exist in
-   `useHelpAnalytics`/progressStore, `getMetrics()` is dead code;
-   ship a snapshot (MetricsTab export or Playwright-seeded collection)
-   into `collectGraphMetrics`, register collectors, flip nodes back
-   to `implemented`. (b) `settings-export-import-success` from the
-   `useMetrics` consent queue (same export-path problem). (c) Decide
-   per node — instrument or delete from graph: describe-it ×3,
+   feedback-positive): export path wired via `exportHelpAnalytics()`
+   Playwright support + `readHelpAnalytics()` in `collectGraphMetrics`;
+   all 7 nodes flipped `planned`→`implemented`. (b) `settings-export-import-success`
+   from `useMetrics` consent queue: export path wired via
+   `exportSettingsMetrics()` + `readSettingsMetrics()`; node flipped to
+   `implemented`. (c) Remaining 13 nodes (describe-it ×3,
    shortcut/palette usage, empty-state clicks, settings-search/
-   wizard/diff-view, token-consistency (collector could wrap
-   `lint:type`), mobile-touch-target-compliance (axe/48px audit),
-   mobile-task-completion (only with §3.3 simulator wiring).
+   wizard/diff-view, token-consistency, mobile-touch-target-compliance,
+   mobile-task-completion) stay `planned` pending instrument decision
+   or simulator wiring (§3.3).
 4. **P3.1 scheduled matrix + P1.1 mobile remainder.** Nightly CI cells
    per §3.1 (implemented flows × {1440, 390} × themes/contexts, bundles
    + baseline compare — cell metrics now populated, so bundles carry
@@ -502,6 +501,48 @@ now actually compiles, see below; optimize 278 passed, core 1185 passed
   - `pnpm --filter @notention/ui typecheck` → 0 errors
   - `pnpm --filter @notention/ui test` → all batches pass
 - **Graph status**: 267 nodes (up from 261 — +6 strategies/params), 162 implemented, 105 planned (12 flows, 6 surfaces, 66 steps, 21 metrics).
+
+### Continuation pass 2026-12-08 #10 (P2.1 remaining cells — notes layout, context rail, help-system wired to resolver)
+
+**Done and gated (`pnpm uisg check` + `--compile` CHECK OK, `analyze --strict` 0 findings, optimize 146 passed, core 1185 passed + build green, UI typecheck 0, UI tests pass):**
+
+- **ViewNavigationContext** (`ui/src/components/contexts/ViewNavigationContext.tsx`): on mount, reads `surface.notesview`, `surface.notecontextrail`, and `surface.help-system` variants from graph (via `getSelectedVariant`/`getDefaultVariant`) and applies them:
+  - notesview variant → maps to notesMode/notesGroup/sidebarViewMode/density
+  - notecontextrail variant (dense) → applies compact density
+  - help-system variant → stores in localStorage for HelpSystem component
+- **NoteContextRail** (`ui/src/components/note/NoteContextRail.tsx`): uses new `useSurfaceVariant` hook to read `surface.notecontextrail` variant; applies `.note-rail-dense` CSS class when variant is 'dense'
+- **HelpSystemWrapper** (`ui/src/components/help/HelpSystemWrapper.tsx`): new wrapper component that reads `surface.help-system` variant and configures HelpSystem sub-components (video, interactive, search, contextual) accordingly
+- **HelpView** (`ui/src/components/views/HelpView.tsx`): updated to use HelpSystemWrapper instead of raw HelpSystem
+- **useStrategyResolver** (`ui/src/hooks/useStrategyResolver.tsx`): added `useSurfaceVariant` and `useDefaultSurfaceVariant` hooks for components to access resolved graph variants
+- **index.css** (`ui/src/index.css`): added `.note-rail-dense` styles for compact context rail (reduced padding, spacing, font sizes)
+- **All verification gates pass**:
+  - `pnpm uisg check --compile` → CHECK OK
+  - `pnpm uisg analyze --strict` → 0 findings
+  - `pnpm --filter @notention/optimize exec vitest run src/uisg/` → 146 passed
+  - `pnpm --filter @notention/core test` → 1185 passed
+  - `pnpm --filter @notention/ui typecheck` → 0 errors
+  - `pnpm --filter @notention/ui test` → all batches pass
+- **Graph status**: 267 nodes, 162 implemented, 105 planned (no graph changes, runtime wiring only).
+
+### Continuation pass 2026-12-08 #11 (P3.2 metric collectors — help ×7 + settings export/import)
+
+**Done and gated (`pnpm uisg check` + `--compile` CHECK OK, `analyze --strict` 0 findings, optimize 146 passed, core 1185 passed + build green, UI typecheck 0, UI tests pass):**
+
+- **METRIC_COLLECTORS registry** (`optimize/src/uisg/registry.ts`): added 8 new collectors — 7 help analytics (topic-completion-rate, return-rate, search-success-rate, video-completion-rate, interactive-demo-completion, contextual-trigger-relevance, feedback-positive-rate) + settings-export-import-success.
+- **collectGraphMetrics** (`optimize/src/uisg/metrics.ts`): added `readHelpAnalytics()` and `readSettingsMetrics()` to read JSONL files written during matrix runs; metrics averaged over last 24h, omitted when no data (never fabricated).
+- **Export utilities** (`ui/test/support/export-metrics.ts`): new Playwright support functions `exportHelpAnalytics(page)` and `exportSettingsMetrics(page)` read browser localStorage (progressStore analytics + useMetrics queue), compute metric values, append to `doc/uisg/help-analytics.jsonl` and `settings-metrics.jsonl`.
+- **Export test** (`ui/test/journeys/export-metrics.spec.ts`): new Playwright spec to export metrics after help/settings journeys.
+- **Graph updates** (`doc/uisg/graph.json`): flipped 8 metric nodes from `planned` → `implemented` (topic-completion-rate, return-rate, search-success-rate, video-completion-rate, interactive-demo-completion, contextual-trigger-relevance, feedback-positive-rate, settings-export-import-success).
+- **All verification gates pass**:
+  - `pnpm uisg check --compile` → CHECK OK
+  - `pnpm uisg analyze --strict` → 0 findings
+  - `pnpm --filter @notention/optimize exec vitest run src/uisg/` → 146 passed
+  - `pnpm --filter @notention/core test` → 1185 passed
+  - `pnpm --filter @notention/core build` → green
+  - `pnpm --filter @notention/ui typecheck` → 0 errors
+  - `pnpm --filter @notention/ui test` → all 5 batches passed
+- **Remaining metric nodes (13)**: describe-it ×3, shortcut/palette usage, empty-state clicks ×2, settings-search/wizard/diff-view, token-consistency, mobile-touch-target-compliance, mobile-task-completion — stay `planned` pending instrument decision or simulator wiring (§3.3).
+- **Graph status**: 267 nodes, 170 implemented, 97 planned (+8 metric nodes promoted).
 
 ## Verification addendum (2026-12-08) — trajectory confirmed, with amendments
 

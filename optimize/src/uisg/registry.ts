@@ -16,6 +16,16 @@ export const METRIC_COLLECTORS: Record<string, { unit: string; source: string }>
     'settings-task-time': { unit: 's', source: 'matrix settings-journey metrics.taskTimeMs' },
     'a11y-critical-violations': { unit: 'count', source: 'axe-audit.jsonl (axe-audit.spec.ts)' },
     'a11y-serious-violations': { unit: 'count', source: 'axe-audit.jsonl (axe-audit.spec.ts)' },
+    // Help analytics (exported from browser during matrix runs)
+    'topic-completion-rate': { unit: 'ratio', source: 'help-analytics.jsonl (progressStore analytics)' },
+    'return-rate': { unit: 'ratio', source: 'help-analytics.jsonl (progressStore analytics)' },
+    'search-success-rate': { unit: 'ratio', source: 'help-analytics.jsonl (progressStore analytics)' },
+    'video-completion-rate': { unit: 'ratio', source: 'help-analytics.jsonl (progressStore analytics)' },
+    'interactive-demo-completion': { unit: 'ratio', source: 'help-analytics.jsonl (progressStore analytics)' },
+    'contextual-trigger-relevance': { unit: 'ratio', source: 'help-analytics.jsonl (progressStore analytics)' },
+    'feedback-positive-rate': { unit: 'ratio', source: 'help-analytics.jsonl (progressStore analytics)' },
+    // Settings export/import (exported from browser during matrix runs)
+    'settings-export-import-success': { unit: 'ratio', source: 'settings-metrics.jsonl (useMetrics queue)' },
 };
 
 export interface ComponentRegistry {
