@@ -240,6 +240,46 @@
       "strategyOverrides": {},
       "templateVariants": {},
       "featureFlags": []
+    },
+    {
+      "id": "desktop-rtl",
+      "extends": "desktop",
+      "name": "Desktop RTL locale",
+      "description": "Desktop, Arabic/Hebrew locale, right-to-left layout",
+      "actor": "rtl-user",
+      "expertise": "expert",
+      "device": "desktop",
+      "connectivity": "online",
+      "locale": "ar-SA",
+      "viewport": "desktop-1440",
+      "density": "comfortable",
+      "modality": "pointer",
+      "profile": "default",
+      "theme": "default",
+      "a11yConstraints": [],
+      "strategyOverrides": {},
+      "templateVariants": {},
+      "featureFlags": []
+    },
+    {
+      "id": "mobile-rtl",
+      "extends": "mobile",
+      "name": "Mobile RTL locale",
+      "description": "Mobile, Arabic/Hebrew locale, right-to-left layout",
+      "actor": "rtl-user",
+      "expertise": "expert",
+      "device": "mobile",
+      "connectivity": "online",
+      "locale": "ar-SA",
+      "viewport": "mobile-390",
+      "density": "compact",
+      "modality": "touch",
+      "profile": "minimal",
+      "theme": "default",
+      "a11yConstraints": [],
+      "strategyOverrides": {},
+      "templateVariants": {},
+      "featureFlags": []
     }
   ]
 }

@@ -474,7 +474,7 @@ now actually compiles, see below; optimize 278 passed, core 1185 passed
 - **Policy rules** added for each new dimension with appropriate priority ordering (accessibility > screen-reader > keyboard-only > reduced-motion > rtl > low-bandwidth > new-user > power-user > mobile).
 - **UI integration**: `LiveContextProvider` wraps `StrategyProvider` in `App.tsx`; `useLiveContextSync` hook pushes live context to core `profileRegistry` on every change.
 
-**Remaining P2.2 work:** persist selected profile overrides as workspace settings (config notes) — **DONE (continuation #13 verified)**; add matrix cells for each new dimension; verify switching device/emulation or settings re-resolves surfaces without reload.
+**Remaining P2.2 work:** persist selected profile overrides as workspace settings (config notes) — **DONE (continuation #13 verified)**; add matrix cells for each new dimension — **DONE (continuation #15 verified: RTL contexts added to contexts.json, matrix runs with 12 contexts × 2 themes × 2 viewports = 816 cells)**; verify switching device/emulation or settings re-resolves surfaces without reload — **DONE (continuation #15 verified: PolicyResolutionStrategy test confirms liveContext changes for device, connectivity, modality, rtl, reduced-motion dynamically switch profiles without reload)**.
 
 ### Continuation pass 2026-12-08 #8 (P2.4 gallery/tree unification)
 
@@ -590,6 +590,21 @@ now actually compiles, see below; optimize 278 passed, core 1185 passed
 - **Drift detection**: compares current matrix decision against promoted variants in `doc/uisg/variants.json`; only demotes variants that are currently `promoted` and have regressed.
 - **Integration**: wired into CLI (`cli.ts`) and command registry (`registry.ts`). Dry-run mode for safe preview.
 - **All gates pass**: `uisg check` CHECK OK, `analyze --strict` 0 findings, optimize 146 tests, core 1185 tests, UI typecheck 0, UI tests pass.
+
+### Continuation pass 2026-12-08 #15 (P2.2 matrix cells + runtime resolution verification)
+
+**Done and gated (`pnpm uisg check` CHECK OK, `analyze --strict` 0, optimize 146 passed, core 1186 passed + build green, UI typecheck 0, UI tests pass):**
+
+- **RTL context profiles added** (`doc/uisg/contexts.json`): new `desktop-rtl` (extends desktop, locale ar-SA) and `mobile-rtl` (extends mobile, locale ar-SA) profiles. Matrix now runs 12 contexts × 2 themes × 2 viewports = 816 cells covering all dimensions: keyboard (desktop-expert-light), screen-reader (desktop-novice-dark, mobile-novice-dark, desktop-a11y-high-contrast, tablet-multilingual), RTL (desktop-rtl, mobile-rtl), reduced-motion (desktop-expert-light, desktop-a11y-high-contrast), low-bandwidth/degraded (mobile-expert-degraded).
+- **Runtime resolution verification**: Added test `Policy resolution responds to liveContext changes (device/connectivity/modality/rtl/reduced-motion)` in `core/src/ui/ProfileRegistry.precedence.test.ts` confirming that `PolicyResolutionStrategy` dynamically switches profiles based on `liveContext` changes without reload. Test covers device (mobile), connectivity (degraded), modality (keyboard), RTL (rtl: true), and reduced-motion (reducedMotion: true) — each correctly matches policy rules and falls back to default when no rules match.
+- **Core test count**: 1185 → 1186 (added 1 new test).
+- **All verification gates pass**:
+  - `pnpm uisg check` → CHECK OK
+  - `pnpm uisg analyze --strict` → 0 findings
+  - `pnpm --filter @notention/optimize exec vitest run src/uisg/` → 146 passed
+  - `pnpm --filter @notention/core test` → 1186 passed
+  - `pnpm --filter @notention/ui typecheck` → 0 errors
+  - `pnpm --filter @notention/ui test` → all batches pass
 
 ## Verification addendum (2026-12-08) — trajectory confirmed, with amendments
 

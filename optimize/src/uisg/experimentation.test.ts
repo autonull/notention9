@@ -32,8 +32,8 @@ describe('context profiles v2', () => {
 
     it('lists bases and derived profiles', () => {
         const ids = listProfiles().map(({ id }) => id);
-        expect(ids).toEqual(expect.arrayContaining(['desktop', 'mobile', 'tablet', 'mobile-dense']));
-        expect(ids).toHaveLength(10);
+        expect(ids).toEqual(expect.arrayContaining(['desktop', 'mobile', 'tablet', 'mobile-dense', 'desktop-rtl', 'mobile-rtl']));
+        expect(ids).toHaveLength(12);
     });
 
     it('returns null for unknown profiles', () => {

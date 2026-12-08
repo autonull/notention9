@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { ProfileRegistry, type Seam, type Strategy, type StrategyRegistrable, SEAM_ROLES, type SeamRole, getStrategyRegistry, resetStrategyRegistry } from '@notention/core';
 import { getRevisionStore, resetRevisionStore } from '../telemetry/revisionStore.js';
+import { LiveContext } from '../ui/resolutionStrategy.js';
 
 beforeEach(() => {
     // Clear the global strategy registry between tests
@@ -332,5 +333,141 @@ describe('ProfileRegistry: 5-layer precedence', () => {
         expect(resolved!.seamRole).toBe(seamRole);
         expect(resolved!.resolvedAt).toBeDefined();
         expect(new Date(resolved!.resolvedAt).getTime()).toBeGreaterThan(0);
+    });
+
+    it('Policy resolution responds to liveContext changes (device/connectivity/modality/rtl/reduced-motion)', () => {
+        const { profileRegistry, strategyRegistry, seamRole } = createTestRegistries();
+        
+        // Disable experiment
+        const experiment = profileRegistry.getExperiment('test-experiment')!;
+        experiment.isActive = false;
+        profileRegistry.registerExperiment(experiment);
+
+        // Clear all policies and register only our test policy
+        // (ProfileRegistry constructor registers DEFAULT_POLICY by default)
+        profileRegistry.registerPolicy({
+            id: 'live-context-policy',
+            name: 'Live Context Policy',
+            description: 'Policy that selects profile based on live context',
+            rules: [
+                { id: 'rule-mobile', conditions: { device: 'mobile' }, profileId: 'policy-profile', priority: 10 },
+                { id: 'rule-degraded', conditions: { connectivity: 'degraded' }, profileId: 'policy-profile', priority: 15 },
+                { id: 'rule-keyboard', conditions: { modality: 'keyboard' }, profileId: 'policy-profile', priority: 20 },
+                { id: 'rule-rtl', conditions: { rtl: true }, profileId: 'policy-profile', priority: 25 },
+                { id: 'rule-reduced-motion', conditions: { reducedMotion: true }, profileId: 'policy-profile', priority: 30 },
+            ],
+            fallbackProfileId: 'default',
+            isEnabled: true,
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString(),
+        });
+
+        // Disable the default policy
+        const defaultPolicy = profileRegistry.getPolicy('auto-profile')!;
+        defaultPolicy.isEnabled = false;
+        profileRegistry.registerPolicy(defaultPolicy);
+
+        // Disable the test policy from createTestRegistries
+        const testPolicy = profileRegistry.getPolicy('test-policy')!;
+        testPolicy.isEnabled = false;
+        profileRegistry.registerPolicy(testPolicy);
+
+        // Test 1: Desktop, online, pointer - no rules match, should use policy fallback (default profile)
+        const liveContextDesktop: LiveContext = {
+            device: 'desktop',
+            connectivity: 'online',
+            modality: 'pointer',
+            expertise: 'novice',
+            theme: 'default',
+            density: 'comfortable',
+            language: 'en-US',
+            a11yConstraints: [],
+            viewport: 'desktop-1440',
+            reducedMotion: false,
+            highContrast: false,
+            rtl: false,
+        };
+        profileRegistry.setLiveContext(liveContextDesktop);
+        profileRegistry.setActiveProfile(userId, 'default');
+        profileRegistry.setManualMode(userId, false);
+
+        let resolved = profileRegistry.resolveStrategyWithMeta(userId, seamRole, strategyRegistry);
+        expect(resolved).toBeDefined();
+        expect(resolved!.strategy.id).toBe('default-profile-strategy');
+        // Policy step runs before default-profile step, so fallback goes through policy
+        expect(resolved!.reason.kind).toBe('policy');
+        if (resolved!.reason.kind === 'policy') {
+            expect(resolved!.reason.ruleId).toBe('fallback');
+        }
+
+        // Test 2: Mobile device - should use policy profile
+        const liveContextMobile: LiveContext = {
+            ...liveContextDesktop,
+            device: 'mobile',
+        };
+        profileRegistry.setLiveContext(liveContextMobile);
+        resolved = profileRegistry.resolveStrategyWithMeta(userId, seamRole, strategyRegistry);
+        expect(resolved).toBeDefined();
+        expect(resolved!.strategy.id).toBe('policy-strategy');
+        expect(resolved!.reason.kind).toBe('policy');
+        if (resolved!.reason.kind === 'policy') {
+            expect(resolved!.reason.ruleId).toBe('rule-mobile');
+        }
+
+        // Test 3: Degraded connectivity - should use policy profile
+        const liveContextDegraded: LiveContext = {
+            ...liveContextDesktop,
+            connectivity: 'degraded',
+        };
+        profileRegistry.setLiveContext(liveContextDegraded);
+        resolved = profileRegistry.resolveStrategyWithMeta(userId, seamRole, strategyRegistry);
+        expect(resolved).toBeDefined();
+        expect(resolved!.strategy.id).toBe('policy-strategy');
+        expect(resolved!.reason.kind).toBe('policy');
+        if (resolved!.reason.kind === 'policy') {
+            expect(resolved!.reason.ruleId).toBe('rule-degraded');
+        }
+
+        // Test 4: Keyboard modality - should use policy profile
+        const liveContextKeyboard: LiveContext = {
+            ...liveContextDesktop,
+            modality: 'keyboard',
+        };
+        profileRegistry.setLiveContext(liveContextKeyboard);
+        resolved = profileRegistry.resolveStrategyWithMeta(userId, seamRole, strategyRegistry);
+        expect(resolved).toBeDefined();
+        expect(resolved!.strategy.id).toBe('policy-strategy');
+        expect(resolved!.reason.kind).toBe('policy');
+        if (resolved!.reason.kind === 'policy') {
+            expect(resolved!.reason.ruleId).toBe('rule-keyboard');
+        }
+
+        // Test 5: RTL locale - should use policy profile
+        const liveContextRtl: LiveContext = {
+            ...liveContextDesktop,
+            rtl: true,
+        };
+        profileRegistry.setLiveContext(liveContextRtl);
+        resolved = profileRegistry.resolveStrategyWithMeta(userId, seamRole, strategyRegistry);
+        expect(resolved).toBeDefined();
+        expect(resolved!.strategy.id).toBe('policy-strategy');
+        expect(resolved!.reason.kind).toBe('policy');
+        if (resolved!.reason.kind === 'policy') {
+            expect(resolved!.reason.ruleId).toBe('rule-rtl');
+        }
+
+        // Test 6: Reduced motion - should use policy profile
+        const liveContextReducedMotion: LiveContext = {
+            ...liveContextDesktop,
+            reducedMotion: true,
+        };
+        profileRegistry.setLiveContext(liveContextReducedMotion);
+        resolved = profileRegistry.resolveStrategyWithMeta(userId, seamRole, strategyRegistry);
+        expect(resolved).toBeDefined();
+        expect(resolved!.strategy.id).toBe('policy-strategy');
+        expect(resolved!.reason.kind).toBe('policy');
+        if (resolved!.reason.kind === 'policy') {
+            expect(resolved!.reason.ruleId).toBe('rule-reduced-motion');
+        }
     });
 });
