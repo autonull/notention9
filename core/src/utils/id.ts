@@ -27,7 +27,8 @@ export function generateId(prefixOrOptions: string | IdOptions = ''): string {
         ? { prefix: prefixOrOptions, seeded: false }
         : prefixOrOptions;
 
-    const { prefix = '', seeded = false, seed = Date.now(), timestamp = Date.now(), randomPart } = options;
+    const { prefix = '', seeded = false, seed = Date.now(), randomPart } = options;
+    const timestamp = options.timestamp ?? (seeded ? seed : Date.now());
     const ts = timestamp.toString(36).toUpperCase().padStart(10, '0');
     
     let rand: string;

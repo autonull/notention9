@@ -13,11 +13,11 @@ export interface MatrixConfig {
     viewports: string[];
     variants: string[];
     parallelism: number;
-    maxCells?: number;
-    allowLarge?: boolean;
-    shard?: string; // format: "i/N"
-    skipCached?: boolean;
-    noPlaywright?: boolean;
+    maxCells?: number | undefined;
+    allowLarge?: boolean | undefined;
+    shard?: string | undefined; // format: "i/N"
+    skipCached?: boolean | undefined;
+    noPlaywright?: boolean | undefined;
 }
 
 export interface MatrixJourney {
@@ -32,20 +32,20 @@ export interface MatrixCell {
     profile: string;
     viewport: string;
     theme: string;
-    context?: string;
-    variant?: string;
+    context?: string | undefined;
+    variant?: string | undefined;
 }
 
 export type MatrixCellStatus = 'passed' | 'failed' | 'skipped' | 'error';
 
 export interface MatrixRunnerOutcome {
     status: MatrixCellStatus;
-    runId?: string;
-    assertions?: unknown[];
-    metrics?: Record<string, number>;
-    screenshots?: string[];
-    bundlePath?: string;
-    error?: string;
+    runId?: string | undefined;
+    assertions?: unknown[] | undefined;
+    metrics?: Record<string, number> | undefined;
+    screenshots?: string[] | undefined;
+    bundlePath?: string | undefined;
+    error?: string | undefined;
 }
 
 export type MatrixCellRunner = (cell: MatrixCell) => Promise<MatrixRunnerOutcome> | MatrixRunnerOutcome;
@@ -58,7 +58,7 @@ export interface MatrixCellResult extends MatrixCell {
     metrics: Record<string, number>;
     screenshots: string[];
     bundlePath: string;
-    error?: string;
+    error?: string | undefined;
 }
 
 export interface MatrixResult {
@@ -77,11 +77,11 @@ interface RunRecord {
     status: string;
     timestamp: string;
     dimensions?: {
-        viewport?: string;
-        theme?: string;
-        profile?: string;
-        variant?: string;
-        context?: string;
+        viewport?: string | undefined;
+        theme?: string | undefined;
+        profile?: string | undefined;
+        variant?: string | undefined;
+        context?: string | undefined;
     };
 }
 
@@ -90,7 +90,7 @@ interface MatrixCacheEntry {
     runId: string;
     status: string;
     timestamp: string;
-    contentHash?: string;
+    contentHash?: string | undefined;
 }
 
 function loadRuns(): RunRecord[] {
@@ -155,8 +155,8 @@ export function buildMatrixCells(config: MatrixConfig, journeys: MatrixJourney[]
     // Apply sharding
     if (config.shard) {
         const [shardIndexStr, shardTotalStr] = config.shard.split('/');
-        const shardIndex = parseInt(shardIndexStr, 10);
-        const shardTotal = parseInt(shardTotalStr, 10);
+        const shardIndex = parseInt(shardIndexStr!, 10);
+        const shardTotal = parseInt(shardTotalStr!, 10);
         if (!isNaN(shardIndex) && !isNaN(shardTotal) && shardTotal > 0) {
             cells = cells.filter((_, i) => i % shardTotal === shardIndex);
         }
@@ -208,7 +208,7 @@ async function runWithConcurrency<T, R>(items: T[], limit: number, run: (item: T
     const workers = Array.from({ length: Math.max(1, Math.min(limit, items.length)) }, async () => {
         while (next < items.length) {
             const index = next++;
-            results[index] = await run(items[index]);
+            results[index] = await run(items[index]!);
         }
     });
     await Promise.all(workers);
@@ -348,11 +348,11 @@ export interface AffectedMatrixOptions {
     graph: UisgGraph;
     journeys: MatrixJourney[];
     config: MatrixConfig;
-    changedSurfaceIds?: string[];
-    changedFlowIds?: string[];
-    changedContextIds?: string[];
-    changedVariantIds?: string[];
-    changedThemeIds?: string[];
+    changedSurfaceIds?: string[] | undefined;
+    changedFlowIds?: string[] | undefined;
+    changedContextIds?: string[] | undefined;
+    changedVariantIds?: string[] | undefined;
+    changedThemeIds?: string[] | undefined;
 }
 
 export function filterAffectedCells(
@@ -390,7 +390,7 @@ export async function getAffectedMatrixCells(
     graph: UisgGraph,
     journeys: MatrixJourney[],
     config: MatrixConfig,
-    options: { variant?: string } = {}
+    options: { variant?: string | undefined } = {}
 ): Promise<MatrixCell[]> {
     const { checkAllParity } = await import('./codegen.js');
     

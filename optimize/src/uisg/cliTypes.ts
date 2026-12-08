@@ -21,18 +21,18 @@ export interface CommandContext {
 
 export interface CommandResult {
     exitCode: number;
-    output?: string;
+    output?: string | undefined;
 }
 
 export type CommandHandler = (context: CommandContext) => Promise<number> | number;
 
 export interface CommandDefinition {
     name: string;
-    aliases?: string[];
+    aliases?: string[] | undefined;
     description: string;
-    usage?: string;
+    usage?: string | undefined;
     handler: CommandHandler;
-    subcommands?: Record<string, CommandDefinition>;
+    subcommands?: Record<string, CommandDefinition> | undefined;
 }
 
 export interface GraphCache {

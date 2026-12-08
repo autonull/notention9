@@ -15,7 +15,7 @@ export interface VerdictResultItem {
     metrics: Record<string, number>;
     output: unknown;
     success: boolean;
-    error?: string;
+    error?: string | undefined;
 }
 
 /**

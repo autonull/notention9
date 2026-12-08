@@ -6,7 +6,7 @@ export interface BaselineResult {
     medianSteps: number;
     p90Steps: number;
     errors: string[];
-    isCorpusTest?: boolean;
+    isCorpusTest?: boolean | undefined;
 }
 
 export interface ResourceMetrics {

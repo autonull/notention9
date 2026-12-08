@@ -40,27 +40,27 @@ interface ${componentName}Props {
     /** Primary message */
     message: string;
     /** Secondary detail message */
-    detail?: string;
+    detail?: string | undefined;
     /** Whether to show in compact inline mode */
-    size?: StatusSize;
+    size?: StatusSize | undefined;
     /** Callback for retry action (error/warning) */
-    onRetry?: () => void;
+    onRetry?: () => void | undefined;
     /** Callback for dismiss action */
-    onDismiss?: () => void;
+    onDismiss?: () => void | undefined;
     /** Retry button label */
-    retryLabel?: string;
+    retryLabel?: string | undefined;
     /** Dismiss button label */
-    dismissLabel?: string;
+    dismissLabel?: string | undefined;
     /** Provider info (for AI/extraction status) */
-    providerUsed?: string;
-    providerKind?: 'heuristic' | 'local-model' | 'remote';
-    fallbackUsed?: boolean;
+    providerUsed?: string | undefined;
+    providerKind?: 'heuristic' | 'local-model' | 'remote' | undefined;
+    fallbackUsed?: boolean | undefined;
     /** Show as banner (full width) vs inline */
-    banner?: boolean;
+    banner?: boolean | undefined;
     /** Additional CSS classes */
-    className?: string;
+    className?: string | undefined;
     /** Test ID for the status root */
-    testId?: string;
+    testId?: string | undefined;
 }
 
 const ICON_MAP: Record<StatusKind, React.ReactNode> = {
@@ -340,7 +340,7 @@ describe('${componentName} (generated)', () => {
 
   generatePropsSchema(surface: UisgSurface, _graph: UisgGraph): string {
     const schemaName = surface.id.replace(/[.-]/g, '_');
-    const typeName = schemaName.replace(/-./g, (m: string) => m[1].toUpperCase());
+    const typeName = schemaName.replace(/-./g, (m: string) => m[1]!.toUpperCase());
 
     return `${this.generateHeader(surface)}
 import { z } from 'zod';

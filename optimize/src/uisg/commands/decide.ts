@@ -24,7 +24,7 @@ export async function runDecide(
     
     const extractRunId = (file: string) => {
         const match = file.match(/matrix-([^/]+)\.json$/);
-        return match ? match[1] : file.replace(/^.*matrix-/, '').replace(/\.json$/, '');
+        return match ? match[1]! : file.replace(/^.*matrix-/, '').replace(/\.json$/, '');
     };
     const matrixRunId = extractRunId(matrixFile);
     const baselineRunId = baselineFile ? extractRunId(baselineFile) : null;

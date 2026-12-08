@@ -67,7 +67,6 @@ export default defineConfig({
             ['@notention/core/optimizer/candidateGenerators', path.resolve(coreSrc, 'optimizer/candidateGenerators.ts')],
             ['@notention/core/optimizer/budgetAllocators', path.resolve(coreSrc, 'optimizer/budgetAllocators.ts')],
             ['@notention/core/optimizer/strategyLoader', path.resolve(coreSrc, 'optimizer/strategyLoader.ts')],
-            ['@notention/core/optimizer/resolutionPipeline', path.resolve(coreSrc, 'optimizer/resolutionPipeline.ts')],
             ['@notention/core/optimizer/declarativeConfig', path.resolve(coreSrc, 'optimizer/declarativeConfig.ts')],
             ['@notention/core/optimizer/types', path.resolve(coreSrc, 'optimizer/types.ts')],
             ['@notention/core/optimizer', path.resolve(coreSrc, 'optimizer/index.ts')],

@@ -67,7 +67,7 @@ export interface PriorityData {
     generatedAt: string;
     weightProfile: 'default' | 'user-visible-first' | 'latency-focused' | 'a11y-focused';
     items: RankedItem[];
-    paretoFrontier?: string[]; // Node IDs on the Pareto frontier
+    paretoFrontier?: string[] | undefined; // Node IDs on the Pareto frontier
 }
 
 function getWeightProfile(profile: PriorityData['weightProfile']): WeightProfile {

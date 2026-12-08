@@ -12,8 +12,8 @@ const __dirname = path.dirname(__filename);
 
 interface SimulatorResult {
     success: boolean;
-    videoPath?: string;
-    error?: string;
+    videoPath?: string | undefined;
+    error?: string | undefined;
 }
 
 export async function runSimulatorRegression(target: string, json: boolean, headless: boolean = false): Promise<number> {

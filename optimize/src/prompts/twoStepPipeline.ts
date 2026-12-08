@@ -211,10 +211,10 @@ export interface ComparisonResult {
 
 export interface PipelineCompareOptions {
     modelPath: string;
-    fewShotBank?: any[];
-    fewShotCount?: number;
-    contextSize?: number;
-    gpuLayers?: number | 'max' | 'auto';
+    fewShotBank?: any[] | undefined;
+    fewShotCount?: number | undefined;
+    contextSize?: number | undefined;
+    gpuLayers?: number | 'max' | 'auto' | undefined;
 }
 
 export async function comparePipelines(

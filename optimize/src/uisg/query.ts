@@ -36,12 +36,12 @@ export function indexGraph(graph: UisgGraph): GraphIndex {
 }
 
 export interface GraphQuery {
-    type?: UisgNodeType;
-    status?: UisgStatus;
-    text?: string;
-    seam?: string;
-    journey?: string;
-    source?: string;
+    type?: UisgNodeType | undefined;
+    status?: UisgStatus | undefined;
+    text?: string | undefined;
+    seam?: string | undefined;
+    journey?: string | undefined;
+    source?: string | undefined;
 }
 
 export function queryGraph(index: GraphIndex, query: GraphQuery): UisgNode[] {

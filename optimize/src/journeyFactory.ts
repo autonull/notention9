@@ -7,13 +7,13 @@ import type { JourneySpec, Step, Target, AriaRole } from './journey.js';
 import type { Note, AppSettings } from '@notention/core';
 
 export interface SeedOptions {
-    notes?: Note[];
-    settings?: Partial<AppSettings>;
+    notes?: Note[] | undefined;
+    settings?: Partial<AppSettings> | undefined;
 }
 
 export interface StepBuilderOptions {
-    waitTimeout?: number;
-    captureLabel?: string;
+    waitTimeout?: number | undefined;
+    captureLabel?: string | undefined;
 }
 
 /**
@@ -183,12 +183,12 @@ export const patterns = {
         seed: SeedOptions,
         steps: {
             action: Step;
-            waitPath?: string;
-            waitEquals?: unknown;
-            waitTimeout?: number;
-            assertPath?: string;
-            assertEquals?: unknown;
-            captureLabel?: string;
+            waitPath?: string | undefined;
+            waitEquals?: unknown | undefined;
+            waitTimeout?: number | undefined;
+            assertPath?: string | undefined;
+            assertEquals?: unknown | undefined;
+            captureLabel?: string | undefined;
         }[],
         settings?: Partial<AppSettings>
     ): JourneySpec {

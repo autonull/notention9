@@ -16,8 +16,8 @@ export interface SyncProposal {
     type: 'add-surface' | 'add-navigation' | 'add-seam' | 'add-journey' | 'add-strategy' | 'update-surface' | 'update-navigation' | 'update-steps' | 'remove-stale' | 'fix-binding';
     severity: 'info' | 'warning' | 'error';
     description: string;
-    graphNodeId?: string;
-    scanItemId?: string;
+    graphNodeId?: string | undefined;
+    scanItemId?: string | undefined;
     suggestedChange: string;
     autoFixable: boolean;
 }
@@ -40,14 +40,14 @@ export interface SyncResult {
 
 interface UisgSurfaceNode extends UisgBaseNode {
     type: 'surface';
-    component?: string;
-    route?: string;
+    component?: string | undefined;
+    route?: string | undefined;
 }
 
 interface UisgCapabilityNode extends UisgBaseNode {
     type: 'capability';
-    seam?: string;
-    strategy?: string;
+    seam?: string | undefined;
+    strategy?: string | undefined;
 }
 
 function getGraphSurfaces(graph: UisgGraph): Map<string, UisgSurfaceNode> {
@@ -330,7 +330,7 @@ function replaceFlowSteps(graph: UisgGraph, flowId: string, journey: JourneySpec
         previous = step.id;
     }
 
-    flow.entry = converted.steps[0].id;
+    flow.entry = converted.steps[0]!.id;
     flow.status = converted.status;
 }
 
@@ -411,7 +411,7 @@ function applyProposals(
                 name: journey.intent,
                 status: converted.status,
                 type: 'flow',
-                entry: converted.steps[0].id,
+                entry: converted.steps[0]!.id,
                 outcome: journey.intent,
                 journey: journey.id,
             });
@@ -551,8 +551,8 @@ export function syncGraphWithCode(
             .map(({ to }) => to));
         const current = graph.nodes.filter((node): node is UisgStep => node.type === 'step' && contained.has(node.id));
         const sameSteps = current.length === converted.steps.length &&
-            current.every((step, index) => stepFingerprint(step) === stepFingerprint(converted.steps[index]));
-        if (!sameSteps || flow.entry !== converted.steps[0].id || flow.status !== converted.status) {
+            current.every((step, index) => stepFingerprint(step) === stepFingerprint(converted.steps[index]!));
+        if (!sameSteps || flow.entry !== converted.steps[0]!.id || flow.status !== converted.status) {
             proposals.push({
                 type: 'update-steps',
                 severity: 'warning',

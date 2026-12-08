@@ -138,22 +138,22 @@ export class EvalLocalCommand extends Command {
     ];
 
     async execute(args: {
-        provider?: string;
-        modelPath?: string;
-        serverUrl?: string;
-        modelName?: string;
-        contextSize?: number;
-        gpuLayers?: string;
-        disposeBetweenCases?: boolean;
-        fewShot?: number;
-        qualityLimit?: number;
-        goldenOnly?: boolean;
-        qualityOnly?: boolean;
-        output?: string;
-        json?: boolean;
-        passThreshold?: number;
-        noCache?: boolean;
-        clearCache?: boolean;
+        provider?: string | undefined;
+        modelPath?: string | undefined;
+        serverUrl?: string | undefined;
+        modelName?: string | undefined;
+        contextSize?: number | undefined;
+        gpuLayers?: string | undefined;
+        disposeBetweenCases?: boolean | undefined;
+        fewShot?: number | undefined;
+        qualityLimit?: number | undefined;
+        goldenOnly?: boolean | undefined;
+        qualityOnly?: boolean | undefined;
+        output?: string | undefined;
+        json?: boolean | undefined;
+        passThreshold?: number | undefined;
+        noCache?: boolean | undefined;
+        clearCache?: boolean | undefined;
         positionals: string[];
     }): Promise<number> {
         try {

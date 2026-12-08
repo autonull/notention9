@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { DEFAULT_ONTOLOGY } from './domains.js';
-import { survivalDomains } from './survivalDomains.js';
+import { survivalDomains } from './survivalDomains/index.js';
 
 describe('DEFAULT_ONTOLOGY includes survival domains', () => {
     it('should contain all six survival domain root nodes', () => {

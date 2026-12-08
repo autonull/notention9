@@ -9,7 +9,7 @@ export interface FlowManifest {
     flowId: string;
     spec: JourneySpec;
     journeyFile: string;
-    bundle?: string;
+    bundle?: string | undefined;
     compilerVersion: string;
     warnings: string[];
     sourceMap: string;

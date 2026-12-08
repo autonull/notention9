@@ -95,12 +95,12 @@ export interface GraphIssue {
     severity: 'error' | 'warning';
     code: string;
     message: string;
-    ref?: string;
+    ref?: string | undefined;
 }
 
 export interface ValidationResult {
     ok: boolean;
-    graph?: UisgGraph;
+    graph?: UisgGraph | undefined;
     issues: GraphIssue[];
 }
 

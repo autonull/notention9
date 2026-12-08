@@ -12,7 +12,7 @@ const ESCAPES: Record<string, string> = {
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 };
 
-const escapeHtml = (value: string): string => value.replace(/[&<>"']/g, char => ESCAPES[char]);
+const escapeHtml = (value: string): string => value.replace(/[&<>"']/g, char => ESCAPES[char]!);
 
 export function renderTargetComponent(surface: UisgSurface, shape: string, target: TemplateTarget): string {
     if (target === 'html') {

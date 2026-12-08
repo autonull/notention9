@@ -10,7 +10,7 @@ export interface ScannedType {
     file: string;
     properties: ScannedProperty[];
     isExported: boolean;
-    extends?: string[];
+    extends?: string[] | undefined;
 }
 
 export interface ScannedProperty {
@@ -18,8 +18,8 @@ export interface ScannedProperty {
     type: string;
     optional: boolean;
     isArray: boolean;
-    elementType?: string;
-    description?: string;
+    elementType?: string | undefined;
+    description?: string | undefined;
 }
 
 export interface HookReturnType {
@@ -40,7 +40,7 @@ export interface StatePathInfo {
     description: string;
     source: string;
     isArray: boolean;
-    elementType?: string;
+    elementType?: string | undefined;
 }
 
 export class TsAstScanner {

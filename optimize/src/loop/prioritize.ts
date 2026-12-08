@@ -22,8 +22,8 @@ export interface DiscoveredProblem {
     id: string;
     type: 'failed-match' | 'repeated-correction' | 'abandoned-task' | 'opt-in-feedback' | 'duplicate-component' | 'dead-component' | 'inline-candidate';
     description: string;
-    seamId?: string;
-    component?: string;
+    seamId?: string | undefined;
+    component?: string | undefined;
     frequency: number;
     severity: number;      // 1-5
     recoverability: number; // 1-5 (5 = easily recoverable)
@@ -59,8 +59,8 @@ export interface FailureSignal {
     type: 'failed-match' | 'repeated-correction' | 'abandoned-task' | 'opt-in-feedback';
     timestamp: string;
     context: Record<string, unknown>;
-    userId?: string;
-    sessionId?: string;
+    userId?: string | undefined;
+    sessionId?: string | undefined;
 }
 
 export interface FailureSignalStore {

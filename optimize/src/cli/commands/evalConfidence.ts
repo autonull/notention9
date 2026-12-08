@@ -19,9 +19,9 @@ export class EvalConfidenceCommand extends Command {
     ];
 
     async execute(args: {
-        bins?: number;
-        output?: string;
-        json?: boolean;
+        bins?: number | undefined;
+        output?: string | undefined;
+        json?: boolean | undefined;
         positionals: string[];
     }): Promise<number> {
         try {

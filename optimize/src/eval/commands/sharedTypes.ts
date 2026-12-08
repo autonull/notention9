@@ -36,8 +36,8 @@ export function parseArgs(argv: string[]): ParsedArgs {
 export interface CommandDefinition {
     name: string;
     description: string;
-    usage?: string;
-    options?: string[];
+    usage?: string | undefined;
+    options?: string[] | undefined;
     run: (flags: Flags, positionals: string[], dry: boolean, json: boolean) => Promise<number>;
 }
 

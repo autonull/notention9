@@ -36,18 +36,18 @@ export type GpuLayerSetting = number | 'auto' | 'max';
 
 export interface LlamaCppBridgeOptions {
     modelPath: string;
-    contextSize?: number;
-    gpuLayers?: GpuLayerSetting;
-    temperature?: number;
-    timeout?: number;
-    maxTokens?: number;
+    contextSize?: number | undefined;
+    gpuLayers?: GpuLayerSetting | undefined;
+    temperature?: number | undefined;
+    timeout?: number | undefined;
+    maxTokens?: number | undefined;
     /** Instruction block; derived from the ontology when omitted. */
-    systemPrompt?: string;
+    systemPrompt?: string | undefined;
     /** Labelled cases used for retrieval-selected few-shot prompting. */
-    fewShotBank?: readonly LabelledCase[];
-    fewShotCount?: number;
+    fewShotBank?: readonly LabelledCase[] | undefined;
+    fewShotCount?: number | undefined;
     /** Enable chain-of-thought scratchpad (off by default) */
-    useCoT?: boolean;
+    useCoT?: boolean | undefined;
 }
 
 let cachedLlama: Llama | null = null;

@@ -4,11 +4,11 @@ import { createAstProject, DEFAULT_PROJECT_ROOT } from './astProject.js';
 import type { Project, SourceFile } from 'ts-morph';
 
 export interface FileScannerOptions {
-    projectRoot?: string;
-    includeDirs?: string[];
-    filePatterns?: string[];
-    ignorePatterns?: string[];
-    absolutePaths?: boolean;
+    projectRoot?: string | undefined;
+    includeDirs?: string[] | undefined;
+    filePatterns?: string[] | undefined;
+    ignorePatterns?: string[] | undefined;
+    absolutePaths?: boolean | undefined;
 }
 
 export interface ScanResult<T> {

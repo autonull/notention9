@@ -46,27 +46,27 @@ type Proposal = {
 };
 
 interface ${componentName}Props {
-    value?: string;
-    onChange?: (value: string) => void;
-    placeholder?: string;
-    readOnly?: boolean;
-    autoFocus?: boolean;
+    value?: string | undefined;
+    onChange?: (value: string) => void | undefined;
+    placeholder?: string | undefined;
+    readOnly?: boolean | undefined;
+    autoFocus?: boolean | undefined;
     ontology?: Array<{
         id: string;
         label: string;
         type: string;
-        values?: string[];
-        unit?: string;
+        values?: string[] | undefined;
+        unit?: string | undefined;
     }>;
-    proposals?: Proposal[];
-    onAcceptProposal?: (property: Proposal['property']) => void;
-    onRejectProposal?: (property: Proposal['property']) => void;
-    onSuggest?: (value: string) => void;
-    suggestStatus?: 'idle' | 'loading' | 'error';
-    suggestError?: string | null;
-    providerKind?: 'heuristic' | 'local-model' | 'remote';
-    className?: string;
-    testId?: string;
+    proposals?: Proposal[] | undefined;
+    onAcceptProposal?: (property: Proposal['property']) => void | undefined;
+    onRejectProposal?: (property: Proposal['property']) => void | undefined;
+    onSuggest?: (value: string) => void | undefined;
+    suggestStatus?: 'idle' | 'loading' | 'error' | undefined;
+    suggestError?: string | null | undefined;
+    providerKind?: 'heuristic' | 'local-model' | 'remote' | undefined;
+    className?: string | undefined;
+    testId?: string | undefined;
 }
 
 const PROPOSAL_TONES: Record<string, keyof typeof tone> = {
@@ -379,7 +379,7 @@ describe('${componentName} (generated)', () => {
 
   generatePropsSchema(surface: UisgSurface, _graph: UisgGraph): string {
     const schemaName = surface.id.replace(/[.-]/g, '_');
-    const typeName = schemaName.replace(/-./g, (m: string) => m[1].toUpperCase());
+    const typeName = schemaName.replace(/-./g, (m: string) => m[1]!.toUpperCase());
 
     return `${this.generateHeader(surface)}
 import { z } from 'zod';

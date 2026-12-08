@@ -8,7 +8,7 @@ export interface ABReportOptions {
     experiment: string;
     baselineRunId: string;
     compareRunId: string;
-    policyFile?: string;
+    policyFile?: string | undefined;
 }
 
 export function loadMatrixResult(runId: string): { cells: Array<{ journey: string; variant?: string; metrics: CellMetrics; visualPass?: boolean; status: string; durationMs: number }> } | null {
@@ -58,10 +58,10 @@ export function generateABReport(options: ABReportOptions): string {
 
     for (const [key, variantMetrics] of compareMap) {
         const [journey, variant] = key.split('/');
-        const baseMetrics = baselineMap.get(journey);
+        const baseMetrics = baselineMap.get(journey!);
         if (!baseMetrics) continue;
 
-        const rows = formatMetricRows(journey, variant, baseMetrics, variantMetrics);
+        const rows = formatMetricRows(journey!, variant!, baseMetrics, variantMetrics);
         markdown += rows.join('\n') + '\n';
     }
 
@@ -84,7 +84,7 @@ export function generateABReport(options: ABReportOptions): string {
 
     for (const [key, variantMetrics] of compareMap) {
         const [journey, variant] = key.split('/');
-        const baseMetrics = baselineMap.get(journey);
+        const baseMetrics = baselineMap.get(journey!);
         if (!baseMetrics) continue;
 
         const delta = variantMetrics.bundleSizeKb - baseMetrics.bundleSizeKb;

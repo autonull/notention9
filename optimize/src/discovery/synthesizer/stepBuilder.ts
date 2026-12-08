@@ -5,9 +5,9 @@ import { StatePathRegistry } from '../analyzer/statePathRegistry.js';
 import { expect } from '../../expectPolyfill.js';
 
 export interface StepBuilderOptions {
-    includeTraceAssertions?: boolean;
-    includeAriaAssertions?: boolean;
-    maxSteps?: number;
+    includeTraceAssertions?: boolean | undefined;
+    includeAriaAssertions?: boolean | undefined;
+    maxSteps?: number | undefined;
 }
 
 export function buildSteps(

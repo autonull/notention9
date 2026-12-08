@@ -42,7 +42,7 @@ export interface ComparisonReport {
         effectSize: number;
     }[];
     recommendation: {
-        winner?: string;
+        winner?: string | undefined;
         confidence: 'low' | 'medium' | 'high';
         reason: string;
         minimumDetectableEffect: number;

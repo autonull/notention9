@@ -3,7 +3,7 @@ import type { SkeletonEffect } from './skeleton.js';
 import type { UisgEffect, UisgGraph, UisgPredicate, UisgStep } from './types.js';
 
 export interface FlowReducer {
-    states: Record<string, { guards: string[]; effects: string[]; transitions: Array<{ when?: string; to: string }> }>;
+    states: Record<string, { guards: string[]; effects: string[]; transitions: Array<{ when?: string | undefined; to: string }> }>;
     initial: string;
 }
 
@@ -28,7 +28,7 @@ function guardsOf(index: ReturnType<typeof indexGraph>, step: UisgStep): string[
         .sort();
 }
 
-function transitionsOf(index: ReturnType<typeof indexGraph>, step: UisgStep): Array<{ when?: string; to: string }> {
+function transitionsOf(index: ReturnType<typeof indexGraph>, step: UisgStep): Array<{ when?: string | undefined; to: string }> {
     return edgesFrom(index, step.id, 'next')
         .map(({ to, when }) => ({ to, when: when ?? undefined }))
         .sort((a, b) => a.to.localeCompare(b.to));
@@ -42,7 +42,7 @@ export function flowToReducer(graph: UisgGraph, flowId: string): FlowReducer {
     }
 
     const contained = new Set(edgesFrom(index, flowId, 'contains').map(({ to }) => to));
-    const states: Record<string, { guards: string[]; effects: string[]; transitions: Array<{ when?: string; to: string }> }> = {};
+    const states: Record<string, { guards: string[]; effects: string[]; transitions: Array<{ when?: string | undefined; to: string }> }> = {};
     const visited = new Set<string>();
     let current: string | undefined = flow.entry;
 
@@ -66,7 +66,7 @@ export function flowToReducer(graph: UisgGraph, flowId: string): FlowReducer {
         if (!branches.length) break;
 
         current = branches.length === 1
-            ? branches[0].to
+            ? branches[0]!.to
             : undefined; // Will be resolved at runtime based on conditions
     }
 
@@ -88,7 +88,7 @@ export function emitReducer(reducer: FlowReducer): string {
 // Source flow: ${reducer.initial.split('.')[0]} (${reducer.initial})
 
 export interface FlowReducer {
-    states: Record<string, { guards: string[]; effects: string[]; transitions: Array<{ when?: string; to: string }> }>;
+    states: Record<string, { guards: string[]; effects: string[]; transitions: Array<{ when?: string | undefined; to: string }> }>;
     initial: string;
 }
 

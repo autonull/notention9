@@ -43,8 +43,8 @@ export async function runAiGenerate(
         const result = await aiGenerateVariant(options);
         console.log(`Generated ${result.candidates.length} candidates for ${surfaceId}`);
         for (let i = 0; i < result.candidates.length; i++) {
-            const c = result.candidates[i];
-            console.log(`\n[${i + 1}] confidence=${c.confidence.toFixed(2)}`);
+            const c = result.candidates[i]!;
+            console.log(`\n[${i + 1}]! confidence=${c.confidence.toFixed(2)}`);
             console.log(`    template: ${c.variant.template ?? 'inherit'}`);
             console.log(`    description: ${c.variant.description}`);
             console.log(`    reasoning: ${c.reasoning}`);

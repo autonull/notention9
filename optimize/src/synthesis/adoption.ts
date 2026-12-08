@@ -40,8 +40,8 @@ export interface LedgerEntry {
     timestamp: string;
     actor: string;
     reason: string;
-    previousState?: string;
-    newState?: string;
+    previousState?: string | undefined;
+    newState?: string | undefined;
 }
 
 export class StrategyAdoption {

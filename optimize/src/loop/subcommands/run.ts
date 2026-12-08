@@ -13,8 +13,8 @@ import { getArtifactPaths, ensureDir } from '../artifactIO.js';
 
 interface LoopConfig {
     discovery: {
-        sourceDirs?: string[];
-        excludePatterns?: string[];
+        sourceDirs?: string[] | undefined;
+        excludePatterns?: string[] | undefined;
     };
     version: string;
 }
@@ -22,7 +22,7 @@ interface LoopConfig {
 interface StepResult {
     name: string;
     success: boolean;
-    message?: string;
+    message?: string | undefined;
 }
 
 const STEPS: Array<{

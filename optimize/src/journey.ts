@@ -32,15 +32,15 @@ export interface JourneySpec {
     journeysTouched: string[];
     seed: { notes: Note[]; settings: Partial<AppSettings> };
     steps: Step[];
-    teardown?: Step[];
+    teardown?: Step[] | undefined;
     status: 'draft' | 'ready';
     dimensions?: {
-        viewport?: string;
-        theme?: string;
-        profile?: string;
-        context?: string;
-        conditions?: string[];
-    };
+        viewport?: string | undefined;
+        theme?: string | undefined;
+        profile?: string | undefined;
+        context?: string | undefined;
+        conditions?: string[] | undefined;
+    } | undefined;
 }
 
 // Use loose schema for Target to avoid AriaRole constraint issues

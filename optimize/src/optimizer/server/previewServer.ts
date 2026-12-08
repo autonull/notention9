@@ -52,9 +52,9 @@ async function waitForServerReady(url: string, timeoutMs: number = PREVIEW_START
 }
 
 export interface PreviewServerConfig {
-    port?: number;
-    env?: Record<string, string>;
-    useProductionPreview?: boolean;
+    port?: number | undefined;
+    env?: Record<string, string> | undefined;
+    useProductionPreview?: boolean | undefined;
 }
 
 export interface PreviewServerResult {

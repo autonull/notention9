@@ -2,8 +2,8 @@ import type { UisgSurface, SurfaceVariant } from './types.js';
 import type { SeamRole, ParamDef } from '@notention/core/ui/strategy';
 
 export interface ResolvedSurface extends UisgSurface {
-    _resolvedVariant?: string;
-    strategyOverrides?: Partial<Record<SeamRole, string>>;
+    _resolvedVariant?: string | undefined;
+    strategyOverrides?: Partial<Record<SeamRole, string>> | undefined;
 }
 
 function deepMerge(base: Record<string, unknown>, override: Record<string, unknown>): Record<string, unknown> {

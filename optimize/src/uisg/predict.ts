@@ -26,8 +26,8 @@ export interface TrainingSample {
     };
     metadata: {
         journey: string;
-        variant?: string;
-        context?: string;
+        variant?: string | undefined;
+        context?: string | undefined;
         theme: string;
         viewport: string;
         timestamp: string;
@@ -61,8 +61,8 @@ export interface PredictiveModel {
 
 export interface PredictionInput {
     journey: string;
-    variant?: string;
-    context?: string;
+    variant?: string | undefined;
+    context?: string | undefined;
     theme: string;
     viewport: string;
     graphDiff?: {
@@ -103,11 +103,11 @@ interface RunRecord {
     status: string;
     timestamp: string;
     dimensions?: {
-        viewport?: string;
-        theme?: string;
-        profile?: string;
-        variant?: string;
-        context?: string;
+        viewport?: string | undefined;
+        theme?: string | undefined;
+        profile?: string | undefined;
+        variant?: string | undefined;
+        context?: string | undefined;
     };
 }
 
@@ -117,8 +117,8 @@ interface MatrixCell {
     profile: string;
     viewport: string;
     theme: string;
-    context?: string;
-    variant?: string;
+    context?: string | undefined;
+    variant?: string | undefined;
     status: string;
     durationMs: number;
     runId: string;
@@ -392,10 +392,10 @@ function generateSyntheticSamples(existingSamples?: TrainingSample[]): TrainingS
     // Generate synthetic samples with LINEAR relationships so the model can learn them
     // We'll create a deterministic mapping from features to targets
     for (let i = 0; i < 100; i++) {
-        const journey = journeys[i % journeys.length];
-        const context = contexts[i % contexts.length];
-        const theme = themes[i % themes.length];
-        const viewport = viewports[i % viewports.length];
+        const journey = journeys[i % journeys.length]!;
+        const context = contexts[i % contexts.length]!;
+        const theme = themes[i % themes.length]!;
+        const viewport = viewports[i % viewports.length]!;
         const variant = variants[i % variants.length];
 
         // Linear relationships:
@@ -490,15 +490,15 @@ function standardizeFeatures(samples: TrainingSample[]): { features: number[][];
 
     const features = samples.map(s => featureNames.map(name => s.features[name] ?? 0));
 
-    const means = featureNames.map((_, j) => features.reduce((sum, row) => sum + row[j], 0) / n);
+    const means = featureNames.map((_, j) => features.reduce((sum, row) => sum + row[j]!, 0) / n);
     const stds = featureNames.map((_, j) => {
-        const mean = means[j];
-        const variance = features.reduce((sum, row) => sum + Math.pow(row[j] - mean, 2), 0) / n;
+        const mean = means[j]!;
+        const variance = features.reduce((sum, row) => sum + Math.pow(row[j]! - mean, 2), 0) / n;
         return Math.sqrt(variance) || 1;
     });
 
     const standardized = features.map(row =>
-        featureNames.map((_, j) => (row[j] - means[j]) / stds[j])
+        featureNames.map((_, j) => (row[j]! - means[j]!) / stds[j]!)
     );
 
     return { features: standardized, means, stds, featureNames };
@@ -506,7 +506,7 @@ function standardizeFeatures(samples: TrainingSample[]): { features: number[][];
 
 function linearRegression(X: number[][], y: number[], lambda: number = 1.0): { intercept: number; weights: number[] } {
     const n = X.length;
-    const d = X[0].length;
+    const d = X[0]!.length;
 
     // Add bias column
     const Xb = X.map(row => [1, ...row]);
@@ -517,23 +517,23 @@ function linearRegression(X: number[][], y: number[], lambda: number = 1.0): { i
 
     for (let i = 0; i < n; i++) {
         for (let j = 0; j <= d; j++) {
-            Xty[j] += Xb[i][j] * y[i];
+            Xty[j]! += Xb[i]![j]! * y[i]!;
             for (let k = 0; k <= d; k++) {
-                XtX[j][k] += Xb[i][j] * Xb[i][k];
+                XtX[j]![k]! += Xb[i]![j]! * Xb[i]![k]!;
             }
         }
     }
 
     // Add ridge regularization (don't regularize intercept)
     for (let j = 1; j <= d; j++) {
-        XtX[j][j] += lambda;
+        XtX[j]![j]! += lambda;
     }
 
     // Solve using matrix inversion
     const inv = invertMatrix(XtX);
     const coeffs = multiplyMatrixVector(inv, Xty);
 
-    return { intercept: coeffs[0], weights: coeffs.slice(1) };
+    return { intercept: coeffs[0]!, weights: coeffs.slice(1) };
 }
 
 function invertMatrix(m: number[][]): number[][] {
@@ -545,33 +545,33 @@ function invertMatrix(m: number[][]): number[][] {
         // Find pivot
         let pivot = col;
         for (let row = col + 1; row < n; row++) {
-            if (Math.abs(aug[row][col]) > Math.abs(aug[pivot][col])) {
+            if (Math.abs(aug[row]![col]!) > Math.abs(aug[pivot]![col]!)) {
                 pivot = row;
             }
         }
 
-        if (Math.abs(aug[pivot][col]) < 1e-10) {
+        if (Math.abs(aug[pivot]![col]!) < 1e-10) {
             // Singular matrix, return identity
             return Array(n).fill(0).map((_, i) => Array(n).fill(0).map((_, j) => i === j ? 1 : 0));
         }
 
         // Swap rows
         if (pivot !== col) {
-            [aug[col], aug[pivot]] = [aug[pivot], aug[col]];
+            [aug[col]!, aug[pivot]!] = [aug[pivot]!, aug[col]!];
         }
 
         // Normalize pivot row
-        const pivotVal = aug[col][col];
+        const pivotVal = aug[col]![col]!;
         for (let j = 0; j < 2 * n; j++) {
-            aug[col][j] /= pivotVal;
+            aug[col]![j]! /= pivotVal;
         }
 
         // Eliminate other rows
         for (let row = 0; row < n; row++) {
             if (row === col) continue;
-            const factor = aug[row][col];
+            const factor = aug[row]![col]!;
             for (let j = 0; j < 2 * n; j++) {
-                aug[row][j] -= factor * aug[col][j];
+                aug[row]![j]! -= factor * aug[col]![j]!;
             }
         }
     }
@@ -580,25 +580,25 @@ function invertMatrix(m: number[][]): number[][] {
 }
 
 function multiplyMatrixVector(m: number[][], v: number[]): number[] {
-    return m.map(row => row.reduce((sum, val, j) => sum + val * v[j], 0));
+    return m.map(row => row.reduce((sum, val, j) => sum + val * v[j]!, 0));
 }
 
 function predict(features: Record<string, number>, coeffs: { intercept: number; weights: Record<string, number> }, featureNames: string[], means?: number[], stds?: number[]): number {
     let result = coeffs.intercept;
     for (let i = 0; i < featureNames.length; i++) {
         const name = featureNames[i];
-        let value = features[name] ?? 0;
+        let value = features[name!] ?? 0;
         if (means && stds) {
-            value = (value - means[i]) / (stds[i] || 1);
+            value = (value - means[i]!) / (stds[i]! || 1);
         }
-        result += (coeffs.weights[name] ?? 0) * value;
+        result += (coeffs.weights[name!] ?? 0) * value;
     }
     return result;
 }
 
 function computeMAE(predictions: number[], actuals: number[]): number {
     if (predictions.length === 0) return 0;
-    return predictions.reduce((sum, pred, i) => sum + Math.abs(pred - actuals[i]), 0) / predictions.length;
+    return predictions.reduce((sum, pred, i) => sum + Math.abs(pred - actuals[i]!), 0) / predictions.length;
 }
 
 export function trainModel(): PredictiveModel {
@@ -619,7 +619,7 @@ export function trainModel(): PredictiveModel {
 
     // Apply same standardization to test
     const testXStd = testSamples.map(s =>
-        featureNames.map((name, j) => ((s.features[name] ?? 0) - means[j]) / stds[j])
+        featureNames.map((name, j) => ((s.features[name]! ?? 0) - means[j]!) / stds[j]!)
     );
 
     const targets = {
@@ -640,11 +640,11 @@ export function trainModel(): PredictiveModel {
 
     // Convert weights to named object
     const namedCoeffs: ModelCoefficients = {
-        taskTimeMs: { intercept: coefficients.taskTimeMs.intercept, weights: Object.fromEntries(featureNames.map((n, i) => [n, coefficients.taskTimeMs.weights[i]])) },
-        bundleSizeKb: { intercept: coefficients.bundleSizeKb.intercept, weights: Object.fromEntries(featureNames.map((n, i) => [n, coefficients.bundleSizeKb.weights[i]])) },
-        matchF1: { intercept: coefficients.matchF1.intercept, weights: Object.fromEntries(featureNames.map((n, i) => [n, coefficients.matchF1.weights[i]])) },
-        interactionCount: { intercept: coefficients.interactionCount.intercept, weights: Object.fromEntries(featureNames.map((n, i) => [n, coefficients.interactionCount.weights[i]])) },
-        errorCount: { intercept: coefficients.errorCount.intercept, weights: Object.fromEntries(featureNames.map((n, i) => [n, coefficients.errorCount.weights[i]])) },
+        taskTimeMs: { intercept: coefficients.taskTimeMs.intercept, weights: Object.fromEntries(featureNames.map((n, i) => [n, coefficients.taskTimeMs.weights[i]!])) },
+        bundleSizeKb: { intercept: coefficients.bundleSizeKb.intercept, weights: Object.fromEntries(featureNames.map((n, i) => [n, coefficients.bundleSizeKb.weights[i]!])) },
+        matchF1: { intercept: coefficients.matchF1.intercept, weights: Object.fromEntries(featureNames.map((n, i) => [n, coefficients.matchF1.weights[i]!])) },
+        interactionCount: { intercept: coefficients.interactionCount.intercept, weights: Object.fromEntries(featureNames.map((n, i) => [n, coefficients.interactionCount.weights[i]!])) },
+        errorCount: { intercept: coefficients.errorCount.intercept, weights: Object.fromEntries(featureNames.map((n, i) => [n, coefficients.errorCount.weights[i]!])) },
     };
 
     // Compute MAE on test set (use raw features, predict() will standardize)
@@ -687,7 +687,7 @@ export function trainModel(): PredictiveModel {
 function featuresToRecord(features: number[], featureNames: string[]): Record<string, number> {
     const obj: Record<string, number> = {};
     for (let i = 0; i < featureNames.length; i++) {
-        obj[featureNames[i]] = features[i];
+        obj[featureNames[i]!] = features[i]!;
     }
     return obj;
 }
@@ -781,9 +781,9 @@ export function filterVariantsByThreshold(
     variants: string[],
     input: Omit<PredictionInput, 'variant'>,
     thresholds: {
-        maxTaskTimeMs?: number;
-        maxBundleSizeKb?: number;
-        minMatchF1?: number;
+        maxTaskTimeMs?: number | undefined;
+        maxBundleSizeKb?: number | undefined;
+        minMatchF1?: number | undefined;
     },
     model?: PredictiveModel
 ): string[] {

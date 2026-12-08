@@ -69,7 +69,7 @@ function findVariant(data: VariantsData, surface: string, id: string): VariantRe
     return variant;
 }
 
-export function listVariants(filter: { surface?: string; status?: SurfaceVariantStatus } = {}): VariantRecord[] {
+export function listVariants(filter: { surface?: string | undefined; status?: SurfaceVariantStatus | undefined } = {}): VariantRecord[] {
     return loadVariants().variants.filter(record =>
         (!filter.surface || record.surface === filter.surface) &&
         (!filter.status || record.status === filter.status));
@@ -120,11 +120,11 @@ export function createVariant(surface: string, id: string, patch: VariantPatch =
 }
 
 export interface PromoteVariantOptions {
-    metrics?: VariantMetrics;
-    evidence?: Partial<VariantEvidence>;
-    requirements?: EvidenceRequirements;
+    metrics?: VariantMetrics | undefined;
+    evidence?: Partial<VariantEvidence> | undefined;
+    requirements?: EvidenceRequirements | undefined;
     /** Effect risk of the surface's capabilities; selects the evidence tier (default consequential). */
-    effectRisk?: EffectRisk;
+    effectRisk?: EffectRisk | undefined;
 }
 
 export function promoteVariant(surface: string, id: string, options: PromoteVariantOptions = {}): VariantRecord {

@@ -29,7 +29,7 @@ export interface DecisionPolicy {
         manualA11yReview: boolean;
         humanSessions: number;
         /** Effect risk tiering the evidence gate; absent = consequential (human evidence required). */
-        effectRisk?: EffectRisk;
+        effectRisk?: EffectRisk | undefined;
     };
     softGates: {
         taskTimeMs: { weight: number; target: number };
@@ -37,8 +37,8 @@ export interface DecisionPolicy {
         matchF1: { weight: number; target: number };
     };
     visualThreshold: number;
-    perSurfaceOverrides?: Record<string, Partial<DecisionPolicy>>;
-    perJourneyOverrides?: Record<string, Partial<DecisionPolicy>>;
+    perSurfaceOverrides?: Record<string, Partial<DecisionPolicy>> | undefined;
+    perJourneyOverrides?: Record<string, Partial<DecisionPolicy>> | undefined;
 }
 
 export interface VariantDecision {
@@ -48,7 +48,7 @@ export interface VariantDecision {
     hardGateFailures: string[];
     softScore: number;
     metrics: CellMetrics;
-    baseline?: CellMetrics;
+    baseline?: CellMetrics | undefined;
     evidence: VariantEvidence;
     evidenceStatus: PromotionStatus;
     evidenceReasons: string[];
@@ -63,9 +63,9 @@ export interface CellMetrics {
     toneViolations: number;
     typeErrors: number;
     accessibilityViolations: number;
-    matchF1?: number;
-    matchPrecision?: number;
-    matchRecall?: number;
+    matchF1?: number | undefined;
+    matchPrecision?: number | undefined;
+    matchRecall?: number | undefined;
 }
 
 export interface DecisionResult {
@@ -79,9 +79,9 @@ export interface DecisionResult {
 
 export interface Baseline {
     journey: string;
-    variant?: string;
+    variant?: string | undefined;
     metrics: CellMetrics;
-    visualPass?: boolean;
+    visualPass?: boolean | undefined;
     sampleCount: number;
     updatedAt: string;
 }

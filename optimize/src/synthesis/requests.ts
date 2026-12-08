@@ -18,12 +18,12 @@ export interface T4Request {
     evidence: T4Evidence;
     constraints: T4Constraints;
     acceptance: string[];
-    proposedSeam?: StrategySpec['seam'];
+    proposedSeam?: StrategySpec['seam'] | undefined;
     priority: 'low' | 'medium' | 'high' | 'critical';
     createdAt: string;
     createdBy: 'system' | 'human';
     status: 'open' | 'assigned' | 'in-progress' | 'review' | 'done' | 'rejected';
-    assignee?: string;
+    assignee?: string | undefined;
 }
 
 export interface T4Evidence {
@@ -32,17 +32,17 @@ export interface T4Evidence {
     failureSignals: string[];
     impactScore: number; // frequency × severity × recoverability × reach
     affectedWorkflows: string[];
-    baselineMetrics?: Record<string, number>;
-    suggestedSolution?: string;
+    baselineMetrics?: Record<string, number> | undefined;
+    suggestedSolution?: string | undefined;
 }
 
 export interface T4Constraints {
     must: string[];
     may: string[];
     mustNot: string[];
-    deadline?: string;
-    estimatedEffort?: 'small' | 'medium' | 'large';
-    dependencies?: string[];
+    deadline?: string | undefined;
+    estimatedEffort?: 'small' | 'medium' | 'large' | undefined;
+    dependencies?: string[] | undefined;
 }
 
 export interface T4RequestDir {
@@ -56,11 +56,11 @@ export interface T4RequestDir {
 export function createT4Request(
     evidence: T4Evidence,
     options: {
-        type?: T4Request['type'];
-        proposedSeam?: StrategySpec['seam'];
-        priority?: T4Request['priority'];
-        createdBy?: 'system' | 'human';
-        constraints?: Partial<T4Constraints>;
+        type?: T4Request['type'] | undefined;
+        proposedSeam?: StrategySpec['seam'] | undefined;
+        priority?: T4Request['priority'] | undefined;
+        createdBy?: 'system' | 'human' | undefined;
+        constraints?: Partial<T4Constraints> | undefined;
     } = {}
 ): T4Request {
     const id = `t4-${evidence.problemStatement.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40)}-${Date.now()}`;

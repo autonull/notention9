@@ -50,8 +50,8 @@
       "types": "./dist/storage/migrations.d.ts"
     },
     "./config": {
-      "import": "./dist/config.js",
-      "node": "./dist/config.js",
+      "import": "./dist/config/index.js",
+      "node": "./dist/config/index.js",
       "browser": "./dist/browser/config.js"
     },
     "./suggestions": {
@@ -68,11 +68,6 @@
       "import": "./dist/extraction/index.js",
       "node": "./dist/extraction/index.js",
       "browser": "./dist/browser/extraction/index.js"
-    },
-    "./extraction/deterministic": {
-      "import": "./dist/extraction/deterministic.js",
-      "node": "./dist/extraction/deterministic.js",
-      "browser": "./dist/browser/extraction/deterministic.js"
     },
     "./extraction/propertyGrounding": {
       "import": "./dist/extraction/propertyGrounding.js",
@@ -175,8 +170,7 @@
     },
     "./test-utils": {
       "import": "./dist/test-utils/index.js",
-      "node": "./dist/test-utils/index.js",
-      "browser": "./dist/browser/test-utils/index.js"
+      "node": "./dist/test-utils/index.js"
     },
     "./validation": {
       "import": "./dist/validation/index.js",
@@ -211,17 +205,17 @@
     "./eval/caseManifest": {
       "import": "./dist/eval/caseManifest.js",
       "node": "./dist/eval/caseManifest.js",
-      "browser": "./dist/eval/caseManifest.browser.js"
+      "browser": "./dist/browser/eval/caseManifest.js"
     },
     "./eval/verdict": {
       "import": "./dist/eval/verdict.js",
       "node": "./dist/eval/verdict.js",
-      "browser": "./dist/eval/verdict.browser.js"
+      "browser": "./dist/browser/eval/verdict.js"
     },
     "./eval/quality": {
       "import": "./dist/eval/quality.js",
       "node": "./dist/eval/quality.js",
-      "browser": "./dist/eval/quality.browser.js"
+      "browser": "./dist/browser/eval/quality.js"
     },
     "./matching": {
       "import": "./dist/matching/index.js",
@@ -246,12 +240,12 @@
     "./telemetry/ledger": {
       "import": "./dist/telemetry/ledger.js",
       "node": "./dist/telemetry/ledger.js",
-      "browser": "./dist/telemetry/ledger.browser.js"
+      "browser": "./dist/browser/telemetry/ledger.js"
     },
     "./telemetry/revisionStore": {
       "import": "./dist/telemetry/revisionStore.js",
       "node": "./dist/telemetry/revisionStore.js",
-      "browser": "./dist/telemetry/revisionStore.browser.js"
+      "browser": "./dist/browser/telemetry/revisionStore.js"
     },
     "./telemetry/constants": {
       "import": "./dist/telemetry/constants.js",
@@ -260,33 +254,23 @@
     },
     "./optimizer": {
       "import": "./dist/optimizer/index.js",
-      "node": "./dist/optimizer/index.js",
-      "browser": "./dist/browser/optimizer/index.js"
+      "node": "./dist/optimizer/index.js"
     },
     "./optimizer/candidateGenerators": {
       "import": "./dist/optimizer/candidateGenerators.js",
-      "node": "./dist/optimizer/candidateGenerators.js",
-      "browser": "./dist/browser/optimizer/candidateGenerators.js"
+      "node": "./dist/optimizer/candidateGenerators.js"
     },
     "./optimizer/budgetAllocators": {
       "import": "./dist/optimizer/budgetAllocators.js",
-      "node": "./dist/optimizer/budgetAllocators.js",
-      "browser": "./dist/browser/optimizer/budgetAllocators.js"
+      "node": "./dist/optimizer/budgetAllocators.js"
     },
     "./optimizer/strategyLoader": {
       "import": "./dist/optimizer/strategyLoader.js",
-      "node": "./dist/optimizer/strategyLoader.js",
-      "browser": "./dist/browser/optimizer/strategyLoader.js"
-    },
-    "./optimizer/resolutionPipeline": {
-      "import": "./dist/optimizer/resolutionPipeline.js",
-      "node": "./dist/optimizer/resolutionPipeline.js",
-      "browser": "./dist/browser/optimizer/resolutionPipeline.js"
+      "node": "./dist/optimizer/strategyLoader.js"
     },
     "./optimizer/declarativeConfig": {
       "import": "./dist/optimizer/declarativeConfig.js",
-      "node": "./dist/optimizer/declarativeConfig.js",
-      "browser": "./dist/browser/optimizer/declarativeConfig.js"
+      "node": "./dist/optimizer/declarativeConfig.js"
     },
     "./schemas": {
       "import": "./dist/schemas/index.js",
@@ -319,9 +303,8 @@
       "browser": "./dist/browser/utils/signals.js"
     },
     "./optimizer/types": {
-      "import": "./dist/optimizer/index.js",
-      "node": "./dist/optimizer/index.js",
-      "browser": "./dist/browser/optimizer/index.js"
+      "import": "./dist/optimizer/types.js",
+      "node": "./dist/optimizer/types.js"
     },
     "./schemas/paramSpec": {
       "import": "./dist/schemas/paramSpec.js",

@@ -12,7 +12,7 @@ export interface ExtractionTestCase {
     name: string;
     input: string;
     expectedMinProperties: number;
-    expectedProperties?: Partial<Property>[];
+    expectedProperties?: Partial<Property>[] | undefined;
 }
 
 /**
@@ -24,7 +24,7 @@ export interface MatchTestCase {
     requestText: string;
     offerText: string;
     expectedMinScore: number;
-    expectedMaxScore?: number;
+    expectedMaxScore?: number | undefined;
 }
 
 /**

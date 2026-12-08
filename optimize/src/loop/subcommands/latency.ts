@@ -17,7 +17,7 @@ import {
 } from '../timeToMatch.js';
 
 export interface LatencyOptions extends SubcommandOptions {
-    evidencePath?: string;
+    evidencePath?: string | undefined;
 }
 
 export class LatencySubcommand extends BaseSubcommand {

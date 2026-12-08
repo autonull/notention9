@@ -7,7 +7,7 @@ export interface StatePath {
     description: string;
     source: string; // which hook/component provides it
     isArray: boolean;
-    elementType?: string;
+    elementType?: string | undefined;
 }
 
 export interface HookState {

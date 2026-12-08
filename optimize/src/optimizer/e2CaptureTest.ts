@@ -40,11 +40,11 @@ interface IntentCase {
         revisions: string[];
     };
     expected: {
-        minProperties?: number;
-        requiredKeys?: string[];
+        minProperties?: number | undefined;
+        requiredKeys?: string[] | undefined;
         outcome: 'captured' | 'elicited' | 'matched' | 'rendered';
-        matchMinRecall?: number;
-        matchMinPrecision?: number;
+        matchMinRecall?: number | undefined;
+        matchMinPrecision?: number | undefined;
     };
     metrics: ('completion' | 'steps' | 'corrections' | 'recall' | 'precision' | 'f1')[];
     tags: string[];
@@ -55,13 +55,13 @@ interface IntentCase {
 }
 
 export interface CaptureTestConfig {
-    headless?: boolean;
-    repetitions?: number;
+    headless?: boolean | undefined;
+    repetitions?: number | undefined;
     viewport?: { width: number; height: number };
-    output?: string;
-    baseURL?: string;
-    userDataDir?: string;
-    useExternalServer?: boolean;
+    output?: string | undefined;
+    baseURL?: string | undefined;
+    userDataDir?: string | undefined;
+    useExternalServer?: boolean | undefined;
 }
 
 interface ArmResult {
@@ -91,7 +91,7 @@ interface CaseArmResult {
     /** Whether the arm's patch reached the running app. */
     interventionApplied: boolean;
     interventionObservation: Record<string, unknown>;
-    error?: string;
+    error?: string | undefined;
 }
 
 interface ComparisonResult {
@@ -116,9 +116,9 @@ interface ExperimentVerdict {
 interface ArmDefinition {
     patch: Record<string, unknown>;
     /** Input-level effect, visible once the app is mounted. */
-    observeBefore?: (page: Page) => Promise<Record<string, unknown>>;
+    observeBefore?: (page: Page) => Promise<Record<string, unknown>> | undefined;
     /** Note-level effect, visible once the capture landed. */
-    observeAfter?: (page: Page) => Promise<Record<string, unknown>>;
+    observeAfter?: (page: Page) => Promise<Record<string, unknown>> | undefined;
     applied: (observation: Record<string, unknown>) => boolean;
 }
 

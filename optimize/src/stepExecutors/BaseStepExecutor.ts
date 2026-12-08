@@ -37,10 +37,10 @@ import { createObservabilityWrapper, type ObservabilityWrapper } from '@notentio
 export interface BaseExecutorContext {
     page: Page;
     step: Step;
-    target?: Target;
-    locator?: Locator;
+    target?: Target | undefined;
+    locator?: Locator | undefined;
     isModal: boolean;
-    modalName?: string;
+    modalName?: string | undefined;
     consoleEntries?: Array<{ type: string; text: string; location?: string }>;
 }
 
@@ -48,7 +48,7 @@ export interface BaseExecutorOptions<StepKind extends Step['kind']> {
     /** The step kind this executor handles (for validation) */
     kind: StepKind;
     /** Optional custom validator for the step */
-    validate?: (step: Step) => void;
+    validate?: (step: Step) => void | undefined;
     /** Execute function with prepared context */
     execute: (context: BaseExecutorContext) => Promise<StepExecutionResult>;
 }

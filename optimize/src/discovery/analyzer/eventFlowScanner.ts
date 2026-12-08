@@ -10,7 +10,7 @@ export interface EventHandler {
     element: string; // JSX element tag
     elementProps: Record<string, string>;
     line: number;
-    intent?: string;
+    intent?: string | undefined;
 }
 
 export interface ActionFlow {

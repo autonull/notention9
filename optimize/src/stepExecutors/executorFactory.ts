@@ -63,13 +63,13 @@ export function createExecutor<Kind extends Step['kind']>(options: {
     execute: (context: {
         page: Page;
         step: Step;
-        target?: Target;
-        locator?: Locator;
+        target?: Target | undefined;
+        locator?: Locator | undefined;
         isModal: boolean;
-        modalName?: string;
+        modalName?: string | undefined;
         consoleEntries?: Array<{ type: string; text: string; location?: string }>;
     }) => Promise<StepExecutionResult>;
-    validate?: (step: Step) => void;
+    validate?: (step: Step) => void | undefined;
 }): StepExecutor {
     return BaseStepExecutor.create({
         kind: options.kind,

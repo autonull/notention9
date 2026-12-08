@@ -12,8 +12,8 @@ let _cachedScannedStrategiesMtime: number = 0;
 interface ScannedSurface {
     id: string;
     component: string;
-    route?: string;
-    configKey?: string;
+    route?: string | undefined;
+    configKey?: string | undefined;
     file: string;
     exports: string[];
 }
@@ -21,7 +21,7 @@ interface ScannedSurface {
 interface ScannedNavigation {
     view: string;
     hash: string;
-    component?: string;
+    component?: string | undefined;
     file: string;
 }
 
@@ -78,7 +78,7 @@ function loadGeneratedStrategies(): StrategyConfig[] {
         throw new Error('Failed to parse STRATEGY_CONFIGS from generated definitions');
     }
 
-    _cachedGeneratedStrategies = JSON.parse(strategiesMatch[1]);
+    _cachedGeneratedStrategies = JSON.parse(strategiesMatch[1]!);
     _cachedGeneratedStrategiesMtime = statSync(defsPath).mtimeMs;
     return _cachedGeneratedStrategies;
 }
@@ -100,10 +100,10 @@ function walkDir(dir: string, filter: (file: string) => boolean): string[] {
 function extractExports(source: string): string[] {
     const exports: string[] = [];
     for (const match of source.matchAll(/export\s+(?:const|function|class|interface|type)\s+(\w+)/g)) {
-        exports.push(match[1]);
+        exports.push(match[1]!);
     }
     for (const match of source.matchAll(/export\s+\{([^}]+)\}/g)) {
-        const names = match[1].split(',').map(s => s.trim().split(/\s+/)[0]);
+        const names = match[1]!.split(',').map(s => s.trim().split(/\s+/)[0]!);
         exports.push(...names);
     }
     return exports;

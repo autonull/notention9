@@ -80,7 +80,6 @@ const journey: JourneySpec = {
             "label": "skeleton-flow.publish-gate"
         }
     ],
-    "teardown": [],
     "status": "draft",
     "dimensions": {
         "profile": "generated"

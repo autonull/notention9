@@ -322,9 +322,9 @@ export class JourneyGenerator {
 }
 
 export interface GenerationOptions {
-    projectRoot?: string;
-    includeTraceAssertions?: boolean;
-    includeAriaAssertions?: boolean;
+    projectRoot?: string | undefined;
+    includeTraceAssertions?: boolean | undefined;
+    includeAriaAssertions?: boolean | undefined;
 }
 
 export const journeyGenerator = new JourneyGenerator();

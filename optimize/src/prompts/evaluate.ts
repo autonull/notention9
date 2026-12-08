@@ -6,7 +6,7 @@ export interface GoldenCase {
     name: string;
     input: string;
     expected: Property[];
-    forbidden?: Property[];
+    forbidden?: Property[] | undefined;
     expectedOutcome: 'suggested' | 'applied' | 'rejected' | 'invalid' | 'refused';
 }
 

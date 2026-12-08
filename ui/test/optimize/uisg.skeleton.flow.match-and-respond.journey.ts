@@ -169,7 +169,6 @@ const journey: JourneySpec = {
             "label": "skeleton-flow.match-and-respond"
         }
     ],
-    "teardown": [],
     "status": "draft",
     "dimensions": {
         "profile": "generated"

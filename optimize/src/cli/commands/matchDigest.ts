@@ -103,13 +103,13 @@ export class MatchDigestCommand extends Command {
     ];
 
     async execute(args: {
-        days?: number;
-        json?: boolean;
-        top?: number;
-        minScore?: number;
-        quietStart?: number;
-        quietEnd?: number;
-        enabled?: boolean;
+        days?: number | undefined;
+        json?: boolean | undefined;
+        top?: number | undefined;
+        minScore?: number | undefined;
+        quietStart?: number | undefined;
+        quietEnd?: number | undefined;
+        enabled?: boolean | undefined;
         positionals: string[];
     }): Promise<number> {
         try {

@@ -17,13 +17,13 @@ export interface EvidenceBundle {
 }
 
 export interface PromptTrace {
-    runId?: string;
+    runId?: string | undefined;
     promptId: string;
     version: string;
-    input?: unknown;
-    context?: Record<string, unknown>;
-    output?: unknown;
-    parsed?: unknown;
+    input?: unknown | undefined;
+    context?: Record<string, unknown> | undefined;
+    output?: unknown | undefined;
+    parsed?: unknown | undefined;
     confidence: number | null;
     durationMs: number;
     outcome: 'applied' | 'suggested' | 'rejected' | 'invalid' | 'refused';
@@ -31,7 +31,7 @@ export interface PromptTrace {
 }
 
 export interface ActionTrace {
-    runId?: string;
+    runId?: string | undefined;
     source: 'ui' | 'agent' | 'cli' | 'optimize';
     intent: string;
     toolCalls?: Array<{ name: string; phase: 'request' | 'result' | 'blocked' }>;

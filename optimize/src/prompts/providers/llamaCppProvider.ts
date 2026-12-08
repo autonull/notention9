@@ -11,26 +11,26 @@ import { collectOntologyKeysInTree } from '@notention/core';
 
 export interface LlamaCppProviderOptions {
     /** Embedded mode: path to GGUF model file */
-    modelPath?: string;
+    modelPath?: string | undefined;
     /** Server mode: URL of OpenAI-compatible llama.cpp server (e.g., http://localhost:8080/v1) */
-    serverUrl?: string;
+    serverUrl?: string | undefined;
     /** Model name for server mode (e.g., "Qwen2.5-7B-Instruct") */
-    modelName?: string;
+    modelName?: string | undefined;
     /** Temperature (0 for deterministic) */
-    temperature?: number;
+    temperature?: number | undefined;
     /** Context size */
-    contextSize?: number;
+    contextSize?: number | undefined;
     /** GPU layers: number, 'max', or 'auto' */
-    gpuLayers?: number | 'max' | 'auto';
+    gpuLayers?: number | 'max' | 'auto' | undefined;
     /** Few-shot bank for retrieval-augmented prompting */
-    fewShotBank?: readonly LabelledCase[];
-    fewShotCount?: number;
+    fewShotBank?: readonly LabelledCase[] | undefined;
+    fewShotCount?: number | undefined;
     /** Custom system prompt (overrides default ontology-derived prompt) */
-    systemPrompt?: string;
+    systemPrompt?: string | undefined;
     /** Dispose model between extractions to free VRAM (slower but fits larger models) */
-    disposeBetweenCases?: boolean;
+    disposeBetweenCases?: boolean | undefined;
     /** Enable chain-of-thought scratchpad (off by default) */
-    useCoT?: boolean;
+    useCoT?: boolean | undefined;
 }
 
 export class LlamaCppProvider implements Provider {

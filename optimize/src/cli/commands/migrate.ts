@@ -3,11 +3,11 @@ import {STORAGE_SCHEMA_VERSION, migrateStorageSchema, dryRunMigration, type Stor
 import type {Note, AppSettings} from '@notention/core/types/index.js';
 
 interface MigrateCommandArgs extends ParsedArgs {
-    dryRun?: boolean;
-    json?: boolean;
-    targetVersion?: number;
-    input?: string;
-    apply?: boolean;
+    dryRun?: boolean | undefined;
+    json?: boolean | undefined;
+    targetVersion?: number | undefined;
+    input?: string | undefined;
+    apply?: boolean | undefined;
 }
 
 interface ApplyResult {

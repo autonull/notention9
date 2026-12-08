@@ -2,8 +2,8 @@ import { getReadyJourneys, getJourneyAliases } from './registry.js';
 
 export interface OptimizeIntent {
     action: 'optimize' | 'reproduce' | 'findings';
-    journey?: string;
-    target?: string;
+    journey?: string | undefined;
+    target?: string | undefined;
     constraints: { privacy?: 'private' | 'public'; noisySpeech?: boolean };
     mode: 'report-only';
 }

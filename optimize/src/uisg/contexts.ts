@@ -14,7 +14,7 @@ export type ContextModality = 'pointer' | 'keyboard' | 'touch';
 
 export interface ContextProfile {
     id: string;
-    extends?: string;
+    extends?: string | undefined;
     name: string;
     description: string;
     actor: string;

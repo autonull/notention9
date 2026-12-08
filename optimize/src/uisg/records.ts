@@ -18,7 +18,7 @@ export type FindingStatus = 'open' | 'fixed' | 'verified' | 'wontfix';
 export interface EvidenceBundle {
     source: EvidenceSource;
     refs: string[];
-    commit?: string;
+    commit?: string | undefined;
     date: string;
     confidence: 'high' | 'medium' | 'low';
 }
@@ -63,11 +63,11 @@ export interface RunRecord {
     status: 'passed' | 'failed' | 'skipped' | 'error';
     timestamp: string;
     dimensions?: {
-        viewport?: string;
-        theme?: string;
-        profile?: string;
-        context?: string;
-        variant?: string;
+        viewport?: string | undefined;
+        theme?: string | undefined;
+        profile?: string | undefined;
+        context?: string | undefined;
+        variant?: string | undefined;
     };
 }
 
@@ -78,13 +78,13 @@ export interface FindingRecord {
     impact: string;
     suggestedChange: string;
     severity: 'low' | 'medium' | 'high';
-    nodeId?: string;
+    nodeId?: string | undefined;
     status: FindingStatus;
     createdAt: string;
     updatedAt: string;
-    fixedAt?: string;
-    fixedBy?: string;
-    verificationRunId?: string;
+    fixedAt?: string | undefined;
+    fixedBy?: string | undefined;
+    verificationRunId?: string | undefined;
 }
 
 function generateFindingId(): string {
@@ -142,8 +142,8 @@ export function markFindingFixed(findingId: string, fixedBy: string, verificatio
     const idx = findings.findIndex(f => f.id === findingId);
     if (idx === -1) return null;
 
-    findings[idx] = {
-        ...findings[idx],
+    findings[idx]! = {
+        ...findings[idx]!,
         status: 'fixed',
         fixedAt: new Date().toISOString(),
         fixedBy,
@@ -152,7 +152,7 @@ export function markFindingFixed(findingId: string, fixedBy: string, verificatio
     };
 
     writeFileSync(FINDINGS_FILE, findings.map(f => JSON.stringify(f)).join('\n') + '\n');
-    return findings[idx];
+    return findings[idx]!;
 }
 
 export function verifyFinding(findingId: string, verificationRunId: string): FindingRecord | null {
@@ -160,15 +160,15 @@ export function verifyFinding(findingId: string, verificationRunId: string): Fin
     const idx = findings.findIndex(f => f.id === findingId);
     if (idx === -1) return null;
 
-    findings[idx] = {
-        ...findings[idx],
+    findings[idx]! = {
+        ...findings[idx]!,
         status: 'verified',
         verificationRunId,
         updatedAt: new Date().toISOString(),
     };
 
     writeFileSync(FINDINGS_FILE, findings.map(f => JSON.stringify(f)).join('\n') + '\n');
-    return findings[idx];
+    return findings[idx]!;
 }
 
 export function transitionLifecycle(
@@ -183,7 +183,7 @@ export function transitionLifecycle(
     const nodeIdx = graph.nodes.findIndex(n => n.id === nodeId);
     if (nodeIdx === -1) throw new Error(`Node ${nodeId} not found`);
 
-    const from = graph.nodes[nodeIdx].status as LifecycleStatus;
+    const from = graph.nodes[nodeIdx]!.status as LifecycleStatus;
     const allowedTransitions: Record<LifecycleStatus, LifecycleStatus[]> = {
         implemented: ['partial', 'removed', 'rejected'],
         partial: ['implemented', 'planned', 'removed', 'rejected'],

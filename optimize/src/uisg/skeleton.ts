@@ -19,10 +19,10 @@ export interface SkeletonStep {
     id: string;
     name: string;
     kind: UisgStep['kind'];
-    action?: UisgStep['action'];
-    value?: string;
-    target?: UisgStep['target'];
-    statePath?: string;
+    action?: UisgStep['action'] | undefined;
+    value?: string | undefined;
+    target?: UisgStep['target'] | undefined;
+    statePath?: string | undefined;
     guardIds: string[];
     effects: SkeletonEffect[];
 }
@@ -36,7 +36,7 @@ export interface SkeletonFlow {
     id: string;
     name: string;
     intent: string;
-    route?: string;
+    route?: string | undefined;
     status: UisgStep['status'];
     steps: SkeletonStep[];
     guards: SkeletonGuard[];
@@ -51,8 +51,8 @@ export interface UisgSkeleton {
 }
 
 export interface BuildSkeletonOptions {
-    flowIds?: string[];
-    statuses?: UisgStep['status'][];
+    flowIds?: string[] | undefined;
+    statuses?: UisgStep['status'][] | undefined;
 }
 
 const PREVIEW_COMPONENT = 'ui/src/dev/GeneratedSkeleton.tsx';
@@ -225,7 +225,7 @@ function previewSteps(flow: SkeletonFlow): JourneyStep[] {
 
     const step = flow.steps.find(candidate => candidate.effects.length > 0);
     if (step) {
-        const effect = step.effects[0];
+        const effect = step.effects[0]!;
         steps.push(
             { kind: 'assertVisible', target: { testId: `skeleton-effect-${effect.id}` } },
             { kind: 'assertState', path: 'firedEffects.length', equals: 0 },

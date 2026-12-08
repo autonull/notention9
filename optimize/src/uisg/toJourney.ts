@@ -5,16 +5,16 @@ import type { UisgGraph, UisgStep } from './types.js';
 
 export interface ToJourneyOptions {
     seed: { notes: Note[]; settings: Partial<AppSettings> };
-    id?: string;
-    version?: number;
-    conditions?: string[];
-    status?: 'draft' | 'ready';
+    id?: string | undefined;
+    version?: number | undefined;
+    conditions?: string[] | undefined;
+    status?: 'draft' | 'ready' | undefined;
     dimensions?: {
-        viewport?: string;
-        theme?: string;
-        profile?: string;
-        context?: string;
-    };
+        viewport?: string | undefined;
+        theme?: string | undefined;
+        profile?: string | undefined;
+        context?: string | undefined;
+    } | undefined;
 }
 
 function compileStep(step: UisgStep): JourneyStep {

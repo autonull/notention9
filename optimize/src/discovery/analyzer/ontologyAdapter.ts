@@ -3,21 +3,21 @@ export interface OntologyProperty {
     type: 'string' | 'number' | 'boolean' | 'enum' | 'array';
     operators: string[];
     defaultOperator: string;
-    allowedValues?: string[];
+    allowedValues?: string[] | undefined;
     constraints?: {
-        required?: boolean;
-        minLength?: number;
-        maxLength?: number;
-        pattern?: string;
-        min?: number;
-        max?: number;
-        dependsOn?: string[];
-        conflictsWith?: string[];
+        required?: boolean | undefined;
+        minLength?: number | undefined;
+        maxLength?: number | undefined;
+        pattern?: string | undefined;
+        min?: number | undefined;
+        max?: number | undefined;
+        dependsOn?: string[] | undefined;
+        conflictsWith?: string[] | undefined;
     };
-    description?: string;
-    examples?: string[];
-    category?: string;
-    tags?: string[];
+    description?: string | undefined;
+    examples?: string[] | undefined;
+    category?: string | undefined;
+    tags?: string[] | undefined;
 }
 
 export interface OntologyData {

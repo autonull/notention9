@@ -23,7 +23,7 @@ import { OntologyView } from './OntologyView';
 import { SkillManagementView } from '../skills';
 import type { SettingsTab } from '@notention/core';
 import { SETTINGS_GROUPS } from '../../config/uiSurfaces';
-import { SettingsDirectory } from '../settings/SettingsDirectory';
+import { SettingsDirectory } from '../patterns/SettingsDirectory';
 import { SettingsWizard } from '../settings/SettingsWizard';
 import { useSettings } from '../../hooks/useSettingsContext';
 
@@ -68,7 +68,7 @@ export function SettingsView() {
     };
 
     const renderTab = () => {
-        if (showWizard) {
+        if (showWizard && settingsTab === 'general') {
             return (
               <SettingsWizard 
                 onComplete={handleWizardComplete} 
@@ -121,15 +121,16 @@ export function SettingsView() {
 
                 <div className="grid min-h-0 flex-1 gap-6 pb-6 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-10">
                     <SettingsDirectory
-                        groups={SETTINGS_GROUPS}
-                        showWizard={showWizard}
-                        onWizardComplete={handleWizardComplete}
-                        onWizardSkip={handleWizardSkip}
+                        value={settingsTab}
+                        onSelect={selectTab}
+                        rtl={isRTL}
                         className="hidden lg:block"
                     />
 
                     <section
                         id={`settings-panel-${settingsTab}`}
+                        role="tabpanel"
+                        aria-labelledby={`settings-tab-${settingsTab}`}
                         aria-label={activeLabel}
                         className="min-w-0 max-w-[840px] overflow-y-auto pb-10 custom-scrollbar"
                     >

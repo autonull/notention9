@@ -12,14 +12,14 @@ const SELECTION_FILE = resolve(ROOT, 'doc/uisg/selection.json');
 
 export interface SelectionRequest {
     feature: string;
-    context?: string;
-    profile?: string;
-    modality?: string;
-    theme?: string;
-    viewport?: string;
-    connectivity?: string;
-    locale?: string;
-    expertise?: string;
+    context?: string | undefined;
+    profile?: string | undefined;
+    modality?: string | undefined;
+    theme?: string | undefined;
+    viewport?: string | undefined;
+    connectivity?: string | undefined;
+    locale?: string | undefined;
+    expertise?: string | undefined;
 }
 
 export interface SelectionConflict {
@@ -76,7 +76,7 @@ function checkCardinality(node: UisgNode, graph: UisgGraph, index: ReturnType<ty
     const cardinality = node.source?.find(s => s.startsWith('cardinality:'));
     if (cardinality) {
         const [, maxStr] = cardinality.split(':');
-        const max = parseInt(maxStr, 10);
+        const max = parseInt(maxStr!, 10);
         if (!isNaN(max) && node.type === 'capability') {
             const seam = node.seam;
             if (seam) {
@@ -210,7 +210,7 @@ export function selectFeature(request: SelectionRequest, file: string = SELECTIO
 
     if (!satisfied && candidates.length > 0) {
         // Return the top candidate with its conflicts for human review
-        const top = candidates[0];
+        const top = candidates[0]!;
         const topConflicts = [
             ...checkRequires(top, validation.graph, index),
             ...checkExcludes(top, validation.graph, selected),

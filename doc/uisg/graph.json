@@ -24,7 +24,8 @@
           "metrics": {}
         }
       },
-      "defaultVariant": "bottom-sheet"
+      "defaultVariant": "bottom-sheet",
+      "source": []
     },
     {
       "id": "surface.mobile-arrange-menu",
@@ -40,7 +41,8 @@
           "status": "experimental",
           "metrics": {}
         }
-      }
+      },
+      "source": []
     },
     {
       "id": "surface.mobile-context-rail",
@@ -56,7 +58,8 @@
           "status": "experimental",
           "metrics": {}
         }
-      }
+      },
+      "source": []
     },
     {
       "id": "surface.mobile-map",
@@ -72,7 +75,8 @@
           "status": "experimental",
           "metrics": {}
         }
-      }
+      },
+      "source": []
     },
     {
       "id": "surface.mobile-header",
@@ -88,15 +92,15 @@
           "status": "experimental",
           "metrics": {}
         }
-      }
+      },
+      "source": []
     },
     {
       "id": "surface.settings-directory",
       "name": "Settings Directory",
-      "status": "planned",
+      "status": "implemented",
       "type": "surface",
       "component": "SettingsDirectory",
-      "template": "settings-wizard",
       "variants": {
         "grouped": {
           "template": "settings-wizard",
@@ -113,7 +117,10 @@
           "metrics": {}
         }
       },
-      "defaultVariant": "grouped"
+      "defaultVariant": "grouped",
+      "source": [
+        "ui/src/components/patterns/SettingsDirectory.tsx"
+      ]
     },
     {
       "id": "flow.help-system-completion",
@@ -122,7 +129,8 @@
       "type": "flow",
       "entry": "step.help-system-completion.0",
       "outcome": "User completes a help topic from start to finish",
-      "journey": "help-system-completion"
+      "journey": "help-system-completion",
+      "source": []
     },
     {
       "id": "step.help-system-completion.0",
@@ -133,7 +141,8 @@
       "target": {
         "testId": "open-help-system"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.help-system-completion.1",
@@ -144,7 +153,8 @@
       "target": {
         "testId": "browse-topics"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.help-system-completion.2",
@@ -155,7 +165,8 @@
       "target": {
         "testId": "select-topic"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.help-system-completion.3",
@@ -166,7 +177,8 @@
       "target": {
         "testId": "complete-steps"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.help-system-completion.4",
@@ -179,7 +191,8 @@
       },
       "action": "click",
       "statePath": "note.rate-topic",
-      "stateEquals": true
+      "stateEquals": true,
+      "source": []
     },
     {
       "id": "flow.help-search",
@@ -188,7 +201,8 @@
       "type": "flow",
       "entry": "step.help-search.0",
       "outcome": "User searches for help topic",
-      "journey": "help-search"
+      "journey": "help-search",
+      "source": []
     },
     {
       "id": "step.help-search.0",
@@ -199,7 +213,8 @@
       "target": {
         "testId": "open-help-system"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.help-search.1",
@@ -210,7 +225,8 @@
       "target": {
         "testId": "enter-search-query"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.help-search.2",
@@ -221,7 +237,8 @@
       "target": {
         "testId": "select-result"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.help-search.3",
@@ -234,7 +251,8 @@
       },
       "action": "click",
       "statePath": "note.view-topic",
-      "stateEquals": true
+      "stateEquals": true,
+      "source": []
     },
     {
       "id": "flow.help-video",
@@ -243,7 +261,8 @@
       "type": "flow",
       "entry": "step.help-video.0",
       "outcome": "User watches help video",
-      "journey": "help-video"
+      "journey": "help-video",
+      "source": []
     },
     {
       "id": "step.help-video.0",
@@ -254,7 +273,8 @@
       "target": {
         "testId": "open-help-topic"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.help-video.1",
@@ -265,7 +285,8 @@
       "target": {
         "testId": "play-video"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.help-video.2",
@@ -278,7 +299,8 @@
       },
       "action": "click",
       "statePath": "note.complete-video",
-      "stateEquals": true
+      "stateEquals": true,
+      "source": []
     },
     {
       "id": "flow.help-video-captions",
@@ -287,7 +309,8 @@
       "type": "flow",
       "entry": "step.help-video-captions.0",
       "outcome": "User enables captions while watching a help video",
-      "journey": "help-video-captions"
+      "journey": "help-video-captions",
+      "source": []
     },
     {
       "id": "step.help-video-captions.0",
@@ -298,7 +321,8 @@
       "target": {
         "testId": "open-help-topic"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.help-video-captions.1",
@@ -309,7 +333,8 @@
       "target": {
         "testId": "play-video"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.help-video-captions.2",
@@ -320,7 +345,8 @@
       "target": {
         "testId": "toggle-captions"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.help-video-captions.3",
@@ -333,7 +359,8 @@
       },
       "action": "click",
       "statePath": "note.verify-caption-visible",
-      "stateEquals": true
+      "stateEquals": true,
+      "source": []
     },
     {
       "id": "flow.help-interactive",
@@ -342,7 +369,8 @@
       "type": "flow",
       "entry": "step.help-interactive.0",
       "outcome": "User completes interactive demo",
-      "journey": "help-interactive"
+      "journey": "help-interactive",
+      "source": []
     },
     {
       "id": "step.help-interactive.0",
@@ -353,7 +381,8 @@
       "target": {
         "testId": "open-help-topic"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.help-interactive.1",
@@ -364,7 +393,8 @@
       "target": {
         "testId": "start-demo"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.help-interactive.2",
@@ -375,7 +405,8 @@
       "target": {
         "testId": "complete-demo-steps"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.help-interactive.3",
@@ -388,7 +419,8 @@
       },
       "action": "click",
       "statePath": "note.finish-demo",
-      "stateEquals": true
+      "stateEquals": true,
+      "source": []
     },
     {
       "id": "flow.help-progress",
@@ -397,7 +429,8 @@
       "type": "flow",
       "entry": "step.help-progress.0",
       "outcome": "User tracks progress across topics",
-      "journey": "help-progress"
+      "journey": "help-progress",
+      "source": []
     },
     {
       "id": "step.help-progress.0",
@@ -408,7 +441,8 @@
       "target": {
         "testId": "open-help-system"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.help-progress.1",
@@ -419,7 +453,8 @@
       "target": {
         "testId": "view-progress"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.help-progress.2",
@@ -432,7 +467,8 @@
       },
       "action": "click",
       "statePath": "note.resume-topic",
-      "stateEquals": true
+      "stateEquals": true,
+      "source": []
     },
     {
       "id": "flow.help-contextual",
@@ -441,7 +477,8 @@
       "type": "flow",
       "entry": "step.help-contextual.0",
       "outcome": "Help appears contextually (idle, error, feature gate)",
-      "journey": "help-contextual"
+      "journey": "help-contextual",
+      "source": []
     },
     {
       "id": "step.help-contextual.0",
@@ -452,7 +489,8 @@
       "target": {
         "testId": "trigger-condition-met"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.help-contextual.1",
@@ -463,7 +501,8 @@
       "target": {
         "testId": "help-prompt-shown"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.help-contextual.2",
@@ -474,7 +513,8 @@
       "target": {
         "testId": "user-accepts-help"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.help-contextual.3",
@@ -487,7 +527,8 @@
       },
       "action": "click",
       "statePath": "note.help-topic-opened",
-      "stateEquals": true
+      "stateEquals": true,
+      "source": []
     },
     {
       "id": "flow.empty-state-notes-all",
@@ -496,7 +537,8 @@
       "type": "flow",
       "entry": "step.empty-state-notes-all.0",
       "outcome": "New user sees empty notes view",
-      "journey": "empty-state-notes-all"
+      "journey": "empty-state-notes-all",
+      "source": []
     },
     {
       "id": "step.empty-state-notes-all.0",
@@ -507,7 +549,8 @@
       "target": {
         "testId": "view-empty-state"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.empty-state-notes-all.1",
@@ -518,7 +561,8 @@
       "target": {
         "testId": "click-primary-cta"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.empty-state-notes-all.2",
@@ -531,7 +575,8 @@
       },
       "action": "click",
       "statePath": "note.create-first-note",
-      "stateEquals": true
+      "stateEquals": true,
+      "source": []
     },
     {
       "id": "flow.empty-state-network",
@@ -540,7 +585,8 @@
       "type": "flow",
       "entry": "step.empty-state-network.0",
       "outcome": "User has no network connections",
-      "journey": "empty-state-network"
+      "journey": "empty-state-network",
+      "source": []
     },
     {
       "id": "step.empty-state-network.0",
@@ -551,7 +597,8 @@
       "target": {
         "testId": "view-empty-state"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.empty-state-network.1",
@@ -562,7 +609,8 @@
       "target": {
         "testId": "click-primary-cta"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.empty-state-network.2",
@@ -575,7 +623,8 @@
       },
       "action": "click",
       "statePath": "note.connect-identity",
-      "stateEquals": true
+      "stateEquals": true,
+      "source": []
     },
     {
       "id": "flow.empty-state-matches",
@@ -584,7 +633,8 @@
       "type": "flow",
       "entry": "step.empty-state-matches.0",
       "outcome": "User has no matches",
-      "journey": "empty-state-matches"
+      "journey": "empty-state-matches",
+      "source": []
     },
     {
       "id": "step.empty-state-matches.0",
@@ -595,7 +645,8 @@
       "target": {
         "testId": "view-empty-state"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.empty-state-matches.1",
@@ -606,7 +657,8 @@
       "target": {
         "testId": "click-primary-cta"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.empty-state-matches.2",
@@ -619,7 +671,8 @@
       },
       "action": "click",
       "statePath": "note.describe-need",
-      "stateEquals": true
+      "stateEquals": true,
+      "source": []
     },
     {
       "id": "flow.mobile-property-editor",
@@ -628,7 +681,8 @@
       "type": "flow",
       "entry": "step.mobile-property-editor.0",
       "outcome": "User edits property on mobile",
-      "journey": "mobile-property-editor"
+      "journey": "mobile-property-editor",
+      "source": []
     },
     {
       "id": "step.mobile-property-editor.0",
@@ -639,7 +693,8 @@
       "target": {
         "testId": "open-property-editor"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.mobile-property-editor.1",
@@ -650,7 +705,8 @@
       "target": {
         "testId": "fill-fields"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.mobile-property-editor.2",
@@ -661,7 +717,8 @@
       "target": {
         "testId": "handle-virtual-keyboard"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.mobile-property-editor.3",
@@ -674,7 +731,8 @@
       },
       "action": "click",
       "statePath": "note.confirm-changes",
-      "stateEquals": true
+      "stateEquals": true,
+      "source": []
     },
     {
       "id": "flow.mobile-arrange-menu",
@@ -683,7 +741,8 @@
       "type": "flow",
       "entry": "step.mobile-arrange-menu.0",
       "outcome": "User arranges items via bottom sheet",
-      "journey": "mobile-arrange-menu"
+      "journey": "mobile-arrange-menu",
+      "source": []
     },
     {
       "id": "step.mobile-arrange-menu.0",
@@ -694,7 +753,8 @@
       "target": {
         "testId": "open-arrange-menu"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.mobile-arrange-menu.1",
@@ -705,7 +765,8 @@
       "target": {
         "testId": "swipe-to-reorder"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.mobile-arrange-menu.2",
@@ -718,7 +779,8 @@
       },
       "action": "click",
       "statePath": "note.dismiss-sheet",
-      "stateEquals": true
+      "stateEquals": true,
+      "source": []
     },
     {
       "id": "flow.mobile-context-rail",
@@ -727,7 +789,8 @@
       "type": "flow",
       "entry": "step.mobile-context-rail.0",
       "outcome": "User navigates context rail",
-      "journey": "mobile-context-rail"
+      "journey": "mobile-context-rail",
+      "source": []
     },
     {
       "id": "step.mobile-context-rail.0",
@@ -738,7 +801,8 @@
       "target": {
         "testId": "open-context-rail"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.mobile-context-rail.1",
@@ -749,7 +813,8 @@
       "target": {
         "testId": "swipe-tabs"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.mobile-context-rail.2",
@@ -762,7 +827,8 @@
       },
       "action": "click",
       "statePath": "note.select-tab",
-      "stateEquals": true
+      "stateEquals": true,
+      "source": []
     },
     {
       "id": "flow.mobile-map",
@@ -771,7 +837,8 @@
       "type": "flow",
       "entry": "step.mobile-map.0",
       "outcome": "User interacts with map on mobile",
-      "journey": "mobile-map"
+      "journey": "mobile-map",
+      "source": []
     },
     {
       "id": "step.mobile-map.0",
@@ -782,7 +849,8 @@
       "target": {
         "testId": "open-map"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.mobile-map.1",
@@ -793,7 +861,8 @@
       "target": {
         "testId": "tap-fab"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.mobile-map.2",
@@ -806,7 +875,8 @@
       },
       "action": "click",
       "statePath": "note.use-geolocation",
-      "stateEquals": true
+      "stateEquals": true,
+      "source": []
     },
     {
       "id": "flow.mobile-header",
@@ -815,7 +885,8 @@
       "type": "flow",
       "entry": "step.mobile-header.0",
       "outcome": "User opens sidebar via hamburger",
-      "journey": "mobile-header"
+      "journey": "mobile-header",
+      "source": []
     },
     {
       "id": "step.mobile-header.0",
@@ -826,7 +897,8 @@
       "target": {
         "testId": "tap-hamburger"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.mobile-header.1",
@@ -837,7 +909,8 @@
       "target": {
         "testId": "sidebar-opens"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.mobile-header.2",
@@ -850,7 +923,8 @@
       },
       "action": "click",
       "statePath": "note.navigate",
-      "stateEquals": true
+      "stateEquals": true,
+      "source": []
     },
     {
       "id": "flow.settings-task",
@@ -859,7 +933,8 @@
       "type": "flow",
       "entry": "step.settings-task.0",
       "outcome": "User completes a settings task",
-      "journey": "settings-task"
+      "journey": "settings-task",
+      "source": []
     },
     {
       "id": "step.settings-task.0",
@@ -870,7 +945,8 @@
       "target": {
         "testId": "open-settings"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.settings-task.1",
@@ -881,7 +957,8 @@
       "target": {
         "testId": "search-or-browse"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.settings-task.2",
@@ -892,7 +969,8 @@
       "target": {
         "testId": "modify-setting"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.settings-task.3",
@@ -905,7 +983,8 @@
       },
       "action": "click",
       "statePath": "note.verify-change",
-      "stateEquals": true
+      "stateEquals": true,
+      "source": []
     },
     {
       "id": "flow.settings-wizard",
@@ -914,7 +993,8 @@
       "type": "flow",
       "entry": "step.settings-wizard.0",
       "outcome": "New user completes first-run wizard",
-      "journey": "settings-wizard"
+      "journey": "settings-wizard",
+      "source": []
     },
     {
       "id": "step.settings-wizard.0",
@@ -925,7 +1005,8 @@
       "target": {
         "testId": "open-settings-first-run"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.settings-wizard.1",
@@ -936,7 +1017,8 @@
       "target": {
         "testId": "complete-wizard-steps"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.settings-wizard.2",
@@ -949,7 +1031,8 @@
       },
       "action": "click",
       "statePath": "note.finish-wizard",
-      "stateEquals": true
+      "stateEquals": true,
+      "source": []
     },
     {
       "id": "flow.capture-and-edit",
@@ -958,7 +1041,8 @@
       "type": "flow",
       "entry": "step.capture-and-edit.0",
       "outcome": "User captures a note and edits its properties",
-      "journey": "capture-and-edit"
+      "journey": "capture-and-edit",
+      "source": []
     },
     {
       "id": "step.capture-and-edit.0",
@@ -969,7 +1053,8 @@
       "target": {
         "testId": "page-add-detail"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.capture-and-edit.1",
@@ -980,7 +1065,8 @@
       "target": {
         "testId": "fill-key"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.capture-and-edit.2",
@@ -991,7 +1077,8 @@
       "target": {
         "testId": "select-operator"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.capture-and-edit.3",
@@ -1002,7 +1089,8 @@
       "target": {
         "testId": "fill-value"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.capture-and-edit.4",
@@ -1013,7 +1101,8 @@
       "target": {
         "testId": "add-detail"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.capture-and-edit.5",
@@ -1024,7 +1113,8 @@
       "target": {
         "testId": "save-note"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.capture-and-edit.6",
@@ -1037,7 +1127,8 @@
       },
       "action": "click",
       "statePath": "note.verify-property",
-      "stateEquals": true
+      "stateEquals": true,
+      "source": []
     },
     {
       "id": "metric.topic-completion-rate",
@@ -1045,7 +1136,8 @@
       "status": "implemented",
       "type": "metric",
       "expression": ">= 0.7",
-      "registryId": "topic-completion-rate"
+      "registryId": "topic-completion-rate",
+      "source": []
     },
     {
       "id": "metric.return-rate",
@@ -1053,7 +1145,8 @@
       "status": "implemented",
       "type": "metric",
       "expression": ">= 0.3",
-      "registryId": "return-rate"
+      "registryId": "return-rate",
+      "source": []
     },
     {
       "id": "metric.search-success-rate",
@@ -1061,7 +1154,8 @@
       "status": "implemented",
       "type": "metric",
       "expression": ">= 0.6",
-      "registryId": "search-success-rate"
+      "registryId": "search-success-rate",
+      "source": []
     },
     {
       "id": "metric.video-completion-rate",
@@ -1069,7 +1163,8 @@
       "status": "implemented",
       "type": "metric",
       "expression": ">= 0.5",
-      "registryId": "video-completion-rate"
+      "registryId": "video-completion-rate",
+      "source": []
     },
     {
       "id": "metric.interactive-demo-completion",
@@ -1077,7 +1172,8 @@
       "status": "implemented",
       "type": "metric",
       "expression": ">= 0.6",
-      "registryId": "interactive-demo-completion"
+      "registryId": "interactive-demo-completion",
+      "source": []
     },
     {
       "id": "metric.contextual-trigger-relevance",
@@ -1085,7 +1181,8 @@
       "status": "implemented",
       "type": "metric",
       "expression": ">= 0.2",
-      "registryId": "contextual-trigger-relevance"
+      "registryId": "contextual-trigger-relevance",
+      "source": []
     },
     {
       "id": "metric.feedback-positive-rate",
@@ -1093,7 +1190,8 @@
       "status": "implemented",
       "type": "metric",
       "expression": ">= 0.8",
-      "registryId": "feedback-positive-rate"
+      "registryId": "feedback-positive-rate",
+      "source": []
     },
     {
       "id": "metric.describe-it-discovery-rate",
@@ -1101,7 +1199,8 @@
       "status": "implemented",
       "type": "metric",
       "expression": ">= 0.5",
-      "registryId": "describe-it-discovery-rate"
+      "registryId": "describe-it-discovery-rate",
+      "source": []
     },
     {
       "id": "metric.describe-it-acceptance-rate",
@@ -1109,7 +1208,8 @@
       "status": "implemented",
       "type": "metric",
       "expression": ">= 0.6",
-      "registryId": "describe-it-acceptance-rate"
+      "registryId": "describe-it-acceptance-rate",
+      "source": []
     },
     {
       "id": "metric.describe-it-time-to-first-use",
@@ -1117,7 +1217,8 @@
       "status": "implemented",
       "type": "metric",
       "expression": "<= 120",
-      "registryId": "describe-it-time-to-first-use"
+      "registryId": "describe-it-time-to-first-use",
+      "source": []
     },
     {
       "id": "metric.shortcut-usage-rate",
@@ -1125,7 +1226,8 @@
       "status": "implemented",
       "type": "metric",
       "expression": ">= 0.1",
-      "registryId": "shortcut-usage-rate"
+      "registryId": "shortcut-usage-rate",
+      "source": []
     },
     {
       "id": "metric.command-palette-usage-rate",
@@ -1133,7 +1235,8 @@
       "status": "implemented",
       "type": "metric",
       "expression": ">= 0.05",
-      "registryId": "command-palette-usage-rate"
+      "registryId": "command-palette-usage-rate",
+      "source": []
     },
     {
       "id": "metric.empty-state-cta-click-rate",
@@ -1141,7 +1244,8 @@
       "status": "implemented",
       "type": "metric",
       "expression": ">= 0.3",
-      "registryId": "empty-state-cta-click-rate"
+      "registryId": "empty-state-cta-click-rate",
+      "source": []
     },
     {
       "id": "metric.empty-state-help-click-rate",
@@ -1149,7 +1253,8 @@
       "status": "implemented",
       "type": "metric",
       "expression": ">= 0.15",
-      "registryId": "empty-state-help-click-rate"
+      "registryId": "empty-state-help-click-rate",
+      "source": []
     },
     {
       "id": "metric.mobile-touch-target-compliance",
@@ -1157,7 +1262,8 @@
       "status": "implemented",
       "type": "metric",
       "expression": "= 1.0",
-      "registryId": "mobile-touch-target-compliance"
+      "registryId": "mobile-touch-target-compliance",
+      "source": []
     },
     {
       "id": "metric.mobile-task-completion-rate",
@@ -1165,7 +1271,8 @@
       "status": "implemented",
       "type": "metric",
       "expression": ">= 0.7",
-      "registryId": "mobile-task-completion-rate"
+      "registryId": "mobile-task-completion-rate",
+      "source": []
     },
     {
       "id": "metric.settings-task-time",
@@ -1173,7 +1280,8 @@
       "status": "implemented",
       "type": "metric",
       "expression": "<= 30",
-      "registryId": "settings-task-time"
+      "registryId": "settings-task-time",
+      "source": []
     },
     {
       "id": "metric.settings-search-usage-rate",
@@ -1181,7 +1289,8 @@
       "status": "implemented",
       "type": "metric",
       "expression": ">= 0.3",
-      "registryId": "settings-search-usage-rate"
+      "registryId": "settings-search-usage-rate",
+      "source": []
     },
     {
       "id": "metric.settings-wizard-completion-rate",
@@ -1189,7 +1298,8 @@
       "status": "implemented",
       "type": "metric",
       "expression": ">= 0.8",
-      "registryId": "settings-wizard-completion-rate"
+      "registryId": "settings-wizard-completion-rate",
+      "source": []
     },
     {
       "id": "metric.settings-export-import-success",
@@ -1197,7 +1307,8 @@
       "status": "implemented",
       "type": "metric",
       "expression": "= 1.0",
-      "registryId": "settings-export-import-success"
+      "registryId": "settings-export-import-success",
+      "source": []
     },
     {
       "id": "metric.settings-diff-view-rate",
@@ -1205,7 +1316,8 @@
       "status": "implemented",
       "type": "metric",
       "expression": ">= 0.1",
-      "registryId": "settings-diff-view-rate"
+      "registryId": "settings-diff-view-rate",
+      "source": []
     },
     {
       "id": "metric.token-consistency-score",
@@ -1213,7 +1325,8 @@
       "status": "implemented",
       "type": "metric",
       "expression": "= 1.0",
-      "registryId": "token-consistency-score"
+      "registryId": "token-consistency-score",
+      "source": []
     },
     {
       "id": "metric.a11y-critical-violations",
@@ -1221,7 +1334,8 @@
       "status": "implemented",
       "type": "metric",
       "expression": "= 0",
-      "registryId": "a11y-critical-violations"
+      "registryId": "a11y-critical-violations",
+      "source": []
     },
     {
       "id": "metric.a11y-serious-violations",
@@ -1229,7 +1343,8 @@
       "status": "implemented",
       "type": "metric",
       "expression": "= 0",
-      "registryId": "a11y-serious-violations"
+      "registryId": "a11y-serious-violations",
+      "source": []
     },
     {
       "id": "metric.bundle-size",
@@ -1237,7 +1352,8 @@
       "status": "implemented",
       "type": "metric",
       "expression": "<= 500",
-      "registryId": "bundle-size"
+      "registryId": "bundle-size",
+      "source": []
     },
     {
       "id": "metric.load-time",
@@ -1245,7 +1361,8 @@
       "status": "implemented",
       "type": "metric",
       "expression": "<= 3000",
-      "registryId": "load-time"
+      "registryId": "load-time",
+      "source": []
     },
     {
       "id": "surface.match-card",
@@ -1477,7 +1594,7 @@
       "name": "ConditionalAutomationView",
       "status": "implemented",
       "source": [
-        "ui/src/components/items/ConditionalAutomationView.tsx"
+        "ui/src/plugins/metaphor/ConditionalAutomationView.tsx"
       ],
       "type": "surface",
       "component": "ConditionalAutomationView"
@@ -1487,7 +1604,7 @@
       "name": "EmptyState",
       "status": "implemented",
       "source": [
-        "ui/src/components/items/EmptyState.tsx"
+        "ui/src/components/ui/EmptyState.tsx"
       ],
       "type": "surface",
       "component": "EmptyState",
@@ -1553,7 +1670,7 @@
       "name": "ErrorDisplay",
       "status": "implemented",
       "source": [
-        "ui/src/components/items/ErrorDisplay.tsx"
+        "ui/src/generated/items/ErrorDisplay.tsx"
       ],
       "type": "surface",
       "component": "ErrorDisplay"
@@ -1563,7 +1680,7 @@
       "name": "LoadingSpinner",
       "status": "implemented",
       "source": [
-        "ui/src/components/items/LoadingSpinner.tsx"
+        "ui/src/components/ui/icons/LoadingSpinner.tsx"
       ],
       "type": "surface",
       "component": "LoadingSpinner"
@@ -1573,7 +1690,7 @@
       "name": "MapView",
       "status": "implemented",
       "source": [
-        "ui/src/components/items/MapView.tsx"
+        "ui/src/components/views/MapView.tsx"
       ],
       "type": "surface",
       "component": "MapView",
@@ -1615,7 +1732,7 @@
       "name": "MobileCapture",
       "status": "implemented",
       "source": [
-        "ui/src/components/items/MobileCapture.tsx"
+        "ui/src/generated/items/MobileCapture.tsx"
       ],
       "type": "surface",
       "component": "MobileCapture"
@@ -1625,7 +1742,7 @@
       "name": "NetworkView",
       "status": "implemented",
       "source": [
-        "ui/src/components/items/NetworkView.tsx"
+        "ui/src/components/views/NetworkView.tsx"
       ],
       "type": "surface",
       "component": "NetworkView"
@@ -1635,7 +1752,7 @@
       "name": "NoteContextRail",
       "status": "implemented",
       "source": [
-        "ui/src/components/items/NoteContextRail.tsx"
+        "ui/src/components/note/NoteContextRail.tsx"
       ],
       "type": "surface",
       "component": "NoteContextRail",
@@ -1652,7 +1769,7 @@
       "name": "NotesView",
       "status": "implemented",
       "source": [
-        "ui/src/components/items/NotesView.tsx"
+        "ui/src/components/views/NotesView.tsx"
       ],
       "type": "surface",
       "component": "NotesView",
@@ -1718,7 +1835,7 @@
       "name": "OntologyView",
       "status": "implemented",
       "source": [
-        "ui/src/components/items/OntologyView.tsx"
+        "ui/src/components/views/OntologyView.tsx"
       ],
       "type": "surface",
       "component": "OntologyView",
@@ -1737,7 +1854,7 @@
       "name": "RejectedDisplay",
       "status": "implemented",
       "source": [
-        "ui/src/components/items/RejectedDisplay.tsx"
+        "ui/src/generated/items/RejectedDisplay.tsx"
       ],
       "type": "surface",
       "component": "RejectedDisplay"
@@ -1747,7 +1864,7 @@
       "name": "SettingsView",
       "status": "implemented",
       "source": [
-        "ui/src/components/items/SettingsView.tsx"
+        "ui/src/components/views/SettingsView.tsx"
       ],
       "type": "surface",
       "component": "SettingsView"
@@ -1757,7 +1874,7 @@
       "name": "SkillManagementView",
       "status": "implemented",
       "source": [
-        "ui/src/components/items/SkillManagementView.tsx"
+        "ui/src/components/skills/SkillManagementView.tsx"
       ],
       "type": "surface",
       "component": "SkillManagementView"
@@ -1767,7 +1884,7 @@
       "name": "TimelineView",
       "status": "implemented",
       "source": [
-        "ui/src/components/items/TimelineView.tsx"
+        "ui/src/components/views/TimelineView.tsx"
       ],
       "type": "surface",
       "component": "TimelineView",
@@ -1790,7 +1907,7 @@
       "name": "Toast",
       "status": "implemented",
       "source": [
-        "ui/src/components/items/Toast.tsx"
+        "ui/src/components/ui/Toast.tsx"
       ],
       "type": "surface",
       "component": "Toast"
@@ -1870,21 +1987,24 @@
       "name": "Seam capture",
       "status": "implemented",
       "type": "capability",
-      "seam": "capture"
+      "seam": "capture",
+      "source": []
     },
     {
       "id": "capability.seam.elicit",
       "name": "Seam elicit",
       "status": "implemented",
       "type": "capability",
-      "seam": "elicit"
+      "seam": "elicit",
+      "source": []
     },
     {
       "id": "capability.seam.layout",
       "name": "Seam layout",
       "status": "implemented",
       "type": "capability",
-      "seam": "layout"
+      "seam": "layout",
+      "source": []
     },
     {
       "id": "flow.capture-and-edit-keyboard",
@@ -1893,7 +2013,8 @@
       "type": "flow",
       "entry": "step.capture-and-edit-keyboard.0",
       "outcome": "capture a note and edit its properties using keyboard only",
-      "journey": "capture-and-edit-keyboard"
+      "journey": "capture-and-edit-keyboard",
+      "source": []
     },
     {
       "id": "step.capture-and-edit-keyboard.0",
@@ -1902,7 +2023,8 @@
       "type": "step",
       "kind": "result",
       "statePath": "journey.capture-and-edit-keyboard",
-      "stateEquals": "registered"
+      "stateEquals": "registered",
+      "source": []
     },
     {
       "id": "flow.capture-and-edit-palette",
@@ -1911,7 +2033,8 @@
       "type": "flow",
       "entry": "step.capture-and-edit-palette.0",
       "outcome": "capture a note and edit its properties through command palettes",
-      "journey": "capture-and-edit-palette"
+      "journey": "capture-and-edit-palette",
+      "source": []
     },
     {
       "id": "step.capture-and-edit-palette.0",
@@ -1920,7 +2043,8 @@
       "type": "step",
       "kind": "result",
       "statePath": "journey.capture-and-edit-palette",
-      "stateEquals": "registered"
+      "stateEquals": "registered",
+      "source": []
     },
     {
       "id": "flow.publish-gate",
@@ -1929,7 +2053,8 @@
       "type": "flow",
       "entry": "step.publish-gate.2",
       "outcome": "verify publish gate requires confirmation for private notes",
-      "journey": "publish-gate"
+      "journey": "publish-gate",
+      "source": []
     },
     {
       "id": "flow.ontology-conflict",
@@ -1938,7 +2063,8 @@
       "type": "flow",
       "entry": "step.ontology-conflict.0",
       "outcome": "verify ontology conflict detection",
-      "journey": "ontology-conflict"
+      "journey": "ontology-conflict",
+      "source": []
     },
     {
       "id": "step.ontology-conflict.0",
@@ -1947,7 +2073,8 @@
       "type": "step",
       "kind": "result",
       "statePath": "journey.ontology-conflict",
-      "stateEquals": "registered"
+      "stateEquals": "registered",
+      "source": []
     },
     {
       "id": "flow.golden-path",
@@ -1956,7 +2083,8 @@
       "type": "flow",
       "entry": "step.golden-path.1",
       "outcome": "first-time user writes a request and an offer note, sees a relevant explained match",
-      "journey": "golden-path"
+      "journey": "golden-path",
+      "source": []
     },
     {
       "id": "capability.strategy.quick-capture",
@@ -1964,7 +2092,8 @@
       "status": "implemented",
       "type": "capability",
       "seam": "capture",
-      "strategy": "quick-capture"
+      "strategy": "quick-capture",
+      "source": []
     },
     {
       "id": "capability.strategy.property-form",
@@ -1972,7 +2101,8 @@
       "status": "implemented",
       "type": "capability",
       "seam": "capture",
-      "strategy": "property-form"
+      "strategy": "property-form",
+      "source": []
     },
     {
       "id": "capability.strategy.describe-it-composer",
@@ -1980,7 +2110,8 @@
       "status": "implemented",
       "type": "capability",
       "seam": "capture",
-      "strategy": "describe-it-composer"
+      "strategy": "describe-it-composer",
+      "source": []
     },
     {
       "id": "capability.strategy.template-selector",
@@ -1988,7 +2119,8 @@
       "status": "implemented",
       "type": "capability",
       "seam": "capture",
-      "strategy": "template-selector"
+      "strategy": "template-selector",
+      "source": []
     },
     {
       "id": "capability.strategy.tag-input",
@@ -1996,7 +2128,8 @@
       "status": "implemented",
       "type": "capability",
       "seam": "elicit",
-      "strategy": "tag-input"
+      "strategy": "tag-input",
+      "source": []
     },
     {
       "id": "capability.strategy.inline-detail",
@@ -2004,7 +2137,8 @@
       "status": "implemented",
       "type": "capability",
       "seam": "elicit",
-      "strategy": "inline-detail"
+      "strategy": "inline-detail",
+      "source": []
     },
     {
       "id": "capability.strategy.local-matches-panel",
@@ -2012,7 +2146,8 @@
       "status": "implemented",
       "type": "capability",
       "seam": "layout",
-      "strategy": "local-matches-panel"
+      "strategy": "local-matches-panel",
+      "source": []
     },
     {
       "id": "predicate.note-private",
@@ -2020,7 +2155,8 @@
       "status": "implemented",
       "type": "predicate",
       "expression": "note.privacy === \"private\"",
-      "registryId": "note-private"
+      "registryId": "note-private",
+      "source": []
     },
     {
       "id": "predicate.provider-enabled",
@@ -2028,7 +2164,8 @@
       "status": "implemented",
       "type": "predicate",
       "expression": "provider.enabled",
-      "registryId": "provider-enabled"
+      "registryId": "provider-enabled",
+      "source": []
     },
     {
       "id": "predicate.share-allowed",
@@ -2036,7 +2173,8 @@
       "status": "implemented",
       "type": "predicate",
       "expression": "note.privacy !== \"private\" && share.recipient",
-      "registryId": "share-allowed"
+      "registryId": "share-allowed",
+      "source": []
     },
     {
       "id": "predicate.has-match",
@@ -2044,7 +2182,8 @@
       "status": "implemented",
       "type": "predicate",
       "expression": "note.matches.length > 0",
-      "registryId": "has-match"
+      "registryId": "has-match",
+      "source": []
     },
     {
       "id": "effect.publish-public",
@@ -2058,7 +2197,8 @@
         "network",
         "permission"
       ],
-      "registryId": "publish-public"
+      "registryId": "publish-public",
+      "source": []
     },
     {
       "id": "effect.share-recipient",
@@ -2072,7 +2212,8 @@
         "network",
         "permission"
       ],
-      "registryId": "share-recipient"
+      "registryId": "share-recipient",
+      "source": []
     },
     {
       "id": "effect.send-response",
@@ -2086,7 +2227,8 @@
         "network",
         "permission"
       ],
-      "registryId": "send-response"
+      "registryId": "send-response",
+      "source": []
     },
     {
       "id": "effect.delete-note",
@@ -2100,7 +2242,8 @@
         "network",
         "permission"
       ],
-      "registryId": "delete-note"
+      "registryId": "delete-note",
+      "source": []
     },
     {
       "id": "step.publish-gate.2",
@@ -2113,7 +2256,8 @@
         "name": "Publish",
         "exact": true
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.publish-gate.3",
@@ -2122,7 +2266,8 @@
       "type": "step",
       "kind": "result",
       "statePath": "pendingConfirmations.0.action",
-      "stateEquals": "publish"
+      "stateEquals": "publish",
+      "source": []
     },
     {
       "id": "step.publish-gate.4",
@@ -2134,7 +2279,8 @@
         "role": "button",
         "name": "cancel"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.publish-gate.5",
@@ -2143,7 +2289,8 @@
       "type": "step",
       "kind": "result",
       "statePath": "note.privacy",
-      "stateEquals": "private"
+      "stateEquals": "private",
+      "source": []
     },
     {
       "id": "step.golden-path.1",
@@ -2155,7 +2302,8 @@
         "role": "button",
         "name": "Create your first note"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.golden-path.2",
@@ -2168,7 +2316,8 @@
         "name": "Note title"
       },
       "action": "fill",
-      "value": "Looking for a React developer in Berlin"
+      "value": "Looking for a React developer in Berlin",
+      "source": []
     },
     {
       "id": "step.golden-path.3",
@@ -2181,7 +2330,8 @@
         "name": "Note body"
       },
       "action": "fill",
-      "value": "need a React developer in Berlin with TypeScript #request"
+      "value": "need a React developer in Berlin with TypeScript #request",
+      "source": []
     },
     {
       "id": "step.golden-path.4",
@@ -2192,7 +2342,8 @@
       "statePath": "note.propertyIndex.role",
       "stateEquals": [
         "React developer"
-      ]
+      ],
+      "source": []
     },
     {
       "id": "step.golden-path.5",
@@ -2203,7 +2354,8 @@
       "statePath": "note.propertyIndex.location",
       "stateEquals": [
         "Berlin"
-      ]
+      ],
+      "source": []
     },
     {
       "id": "step.golden-path.8",
@@ -2215,7 +2367,8 @@
         "role": "button",
         "name": "New note"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.golden-path.9",
@@ -2228,7 +2381,8 @@
         "name": "Note title"
       },
       "action": "fill",
-      "value": "I am a React developer in Berlin"
+      "value": "I am a React developer in Berlin",
+      "source": []
     },
     {
       "id": "step.golden-path.10",
@@ -2241,7 +2395,8 @@
         "name": "Note body"
       },
       "action": "fill",
-      "value": "I am a React developer in Berlin with TypeScript #offer"
+      "value": "I am a React developer in Berlin with TypeScript #offer",
+      "source": []
     },
     {
       "id": "step.golden-path.11",
@@ -2252,7 +2407,8 @@
       "statePath": "note.propertyIndex.role",
       "stateEquals": [
         "React developer"
-      ]
+      ],
+      "source": []
     },
     {
       "id": "step.golden-path.13",
@@ -2264,7 +2420,8 @@
         "role": "tab",
         "name": "Matches"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.golden-path.14",
@@ -2273,7 +2430,8 @@
       "type": "step",
       "kind": "result",
       "statePath": "matches.length",
-      "stateEquals": 1
+      "stateEquals": 1,
+      "source": []
     },
     {
       "id": "step.golden-path.15",
@@ -2285,7 +2443,8 @@
       "stateEquals": [
         "role",
         "careRequirements"
-      ]
+      ],
+      "source": []
     },
     {
       "id": "step.golden-path.17",
@@ -2297,7 +2456,8 @@
         "role": "button",
         "name": "Respond"
       },
-      "action": "click"
+      "action": "click",
+      "source": []
     },
     {
       "id": "step.golden-path.18",
@@ -2306,7 +2466,8 @@
       "type": "step",
       "kind": "result",
       "statePath": "note.status",
-      "stateEquals": "matched"
+      "stateEquals": "matched",
+      "source": []
     },
     {
       "id": "intent.capture-note",
@@ -2604,7 +2765,8 @@
       "status": "implemented",
       "type": "predicate",
       "expression": "settings.nostr.privkey != null",
-      "registryId": "has-identity"
+      "registryId": "has-identity",
+      "source": []
     },
     {
       "id": "predicate.ai-enabled",
@@ -2612,7 +2774,8 @@
       "status": "implemented",
       "type": "predicate",
       "expression": "settings.aiEnabled === true",
-      "registryId": "ai-enabled"
+      "registryId": "ai-enabled",
+      "source": []
     },
     {
       "id": "predicate.suggestion-fresh",
@@ -2620,7 +2783,8 @@
       "status": "implemented",
       "type": "predicate",
       "expression": "suggestion.stale === false",
-      "registryId": "suggestion-fresh"
+      "registryId": "suggestion-fresh",
+      "source": []
     },
     {
       "id": "predicate.skill-approved",
@@ -2628,7 +2792,8 @@
       "status": "implemented",
       "type": "predicate",
       "expression": "skillApproval.status === \"approved\"",
-      "registryId": "skill-approved"
+      "registryId": "skill-approved",
+      "source": []
     },
     {
       "id": "predicate.workspace-unlocked",
@@ -2636,7 +2801,8 @@
       "status": "implemented",
       "type": "predicate",
       "expression": "workspace.unlocked === true",
-      "registryId": "workspace-unlocked"
+      "registryId": "workspace-unlocked",
+      "source": []
     },
     {
       "id": "predicate.note-not-trashed",
@@ -2644,7 +2810,8 @@
       "status": "implemented",
       "type": "predicate",
       "expression": "note.deletedAt == null",
-      "registryId": "note-not-trashed"
+      "registryId": "note-not-trashed",
+      "source": []
     },
     {
       "id": "effect.trash-note",
@@ -2657,7 +2824,8 @@
       "failureModes": [
         "storage"
       ],
-      "registryId": "trash-note"
+      "registryId": "trash-note",
+      "source": []
     },
     {
       "id": "effect.restore-note",
@@ -2671,7 +2839,8 @@
         "conflict",
         "storage"
       ],
-      "registryId": "restore-note"
+      "registryId": "restore-note",
+      "source": []
     },
     {
       "id": "effect.apply-next-step",
@@ -2685,7 +2854,8 @@
         "stale-suggestion",
         "storage"
       ],
-      "registryId": "apply-next-step"
+      "registryId": "apply-next-step",
+      "source": []
     },
     {
       "id": "effect.import-public-note",
@@ -2699,7 +2869,8 @@
         "duplicate",
         "network"
       ],
-      "registryId": "import-public-note"
+      "registryId": "import-public-note",
+      "source": []
     },
     {
       "id": "effect.export-workspace",
@@ -2713,7 +2884,8 @@
         "permission",
         "storage"
       ],
-      "registryId": "export-workspace"
+      "registryId": "export-workspace",
+      "source": []
     },
     {
       "id": "effect.encrypt-workspace",
@@ -2727,7 +2899,8 @@
         "wrong-passphrase",
         "storage"
       ],
-      "registryId": "encrypt-workspace"
+      "registryId": "encrypt-workspace",
+      "source": []
     },
     {
       "id": "effect.execute-skill",
@@ -2742,7 +2915,8 @@
         "network",
         "permission"
       ],
-      "registryId": "execute-skill"
+      "registryId": "execute-skill",
+      "source": []
     },
     {
       "id": "flow.match-and-respond",
@@ -2751,7 +2925,8 @@
       "type": "flow",
       "entry": "step.match-and-respond.open-matches",
       "outcome": "Respond to an explained match",
-      "journey": "match-and-respond"
+      "journey": "match-and-respond",
+      "source": []
     },
     {
       "id": "step.match-and-respond.open-matches",
@@ -2762,7 +2937,8 @@
       "target": {
         "role": "tab",
         "name": "Matches"
-      }
+      },
+      "source": []
     },
     {
       "id": "step.match-and-respond.open-why",
@@ -2773,7 +2949,8 @@
       "target": {
         "role": "button",
         "name": "Why this match?"
-      }
+      },
+      "source": []
     },
     {
       "id": "step.match-and-respond.respond",
@@ -2784,7 +2961,8 @@
       "target": {
         "role": "button",
         "name": "Respond"
-      }
+      },
+      "source": []
     },
     {
       "id": "step.match-and-respond.done",
@@ -2792,7 +2970,8 @@
       "status": "implemented",
       "type": "step",
       "kind": "result",
-      "statePath": "matches"
+      "statePath": "matches",
+      "source": []
     },
     {
       "id": "flow.next-steps",
@@ -2801,7 +2980,8 @@
       "type": "flow",
       "entry": "step.next-steps.see-suggestions",
       "outcome": "Apply a next-step suggestion",
-      "journey": "next-steps"
+      "journey": "next-steps",
+      "source": []
     },
     {
       "id": "step.next-steps.see-suggestions",
@@ -2812,7 +2992,8 @@
       "target": {
         "role": "tab",
         "name": "Next"
-      }
+      },
+      "source": []
     },
     {
       "id": "step.next-steps.apply",
@@ -2823,7 +3004,8 @@
       "target": {
         "role": "button",
         "name": "Add"
-      }
+      },
+      "source": []
     },
     {
       "id": "step.next-steps.done",
@@ -2831,44 +3013,49 @@
       "status": "implemented",
       "type": "step",
       "kind": "result",
-      "statePath": "note.properties"
+      "statePath": "note.properties",
+      "source": []
     },
     {
       "id": "flow.organize-notes",
       "name": "Organize notes across modes",
-      "status": "candidate",
+      "status": "implemented",
       "type": "flow",
       "entry": "step.organize-notes.arrange",
       "outcome": "Organize notes across modes",
-      "journey": "organize-notes"
+      "journey": "organize-notes",
+      "source": []
     },
     {
       "id": "step.organize-notes.arrange",
       "name": "arrange notes",
-      "status": "candidate",
+      "status": "implemented",
       "type": "step",
       "kind": "show",
       "target": {
-        "label": "List · Updated"
-      }
+        "label": "List \u00b7 Updated"
+      },
+      "source": []
     },
     {
       "id": "step.organize-notes.open-trash",
       "name": "open trash",
-      "status": "candidate",
+      "status": "implemented",
       "type": "step",
       "kind": "action",
       "target": {
         "label": "Trash"
-      }
+      },
+      "source": []
     },
     {
       "id": "step.organize-notes.done",
       "name": "notes arranged",
-      "status": "candidate",
+      "status": "implemented",
       "type": "step",
       "kind": "result",
-      "statePath": "notesMode"
+      "statePath": "notesMode",
+      "source": []
     },
     {
       "id": "flow.network-discover",
@@ -2877,14 +3064,16 @@
       "type": "flow",
       "entry": "step.network-discover.open-feed",
       "outcome": "Discover and save a public note",
-      "journey": "network-discover"
+      "journey": "network-discover",
+      "source": []
     },
     {
       "id": "step.network-discover.open-feed",
       "name": "open public feed",
       "status": "candidate",
       "type": "step",
-      "kind": "show"
+      "kind": "show",
+      "source": []
     },
     {
       "id": "step.network-discover.save",
@@ -2895,7 +3084,8 @@
       "target": {
         "role": "button",
         "name": "Save"
-      }
+      },
+      "source": []
     },
     {
       "id": "step.network-discover.done",
@@ -2903,42 +3093,47 @@
       "status": "candidate",
       "type": "step",
       "kind": "result",
-      "statePath": "notes"
+      "statePath": "notes",
+      "source": []
     },
     {
       "id": "flow.backup-and-restore",
       "name": "Back up and restore the workspace",
-      "status": "candidate",
+      "status": "implemented",
       "type": "flow",
       "entry": "step.backup-restore.open-data",
       "outcome": "Back up and restore the workspace",
-      "journey": "backup-and-restore"
+      "journey": "backup-and-restore",
+      "source": []
     },
     {
       "id": "step.backup-restore.open-data",
       "name": "open data settings",
-      "status": "candidate",
+      "status": "implemented",
       "type": "step",
-      "kind": "show"
+      "kind": "show",
+      "source": []
     },
     {
       "id": "step.backup-restore.export",
       "name": "export workspace",
-      "status": "candidate",
+      "status": "implemented",
       "type": "step",
       "kind": "action",
       "target": {
         "role": "button",
         "name": "Export"
-      }
+      },
+      "source": []
     },
     {
       "id": "step.backup-restore.done",
       "name": "backup written",
-      "status": "candidate",
+      "status": "implemented",
       "type": "step",
       "kind": "result",
-      "statePath": "settings"
+      "statePath": "settings",
+      "source": []
     },
     {
       "id": "flow.skill-approval",
@@ -2947,14 +3142,16 @@
       "type": "flow",
       "entry": "step.skill-approval.review",
       "outcome": "Approve and execute a skill",
-      "journey": "skill-approval"
+      "journey": "skill-approval",
+      "source": []
     },
     {
       "id": "step.skill-approval.review",
       "name": "review skill request",
       "status": "candidate",
       "type": "step",
-      "kind": "show"
+      "kind": "show",
+      "source": []
     },
     {
       "id": "step.skill-approval.approve",
@@ -2965,14 +3162,16 @@
       "target": {
         "role": "button",
         "name": "Approve"
-      }
+      },
+      "source": []
     },
     {
       "id": "step.skill-approval.execute",
       "name": "execute skill",
       "status": "candidate",
       "type": "step",
-      "kind": "action"
+      "kind": "action",
+      "source": []
     },
     {
       "id": "step.skill-approval.done",
@@ -2980,7 +3179,8 @@
       "status": "candidate",
       "type": "step",
       "kind": "result",
-      "statePath": "skills"
+      "statePath": "skills",
+      "source": []
     },
     {
       "id": "surface.help-system",

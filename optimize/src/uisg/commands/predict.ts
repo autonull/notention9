@@ -78,7 +78,7 @@ export async function runPredict(
             const ranked = rankVariantsByPrediction(variantList, { journey, theme, viewport, context }, model);
             console.log(`Ranked variants for ${journey} (${theme}/${viewport}):`);
             for (let i = 0; i < ranked.length; i++) {
-                const { variant, prediction } = ranked[i];
+                const { variant, prediction } = ranked[i]!;
                 console.log(`  ${i + 1}. ${variant}: taskTimeMs=${prediction.taskTimeMs.toFixed(0)}ms bundleSizeKb=${prediction.bundleSizeKb.toFixed(1)}kb matchF1=${prediction.matchF1.toFixed(3)} confidence=${(prediction.confidence * 100).toFixed(1)}%`);
             }
             return 0;

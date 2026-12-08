@@ -6,9 +6,9 @@ import { getBuiltinSpec } from './builtinSpecs.js';
  * Options for strategy generation
  */
 export interface GenerateOptions {
-    model?: string;
-    seed?: number;
-    parentCommit?: string;
+    model?: string | undefined;
+    seed?: number | undefined;
+    parentCommit?: string | undefined;
 }
 
 /**

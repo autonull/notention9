@@ -26,9 +26,9 @@ export interface CellMetrics {
     toneViolations: number;
     typeErrors: number;
     accessibilityViolations: number;
-    matchF1?: number;
-    matchPrecision?: number;
-    matchRecall?: number;
+    matchF1?: number | undefined;
+    matchPrecision?: number | undefined;
+    matchRecall?: number | undefined;
 }
 
 export interface QualityCacheEntry {
@@ -174,8 +174,8 @@ export interface FrictionEntry {
     kind: string;
     count: number;
     severity: 'low' | 'medium' | 'high';
-    seam?: string;
-    params?: Record<string, unknown>;
+    seam?: string | undefined;
+    params?: Record<string, unknown> | undefined;
 }
 
 export interface LoopLatencyEntry {

@@ -8,7 +8,7 @@ export interface GoldenCase {
     input: string;
     ontology: any[];
     expected: any[];
-    forbidden?: any[];
+    forbidden?: any[] | undefined;
     expectedOutcome: 'suggested' | 'rejected' | 'invalid' | 'applied';
     metadata: {
         source: string;
@@ -20,11 +20,11 @@ export interface GoldenCase {
 }
 
 export interface MiningOptions {
-    evidenceDir?: string;
-    minConfidence?: number;
-    maxCases?: number;
-    outputFile?: string;
-    includeFailed?: boolean;
+    evidenceDir?: string | undefined;
+    minConfidence?: number | undefined;
+    maxCases?: number | undefined;
+    outputFile?: string | undefined;
+    includeFailed?: boolean | undefined;
 }
 
 export class GoldenCaseMiner {

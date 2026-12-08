@@ -10,7 +10,7 @@ import { ROOT } from './paths.js';
 export interface DiffOptions {
     baseline: string; // file path or 'current' or 'hash:<hash>'
     variant: string; // file path or 'current' or 'hash:<hash>'
-    semanticOnly?: boolean;
+    semanticOnly?: boolean | undefined;
 }
 
 export interface DiffResult {

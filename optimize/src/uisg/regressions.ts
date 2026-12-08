@@ -22,10 +22,10 @@ export type MutationKind =
 
 export interface RegressionMutation {
     kind: MutationKind;
-    nodeId?: string;
-    flowId?: string;
-    journey?: string;
-    edge?: UisgEdge;
+    nodeId?: string | undefined;
+    flowId?: string | undefined;
+    journey?: string | undefined;
+    edge?: UisgEdge | undefined;
 }
 
 export interface RegressionSeed {

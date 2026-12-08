@@ -31,9 +31,9 @@ interface LoopParsedFlags {
     dry: boolean;
     output: string;
     positionals: string[];
-    source?: string;
-    since?: string;
-    evidence?: string;
+    source?: string | undefined;
+    since?: string | undefined;
+    evidence?: string | undefined;
 }
 
 function parseLoopFlags(args: string[]): LoopParsedFlags {

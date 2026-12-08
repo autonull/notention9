@@ -7,28 +7,28 @@ export type EffectRisk = 'normal' | 'caution' | 'destructive' | 'consequential';
 export type EvidenceTier = 'reversible' | 'caution' | 'consequential';
 
 export interface GateEvidence {
-    privacyInvariants?: boolean;
-    planValid?: boolean;
-    actionEffectsValid?: boolean;
-    manualA11yReview?: boolean;
+    privacyInvariants?: boolean | undefined;
+    planValid?: boolean | undefined;
+    actionEffectsValid?: boolean | undefined;
+    manualA11yReview?: boolean | undefined;
 }
 
 export interface SimulatedEvidence {
     sampleCount: number;
     /** Distinct context profiles the simulated personas completed the flow in. */
     contexts: number;
-    runId?: string;
+    runId?: string | undefined;
 }
 
 export interface VariantEvidence {
     evidenceClass: EvidenceClass;
     sampleCount: number;
-    runId?: string;
+    runId?: string | undefined;
     gates: GateEvidence;
     /** Simulated-evidence record carried alongside a synthetic record (caution tier). */
-    simulated?: SimulatedEvidence;
+    simulated?: SimulatedEvidence | undefined;
     /** How the manualA11yReview gate was satisfied, when recorded separately. */
-    a11yEvidence?: 'automated' | 'manual';
+    a11yEvidence?: 'automated' | 'manual' | undefined;
 }
 
 export interface EvidenceRequirements {

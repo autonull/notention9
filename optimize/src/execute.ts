@@ -5,14 +5,14 @@ import { getExecutor, StepExecutionResult } from './stepExecutors/index.js';
 export interface StepResult {
     index: number;
     kind: Step['kind'];
-    label?: string;
+    label?: string | undefined;
     startedAt: string;
     durationMs: number;
     ok: boolean;
-    error?: string;
-    ariaSnapshot?: string;
-    screenshot?: string;
-    stateSnapshot?: unknown;
+    error?: string | undefined;
+    ariaSnapshot?: string | undefined;
+    screenshot?: string | undefined;
+    stateSnapshot?: unknown | undefined;
 }
 
 export interface ExecutionContext {

@@ -105,12 +105,12 @@ function parseArgs(argv: string[]) {
     const flags = new Map<string, string>();
     const positionals: string[] = [];
     for (let i = 0; i < argv.length; i++) {
-        if (!argv[i].startsWith('--')) { positionals.push(argv[i]); continue; }
-        const raw = argv[i].slice(2);
+        if (!argv[i]!.startsWith('--')) { positionals.push(argv[i]!); continue; }
+        const raw = argv[i]!.slice(2);
         const equals = raw.indexOf('=');
         if (equals >= 0) { flags.set(raw.slice(0, equals), raw.slice(equals + 1)); continue; }
         const next = argv[i + 1];
-        flags.set(raw, next && !next.startsWith('--') ? argv[++i] : 'true');
+        flags.set(raw, next && !next.startsWith('--') ? argv[++i]! : 'true');
     }
     return { flags, positionals };
 }
@@ -727,7 +727,7 @@ async function main(): Promise<number> {
             const { decide } = await import('./decide.js');
             const extractRunId = (file: string) => {
                 const match = file.match(/matrix-([^/]+)\.json$/);
-                return match ? match[1] : file.replace(/^.*matrix-/, '').replace(/\.json$/, '');
+                return match ? match[1]! : file.replace(/^.*matrix-/, '').replace(/\.json$/, '');
             };
             const matrixRunId = extractRunId(matrixFile);
             const baselineRunId = baselineFile ? extractRunId(baselineFile) : null;
@@ -860,7 +860,7 @@ const { hasVariant } = await import('./resolve.js');
                     const { loadMatrixResult } = await import('./report.js');
                     const extractRunId = (file: string) => {
                         const match = file.match(/matrix-([^/]+)\.json$/);
-                        return match ? match[1] : file.replace(/^.*matrix-/, '').replace(/\.json$/, '');
+                        return match ? match[1]! : file.replace(/^.*matrix-/, '').replace(/\.json$/, '');
                     };
                     const matrixResult = loadMatrixResult(extractRunId(matrixFile));
                     if (!matrixResult) { console.error(`Matrix file not found: ${matrixFile}`); return 1; }
@@ -1162,8 +1162,8 @@ const { hasVariant } = await import('./resolve.js');
                 const result = await aiGenerateVariant(options);
                 console.log(`Generated ${result.candidates.length} candidates for ${surfaceId}`);
                 for (let i = 0; i < result.candidates.length; i++) {
-                    const c = result.candidates[i];
-                    console.log(`\n[${i + 1}] confidence=${c.confidence.toFixed(2)}`);
+                    const c = result.candidates[i]!;
+                    console.log(`\n[${i + 1}]! confidence=${c.confidence.toFixed(2)}`);
                     console.log(`    template: ${c.variant.template ?? 'inherit'}`);
                     console.log(`    description: ${c.variant.description}`);
                     console.log(`    reasoning: ${c.reasoning}`);
@@ -1244,7 +1244,7 @@ const { hasVariant } = await import('./resolve.js');
                     const ranked = rankVariantsByPrediction(variantList, { journey, theme, viewport, context }, model);
                     console.log(`Ranked variants for ${journey} (${theme}/${viewport}):`);
                     for (let i = 0; i < ranked.length; i++) {
-                        const { variant, prediction } = ranked[i];
+                        const { variant, prediction } = ranked[i]!;
                         console.log(`  ${i + 1}. ${variant}: taskTimeMs=${prediction.taskTimeMs.toFixed(0)}ms bundleSizeKb=${prediction.bundleSizeKb.toFixed(1)}kb matchF1=${prediction.matchF1.toFixed(3)} confidence=${(prediction.confidence * 100).toFixed(1)}%`);
                     }
                     return 0;
@@ -1659,18 +1659,18 @@ const { hasVariant } = await import('./resolve.js');
 interface StageResult {
     status: 'ok' | 'error';
     durationMs: number;
-    error?: string;
-    surfaces?: number;
-    strategies?: number;
-    generated?: number;
-    totalTargets?: number;
+    error?: string | undefined;
+    surfaces?: number | undefined;
+    strategies?: number | undefined;
+    generated?: number | undefined;
+    totalTargets?: number | undefined;
 }
 
 interface PipelineResults {
     timestamp: string;
     stages: Record<string, StageResult>;
     totalDurationMs: number;
-    context?: string;
+    context?: string | undefined;
 }
 
 async function runOptimizePipeline(flags: Map<string, string>): Promise<number> {

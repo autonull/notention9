@@ -6,7 +6,7 @@ export interface McpToolContract {
     name: string;
     description: string;
     inputSchema: z.ZodSchema;
-    outputSchema?: z.ZodSchema;
+    outputSchema?: z.ZodSchema | undefined;
     sideEffect: 'read' | 'write' | 'consequential';
     requiresConfirmation: boolean;
     file: string;

@@ -35,7 +35,7 @@ interface PatchResult {
     matchPrecision: number;
     matchRecall: number;
     caseResults: CaseResult[];
-    simulatorMatchRate?: number;
+    simulatorMatchRate?: number | undefined;
 }
 
 interface CaseResult {

@@ -170,16 +170,16 @@ export async function runOptimize(
 interface StageResult {
     status: 'ok' | 'error';
     durationMs: number;
-    error?: string;
-    surfaces?: number;
-    strategies?: number;
-    generated?: number;
-    totalTargets?: number;
+    error?: string | undefined;
+    surfaces?: number | undefined;
+    strategies?: number | undefined;
+    generated?: number | undefined;
+    totalTargets?: number | undefined;
 }
 
 interface PipelineResults {
     timestamp: string;
     stages: Record<string, StageResult>;
     totalDurationMs: number;
-    context?: string;
+    context?: string | undefined;
 }

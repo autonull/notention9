@@ -38,19 +38,19 @@ interface ${componentName}Props {
         result: {
             score: number;
             matches: PropertyMatch[];
-            conflicts?: PropertyMatch[];
-            missing?: Property[];
+            conflicts?: PropertyMatch[] | undefined;
+            missing?: Property[] | undefined;
         };
-        direction?: string;
+        direction?: string | undefined;
     };
     isLocal: boolean;
-    isContact?: boolean;
-    onClick?: () => void;
-    onConnect?: () => void;
-    onChat?: () => void;
-    onRespond?: () => void;
-    onView?: () => void;
-    onExplanation?: (action: 'explained' | 'dismissed') => void;
+    isContact?: boolean | undefined;
+    onClick?: () => void | undefined;
+    onConnect?: () => void | undefined;
+    onChat?: () => void | undefined;
+    onRespond?: () => void | undefined;
+    onView?: () => void | undefined;
+    onExplanation?: (action: 'explained' | 'dismissed') => void | undefined;
 }
 
 const MATCH_TYPE_LABELS: Record<string, string> = {
@@ -369,7 +369,7 @@ describe('${componentName} (generated)', () => {
 
   generatePropsSchema(surface: UisgSurface, _graph: UisgGraph): string {
     const schemaName = surface.id.replace(/[.-]/g, '_');
-    const typeName = schemaName.replace(/-./g, (m: string) => m[1].toUpperCase());
+    const typeName = schemaName.replace(/-./g, (m: string) => m[1]!.toUpperCase());
 
     return `${this.generateHeader(surface)}
 import { z } from 'zod';

@@ -15,7 +15,7 @@ export interface Simulation {
     status: 'completed' | 'blocked' | 'missing';
     conditions: string[];
     steps: SimulatedStep[];
-    reason?: string;
+    reason?: string | undefined;
 }
 
 function effectsOf(index: ReturnType<typeof indexGraph>, step: UisgStep): SkeletonEffect[] {

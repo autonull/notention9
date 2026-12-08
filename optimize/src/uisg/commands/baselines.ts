@@ -42,7 +42,7 @@ export async function runBaselines(
             if (!matrixFile) { console.error('baselines update requires --matrix <runId>'); return 1; }
             const extractRunId = (file: string) => {
                 const match = file.match(/matrix-([^/]+)\.json$/);
-                return match ? match[1] : file.replace(/^.*matrix-/, '').replace(/\.json$/, '');
+                return match ? match[1]! : file.replace(/^.*matrix-/, '').replace(/\.json$/, '');
             };
             const matrixResult = loadMatrixResult(extractRunId(matrixFile));
             if (!matrixResult) { console.error(`Matrix file not found: ${matrixFile}`); return 1; }

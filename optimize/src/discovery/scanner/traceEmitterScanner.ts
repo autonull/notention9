@@ -5,8 +5,8 @@ export interface TraceEmitter {
     file: string;
     function: string;
     traceType: 'prompt' | 'action';
-    promptId?: string;
-    intent?: string;
+    promptId?: string | undefined;
+    intent?: string | undefined;
     line: number;
     context: string;
 }

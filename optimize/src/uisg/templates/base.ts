@@ -7,11 +7,11 @@ export interface BaseTemplateOptions {
   shape: TemplateShape;
   name: string;
   description: string;
-  defaultImports?: string[];
-  defaultTestImports?: string[];
-  defaultTestMocks?: string[];
-  defaultTestWrapperStart?: string;
-  defaultTestWrapperEnd?: string;
+  defaultImports?: string[] | undefined;
+  defaultTestImports?: string[] | undefined;
+  defaultTestMocks?: string[] | undefined;
+  defaultTestWrapperStart?: string | undefined;
+  defaultTestWrapperEnd?: string | undefined;
 }
 
 export abstract class BaseTemplate {
@@ -42,7 +42,7 @@ export abstract class BaseTemplate {
   }
 
   public deriveComponentName(surface: UisgSurface): string {
-    return surface.component ?? surface.id.replace('surface.', '').replace(/-./g, (m: string) => m[1].toUpperCase());
+    return surface.component ?? surface.id.replace('surface.', '').replace(/-./g, (m: string) => m[1]!.toUpperCase());
   }
 
   public deriveTestId(surface: UisgSurface): string {

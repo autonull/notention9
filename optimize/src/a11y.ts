@@ -16,8 +16,8 @@ export interface A11yFinding {
     userImpact: string;
     proposedFix: string;
     verification: string;
-    wcagCriteria?: string[];
-    standard?: 'WCAG2.1' | 'WCAG2.2' | 'Section508';
+    wcagCriteria?: string[] | undefined;
+    standard?: 'WCAG2.1' | 'WCAG2.2' | 'Section508' | undefined;
 }
 
 export const A11yFindingSchema = z.object({

@@ -2,8 +2,8 @@ import type { Note, AppSettings } from '@notention/core';
 import type { ParsedGoal } from './goalParser.js';
 
 export interface SeedBuilderOptions {
-    seedNotes?: Note[];
-    seedSettings?: Partial<AppSettings>;
+    seedNotes?: Note[] | undefined;
+    seedSettings?: Partial<AppSettings> | undefined;
 }
 
 export function buildSeed(parsedGoal: ParsedGoal, options: SeedBuilderOptions = {}): { notes: Note[]; settings: Partial<AppSettings> } {

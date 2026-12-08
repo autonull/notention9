@@ -1,14 +1,14 @@
 import { Page, Locator } from '@playwright/test';
 
 export interface AriaSnapshotOptions {
-    mode?: 'default' | 'ai';
-    depth?: number;
-    root?: Locator;
+    mode?: 'default' | 'ai' | undefined;
+    depth?: number | undefined;
+    root?: Locator | undefined;
 }
 
 export interface AccessibilitySelector {
     role: string;
-    name?: string;
+    name?: string | undefined;
     selector: string;
     confidence: 'high' | 'medium' | 'low';
     ariaSnapshot: string;

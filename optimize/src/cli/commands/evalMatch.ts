@@ -62,10 +62,10 @@ export class EvalMatchCommand extends Command {
     ];
 
     async execute(args: {
-        threshold?: number;
-        output?: string;
-        json?: boolean;
-        passThreshold?: number;
+        threshold?: number | undefined;
+        output?: string | undefined;
+        json?: boolean | undefined;
+        passThreshold?: number | undefined;
         positionals: string[];
     }): Promise<number> {
         try {

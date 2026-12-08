@@ -25,13 +25,13 @@ interface SeamDefinition {
 
 interface ParamDef {
     type: 'string' | 'number' | 'boolean' | 'enum' | 'object' | 'array';
-    description?: string;
-    required?: boolean;
-    default?: unknown;
-    options?: string[];
-    min?: number;
-    max?: number;
-    mechanism?: string;
+    description?: string | undefined;
+    required?: boolean | undefined;
+    default?: unknown | undefined;
+    options?: string[] | undefined;
+    min?: number | undefined;
+    max?: number | undefined;
+    mechanism?: string | undefined;
 }
 
 interface StrategyConfig {
@@ -68,8 +68,8 @@ function loadGeneratedDefinitions(): { seams: SeamDefinition[]; strategies: Stra
     }
 
     _cachedGeneratedDefinitions = {
-        seams: JSON.parse(seamsMatch[1]),
-        strategies: JSON.parse(strategiesMatch[1]),
+        seams: JSON.parse(seamsMatch[1]!),
+        strategies: JSON.parse(strategiesMatch[1]!),
     };
     _cachedDefinitionsMtime = statSync(defsPath).mtimeMs;
     return _cachedGeneratedDefinitions;

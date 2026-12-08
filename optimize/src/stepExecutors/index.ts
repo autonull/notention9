@@ -23,10 +23,10 @@ export interface StepExecutor {
 
 export interface StepExecutionResult {
     ok: boolean;
-    error?: string;
-    ariaSnapshot?: string;
-    screenshot?: string;
-    stateSnapshot?: unknown;
+    error?: string | undefined;
+    ariaSnapshot?: string | undefined;
+    screenshot?: string | undefined;
+    stateSnapshot?: unknown | undefined;
 }
 
 export { navigateExecutor } from './navigate.js';

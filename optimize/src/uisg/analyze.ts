@@ -10,12 +10,12 @@ export interface GraphFinding {
     impact: string;
     suggestedChange: string;
     severity: 'low' | 'medium' | 'high';
-    nodeId?: string;
+    nodeId?: string | undefined;
 }
 
 export interface AnalyzeOptions {
-    journeyIds?: ReadonlySet<string>;
-    requireSeamCoverage?: boolean | readonly string[];
+    journeyIds?: ReadonlySet<string> | undefined;
+    requireSeamCoverage?: boolean | readonly string[] | undefined;
 }
 
 const finding = (severity: GraphFinding['severity'], issue: string, evidence: string[], impact: string, suggestedChange: string, nodeId?: string): GraphFinding =>
@@ -122,11 +122,11 @@ export function collectFindings(
     graph: UisgGraph,
     journeys: readonly JourneySpec[],
     presentTestIds: ReadonlySet<string>,
-    seamRoles?: readonly string[]
+    requireSeamCoverage?: boolean | readonly string[]
 ): GraphFinding[] {
     const journeyIds = new Set(journeys.map(({ id }) => id));
     return [
-        ...analyzeGraph(graph, { journeyIds, requireSeamCoverage: seamRoles }),
+        ...analyzeGraph(graph, { journeyIds, requireSeamCoverage }),
         ...journeyTargetDrift([...journeys], presentTestIds),
     ];
 }

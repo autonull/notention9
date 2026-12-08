@@ -8,8 +8,8 @@ import { getArtifactPaths, ensureDir, readJsonArtifact, writeJsonArtifact, write
 export interface SubcommandConfig {
     version: string;
     discovery?: {
-        sourceDirs?: string[];
-        excludePatterns?: string[];
+        sourceDirs?: string[] | undefined;
+        excludePatterns?: string[] | undefined;
     };
 }
 
@@ -17,14 +17,14 @@ export interface SubcommandOptions {
     outputDir: string;
     dry: boolean;
     json: boolean;
-    source?: 'discovery' | 'friction';
-    since?: string;
+    source?: 'discovery' | 'friction' | undefined;
+    since?: string | undefined;
 }
 
 export interface SubcommandResult {
     exitCode: number;
     outputDir: string;
-    artifacts?: string[];
+    artifacts?: string[] | undefined;
 }
 
 export abstract class BaseSubcommand {

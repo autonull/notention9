@@ -8,7 +8,7 @@ export interface SemanticState {
         propertyIndex: Record<string, string[]>;
         tags: string[];
         privacy: 'private' | 'protected' | 'public';
-        status?: NoteStatus;
+        status?: NoteStatus | undefined;
         saveStatus: 'idle' | 'saving' | 'saved' | 'error';
         publishReadiness: { ready: boolean; blocking: string[] };
     };

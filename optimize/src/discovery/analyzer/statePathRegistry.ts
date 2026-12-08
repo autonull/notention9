@@ -4,13 +4,13 @@ export interface StatePathInfo {
     description: string;
     source: string;
     isArray: boolean;
-    elementType?: string;
-    validated?: boolean;
+    elementType?: string | undefined;
+    validated?: boolean | undefined;
 }
 
 export interface StatePathEntry extends StatePathInfo {
     validated: boolean;
-    runtimeType?: string;
+    runtimeType?: string | undefined;
 }
 
 export class StatePathRegistry {

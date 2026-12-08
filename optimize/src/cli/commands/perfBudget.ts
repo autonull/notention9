@@ -62,15 +62,15 @@ export class PerfBudgetCommand extends Command {
     ];
 
     async execute(args: {
-        json?: boolean;
-        ttiBudget?: number;
-        inpBudget?: number;
-        heuristicBudget?: number;
-        llmP50Budget?: number;
-        llmP95Budget?: number;
-        bundleBudget?: number;
-        runs?: number;
-        skipbrowser?: boolean;
+        json?: boolean | undefined;
+        ttiBudget?: number | undefined;
+        inpBudget?: number | undefined;
+        heuristicBudget?: number | undefined;
+        llmP50Budget?: number | undefined;
+        llmP95Budget?: number | undefined;
+        bundleBudget?: number | undefined;
+        runs?: number | undefined;
+        skipbrowser?: boolean | undefined;
         positionals: string[];
     }): Promise<number> {
         const config: PerfBudgetConfig = {

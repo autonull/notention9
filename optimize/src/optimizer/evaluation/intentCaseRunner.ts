@@ -22,19 +22,19 @@ export interface IntentCaseRunResult {
     extractedKeys: string[];
     /** What the app looked like when the candidate patch was supposed to take effect. */
     interventionObservation: Record<string, unknown>;
-    error?: string;
+    error?: string | undefined;
 }
 
 export interface RunIntentCaseConfig {
     baseURL: string;
     navigationTimeoutMs: number;
     extractionWaitMs: number;
-    extractionSelector?: string; // Event-driven wait selector
-    seed?: Record<string, unknown>; // For browser context seeding (B1.4)
+    extractionSelector?: string | undefined; // Event-driven wait selector
+    seed?: Record<string, unknown> | undefined; // For browser context seeding (B1.4)
     /** Runs once the app is mounted, before the capture — input-level candidate effects. */
-    observeBefore?: (page: Page) => Promise<Record<string, unknown>>;
+    observeBefore?: (page: Page) => Promise<Record<string, unknown>> | undefined;
     /** Runs once the capture landed — note-level candidate effects. */
-    observeAfter?: (page: Page) => Promise<Record<string, unknown>>;
+    observeAfter?: (page: Page) => Promise<Record<string, unknown>> | undefined;
 }
 
 /**

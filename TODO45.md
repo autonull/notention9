@@ -138,34 +138,152 @@ Progress in the 2026-12-08 continuation pass (on top of the earlier
 screenshots regenerated (7 scenes, six distinct tabs) plus a new
 light-theme scene (`settings/appearance-light`).
 
-**Known defects found this pass (not yet fixed):**
+**Known defects found in the earlier pass — all fixed in the 2026-12-08
+continuation below except the duplicate generated tree:**
 
-- Settings desktop nav is the generated scaffold
-  (`components/settings/SettingsDirectory.tsx`): rows are non-clickable
-  divs and search does not filter; the real nav
-  (`components/patterns/SettingsDirectory.tsx`) is unused by
-  SettingsView. Wire one, delete the other.
-- `core/package.json` exports map lists 39 browser targets that are
-  never built (only `candidateValidation`/`signature`/`config` fixed —
-  the ones the UI imports). Audit/regenerate the map.
-- `ui/src/generated/items/*` (old flat codegen tree the dev gallery
-  imports) vs canonical per-shape trees (`components/items|status|…`):
-  import paths in the old tree fixed this pass, but the duplicate
-  tree should be deleted (P2.4).
-- Pre-existing core test failures (untouched code): `survivalDomains`
-  tests import a module deleted in d6248738; `generateDeterministicId`
-  test is timestamp-flaky (`seeded` still uses `Date.now()`).
-- `pnpm uisg run` (optimizer journey execution) is blocked by
-  pre-existing optimize typecheck debt (`src/uiuxEvaluator.ts`
-  exactOptional errors fail the optimize build it triggers).
-- golden-path "chat and public notes stay reachable" flaked once.
+- Settings nav scaffold: wired to the real patterns component and deleted
+  (see continuation). Still open under P2.4: `ui/src/generated/items/*`
+  (old flat codegen tree the dev gallery imports) vs canonical per-shape
+  trees (`components/items|panels|status|editors`): the graph sources for
+  12 surfaces now point at real hand-built paths, 3 (`errordisplay`,
+  `mobilecapture`, `rejecteddisplay`) still point at the generated tree
+  because no hand-built file exists; gallery migration is the remaining
+  P2.4 chunk (see Remaining work).
+- `core/package.json` exports map: regenerated against the build —
+  0 missing import/node/browser targets after `pnpm --filter
+  @notention/core build` (was 37 unbuilt browser targets).
+- Core test failures: `survivalDomains.test.ts` /
+  `biologicalManifest.test.ts` imports fixed (`./survivalDomains/index.js`);
+  `generateDeterministicId` flake fixed (seeded IDs derive the timestamp
+  from the seed instead of `Date.now()`).
+- `pnpm uisg run` blocker: the uisg-adjacent optimize typecheck lot is at
+  zero (below); the full optimize program still has 281 errors outside
+  the slice, so a full `tsc` build of optimize remains red — `uisg run`
+  via tsx is unaffected.
+- golden-path settings deep-link test exposed missing `settings-directory`
+  / `setting-skills` testIds on the real nav — now provided by the patterns
+  component (test green).
 
-Still open: P0.2 remaining lots, P1.1 four candidate flows, P2.1
-runtime resolution generalization, P2.2–2.4, P3.1 scheduled matrix,
-P3.2 metric-collector wiring + volunteer funnel + simulator
-scenarios, P4/P5.
+Still open after the continuation below: P0.2 remaining lots (optimize
+281 non-uisg errors; UI program 848, core-src dominated), P1.1 two
+candidate flows (network-discover, skill-approval), P2.1 runtime
+resolution generalization, P2.2–2.4, P3.1 scheduled matrix, P3.2
+metric-collector wiring + volunteer funnel + simulator scenarios,
+P4/P5. See "Remaining work (facilitated)" at the end of Current state.
 
 ---
+
+### Continuation pass 2026-12-08 (settings consolidation, core truth, typecheck slice, P1.1 partial)
+
+**Done and gated (`pnpm uisg check` CHECK OK, `analyze --strict` 0,
+optimize suite 275 passed / 4 skipped, core suite 1185 passed, UI batched
+suites pass):**
+
+- **Settings nav unified (defect fix).** `SettingsView` now renders the
+  hand-built `components/patterns/SettingsDirectory` (clickable tabs,
+  keyboard nav) instead of the generated scaffold; the scaffold
+  (`components/settings/SettingsDirectory.tsx` + generated props) is
+  deleted. The patterns component gained the scaffold's real behaviors:
+  search filter (`settings-search`, filters tabs by label) and
+  `setting-<id>` / `settings-directory` testIds. Graph:
+  `surface.settings-directory` planned→implemented with
+  `source` = the patterns file and surface-level `template` removed
+  (hand-built promoted variant; parity checks no longer target the
+  scaffold path); `scan.ts` now recognizes `*Directory` surfaces so
+  sync stays at 0 warnings. JourneySpecs retargeted off scaffold-only
+  testIds (`settings-task`: search "appearance" → `setting-appearance`;
+  `backup-and-restore`: Data tab → `Export JSON` button in DataTab).
+- **Settings panel/hijack defects found by the evidence loop, fixed in
+  product code.** The settings `<section>` now carries
+  `role="tabpanel"` + `aria-labelledby` (the tabs already pointed at it);
+  the first-run wizard now renders only on the General tab — previously
+  hash-navigating from General to a named tab (e.g. Data) left the wizard
+  mounted over the panel. Evidence: `settings.spec.ts` 4/4 and
+  `export-import.spec.ts` 3/3 green (the latter also had a stale
+  hardcoded note count, now derived from the fixture).
+- **Core exports map honest.** Added the missing tsup entries (pure
+  modules + browser twins for constants/storage/schemas/eval/routing/
+  prompts/utils/ontology facets+schema/fixtures/qualityCaseNotes/
+  skills/metaphor), fixed the `config` node path and the
+  `telemetry/*.browser.js` / `eval/*.browser.js` path conventions to the
+  real `dist/browser/...` outputs, dropped browser conditions for
+  node-only tooling (`optimizer/*`, `test-utils`), and removed two
+  phantom exports whose sources do not exist
+  (`./optimizer/resolutionPipeline`, `./extraction/deterministic` — the
+  latter silently killed the browser bundle). Audit after a fresh build:
+  **0 missing targets** across import/node/browser conditions.
+- **Core test defects fixed.** survival-domain test imports; seeded-ID
+  determinism (timestamp derived from seed). Core suite: 92 files /
+  1185 tests green (the survival suite previously failed to load).
+- **P0.2 slice: optimize `src/uisg/**` typecheck 271 → 0 errors**
+  (program total 610 → 281; remaining lots are synthesis/discovery/
+  prompts/optimizer files, listed under Remaining work). Method:
+  systemic `| undefined` widenings of optional properties (one pattern,
+  incl. inline option types and the nested `dimensions`/`threshold`
+  types) instead of scattered casts, bounded-index `!` only where the
+  loop bound proves the index, and one real fix: `collectFindings`'
+  4th parameter was called with `true` by five call sites while typed
+  `readonly string[]` — it is now `boolean | readonly string[]`
+  (`requireSeamCoverage`), matching the callee. Also fixed the one
+  `journeys.ts` type error (numeric `act` value) and regenerated the
+  stale `surface.match-card` artifacts + the pre-existing stale
+  golden-path manifest (that test failed at HEAD before this pass).
+- **P1.1 partial: 2 more flows promoted candidate→implemented**
+  (implemented flows 13 → 15; candidates left: network-discover,
+  skill-approval). Evidence is Playwright, not just JourneySpecs:
+  `backup-and-restore` ← `export-import.spec.ts` 3/3;
+  `organize-notes` ← new `ui/test/journeys/organize-notes.spec.ts`
+  (arrange Board/Map/Timeline + Trash/All sections, mirrors the
+  JourneySpec) 1/1. Skeletons regenerated (`uisg skeleton --write`);
+  `uisg check` green. Mobile-390 runs for the new flows are still owed
+  (the journeys project is desktop-1440; see Remaining work).
+
+#### Remaining work (facilitated — exact next chunks, in dependency order)
+
+1. **P1.1 finish (2 flows).** (a) network-discover: add a Playwright spec
+   that seeds/relays a public note, opens `#/network`, clicks a feed item,
+   confirms the fork/save dialog, and asserts the note exists locally;
+   then promote flow+steps and `uisg skeleton --write`. (b)
+   skill-approval: seed a pending skill request (the SkillManagementView
+   data path), open Skills settings, approve via `SkillApprovalDialog`,
+   assert execution toast/result; then promote. (c) mobile-390 runs for
+   organize-notes spec (mobile project pattern: `*.mobile.spec.ts` or a
+   viewport override) for the four promoted flows. Gate: `uisg inventory`
+   implemented flows = 17, `uisg check` OK.
+2. **P0.2 remaining lots (mechanical, same method as the uisg slice).**
+   Optimize program 281 errors: widen optional props in
+   synthesis/discovery/prompts/optimizer interfaces, then bounded-index
+   fixes per directory lot (largest files listed in P0.2 status). UI
+   program 848: dominated by `core/src` (`network/nostr`, `extraction`,
+   `routing`, `matching`) — fix by directory lot starting with
+   `core/src/extraction` + `core/src/utils/id.ts`-adjacent files; wire
+   the first clean lot into `uisg check --compile` once a directory is
+   at zero in the UI program too.
+3. **P2.4 gallery/tree unification.** Repoint `GeneratedSurfaceGallery`
+   and `ui/src/generated/tests/*` from `ui/src/generated/items/*` to the
+   canonical `components/<shape>s/*` trees (regenerate with
+   `uisg generate --target react --all` for implemented surfaces), then
+   delete `ui/src/generated/` and fix the 3 graph sources still pointing
+   there (`surface.errordisplay`, `surface.mobilecapture`,
+   `surface.rejecteddisplay` — decide per surface: real component or
+   keep generated as the candidate artifact). Gate: `uisg check` +
+   gallery renders + UI tests. This is design/codegen work, not a
+   rename — do it after P2.1 so the gallery can preview resolved
+   variants instead of the flat tree.
+4. **P2.1 runtime resolution generalization** (unchanged, existing next
+   chunk list in §2.1): emit graph selection data at build, generalize
+   the generated-surface flag to per-surface variant selection via the
+   existing StrategyResolver (match card first; parity test green),
+   live context signals (P2.2), `VariantMetrics.bundleKb` in `check`.
+   Prerequisite now satisfied: settings-directory is a real implemented
+   surface with a promoted hand-built variant, so onboarding/layout
+   flips can be demonstrated on it.
+5. **P3.1/P3.2.** Nightly matrix cells (CI) per §3.1; wire or delete the
+   26 `metric.*` graph nodes (audit `metrics.ts` collectors vs nodes —
+   start there, it decides the list); auto-demotion on drift; volunteer
+   funnel + simulator scenarios per §3.2/§3.3. The tiered policy itself
+   is implemented and tested.
+6. **P4/P5** unchanged (graph-first per tier; kernels gated as written).
 
 ## Verification addendum (2026-12-08) — trajectory confirmed, with amendments
 
@@ -330,6 +448,14 @@ different tabs; wizard scenes, if kept, are one deliberate scene.
   step once a lot is clean; shrink the error budget monotonically.
 **Acceptance:** error count only decreases per merged change; CI fails on
 increase in the gated slice.
+**Status 2026-12-08 (continuation):** optimize program 610 → 281 errors,
+with the gated slice (`src/uisg/**` + `uiuxEvaluator.ts` + `journeys.ts`)
+at 0. UI program still 848 (core-src lots dominate; the settings/patterns
+files this plan touches are at 0). Remaining optimize errors by file are
+the next lots (see Remaining work): `synthesis/strategyComparison.ts` (32),
+`discovery/analyzer/duplicateAnalyzer.ts` (19), `discovery/scanner/stateSchema.ts`
+(16), `llm/adaptiveRouter.ts` (13) — same widening + bounded-index method
+applies mechanically.
 
 ### 0.3 One journey universe
 **Problem:** `analyze` (legacy `cli.ts` path) and `check`
@@ -366,17 +492,22 @@ real findings.
 ## P1 — Complete the map before building more UI (week)
 
 ### 1.1 Promote the six candidate flows to journeys
-**Status 2026-12-08:** 2/6 promoted — `flow.next-steps` and
-`flow.match-and-respond` are implemented with ready JourneySpecs
-(evidence: next-steps.spec.ts 8/8, golden-path green incl. match-card
-parity). Remaining: organize-notes (NotesView arrange/trash specs?),
-network-discover (network-feed.scene + two-client-relay.spec.ts),
-backup-and-restore (export-import.spec.ts), skill-approval
-(publish.spec.ts). Each needs: JourneySpec mirroring the Playwright
-spec, flow+steps promotion, skeleton regen. Blocker for optimizer-side
-execution evidence: `uisg run` triggers the optimize build, which
-fails on pre-existing exactOptional debt in `optimize/src/uiuxEvaluator.ts`
-— fix that lot first (P0.2-style) to unblock.
+**Status 2026-12-08 (continuation): 4/6 promoted, 15 implemented flows.**
+`flow.next-steps` and `flow.match-and-respond` (earlier pass), plus
+`flow.organize-notes` and `flow.backup-and-restore` (this pass, on
+Playwright evidence: new `organize-notes.spec.ts` 1/1,
+`export-import.spec.ts` 3/3; flows+steps implemented, skeletons
+regenerated). Remaining two are honestly still candidate:
+- `flow.network-discover`: JourneySpec ready but its abstract targets
+  (`networkFeed.length`, `forkConfirmation`) map to no Playwright spec —
+  `two-client-relay.spec.ts` evidences relay matching, not feed
+  discover/fork-save. Blocker: a feed discover+save Playwright spec
+  against the network view (needs a seeded/relayed public note).
+- `flow.skill-approval`: JourneySpec ready and `SkillApprovalDialog`
+  exists, but no Playwright spec drives a skill request to approval yet.
+  Blocker: seed a pending skill request in a journey and approve it
+  end-to-end (publish.spec.ts covers publish disclosure, not skills).
+Owed for all four promoted flows: mobile-390 (`mobile` project) runs.
 **Problem:** match-and-respond, next-steps, organize-notes,
 network-discover, backup-and-restore, skill-approval are modeled but not
 executable — no JourneySpec, no evidence path.
@@ -757,7 +888,7 @@ pnpm uisg matrix                                # P3.1 nightly cells (locally: s
 
 ## Acceptance criteria
 
-- [ ] `uisg check` and `uisg analyze --strict` agree and pass on a fresh clone.
+- [x] `uisg check` and `uisg analyze --strict` agree and pass on a fresh clone. (Verified 2026-12-08 continuation: CHECK OK + 0 findings.)
 - [ ] Every essential activity (audit table) has an implemented flow with a
   green journey; every screenshot finding is a variant or a shipped default.
 - [ ] Flipping any catalogue dimension above is a graph/variant change +

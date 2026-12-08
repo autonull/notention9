@@ -19,12 +19,12 @@ export interface UisgYamlSurface {
   id: string;
   name: string;
   component: string;
-  route?: string;
+  route?: string | undefined;
   template: string;
   description: string;
   status: 'implemented' | 'partial' | 'planned' | 'candidate' | 'experimental' | 'removed' | 'rejected';
   category: string;
-  variants?: Record<string, UisgYamlVariant>;
+  variants?: Record<string, UisgYamlVariant> | undefined;
 }
 
 export interface UisgYamlVariant {
@@ -46,9 +46,9 @@ export interface UisgYamlJourney {
   id: string;
   name: string;
   surface: string;
-  variant?: string;
+  variant?: string | undefined;
   description: string;
-  status?: 'implemented' | 'partial' | 'planned' | 'candidate' | 'experimental' | 'removed' | 'rejected';
+  status?: 'implemented' | 'partial' | 'planned' | 'candidate' | 'experimental' | 'removed' | 'rejected' | undefined;
   steps: string[];
   metrics: string[];
 }
@@ -149,8 +149,8 @@ function generateGraphFromYaml(yaml: UisgYaml): UisgGraph {
 
     // Create step nodes
     for (let i = 0; i < journey.steps.length; i++) {
-      const stepId = stepIds[i];
-      const stepName = journey.steps[i];
+      const stepId = stepIds[i]!;
+      const stepName = journey.steps[i]!;
       const isLast = i === journey.steps.length - 1;
 
       nodes.push({
@@ -177,16 +177,16 @@ function generateGraphFromYaml(yaml: UisgYaml): UisgGraph {
     // Add next edges between steps
     for (let i = 0; i < stepIds.length - 1; i++) {
       edges.push({
-        from: stepIds[i],
+        from: stepIds[i]!,
         type: 'next',
-        to: stepIds[i + 1],
+        to: stepIds[i + 1]!,
       });
     }
 
     // Add renders edge: last step -> surface
     if (stepIds.length > 0) {
       edges.push({
-        from: stepIds[stepIds.length - 1],
+        from: stepIds[stepIds.length - 1]!,
         type: 'renders',
         to: `surface.${journey.surface}`,
       });
@@ -234,7 +234,7 @@ function generateGraphFromYaml(yaml: UisgYaml): UisgGraph {
   };
 }
 
-export function codegenFromYaml(options: { target: 'react' | 'html' | 'json'; surface?: string; all?: boolean; dryRun?: boolean; changed?: boolean } = { target: 'react' }): void {
+export function codegenFromYaml(options: { target: 'react' | 'html' | 'json'; surface?: string | undefined; all?: boolean | undefined; dryRun?: boolean | undefined; changed?: boolean | undefined } = { target: 'react' }): void {
   const yaml = loadYaml();
   const graph = generateGraphFromYaml(yaml);
 

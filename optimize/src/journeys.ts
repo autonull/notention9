@@ -517,7 +517,7 @@ register(
         .journeysTouched('settings')
         .seed({ notes: [], settings: baseSettings })
         .navigate('#/settings')
-        .act(makeTarget('testId', 'settings-search'), 'fill', 'theme')
+        .act(makeTarget('testId', 'settings-search'), 'fill', 'appearance')
         .act(makeTarget('testId', 'setting-appearance'), 'click')
         .act(makeTarget('role', 'button', { name: 'Dark' }), 'click')
         .wait('settings.theme', 'dark', 3000)
@@ -671,7 +671,7 @@ register(
         .seed(networkBase)
         .navigate('#/network')
         .wait('networkFeed.length', 1, 15000)
-        .act(makeTarget('testId', 'network-feed-item'), 'click', 0) // Click first feed item
+        .act(makeTarget('testId', 'network-feed-item'), 'click') // Click first feed item
         .wait('forkConfirmation', true, 5000)
         .act(makeTarget('role', 'button', { name: 'Save' }), 'click')
         .wait('notes.length', 1, 5000)
@@ -693,8 +693,8 @@ register(
         .seed(backupBase)
         .navigate('#/settings')
         .act(makeTarget('testId', 'settings-search'), 'fill', 'data')
-        .act(makeTarget('role', 'tab', { name: 'Data' }), 'click')
-        .act(makeTarget('testId', 'settings-export'), 'click')
+        .act(makeTarget('role', 'tab', { name: 'Data Management' }), 'click')
+        .act(makeTarget('role', 'button', { name: 'Export JSON' }), 'click')
         .wait('exportBlob', true, 10000)
         .assert('exportBlob', true)
         .capture('workspace-exported')

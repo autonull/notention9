@@ -15,12 +15,12 @@ import { buildSteps, resolveSelector } from './stepBuilder.js';
 import { generateJourneyId, generateIntent, inferJourneysTouched } from './intentBuilder.js';
 
 export interface SynthesisOptions {
-    projectRoot?: string;
-    includeTraceAssertions?: boolean;
-    includeAriaAssertions?: boolean;
-    maxSteps?: number;
-    seedNotes?: Note[];
-    seedSettings?: Partial<AppSettings>;
+    projectRoot?: string | undefined;
+    includeTraceAssertions?: boolean | undefined;
+    includeAriaAssertions?: boolean | undefined;
+    maxSteps?: number | undefined;
+    seedNotes?: Note[] | undefined;
+    seedSettings?: Partial<AppSettings> | undefined;
 }
 
 export class JourneySynthesizer {

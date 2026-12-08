@@ -8,9 +8,9 @@ const __dirname = dirname(__filename);
 
 export interface RunOptions {
     runId: string;
-    originalRunId?: string;
+    originalRunId?: string | undefined;
     grep: string;
-    env?: Record<string, string>;
+    env?: Record<string, string> | undefined;
 }
 
 export function runOptimizeTest(options: RunOptions): { status: number | null; runId: string } {

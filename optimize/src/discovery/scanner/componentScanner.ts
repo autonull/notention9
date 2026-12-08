@@ -47,7 +47,7 @@ export interface FieldInfo {
     type: 'text' | 'select' | 'custom';
     label: string;
     required: boolean;
-    options?: string[];
+    options?: string[] | undefined;
 }
 
 export interface DiscoveredAction {
@@ -58,11 +58,11 @@ export interface DiscoveredAction {
 }
 
 export interface SelectorInfo {
-    role?: string;
-    name?: string;
-    testId?: string;
-    label?: string;
-    css?: string;
+    role?: string | undefined;
+    name?: string | undefined;
+    testId?: string | undefined;
+    label?: string | undefined;
+    css?: string | undefined;
 }
 
 export interface DiscoveryResult {

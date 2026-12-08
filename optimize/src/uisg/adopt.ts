@@ -23,7 +23,7 @@ export interface AdoptResult {
     decision: 'adopt' | 'reject';
     comparison: BundleComparison;
     decisionRecord: DecisionRecord;
-    error?: string;
+    error?: string | undefined;
     graphUpdated: boolean;
 }
 
@@ -117,9 +117,9 @@ export function main(argv: string[]) {
     const args = argv.slice(2);
     const flags = new Map<string, string>();
     for (let i = 0; i < args.length; i++) {
-        if (!args[i].startsWith('--')) continue;
-        const [key, value] = args[i].slice(2).split('=');
-        flags.set(key, value);
+        if (!args[i]!.startsWith('--')) continue;
+        const [key, value] = args[i]!.slice(2).split('=');
+        flags.set(key!, value ?? '');
     }
     
     const options: AdoptOptions = {

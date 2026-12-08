@@ -58,14 +58,14 @@ export class EvalCanaryCommand extends Command {
     ];
 
     async execute(args: {
-        model?: string;
-        provider?: string;
-        output?: string;
-        json?: boolean;
-        goldenOnly?: boolean;
-        qualityOnly?: boolean;
-        matchOnly?: boolean;
-        taxonomyOnly?: boolean;
+        model?: string | undefined;
+        provider?: string | undefined;
+        output?: string | undefined;
+        json?: boolean | undefined;
+        goldenOnly?: boolean | undefined;
+        qualityOnly?: boolean | undefined;
+        matchOnly?: boolean | undefined;
+        taxonomyOnly?: boolean | undefined;
         positionals: string[];
     }): Promise<number> {
         try {

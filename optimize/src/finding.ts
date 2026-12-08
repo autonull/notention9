@@ -14,12 +14,12 @@ export interface Finding {
     affectedLayer: Array<'ui' | 'prompt' | 'core' | 'network' | 'agent'>;
     userImpact: string;
     proposedVerification: string;
-    proposedFix?: string;
+    proposedFix?: string | undefined;
     status: FindingStatus;
-    fixedAt?: string;
-    fixedBy?: string;
-    verifiedAt?: string;
-    verifiedRunId?: string;
+    fixedAt?: string | undefined;
+    fixedBy?: string | undefined;
+    verifiedAt?: string | undefined;
+    verifiedRunId?: string | undefined;
 }
 
 const EvidenceSchema = z.union([

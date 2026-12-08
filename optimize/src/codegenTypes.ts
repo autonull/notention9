@@ -21,11 +21,11 @@ export interface CodegenPipelineOptions {
     /** Targets to generate */
     targets: CodegenTarget[];
     /** Whether to write files (default: true) */
-    write?: boolean;
+    write?: boolean | undefined;
     /** Dry run mode (default: false) */
-    dryRun?: boolean;
+    dryRun?: boolean | undefined;
     /** Verbose output (default: false) */
-    verbose?: boolean;
+    verbose?: boolean | undefined;
 }
 
 export type CodegenTarget = 
@@ -64,15 +64,15 @@ export interface DecisionTreeNode {
     condition?: {
         field: string;
         operator: ConditionOperator;
-        value?: any;
+        value?: any | undefined;
     };
     // Branches
-    trueBranch?: DecisionTreeNode;
-    falseBranch?: DecisionTreeNode;
+    trueBranch?: DecisionTreeNode | undefined;
+    falseBranch?: DecisionTreeNode | undefined;
     // Result node
-    strategyId?: string;
-    reason?: string;
-    priority?: number;
+    strategyId?: string | undefined;
+    reason?: string | undefined;
+    priority?: number | undefined;
 }
 
 export interface StrategyDecisionTree {
@@ -93,11 +93,11 @@ export interface PropertyTypeInfo {
     key: string;
     type: string;
     required: boolean;
-    default?: any;
-    enum?: string[];
-    min?: number;
-    max?: number;
-    description?: string;
+    default?: any | undefined;
+    enum?: string[] | undefined;
+    min?: number | undefined;
+    max?: number | undefined;
+    description?: string | undefined;
 }
 
 // ============================================================================
@@ -108,7 +108,7 @@ export interface RouteInfo {
     path: string;
     params: Record<string, string>;
     query: Record<string, string>;
-    component?: string;
+    component?: string | undefined;
 }
 
 // ============================================================================

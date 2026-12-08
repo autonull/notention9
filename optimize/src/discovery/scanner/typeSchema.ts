@@ -5,14 +5,14 @@ export interface ResolvedType {
     name: string;
     properties: ResolvedProperty[];
     isArray: boolean;
-    elementType?: ResolvedType;
+    elementType?: ResolvedType | undefined;
 }
 
 export interface ResolvedProperty {
     name: string;
     type: ResolvedType | string;
     optional: boolean;
-    description?: string;
+    description?: string | undefined;
     source: string;
 }
 

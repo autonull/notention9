@@ -8,16 +8,16 @@ import { validateSurfaceVariant } from './validate.js';
 export interface AiGenerateOptions {
     surfaceId: string;
     prompt: string;
-    contextId?: string;
+    contextId?: string | undefined;
     variantId: string;
-    target?: TemplateTarget;
-    fromVariant?: string;
-    maxCandidates?: number;
+    target?: TemplateTarget | undefined;
+    fromVariant?: string | undefined;
+    maxCandidates?: number | undefined;
 }
 
 export interface AiCandidate {
     variant: SurfaceVariant;
-    templateOverride?: string;
+    templateOverride?: string | undefined;
     confidence: number;
     reasoning: string;
     staticChecks: StaticCheckResult[];
@@ -33,7 +33,7 @@ export interface AiGenerateResult {
     surfaceId: string;
     prompt: string;
     candidates: AiCandidate[];
-    selected?: AiCandidate;
+    selected?: AiCandidate | undefined;
     runId: string;
 }
 
@@ -41,9 +41,9 @@ const SYSTEM_PROMPT = `You are a UISG variant generator. Given a surface, its gr
 
 The variant schema:
 {
-  template?: string;                    // override template shape (item|panel|editor|status)
-  propsSchema?: Record<string, ParamDef>; // additional/override props (Zod-like)
-  strategyOverrides?: Record<SeamRole, string>; // strategy per context
+  template?: string | undefined;                    // override template shape (item|panel|editor|status)
+  propsSchema?: Record<string, ParamDef> | undefined; // additional/override props (Zod-like)
+  strategyOverrides?: Record<SeamRole, string> | undefined; // strategy per context
   description: string;                  // human-readable
   status: 'experimental' | 'candidate' | 'promoted' | 'archived';
 }
@@ -111,7 +111,7 @@ function callLLM(prompt: string): Promise<string> {
 function mockLLMResponse(prompt: string): string {
     // Extract just the user prompt part (after "Prompt: ")
     const promptMatch = prompt.match(/Prompt:\s*(.+?)(?:\n\n|$)/s);
-    const userPrompt = promptMatch ? promptMatch[1].toLowerCase() : prompt.toLowerCase();
+    const userPrompt = promptMatch ? promptMatch[1]!.toLowerCase() : prompt.toLowerCase();
     
     if (userPrompt.includes('dense') || userPrompt.includes('compact')) {
         return JSON.stringify({
@@ -329,7 +329,7 @@ Generate ${maxCandidates} candidate variants. Return as JSON array.
     
     let candidatesData: Array<{
         variant: SurfaceVariant;
-        templateOverride?: string;
+        templateOverride?: string | undefined;
         confidence: number;
         reasoning: string;
     }>;

@@ -25,8 +25,8 @@ export interface ScanResult {
 export interface ScannedSurface {
     id: string;
     component: string;
-    route?: string;
-    configKey?: string;
+    route?: string | undefined;
+    configKey?: string | undefined;
     file: string;
     exports: string[];
 }
@@ -34,7 +34,7 @@ export interface ScannedSurface {
 export interface ScannedNavigation {
     view: string;
     hash: string;
-    component?: string;
+    component?: string | undefined;
     file: string;
 }
 
@@ -116,7 +116,7 @@ function extractExports(source: string): string[] {
     ];
     for (const pattern of patterns) {
         for (const match of source.matchAll(pattern)) {
-            const names = match[1].split(',').map(s => s.trim()).filter(Boolean);
+            const names = match[1]!.split(',').map(s => s.trim()).filter(Boolean);
             exports.push(...names);
         }
     }
@@ -210,7 +210,7 @@ export function scanSurfaces(): ScannedSurface[] {
         f.endsWith('Selector.tsx') || f.endsWith('Input.tsx') || f.endsWith('Banner.tsx') ||
         f.endsWith('Display.tsx') || f.endsWith('Spinner.tsx') || f.endsWith('Capture.tsx') ||
         f.endsWith('Toast.tsx') || f.endsWith('Picker.tsx') || f.endsWith('List.tsx') ||
-        f.endsWith('Item.tsx') || f.endsWith('Palette.tsx')
+        f.endsWith('Item.tsx') || f.endsWith('Palette.tsx') || f.endsWith('Directory.tsx')
     ).filter(file => !isDeniedSurfacePath(file));
     
     // Primitive components to exclude (these are not "surfaces" in UISG sense)
@@ -235,7 +235,7 @@ export function scanSurfaces(): ScannedSurface[] {
         const source = readFileSync(file, 'utf8');
         const exports = extractExports(source);
         const uiExports = exports.filter(e =>
-            e[0] === e[0].toUpperCase() &&
+            e[0]! === e[0]!.toUpperCase() &&
             !primitiveComponents.has(e) &&
             (e.endsWith('View') || e.endsWith('Page') || e.endsWith('Shell') || e.endsWith('System') || 
              e.endsWith('Rail') || e.endsWith('Panel') || e.endsWith('Dialog') || 
@@ -246,7 +246,7 @@ export function scanSurfaces(): ScannedSurface[] {
              e.endsWith('Toast') || e.endsWith('Picker') || e.endsWith('List') ||
              e.endsWith('Rail') || e.endsWith('Item') || e.endsWith('Empty') ||
              e.endsWith('Error') || e.endsWith('Match') || e.endsWith('Confirm') ||
-             e.endsWith('Palette'))
+             e.endsWith('Directory') || e.endsWith('Palette'))
         );
         
         for (const name of uiExports) {
@@ -353,7 +353,7 @@ export function scanJourneys(): ScannedJourney[] {
             if (idMatch) {
                 const steps = (stepsMatch?.[1]?.match(/['"]kind['"]/g) ?? []).length;
                 journeys.push({
-                    id: idMatch[1],
+                    id: idMatch[1]!,
                     version: 1,
                     intent: intentMatch?.[1] ?? '',
                     status: statusMatch?.[1] ?? 'draft',
@@ -374,7 +374,7 @@ export function scanJourneys(): ScannedJourney[] {
             const journeyVar = match[1];
             const varMatch = source.match(new RegExp(`const\\s+${journeyVar}\\s*:\\s*JourneySpec\\s*=\\s*\\{([\\s\\S]*?)\\n\\};`));
             if (varMatch) {
-                const journeySource = varMatch[1];
+                const journeySource = varMatch[1]!;
                 const idMatch = journeySource.match(/id:\s*['"]([\w-]+)['"]/);
                 const intentMatch = journeySource.match(/intent:\s*['"]([^'"]+)['"]/);
                 const statusMatch = journeySource.match(/status:\s*['"](\w+)['"]/);
@@ -382,7 +382,7 @@ export function scanJourneys(): ScannedJourney[] {
                 if (idMatch) {
                     const steps = (stepsMatch?.[1]?.match(/"kind"/g) ?? []).length;
                     journeys.push({
-                        id: idMatch[1],
+                        id: idMatch[1]!,
                         version: 1,
                         intent: intentMatch?.[1] ?? '',
                         status: statusMatch?.[1] ?? 'draft',
@@ -421,7 +421,7 @@ export function scanComponents(): ScannedComponent[] {
         const source = readFileSync(file, 'utf8');
         const exports = extractExports(source);
         const componentExports = exports.filter(e =>
-            e[0] === e[0].toUpperCase() &&
+            e[0]! === e[0]!.toUpperCase() &&
             !e.endsWith('Strategy') &&
             !e.endsWith('Provider') &&
             !e.endsWith('Context') &&
@@ -430,7 +430,7 @@ export function scanComponents(): ScannedComponent[] {
         );
         if (componentExports.length > 0) {
             components.push({
-                name: componentExports[0],
+                name: componentExports[0]!,
                 file: file.replace(ROOT + '/', ''),
                 exports: componentExports,
             });

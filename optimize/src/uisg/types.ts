@@ -31,76 +31,76 @@ export interface UisgBaseNode {
     id: string;
     name: string;
     status: UisgStatus;
-    summary?: string;
-    source?: string[];
-    confidence?: UisgConfidence;
+    summary?: string | undefined;
+    source?: string[] | undefined;
+    confidence?: UisgConfidence | undefined;
 }
 
 export interface UisgIntent extends UisgBaseNode {
     type: 'intent';
-    actor?: string;
-    outcome?: string;
+    actor?: string | undefined;
+    outcome?: string | undefined;
 }
 
 export interface UisgCapability extends UisgBaseNode {
     type: 'capability';
-    seam?: SeamRole;
-    strategy?: string;
-    skill?: string;
-    risk?: UisgRisk;
-    effect?: string;
+    seam?: SeamRole | undefined;
+    strategy?: string | undefined;
+    skill?: string | undefined;
+    risk?: UisgRisk | undefined;
+    effect?: string | undefined;
 }
 
 export interface UisgFlow extends UisgBaseNode {
     type: 'flow';
     entry: string;
     outcome: string;
-    journey?: string;
+    journey?: string | undefined;
 }
 
 export interface UisgStep extends UisgBaseNode {
     type: 'step';
     kind: UisgStepKind;
-    target?: Target;
-    action?: UisgAction;
-    value?: string;
-    statePath?: string;
-    stateEquals?: unknown;
-    guard?: string;
+    target?: Target | undefined;
+    action?: UisgAction | undefined;
+    value?: string | undefined;
+    statePath?: string | undefined;
+    stateEquals?: unknown | undefined;
+    guard?: string | undefined;
 }
 
 export type SurfaceVariantStatus = 'experimental' | 'candidate' | 'promoted' | 'archived';
 
 export interface VariantMetrics {
-    bundleKb?: number;
-    f1?: number;
-    taskTimeMs?: number;
-    visualPass?: boolean;
+    bundleKb?: number | undefined;
+    f1?: number | undefined;
+    taskTimeMs?: number | undefined;
+    visualPass?: boolean | undefined;
 }
 
 export interface SurfaceVariant {
-    template?: string;
-    propsSchema?: Record<string, ParamDef>;
-    strategyOverrides?: Partial<Record<SeamRole, string>>;
+    template?: string | undefined;
+    propsSchema?: Record<string, ParamDef> | undefined;
+    strategyOverrides?: Partial<Record<SeamRole, string>> | undefined;
     description: string;
     status: SurfaceVariantStatus;
-    promotedAt?: string;
-    metrics?: VariantMetrics;
+    promotedAt?: string | undefined;
+    metrics?: VariantMetrics | undefined;
 }
 
 export interface UisgSurface extends UisgBaseNode {
     type: 'surface';
-    component?: string;
-    route?: string;
-    configKey?: string;
-    seam?: SeamRole;
-    template?: string;
-    propsSchema?: Record<string, ParamDef>;
-    generatedFrom?: string;
-    generated?: boolean;
-    category?: string;
-    variants?: Record<string, SurfaceVariant>;
-    defaultVariant?: string;
+    component?: string | undefined;
+    route?: string | undefined;
+    configKey?: string | undefined;
+    seam?: SeamRole | undefined;
+    template?: string | undefined;
+    propsSchema?: Record<string, ParamDef> | undefined;
+    generatedFrom?: string | undefined;
+    generated?: boolean | undefined;
+    category?: string | undefined;
+    variants?: Record<string, SurfaceVariant> | undefined;
+    defaultVariant?: string | undefined;
 }
 
 export interface UisgPredicate extends UisgBaseNode {
@@ -120,9 +120,9 @@ export interface UisgEffect extends UisgBaseNode {
 
 export interface UisgMetric extends UisgBaseNode {
     type: 'metric';
-    expression?: string;
+    expression?: string | undefined;
     registryId: string;
-    unit?: string;
+    unit?: string | undefined;
 }
 
 export type UisgNode = UisgIntent | UisgCapability | UisgFlow | UisgStep | UisgSurface | UisgPredicate | UisgEffect | UisgMetric;
@@ -131,21 +131,21 @@ export interface UisgEdge {
     from: string;
     type: UisgEdgeType;
     to: string;
-    when?: string;
-    notes?: string;
-    weight?: number;
-    confidence?: UisgConfidence;
+    when?: string | undefined;
+    notes?: string | undefined;
+    weight?: number | undefined;
+    confidence?: UisgConfidence | undefined;
 }
 
 export interface UisgHyperedge {
     id: string;
     type: UisgHyperedgeType;
     nodes: string[];
-    roles?: Record<string, string>;
-    when?: string;
-    notes?: string;
-    weight?: number;
-    confidence?: UisgConfidence;
+    roles?: Record<string, string> | undefined;
+    when?: string | undefined;
+    notes?: string | undefined;
+    weight?: number | undefined;
+    confidence?: UisgConfidence | undefined;
 }
 
 export interface UisgGraph {

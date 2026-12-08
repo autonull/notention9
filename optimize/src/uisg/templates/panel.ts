@@ -30,27 +30,27 @@ ${this.getCommonImports(surface, target).join('\n')}
 
 interface ${componentName}Props {
     /** Primary content to render in the panel */
-    content?: React.ReactNode;
+    content?: React.ReactNode | undefined;
     /** Optional title for the panel */
-    title?: string;
+    title?: string | undefined;
     /** Whether the panel is open */
-    isOpen?: boolean;
+    isOpen?: boolean | undefined;
     /** Callback when panel open state changes */
-    onOpenChange?: (open: boolean) => void;
+    onOpenChange?: (open: boolean) => void | undefined;
     /** Tab configuration */
     tabs?: Array<{ id: string; label: string; count?: number; icon?: React.ReactNode }>;
     /** Active tab ID */
-    activeTab?: string;
+    activeTab?: string | undefined;
     /** Callback when tab changes */
-    onTabChange?: (tabId: string) => void;
+    onTabChange?: (tabId: string) => void | undefined;
     /** Items to render in list tabs (e.g., matches, replies) */
     items?: Array<{ id: string; title?: string; subtitle?: string; onClick?: () => void }>;
     /** Empty state message */
-    emptyMessage?: string;
+    emptyMessage?: string | undefined;
     /** Additional CSS classes */
-    className?: string;
+    className?: string | undefined;
     /** Test ID for the panel root */
-    testId?: string;
+    testId?: string | undefined;
 }
 
 const DEFAULT_TABS: Array<{ id: string; label: string; count?: number; icon?: React.ReactNode }> = [
@@ -303,7 +303,7 @@ describe('${componentName} (generated)', () => {
 
   generatePropsSchema(surface: UisgSurface, _graph: UisgGraph): string {
     const schemaName = surface.id.replace(/[.-]/g, '_');
-    const typeName = schemaName.replace(/-./g, (m: string) => m[1].toUpperCase());
+    const typeName = schemaName.replace(/-./g, (m: string) => m[1]!.toUpperCase());
 
     return `${this.generateHeader(surface)}
 import { z } from 'zod';

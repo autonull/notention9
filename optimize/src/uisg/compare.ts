@@ -16,7 +16,7 @@ export interface BundleComparison {
     b: BundleSummary;
     durationDeltaMs: number;
     kindMismatch: boolean;
-    stepDeltas: Array<{ index: number; kindA?: string; kindB?: string; deltaMs: number }>;
+    stepDeltas: Array<{ index: number; kindA?: string | undefined; kindB?: string | undefined; deltaMs: number }>;
 }
 
 const summarize = (bundle: EvidenceBundle): BundleSummary => ({

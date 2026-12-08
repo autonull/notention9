@@ -2,10 +2,10 @@ import { DiscoveryResult, DiscoveredAction } from '../scanner/componentScanner.j
 
 export interface InferredSelector {
     target: {
-        role?: string;
-        name?: string;
-        testId?: string;
-        label?: string;
+        role?: string | undefined;
+        name?: string | undefined;
+        testId?: string | undefined;
+        label?: string | undefined;
     };
     confidence: 'high' | 'medium' | 'low';
     source: string;

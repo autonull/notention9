@@ -103,7 +103,6 @@ const journey: JourneySpec = {
             "label": "skeleton-flow.next-steps"
         }
     ],
-    "teardown": [],
     "status": "draft",
     "dimensions": {
         "profile": "generated"

@@ -16,7 +16,7 @@ import {
     type BiologicalTolerance,
     type BiologicalModifier
 } from './biologicalManifest.js';
-import { survivalDomains, hazardDomain, resourceDomain, shelterDomain, medicalDomain, transportDomain, commsDomain } from './survivalDomains.js';
+import { survivalDomains, hazardDomain, resourceDomain, shelterDomain, medicalDomain, transportDomain, commsDomain } from './survivalDomains/index.js';
 
 describe('survivalDomains', () => {
     it('should export all six survival domains', () => {

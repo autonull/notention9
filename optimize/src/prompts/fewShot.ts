@@ -11,7 +11,7 @@
 import type { Property } from '@notention/core';
 
 export interface LabelledCase {
-    id?: string;
+    id?: string | undefined;
     input: string;
     expected: Property[];
 }

@@ -6,7 +6,7 @@ export interface UXMetric {
     value: number;
     unit: string;
     description: string;
-    threshold?: { min?: number; max?: number; target?: number; unit?: string };
+    threshold?: { min?: number | undefined; max?: number | undefined; target?: number | undefined; unit?: string | undefined } | undefined;
     evidenceClass: 'hypothesized'; // Static estimates from scenario config, not measured from runs
 }
 
@@ -31,11 +31,11 @@ export interface UXIssue {
 }
 
 export interface UXEvaluationConfig {
-    scenarios?: string[];
-    metrics?: string[];
+    scenarios?: string[] | undefined;
+    metrics?: string[] | undefined;
     thresholds?: Record<string, { min?: number; max?: number; target?: number; unit?: string }>;
-    generateReport?: boolean;
-    outputPath?: string;
+    generateReport?: boolean | undefined;
+    outputPath?: string | undefined;
 }
 
 const DEFAULT_THRESHOLDS: Record<string, { min?: number; max?: number; target?: number; unit?: string }> = {

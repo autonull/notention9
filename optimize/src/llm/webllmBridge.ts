@@ -12,11 +12,11 @@ import { DEFAULT_ONTOLOGY, collectOntologyKeysInTree } from '@notention/core';
 import type { Property, OntologyNode } from '@notention/core';
 
 export interface WebLLMBridgeOptions {
-    uiBuildPath?: string;
-    modelId?: string;
-    headless?: boolean;
-    headed?: boolean;
-    timeout?: number;
+    uiBuildPath?: string | undefined;
+    modelId?: string | undefined;
+    headless?: boolean | undefined;
+    headed?: boolean | undefined;
+    timeout?: number | undefined;
 }
 
 interface ExtractionRequest {

@@ -60,8 +60,8 @@ function scanComponents(dir: string, registry: ComponentRegistry): void {
             // Extract component exports
             const exportMatches = source.matchAll(/export\s+(?:const|function|class)\s+(\w+)/g);
             for (const match of exportMatches) {
-                const name = match[1];
-                if (name[0] === name[0].toUpperCase()) {
+                const name = match[1]!;
+                if (name[0]! === name[0]!.toUpperCase()) {
                     if (registry.components.has(name)) registry.duplicates.push(name);
                     else registry.components.set(name, { file: path, exports: [name] });
                 }

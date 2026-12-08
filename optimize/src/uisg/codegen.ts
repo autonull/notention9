@@ -63,12 +63,12 @@ function getTemplateShape(surface: UisgSurface, graph?: UisgGraph): TemplateShap
 
 export interface GenerateSurfaceOptions {
     target: TemplateTarget;
-    write?: boolean;
-    dryRun?: boolean;
+    write?: boolean | undefined;
+    dryRun?: boolean | undefined;
 }
 
 function surfacePaths(surface: UisgSurface, shape: TemplateShape, target: TemplateTarget): { componentPath: string; testPath: string; propsSchemaPath: string } {
-    const componentName = surface.component ?? surface.id.replace('surface.', '').replace(/-./g, m => m[1].toUpperCase());
+    const componentName = surface.component ?? surface.id.replace('surface.', '').replace(/-./g, m => m[1]!.toUpperCase());
     if (target === 'react') {
         const shapePlural = shape === 'status' ? 'status' : `${shape}s`;
         const basePath = `ui/src/components/${shapePlural}`;
@@ -87,9 +87,9 @@ function surfacePaths(surface: UisgSurface, shape: TemplateShape, target: Templa
 
 export interface GenerateSurfaceOptions {
     target: TemplateTarget;
-    write?: boolean;
-    dryRun?: boolean;
-    variant?: string;
+    write?: boolean | undefined;
+    dryRun?: boolean | undefined;
+    variant?: string | undefined;
 }
 
 function createDynamicTemplate(surface: UisgSurface, graph: UisgGraph, shape: TemplateShape) {
@@ -106,7 +106,7 @@ function createDynamicTemplate(surface: UisgSurface, graph: UisgGraph, shape: Te
                 if (t !== 'react') {
                     return `// Custom template not supported for target: ${t}`;
                 }
-                const componentName = s.component ?? s.id.replace('surface.', '').replace(/-./g, m => m[1].toUpperCase());
+                const componentName = s.component ?? s.id.replace('surface.', '').replace(/-./g, m => m[1]!.toUpperCase());
                 const testId = s.id.replace('surface.', '');
                 // Replace template placeholders
                 let content = componentTemplate
@@ -122,7 +122,7 @@ function createDynamicTemplate(surface: UisgSurface, graph: UisgGraph, shape: Te
             },
             generateTest: (s: UisgSurface, g: UisgGraph, t: TemplateTarget) => {
                 if (t !== 'react') return `// Test not supported for target: ${t}`;
-                const componentName = s.component ?? s.id.replace('surface.', '').replace(/-./g, m => m[1].toUpperCase());
+                const componentName = s.component ?? s.id.replace('surface.', '').replace(/-./g, m => m[1]!.toUpperCase());
                 const category = (s as any).category;
                 const importPath = category ? `../../components/${category}/${componentName}` : `../../components/${componentName}`;
                 
@@ -205,7 +205,7 @@ ${wrapperEnd}
 });`;
             },
             generatePropsSchema: (s: UisgSurface, g: UisgGraph) => {
-                const componentName = s.component ?? s.id.replace('surface.', '').replace(/-./g, m => m[1].toUpperCase());
+                const componentName = s.component ?? s.id.replace('surface.', '').replace(/-./g, m => m[1]!.toUpperCase());
                 
                 function inferPropType(propName: string): string {
                     const lower = propName.toLowerCase();
@@ -327,8 +327,8 @@ function normalizeForComparison(content: string): string {
 
 function extractTestIds(content: string): Set<string> {
     const ids = new Set<string>();
-    for (const [, id] of content.matchAll(/data-testid="([^"]+)"/g)) ids.add(id);
-    for (const [, id] of content.matchAll(/\btestId="([^"]+)"/g)) ids.add(id);
+    for (const [, id] of content.matchAll(/data-testid="([^"]+)"/g)) ids.add(id!);
+    for (const [, id] of content.matchAll(/\btestId="([^"]+)"/g)) ids.add(id!);
     return ids;
 }
 
@@ -341,7 +341,7 @@ function compareTestIds(a: Set<string>, b: Set<string>): string[] {
 
 function readOriginalSource(surface: UisgSurface): string | null {
     if (!surface.source || surface.source.length === 0) return null;
-    const sourcePath = resolve(ROOT, surface.source[0]);
+    const sourcePath = resolve(ROOT, surface.source[0]!);
     if (!existsSync(sourcePath)) return null;
     return readFileSync(sourcePath, 'utf8');
 }
@@ -426,8 +426,8 @@ export function staleGeneratedSurfaces(graph: UisgGraph, variant?: string): { su
             [generated.path, generated.content],
             [generated.testPath, generated.test],
             [generated.propsSchemaPath, generated.propsSchema],
-        ].filter(([path, content]) => !existsSync(resolve(ROOT, path)) || readFileSync(resolve(ROOT, path), 'utf8') !== content)
-            .map(([path]) => path);
+        ].filter(([path, content]) => !existsSync(resolve(ROOT, path!)) || readFileSync(resolve(ROOT, path!), 'utf8') !== content)
+            .map(([path]) => path!);
         if (paths.length > 0) stale.push({ surfaceId: surface.id, paths });
     }
     return stale;

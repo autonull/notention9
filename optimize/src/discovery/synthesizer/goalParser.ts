@@ -13,14 +13,14 @@ export interface TargetStatePredicate {
     type: 'property' | 'route' | 'note' | 'editor' | 'review' | 'confirmation';
     path: string;
     operator: 'equals' | 'contains' | 'exists' | 'notEquals';
-    value?: unknown;
+    value?: unknown | undefined;
 }
 
 export interface GoalConstraints {
-    privacy?: 'private' | 'public' | 'any';
-    requireConfirmation?: boolean;
-    maxSteps?: number;
-    avoid?: string[];
+    privacy?: 'private' | 'public' | 'any' | undefined;
+    requireConfirmation?: boolean | undefined;
+    maxSteps?: number | undefined;
+    avoid?: string[] | undefined;
 }
 
 export interface InferredAction {
@@ -28,12 +28,12 @@ export interface InferredAction {
     component: string;
     action: string;
     selector: {
-        role?: string;
-        name?: string;
-        testId?: string;
-        label?: string;
+        role?: string | undefined;
+        name?: string | undefined;
+        testId?: string | undefined;
+        label?: string | undefined;
     };
-    params?: Record<string, unknown>;
+    params?: Record<string, unknown> | undefined;
 }
 
 export class GoalParser {

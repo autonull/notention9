@@ -256,10 +256,10 @@ export class OntologyAuditCommand extends Command {
     ];
 
     async execute(args: {
-        output?: string;
-        json?: boolean;
-        markdown?: boolean;
-        linkGraph?: boolean;
+        output?: string | undefined;
+        json?: boolean | undefined;
+        markdown?: boolean | undefined;
+        linkGraph?: boolean | undefined;
         positionals: string[];
     }): Promise<number> {
         try {

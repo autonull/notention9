@@ -27,12 +27,12 @@ export function parseArgs(argv: string[]): ParsedArgs {
     const flags = new Map<string, string>();
     const positionals: string[] = [];
     for (let i = 0; i < argv.length; i++) {
-        if (!argv[i].startsWith('--')) { positionals.push(argv[i]); continue; }
-        const raw = argv[i].slice(2);
+        if (!argv[i]!.startsWith('--')) { positionals.push(argv[i]!); continue; }
+        const raw = argv[i]!.slice(2);
         const equals = raw.indexOf('=');
         if (equals >= 0) { flags.set(raw.slice(0, equals), raw.slice(equals + 1)); continue; }
         const next = argv[i + 1];
-        flags.set(raw, next && !next.startsWith('--') ? argv[++i] : 'true');
+        flags.set(raw, next && !next.startsWith('--') ? argv[++i]! : 'true');
     }
     return { flags, positionals };
 }
@@ -100,10 +100,10 @@ export function uiTestIds(): Set<string> {
     const ids = new Set<string>();
     const addExpression = (expr: string) => {
         for (const [, tpl] of expr.matchAll(/`([^`]*)`/g)) {
-            const prefix = tpl.split('${')[0];
-            if (prefix) ids.add(tpl.includes('${') ? `${prefix}*` : tpl);
+            const prefix = tpl!.split('${')[0];
+            if (prefix) ids.add(tpl!.includes('${') ? `${prefix}*` : tpl!);
         }
-        for (const m of expr.matchAll(/'([^']+)'|"([^"]+)"/g)) ids.add(m[1] ?? m[2]);
+        for (const m of expr.matchAll(/'([^']+)'|"([^"]+)"/g)) ids.add(m[1]! ?? m[2]!);
     };
     const walk = (dir: string) => {
         for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -111,8 +111,8 @@ export function uiTestIds(): Set<string> {
             if (entry.isDirectory()) walk(path);
             else if (/\.tsx?$/.test(entry.name)) {
                 const source = readFileSync(path, 'utf8');
-                for (const [, id] of source.matchAll(/(?:data-testid|testId)="([^"]+)"/g)) ids.add(id);
-                for (const [, expr] of source.matchAll(/(?:data-testid|testId)=\{((?:[^{}]|\{[^{}]*\})*)\}/g)) addExpression(expr);
+                for (const [, id] of source.matchAll(/(?:data-testid|testId)="([^"]+)"/g)) ids.add(id!);
+                for (const [, expr] of source.matchAll(/(?:data-testid|testId)=\{((?:[^{}]|\{[^{}]*\})*)\}/g)) addExpression(expr!);
             }
         }
     };
