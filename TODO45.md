@@ -544,6 +544,18 @@ now actually compiles, see below; optimize 278 passed, core 1185 passed
 - **Remaining metric nodes (13)**: describe-it ×3, shortcut/palette usage, empty-state clicks ×2, settings-search/wizard/diff-view, token-consistency, mobile-touch-target-compliance, mobile-task-completion — stay `planned` pending instrument decision or simulator wiring (§3.3).
 - **Graph status**: 267 nodes, 170 implemented, 97 planned (+8 metric nodes promoted).
 
+### Continuation pass 2026-12-08 #12 (P3.1 mobile remainder — match-and-respond.mobile.spec.ts)
+
+**In progress (background test run):**
+- **New mobile journey test** (`ui/test/journeys/match-and-respond.mobile.spec.ts`): 5 test cases mirroring golden-path desktop tests for `match-and-respond` flow on mobile-390 viewport:
+  1. Respond to a match from the mobile context sheet
+  2. Accept and complete a response on mobile
+  3. Decline a response on mobile
+  4. View a response from the toast on mobile
+  5. Reply to a note from the mobile context sheet
+- **Required per TODO45 P3.1**: full golden-path mobile-390 run for `match-and-respond` (the one promoted flow without a mobile run).
+- Test execution in background (relay-dependent); will verify pass on next session.
+
 ## Verification addendum (2026-12-08) — trajectory confirmed, with amendments
 
 Checked against `TODO40.md` (assessment), `TODO41.md` (gates + efficiency
