@@ -16,6 +16,7 @@ import {
     type ResolvedStrategy,
 } from './profileTypes.js';
 import type { Revision } from '../schemas/sharedTypes.js';
+import type { LiveContext } from './resolutionStrategy.js';
 
 // Re-export types for consumers
 export type {
@@ -54,6 +55,7 @@ export class BaseProfileRegistry {
     protected userConfigs = new Map<string, UserProfileConfig>();
     protected experiments = new Map<string, StrategyExperiment>();
     protected assignments = new Map<string, ExperimentAssignment>(); // key: ${experimentId}:${userId}
+    protected liveContext: LiveContext | undefined;
 
     constructor() {
         // Register defaults
@@ -64,6 +66,15 @@ export class BaseProfileRegistry {
         this.experiments.set(DEFAULT_MATCH_DISPLAY_EXPERIMENT.id, DEFAULT_MATCH_DISPLAY_EXPERIMENT);
     }
 
+    /** Set live runtime context for dynamic profile selection */
+    setLiveContext(context: LiveContext): void {
+        this.liveContext = context;
+    }
+
+    getLiveContext(): LiveContext | undefined {
+        return this.liveContext;
+    }
+
     /** Reset registry to defaults - for testing */
     reset(): void {
         this.profiles.clear();
@@ -71,6 +82,7 @@ export class BaseProfileRegistry {
         this.userConfigs.clear();
         this.experiments.clear();
         this.assignments.clear();
+        this.liveContext = undefined;
         
         // Re-register defaults
         for (const profile of DEFAULT_PROFILES) {
@@ -192,7 +204,7 @@ export class BaseProfileRegistry {
         const config = this.getUserConfig(userId);
         const seamId = resolveSeamId(seamRole);
 
-        return {
+        const context: ResolutionContext = {
             userId,
             seamRole,
             seamId,
@@ -204,6 +216,10 @@ export class BaseProfileRegistry {
             strategyRegistry,
             revisionStore,
         };
+        if (this.liveContext !== undefined) {
+            context.liveContext = this.liveContext;
+        }
+        return context;
     }
 
     /**

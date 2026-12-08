@@ -6,6 +6,7 @@
 
 import type { StrategyExperiment, ExperimentAssignment, ProfilePolicy, UserProfileConfig, SeamRole } from '../ui/profileTypes.js';
 import type { ProfileRegistry } from '../ui/ProfileRegistry.js';
+import type { LiveContext } from '../ui/resolutionStrategy.js';
 
 /**
  * Assign user to experiment variant using weighted random selection
@@ -42,13 +43,40 @@ export function assignToVariant(experiment: StrategyExperiment, userId: string):
 }
 
 /**
- * Match policy conditions against user context
+ * Match policy conditions against user context (static) or live context (dynamic)
  */
 export function matchConditions(
     conditions: Record<string, unknown>,
     config: UserProfileConfig,
-    profiles: Map<string, any> | ProfileRegistry
+    profiles: Map<string, any> | ProfileRegistry,
+    liveContext?: LiveContext
 ): boolean {
+    // Prefer live context for dynamic conditions (device, connectivity, modality, etc.)
+    if (liveContext) {
+        const liveContextMap: Record<string, unknown> = {
+            device: liveContext.device,
+            connectivity: liveContext.connectivity,
+            modality: liveContext.modality,
+            expertise: liveContext.expertise,
+            theme: liveContext.theme,
+            density: liveContext.density,
+            language: liveContext.language,
+            a11yConstraints: liveContext.a11yConstraints,
+            viewport: liveContext.viewport,
+            reducedMotion: liveContext.reducedMotion,
+            highContrast: liveContext.highContrast,
+            rtl: liveContext.rtl,
+        };
+        
+        for (const [key, value] of Object.entries(conditions)) {
+            if (liveContextMap[key] !== value) {
+                return false;
+            }
+        }
+        return true;
+    }
+    
+    // Fallback to static profile context
     const activeProfile = 'getProfile' in profiles
         ? profiles.getProfile(config.activeProfileId)
         : profiles.get(config.activeProfileId);
@@ -68,12 +96,13 @@ export function matchConditions(
 export function selectProfileByPolicy(
     policy: ProfilePolicy,
     config: UserProfileConfig,
-    profiles: Map<string, any> | ProfileRegistry
+    profiles: Map<string, any> | ProfileRegistry,
+    liveContext?: LiveContext
 ): any | undefined {
     const sortedRules = [...policy.rules].sort((a, b) => a.priority - b.priority);
 
     for (const rule of sortedRules) {
-        if (matchConditions(rule.conditions, config, profiles)) {
+        if (matchConditions(rule.conditions, config, profiles, liveContext)) {
             return 'getProfile' in profiles
                 ? profiles.getProfile(rule.profileId)
                 : profiles.get(rule.profileId);

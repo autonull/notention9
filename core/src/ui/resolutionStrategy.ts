@@ -48,6 +48,23 @@ export interface ResolutionStrategy {
     validateConfig(config: ResolutionStrategyConfig): { valid: boolean; errors: string[] };
 }
 
+// --- Live Context (for runtime profile selection) ---
+
+export interface LiveContext {
+    device: 'desktop' | 'tablet' | 'mobile';
+    connectivity: 'online' | 'offline' | 'degraded';
+    modality: 'pointer' | 'keyboard' | 'touch';
+    expertise: 'novice' | 'expert';
+    theme: string;
+    density: string;
+    language: string;
+    a11yConstraints: string[];
+    viewport: string;
+    reducedMotion: boolean;
+    highContrast: boolean;
+    rtl: boolean;
+}
+
 // --- Resolution Context ---
 
 export interface ResolutionContext {
@@ -63,6 +80,8 @@ export interface ResolutionContext {
     revisionStore?: {
         getActive(seamRole: string): Promise<Revision | undefined>;
     } | null | undefined;
+    /** Live runtime context for dynamic profile selection */
+    liveContext?: LiveContext;
 }
 
 // --- Base Resolution Strategy Plugin ---
@@ -230,11 +249,11 @@ export class PolicyResolutionStrategy extends BaseResolutionStrategyPlugin {
     readonly description = 'Automatic profile selection via policy rules';
 
     override resolve(context: ResolutionContext): ResolvedStrategy | undefined {
-        const { userConfig, seamRole, seamId, profiles, policies } = context;
+        const { userConfig, seamRole, seamId, profiles, policies, liveContext } = context;
         const policy = Array.from(policies.values()).find(p => p.isEnabled);
         if (!policy) return undefined;
         
-        const profile = selectProfileByPolicy(policy, userConfig, profiles);
+        const profile = selectProfileByPolicy(policy, userConfig, profiles, liveContext);
         const strategyId = (profile?.strategySelections as Record<string, string>)[seamRole];
         const strategy = strategyId ? getStrategy(seamId, strategyId) : undefined;
         
@@ -242,7 +261,7 @@ export class PolicyResolutionStrategy extends BaseResolutionStrategyPlugin {
             // Find which rule matched
             const sortedRules = [...policy.rules].sort((a, b) => a.priority - b.priority);
             for (const rule of sortedRules) {
-                if (matchConditions(rule.conditions, userConfig, profiles)) {
+                if (matchConditions(rule.conditions, userConfig, profiles, liveContext)) {
                     return { 
                         strategy, 
                         reason: { kind: 'policy', policyId: policy.id, ruleId: rule.id },

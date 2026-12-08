@@ -13,6 +13,8 @@ import {AccessibilityProvider} from './hooks/useAccessibility';
 import {useTheme} from './hooks/useTheme';
 import {DegradedModeProvider} from './hooks/useDegradedMode';
 import {WorkspaceLockGate} from './components/WorkspaceLockGate';
+import {LiveContextProvider} from './components/contexts/LiveContextContext';
+import {useLiveContextSync} from './hooks/useLiveContextSync';
 
 function App() {
     useStrategyInit();
@@ -43,16 +45,20 @@ function AppContent() {
     useAutoBackup();
     // Apply theme, density, and accent color
     useTheme();
+    // Sync live context (viewport, connectivity, settings, modality) to profile registry
+    useLiveContextSync();
 
     return (
-        <StrategyProvider>
-            <>
-                <SkipLink targetId="main-content" />
-                <AgentCursor/>
-                <AppShell/>
-                <ConfigSync/>
-            </>
-        </StrategyProvider>
+        <LiveContextProvider>
+            <StrategyProvider>
+                <>
+                    <SkipLink targetId="main-content" />
+                    <AgentCursor/>
+                    <AppShell/>
+                    <ConfigSync/>
+                </>
+            </StrategyProvider>
+        </LiveContextProvider>
     );
 }
 

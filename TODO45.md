@@ -424,8 +424,12 @@ now actually compiles, see below; optimize 278 passed, core 1185 passed
    URL param persistence). Variant bundle budget check **done**.
    Notes layout, context rail, help-system **wired**.
    Expose active resolution in GraphEditor **done** (SurfacePreview panel).
-   P2.2 context signals → profiles (live viewport, connectivity,
-   settings) still pending.
+   **P2.2 context signals → profiles: core wiring DONE (continuation #7).**
+   LiveContextProvider tracks device/viewport/connectivity/modality/a11y/RTL/reduced-motion.
+   ProfileRegistry accepts live context. PolicyResolutionStrategy reads liveContext.
+   New profiles added: keyboard-only, screen-reader, low-bandwidth, rtl, reduced-motion.
+   Policy rules added for each dimension.
+   **Remaining P2.2:** persist profile overrides as workspace settings; add matrix cells per dimension.
 2. **P2.4 gallery/tree unification (after P2.1).**
    Repoint `GeneratedSurfaceGallery` and `ui/src/generated/tests/*`
    from `ui/src/generated/items/*` to the canonical
@@ -456,6 +460,20 @@ now actually compiles, see below; optimize 278 passed, core 1185 passed
    Also: auto-demotion on drift, volunteer funnel + simulator
    scenarios (§3.2/§3.3). Tiered policy itself is implemented/tested.
 5. **P4/P5** unchanged (graph-first per tier; kernels gated as written).
+
+### Continuation pass 2026-12-08 #7 (P2.2 context signals → profiles — core wiring)
+
+**Done and gated (`uisg check` + `--compile` CHECK OK, `analyze --strict` 0, optimize 146 passed, core 1185 passed + build green, UI typecheck 0, UI tests pass):**
+
+- **LiveContextProvider** (`ui/src/components/contexts/LiveContextContext.tsx`): new React context provider tracking live runtime signals — device type (desktop/tablet/mobile), viewport, connectivity (online/offline/degraded via navigator.onLine + degraded mode), modality (pointer/keyboard/touch via interaction listeners), theme, density, language, a11y constraints (reduced-motion, high-contrast), RTL locale detection, reduced motion preference.
+- **ProfileRegistry live context integration** (`core/src/ui/ProfileRegistry.base.ts`): added `setLiveContext()` / `getLiveContext()` and thread `liveContext` into `ResolutionContext` via `buildResolutionContext()`.
+- **PolicyResolutionStrategy** (`core/src/ui/resolutionStrategy.ts`): now reads `context.liveContext` for dynamic condition matching (device, connectivity, modality, expertise, theme, density, language, a11yConstraints, viewport, reducedMotion, highContrast, rtl).
+- **Resolution utils** (`core/src/utils/resolutionUtils.ts`): `matchConditions()` and `selectProfileByPolicy()` accept optional `liveContext` parameter for dynamic profile selection.
+- **New profiles** in `core/src/ui/profileDefaults.ts`: `keyboard-only` (modality: keyboard), `screen-reader` (a11yConstraints: screen-reader), `low-bandwidth` (connectivity: degraded), `rtl` (rtl: true), `reduced-motion` (reducedMotion: true).
+- **Policy rules** added for each new dimension with appropriate priority ordering (accessibility > screen-reader > keyboard-only > reduced-motion > rtl > low-bandwidth > new-user > power-user > mobile).
+- **UI integration**: `LiveContextProvider` wraps `StrategyProvider` in `App.tsx`; `useLiveContextSync` hook pushes live context to core `profileRegistry` on every change.
+
+**Remaining P2.2 work:** persist selected profile overrides as workspace settings (config notes); add matrix cells for each new dimension; verify switching device/emulation or settings re-resolves surfaces without reload.
 
 ## Verification addendum (2026-12-08) — trajectory confirmed, with amendments
 
@@ -773,6 +791,19 @@ promoted variant set the resolver selects from.
 **Acceptance:** flipping a variant in GraphEditor (or via `?variant=`/context profile) re-renders the real surface in the running app; hand-built remains default until evidence promotes.
 
 ### 2.2 Contexts become first-class runtime profiles
+**Status 2026-12-08 (continuation #7): core live context + profiles wired.**
+- **LiveContextProvider** (`ui/src/components/contexts/LiveContextContext.tsx`): tracks device, viewport, connectivity, modality (keyboard/pointer/touch), theme, density, language, a11y constraints, RTL, reduced motion.
+- **ProfileRegistry** (`core/src/ui/ProfileRegistry.base.ts`): accepts `setLiveContext()` and threads `liveContext` into `ResolutionContext`.
+- **Resolution strategies** (`core/src/ui/resolutionStrategy.ts`): `PolicyResolutionStrategy` now reads `liveContext` for dynamic conditions (device, connectivity, modality, a11y, RTL, reduced motion).
+- **New profiles** in `profileDefaults.ts`: `keyboard-only`, `screen-reader`, `low-bandwidth`, `rtl`, `reduced-motion`.
+- **Policy rules** added for each new dimension (priority order: accessibility > screen-reader > keyboard-only > reduced-motion > rtl > low-bandwidth > new-user > power-user > mobile).
+- **UI integration**: `LiveContextProvider` wraps `StrategyProvider` in `App.tsx`; `useLiveContextSync` hook pushes live context to core registry.
+
+**Remaining:**
+- [ ] Persist selected profile overrides as workspace settings (config notes).
+- [ ] Add matrix cells for each new dimension (keyboard, screen-reader, RTL, reduced-motion, low-bandwidth).
+- [ ] Verify switching device/emulation or settings re-resolves surfaces without reload.
+
 **Problem:** `contexts.json` profiles (novice/expert, mobile, degraded
 connectivity, high-contrast…) are experiment inputs only.
 **Action:** map each profile dimension to a live signal (viewport,
