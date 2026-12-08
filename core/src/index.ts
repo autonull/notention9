@@ -9,7 +9,9 @@ export * from './routing/index.js';
 export * from './skills/index.js';
 export * from './extraction/index.js';
 export * from './constants/index.js';
+export * from './policy/index.js';
 export * from './tracing/index.js';
+export * from './identity/index.js';
 
 export * from './prompts/index.js';
 
