@@ -6,7 +6,7 @@ export type AriaRole = 'button' | 'link' | 'textbox' | 'combobox' | 'dialog' | '
 export type Step =
     | { kind: 'seed'; notes: Note[]; settings?: Partial<AppSettings> }
     | { kind: 'navigate'; hash: string }
-    | { kind: 'act'; target: Target; action: 'click' | 'fill' | 'press' | 'select'; value?: string }
+    | { kind: 'act'; target: Target; action: 'click' | 'fill' | 'press' | 'select'; value?: string | undefined }
     | { kind: 'assertAria'; target: Target; snapshot: string }
     | { kind: 'assertState'; path: string; equals: unknown }
     | { kind: 'assertNoConsoleErrors' }
@@ -21,9 +21,9 @@ export type Step =
     | { kind: 'assertVisible'; target: Target };
 
 export type Target =
-    | { role: AriaRole; name: string | RegExp; exact?: boolean; modal?: string }
-    | { testId: string; modal?: string }
-    | { label: string; modal?: string };
+    | { role: AriaRole; name: string | RegExp; exact?: boolean | undefined; modal?: string | undefined }
+    | { testId: string; modal?: string | undefined }
+    | { label: string; modal?: string | undefined };
 
 export interface JourneySpec {
     id: string;

@@ -221,7 +221,7 @@ export function generateJSXFromAccepts(spec: StrategySpec): string {
     // Generate inputs for data props (excluding ontology which is typically an array)
     const dataInputs = dataProps
         .filter(key => key !== 'ontology')
-        .map(key => generateDataInput(key, acceptsProps[key], requiredProps.includes(key), acceptsProps))
+        .map(key => generateDataInput(key, acceptsProps[key]!, requiredProps.includes(key), acceptsProps))
         .join('\n            ');
     
     const buttonsJsx = generateActionButtons(onSave, onCancel, dataProps);

@@ -111,7 +111,7 @@ export class ComponentScanner {
         if (declarations.length === 0) return null;
 
         return {
-            name: declarations[0].name,
+            name: declarations[0]!.name,
             file: sourceFile.getFilePath(),
             props: extractProps(sourceFile, declarations),
             jsx: extractJsx(sourceFile),

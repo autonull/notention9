@@ -90,7 +90,7 @@ async function runRouter(text: string, modelPath: string): Promise<RouterResult>
         // Fallback to general domain
         parsed = {
             domain: 'general',
-            keys: DOMAIN_DEFINITIONS.general.keys,
+            keys: DOMAIN_DEFINITIONS.general?.keys ?? [],
             operators: [...VALID_OPERATOR_SET],
             confidence: 0.3,
             reasoning: 'Router parse failed, using fallback',
@@ -172,7 +172,7 @@ async function runRouterRaw(text: string, modelPath: string, contextSize = 2048,
     } catch {
         parsed = {
             domain: 'general',
-            keys: DOMAIN_DEFINITIONS.general.keys,
+            keys: DOMAIN_DEFINITIONS.general?.keys ?? [],
             operators: [...VALID_OPERATOR_SET],
             confidence: 0.3,
             reasoning: 'Router parse failed, using fallback',
@@ -228,6 +228,7 @@ export async function comparePipelines(
     for (let i = 0; i < inputs.length; i++) {
         const text = inputs[i];
         const expected = expectedList[i];
+        if (text === undefined || expected === undefined) continue;
 
         // 1-step (current)
         const oneStep = await extractWithLlamaCpp(text, DEFAULT_ONTOLOGY, { modelPath, temperature: 0, fewShotBank, fewShotCount, contextSize, gpuLayers });

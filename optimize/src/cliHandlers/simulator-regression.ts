@@ -141,8 +141,9 @@ async function runSimulatorMovie(scenarioName: string, videoPath: string, custom
                         .filter((f: string) => f.startsWith(scenarioName) && f.endsWith('.mp4'))
                         .sort((a: string, b: string) => b.localeCompare(a));
 
-                    if (files.length > 0) {
-                        resolve({ success: true, videoPath: path.join(path.dirname(videoPath), files[0]) });
+                    const latest = files[0];
+                    if (latest !== undefined) {
+                        resolve({ success: true, videoPath: path.join(path.dirname(videoPath), latest) });
                     } else {
                         resolve({ success: false, error: 'No video file generated' });
                     }
@@ -203,8 +204,9 @@ async function runSimulatorMovie(scenarioName: string, videoPath: string, custom
                         .filter((f: string) => f.startsWith(scenarioName) && f.endsWith('.mp4'))
                         .sort((a: string, b: string) => b.localeCompare(a));
 
-                    if (files.length > 0) {
-                        resolve({ success: true, videoPath: path.join(path.dirname(videoPath), files[0]) });
+                    const latest = files[0];
+                    if (latest !== undefined) {
+                        resolve({ success: true, videoPath: path.join(path.dirname(videoPath), latest) });
                     } else {
                         resolve({ success: false, error: 'No video file generated' });
                     }

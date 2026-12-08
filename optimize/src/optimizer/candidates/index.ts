@@ -28,6 +28,7 @@ export function enumerateCandidatesFromParamSpec(
     const valueGrids: Record<string, unknown[]> = {};
     for (const key of paramKeys) {
         const def = paramSpec[key];
+        if (!def) continue;
         const defaultValue = defaultProps[key] ?? def.default;
         const values = new Set<unknown>();
         values.add(defaultValue);
@@ -74,8 +75,8 @@ export function enumerateCandidatesFromParamSpec(
             }
             return;
         }
-        const key = keys[index];
-        for (const value of valueGrids[key]) {
+        const key = keys[index]!;
+        for (const value of valueGrids[key]!) {
             current[key] = value;
             generateCombinations(index + 1, { ...current });
             if (candidates.length >= maxCandidates) return;

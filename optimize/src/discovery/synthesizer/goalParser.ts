@@ -171,8 +171,9 @@ export class GoalParser {
 
         // Extract max steps if mentioned
         const stepsMatch = goal.match(/(?:in|within)\s+(\d+)\s+steps?/i);
-        if (stepsMatch) {
-            constraints.maxSteps = parseInt(stepsMatch[1], 10);
+        const stepCount = stepsMatch?.[1];
+        if (stepCount) {
+            constraints.maxSteps = parseInt(stepCount, 10);
         }
 
         return constraints;

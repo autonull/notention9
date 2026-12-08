@@ -236,7 +236,7 @@ function parseMarkdownRequest(content: string, filename: string): T4Request {
     let frontmatterEnd = 0;
     
     for (let i = 0; i < lines.length; i++) {
-        const line = lines[i];
+        const line = lines[i]!;
         if (line === '---') {
             if (!inFrontmatter) {
                 inFrontmatter = true;

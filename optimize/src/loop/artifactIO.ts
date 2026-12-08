@@ -95,7 +95,8 @@ export async function findLatestRunDir(baseDir: string): Promise<string | null> 
             .sort()
             .reverse();
         if (runDirs.length > 0) {
-            return join(baseDir, runDirs[0]);
+            const latest = runDirs[0];
+            if (latest !== undefined) return join(baseDir, latest);
         }
     } catch {
         // Ignore
@@ -149,7 +150,9 @@ export async function loadE2CaptureResult(outputDir: string): Promise<E2CaptureR
         if (e2Files.length === 0) return null;
         // Get the most recent
         e2Files.sort().reverse();
-        const content = await fs.readFile(path.join(outputDir, e2Files[0]), 'utf-8');
+        const latest = e2Files[0];
+        if (latest === undefined) return null;
+        const content = await fs.readFile(path.join(outputDir, latest), 'utf-8');
         return JSON.parse(content) as E2CaptureResult;
     } catch {
         return null;
@@ -165,7 +168,9 @@ export async function loadE13AblationResult(outputDir: string): Promise<E13Ablat
         if (e13Files.length === 0) return null;
         // Get the most recent
         e13Files.sort().reverse();
-        const content = await fs.readFile(path.join(outputDir, e13Files[0]), 'utf-8');
+        const latest = e13Files[0];
+        if (latest === undefined) return null;
+        const content = await fs.readFile(path.join(outputDir, latest), 'utf-8');
         return JSON.parse(content) as E13AblationResult;
     } catch {
         return null;

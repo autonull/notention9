@@ -21,8 +21,9 @@ function isRegexString(value: string): boolean {
 function parseRegexString(value: string): RegExp {
     if (!isRegexString(value)) return new RegExp(value);
     const match = value.match(/^\/(.+)\/([gimuy]*)$/);
-    if (match) {
-        return new RegExp(match[1], match[2]);
+    const pattern = match?.[1];
+    if (pattern !== undefined) {
+        return new RegExp(pattern, match?.[2] ?? '');
     }
     return new RegExp(value.slice(1, -1));
 }
@@ -52,7 +53,7 @@ export function resolveTarget(page: Page, target: Target): Locator {
     }
     if ('role' in target) {
         const name = resolveName(target.name);
-        return scope.getByRole(target.role, { name, exact: target.exact });
+        return scope.getByRole(target.role, { name, ...(target.exact !== undefined ? { exact: target.exact } : {}) });
     }
     if ('label' in target) {
         return scope.getByLabel(target.label);

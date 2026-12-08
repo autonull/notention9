@@ -2,7 +2,7 @@ import { readFile, writeFile, mkdir, access } from 'fs/promises';
 import { join, dirname } from 'path';
 import type { BaselineResult, CandidateEvaluation, EvaluationReport } from './evaluation/index.js';
 import type { StrategyExperiment, ExperimentResult, ExperimentAssignment } from '@notention/core/ui/profile';
-import { computeStats, normalCDF } from './stats.js';
+import { computeStats, normalCDF, type StatsResult } from './stats.js';
 
 export interface ComparisonConfig {
     experimentId: string;
@@ -16,12 +16,10 @@ export interface VariantComparison {
     label: string;
     isControl: boolean;
     sampleSize: number;
-    metrics: Record<string, {
-        mean: number;
-        median: number;
-        stdDev: number;
-        confidenceInterval: [number, number];
-    }>;
+    metrics: {
+        success_rate: StatsResult;
+        median_duration: StatsResult;
+    };
     taskBreakdown: Record<string, {
         successRate: number;
         medianDuration: number;
@@ -112,7 +110,7 @@ export function generateComparisonReport(config: ComparisonConfig): ComparisonRe
 function runStatisticalTests(variants: VariantComparison[]): ComparisonReport['statisticalTests'] {
     if (variants.length < 2) return [];
 
-    const control = variants.find(v => v.isControl) ?? variants[0];
+    const control = variants.find(v => v.isControl) ?? variants[0]!;
     const treatments = variants.filter(v => v.variantId !== control.variantId);
 
     const tests: ComparisonReport['statisticalTests'] = [];
@@ -168,7 +166,7 @@ function makeRecommendation(
         };
     }
 
-    const control = variants.find(v => v.isControl) ?? variants[0];
+    const control = variants.find(v => v.isControl) ?? variants[0]!;
     const treatments = variants.filter(v => v.variantId !== control.variantId);
 
     let bestVariant = control;
@@ -283,6 +281,7 @@ export async function runABTestSimulation(
     const assignments: ExperimentAssignment[] = [];
     for (let i = 0; i < numSimulations; i++) {
         const variantId = variantIds[Math.floor(Math.random() * variantIds.length)];
+        if (!variantId) continue;
         assignments.push({
             experimentId,
             userId: `sim-user-${i}`,

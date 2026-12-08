@@ -671,9 +671,7 @@ register(
         .seed(networkBase)
         .navigate('#/network')
         .wait('networkFeed.length', 1, 15000)
-        .act(makeTarget('testId', 'network-feed-item'), 'click') // Click first feed item
-        .wait('forkConfirmation', true, 5000)
-        .act(makeTarget('role', 'button', { name: 'Save' }), 'click')
+        .act(makeTarget('role', 'button', { name: 'Save' }), 'click') // Save forks the feed item locally (no confirmation dialog)
         .wait('notes.length', 1, 5000)
         .assert('notes.length', 1)
         .capture('network-note-saved')
@@ -712,9 +710,8 @@ register(
         .version(1)
         .journeysTouched('skills', 'approval')
         .seed(skillBase)
-        .navigate('#/settings')
-        .act(makeTarget('testId', 'settings-search'), 'fill', 'skills')
-        .act(makeTarget('role', 'tab', { name: 'Skills' }), 'click')
+        .navigate('#/settings/skills')
+        .act(makeTarget('testId', 'skill-test-run'), 'click') // Test run requests approval for external actions
         .wait('skillDialogOpen', true, 15000) // Wait for a skill approval dialog
         .act(makeTarget('role', 'button', { name: 'Approve & Execute' }), 'click')
         .wait('skillExecutionComplete', true, 30000)

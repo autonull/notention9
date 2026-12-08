@@ -191,6 +191,7 @@ export async function adaptiveExtract(
 
     const decision = makeRoutingDecision(text, availableModels);
     const modelConfig = availableModels.find(m => m.size === decision.modelSize) ?? availableModels[0];
+    if (!modelConfig) throw new Error('No model configurations available');
 
     const options: LlamaCppBridgeOptions = {
         modelPath: modelConfig.modelPath,
@@ -214,6 +215,7 @@ export async function adaptiveExtract(
     } catch (error) {
         // Fallback to smallest available model on error
         const fallbackConfig = availableModels[0];
+        if (!fallbackConfig) throw error;
         const fallbackOptions: LlamaCppBridgeOptions = {
             modelPath: fallbackConfig.modelPath,
             contextSize: fallbackConfig.contextSize,
@@ -277,7 +279,7 @@ export function computeBlendedMetrics(results: ExtractionResult[]): {
 
     return {
         avgLatencyMs: latencies.reduce((a, b) => a + b, 0) / latencies.length,
-        p95LatencyMs: latencies[Math.max(0, p95Index)],
+        p95LatencyMs: latencies[Math.max(0, p95Index)] ?? 0,
         modelDistribution,
         totalExtractions: results.length,
     };

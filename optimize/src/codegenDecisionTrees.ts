@@ -34,6 +34,7 @@ function buildDecisionTree(
     // Build from bottom up
     for (let i = sortedStrategies.length - 1; i >= 0; i--) {
         const strategy = sortedStrategies[i];
+        if (!strategy) continue;
         const conditions = extractConditions(strategy, graph);
         
         if (conditions.length > 0) {
@@ -79,6 +80,7 @@ function buildConditionChain(
     if (conditions.length === 0) return fallback;
     
     const [first, ...rest] = conditions;
+    if (!first) return fallback;
     return {
         type: 'condition',
         condition: first,

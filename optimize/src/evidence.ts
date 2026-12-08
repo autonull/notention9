@@ -7,13 +7,13 @@ export interface EvidenceBundle {
     startedAt: string;
     completedAt: string;
     status: 'passed' | 'failed';
-    steps: Array<{ index: number; kind: string; label?: string; startedAt: string; durationMs: number; ok: boolean; error?: string; ariaSnapshot?: string; screenshot?: string; stateSnapshot?: unknown }>;
-    snapshots: Array<{ label: string; state: SemanticState; aria: string; screenshot?: Buffer }>;
-    console: Array<{ type: string; text: string; location?: string }>;
-    network: Array<{ method: string; url: string; status?: number; blocked: boolean }>;
+    steps: Array<{ index: number; kind: string; label?: string | undefined; startedAt: string; durationMs: number; ok: boolean; error?: string | undefined; ariaSnapshot?: string | undefined; screenshot?: string | undefined; stateSnapshot?: unknown }>;
+    snapshots: Array<{ label: string; state: SemanticState; aria: string; screenshot?: Buffer | undefined }>;
+    console: Array<{ type: string; text: string; location?: string | undefined }>;
+    network: Array<{ method: string; url: string; status?: number | undefined; blocked: boolean }>;
     promptTraces: Array<any>;
     actionTraces: Array<any>;
-    assertions: Array<{ id: string; ok: boolean; expected?: unknown; actual?: unknown; message?: string }>;
+    assertions: Array<{ id: string; ok: boolean; expected?: unknown; actual?: unknown; message?: string | undefined }>;
 }
 
 export interface PromptTrace {
@@ -34,10 +34,10 @@ export interface ActionTrace {
     runId?: string | undefined;
     source: 'ui' | 'agent' | 'cli' | 'optimize';
     intent: string;
-    toolCalls?: Array<{ name: string; phase: 'request' | 'result' | 'blocked' }>;
-    stateChanges?: Array<{ path: string; from?: unknown; to?: unknown }>;
-    validationFailures?: Array<{ field: string; message: string }>;
-    confirmations?: Array<{ action: string; outcome: 'requested' | 'granted' | 'cancelled' }>;
+    toolCalls?: Array<{ name: string; phase: 'request' | 'result' | 'blocked' }> | undefined;
+    stateChanges?: Array<{ path: string; from?: unknown; to?: unknown }> | undefined;
+    validationFailures?: Array<{ field: string; message: string }> | undefined;
+    confirmations?: Array<{ action: string; outcome: 'requested' | 'granted' | 'cancelled' }> | undefined;
     outcome: 'ok' | 'blocked' | 'failed' | 'requires_confirmation';
 }
 

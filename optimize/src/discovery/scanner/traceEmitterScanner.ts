@@ -34,7 +34,7 @@ export class TraceEmitterScanner {
             const lines = content.split('\n');
 
             for (let i = 0; i < lines.length; i++) {
-                const line = lines[i];
+                const line = lines[i]!;
 
                 // addPromptTrace calls
                 if (line.includes('addPromptTrace(')) {
@@ -98,8 +98,11 @@ export class TraceEmitterScanner {
 
     private findContainingFunction(lines: string[], index: number): string {
         for (let i = index; i >= 0; i--) {
-            const match = lines[i].match(/(?:function|const|async)\s+(\w+)/);
-            if (match) return match[1];
+            const candidate = lines[i];
+            if (!candidate) continue;
+            const match = candidate.match(/(?:function|const|async)\s+(\w+)/);
+            const name = match?.[1];
+            if (name) return name;
         }
         return 'anonymous';
     }

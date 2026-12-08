@@ -45,7 +45,7 @@ function getFirstParameter(node: Node) {
 function getTypeReferenceName(typeNode: Node): string | null {
     if (N.isTypeReference(typeNode)) {
         const typeArguments = typeNode.getTypeArguments();
-        if (typeArguments.length > 0) return getTypeReferenceName(typeArguments[0]);
+        if (typeArguments.length > 0) return getTypeReferenceName(typeArguments[0]!);
         const name = typeNode.getTypeName().getText();
         return name.includes('.') ? name.split('.').pop() ?? null : name;
     }

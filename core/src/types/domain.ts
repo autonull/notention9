@@ -67,18 +67,18 @@ export interface Property {
   key: string;
   operator: string;
   values: string[];
-  unit?: string;
-  quantity?: Quantity;
+  unit?: string | undefined;
+  quantity?: Quantity | undefined;
   /** Role in matching: constraint (requirement), fact (attribute), marker (direction/lifecycle) */
-  role?: PropertyRole;
+  role?: PropertyRole | undefined;
   /** Confidence score for this property extraction (0-1) */
-  confidence?: number;
+  confidence?: number | undefined;
   /** Provenance: which stage/source produced this property */
-  provenance?: 'deterministic' | 'pattern' | 'ai' | 'fuzzy' | 'ontology-key' | 'user' | 'inferred';
+  provenance?: 'deterministic' | 'pattern' | 'ai' | 'fuzzy' | 'ontology-key' | 'user' | 'inferred' | undefined;
   /** Source text span for LLM-extracted properties: [startIndex, endIndex] in the original text */
-  sourceSpan?: [number, number];
+  sourceSpan?: [number, number] | undefined;
   /** The original text snippet that this property was extracted from */
-  sourceText?: string;
+  sourceText?: string | undefined;
 }
 
 export interface ExtractedProperty {

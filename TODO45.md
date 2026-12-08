@@ -164,12 +164,12 @@ continuation below except the duplicate generated tree:**
   / `setting-skills` testIds on the real nav — now provided by the patterns
   component (test green).
 
-Still open after the continuation below: P0.2 remaining lots (optimize
-281 non-uisg errors; UI program 848, core-src dominated), P1.1 two
-candidate flows (network-discover, skill-approval), P2.1 runtime
-resolution generalization, P2.2–2.4, P3.1 scheduled matrix, P3.2
-metric-collector wiring + volunteer funnel + simulator scenarios,
-P4/P5. See "Remaining work (facilitated)" at the end of Current state.
+Still open after the second continuation below: P0.2 UI-program lots
+(782 errors, `core/src/network` first), P2.1 runtime resolution
+generalization, P2.2–2.4, P3.1 scheduled matrix, P3.2 metric wiring
+per the audit decision list + volunteer funnel + simulator scenarios,
+one mobile run (`match-and-respond` golden-path at 390), P4/P5.
+See "Remaining work (facilitated)" at the end of Current state.
 
 ---
 
@@ -238,51 +238,144 @@ suites pass):**
   `uisg check` green. Mobile-390 runs for the new flows are still owed
   (the journeys project is desktop-1440; see Remaining work).
 
+### Continuation pass 2026-12-08 #2 (P1.1 finish, P0.2 optimize zero, metric audit)
+
+**Done and gated (`pnpm uisg check` + `--compile` CHECK OK,
+`analyze --strict` 0, optimize 275 passed, core 1185 passed, UI batched
+suites pass, core build green):**
+
+- **P1.1 ✓ complete — 17 implemented flows, zero candidate nodes.**
+  `network-discover`: new `network-discover.spec.ts` (+mobile) seeds an
+  identity, publishes a kind-1 public note from a second author to the
+  local relay *after* seeding (seed clears the relay), opens `#/network`
+  (palette explore scope), clicks Save, asserts fork toast + forked note
+  (`Fork of…`, content) in the editor. Reality correction vs the old
+  JourneySpec/plan text: there is **no fork-confirmation dialog** —
+  Save forks directly (`useNetwork.ts` `forkNote`); JourneySpec aligned
+  (`forkConfirmation` wait deleted). `skill-approval`: new
+  `skill-approval.spec.ts` (+mobile) deep-links `#/settings/skills`,
+  Test-runs the GitHub skill, checks "remember this choice", clicks
+  `Approve & Execute`, asserts executed-success toast + history.
+  Evidence loop found a product defect, fixed in
+  `SkillManagementView.tsx`: approval discarded the executor's promise
+  and re-executed with `autoApprove:false` (guaranteed error toast);
+  now resolver-based, checkbox persists via `loadApprovals`; added
+  `skill-card`/`skill-test-run` testIds. Graph: both flows + steps
+  promoted, approve target retargeted `Approve`→`Approve & Execute`,
+  untargeted execute step given the `skill-test-run` target (new
+  `untargeted-step` finding on promotion); JourneySpecs aligned;
+  skeletons regenerated (minimal graph diff — `sync --apply`'s
+  key-order churn was reverted). Mobile-390 companions pass for
+  organize-notes, network-discover, skill-approval, next-steps
+  (context sheet), backup-and-restore (`*.mobile.spec.ts`). Still owed:
+  a full `match-and-respond` (golden-path) mobile-390 run — mobile
+  note-detail matches/context tabs are covered by `mobile.mobile.spec.ts`.
+  Note: §1.1's "18 implemented flows" acceptance was off by one —
+  the six promotions land on 17 (12 flows remain `planned`: help ×6,
+  empty-state ×3, mobile-property-editor, settings-task/wizard).
+- **P0.2 optimize ✓ zero.** Program 281 → **0** (discovery 104,
+  synthesis+optimizer 72, remaining dirs 105; systemic
+  `| undefined` widenings + bounded-index/guards, no casts; three
+  malformed-input crash→skip guards: `candidates/index.ts`,
+  `importAllowlistGate`, `runABTestSimulation`; `adaptiveRouter`
+  empty-model-list now throws a named error instead of TypeError).
+  `uisg check --compile` passes for the first time. **UI program
+  848 → 782**: `core/src/extraction` lot zeroed (61) incl. systemic
+  `Property`/`ExtractionContext`/`DeterministicExtractionOptions`
+  widenings in `core/src/types/domain.ts` (type-only; verified the
+  apparent knock-ons in matching/notes/ontology/proposals are
+  pre-existing by stash A/B). Remaining UI lots by directory:
+  `core/src/network` (~102, nostr.ts/syncProtocol/privateNetwork),
+  `core/src/routing`, `core/src/matching`, `core/src/notes`,
+  `core/src/utils`, `src/components`, `src/hooks`.
+- **P3.2 metric audit ✓ (decision list made, wiring is next chunk).**
+  All 26 `metric.*` nodes are orphans: `implemented`, **zero edges**,
+  `registryId`s validated nowhere (registry checks predicates/effects
+  only). Per-node source reality:
+  - *Computable in-app, never collected (7):* topic-completion-rate,
+    return-rate, search-success-rate, video-completion-rate,
+    interactive-demo-completion, contextual-trigger-relevance,
+    feedback-positive-rate — 1:1 with `HelpMetrics` in
+    `ui/src/hooks/useHelpAnalytics.ts`; events recorded via
+    helpEngine/progressStore, `getMetrics()` has no callers, nothing
+    reaches `metrics.json`.
+  - *Collectable from existing synthetic evidence (7):* bundle-size
+    (`CellMetrics.bundleSizeKb` ✓), load-time (bundle `durationMs`/
+    `taskTimeMs` ≈ journey duration), a11y-critical/serious-violations
+    (`axe-audit.spec.ts` counts by impact; `collectQualityMetrics`
+    counts undifferentiated and calls a nonexistent `pnpm axe` →
+    silently 0 — dead), settings-task-time (matrix `taskTimeMs` on
+    settings journeys), mobile-touch-target-compliance (48px token +
+    axe; no collector), token-consistency-score (`lint:type` +
+    theme check exist; no collector), mobile-task-completion-rate
+    (matrix mobile cells / simulator personas only).
+  - *Telemetry emitted, graph-unwired (1):* settings-export-import-success
+    (`useMetrics` tracks EXPORT/IMPORT_* in `DataTab.tsx`, consent-gated;
+    only PropertyEditor/DataTab call `track` today).
+  - *No source — delete or instrument (11):* describe-it-discovery/
+    acceptance/time-to-first-use (no tracking in DescribeIt),
+    shortcut-usage-rate, command-palette-usage-rate,
+    empty-state-cta/help-click-rate (CTAs landed last pass, untracked),
+    settings-search-usage-rate, settings-wizard-completion-rate,
+    settings-diff-view-rate, mobile-task-completion-rate (also above;
+    synthetic personas only — keep only if simulator wiring lands).
+  Facilitated wiring order is in Remaining work #4 below.
+
 #### Remaining work (facilitated — exact next chunks, in dependency order)
 
-1. **P1.1 finish (2 flows).** (a) network-discover: add a Playwright spec
-   that seeds/relays a public note, opens `#/network`, clicks a feed item,
-   confirms the fork/save dialog, and asserts the note exists locally;
-   then promote flow+steps and `uisg skeleton --write`. (b)
-   skill-approval: seed a pending skill request (the SkillManagementView
-   data path), open Skills settings, approve via `SkillApprovalDialog`,
-   assert execution toast/result; then promote. (c) mobile-390 runs for
-   organize-notes spec (mobile project pattern: `*.mobile.spec.ts` or a
-   viewport override) for the four promoted flows. Gate: `uisg inventory`
-   implemented flows = 17, `uisg check` OK.
-2. **P0.2 remaining lots (mechanical, same method as the uisg slice).**
-   Optimize program 281 errors: widen optional props in
-   synthesis/discovery/prompts/optimizer interfaces, then bounded-index
-   fixes per directory lot (largest files listed in P0.2 status). UI
-   program 848: dominated by `core/src` (`network/nostr`, `extraction`,
-   `routing`, `matching`) — fix by directory lot starting with
-   `core/src/extraction` + `core/src/utils/id.ts`-adjacent files; wire
-   the first clean lot into `uisg check --compile` once a directory is
-   at zero in the UI program too.
-3. **P2.4 gallery/tree unification.** Repoint `GeneratedSurfaceGallery`
-   and `ui/src/generated/tests/*` from `ui/src/generated/items/*` to the
-   canonical `components/<shape>s/*` trees (regenerate with
-   `uisg generate --target react --all` for implemented surfaces), then
-   delete `ui/src/generated/` and fix the 3 graph sources still pointing
-   there (`surface.errordisplay`, `surface.mobilecapture`,
-   `surface.rejecteddisplay` — decide per surface: real component or
-   keep generated as the candidate artifact). Gate: `uisg check` +
-   gallery renders + UI tests. This is design/codegen work, not a
-   rename — do it after P2.1 so the gallery can preview resolved
-   variants instead of the flat tree.
-4. **P2.1 runtime resolution generalization** (unchanged, existing next
-   chunk list in §2.1): emit graph selection data at build, generalize
-   the generated-surface flag to per-surface variant selection via the
-   existing StrategyResolver (match card first; parity test green),
-   live context signals (P2.2), `VariantMetrics.bundleKb` in `check`.
-   Prerequisite now satisfied: settings-directory is a real implemented
-   surface with a promoted hand-built variant, so onboarding/layout
-   flips can be demonstrated on it.
-5. **P3.1/P3.2.** Nightly matrix cells (CI) per §3.1; wire or delete the
-   26 `metric.*` graph nodes (audit `metrics.ts` collectors vs nodes —
-   start there, it decides the list); auto-demotion on drift; volunteer
-   funnel + simulator scenarios per §3.2/§3.3. The tiered policy itself
-   is implemented and tested.
+1. **P0.2 UI-program lots (782 errors; optimize program is at 0 and
+   `uisg check --compile` is wired).** Same method, by directory lot in
+   size order: `core/src/network` (~102: `nostr/nostr.ts` 24,
+   `nostr/syncProtocol.ts` 22, `nostr/privateNetwork.ts` 14), then
+   `core/src/routing` (`routingEngine.ts` 16), `core/src/matching`
+   (`matchers.ts` 15 + pre-existing `inference.ts:287` knock-on),
+   `core/src/notes` (`parsing.ts` 14 + `properties.ts:54`),
+   `core/src/utils` (`flagParsing`/`markdownImport` 14 ea),
+   `src/components` (181), `src/hooks` (61), `src/tests` (32).
+   Discipline: stash A/B before blaming a widening for knock-ons (last
+   pass's apparent knock-ons were pre-existing); type-only widenings in
+   coupled type files are acceptable when reported. Gate per lot: UI
+   `tsc` count for the lot = 0, monotonic total decrease, core build +
+   core/UI suites green. End state: wire UI `tsc` into `uisg check
+   --compile` (today it compiles the optimize program only).
+2. **P2.1 runtime resolution generalization** (existing chunk list in
+   §2.1, unchanged): emit graph selection data at build (gate freshness
+   in `check` like `types:`), generalize the generated-surface flag to
+   per-surface variant selection via the existing StrategyResolver
+   (match card first; parity test green), live context signals (P2.2),
+   `VariantMetrics.bundleKb` in `check`. Prerequisite satisfied:
+   settings-directory is a real implemented surface with a promoted
+   hand-built variant for onboarding/layout flips.
+3. **P2.4 gallery/tree unification (after P2.1, as sequenced).**
+   Repoint `GeneratedSurfaceGallery` and `ui/src/generated/tests/*`
+   from `ui/src/generated/items/*` to the canonical
+   `components/<shape>s/*` trees, delete `ui/src/generated/`, fix the
+   3 graph sources still pointing there (`surface.errordisplay`,
+   `surface.mobilecapture`, `surface.rejecteddisplay` — per surface:
+   real component or keep generated as candidate artifact). Gate:
+   `uisg check` + gallery renders + UI tests.
+4. **P3.2 metric wiring per audit (decision list above).** In order:
+   (a) register collectors for the synthetic-evidence metrics —
+   `bundle-size`/`load-time` from matrix bundles (`CellMetrics`),
+   `a11y-critical/serious-violations` from axe-audit counts by impact
+   (and fix/delete the dead `pnpm axe` call in
+   `collectQualityMetrics`), `settings-task-time` from settings-journey
+   `taskTimeMs` — recorded keyed by `registryId` in `metrics.json`, and
+   validate metric registryIds in `registry.ts` like predicates/
+   effects; (b) ship the 7 help metrics: export help analytics events/
+   `getMetrics()` snapshot to `metrics.json` collection (in-app events
+   exist; nothing collects them); (c) delete the 11 no-source nodes
+   (describe-it ×3, shortcut/palette usage, empty-state clicks,
+   settings-search/wizard/diff-view, mobile-task-completion unless
+   simulator wiring in §3.3 lands first) or instrument them — deleting
+   is the honest default; (d) `settings-export-import-success` follows
+   the `useMetrics` consent queue once a collector exists.
+5. **P3.1 scheduled matrix + P1.1 mobile remainder.** Nightly CI cells
+   per §3.1 (implemented flows × {1440, 390} × themes/contexts, bundles
+   + baseline compare); full golden-path mobile-390 run for
+   `match-and-respond` (the one promoted flow without a mobile run).
+   Also: auto-demotion on drift, volunteer funnel + simulator
+   scenarios (§3.2/§3.3). Tiered policy itself is implemented/tested.
 6. **P4/P5** unchanged (graph-first per tier; kernels gated as written).
 
 ## Verification addendum (2026-12-08) — trajectory confirmed, with amendments
@@ -448,14 +541,15 @@ different tabs; wizard scenes, if kept, are one deliberate scene.
   step once a lot is clean; shrink the error budget monotonically.
 **Acceptance:** error count only decreases per merged change; CI fails on
 increase in the gated slice.
-**Status 2026-12-08 (continuation):** optimize program 610 → 281 errors,
-with the gated slice (`src/uisg/**` + `uiuxEvaluator.ts` + `journeys.ts`)
-at 0. UI program still 848 (core-src lots dominate; the settings/patterns
-files this plan touches are at 0). Remaining optimize errors by file are
-the next lots (see Remaining work): `synthesis/strategyComparison.ts` (32),
-`discovery/analyzer/duplicateAnalyzer.ts` (19), `discovery/scanner/stateSchema.ts`
-(16), `llm/adaptiveRouter.ts` (13) — same widening + bounded-index method
-applies mechanically.
+**Status 2026-12-08 (continuation #2): optimize program 610 → 0**
+(all lots: uisg slice, then discovery/synthesis/optimizer/rest);
+`pnpm uisg check --compile` passes. UI program 848 → 782
+(`core/src/extraction` lot zeroed; remaining lots are
+`core/src/network`, `routing`, `matching`, `notes`, `utils`,
+`src/components`, `src/hooks` — see Remaining work #1). The
+acceptance gate (CI fails on increase in the gated slice) holds for
+the optimize program via `--compile`; extend it to the UI program
+when its lots reach zero directory-by-directory.
 
 ### 0.3 One journey universe
 **Problem:** `analyze` (legacy `cli.ts` path) and `check`
@@ -492,22 +586,20 @@ real findings.
 ## P1 — Complete the map before building more UI (week)
 
 ### 1.1 Promote the six candidate flows to journeys
-**Status 2026-12-08 (continuation): 4/6 promoted, 15 implemented flows.**
-`flow.next-steps` and `flow.match-and-respond` (earlier pass), plus
-`flow.organize-notes` and `flow.backup-and-restore` (this pass, on
-Playwright evidence: new `organize-notes.spec.ts` 1/1,
-`export-import.spec.ts` 3/3; flows+steps implemented, skeletons
-regenerated). Remaining two are honestly still candidate:
-- `flow.network-discover`: JourneySpec ready but its abstract targets
-  (`networkFeed.length`, `forkConfirmation`) map to no Playwright spec —
-  `two-client-relay.spec.ts` evidences relay matching, not feed
-  discover/fork-save. Blocker: a feed discover+save Playwright spec
-  against the network view (needs a seeded/relayed public note).
-- `flow.skill-approval`: JourneySpec ready and `SkillApprovalDialog`
-  exists, but no Playwright spec drives a skill request to approval yet.
-  Blocker: seed a pending skill request in a journey and approve it
-  end-to-end (publish.spec.ts covers publish disclosure, not skills).
-Owed for all four promoted flows: mobile-390 (`mobile` project) runs.
+**Status 2026-12-08 (continuation #2): 6/6 promoted, 17 implemented
+flows, zero candidate nodes.** `flow.network-discover` (new
+`network-discover.spec.ts`: relay-seeded public note → `#/network` →
+Save → forked note locally; no fork dialog exists — Save forks
+directly) and `flow.skill-approval` (new `skill-approval.spec.ts`:
+Skills Test run → `SkillApprovalDialog` → executed; required fixing
+the discarded approval-promise defect in `SkillManagementView`)
+promoted on Playwright evidence in this pass, joining next-steps,
+match-and-respond, organize-notes, backup-and-restore. Mobile-390
+companions (`*.mobile.spec.ts`) pass for organize-notes,
+network-discover, skill-approval, next-steps, backup-and-restore;
+still owed: full golden-path mobile run for match-and-respond.
+(The "18 implemented flows" acceptance below was off by one: the six
+promotions land on 17, with 12 flows still `planned`.)
 **Problem:** match-and-respond, next-steps, organize-notes,
 network-discover, backup-and-restore, skill-approval are modeled but not
 executable — no JourneySpec, no evidence path.
@@ -515,8 +607,9 @@ executable — no JourneySpec, no evidence path.
 in this order: match-and-respond → next-steps (highest daily value) →
 organize → network-discover → backup → skill-approval. Reuse existing
 `ui/test/journeys/{next-steps,publish,export-import}.spec.ts` steps as targets.
-**Acceptance:** `uisg inventory` shows 18 implemented flows; each new flow
-has a green journey on desktop + mobile-390.
+**Acceptance:** `uisg inventory` shows 17 implemented flows (18 was an
+off-by-one in this text); each new flow has a green journey on desktop +
+mobile-390 (match-and-respond mobile run still owed).
 
 ### 1.2 Collapse `variant.*` surface nodes into `surface.variants`
 **Status 2026-12-08: done.** 25 nodes collapsed (21 migrated, 4 dup
@@ -682,9 +775,11 @@ caution→+simulated ≥2 contexts; destructive/consequential→human),
 marks synthetic/simulated verdicts `provisional`, and records
 tier/provisional in `decisions.jsonl` via `promoteVariant`; `decide`
 reads `hardGates.effectRisk`. Remaining: wire the 26 `metric.*` graph
-nodes to collectors or delete them (audit `metrics.ts` collectors vs
-nodes), auto-demotion when a later matrix run drifts below baseline,
-volunteer funnel (FeedbackWidget→note) and simulator scenarios (§3.3).
+nodes to collectors or delete them (audit done 2026-12-08 #2 — all 26
+are orphans; per-node source reality and wiring order in Current
+state + Remaining work #4), auto-demotion when a later matrix run
+drifts below baseline, volunteer funnel (FeedbackWidget→note) and
+simulator scenarios (§3.3).
 Amend `evidenceGate.ts` (today: promotable iff `evidenceClass: human` +
 sampleCount ≥ 1 + all four gates). New policy, keyed to the target's
 effect risk — evidence producible by the system itself carries the loop:
@@ -713,7 +808,9 @@ effect risk — evidence producible by the system itself carries the loop:
   artifacts (Movie Studio recordings + gallery) as the top of funnel.
   Consented completions enter as `human` evidence retroactively.
 - [ ] Target metric set already in graph (26 `metric.*` nodes): wire each
-  to a collector or delete it — no orphan metrics.
+  to a collector or delete it — no orphan metrics. (Audit done:
+  7 collectable from matrix/axe, 7 computable in-app but uncollected,
+  1 telemetry-emitted, 11 no-source; see Remaining work #4.)
 
 ### 3.3 Simulator as graph rehearsal
 - [ ] Generate/record simulator scenarios *from* implemented flows

@@ -61,7 +61,7 @@ function parseCommandArgs(rawArgs: string[], command: Command): ParsedFlags {
     // `ux-evaluate` accepts arbitrary `--threshold-<metric>` pairs.
     for (const arg of rawArgs) {
         if (arg.startsWith('--threshold-')) {
-            const name = arg.split('=')[0].slice(2);
+            const name = (arg.split('=')[0] ?? '').slice(2);
             options[name] = { type: 'string' };
             types.set(name, 'number');
         }
@@ -81,7 +81,7 @@ function parseCommandArgs(rawArgs: string[], command: Command): ParsedFlags {
 }
 
 /** First positional is the subcommand; everything else is an argument. */
-function splitCommand(rawArgs: string[]): { subcommand?: string; rest: string[] } {
+function splitCommand(rawArgs: string[]): { subcommand?: string | undefined; rest: string[] } {
     const { positionals } = parseArgs({ args: rawArgs, options: {}, allowPositionals: true, strict: false });
     const [subcommand, ...rest] = positionals;
     return { subcommand, rest };

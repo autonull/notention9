@@ -19,7 +19,7 @@ export function computeStats(values: number[]): StatsResult {
 
     const sorted = [...values].sort((a, b) => a - b);
     const mean = values.reduce((a, b) => a + b, 0) / values.length;
-    const median = sorted[Math.floor(sorted.length / 2)];
+    const median = sorted[Math.floor(sorted.length / 2)]!;
     
     const variance = values.reduce((sum, v) => sum + Math.pow(v - mean, 2), 0) / (values.length - 1 || 1);
     const stdDev = Math.sqrt(variance);

@@ -12,7 +12,7 @@ export interface AccessibilitySelector {
     selector: string;
     confidence: 'high' | 'medium' | 'low';
     ariaSnapshot: string;
-    alternatives: Array<{ role?: string; name?: string; testId?: string; label?: string }>;
+    alternatives: Array<{ role?: string | undefined; name?: string | undefined; testId?: string | undefined; label?: string | undefined }>;
 }
 
 export interface LiveSelectorResult {
@@ -33,7 +33,7 @@ export class AccessibilitySelectorDeriver {
         const root = options.root || this.page.locator('body');
         const snapshot = await root.ariaSnapshot({
             mode: options.mode ?? 'default',
-            depth: options.depth,
+            ...(options.depth !== undefined ? { depth: options.depth } : {}),
         });
 
         const selectors = this.parseAriaSnapshot(snapshot);
@@ -91,6 +91,7 @@ export class AccessibilitySelectorDeriver {
         if (!match) return null;
 
         const [, role, name, attributes] = match;
+        if (!role) return null;
 
         // Skip non-interactive elements unless they have a name
         const interactiveRoles = ['button', 'link', 'textbox', 'combobox', 'checkbox', 'radio', 'switch', 'slider', 'menuitem', 'tab', 'option', 'searchbox', 'spinbutton'];
@@ -117,7 +118,7 @@ export class AccessibilitySelectorDeriver {
         };
     }
 
-    private pathToSelector(path: string, role: string, name?: string): string {
+    private pathToSelector(path: string, role: string, name?: string | undefined): string {
         // Convert aria path to CSS selector
         const parts = path.split(' > ').filter(p => p.trim());
         const selectorParts: string[] = [];
@@ -137,8 +138,8 @@ export class AccessibilitySelectorDeriver {
         return selectorParts.join(' > ') || `[role="${role}"]${name ? `[name="${name}"]` : ''}`;
     }
 
-    private generateAlternatives(role: string, name?: string): Array<{ role?: string; name?: string; testId?: string; label?: string }> {
-        const alternatives: Array<{ role?: string; name?: string; testId?: string; label?: string }> = [];
+    private generateAlternatives(role: string, name?: string | undefined): Array<{ role?: string | undefined; name?: string | undefined; testId?: string | undefined; label?: string | undefined }> {
+        const alternatives: Array<{ role?: string | undefined; name?: string | undefined; testId?: string | undefined; label?: string | undefined }> = [];
 
         if (name) {
             alternatives.push({ role, name });
@@ -197,8 +198,8 @@ export class AccessibilitySelectorDeriver {
     }
 
     // Export selectors in journey-compatible format
-    exportForJourney(result: LiveSelectorResult): Record<string, { role?: string; name?: string; testId?: string; label?: string }> {
-        const exported: Record<string, { role?: string; name?: string; testId?: string; label?: string }> = {};
+    exportForJourney(result: LiveSelectorResult): Record<string, { role?: string | undefined; name?: string | undefined; testId?: string | undefined; label?: string | undefined }> {
+        const exported: Record<string, { role?: string | undefined; name?: string | undefined; testId?: string | undefined; label?: string | undefined }> = {};
 
         for (const selector of result.selectors) {
             const key = selector.name

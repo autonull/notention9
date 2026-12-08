@@ -43,10 +43,11 @@ function parseLoopFlags(args: string[]): LoopParsedFlags {
     let output = 'data/loop/runs';
     const outputIndex = args.findIndex(r => r === '--output');
     if (outputIndex !== -1 && outputIndex + 1 < args.length) {
-        output = args[outputIndex + 1];
+        const outputValue = args[outputIndex + 1];
+        if (outputValue !== undefined) output = outputValue;
     } else {
         const outputFlag = args.find(r => r.startsWith('--output='));
-        if (outputFlag) output = outputFlag.split('=')[1];
+        if (outputFlag) output = outputFlag.split('=')[1] ?? '';
     }
 
     let source: string | undefined;

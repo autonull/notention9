@@ -51,6 +51,7 @@ export class McpContractScanner {
         while ((match = registerRegex.exec(content)) !== null) {
             const toolName = match[1];
             const toolDef = match[2];
+            if (!toolName || !toolDef) continue;
 
             const contract = this.parseToolDefinition(toolName, toolDef, file, content);
             if (contract) {
@@ -62,15 +63,18 @@ export class McpContractScanner {
         const arrayRegex = /tools\s*:\s*\[([\s\S]*?)\]/g;
         while ((match = arrayRegex.exec(content)) !== null) {
             const arrayContent = match[1];
+            if (!arrayContent) continue;
             const toolMatches = arrayContent.matchAll(/['"`]([^'"`]+)['"`]/g);
             for (const toolMatch of toolMatches) {
                 const toolName = toolMatch[1];
+                if (!toolName) continue;
                 // Check if already found
                 if (!tools.some(t => t.name === toolName)) {
                     // Try to find its definition
                     const defMatch = content.match(new RegExp(`const\\s+${toolName}\\s*=\\s*\\{([\\s\\S]*?)\\};`));
-                    if (defMatch) {
-                        const contract = this.parseToolDefinition(toolName, defMatch[1], file, content);
+                    const defContent = defMatch?.[1];
+                    if (defContent !== undefined) {
+                        const contract = this.parseToolDefinition(toolName, defContent, file, content);
                         if (contract) tools.push(contract);
                     }
                 }
@@ -114,8 +118,9 @@ export class McpContractScanner {
             if (schemaType === 'object') {
                 // Extract shape from object()
                 const shapeMatch = def.match(/z\.object\s*\(\s*\{([\s\S]*?)\}\s*\)/);
-                if (shapeMatch) {
-                    const shape = this.parseZodShape(shapeMatch[1]);
+                const shapeContent = shapeMatch?.[1];
+                if (shapeContent !== undefined) {
+                    const shape = this.parseZodShape(shapeContent);
                     inputSchema = z.object(shape);
                 }
             }
@@ -143,6 +148,7 @@ export class McpContractScanner {
 
         while ((match = propRegex.exec(shapeContent)) !== null) {
             const [, propName, zodType] = match;
+            if (!propName || !zodType) continue;
             shape[propName] = this.createZodType(zodType);
         }
 

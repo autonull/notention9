@@ -90,7 +90,7 @@ export class StatePathRegistry {
         this.reverseIndex.get(source)!.add(path.path);
 
         // Index by category (first segment)
-        const category = path.path.split('.')[0];
+        const category = path.path.split('.')[0] ?? '';
         if (!this.categoryIndex.has(category)) {
             this.categoryIndex.set(category, new Set());
         }
@@ -144,7 +144,7 @@ export class StatePathRegistry {
         let current: unknown = obj;
 
         for (let i = 0; i < parts.length; i++) {
-            const part = parts[i];
+            const part = parts[i]!;
 
             if (current == null) {
                 throw new Error(`Path resolution failed at ${part} (null/undefined)`);

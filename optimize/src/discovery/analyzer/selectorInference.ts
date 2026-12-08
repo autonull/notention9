@@ -9,7 +9,7 @@ export interface InferredSelector {
     };
     confidence: 'high' | 'medium' | 'low';
     source: string;
-    alternatives: Array<{ role?: string; name?: string; testId?: string; label?: string }>;
+    alternatives: Array<{ role?: string | undefined; name?: string | undefined; testId?: string | undefined; label?: string | undefined }>;
 }
 
 export class SelectorInference {
@@ -53,7 +53,7 @@ export class SelectorInference {
         return selectors;
     }
 
-    private inferFieldSelector(field: { name: string; type: string; label: string }): { role?: string; name?: string; testId?: string; label?: string } {
+    private inferFieldSelector(field: { name: string; type: string; label: string }): { role?: string | undefined; name?: string | undefined; testId?: string | undefined; label?: string | undefined } {
         // Prefer label > role > testId
         if (field.label) return { label: field.label };
         if (field.type === 'select') return { role: 'combobox', name: field.name };
@@ -61,8 +61,8 @@ export class SelectorInference {
         return { role: 'textbox', name: field.name };
     }
 
-    private generateAlternatives(selector: { role?: string; name?: string; testId?: string; label?: string }): Array<{ role?: string; name?: string; testId?: string; label?: string }> {
-        const alts: Array<{ role?: string; name?: string; testId?: string; label?: string }> = [];
+    private generateAlternatives(selector: { role?: string | undefined; name?: string | undefined; testId?: string | undefined; label?: string | undefined }): Array<{ role?: string | undefined; name?: string | undefined; testId?: string | undefined; label?: string | undefined }> {
+        const alts: Array<{ role?: string | undefined; name?: string | undefined; testId?: string | undefined; label?: string | undefined }> = [];
 
         if (selector.label) {
             alts.push({ role: 'textbox', name: selector.label });
@@ -78,7 +78,7 @@ export class SelectorInference {
         return alts;
     }
 
-    private generateFieldAlternatives(field: { name: string; type: string; label: string }): Array<{ role?: string; name?: string; testId?: string; label?: string }> {
+    private generateFieldAlternatives(field: { name: string; type: string; label: string }): Array<{ role?: string | undefined; name?: string | undefined; testId?: string | undefined; label?: string | undefined }> {
         return [
             { label: field.label },
             { role: field.type === 'select' ? 'combobox' : 'textbox', name: field.name },
@@ -87,7 +87,7 @@ export class SelectorInference {
     }
 
     // Resolve a Target to the best available selector
-    resolve(target: { role?: string; name?: string; testId?: string; label?: string }, selectors: Map<string, InferredSelector>): { role?: string; name?: string; testId?: string; label?: string } {
+    resolve(target: { role?: string | undefined; name?: string | undefined; testId?: string | undefined; label?: string | undefined }, selectors: Map<string, InferredSelector>): { role?: string | undefined; name?: string | undefined; testId?: string | undefined; label?: string | undefined } {
         // Exact match on testId
         if (target.testId) {
             const found = Array.from(selectors.values()).find(s => s.target.testId === target.testId);

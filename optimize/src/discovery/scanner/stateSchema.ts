@@ -60,8 +60,8 @@ export class StateSchemaInferencer {
 
         // Look for return statements with object literals
         const returnMatch = content.match(/return\s+\{([\s\S]*?)\};/);
-        if (returnMatch) {
-            const objContent = returnMatch[1];
+        const objContent = returnMatch?.[1];
+        if (objContent !== undefined) {
             this.parseObjectLiteral(objContent, '', paths, `hook:${content.substring(0, 50)}`);
         }
 
@@ -69,6 +69,7 @@ export class StateSchemaInferencer {
         const interfaceMatches = content.matchAll(/interface\s+(\w+)\s*\{([\s\S]*?)\}/g);
         for (const match of interfaceMatches) {
             const [, name, body] = match;
+            if (!name || !body) continue;
             if (name.includes('State') || name.includes('Context')) {
                 this.parseObjectLiteral(body, name.toLowerCase(), paths, `interface:${name}`);
             }
@@ -87,6 +88,7 @@ export class StateSchemaInferencer {
             const match = trimmed.match(/^(\w+)\??\s*:\s*([^,;]+)[,;]?$/);
             if (match) {
                 const [, key, type] = match;
+                if (!key || !type) continue;
                 const fullPath = prefix ? `${prefix}.${key}` : key;
                 const isArray = type.includes('[]') || type.includes('Array<');
                 const elementType = type.match(/Array<(.+)>|(.+)\[\]/)?.[1];
@@ -113,14 +115,16 @@ export class StateSchemaInferencer {
 
         // Extract SemanticState interface
         const semanticStateMatch = content.match(/interface\s+SemanticState\s*\{([\s\S]*?)\}/);
-        if (semanticStateMatch) {
-            this.parseObjectLiteral(semanticStateMatch[1], '', [], 'bridge:SemanticState');
+        const semanticStateBody = semanticStateMatch?.[1];
+        if (semanticStateBody !== undefined) {
+            this.parseObjectLiteral(semanticStateBody, '', [], 'bridge:SemanticState');
         }
 
         // Also look for the actual state builder in DevBridge
         const stateBuilderMatch = content.match(/const\s+state\s*:\s*SemanticState\s*=\s*\{([\s\S]*?)\};/);
-        if (stateBuilderMatch) {
-            this.parseObjectLiteral(stateBuilderMatch[1], '', [], 'bridge:stateBuilder');
+        const stateBuilderBody = stateBuilderMatch?.[1];
+        if (stateBuilderBody !== undefined) {
+            this.parseObjectLiteral(stateBuilderBody, '', [], 'bridge:stateBuilder');
         }
     }
 
@@ -134,6 +138,7 @@ export class StateSchemaInferencer {
             const typeMatches = content.matchAll(/export\s+(?:interface|type)\s+(\w+)\s*[\{=]\s*([\s\S]*?)(?=\n\nexport|\ninterface|\ntype\s|\nclass|$)/g);
             for (const match of typeMatches) {
                 const [, name, body] = match;
+                if (!name || !body) continue;
                 if (['Note', 'Property', 'AppSettings', 'SemanticState', 'PromptTrace', 'ActionTrace'].includes(name)) {
                     this.parseObjectLiteral(body, name.toLowerCase(), [], `core:${name}`);
                 }

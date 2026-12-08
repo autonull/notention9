@@ -98,12 +98,13 @@ export function discoverSeams(components: ComponentInfo[]): Seam[] {
         explain: 0,
         ontology: 0,
         intent: 0,
+        render: 0,
     };
 
     for (const [signatureKey, comps] of clusters) {
         if (comps.length === 0) continue;
 
-        const signature = comps[0].props.map(p => ({ name: p.name, type: p.type, optional: p.optional }));
+        const signature = comps[0]!.props.map(p => ({ name: p.name, type: p.type, optional: p.optional }));
         const role = inferSeamRole(comps, signature);
 
         seams.push({
@@ -132,7 +133,7 @@ function mergeSimilarSeams(seams: Seam[]): Seam[] {
     for (const [role, roleSeams] of byRole) {
         if (roleSeams.length === 1) {
             // Normalize ID to use index 0
-            const seam = roleSeams[0];
+            const seam = roleSeams[0]!;
             merged.push({ ...seam, id: `${role}-0` });
             continue;
         }

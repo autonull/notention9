@@ -24,8 +24,9 @@ function extractPropertiesFromSteps(steps: Step[]): Record<string, string[]> {
                 const testId = target.testId as string;
                 if (testId.includes('property')) {
                     const keyMatch = testId.match(/property-(key|value)-input/);
-                    if (keyMatch) {
-                        result[keyMatch[1]] = [...(result[keyMatch[1]] || []), String(step.value)];
+                    const kind = keyMatch?.[1];
+                    if (kind) {
+                        result[kind] = [...(result[kind] || []), String(step.value)];
                     }
                 }
             }
@@ -56,19 +57,21 @@ export function journeyToSimulatorScenario(journey: JourneySpec, scenarioName?: 
 
     const requesterNotes = seedNotes.filter(n => inferRoleFromContent(n.content) === 'Requester');
     const offererNotes = seedNotes.filter(n => inferRoleFromContent(n.content) === 'Offerer');
+    const firstRequesterNote = requesterNotes[0];
+    const firstOffererNote = offererNotes[0];
 
     const requester: AgentConfig = {
         role: 'Requester',
         count: Math.max(1, requesterNotes.length),
-        properties: requesterNotes.length > 0
-            ? inferPropertiesFromNote(requesterNotes[0])
+        properties: firstRequesterNote
+            ? inferPropertiesFromNote(firstRequesterNote)
             : [
                 prop('role', 'is', 'developer'),
                 prop('skills', 'contains', 'react', 'typescript'),
                 prop('location', 'is', 'Berlin'),
             ],
-        interests: requesterNotes.length > 0
-            ? inferInterestsFromNote(requesterNotes[0])
+        interests: firstRequesterNote
+            ? inferInterestsFromNote(firstRequesterNote)
             : [
                 prop('job', 'is', 'developer'),
                 prop('budget', 'greater than', '50'),
@@ -80,8 +83,8 @@ export function journeyToSimulatorScenario(journey: JourneySpec, scenarioName?: 
     const offerer: AgentConfig = {
         role: 'Offerer',
         count: Math.max(1, offererNotes.length),
-        properties: offererNotes.length > 0
-            ? inferPropertiesFromNote(offererNotes[0])
+        properties: firstOffererNote
+            ? inferPropertiesFromNote(firstOffererNote)
             : [
                 prop('job', 'is', 'developer'),
                 prop('budget', 'is', '500'),
@@ -89,8 +92,8 @@ export function journeyToSimulatorScenario(journey: JourneySpec, scenarioName?: 
                 prop('skills', 'contains', 'react', 'typescript'),
                 prop('location', 'is', 'Berlin'),
             ],
-        interests: offererNotes.length > 0
-            ? inferInterestsFromNote(offererNotes[0])
+        interests: firstOffererNote
+            ? inferInterestsFromNote(firstOffererNote)
             : [
                 prop('role', 'is', 'developer'),
                 prop('skills', 'contains', 'react'),

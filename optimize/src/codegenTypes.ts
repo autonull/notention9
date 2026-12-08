@@ -65,7 +65,7 @@ export interface DecisionTreeNode {
         field: string;
         operator: ConditionOperator;
         value?: any | undefined;
-    };
+    } | undefined;
     // Branches
     trueBranch?: DecisionTreeNode | undefined;
     falseBranch?: DecisionTreeNode | undefined;

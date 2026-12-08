@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useSettings } from '../../hooks/useSettingsContext';
 import { useToast } from '../../hooks/useToast';
 import { SkillExecutor, SkillExecutionRecord } from '@notention/core';
@@ -33,6 +33,7 @@ export function SkillManagementView() {
         skillId: string | null;
         note: any | null;
     }>({ isOpen: false, skillId: null, note: null });
+    const approvalResolver = useRef<((approved: boolean) => void) | null>(null);
     const [executor] = useState(() => new SkillExecutor());
 
     useEffect(() => {
@@ -107,7 +108,8 @@ export function SkillManagementView() {
 
         const result = await executor.executeSkill(skillId, testNote as any, {
             onApprovalRequest: async (s, seq, reason) => {
-                return new Promise(resolve => {
+                return new Promise<boolean>(resolve => {
+                    approvalResolver.current = resolve;
                     setApprovalDialog({
                         isOpen: true,
                         skillId,
@@ -130,35 +132,27 @@ export function SkillManagementView() {
     };
 
     const handleApprove = (autoExecute: boolean) => {
-        const { skillId, note } = approvalDialog;
-        if (!skillId || !note) return;
+        const { skillId } = approvalDialog;
+        if (!skillId) return;
+
+        if (autoExecute) {
+            executor.loadApprovals([{
+                skillId,
+                approvedAt: Date.now(),
+                approvedPatterns: [],
+                autoExecute: true
+            }]);
+        }
 
         setApprovalDialog({ isOpen: false, skillId: null, note: null });
-
-        executor.executeSkill(skillId, {
-            id: 'test-' + Date.now(),
-            title: 'Test Note',
-            content: 'Test content',
-            properties: [],
-            tags: ['test'],
-            createdAt: new Date().toISOString(),
-            updatedAt: new Date().toISOString(),
-            privacy: 'private',
-            priority: 0.5
-        } as any, {
-            autoApprove: autoExecute
-        }).then(result => {
-            if (result.success) {
-                addToast(`${note.skill.name} approved and executed`, 'success');
-            } else {
-                addToast(`${note.skill.name} failed: ${result.error}`, 'error');
-            }
-            refreshSkills();
-        });
+        approvalResolver.current?.(true);
+        approvalResolver.current = null;
     };
 
     const handleReject = () => {
         setApprovalDialog({ isOpen: false, skillId: null, note: null });
+        approvalResolver.current?.(false);
+        approvalResolver.current = null;
         addToast('Skill execution rejected', 'info');
     };
 
@@ -206,7 +200,7 @@ export function SkillManagementView() {
 
             <div className="space-y-3">
                 {skills.map(skill => (
-                    <div key={skill.id} className="rounded-lg border border-[var(--app-line)] bg-[var(--app-surface)]">
+                    <div key={skill.id} data-testid="skill-card" data-skill-id={skill.id} className="rounded-lg border border-[var(--app-line)] bg-[var(--app-surface)]">
                         <div className="flex flex-wrap items-start justify-between gap-3 p-4">
                             <div className="min-w-0 flex-1">
                                 <div className="flex flex-wrap items-center gap-2">
@@ -230,7 +224,7 @@ export function SkillManagementView() {
                             </div>
 
                             <div className="flex flex-wrap gap-1.5">
-                                <Button variant="secondary" size="xs" onClick={() => handleTestSkill(skill.id)}>
+                                <Button variant="secondary" size="xs" data-testid="skill-test-run" onClick={() => handleTestSkill(skill.id)}>
                                     <PlayIcon className="mr-1 h-3 w-3"/>
                                     Test run
                                 </Button>

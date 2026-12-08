@@ -79,7 +79,7 @@ function nextWeekday(from: Date, weekday: string): Date {
 }
 
 export interface RequestSlotOptions {
-    request?: boolean;
+    request?: boolean | undefined;
 }
 
 /**
@@ -110,7 +110,7 @@ export function extractRequestSlots(
         // Extract item: "donate X to Y" -> X is item
         const itemMatch = needValue.match(/^(?:donate|donation|give\s+away|drop\s+off)\s+(.+?)(?:\s+to\s+.+)?$/i);
         if (itemMatch) {
-            const item = itemMatch[1].trim();
+            const item = itemMatch[1]!.trim();
             if (item && item.length < 80) {
                 addProperty(properties, 'item', 'is', item, confidence, provenance);
             }
@@ -118,7 +118,7 @@ export function extractRequestSlots(
         // Extract recipient: "donate X to Y" -> Y is recipient
         const recipientMatch = needValue.match(/(?:donate|donation|give\s+away|drop\s+off)\s+.+?\s+to\s+(.+)$/i);
         if (recipientMatch) {
-            const recipient = recipientMatch[1].trim();
+            const recipient = recipientMatch[1]!.trim();
             if (recipient && recipient.length < 80) {
                 addProperty(properties, 'recipient', 'is', recipient, confidence, provenance);
             }
@@ -131,7 +131,7 @@ export function extractRequestSlots(
         // Extract skill from "volunteer X mentorship" or "volunteer X tutoring"
         const skillMatch = needValue.match(/(?:volunteer|provide)\s+(.+?)(?:\s+(?:mentorship|mentoring|tutoring|tutor|coaching|teaching))?\s*(?:\s+(?:on|during|for)\s+.+)?$/i);
         if (skillMatch) {
-            const skill = skillMatch[1].trim();
+            const skill = skillMatch[1]!.trim();
             if (skill && skill.length < 80) {
                 addProperty(properties, 'skill', 'is', skill, confidence, provenance);
             }
@@ -152,7 +152,7 @@ export function extractRequestSlots(
 
     const budgetMatch = text.match(BUDGET_PATTERN) ?? text.match(PAYING_PATTERN);
     if (budgetMatch) {
-        const amount = budgetMatch[1].replace(/[^\d.,]/g, '');
+        const amount = budgetMatch[1]!.replace(/[^\d.,]/g, '');
         if (amount) addProperty(properties, 'budget', 'is', amount, confidence, provenance);
     }
 
@@ -173,29 +173,29 @@ export function extractRequestSlots(
 function resolveDeadline(text: string): string | null {
     const periodMatch = text.match(DEADLINE_PATTERN);
     if (periodMatch) {
-        return endOfPeriod(periodMatch[1].toLowerCase(), new Date()).toISOString().split('T')[0];
+        return endOfPeriod(periodMatch[1]!.toLowerCase(), new Date()).toISOString().split('T')[0]!;
     }
 
     const monthMatch = text.match(DEADLINE_MONTH_PATTERN);
     if (monthMatch) {
         const date = new Date();
-        date.setMonth(MONTHS.indexOf(monthMatch[1].toLowerCase()), parseInt(monthMatch[2], 10));
+        date.setMonth(MONTHS.indexOf(monthMatch[1]!.toLowerCase()), parseInt(monthMatch[2]!, 10));
         if (date < new Date()) date.setFullYear(date.getFullYear() + 1);
-        return date.toISOString().split('T')[0];
+        return date.toISOString().split('T')[0]!;
     }
 
     const weekdayMatch = text.match(DEADLINE_WEEKDAY_PATTERN);
     if (weekdayMatch?.groups?.day) {
-        return nextWeekday(new Date(), weekdayMatch.groups.day).toISOString().split('T')[0];
+        return nextWeekday(new Date(), weekdayMatch.groups.day).toISOString().split('T')[0]!;
     }
 
     const timeMatch = text.match(DEADLINE_TIME_PATTERN);
     if (timeMatch) {
         const date = new Date();
-        const hours = parseInt(timeMatch[1], 10) % 12 + (timeMatch[3].toLowerCase() === 'pm' ? 12 : 0);
+        const hours = parseInt(timeMatch[1]!, 10) % 12 + (timeMatch[3]!.toLowerCase() === 'pm' ? 12 : 0);
         date.setHours(hours, parseInt(timeMatch[2] ?? '0', 10), 0, 0);
         if (date < new Date()) date.setDate(date.getDate() + 1);
-        return date.toISOString().split('T')[0];
+        return date.toISOString().split('T')[0]!;
     }
 
     return null;

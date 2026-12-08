@@ -67,7 +67,7 @@ export function createExecutor<Kind extends Step['kind']>(options: {
         locator?: Locator | undefined;
         isModal: boolean;
         modalName?: string | undefined;
-        consoleEntries?: Array<{ type: string; text: string; location?: string }>;
+        consoleEntries?: Array<{ type: string; text: string; location?: string | undefined }> | undefined;
     }) => Promise<StepExecutionResult>;
     validate?: (step: Step) => void | undefined;
 }): StepExecutor {

@@ -16,7 +16,7 @@ export interface ReplayRequest {
     journeyId: string;
     version: number;
     seed: JourneySpec['seed'];
-    steps: Array<{ index: number; kind: string; label?: string; startedAt: string; durationMs: number; ok: boolean; error?: string; ariaSnapshot?: string; screenshot?: string; stateSnapshot?: unknown }>;
+    steps: Array<{ index: number; kind: string; label?: string | undefined; startedAt: string; durationMs: number; ok: boolean; error?: string | undefined; ariaSnapshot?: string | undefined; screenshot?: string | undefined; stateSnapshot?: unknown }>;
 }
 
 export async function createReplayRequest(runId: string): Promise<ReplayRequest | null> {
@@ -51,7 +51,7 @@ export interface ReplayResult {
     passed: boolean;
     matchingFailures: number;
     unexpected: boolean;
-    failedAssertions: Array<{ id: string; ok: boolean; message?: string }>;
+    failedAssertions: Array<{ id: string; ok: boolean; message?: string | undefined }>;
 }
 
 export async function verifyReplay(originalRunId: string, replayRunId: string): Promise<ReplayResult> {

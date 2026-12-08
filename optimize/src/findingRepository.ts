@@ -21,7 +21,9 @@ export async function findFindingById(findingId: string): Promise<FindingLookupR
         const lines = readFileSync(indexPath, 'utf-8').trim().split('\n').filter(Boolean);
         // Search from most recent to oldest
         for (let i = lines.length - 1; i >= 0; i--) {
-            const entry = JSON.parse(lines[i]);
+            const line = lines[i];
+            if (line === undefined) continue;
+            const entry = JSON.parse(line);
             if (entry.type === 'finding' && entry.finding.id === findingId) {
                 return { finding: validateFinding(entry.finding), runId: entry.runId };
             }

@@ -3060,7 +3060,7 @@
     {
       "id": "flow.network-discover",
       "name": "Discover and save a public note",
-      "status": "candidate",
+      "status": "implemented",
       "type": "flow",
       "entry": "step.network-discover.open-feed",
       "outcome": "Discover and save a public note",
@@ -3070,7 +3070,7 @@
     {
       "id": "step.network-discover.open-feed",
       "name": "open public feed",
-      "status": "candidate",
+      "status": "implemented",
       "type": "step",
       "kind": "show",
       "source": []
@@ -3078,7 +3078,7 @@
     {
       "id": "step.network-discover.save",
       "name": "save public note",
-      "status": "candidate",
+      "status": "implemented",
       "type": "step",
       "kind": "action",
       "target": {
@@ -3090,7 +3090,7 @@
     {
       "id": "step.network-discover.done",
       "name": "note saved locally",
-      "status": "candidate",
+      "status": "implemented",
       "type": "step",
       "kind": "result",
       "statePath": "notes",
@@ -3138,7 +3138,7 @@
     {
       "id": "flow.skill-approval",
       "name": "Approve and execute a skill",
-      "status": "candidate",
+      "status": "implemented",
       "type": "flow",
       "entry": "step.skill-approval.review",
       "outcome": "Approve and execute a skill",
@@ -3148,7 +3148,7 @@
     {
       "id": "step.skill-approval.review",
       "name": "review skill request",
-      "status": "candidate",
+      "status": "implemented",
       "type": "step",
       "kind": "show",
       "source": []
@@ -3156,27 +3156,30 @@
     {
       "id": "step.skill-approval.approve",
       "name": "approve skill",
-      "status": "candidate",
+      "status": "implemented",
       "type": "step",
       "kind": "confirm",
       "target": {
         "role": "button",
-        "name": "Approve"
+        "name": "Approve & Execute"
       },
       "source": []
     },
     {
       "id": "step.skill-approval.execute",
       "name": "execute skill",
-      "status": "candidate",
+      "status": "implemented",
       "type": "step",
       "kind": "action",
+      "target": {
+        "testId": "skill-test-run"
+      },
       "source": []
     },
     {
       "id": "step.skill-approval.done",
       "name": "skill result imported",
-      "status": "candidate",
+      "status": "implemented",
       "type": "step",
       "kind": "result",
       "statePath": "skills",

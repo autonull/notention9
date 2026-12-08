@@ -14,8 +14,9 @@ export async function runRevisionList(
 ): Promise<number> {
     const revisionStore = getRevisionStore();
     
+    const seamRole = flags.get('seam');
     const revisions = await revisionStore.search({
-        seamRole: flags.get('seam'),
+        ...(seamRole !== undefined ? { seamRole } : {}),
         status: flags.get('status') as any,
         limit: parseInt(flags.get('limit') ?? '20', 10),
     });

@@ -34,7 +34,8 @@ export function createNaturalInput(term: string, propKey: string): string {
     const templateList = templates[propKey];
     if (templateList && templateList.length > 0) {
         // Use a template that makes sense with the term
-        return templateList[0];
+        const template = templateList[0];
+        if (template !== undefined) return template;
     }
     return `Looking for ${term}`;
 }

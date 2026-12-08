@@ -72,14 +72,16 @@ export class EventFlowScanner {
         const eventNames = ['onClick', 'onSubmit', 'onChange', 'onKeyDown', 'onKeyUp', 'onFocus', 'onBlur', 'onMouseDown', 'onMouseUp', 'onDoubleClick', 'onDragStart', 'onDrop'];
 
         for (let i = 0; i < lines.length; i++) {
-            const line = lines[i];
+            const line = lines[i]!;
 
             for (let j = 0; j < eventPatterns.length; j++) {
                 const pattern = eventPatterns[j];
                 const eventName = eventNames[j];
+                if (!pattern || !eventName) continue;
                 let match;
                 while ((match = pattern.exec(line)) !== null) {
                     const handlerCode = match[1];
+                    if (!handlerCode) continue;
                     const handlerInfo = this.analyzeHandler(handlerCode, content, lines, i);
                     handlers.push({
                         component: componentName,
@@ -107,8 +109,8 @@ export class EventFlowScanner {
 
         // Method call: handleClick()
         const methodCallMatch = handlerCode.match(/(\w+)\s*\(/);
-        if (methodCallMatch) {
-            const methodName = methodCallMatch[1];
+        const methodName = methodCallMatch?.[1];
+        if (methodCallMatch && methodName) {
 
             // Check if it's a prop function
             if (fullContent.includes(`${methodName}:`)) {
@@ -135,10 +137,11 @@ export class EventFlowScanner {
     private findElementTag(lines: string[], lineIndex: number): string {
         // Look backwards for the opening tag
         for (let i = lineIndex; i >= 0; i--) {
-            const tagMatch = lines[i].match(/<(\w+)(?:\s|>)/);
-            if (tagMatch) {
-                return tagMatch[1];
-            }
+            const candidate = lines[i];
+            if (!candidate) continue;
+            const tagMatch = candidate.match(/<(\w+)(?:\s|>)/);
+            const tag = tagMatch?.[1];
+            if (tag) return tag;
         }
         return 'unknown';
     }
@@ -148,7 +151,9 @@ export class EventFlowScanner {
         const propRegex = /(\w+)\s*=\s*(?:"([^"]*)"|\{([^}]*)\})/g;
         let match;
         while ((match = propRegex.exec(line)) !== null) {
-            props[match[1]] = match[2] ?? match[3] ?? '';
+            const key = match[1];
+            if (!key) continue;
+            props[key] = match[2] ?? match[3] ?? '';
         }
         return props;
     }

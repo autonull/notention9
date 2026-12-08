@@ -26,7 +26,7 @@ export function extractDates(
     text: string,
     lowerText: string,
     properties: Map<string, Property>,
-    options: { dates?: boolean } = {},
+    options: { dates?: boolean | undefined } = {},
     confidence = DEFAULT_DETERMINISTIC_CONFIDENCE,
     provenance: Property['provenance'] = 'deterministic'
 ): void {
@@ -38,21 +38,21 @@ export function extractDates(
     if (lowerText.includes('due tomorrow') || lowerText.includes('deadline tomorrow')) {
         const tomorrow = new Date(today);
         tomorrow.setDate(tomorrow.getDate() + 1);
-        addProperty(properties, 'deadline', 'is', tomorrow.toISOString().split('T')[0], confidence, provenance);
+        addProperty(properties, 'deadline', 'is', tomorrow.toISOString().split('T')[0]!, confidence, provenance);
     }
     if (lowerText.includes('due today') || lowerText.includes('deadline today')) {
-        addProperty(properties, 'deadline', 'is', today.toISOString().split('T')[0], confidence, provenance);
+        addProperty(properties, 'deadline', 'is', today.toISOString().split('T')[0]!, confidence, provenance);
     }
     if (lowerText.includes('next week')) {
         const nextWeek = new Date(today);
         nextWeek.setDate(nextWeek.getDate() + 7);
-        addProperty(properties, 'deadline', 'is', nextWeek.toISOString().split('T')[0], confidence, provenance);
+        addProperty(properties, 'deadline', 'is', nextWeek.toISOString().split('T')[0]!, confidence, provenance);
     }
     const inDaysMatch = lowerText.match(/(?:in|within) (\d+) days/);
     if (inDaysMatch) {
         const future = new Date(today);
-        future.setDate(future.getDate() + parseInt(inDaysMatch[1]));
-        addProperty(properties, 'deadline', 'is', future.toISOString().split('T')[0], confidence, provenance);
+        future.setDate(future.getDate() + parseInt(inDaysMatch[1]!));
+        addProperty(properties, 'deadline', 'is', future.toISOString().split('T')[0]!, confidence, provenance);
     }
 
     // DATE_PATTERNS from patterns.ts (used by DeterministicStage)
@@ -60,7 +60,7 @@ export function extractDates(
     if (datePattern) {
         const date = new Date();
         date.setDate(date.getDate() + datePattern.offset);
-        addProperty(properties, 'date', 'is', date.toISOString().split('T')[0], confidence, provenance);
+        addProperty(properties, 'date', 'is', date.toISOString().split('T')[0]!, confidence, provenance);
     }
 }
 
@@ -71,7 +71,7 @@ export function extractDates(
 export function extractPrices(
     text: string,
     properties: Map<string, Property>,
-    options: { price?: boolean; ranges?: boolean } = {},
+    options: { price?: boolean | undefined; ranges?: boolean | undefined } = {},
     confidence = DEFAULT_DETERMINISTIC_CONFIDENCE,
     provenance: Property['provenance'] = 'deterministic'
 ): void {
@@ -99,7 +99,7 @@ export function extractPrices(
         const symbol = lessThanMatch[1] || '';
         const suffix = lessThanMatch[3] || '';
         const quantity = parseQuantity(`${symbol}${lessThanMatch[2]} ${suffix}`.trim());
-        addProperty(properties, 'price', 'less than', quantity ? `${quantity.value} ${quantity.unit}` : lessThanMatch[2], confidence, provenance);
+        addProperty(properties, 'price', 'less than', quantity ? `${quantity.value} ${quantity.unit}` : lessThanMatch[2]!, confidence, provenance);
     }
 
     const greaterThanMatch = text.match(/(?:over|above|more than)\s*([$€£])?\s*(\d+(?:,\d{3})*(?:\.\d{1,2})?)(?:\s*(usd|eur|gbp|sats))?/i);
@@ -107,7 +107,7 @@ export function extractPrices(
         const symbol = greaterThanMatch[1] || '';
         const suffix = greaterThanMatch[3] || '';
         const quantity = parseQuantity(`${symbol}${greaterThanMatch[2]} ${suffix}`.trim());
-        addProperty(properties, 'price', 'greater than', quantity ? `${quantity.value} ${quantity.unit}` : greaterThanMatch[2], confidence, provenance);
+        addProperty(properties, 'price', 'greater than', quantity ? `${quantity.value} ${quantity.unit}` : greaterThanMatch[2]!, confidence, provenance);
     }
 
     // Exact prices (if no comparative or range match)
@@ -115,12 +115,12 @@ export function extractPrices(
         const priceMatch = text.match(/([$€£])\s*(\d+(?:,\d{3})*(?:\.\d{1,2})?)/);
         if (priceMatch) {
             const quantity = parseQuantity(`${priceMatch[1]}${priceMatch[2]}`);
-            addProperty(properties, 'price', 'is', quantity ? `${quantity.value} ${quantity.unit}` : priceMatch[2], confidence, provenance);
+            addProperty(properties, 'price', 'is', quantity ? `${quantity.value} ${quantity.unit}` : priceMatch[2]!, confidence, provenance);
         } else {
             const currencyMatch = text.match(/(\d+(?:,\d{3})*(?:\.\d{1,2})?)\s*(USD|EUR|GBP|sats)/i);
             if (currencyMatch) {
                 const quantity = parseQuantity(`${currencyMatch[1]} ${currencyMatch[2]}`);
-                addProperty(properties, 'price', 'is', quantity ? `${quantity.value} ${quantity.unit}` : currencyMatch[1], confidence, provenance);
+                addProperty(properties, 'price', 'is', quantity ? `${quantity.value} ${quantity.unit}` : currencyMatch[1]!, confidence, provenance);
             }
         }
     }
@@ -128,7 +128,7 @@ export function extractPrices(
     // Budget regex (from DeterministicStage)
     const budgetMatch = text.match(REGEX.BUDGET);
     if (budgetMatch) {
-        const amount = (budgetMatch[1] || budgetMatch[2]).replace(/,/g, '');
+        const amount = (budgetMatch[1] || budgetMatch[2])!.replace(/,/g, '');
         addProperty(properties, 'budget', 'is', amount, confidence, provenance);
     }
 }
@@ -139,7 +139,7 @@ export function extractPrices(
 export function extractRoles(
     text: string,
     properties: Map<string, Property>,
-    options: { roles?: boolean } = {},
+    options: { roles?: boolean | undefined } = {},
     confidence = DEFAULT_DETERMINISTIC_CONFIDENCE,
     provenance: Property['provenance'] = 'deterministic'
 ): void {
@@ -148,7 +148,7 @@ export function extractRoles(
     // Pattern with "a/an" (e.g., "looking for a piano teacher")
     const roleRequestMatch = text.match(/(?:looking for|hiring|need) (?:a|an)\s+([a-zA-Z\s]+?)(?=(?:[\.,]|\s+(?:for|in|to|with)|$))/i);
     if (roleRequestMatch) {
-        const role = roleRequestMatch[1].trim();
+        const role = roleRequestMatch[1]!.trim();
         if (role.split(' ').length < 5) {
             addProperty(properties, 'role', 'contains', role, confidence, provenance);
             addProperty(properties, 'service', 'contains', role, confidence, provenance);
@@ -163,7 +163,7 @@ export function extractRoles(
     // Pattern without "a/an" (e.g., "looking for piano lessons")
     const roleRequestMatch2 = text.match(/(?:looking for|seeking|searching for)\s+([a-zA-Z\s]+?)(?=(?:[\.,]|\s+(?:for|in|to|with|on|my|our|their|twice|once|daily|weekly|monthly|daily)|$))/i);
     if (roleRequestMatch2) {
-        const role = roleRequestMatch2[1].trim();
+        const role = roleRequestMatch2[1]!.trim();
         if (role.split(' ').length < 5 && !roleRequestMatch) { // Avoid duplicate if first pattern matched
             addProperty(properties, 'role', 'contains', role, confidence, provenance);
             addProperty(properties, 'service', 'contains', role, confidence, provenance);
@@ -177,7 +177,7 @@ export function extractRoles(
 
     const roleOfferMatch = text.match(/i am (?:a|an)\s+([a-zA-Z\s]+?)(?=(?:[\.,]|\s+(?:who|with|looking|in|for)|$))/i);
     if (roleOfferMatch) {
-        const role = roleOfferMatch[1].trim();
+        const role = roleOfferMatch[1]!.trim();
         if (role.split(' ').length < 5) addProperty(properties, 'role', 'is', role, confidence, provenance);
     }
 }
@@ -189,7 +189,7 @@ export function extractLocations(
     text: string,
     ontology: import('../types/index.js').OntologyNode[],
     properties: Map<string, Property>,
-    options: { patterns?: boolean } = {},
+    options: { patterns?: boolean | undefined } = {},
     confidence = DEFAULT_DETERMINISTIC_CONFIDENCE,
     provenance: Property['provenance'] = 'deterministic'
 ): void {
@@ -208,7 +208,7 @@ export function extractLocations(
 export function extractIntents(
     text: string,
     properties: Map<string, Property>,
-    options: { intents?: boolean } = {},
+    options: { intents?: boolean | undefined } = {},
     confidence = DEFAULT_DETERMINISTIC_CONFIDENCE,
     provenance: Property['provenance'] = 'deterministic'
 ): void {
@@ -230,7 +230,7 @@ export function extractCommunication(
     text: string,
     ontology: import('../types/index.js').OntologyNode[],
     properties: Map<string, Property>,
-    options: { patterns?: boolean } = {},
+    options: { patterns?: boolean | undefined } = {},
     confidence = DEFAULT_DETERMINISTIC_CONFIDENCE,
     provenance: Property['provenance'] = 'deterministic'
 ): void {
@@ -239,11 +239,11 @@ export function extractCommunication(
     const ontologyService = new OntologyService(ontology);
 
     const sendToMatch = text.match(CORE_PATTERNS.SEND_TO);
-    if (sendToMatch) addProperty(properties, 'to', 'send to', sendToMatch[1], confidence, provenance);
+    if (sendToMatch) addProperty(properties, 'to', 'send to', sendToMatch[1]!, confidence, provenance);
 
     const channelMatch = text.match(CORE_PATTERNS.CHANNEL);
     if (channelMatch) {
-        const channel = channelMatch[1].toLowerCase();
+        const channel = channelMatch[1]!.toLowerCase();
         if (ontologyService.getEnumOptions('channel')?.includes(channel)) {
             addProperty(properties, 'channel', 'is', channel, confidence, provenance);
         }
@@ -251,7 +251,7 @@ export function extractCommunication(
 
     const phoneMatch = text.match(REGEX.PHONE);
     if (phoneMatch && !hasProperty(properties, 'to', 'send to') && !hasProperty(properties, 'from', 'is')) {
-        addProperty(properties, 'from', 'is', phoneMatch[1], confidence, provenance);
+        addProperty(properties, 'from', 'is', phoneMatch[1]!, confidence, provenance);
     }
 
     const emailMatch = text.match(REGEX.EMAIL);
@@ -262,14 +262,14 @@ export function extractCommunication(
  * Options for running a full deterministic extraction
  */
 export interface DeterministicExtractionOptions {
-    intents?: boolean;
-    patterns?: boolean;
-    ontologyKeys?: boolean;
-    dates?: boolean;
-    price?: boolean;
-    roles?: boolean;
-    ranges?: boolean;
-    request?: boolean;
+    intents?: boolean | undefined;
+    patterns?: boolean | undefined;
+    ontologyKeys?: boolean | undefined;
+    dates?: boolean | undefined;
+    price?: boolean | undefined;
+    roles?: boolean | undefined;
+    ranges?: boolean | undefined;
+    request?: boolean | undefined;
 }
 
 /**

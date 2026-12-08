@@ -210,7 +210,7 @@ function createPersistenceAssertion(parsedGoal: ParsedGoal, statePathRegistry: S
 }
 
 export function resolveSelector(
-    selector: { role?: string; name?: string; testId?: string; label?: string },
+    selector: { role?: string | undefined; name?: string | undefined; testId?: string | undefined; label?: string | undefined },
     selectors: Map<string, InferredSelector>
 ): Target | null {
     // Try exact match on testId

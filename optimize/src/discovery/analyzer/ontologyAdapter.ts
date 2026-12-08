@@ -13,7 +13,7 @@ export interface OntologyProperty {
         max?: number | undefined;
         dependsOn?: string[] | undefined;
         conflictsWith?: string[] | undefined;
-    };
+    } | undefined;
     description?: string | undefined;
     examples?: string[] | undefined;
     category?: string | undefined;

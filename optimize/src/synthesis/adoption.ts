@@ -289,7 +289,7 @@ export async function adoptWinner(
         return null;
     }
     
-    const winner = winners[0];
+    const winner = winners[0]!;
     const candidate = candidatesDir.candidates.get(winner.candidateId);
     
     if (!candidate) {

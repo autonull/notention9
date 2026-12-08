@@ -30,8 +30,8 @@ export class OntologyKeyStage implements ExtractionStage {
                 const match = text.match(regex);
                 if (!match) return;
 
-                const operatorStr = match[1].toLowerCase();
-                const value = match[2].trim().replace(/[.,!?;:]$/, '');
+                const operatorStr = match[1]!.toLowerCase();
+                const value = match[2]!.trim().replace(/[.,!?;:]$/, '');
                 if (!value || value.length >= 50) return;
 
                 let operator = 'is';

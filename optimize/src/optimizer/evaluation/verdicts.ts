@@ -18,6 +18,19 @@ export interface VerdictResultItem {
     error?: string | undefined;
 }
 
+function toRunResult(item: VerdictResultItem, caseId: string, repetition: number): PairedRunResult['baseline'] {
+    return {
+        caseId,
+        revisionId: item.revisionId,
+        repetition,
+        metrics: item.metrics,
+        output: item,
+        durationMs: 0,
+        success: item.success,
+        ...(item.error !== undefined ? { error: item.error } : {}),
+    };
+}
+
 /**
  * Check if an evaluation would be underpowered given the configuration
  * Returns null if powered, or an error message if underpowered
@@ -110,26 +123,8 @@ export function buildPairedResults(
 
             const paired: PairedRunResult = {
                 caseId: `${caseId}-rep-${rep}`,
-                baseline: {
-                    caseId,
-                    revisionId: baseline.revisionId,
-                    repetition: rep,
-                    metrics: baseline.metrics,
-                    output: baseline,
-                    durationMs: 0,
-                    success: baseline.success,
-                    error: baseline.error,
-                },
-                candidate: {
-                    caseId,
-                    revisionId: candidate.revisionId,
-                    repetition: rep,
-                    metrics: candidate.metrics,
-                    output: candidate,
-                    durationMs: 0,
-                    success: candidate.success,
-                    error: candidate.error,
-                },
+                baseline: toRunResult(baseline, caseId, rep),
+                candidate: toRunResult(candidate, caseId, rep),
             };
             pairedResults.push(paired);
         }
@@ -203,26 +198,8 @@ export function buildPairedResultsFromIntent(
 
             const paired: PairedRunResult = {
                 caseId: `${caseId}-rep-${rep}`,
-                baseline: {
-                    caseId,
-                    revisionId: baseline.revisionId,
-                    repetition: rep,
-                    metrics: baseline.metrics,
-                    output: baseline,
-                    durationMs: 0,
-                    success: baseline.success,
-                    error: baseline.error,
-                },
-                candidate: {
-                    caseId,
-                    revisionId: candidate.revisionId,
-                    repetition: rep,
-                    metrics: candidate.metrics,
-                    output: candidate,
-                    durationMs: 0,
-                    success: candidate.success,
-                    error: candidate.error,
-                },
+                baseline: toRunResult(baseline, caseId, rep),
+                candidate: toRunResult(candidate, caseId, rep),
             };
             pairedResults.push(paired);
         }

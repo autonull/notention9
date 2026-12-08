@@ -34,34 +34,34 @@ export interface ExtractionStage {
 }
 
 export interface ExtractionContext {
-    existingProperties?: Property[];
+    existingProperties?: Property[] | undefined;
     ontologyService?: any; // OntologyService
-    options?: ExtractionOptions;
+    options?: ExtractionOptions | undefined;
 }
 
 export interface ExtractionOptions {
     /** Enable intent extraction */
-    intents?: boolean;
+    intents?: boolean | undefined;
     /** Enable regex pattern extraction */
-    patterns?: boolean;
+    patterns?: boolean | undefined;
     /** Enable ontology-based key extraction */
-    ontologyKeys?: boolean;
+    ontologyKeys?: boolean | undefined;
     /** Enable fuzzy matching */
-    fuzzy?: boolean;
+    fuzzy?: boolean | undefined;
     /** Enable price/cost extraction */
-    price?: boolean;
+    price?: boolean | undefined;
     /** Enable date/deadline extraction */
-    dates?: boolean;
+    dates?: boolean | undefined;
     /** Enable role extraction */
-    roles?: boolean;
+    roles?: boolean | undefined;
     /** Enable request-slot extraction (need, schedule, frequency, budget, price, deadline) */
-    request?: boolean;
+    request?: boolean | undefined;
     /** Enable range extraction */
-    ranges?: boolean;
+    ranges?: boolean | undefined;
     /** Maximum properties to extract */
-    maxProperties?: number;
+    maxProperties?: number | undefined;
     /** Minimum confidence for fuzzy matches */
-    fuzzyThreshold?: number;
+    fuzzyThreshold?: number | undefined;
 }
 
 export interface ExtractionResult {

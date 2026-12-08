@@ -46,13 +46,13 @@ export interface PropertyWithCalibration {
     key: string;
     operator: string;
     values: string[];
-    unit?: string;
+    unit?: string | undefined;
     quantity?: any;
-    role?: 'constraint' | 'fact' | 'marker';
-    confidence?: number;
-    provenance?: 'deterministic' | 'pattern' | 'ai' | 'fuzzy' | 'ontology-key' | 'user' | 'inferred';
-    sourceSpan?: [number, number];
-    sourceText?: string;
-    calibratedConfidence?: number;
-    confidenceBucket?: ConfidenceBucket;
+    role?: 'constraint' | 'fact' | 'marker' | undefined;
+    confidence?: number | undefined;
+    provenance?: 'deterministic' | 'pattern' | 'ai' | 'fuzzy' | 'ontology-key' | 'user' | 'inferred' | undefined;
+    sourceSpan?: [number, number] | undefined;
+    sourceText?: string | undefined;
+    calibratedConfidence?: number | undefined;
+    confidenceBucket?: ConfidenceBucket | undefined;
 }

@@ -24,7 +24,7 @@ export interface ExecutionContext {
     networkEntries: Array<{ method: string; url: string; status?: number; blocked: boolean }>;
     promptTraces: Array<any>;
     actionTraces: Array<any>;
-    assertions: Array<{ id: string; ok: boolean; expected?: unknown; actual?: unknown; message?: string }>;
+    assertions: Array<{ id: string; ok: boolean; expected?: unknown; actual?: unknown; message?: string | undefined }>;
 }
 
 function setupListeners(context: ExecutionContext): void {
@@ -73,6 +73,7 @@ export async function executeJourney(context: ExecutionContext): Promise<void> {
 
     for (let i = 0; i < journey.steps.length; i++) {
         const step = journey.steps[i];
+        if (step === undefined) continue;
         const startedAt = new Date().toISOString();
         const stepStart = Date.now();
 

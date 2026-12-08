@@ -29,12 +29,12 @@ export class FuzzyStage implements ExtractionStage {
             const threshold = options.fuzzyThreshold ?? DEFAULT_FUZZY_THRESHOLD;
 
             for (let i = 0; i < words.length - 1; i++) {
-                const word = words[i];
+                const word = words[i]!;
                 if (word.length <= 3) continue;
                 const [match] = ontologyService.getFuzzyMatches(word, 1);
                 if (!match || existingKeys.has(match)) continue;
 
-                const nextWord = words[i + 1];
+                const nextWord = words[i + 1]!;
                 if (nextWord.length > 2 && !STOP_WORDS.has(nextWord.toLowerCase())) {
                     existingKeys.add(match);
                     addProperty(properties, match, 'contains', nextWord, DEFAULT_FUZZY_CONFIDENCE, 'fuzzy');

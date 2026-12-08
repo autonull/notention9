@@ -176,7 +176,8 @@ export function pruneUngroundedWithSpans(properties: Property[], text: string): 
         )
         .map(property => {
             if (CATEGORICAL_KEYS.has(property.key)) {
-                return { ...property, sourceSpan: undefined, sourceText: undefined };
+                const { sourceSpan: _sourceSpan, sourceText: _sourceText, ...rest } = property;
+                return rest;
             }
             
             // Find span for the first grounded value

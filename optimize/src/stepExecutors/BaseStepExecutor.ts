@@ -41,14 +41,14 @@ export interface BaseExecutorContext {
     locator?: Locator | undefined;
     isModal: boolean;
     modalName?: string | undefined;
-    consoleEntries?: Array<{ type: string; text: string; location?: string }>;
+    consoleEntries?: Array<{ type: string; text: string; location?: string | undefined }> | undefined;
 }
 
 export interface BaseExecutorOptions<StepKind extends Step['kind']> {
     /** The step kind this executor handles (for validation) */
     kind: StepKind;
     /** Optional custom validator for the step */
-    validate?: (step: Step) => void | undefined;
+    validate?: ((step: Step) => void | undefined) | undefined;
     /** Execute function with prepared context */
     execute: (context: BaseExecutorContext) => Promise<StepExecutionResult>;
 }
@@ -104,7 +104,7 @@ export class BaseStepExecutor {
                 result = scope.getByTestId(target.testId);
             } else if ('role' in target) {
                 const name = BaseStepExecutor.resolveName(target.name);
-                result = scope.getByRole(target.role, { name, exact: target.exact });
+                result = scope.getByRole(target.role, { name, ...(target.exact !== undefined ? { exact: target.exact } : {}) });
             } else if ('label' in target) {
                 result = scope.getByLabel(target.label);
             } else {
@@ -138,8 +138,9 @@ export class BaseStepExecutor {
     static parseRegexString(value: string): RegExp {
         if (!BaseStepExecutor.isRegexString(value)) return new RegExp(value);
         const match = value.match(/^\/(.+)\/([gimuy]*)$/);
-        if (match) {
-            return new RegExp(match[1], match[2]);
+        const pattern = match?.[1];
+        if (pattern !== undefined) {
+            return new RegExp(pattern, match?.[2] ?? '');
         }
         return new RegExp(value.slice(1, -1));
     }

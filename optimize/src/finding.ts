@@ -84,7 +84,7 @@ function normalizeReproduction(reproduction: any, findingId: string): { journeyI
         // Parse string like "Run journey capture-and-edit-keyboard and inspect property framework"
         const match = reproduction.match(/journey\s+(\S+)/);
         return {
-            journeyId: match ? match[1] : 'unknown',
+            journeyId: match?.[1] ?? 'unknown',
             version: 1,
             bundle: '',
         };

@@ -58,7 +58,7 @@ function toFewShotBank(cases: GoldenCase[]): LabelledCase[] {
 class RegistryProvider implements Provider {
     name = 'registry';
     private promptId: string;
-    private version?: string;
+    private version?: string | undefined;
     private bridgeProvider: WebLLMBridgeProvider;
 
     constructor(promptId: string, version?: string) {

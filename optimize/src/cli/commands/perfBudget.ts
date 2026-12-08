@@ -171,6 +171,7 @@ export class PerfBudgetCommand extends Command {
 
         for (let i = 0; i < runs; i++) {
             const text = SAMPLE_TEXTS[i % SAMPLE_TEXTS.length];
+            if (text === undefined) continue;
             const start = performance.now();
             
             // Heuristic only: no LLM, just pattern-based extraction
@@ -192,7 +193,7 @@ export class PerfBudgetCommand extends Command {
 
         latencies.sort((a, b) => a - b);
         const p95Index = Math.ceil(latencies.length * 0.95) - 1;
-        return Math.round(latencies[p95Index]);
+        return Math.round(latencies[p95Index] ?? 0);
     }
 
     private async measureLLMExtractionPercentiles(runs: number): Promise<{ p50: number; p95: number }> {
@@ -212,6 +213,7 @@ export class PerfBudgetCommand extends Command {
 
         for (let i = 0; i < runs; i++) {
             const text = SAMPLE_TEXTS[i % SAMPLE_TEXTS.length];
+            if (text === undefined) continue;
             const start = performance.now();
             
             // Full extraction including LLM refinement
@@ -234,7 +236,7 @@ export class PerfBudgetCommand extends Command {
         latencies.sort((a, b) => a - b);
         const p50Index = Math.ceil(latencies.length * 0.50) - 1;
         const p95Index = Math.ceil(latencies.length * 0.95) - 1;
-        return { p50: Math.round(latencies[p50Index]), p95: Math.round(latencies[p95Index]) };
+        return { p50: Math.round(latencies[p50Index] ?? 0), p95: Math.round(latencies[p95Index] ?? 0) };
     }
 
     private async measureBundleSize(): Promise<number> {

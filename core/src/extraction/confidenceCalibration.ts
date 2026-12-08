@@ -89,6 +89,7 @@ export async function runConfidenceCalibration(
     const candidateNotesByPrefix = new Map<string, any[]>();
     for (const note of QUALITY_CASE_NOTES) {
         const prefix = note.id.split('-')[1];
+        if (!prefix) continue;
         if (!candidateNotesByPrefix.has(prefix)) {
             candidateNotesByPrefix.set(prefix, []);
         }
@@ -282,8 +283,8 @@ export function calibrateConfidence(rawConfidence: number, calibrationMap: Array
     
     // Find surrounding points
     for (let i = 0; i < calibrationMap.length - 1; i++) {
-        const p1 = calibrationMap[i];
-        const p2 = calibrationMap[i + 1];
+        const p1 = calibrationMap[i]!;
+        const p2 = calibrationMap[i + 1]!;
         
         if (rawConfidence >= p1.raw && rawConfidence <= p2.raw) {
             // Linear interpolation
@@ -294,8 +295,8 @@ export function calibrateConfidence(rawConfidence: number, calibrationMap: Array
     }
     
     // Extrapolate if outside range
-    if (rawConfidence <= calibrationMap[0].raw) return calibrationMap[0].calibrated;
-    return calibrationMap[calibrationMap.length - 1].calibrated;
+    if (rawConfidence <= calibrationMap[0]!.raw) return calibrationMap[0]!.calibrated;
+    return calibrationMap[calibrationMap.length - 1]!.calibrated;
 }
 
 /**

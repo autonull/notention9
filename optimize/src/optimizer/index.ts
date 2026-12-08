@@ -176,7 +176,7 @@ async function evaluateCandidates(
     }
 
     for (let i = 0; i < candidatesToEvaluate.length; i++) {
-        const candidate = candidatesToEvaluate[i];
+        const candidate = candidatesToEvaluate[i]!;
         console.log(`   [${i + 1}/${candidatesToEvaluate.length}] ${candidate.id} (${candidate.seamRole}/${candidate.strategyId})`);
 
         const evaluation = await evaluateSingleCandidate(

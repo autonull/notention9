@@ -19,6 +19,7 @@ export function runImportAllowlistGate(candidate: CandidateStrategy): GateResult
     let match;
     while ((match = importRegex.exec(candidate.code)) !== null) {
         const importPath = match[1];
+        if (!importPath) continue;
         const isAllowed = allowlist.some(allowed => importPath.startsWith(allowed));
         if (!isAllowed && !importPath.startsWith('.')) {
             if (!importPath.startsWith('.')) {

@@ -104,8 +104,8 @@ export function generateMatchCasesFromCorpus(terms: ExtractedTerm[]): MatchTestC
         // Create request/offer pairs from same category using natural language
         for (let i = 0; i < validTerms.length - 1; i++) {
             for (let j = i + 1; j < validTerms.length; j++) {
-                const requestTerm = validTerms[i];
-                const offerTerm = validTerms[j];
+                const requestTerm = validTerms[i]!;
+                const offerTerm = validTerms[j]!;
 
                 const requestText = createNaturalInput(requestTerm.term, inferPropertyKey(requestTerm.term, category));
                 const offerText = `Offering ${offerTerm.term} for ${category} work`;

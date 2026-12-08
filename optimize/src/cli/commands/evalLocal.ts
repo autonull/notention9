@@ -309,6 +309,7 @@ export class EvalLocalCommand extends Command {
                 const candidateNotesByPrefix = new Map<string, Note[]>();
                 for (const note of QUALITY_CASE_NOTES) {
                     const prefix = note.id.split('-')[1];
+                    if (prefix === undefined) continue;
                     if (!candidateNotesByPrefix.has(prefix)) {
                         candidateNotesByPrefix.set(prefix, []);
                     }
@@ -351,7 +352,7 @@ export class EvalLocalCommand extends Command {
                         });
 
                         const caseNum = caseData.id.split('-')[2];
-                        const prefix = prefixMap[caseNum];
+                        const prefix = caseNum === undefined ? undefined : prefixMap[caseNum];
                         const candidateNotes = prefix ? candidateNotesByPrefix.get(prefix) || [] : [];
 
                         const matchResultsRaw = candidateNotes.map(offerNote => {

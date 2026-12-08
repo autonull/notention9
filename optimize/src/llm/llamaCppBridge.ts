@@ -520,7 +520,7 @@ async function runExtraction(
     return session.prompt(userPrompt, {
         maxTokens,
         temperature,
-        grammar,
+        ...(grammar !== undefined ? { grammar } : {}),
     });
 }
 

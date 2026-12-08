@@ -21,12 +21,14 @@ export async function runRevisionCreate(
         params: JSON.parse(flags.get('params') ?? '{}'),
     };
     
+    const model = flags.get('model');
+    const tags = flags.get('tags')?.split(',').map((t: string) => t.trim());
     const revision = await revisionStore.create({
         seamRole: flags.get('seam') ?? 'capture',
         strategy,
         author: (flags.get('author') ?? 'human') as 'human' | 'model',
-        model: flags.get('model'),
-        tags: flags.get('tags')?.split(',').map((t: string) => t.trim()),
+        ...(model !== undefined ? { model } : {}),
+        ...(tags !== undefined ? { tags } : {}),
     });
     
     console.log(`✅ Created revision: ${revision.id}`);

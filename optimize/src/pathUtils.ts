@@ -3,9 +3,11 @@ export function resolvePath(obj: unknown, path: string): unknown {
     return path.split('.').reduce((acc: unknown, part) => {
         if (acc == null) return undefined;
         const match = part.match(/^(.+)\[(\d+)\]$/);
-        if (match) {
-            const arr = (acc as Record<string, unknown>)[match[1]] as unknown[] | undefined;
-            return arr?.[parseInt(match[2], 10)];
+        const key = match?.[1];
+        const index = match?.[2];
+        if (key !== undefined && index !== undefined) {
+            const arr = (acc as Record<string, unknown>)[key] as unknown[] | undefined;
+            return arr?.[parseInt(index, 10)];
         }
         return (acc as Record<string, unknown>)[part];
     }, obj);

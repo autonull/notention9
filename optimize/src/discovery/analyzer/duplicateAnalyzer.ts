@@ -38,9 +38,11 @@ export interface DiscoveryAnalysis {
 function propsAreIdentical(a: ComponentInfo, b: ComponentInfo): boolean {
     if (a.props.length !== b.props.length) return false;
     for (let i = 0; i < a.props.length; i++) {
-        if (a.props[i].name !== b.props[i].name) return false;
-        if (a.props[i].type !== b.props[i].type) return false;
-        if (a.props[i].optional !== b.props[i].optional) return false;
+        const pa = a.props[i]!;
+        const pb = b.props[i]!;
+        if (pa.name !== pb.name) return false;
+        if (pa.type !== pb.type) return false;
+        if (pa.optional !== pb.optional) return false;
     }
     return true;
 }
@@ -76,30 +78,33 @@ export async function analyzeDuplicates(
 
     // Find identical and near-identical prop signatures
     for (let i = 0; i < componentsWithProps.length; i++) {
-        if (processed.has(componentsWithProps[i].name)) continue;
+        const current = componentsWithProps[i]!;
+        if (processed.has(current.name)) continue;
 
-        const group: ComponentInfo[] = [componentsWithProps[i]];
-        processed.add(componentsWithProps[i].name);
+        const group: ComponentInfo[] = [current];
+        processed.add(current.name);
 
         for (let j = i + 1; j < componentsWithProps.length; j++) {
-            if (processed.has(componentsWithProps[j].name)) continue;
+            const candidate = componentsWithProps[j]!;
+            if (processed.has(candidate.name)) continue;
 
-            if (propsAreIdentical(componentsWithProps[i], componentsWithProps[j])) {
-                group.push(componentsWithProps[j]);
-                processed.add(componentsWithProps[j].name);
-            } else if (propsAreNearIdentical(componentsWithProps[i], componentsWithProps[j])) {
-                group.push(componentsWithProps[j]);
-                processed.add(componentsWithProps[j].name);
+            if (propsAreIdentical(current, candidate)) {
+                group.push(candidate);
+                processed.add(candidate.name);
+            } else if (propsAreNearIdentical(current, candidate)) {
+                group.push(candidate);
+                processed.add(candidate.name);
             }
         }
 
         if (group.length > 1) {
-            const primary = group[0].name;
-            const sig = getPropSignature(group[0]);
+            const first = group[0]!;
+            const primary = first.name;
+            const sig = getPropSignature(first);
             duplicateGroups.push({
                 signature: signatureKey(sig),
                 components: group,
-                reason: group.every(c => propsAreIdentical(group[0], c)) ? 'identical-props' : 'near-identical-props',
+                reason: group.every(c => propsAreIdentical(first, c)) ? 'identical-props' : 'near-identical-props',
                 primary,
                 duplicates: group.slice(1).map(c => c.name),
             });

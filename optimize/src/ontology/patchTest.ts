@@ -511,7 +511,7 @@ export async function runOntologyPatchTest(outputPath?: string): Promise<void> {
     console.log('Patch'.padEnd(20) + 'F1      Precision Recall  ΔF1 vs Baseline');
     console.log('-'.repeat(70));
     
-    const baselineF1 = results[0].matchF1;
+    const baselineF1 = results[0]?.matchF1 ?? 0;
     for (const r of results) {
         const delta = r.matchF1 - baselineF1;
         const marker = delta > 0 ? '↑' : delta < 0 ? '↓' : '=';
@@ -527,6 +527,7 @@ export async function runOntologyPatchTest(outputPath?: string): Promise<void> {
     console.log('          (c) ≥ 5% match-rate lift on simulator');
     
     const baseline = results[0];
+    if (!baseline) return;
     let accepted = 0;
     const totalPatches = results.length - 1;
     

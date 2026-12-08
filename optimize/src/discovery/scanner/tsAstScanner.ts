@@ -306,7 +306,7 @@ export class TsAstScanner {
                 for (const prop of type.getProperties()) {
                     const declarations = prop.getDeclarations();
                     if (declarations.length === 0) continue;
-                    const propType = prop.getTypeAtLocation(declarations[0]);
+                    const propType = prop.getTypeAtLocation(declarations[0]!);
                     const scanned = this.propertySymbolToScannedProperty(prop, propType);
                     if (scanned) properties.push(scanned);
                 }
@@ -327,7 +327,7 @@ export class TsAstScanner {
             for (const prop of apparentProps) {
                 const declarations = prop.getDeclarations();
                 if (declarations.length === 0) continue;
-                const propType = prop.getTypeAtLocation(declarations[0]);
+                const propType = prop.getTypeAtLocation(declarations[0]!);
                 const scanned = this.propertySymbolToScannedProperty(prop, propType);
                 if (scanned) properties.push(scanned);
             }

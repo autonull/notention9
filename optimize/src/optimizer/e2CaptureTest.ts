@@ -40,11 +40,11 @@ interface IntentCase {
         revisions: string[];
     };
     expected: {
-        minProperties?: number | undefined;
-        requiredKeys?: string[] | undefined;
+        minProperties?: number;
+        requiredKeys?: string[];
         outcome: 'captured' | 'elicited' | 'matched' | 'rendered';
-        matchMinRecall?: number | undefined;
-        matchMinPrecision?: number | undefined;
+        matchMinRecall?: number;
+        matchMinPrecision?: number;
     };
     metrics: ('completion' | 'steps' | 'corrections' | 'recall' | 'precision' | 'f1')[];
     tags: string[];
@@ -116,9 +116,9 @@ interface ExperimentVerdict {
 interface ArmDefinition {
     patch: Record<string, unknown>;
     /** Input-level effect, visible once the app is mounted. */
-    observeBefore?: (page: Page) => Promise<Record<string, unknown>> | undefined;
+    observeBefore?: ((page: Page) => Promise<Record<string, unknown>> | undefined) | undefined;
     /** Note-level effect, visible once the capture landed. */
-    observeAfter?: (page: Page) => Promise<Record<string, unknown>> | undefined;
+    observeAfter?: ((page: Page) => Promise<Record<string, unknown>> | undefined) | undefined;
     applied: (observation: Record<string, unknown>) => boolean;
 }
 
@@ -393,8 +393,8 @@ function wilcoxonTest(armAResults: CaseArmResult[], armBResults: CaseArmResult[]
     let wPlus = 0;
     let wMinus = 0;
     for (let i = 0; i < nonZeroDiffs.length; i++) {
-        if (nonZeroDiffs[i] > 0) wPlus += ranks[i];
-        else wMinus += ranks[i];
+        if (nonZeroDiffs[i]! > 0) wPlus += ranks[i]!;
+        else wMinus += ranks[i]!;
     }
     
     const n = nonZeroDiffs.length;
@@ -412,7 +412,7 @@ function wilcoxonTest(armAResults: CaseArmResult[], armBResults: CaseArmResult[]
         pValue = 0.1; // Conservative
     }
     
-    const medianDiff = sorted[Math.floor(sorted.length / 2)];
+    const medianDiff = sorted[Math.floor(sorted.length / 2)]!;
     
     return { pValue, significant: pValue < 0.05, medianDiff };
 }
@@ -553,7 +553,7 @@ function summarizeArm(arm: ArmResult): { completionRate: number; medianTime: num
     const completionRate = totalRuns > 0 ? successful / totalRuns : 0;
     
     const times = arm.caseResults.map(r => r.metrics.timeToCaptureMs).sort((a, b) => a - b);
-    const medianTime = times.length > 0 ? times[Math.floor(times.length / 2)] : 0;
+    const medianTime = times.length > 0 ? times[Math.floor(times.length / 2)]! : 0;
     const meanTime = times.length > 0 ? times.reduce((a, b) => a + b, 0) / times.length : 0;
     const totalCorrections = arm.caseResults.reduce((sum, r) => sum + r.metrics.corrections, 0);
     

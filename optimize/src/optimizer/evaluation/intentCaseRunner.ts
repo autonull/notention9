@@ -32,9 +32,9 @@ export interface RunIntentCaseConfig {
     extractionSelector?: string | undefined; // Event-driven wait selector
     seed?: Record<string, unknown> | undefined; // For browser context seeding (B1.4)
     /** Runs once the app is mounted, before the capture — input-level candidate effects. */
-    observeBefore?: (page: Page) => Promise<Record<string, unknown>> | undefined;
+    observeBefore?: ((page: Page) => Promise<Record<string, unknown>> | undefined) | undefined;
     /** Runs once the capture landed — note-level candidate effects. */
-    observeAfter?: (page: Page) => Promise<Record<string, unknown>> | undefined;
+    observeAfter?: ((page: Page) => Promise<Record<string, unknown>> | undefined) | undefined;
 }
 
 /**

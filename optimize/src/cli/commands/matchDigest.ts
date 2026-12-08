@@ -129,12 +129,14 @@ export class MatchDigestCommand extends Command {
             }
 
             // Update config from args
+            const quietHoursStart = args.quietStart ?? config.quietHoursStart ?? DEFAULT_MATCH_DIGEST_CONFIG.quietHoursStart;
+            const quietHoursEnd = args.quietEnd ?? config.quietHoursEnd ?? DEFAULT_MATCH_DIGEST_CONFIG.quietHoursEnd;
             const updatedConfig = createMatchDigestConfig({
                 lookbackDays: args.days ?? config.lookbackDays ?? DEFAULT_MATCH_DIGEST_CONFIG.lookbackDays,
                 topSignalsPerKind: args.top ?? config.topSignalsPerKind ?? DEFAULT_MATCH_DIGEST_CONFIG.topSignalsPerKind,
                 minScoreForNewMatch: args.minScore ?? config.minScoreForNewMatch ?? DEFAULT_MATCH_DIGEST_CONFIG.minScoreForNewMatch,
-                quietHoursStart: args.quietStart ?? config.quietHoursStart ?? DEFAULT_MATCH_DIGEST_CONFIG.quietHoursStart,
-                quietHoursEnd: args.quietEnd ?? config.quietHoursEnd ?? DEFAULT_MATCH_DIGEST_CONFIG.quietHoursEnd,
+                ...(quietHoursStart !== undefined ? { quietHoursStart } : {}),
+                ...(quietHoursEnd !== undefined ? { quietHoursEnd } : {}),
             });
 
             // Save updated config

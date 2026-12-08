@@ -48,8 +48,8 @@ export interface TimeToMatchResult {
 const EMPTY_DISTRIBUTION: TimeToMatchDistribution = {n: 0, p50: null, p90: null, min: null, max: null};
 
 interface SessionEvents {
-    needs: Array<{at: number; noteId?: string}>;
-    explanations: Array<{at: number; noteId?: string}>;
+    needs: Array<{at: number; noteId?: string | undefined}>;
+    explanations: Array<{at: number; noteId?: string | undefined}>;
 }
 
 function toMillis(timestamp: string): number | null {
@@ -63,12 +63,15 @@ function toMillis(timestamp: string): number | null {
  */
 export function percentile(sorted: number[], fraction: number): number | null {
     if (sorted.length === 0) return null;
-    if (sorted.length === 1) return sorted[0];
+    if (sorted.length === 1) return sorted[0] ?? null;
     const rank = fraction * (sorted.length - 1);
     const low = Math.floor(rank);
     const high = Math.ceil(rank);
-    if (low === high) return sorted[low];
-    return sorted[low] + (sorted[high] - sorted[low]) * (rank - low);
+    const lowValue = sorted[low];
+    const highValue = sorted[high];
+    if (lowValue === undefined || highValue === undefined) return null;
+    if (low === high) return lowValue;
+    return lowValue + (highValue - lowValue) * (rank - low);
 }
 
 export function summarize(samples: TimeToMatchSample[]): TimeToMatchDistribution {
@@ -78,8 +81,8 @@ export function summarize(samples: TimeToMatchSample[]): TimeToMatchDistribution
         n: seconds.length,
         p50: percentile(seconds, 0.5),
         p90: percentile(seconds, 0.9),
-        min: seconds[0],
-        max: seconds[seconds.length - 1],
+        min: seconds[0] ?? null,
+        max: seconds[seconds.length - 1] ?? null,
     };
 }
 
@@ -131,7 +134,7 @@ export function computeTimeToFirstMatch(events: FrictionEvent[]): TimeToMatchRes
         const need = session.needs.reduce((earliest, current) => (current.at < earliest.at ? current : earliest));
         const explanation = session.explanations
             .filter(e => e.at >= need.at)
-            .reduce<{at: number; noteId?: string} | null>(
+            .reduce<{at: number; noteId?: string | undefined} | null>(
                 (earliest, current) => (earliest === null || current.at < earliest.at ? current : earliest),
                 null
             );

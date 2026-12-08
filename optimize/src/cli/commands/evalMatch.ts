@@ -102,6 +102,7 @@ export class EvalMatchCommand extends Command {
             const candidateNotesByPrefix = new Map<string, Note[]>();
             for (const note of QUALITY_CASE_NOTES) {
                 const prefix = note.id.split('-')[1]; // e.g., "ramp" from "note-ramp-001"
+                if (prefix === undefined) continue;
                 if (!candidateNotesByPrefix.has(prefix)) {
                     candidateNotesByPrefix.set(prefix, []);
                 }
@@ -143,7 +144,7 @@ export class EvalMatchCommand extends Command {
                 const caseData = JSON.parse(caseContent) as MatchCase;
 
                 const caseNum = caseData.id.split('-')[2];
-                const prefix = prefixMap[caseNum];
+                const prefix = caseNum === undefined ? undefined : prefixMap[caseNum];
                 const candidateNotes = prefix ? candidateNotesByPrefix.get(prefix) || [] : [];
 
                 if (candidateNotes.length === 0) {
