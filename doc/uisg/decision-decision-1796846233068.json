@@ -1,0 +1,51 @@
+{
+  "runId": "decision-1796846233068",
+  "decisions": [
+    {
+      "surface": "surface.match-card",
+      "variant": "expanded-reason",
+      "status": "PASS",
+      "hardGateFailures": [],
+      "softScore": 0.2,
+      "metrics": {
+        "bundleSizeKb": 16155,
+        "chunkCount": 64,
+        "taskTimeMs": 57507,
+        "interactionCount": 5,
+        "errorCount": 0,
+        "toneViolations": 0,
+        "typeErrors": 0,
+        "accessibilityViolations": 0
+      },
+      "baseline": {
+        "bundleSizeKb": 16155,
+        "chunkCount": 64,
+        "taskTimeMs": 62708,
+        "interactionCount": 5,
+        "errorCount": 0,
+        "toneViolations": 0,
+        "typeErrors": 0,
+        "accessibilityViolations": 0
+      },
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 1,
+        "runId": "matrix_00MXGJNYCPXORCAGOFAZ",
+        "gates": {
+          "privacyInvariants": true,
+          "planValid": true,
+          "actionEffectsValid": true
+        },
+        "a11yEvidence": "automated"
+      },
+      "evidenceStatus": "promotable",
+      "evidenceReasons": []
+    }
+  ],
+  "promoted": [
+    "surface.match-card/expanded-reason"
+  ],
+  "rejected": [],
+  "flagged": [],
+  "candidates": []
+}

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-26T15:37:26.342Z",
+  "updatedAt": "2026-12-09T19:57:15.187Z",
   "variants": [
     {
       "template": "item",
@@ -259,6 +259,22 @@
       "updatedAt": "2026-11-26T15:36:44.702Z",
       "promotedAt": "2026-11-26T15:36:44.702Z",
       "metrics": {}
+    },
+    {
+      "description": "Fix candidate: explicit undated lane with count + filter release.",
+      "status": "experimental",
+      "surface": "surface.timelineview",
+      "id": "timeline-undated-lane",
+      "createdAt": "2026-12-09T19:57:02.571Z",
+      "updatedAt": "2026-12-09T19:57:02.571Z"
+    },
+    {
+      "description": "Candidate: reason expanded inline.",
+      "status": "experimental",
+      "surface": "surface.match-card",
+      "id": "expanded-reason",
+      "createdAt": "2026-12-09T19:57:15.186Z",
+      "updatedAt": "2026-12-09T19:57:15.186Z"
     }
   ]
 }

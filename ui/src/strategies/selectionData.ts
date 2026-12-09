@@ -129,7 +129,7 @@ export const SURFACE_SELECTION = {
     ]
   },
   "surface.match-card": {
-    "defaultVariant": "compact",
+    "defaultVariant": "expanded-reason",
     "generated": true,
     "component": "MatchCard",
     "variants": [
@@ -139,7 +139,7 @@ export const SURFACE_SELECTION = {
       },
       {
         "id": "expanded-reason",
-        "status": "candidate"
+        "status": "promoted"
       },
       {
         "id": "popover-reason",
@@ -317,7 +317,7 @@ export const SURFACE_SELECTION = {
     ]
   },
   "surface.timelineview": {
-    "defaultVariant": "timeline-dated-only",
+    "defaultVariant": "timeline-undated-lane",
     "generated": false,
     "component": "TimelineView",
     "variants": [
@@ -327,7 +327,7 @@ export const SURFACE_SELECTION = {
       },
       {
         "id": "timeline-undated-lane",
-        "status": "candidate"
+        "status": "promoted"
       }
     ]
   }

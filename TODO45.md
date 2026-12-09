@@ -61,6 +61,16 @@ without an enumerated alternative and a promotion path.
 
 ## Current state
 
+> **Continuation #19 (2026-12-09):** successor plan is `TODO46.md` —
+> read it instead of appending here. #19 audited the P1.4 loop and found
+> five broken joints (variants never applied under hash routing, variants
+> were labels not behaviours, matrix dropped surface variants, hand-built
+> runs wrote no bundles, promotion identity split-brain). Foundation fixed
+> end-to-end; `timeline-undated-lane` and `expanded-reason` promoted on
+> synthetic provisional evidence; notesview PASS recorded but promotion
+> frozen pending dimension-scoped defaults (TODO46 §3.1).
+
+
 Progress through 2026-12-08 continuation #18 (on top of the earlier
 2026-12-08 graph-completion pass: 288 nodes then, now **267** after all continuations):
 

@@ -53,16 +53,20 @@ export async function seed(page: Page, options: SeedOptions) {
         }
     }
     // Also read from process.env for matrix runner compatibility
-    // Format: NOTENTION_UISG_VARIANT_<SURFACE_ID>=<variant> (dots->underscores, uppercase)
+    // Format: NOTENTION_UISG_VARIANT_<SURFACE_ID>=<variant> (dots and hyphens
+    // both -> underscores, uppercase; surface ids never contain underscores,
+    // so the first underscore is the dot and the rest are hyphens).
     for (const [key, value] of Object.entries(process.env)) {
         if (key.startsWith('NOTENTION_UISG_VARIANT_') && value) {
-            const surfaceId = key.replace('NOTENTION_UISG_VARIANT_', '').toLowerCase().replace(/_/g, '.');
+            const rest = key.replace('NOTENTION_UISG_VARIANT_', '').toLowerCase();
+            const surfaceId = rest.replace('_', '.').replace(/_/g, '-');
             variantParams.set(`variant.${surfaceId}`, value);
         }
     }
-    
+
     const queryString = variantParams.toString();
-    const url = hash ? `${baseURL}/${hash}${queryString ? `?${queryString}` : ''}` : (queryString ? `${baseURL}?${queryString}` : baseURL);
+    const joiner = hash.includes('?') ? '&' : '?';
+    const url = hash ? `${baseURL}/${hash}${queryString ? `${joiner}${queryString}` : ''}` : (queryString ? `${baseURL}?${queryString}` : baseURL);
     await page.goto(url);
     await page.waitForSelector('[data-ready]');
     await page.evaluate(() => document.fonts.ready);

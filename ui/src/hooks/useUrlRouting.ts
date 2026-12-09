@@ -79,6 +79,7 @@ export function useUrlRouting() {
             search: currentRoute.search,
             chat: currentRoute.chat,
             uisgMode: activeView === 'uisg-dev' ? uisgMode : undefined,
+            variants: currentRoute.variants,
         };
 
         const pending = pendingFromUrl.current;

@@ -12,6 +12,8 @@ export interface Route {
     search: boolean;
     chat: boolean;
     uisgMode?: string | undefined;
+    /** UISG surface-variant params (`variant`, `variant.<surfaceId>`) preserved through canonicalization. */
+    variants?: Record<string, string> | undefined;
 }
 
 export const DEFAULT_ROUTE: Route = {
@@ -141,6 +143,10 @@ export class UrlRouter {
                 }
             }
 
+            const variants = Object.fromEntries(
+                [...params.entries()].filter(([k]) => k === 'variant' || k.startsWith('variant.')),
+            );
+            if (Object.keys(variants).length) route.variants = variants;
             return route;
         }, (route) => this.routeAttrs(route));
     }
@@ -175,6 +181,13 @@ export class UrlRouter {
                 result = `#/notes${query ? `?${query}` : ''}`;
             }
 
+            if (route.variants && Object.keys(route.variants).length) {
+                const separator = result.includes('?') ? '&' : '?';
+                const extra = Object.entries(route.variants)
+                    .map(([k, v]) => `${k}=${encodeURIComponent(v)}`)
+                    .join('&');
+                result = `${result}${separator}${extra}`;
+            }
             return result;
         });
     }

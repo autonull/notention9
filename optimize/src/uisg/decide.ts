@@ -9,6 +9,7 @@ import {
     type PromotionStatus,
     type VariantEvidence,
 } from './evidenceGate.js';
+import { readAxeAuditTotals } from './metrics.js';
 
 const POLICY_FILE = resolve(ROOT, 'doc/uisg/policy.json');
 const BASELINES_DIR = resolve(ROOT, 'doc/uisg/baselines');
@@ -259,11 +260,61 @@ const requirementsFrom = (policy: DecisionPolicy): EvidenceRequirements => ({
     humanSessions: policy.hardGates.humanSessions ?? 1,
 });
 
+export interface DecideCell {
+    journey: string;
+    variant?: string | undefined;
+    metrics: CellMetrics;
+    visualPass?: boolean | undefined;
+    status?: string | undefined;
+    surfaceVariants?: Record<string, string> | undefined;
+}
+
+export interface DecideOptions {
+    /** Graph `risk` per surface id; presentation surfaces without one default to 'normal'. */
+    surfaceRisks?: Record<string, EffectRisk> | undefined;
+    /** Graph defaultVariant per surface id, for baseline lookup. */
+    surfaceDefaults?: Record<string, string> | undefined;
+}
+
+const normalizeCellMetrics = (metrics: Partial<CellMetrics>): CellMetrics => ({
+    bundleSizeKb: metrics.bundleSizeKb ?? 0,
+    chunkCount: metrics.chunkCount ?? 0,
+    taskTimeMs: metrics.taskTimeMs ?? 0,
+    interactionCount: metrics.interactionCount ?? 0,
+    errorCount: metrics.errorCount ?? 0,
+    toneViolations: metrics.toneViolations ?? 0,
+    typeErrors: metrics.typeErrors ?? 0,
+    accessibilityViolations: metrics.accessibilityViolations ?? 0,
+    matchF1: metrics.matchF1,
+    matchPrecision: metrics.matchPrecision,
+    matchRecall: metrics.matchRecall,
+});
+
+/** Worst-case aggregation across the cells of one surface/variant group. */
+export function aggregateCellMetrics(cells: DecideCell[]): CellMetrics {
+    const norm = cells.map(c => normalizeCellMetrics(c.metrics));
+    const max = (pick: (m: CellMetrics) => number) => Math.max(0, ...norm.map(pick));
+    return {
+        bundleSizeKb: max(m => m.bundleSizeKb),
+        chunkCount: max(m => m.chunkCount),
+        taskTimeMs: max(m => m.taskTimeMs),
+        interactionCount: norm.reduce((sum, m) => sum + m.interactionCount, 0),
+        errorCount: norm.reduce((sum, m) => sum + m.errorCount, 0),
+        toneViolations: max(m => m.toneViolations),
+        typeErrors: max(m => m.typeErrors),
+        accessibilityViolations: max(m => m.accessibilityViolations),
+        matchF1: norm.find(m => m.matchF1 !== undefined)?.matchF1,
+        matchPrecision: norm.find(m => m.matchPrecision !== undefined)?.matchPrecision,
+        matchRecall: norm.find(m => m.matchRecall !== undefined)?.matchRecall,
+    };
+}
+
 export function decide(
-    results: { cells: Array<{ journey: string; variant?: string; metrics: CellMetrics; visualPass?: boolean }> },
-    baselineResults: { cells: Array<{ journey: string; variant?: string; metrics: CellMetrics; visualPass?: boolean }> } | null,
+    results: { cells: DecideCell[]; runId?: string | undefined },
+    baselineResults: { cells: DecideCell[] } | null,
     policyFile?: string,
-    evidence: Record<string, VariantEvidence> = {}
+    evidence: Record<string, VariantEvidence> = {},
+    options: DecideOptions = {}
 ): DecisionResult {
     const policy = loadPolicy(policyFile);
     const runId = `decision-${Date.now()}`;
@@ -329,6 +380,80 @@ export function decide(
             hardGateFailures: gateFailures,
             softScore,
             metrics: cell.metrics,
+            baseline,
+            evidence: verdict.evidence,
+            evidenceStatus: verdict.status,
+            evidenceReasons: verdict.reasons,
+        });
+    }
+
+    // Surface-variant cells (P1.4): group by surfaceId/variantId across journeys/contexts.
+    // Evidence, absent a manifest entry, is synthesized from the run itself —
+    // only gates backed by recorded outcomes are marked: passed cells back
+    // plan/action validity, zero failed bundle assertions backs the privacy
+    // proxy, and fresh clean axe-audit totals back automated a11y review.
+    const seenKeys = new Set(decisions.map(d => `${d.surface}/${d.variant}`));
+    const axe = readAxeAuditTotals(resolve(ROOT, 'doc/uisg'));
+    const axeClean = axe.lines > 0 && axe.critical + axe.serious === 0;
+    const groupCells = (cells: DecideCell[]): Map<string, { surface: string; variant: string; cells: DecideCell[] }> => {
+        const groups = new Map<string, { surface: string; variant: string; cells: DecideCell[] }>();
+        for (const cell of cells) {
+            for (const [surfaceId, variantId] of Object.entries(cell.surfaceVariants ?? {})) {
+                const key = `${surfaceId}/${variantId}`;
+                const group = groups.get(key) ?? { surface: surfaceId, variant: variantId, cells: [] };
+                group.cells.push(cell);
+                groups.set(key, group);
+            }
+        }
+        return groups;
+    };
+    const baselineGroups = groupCells(baselineResults?.cells ?? []);
+    const baselineFor = (surfaceId: string, variantId: string): CellMetrics | undefined => {
+        const exact = baselineGroups.get(`${surfaceId}/${variantId}`);
+        if (exact) return aggregateCellMetrics(exact.cells);
+        const defaultVariant = options.surfaceDefaults?.[surfaceId];
+        const dflt = defaultVariant ? baselineGroups.get(`${surfaceId}/${defaultVariant}`) : undefined;
+        return dflt ? aggregateCellMetrics(dflt.cells) : undefined;
+    };
+    for (const [key, group] of groupCells(results.cells)) {
+        if (seenKeys.has(key)) continue;
+        const metrics = aggregateCellMetrics(group.cells);
+        if (axe.lines > 0) metrics.accessibilityViolations = axe.critical + axe.serious;
+        const total = group.cells.length;
+        const passed = group.cells.filter(c => c.status === 'passed').length;
+        const allPassed = total > 0 && passed === total;
+        const synth: VariantEvidence = {
+            evidenceClass: 'synthetic',
+            sampleCount: passed,
+            runId: results.runId,
+            gates: {
+                privacyInvariants: allPassed && metrics.errorCount === 0,
+                planValid: allPassed,
+                actionEffectsValid: allPassed && metrics.errorCount === 0,
+                manualA11yReview: undefined,
+            },
+            a11yEvidence: axeClean ? 'automated' : undefined,
+        };
+        const ev = evidence[key] ?? synth;
+        const baseline = baselineFor(group.surface, group.variant);
+        const cellPolicy = getPolicyFor(group.surface, group.variant, policy);
+        const effectRisk = options.surfaceRisks?.[group.surface] ?? 'normal';
+        const verdict = checkPromotionEvidence(ev, requirementsFrom(cellPolicy), effectRisk);
+        const gateFailures = [
+            ...checkHardGates(metrics, baseline, cellPolicy),
+            ...verdict.failures.map(gate => `Evidence gate failed: ${gate}`),
+        ];
+        let status: VariantDecision['status'] = 'PASS';
+        if (gateFailures.length > 0) status = 'FAIL';
+        else if (verdict.status === 'candidate') status = 'CANDIDATE';
+        else if (baseline && baseline.taskTimeMs > 0 && metrics.taskTimeMs > 2 * baseline.taskTimeMs) status = 'REGRESS';
+        decisions.push({
+            surface: group.surface,
+            variant: group.variant,
+            status,
+            hardGateFailures: gateFailures,
+            softScore: calculateSoftScore(metrics, baseline, cellPolicy),
+            metrics,
             baseline,
             evidence: verdict.evidence,
             evidenceStatus: verdict.status,

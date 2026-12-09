@@ -20,6 +20,8 @@ import {ArrowLeftIcon, PlusIcon, RefreshIcon} from '../ui/icons';
 import {browseModeLabel} from '../../config/uiSurfaces';
 import {selectIndex, type NoteIndexGroup} from '../../utils/noteIndex';
 import {HelpShortcutCard} from '../help/HelpShortcutCard';
+import {ArrangeMenu} from '../patterns/ArrangeMenu';
+import {getSelectedVariant} from '../../dev/generatedMatchCard';
 
 type Section = NotesSection;
 
@@ -55,6 +57,11 @@ export function NotesView() {
     const section: Section = notesSection;
     const activeMode = section === 'trash' ? 'list' : notesMode;
     const modeSurface = activeMode !== 'list' && !selectedNote;
+    // UISG notesview variants (P1.4): sidebar-collapsed replaces the duplicate
+    // history rail in board/map/timeline mode with a slim arrange bar;
+    // board-fit-columns changes Board layout (see Board below).
+    const uisgVariant = useMemo(() => getSelectedVariant('surface.notesview'), []);
+    const collapseRail = uisgVariant === 'sidebar-collapsed' && modeSurface;
 
     useEffect(() => {
         const saved = Number(sessionStorage.getItem(SCROLL_KEY) ?? '0');
@@ -188,7 +195,8 @@ export function NotesView() {
     }
 
     return (
-        <div className="flex h-full min-h-0">
+        <div className="flex h-full min-h-0" data-uisg-variant={uisgVariant ?? undefined}>
+            {!collapseRail && (
             <NoteHistoryRail
                 notes={filteredNotes}
                 counts={counts}
@@ -210,6 +218,7 @@ export function NotesView() {
                 onDelete={handleDelete}
                 className={selectedNote || modeSurface ? 'hidden lg:flex' : 'flex'}
             />
+            )}
 
             <div className={selectedNote || modeSurface ? 'flex min-w-0 flex-1' : 'hidden min-w-0 flex-1 lg:flex'}>
                 {selectedNote ? (
@@ -221,6 +230,19 @@ export function NotesView() {
                     />
                 ) : (
                     <div className="flex h-full min-h-0 w-full flex-col">
+                        {collapseRail && (
+                            <div className="flex h-11 shrink-0 items-center gap-2 border-b border-[var(--app-line)] px-3" data-testid="notesview-collapsed-bar">
+                                <ArrangeMenu
+                                    mode={notesMode}
+                                    onModeChange={setNotesMode}
+                                    sortOrder={sortOrder}
+                                    onSortOrderChange={setSortOrder}
+                                    group={notesGroup}
+                                    onGroupChange={setNotesGroup}
+                                />
+                                <span className="ml-auto text-[11px] font-medium text-[var(--app-faint)]">{browseModeLabel(activeMode)}</span>
+                            </div>
+                        )}
                         {modeSurface && (
                             <div className="flex h-11 shrink-0 items-center gap-2 border-b border-[var(--app-line)] px-3 lg:hidden">
                                 <button
@@ -255,7 +277,7 @@ export function NotesView() {
                                         )}
                                     </div>
                                 ) : activeMode === 'board' ? (
-                                    <Board groups={index.groups} renderNote={renderNote}/>
+                                    <Board groups={index.groups} renderNote={renderNote} fit={uisgVariant === 'board-fit-columns'}/>
                                 ) : activeMode === 'map' ? (
                                     <MapView/>
                                 ) : activeMode === 'timeline' ? (
@@ -336,9 +358,10 @@ export function NotesView() {
     );
 }
 
-function Board({groups, renderNote}: {
+function Board({groups, renderNote, fit = false}: {
     groups: NoteIndexGroup[];
     renderNote: (note: Note) => React.ReactNode;
+    fit?: boolean;
 }) {
     if (groups.length === 0) {
         return (
@@ -349,9 +372,14 @@ function Board({groups, renderNote}: {
     }
 
     return (
-        <div className="flex items-start gap-3 overflow-x-auto pb-4" role="list" aria-label="Board">
+        <div
+            className={fit ? 'flex items-start gap-3 pb-4' : 'flex items-start gap-3 overflow-x-auto pb-4'}
+            role="list"
+            aria-label="Board"
+            data-board-fit={fit || undefined}
+        >
             {groups.map(group => (
-                <section key={group.id} role="listitem" className="min-w-[240px] max-w-[320px] flex-1 basis-0 shrink-0">
+                <section key={group.id} role="listitem" className={fit ? 'min-w-0 flex-1 basis-0' : 'min-w-[240px] max-w-[320px] flex-1 basis-0 shrink-0'}>
                     <h3 className="mb-1 flex items-center justify-between gap-2 px-1 text-[12px] font-medium text-[var(--app-text-secondary)]">
                         <span className="truncate capitalize" title={group.label}>
                             {group.label}

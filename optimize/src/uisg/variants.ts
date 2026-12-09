@@ -128,12 +128,32 @@ export interface PromoteVariantOptions {
 }
 
 export function promoteVariant(surface: string, id: string, options: PromoteVariantOptions = {}): VariantRecord {
-    const data = loadVariants();
-    const record = findVariant(data, surface, id);
+    // Existence first (variants.json record or graph entry), then evidence:
+    // graph-only variants (P1.4 candidates live in graph.json) are seeded
+    // from their graph entry only once the evidence gate passes.
+    let record: VariantRecord | undefined;
+    let graphVariant: SurfaceVariant | undefined;
+    try {
+        record = findVariant(loadVariants(), surface, id);
+    } catch {
+        const graph = loadGraph(new Map());
+        const node = graph.nodes.find(n => n.id === surface && n.type === 'surface') as UisgSurface | undefined;
+        graphVariant = node?.variants?.[id];
+        if (!graphVariant) throw new Error(`Variant ${surface}/${id} not found`);
+    }
     const verdict = checkPromotionEvidence(options.evidence, options.requirements, options.effectRisk);
     if (verdict.status !== 'promotable') {
         throw new Error(`Promotion denied for ${surface}/${id}: ${verdict.reasons.join(', ')}`);
     }
+    if (!record) {
+        record = createVariant(surface, id, {
+            template: graphVariant!.template,
+            propsSchema: graphVariant!.propsSchema,
+            strategyOverrides: graphVariant!.strategyOverrides,
+            description: graphVariant!.description,
+        });
+    }
+    const data = loadVariants();
     const now = new Date().toISOString();
     record.status = 'promoted';
     record.promotedAt = now;

@@ -29,7 +29,11 @@ export default defineConfig({
     workers: MAX_WORKERS,
     forbidOnly: IS_CI,
     retries: 1,
-    reporter: IS_CI ? [['github'], ['list']] : [['list']],
+    // Bundle reporter activates only under the UISG runner
+    // (NOTENTION_OPTIMIZE_RUN_ID set) so hand-built runs leave evidence.
+    reporter: process.env.NOTENTION_OPTIMIZE_RUN_ID
+        ? [['list'], ['./support/bundleReporter.ts']]
+        : IS_CI ? [['github'], ['list']] : [['list']],
     timeout: 45_000,
     expect: {timeout: 10_000},
     use: {

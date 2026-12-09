@@ -68,8 +68,9 @@ export async function runAutoPromote(
             console.warn(`Skipping invalid promotion: ${promo}`);
             continue;
         }
-        // Resolve journey/flow to surface (handle skeleton journey IDs)
-        let surface = journeyToSurface.get(journeyOrFlow);
+        // Resolve journey/flow to surface (handle skeleton journey IDs);
+        // surface-variant decisions already carry the surface id.
+        let surface = journeyOrFlow.startsWith('surface.') ? journeyOrFlow : journeyToSurface.get(journeyOrFlow);
         if (!surface && journeyOrFlow.startsWith('uisg.skeleton.flow.')) {
             const flowId = journeyOrFlow.slice('uisg.skeleton.flow.'.length);
             surface = journeyToSurface.get(flowId) ?? journeyToSurface.get(`flow.${flowId}`);
@@ -86,8 +87,15 @@ export async function runAutoPromote(
         // Find the decision entry for this surface/variant to get metrics and evidence
         const decisionEntry = decision.decisions.find((d: any) => d.surface === journeyOrFlow && d.variant === variant);
         const metrics = decisionEntry?.metrics;
+        // Same risk resolution as decide(): graph `risk`, else the reversible
+        // presentation default — promoteVariant alone defaults consequential.
+        const surfaceNode = graph.nodes.find(n => n.id === surface) as { risk?: string } | undefined;
+        const effectRisk = (surfaceNode?.risk === 'normal' || surfaceNode?.risk === 'caution'
+            || surfaceNode?.risk === 'destructive' || surfaceNode?.risk === 'consequential')
+            ? surfaceNode.risk as 'normal' | 'caution' | 'destructive' | 'consequential'
+            : 'normal';
         try {
-            const record = promoteVariant(surface, variant, { metrics, evidence: decisionEntry?.evidence });
+            const record = promoteVariant(surface, variant, { metrics, evidence: decisionEntry?.evidence, effectRisk });
             console.log(`  ✅ Promoted ${surface}/${variant} (from ${journeyOrFlow})`);
             promotedCount++;
         } catch (e) {

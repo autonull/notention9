@@ -34,6 +34,12 @@ test('respond to a match from the mobile context sheet', async ({page}) => {
     await rail.getByRole('tab', {name: 'Matches'}).click();
     await expect(page.getByTestId('note-matches')).toBeVisible();
 
+    // Variant evidence: expanded-reason must render untruncated badges.
+    if (process.env.NOTENTION_UISG_VARIANT_SURFACE_MATCH_CARD === 'expanded-reason') {
+        await expect(page.locator('[data-uisg-variant="expanded-reason"]')).toBeVisible();
+        await expect(page.locator('[data-uisg-expanded="true"]')).not.toHaveCount(0);
+    }
+
     // Click Respond on the first match
     await rail.getByRole('button', {name: /Respond/}).first().click();
 

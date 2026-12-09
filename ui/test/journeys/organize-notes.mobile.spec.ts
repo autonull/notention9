@@ -11,6 +11,14 @@ test.beforeEach(async ({page}) => {
 test('organize notes across modes and sections at mobile width', async ({page}) => {
     await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/notes'});
 
+    // Board variants resolve to board mode on load (variant evidence);
+    // on mobile the rail — and its arrange trigger — is hidden in
+    // modeSurface, so return to the list first via the back button.
+    const notesVariant = process.env.NOTENTION_UISG_VARIANT_SURFACE_NOTESVIEW;
+    if (notesVariant === 'board-fit-columns' || notesVariant === 'board-scroll') {
+        await page.getByRole('button', {name: 'Notes', exact: true}).click();
+    }
+
     const trigger = page.getByTestId('arrange-trigger');
     await expect(trigger).toBeVisible();
     await trigger.click();

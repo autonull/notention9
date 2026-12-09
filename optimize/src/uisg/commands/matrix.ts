@@ -252,7 +252,7 @@ export async function runMatrixCmd(
                 bundlePath,
                 status: status === 0 ? 'passed' : 'failed',
                 timestamp: new Date().toISOString(),
-                dimensions: { viewport: cell.viewport, theme: cell.theme, profile: cell.profile, variant: cell.variant },
+                dimensions: { viewport: cell.viewport, theme: cell.theme, profile: cell.profile, variant: cell.variant, surfaceVariants: cell.surfaceVariants },
             });
         }
         const bundlePath = skipPlaywright ? '' : join(getEvidenceDirSync(), runId, 'bundle.json');

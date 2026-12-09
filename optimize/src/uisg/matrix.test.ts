@@ -30,6 +30,21 @@ describe('journey matrix', () => {
         ]);
     });
 
+    it('attaches surfaceVariants to every cell (P1.4)', () => {
+        const withVariants = buildMatrixCells(
+            { ...config, surfaceVariants: { 'surface.notesview': 'board-fit-columns' } },
+            journeys,
+        );
+        expect(withVariants).toHaveLength(4);
+        for (const cell of withVariants) {
+            expect(cell.surfaceVariants).toEqual({ 'surface.notesview': 'board-fit-columns' });
+        }
+        const plain = buildMatrixCells(config, journeys);
+        for (const cell of plain) {
+            expect(cell.surfaceVariants).toBeUndefined();
+        }
+    });
+
     it('runs cells with bounded parallelism and aggregates outcomes', async () => {
         let active = 0;
         let peak = 0;

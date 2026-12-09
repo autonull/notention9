@@ -40,6 +40,8 @@ export interface MatrixCell {
     theme: string;
     context?: string | undefined;
     variant?: string | undefined;
+    /** Per-surface variant assignment for every cell in the run (P1.4) */
+    surfaceVariants?: Record<string, string> | undefined;
     /** Test file path for hand-built journeys */
     testFile?: string | undefined;
     /** Playwright project to use */
@@ -92,6 +94,7 @@ interface RunRecord {
         profile?: string | undefined;
         variant?: string | undefined;
         context?: string | undefined;
+        surfaceVariants?: Record<string, string> | undefined;
     };
 }
 
@@ -125,7 +128,10 @@ function saveCache(entries: MatrixCacheEntry[]): void {
 }
 
 function cellKey(cell: MatrixCell): string {
-    return [cell.journey, cell.profile, cell.context ?? '', cell.theme, cell.viewport, cell.variant ?? '&#39;'].join('|');
+    const sv = cell.surfaceVariants
+        ? Object.entries(cell.surfaceVariants).sort().map(([k, v]) => `${k}=${v}`).join(',')
+        : '';
+    return [cell.journey, cell.profile, cell.context ?? '', cell.theme, cell.viewport, cell.variant ?? '', sv].join('|');
 }
 
 function estimateCellDuration(journey: string, profile: string, viewport: string, theme: string): number {
@@ -160,6 +166,7 @@ export function buildMatrixCells(config: MatrixConfig, journeys: MatrixJourney[]
                         theme,
                         ...(context ? { context } : {}),
                         ...(variant ? { variant } : {}),
+                        ...(config.surfaceVariants ? { surfaceVariants: config.surfaceVariants } : {}),
                         ...(journey.testFile ? { testFile: journey.testFile } : {}),
                         ...(journey.project ? { project: journey.project } : {}),
                     }))))));

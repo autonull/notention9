@@ -19,20 +19,24 @@ export function isGeneratedSurfaceRequested(surfaceId: string): boolean {
     return requested || import.meta.env.VITE_UISG_GENERATED_SURFACE === '1';
 }
 
+const hashQuery = (): URLSearchParams =>
+    new URLSearchParams(window.location.hash.split('?')[1] ?? '');
+
 /** Returns the selected variant id for a surface (for any surface with variants). */
 export function getSelectedVariant(surfaceId: string): string | null {
     const selection = SURFACE_SELECTION[surfaceId as SurfaceSelectionId] as SurfaceSelection | undefined;
     if (!selection || !selection.variants?.length) return null;
 
-    // 1) URL param ?variant=compact (any surface)
-    const urlVariant =
-        typeof window !== 'undefined' &&
-        new URLSearchParams(window.location.search).get('variant');
+    // The app is hash-routed (#/notes?variant.…), and journey seeds put
+    // params in the fragment — location.search alone never sees them.
+    const search = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+    const hash = typeof window !== 'undefined' ? hashQuery() : null;
+    const surfaceKey = `variant.${surfaceId}`;
 
-    // 2) Per-surface URL param ?variant.surfaceId=compact
-    const surfaceUrlVariant =
-        typeof window !== 'undefined' &&
-        new URLSearchParams(window.location.search).get(`variant.${surfaceId}`);
+    // 1) Per-surface URL param ?variant.surfaceId=compact (hash, then search)
+    const surfaceUrlVariant = hash?.get(surfaceKey) ?? search?.get(surfaceKey);
+    // 2) Global URL param ?variant=compact (hash, then search)
+    const urlVariant = hash?.get('variant') ?? search?.get('variant');
 
     // 3) Per-surface env var VITE_UISG_VARIANT_surfaceId (upper, dots->underscores)
     const envVariant = import.meta.env[

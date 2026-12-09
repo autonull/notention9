@@ -75,6 +75,41 @@ describe('evidence-gated decisions', () => {
         expect(result.decisions[0].hardGateFailures).toContain('Evidence gate failed: privacyInvariants');
     });
 
+    it('decides surface-variant cells by surface/variant with manifest evidence', () => {
+        const result = decide(
+            {
+                cells: [{
+                    journey: 'organize-notes', metrics, status: 'passed',
+                    surfaceVariants: { 'surface.notesview': 'board-fit-columns' },
+                }],
+            },
+            null,
+            policy,
+            { 'surface.notesview/board-fit-columns': complete },
+        );
+        expect(result.decisions).toHaveLength(1);
+        expect(result.decisions[0]).toMatchObject({ surface: 'surface.notesview', variant: 'board-fit-columns', status: 'PASS' });
+        expect(result.promoted).toEqual(['surface.notesview/board-fit-columns']);
+    });
+
+    it('fails a surface-variant group whose cells did not all pass', () => {
+        const result = decide(
+            {
+                cells: [{
+                    journey: 'organize-notes', metrics, status: 'failed',
+                    surfaceVariants: { 'surface.notesview': 'board-fit-columns' },
+                }],
+            },
+            null,
+            policy,
+            {},
+        );
+        expect(result.decisions[0]).toMatchObject({ surface: 'surface.notesview', variant: 'board-fit-columns', status: 'FAIL' });
+        expect(result.decisions[0].evidence.evidenceClass).toBe('synthetic');
+        expect(result.decisions[0].evidence.sampleCount).toBe(0);
+        expect(result.promoted).toEqual([]);
+    });
+
     it('keeps a missing hard gate as candidate', () => {
         const result = run({
             'test.decide/guarded': { ...complete, gates: { ...complete.gates, manualA11yReview: undefined } },

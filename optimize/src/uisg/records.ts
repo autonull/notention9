@@ -68,6 +68,7 @@ export interface RunRecord {
         profile?: string | undefined;
         context?: string | undefined;
         variant?: string | undefined;
+        surfaceVariants?: Record<string, string> | undefined;
     };
 }
 

@@ -17,6 +17,7 @@ import {
 } from '../ui/icons';
 import {Button} from '../ui/Button';
 import {formatPropertyRange, formatPropertyValue} from '../../utils/propertyDisplay';
+import {getSelectedVariant} from '../../dev/generatedMatchCard';
 
 interface MatchItemProps {
     match: ScoredMatch;
@@ -64,6 +65,10 @@ export function MatchItem({
     onCorrect,
 }: MatchItemProps) {
     const { note, result, direction } = match;
+    // Variant expanded-reason (P1.4): badge/conflict reasons render in full
+    // instead of trunc-switching to the title attribute.
+    const uisgVariant = getSelectedVariant('surface.match-card');
+    const expandedReason = uisgVariant === 'expanded-reason';
     const score = Math.round(result.score * 100);
     const followThrough = followThroughActions(receiptState);
     const [explanationsOpen, setExplanationsOpen] = React.useState(false);
@@ -82,6 +87,7 @@ export function MatchItem({
                 ${isLocal ? 'cursor-pointer' : ''}
             `}
             data-testid="match-item"
+            data-uisg-variant={uisgVariant ?? undefined}
         >
             <div className="flex items-center gap-2">
                 <span className="text-[12px] font-semibold tabular-nums text-[var(--app-text-secondary)]">
@@ -133,7 +139,7 @@ export function MatchItem({
 
             <div className="flex flex-wrap gap-1" data-testid="match-explanations">
                 {result.matches.map((m, i) => (
-                    <MatchBadge key={`match-${i}`} match={m} />
+                    <MatchBadge key={`match-${i}`} match={m} expanded={expandedReason} />
                 ))}
 
                 {result.conflicts?.map((m, i) => (
@@ -298,7 +304,7 @@ export function MatchItem({
     );
 }
 
-const MatchBadge: React.FC<{ match: PropertyMatch }> = ({ match }) => {
+const MatchBadge: React.FC<{ match: PropertyMatch; expanded?: boolean }> = ({ match, expanded = false }) => {
     const type = match.details?.type || 'unknown';
     const details = match.details;
     const key = match.requestProp.key;
@@ -349,7 +355,7 @@ const MatchBadge: React.FC<{ match: PropertyMatch }> = ({ match }) => {
             title={match.reason}
         >
             {icon}
-            <span className="truncate">{text}</span>
+            <span className={expanded ? 'whitespace-normal break-words' : 'truncate'} data-uisg-expanded={expanded || undefined}>{text}</span>
         </span>
     );
 };

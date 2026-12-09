@@ -13,6 +13,7 @@ import {EmptyState} from '../ui/Primitives';
 import {Button} from '../ui/Button';
 import {useMediaQuery} from '../../hooks/useMediaQuery';
 import {HelpShortcutCard} from '../help/HelpShortcutCard';
+import {getSelectedVariant} from '../../dev/generatedMatchCard';
 
 const locales = {
     'en-US': enUS,
@@ -145,6 +146,18 @@ export function TimelineView() {
         setSelectedNoteId(event.id);
         setActiveView('notes');
     };
+
+    // Variant timeline-undated-lane (P1.4): notes without a parseable
+    // start/end detail are invisible on the calendar by default; the
+    // lane surfaces them explicitly instead of dropping them silently.
+    const uisgVariant = useMemo(() => getSelectedVariant('surface.timelineview'), []);
+    const undatedNotes = useMemo(() => {
+        if (uisgVariant !== 'timeline-undated-lane') return [];
+        const dateKeys = ['startdatetime', 'startdate', 'start', 'starttime', 'date', 'time', 'datetime', 'begin', 'enddatetime', 'enddate', 'end', 'deadline', 'duedate', 'finish'];
+        const hasDate = (n: (typeof notes)[number]) =>
+            n.properties?.some(p => dateKeys.includes(p.key.toLowerCase()) && p.values[0] && !isNaN(new Date(p.values[0]!).getTime()));
+        return notes.filter(n => !hasDate(n));
+    }, [uisgVariant, notes]);
 
     if (loading) {
         return (
@@ -280,6 +293,35 @@ export function TimelineView() {
                         views={['month', 'week', 'day', 'agenda']}
                     />
                 </div>
+            )}
+
+            {undatedNotes.length > 0 && (
+                <section
+                    data-testid="timeline-undated-lane"
+                    data-uisg-variant={uisgVariant ?? undefined}
+                    aria-label="Undated notes"
+                    className="mt-3 max-h-40 shrink-0 overflow-y-auto rounded-lg border border-[var(--app-line)] bg-[var(--app-surface)] px-3 py-2 custom-scrollbar"
+                >
+                    <h3 className="text-[12px] font-semibold text-[var(--app-text-secondary)]">
+                        Undated ({undatedNotes.length})
+                    </h3>
+                    <ul className="mt-1 divide-y divide-[var(--app-line)]">
+                        {undatedNotes.map(note => (
+                            <li key={note.id}>
+                                <button
+                                    type="button"
+                                    onClick={() => handleSelectEvent({id: note.id, title: note.title || 'Untitled', start: new Date(), end: new Date()})}
+                                    className="flex w-full items-center gap-3 px-1 py-2 text-left transition-colors hover:bg-[var(--app-hover)]"
+                                >
+                                    <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-[var(--app-text)]">
+                                        {note.title || 'Untitled'}
+                                    </span>
+                                    <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 text-[var(--app-faint)]"/>
+                                </button>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
             )}
         </div>
     );

@@ -7,6 +7,7 @@ import { ROOT } from '../paths.js';
 import { loadGraph, type UisgGraph } from '../cliUtils.js';
 import { loadMatrixResult } from '../report.js';
 import { decide } from '../decide.js';
+import type { EffectRisk } from '../evidenceGate.js';
 import type { Flags } from './sharedTypes.js';
 import { resolve } from 'node:path';
 import { readFileSync, existsSync } from 'node:fs';
@@ -35,7 +36,20 @@ export async function runDecide(
     const evidence = evidenceFile
         ? (await import('../evidenceGate.js')).readEvidenceManifest(evidenceFile)
         : {};
-    const decision = decide(matrixResult, baselineResult, policyFile, evidence);
+    // Surface-variant decisions need graph risk/default metadata (P1.4).
+    const graph = loadGraph(flags);
+    const surfaceRisks: Record<string, EffectRisk> = {};
+    const surfaceDefaults: Record<string, string> = {};
+    for (const node of graph.nodes) {
+        if (node.type !== 'surface') continue;
+        const risk = (node as { risk?: string }).risk;
+        if (risk === 'normal' || risk === 'caution' || risk === 'destructive' || risk === 'consequential') {
+            surfaceRisks[node.id] = risk;
+        }
+        const dflt = (node as { defaultVariant?: string }).defaultVariant;
+        if (dflt) surfaceDefaults[node.id] = dflt;
+    }
+    const decision = decide(matrixResult, baselineResult, policyFile, evidence, { surfaceRisks, surfaceDefaults });
     console.log(`Decision: ${decision.runId}`);
     console.log(`Promoted: ${decision.promoted.join(', ') || 'none'}`);
     console.log(`Candidates: ${decision.candidates.join(', ') || 'none'}`);
