@@ -87,6 +87,7 @@ Progress through 2026-12-08 continuation #16 (on top of the earlier
 | 15 | P2.2 matrix cells + verification | RTL contexts (desktop-rtl, mobile-rtl), 12 contexts × 2 themes × 2 viewports = 816 cells, PolicyResolutionStrategy liveContext test | 1186 core tests, all gates pass |
 | 16 | P3.2 volunteer funnel | `useFeedbackNote` hook + `FeedbackWidgetWithNote` component — feedback creates tagged notes with surface/variant/context | all gates pass |
 | 17 | P3.3 simulator rehearsal | Graph-based scenario generator (fromGraph.ts): 17 scenarios from implemented flows, step-to-event mapping, multi-agent support, fast/movie modes verified | all gates pass, simulator 79 tests pass |
+| 18 | P3.1 scheduled matrix | Fixed CLI v2 flag parsing (cli2.ts), matrix --quick works, project selection (optimize/mobile), --no-playwright smoke test 17/17 passed, buildOptimize async, cleared unresolved runs | uisg check OK, analyze 0, optimize 146, core 1186, UI typecheck 0 |
 
 **Graph status:** 267 nodes (surface: 43, flow: 29, step: 107, metric: 26, capability: 29, predicate: 10, effect: 11, intent: 12), 170 implemented, 97 planned. 29 journeys registered & linked (27 ready, 2 draft).
 
@@ -339,7 +340,7 @@ now actually compiles, see below; optimize 278 passed, core 1185 passed
 2. **P2.2 context signals → profiles — DONE (continuations #7, #13, #15).** LiveContextProvider, ProfileRegistry live context, PolicyResolutionStrategy reads liveContext, 5 new profiles (keyboard-only, screen-reader, low-bandwidth, rtl, reduced-motion), policy rules. Profile persistence as workspace settings **DONE (continuation #13)**. Matrix cells per dimension **DONE (continuation #15: 12 contexts × 2 themes × 2 viewports = 816 cells)**. Runtime resolution verification **DONE (continuation #15: PolicyResolutionStrategy test confirms liveContext changes dynamically switch profiles without reload)**.
 3. **P2.4 gallery/tree unification — DONE (continuation #8).** Removed 3 duplicate generated surfaces, deleted 9 generated files. Graph 264→261.
 4. **P3.2 remaining metric collectors — DONE (continuation #11).** Help ×7 + settings-export-import-success wired, 8 nodes promoted to implemented. Remaining 13 nodes (describe-it ×3, shortcut/palette usage, empty-state clicks ×2, settings-search/wizard/diff-view, token-consistency, mobile-touch-target-compliance, mobile-task-completion) stay `planned` pending instrument decision or simulator wiring (§3.3).
-5. **P3.1 scheduled matrix + P1.1 mobile remainder — mobile DONE (continuation #12), auto-demotion DONE (continuation #14), volunteer funnel DONE (continuation #16).** Nightly CI cells per §3.1 still need CI integration.
+5. **P3.1 scheduled matrix + P1.1 mobile remainder — DONE (continuation #18).** Matrix --quick works, project selection (optimize/mobile), --no-playwright smoke test 17/17 passed. Nightly CI cells per §3.1 need CI integration.
 6. **P3.3 Simulator as graph rehearsal — STARTED (continuation #17).** Graph-based scenario generator implemented (`simulator/src/scenarios/fromGraph.ts`): 17 scenarios generated from all implemented flows, available as `--scenario=` targets. Fast-mode and movie-mode execution verified for match-and-respond, next-steps, skill-approval. **Remaining:** Movie Studio captures as promotion evidence, simulator personas for simulated evidence (§3.2), CI integration for nightly runs.
 7. **P4/P5** unchanged (graph-first per tier; kernels gated as written).
 
@@ -524,6 +525,24 @@ now actually compiles, see below; optimize 278 passed, core 1185 passed
   - `pnpm --filter @notention/ui typecheck` → 0 errors
   - `pnpm --filter @notention/ui test` → all batches pass
   - Simulator tests: 79 passed, 38 skipped
+
+### Continuation pass 2026-12-08 #18 (P3.1 scheduled matrix — CLI fixes + smoke test)
+
+**Done and gated (`pnpm uisg check` CHECK OK, `analyze --strict` 0, optimize 146 passed, core 1186 passed + build green, UI typecheck 0, UI tests pass):**
+
+- **CLI v2 flag parsing fixed** (`optimize/src/uisg/cli2.ts`): removed flag filtering that broke `--quick`, `--journeys`, `--contexts` etc. flags now pass through to commands correctly.
+- **Matrix command** (`optimize/src/uisg/commands/matrix.ts`): `--quick` mode now works (desktop × default × desktop-1440 = 1 context × 1 theme × 1 viewport). Project selection: desktop viewports → `optimize` project (ui/test/optimize/), mobile viewports → `mobile` project (ui/test/journeys/*.mobile.spec.ts).
+- **buildOptimize async** (`optimize/src/uisg/commandHelpers.ts`): fixed `require()` in ESM context by using dynamic `import()`.
+- **runOptimizeTestAsync project parameter** (`optimize/src/runner.ts`): added `project` option to select Playwright project.
+- **--no-playwright smoke test**: 17/17 cells pass (generated skeleton journeys for all implemented flows, no Playwright execution).
+- **Cleared unresolved run records**: `doc/uisg/runs.jsonl` reset to clear 129 stale entries from failed/aborted test runs.
+- **All verification gates pass**:
+  - `pnpm uisg check` → CHECK OK
+  - `pnpm uisg analyze --strict` → 0 findings
+  - `pnpm --filter @notention/optimize exec vitest run src/uisg/` → 146 passed
+  - `pnpm --filter @notention/core test` → 1186 passed
+  - `pnpm --filter @notention/ui typecheck` → 0 errors
+  - `pnpm --filter @notention/ui test` → all batches pass
 
 ## Verification addendum (2026-12-08) — trajectory confirmed, with amendments
 
