@@ -1,237 +1,355 @@
 # Notention — TODO46: The Deferral Engine, made honest (successor to TODO45)
 
-**Created:** 2026-12-09 (continuation #19 audit of TODO45).
-**Why a new file:** TODO45 grew 19 continuation passes / 1233 lines with
-contradicting "remaining work" lists (§Current state vs §2.1 checkboxes vs
-§P1.4 status). This file is the single current plan. TODO45 remains the
-historical record; do not append continuations to it.
+**Created:** 2026-12-09 (continuation #19 audit of TODO45; completeness
+pass same day). **This file is the single current plan.** TODO45 remains
+the historical record (objectives §0, catalogue, accelerants, P5 live
+there); do not append continuations to it — new work lands here.
 
-**Gate baseline (verified 2026-12-09):** `pnpm uisg check` CHECK OK
-(0 findings, sync warnings 0, seeded regressions 7/7), graph 267 nodes /
-170 implemented, core 1186 tests, both typecheck programs 0. Prior
-continuations #1–#18 (P0 complete, P1.1–P1.3 complete, P2.1/P2.2 core,
-P2.4 partial, P3.1–P3.3 machinery) stand as recorded in TODO45 §Current
-state — except where §1 below contradicts them.
+**Gate baseline (verified 2026-12-09, commit `a5a38a87`):**
+`pnpm uisg check` CHECK OK (0 findings, sync warnings 0, seeded
+regressions 7/7), graph 267 nodes / 170 implemented, flows 17/29
+implemented, `variants.json` 26 records (17 promoted / 9 experimental),
+metric nodes 13 implemented / 13 planned, optimize 281 tests, UI batched
+suites pass, both typecheck programs 0. Core untouched by #19 (1186
+tests at TODO45 baseline).
+
+**Qualification:** TODO45 #1–#18 status claims ("P2.1 complete", "P2.2
+core wired") were made under pre-#19 evidence standards. §1 finding 2
+extends beyond notesview: context-rail and help-system variants are also
+label-only (verified §3.4). Treat #1–#18 machinery claims as standing,
+runtime-resolution claims as pending the §3.4 re-audit.
+
+**Efficiency rules (bind all §3 items):**
+1. Reuse existing journeys/commands; extend specs with env-gated
+   assertions instead of writing new harnesses (TODO41 change control:
+   no new recorder/harness before Gate 3 without waiver — Gate 3 is
+   blocked per TODO41, verified 2026-12-09).
+2. Graph-only modelling is allowed now (P4 rule); building surfaces and
+   kernels is not. Model candidates cheaply, render when gated.
+3. Pilot-then-generalize: smallest schema change on one surface first
+   (notesview), generalize only after the pilot promotes honestly.
+4. An item is done only at its gate command/artifact. No evidence
+   theatre (discipline, §1).
 
 ---
 
 ## 1. Audit findings (why P1.4 promotion was not executable)
 
 The P1.4 loop (matrix → evidence → decide → promote) looked wired but was
-broken at five joints. Each was verified in code, not inferred:
+broken at five joints, plus one retroactive finding. Verified in code:
 
 1. **Variants never applied in hash-routed journeys.**
-   `getSelectedVariant()` (`ui/src/dev/generatedMatchCard.ts`) read only
-   `window.location.search`. The app is hash-routed and
-   `ui/test/support/seed.ts` puts variant params after `#`
-   (`#/notes?variant.surface.notesview=...`), i.e. inside the fragment.
-   Search stayed empty ⇒ the "4 notesview variants tested, all pass"
-   result (TODO45 #19-previous) exercised the default variant four times.
+   `getSelectedVariant()` read only `window.location.search`; the app is
+   hash-routed and seeds put params in the fragment. Deeper cause found
+   during #19 implementation: `UrlRouter` canonicalizes the hash on init
+   and drops unknown params before any surface mounts. The prior
+   "4 notesview variants tested, all pass" exercised the default 4×.
 2. **Variants were labels, not behaviours.**
    `applyVariantToView()` mapped `sidebar-docked` / `sidebar-collapsed` /
-   `sidebar-tabs` to the identical `{mode:'list', group:'status'}` and
-   `board-scroll` / `board-fit-columns` to the identical board layout.
-   Map/timeline/match/property variants only called
-   `setUisgMode('map-…' | 'timeline-…' | …)`, which no renderer consumes
-   (MainView only branches on `template|debug|flags`).
+   `sidebar-tabs` identically, and `board-scroll` / `board-fit-columns`
+   identically. Map/timeline/match/property variants only called
+   `setUisgMode('…')`, which no renderer consumes.
 3. **Matrix dropped surface variants.** `buildMatrixCells()` never copied
-   `config.surfaceVariants` onto cells, so reports, run records and
-   `decide()` had no surface/variant key to record or promote.
-4. **Hand-built journey runs produced no evidence bundle.**
-   The matrix runner expects `<evidence>/<runId>/bundle.json`
-   (`collectBundleMetrics`/`collectRuntimeMetrics` read it), but the
-   Playwright `journeys`/`mobile` projects used the `list` reporter and
-   wrote nothing. Skeleton (`optimize`) journeys wrote bundles via
-   `journeyTest.ts`; hand-built ones silently got `{}` metrics.
-5. **Promotion identity split-brain.**
-   - P1.4 candidates live only in `graph.json` `surface.variants{}`;
-     `promoteVariant()` required a record in `variants.json` and threw
-     `Variant … not found`.
-   - `decide()` keyed decisions by `journey/variant` (global `--variants`)
-     and set `surface = journey`; the evidence manifest is keyed
-     `surfaceId/variantId` (`readEvidenceManifest`). `autoPromote` then
-     guessed journey→surface from graph edges (first surface wins).
+   `config.surfaceVariants` onto cells/reports/run-records.
+4. **Hand-built journey runs produced no evidence bundle** (list reporter;
+   only skeleton journeys wrote bundles) → matrix metrics silently `{}`.
+5. **Promotion identity split-brain.** P1.4 candidates live only in
+   `graph.json`; `promoteVariant()` required `variants.json` records.
+   `decide()` keyed by `journey/variant`; the manifest is keyed
+   `surfaceId/variantId`; `autoPromote` guessed journey→surface.
+6. **Retroactive:** label-only variants exist beyond notesview —
+   help-system variant is written to `localStorage` and never read
+   (`HelpSystemWrapper` derives its own state); context-rail variant only
+   calls `setUisgMode('context-rail-…')`. Legacy `promoted` statuses
+   (e.g. both mobile-property-editor variants, both settings variants)
+   predate the evidence loop and have no `decisions.jsonl` record;
+   multiple `promoted` per surface contradicts the single-default model.
 
-**Discipline consequence:** a variant may be promoted only when (a) it
-renders observably differently, (b) a journey asserts that difference,
-(c) the matrix cell records surface+variant, and (d) the bundle carries
-measured metrics. Anything less is evidence theatre.
+**Discipline consequence (permanent):** a variant may be promoted only
+when (a) it renders observably differently, (b) a journey asserts that
+difference, (c) the matrix cell records surface+variant, and (d) the
+bundle carries measured metrics.
 
-## 2. Continuation #19 — foundation (this pass)
+## 2. Continuation #19 — foundation (done, commit `a5a38a87`)
 
-Status: implemented and verified; see commit message for the file list.
+- [x] `getSelectedVariant` parses hash query params (precedence: surface
+      hash > surface search > global hash > global search > env > graph
+      default), unit-tested. `UrlRouter` preserves `variant`/`variant.*`
+      through parse → canonical serialize.
+- [x] Real rendering + `data-uisg-variant` markers: `board-fit-columns`
+      (flex-fit, no h-scroll), `sidebar-collapsed` (slim arrange bar
+      replaces duplicate rail in modeSurface), `timeline-undated-lane`
+      (selectable undated list), `expanded-reason` (untruncated badges).
+- [x] Journey variant assertions (organize-notes desktop+mobile,
+      match-and-respond mobile). Evidence bundle reporter for hand-built
+      projects (`ui/test/support/bundleReporter.ts`; retry-deduped
+      assertions, real durations, `ui/dist` bundle size when built).
+- [x] Matrix cells/results/run-records carry `surfaceVariants`.
+      `decide()` groups surface-variant cells per `surfaceId/variantId`;
+      synthesized evidence marks gates only where backed (all-passed ⇒
+      plan/action; zero failed assertions ⇒ privacy proxy — reporter
+      console/network arrays are still empty, see §4.6; fresh clean axe
+      totals ⇒ automated a11y). Effect risk from graph `risk`, else
+      `normal` for presentation surfaces (§4.1).
+- [x] `promoteVariant()` seeds graph-only variants from their graph
+      entry; `auto-promote` accepts `surfaceId/variantId` and applies
+      the same risk resolution as `decide`.
+- [x] Outcomes 2026-12-09 (synthetic, provisional, reversible):
+      `board-fit-columns` PASS n=2 (`decision-decision-1796846070673`),
+      `sidebar-collapsed` PASS n=2 (`…1796846072549`) — both recorded,
+      **not promoted** (§3.1 freeze). `timeline-undated-lane` PASS n=2 →
+      **promoted**; `expanded-reason` PASS n=1 → **promoted** (graph
+      defaults flipped, `decisions.jsonl` entries written). Post-promotion
+      `uisg types` + `uisg skeleton --write` regenerated; check OK.
 
-- [x] `getSelectedVariant` parses hash query params
-      (precedence: surface hash > surface search > global hash >
-      global search > env > graph default), unit-tested.
-- [x] Real rendering differences + `data-uisg-variant` markers:
-  - `surface.notesview/board-fit-columns` — Board columns flex-fit
-    (`min-w-0`, no horizontal scroll) vs `board-scroll` default.
-  - `surface.notesview/sidebar-collapsed` — in board/map/timeline mode
-    the duplicate history rail is replaced by a slim arrange bar
-    (ArrangeMenu stays reachable); list mode unchanged.
-  - `surface.timelineview/timeline-undated-lane` — explicit
-    "Undated (N)" lane with selectable notes; absent in default.
-  - `surface.match-card/expanded-reason` — match badges and conflict
-    reasons render untruncated; default keeps truncation + `title`.
-- [x] Journey assertions gated on the run's variant env prove the
-      difference rendered (organize-notes, match-and-respond).
-- [x] Evidence bundle reporter for hand-built projects:
-      `ui/test/support/bundleReporter.ts`, active when
-      `NOTENTION_OPTIMIZE_RUN_ID` is set (matrix/`uisg run`); writes
-      per-test assertions + durations; skips when fixture already
-      wrote a bundle; bundle size measured from `ui/dist` when built.
-- [x] Matrix cells carry `surfaceVariants` (results, run records,
-      report, cell cache key).
-- [x] `decide()` understands surface-variant cells: aggregated
-      per `surfaceId/variantId`, evidence synthesized from the run
-      itself only where backed (passed cells ⇒ plan/action gates;
-      bundle console+request errors ⇒ privacy gate;
-      `manualA11yReview` via `a11yEvidence:'automated'` only when
-      fresh axe-audit totals are clean). Effect risk read from the
-      graph node `risk` field; presentation-only surfaces without one
-      default to `normal` (reversible tier) — see §4 open decision.
-- [x] `promoteVariant()` accepts graph-only variants (seeds the
-      `variants.json` record from the graph entry), so promotion writes
-      one coherent `defaultVariant` + `decisions.jsonl` entry.
-- [x] `auto-promote` accepts `surfaceId/variantId` decisions directly.
-- [x] `UrlRouter` preserves `variant` / `variant.*` hash params through
-      parse → canonical serialize (previously dropped on init, before any
-      surface mounted — the deeper cause of finding 1).
-- [x] Matrix evidence collected for notesview (docked baseline,
-      collapsed, board-fit), timeline (undated lane + dated-only
-      baseline), match-card (expanded-reason + compact baseline);
-      `decide` run per dimension against its baseline. Outcomes
-      2026-12-09 (all synthetic, provisional, reversible tier):
-  - `surface.notesview/board-fit-columns` — PASS (n=2),
-    `decision-decision-1796846070673` — recorded, **not promoted** (§3.1).
-  - `surface.notesview/sidebar-collapsed` — PASS (n=2),
-    `decision-decision-1796846072549` — recorded, **not promoted** (§3.1).
-  - `surface.timelineview/timeline-undated-lane` — PASS (n=2) →
-    **promoted** (`decision-decision-1796846116192`, run
-    `matrix_00MXGJLF609ZOZY97MKB`).
-  - `surface.match-card/expanded-reason` — PASS (n=1) → **promoted**
-    (`decision-decision-1796846233068`, run `matrix_00MXGJNYCPXORCAGOFAZ`).
-  Promotions applied only where the surface has a single variant
-  dimension (timelineview, match-card) — notesview has two dimensions
-  sharing one `defaultVariant` slot (§3.1). Post-promotion:
-  `uisg types` + `uisg skeleton --write` regenerated, `uisg check` OK,
-  optimize 281 tests, UI batched suites pass.
+Baseline for future matrix runs (reports are gitignored local artifacts;
+decision files + `decisions.jsonl` are the committed record):
+docked `matrix_00MXGJ4PYDY43BKQ9OSM`, board-fit `…00MXGJJ4O29IR478GAPH`,
+collapsed `…00MXGJJSF1V9IOKP11AM`, lane `…00MXGJLF609ZOZY97MKB`,
+dated-only `…00MXGJQBMS45H5J500C8`, compact `…00MXGJNAD5BSU5JBQB5I`,
+expanded `…00MXGJNYCPXORCAGOFAZ`.
 
-## 3. Remaining work (in dependency order)
+## 3. Remaining work (in dependency order; size + exit gate per item)
 
-### 3.1 Dimension-scoped defaults (blocks honest notesview promotion)
+### 3.1 Dimension-scoped defaults — pilot on notesview (M, ~1 d)
 
-`defaultVariant` is one slot per surface, but notesview carries two
-independent dimensions (sidebar × board). Promoting `board-fit-columns`
-would silently make Board the default mode on load via
-`applyVariantToView(default)`. Design: `surface.variants` gains
-`dimensions: { sidebar: {variants, default}, board: {…} }` (or
-`variantDimensions` side-map in graph), selection data emits per-dimension
-defaults, `getSelectedVariant(surface, dimension?)` resolves per
-dimension, `uisg explain` shows the winning combination. Migration keeps
-legacy `defaultVariant` as the sidebar dimension default. Until this
-lands, notesview candidates may collect decide PASS evidence but must not
-be auto-promoted.
+`defaultVariant` is one slot; notesview has two dimensions (sidebar ×
+board), so promoting `board-fit-columns` would make Board the load
+default via `applyVariantToView(default)`. Smallest design: add optional
+`variantDimensions: { sidebar: {variants:[…], default}, board: {…} }`
+side-map on the surface node (legacy `defaultVariant` = first dimension's
+default; single-dimension surfaces unchanged). Emit per-dimension defaults
+in `selectionData.ts`; split the merged zod enum in `seamProps.ts` per
+dimension; `getSelectedVariant(surfaceId, dimension?)`; update
+`applyVariantToView`, FlagsPanel/GraphEditor display. Generalize schema
+only after notesview promotes through it.
+**Exit:** `board-fit-columns` promoted without changing initial mode;
+collapsed evidence survives; `uisg check` OK; unit tests for per-dimension
+resolution. Unfreezes §4.2.
 
-### 3.2 Remaining P1.4 dimensions (render first, evidence second)
+### 3.2 Remaining P1.4 audit dimensions (S–M each)
 
-- `sidebar-tabs` — design the tabbed rail (tabs switch rail content
-  instead of duplicating the canvas list) inside `NoteHistoryRail`;
-  needs a rail API decision, not a CSS tweak.
-- `map-list-first` — audit premise first: current `MapView` puts the
-  empty-state overlay before the map container in DOM order, and the
-  "drop pin" control exists only when points exist. Re-derive the
-  defect from a fresh screenshot before modelling the variant.
-- `value-humanized` (`surface.propertyeditor`) — the audited surface is
-  an editor form, not the detail renderer. Find the actual raw-value
-  rendering sites (property widgets / note detail), then implement
-  ontology-aware formatting there; do not fork the editor.
-- `popover-reason` (match-card) — reason behind a popover button;
-  implement only if expanded-reason evidence does not settle the
-  dimension (prune rule: unused candidates get archive proposals).
+Render-first or archive, per dimension:
+- `sidebar-tabs`: needs a `NoteHistoryRail` API decision (tabs switch rail
+  content) — design note in `doc/decisions/` first, then render+assert.
+- `map-list-first`: premise re-audit with a fresh screenshot (current
+  MapView already DOM-orders empty-state before map container). If the
+  defect is gone, archive the candidate with a decision record — do not
+  re-model a fixed bug.
+- `value-humanized`: target-site audit first (audited surface is an
+  editor form, not the detail renderer; find raw-value rendering in
+  property widgets/detail views), then format there.
+- `popover-reason`: implement only if expanded-reason leaves the
+  dimension unsettled in a later matrix round; else archive (prune rule).
+**Exit per dimension:** rendering difference + journey assertion +
+decide PASS, or an archive decision record. No fifth state.
 
-### 3.3 P2.2 verification matrix cells
+### 3.3 Variant catalogue completeness (TODO45 §Catalogue, 13 rows)
 
-Profiles exist (`keyboard-only`, `screen-reader`, `low-bandwidth`,
-`rtl`, `reduced-motion`) and `LiveContextProvider` feeds the resolver,
-but no matrix cell proves re-resolution. Add journey assertions that
-switching emulation/settings re-resolves a surface without reload
-(e.g. RTL flips rail side; reduced-motion drops animation class;
-keyboard-only shows focus chrome), one dimension per cell.
+Graph-only modelling now (efficiency rule 2); rendering when un-gated.
+Current state → action:
 
-### 3.4 P2.4 seam-layer unification (merge gate = sync warnings 0)
+| Dimension | State today | Action |
+|---|---|---|
+| Notes layout | modelled (notesview) | §3.1 dimensions |
+| Sidebar in canvas | modelled; tabs label-only | §3.2 |
+| Match explanation | expanded promoted | §3.2 popover |
+| Confirmation style | `confirmationmodal` has only `dense` | model inline/typed candidates (graph-only) |
+| Onboarding | help-system variants label-only (§1.6) | §3.4 |
+| Empty states | `emptystate` 9 variants, all experimental, over cap | §3.4 prune+evidence |
+| Capture | describeitcomposer variants experimental | §3.4 audit |
+| Detail entry | propertyeditor `dense` experimental | §3.2 audit |
+| Publish | no variants modelled | model side-panel/diff candidates (graph-only) |
+| Theme/density | themes+profiles live (P2.2), not surface variants | §3.5 cells |
+| Navigation | `mobile-header` default-only | model bottom-bar/palette candidates (graph-only) |
+| Feed identity | unmodelled (needs P4 trust) | §3.11 tier audit |
+| Conflict handling | flow exists (`flow.ontology-conflict`), no surface variants | model merge/defer candidates (graph-only) |
 
-`uisg check` already reports sync warnings 0; the remaining work is
-making UISG the registry of record: seam definitions reference surface
-ids (validate), ontology UI hints reference property-widget variants,
-codegen outputs (`seamProps.ts`, `componentMap.ts`, `selectionData.ts`)
-carry `generatedFrom` and are regenerated in the same commit as any
-promotion (stale selectionData after promotion is the known footgun).
+**Exit:** every row is modelled-as-variants (any status) or has a
+recorded deferral reason in this table.
 
-### 3.5 P3.1 nightly matrix definition
+### 3.4 Label-only re-audit + prune + legacy-promoted inventory (M, ~1 d)
 
-Replace ad-hoc `--quick` runs with a named nightly profile:
-implemented flows × {desktop-1440, mobile-390} × {dark, light} ×
-{default, a11y-high-contrast}, bundles stored, `compare` vs baselines,
-drift = finding. Fold `ui/test/audit/*` results in as metric sources
-(axe totals already feed decide; add responsive/theme audit lines to
-`doc/uisg/metrics.json` producers). Wire the schedule when CI exists;
-until then document the exact command in `doc/uisg/README.md`.
+Sweep every surface with variants (19 surfaces). Per variant:
+render-or-archive. Known label-only: help-system (5), notecontextrail
+(1), notesview legacy `dense/compact/dense-ai/ai-dense-v2` (never
+evidenced; archive), mobile-* `default`-only entries, describeitcomposer
+(3), emptystate (9 → prune to ≤4 live per cap). Inventory legacy
+`promoted` statuses lacking `decisions.jsonl` entries (mobile-property-
+editor ×2, settings-directory ×2, timeline dated-only, map pin-first,
+propertyeditor value-raw, editormanager/matchitem/ontologyview dense,
+notesview docked/board-scroll): grandfather with a bulk decision record
+naming this inventory, or demote to candidate — decide once, record it
+(§4.4). Add a `check` rule: >4 live candidate variants per surface fails;
+every `promoted` variant has a decision record (seeded regression).
+**Exit:** `pnpm uisg check` enforces cap + decision-record rule, green.
 
-### 3.6 P2.3 skeleton fallback (Gate 3)
+### 3.5 P2.2 context re-resolution matrix cells (S, ~½ d)
 
-Unchanged from TODO45: after Gate 3 (Unified), promote
-`SkeletonRenderer` to a production-importable, dev-flagged fallback so a
-candidate flow with no component renders end-to-end. Do not start before
-the gate; §3.1's dimension model is a prerequisite input.
+Profiles exist (keyboard-only, screen-reader, low-bandwidth, rtl,
+reduced-motion) and `LiveContextProvider` feeds the resolver, but no cell
+proves re-resolution. Extend existing specs (keyboard-navigation,
+axe-audit, organize-notes) with env-gated assertions — no new specs:
+RTL flips rail side, reduced-motion drops animation, keyboard-only shows
+focus chrome, low-bandwidth picks light variants. One dimension per cell.
+**Exit:** ≥1 passing matrix cell per new dimension, recorded in a
+decision file (no promotion required — this proves P2.2, feeds §6).
 
-### 3.7 README2 Tier 0–3 graph coverage audit (P4 entry condition)
+### 3.6 Seam-layer registry of record (S)
 
-For every README2 tier item: intent → capability/effect (risk-classified)
-→ candidate flow → simulated journey must exist in the graph before any
-kernel ticket. Run the audit, fill gaps graph-only, and record the
-coverage table here. Kernel work itself stays sequenced per TODO41
-gates (TODO45 §4.3a stands).
+Already true: generated outputs carry generator headers (`seamProps.ts`,
+`componentMap.ts`, `selectionData.ts` regenerated with promotions in #19;
+stale-selectionData footgun closed by process §5). Remaining: validate
+seam definitions reference real surface ids (check rule), ontology UI
+hints reference property-widget variants (audit `PropertyEditor`/
+ontology components, then a sync warning). 
+**Exit:** `uisg sync` warnings still 0 with the new refs validated;
+adding a surface = 1 graph node + 1 component.
+
+### 3.7 Nightly matrix + metric completeness (M)
+
+Define the nightly recipe in `doc/uisg/README.md` (exists; currently only
+mentions matrix in passing): affected-first + sharded, not the full grid
+bluntly — implemented flows are journeys × {desktop-1440, mobile-390} ×
+{dark, light} × {default, a11y-high-contrast} would be ~136 cells;
+nightly = `--affected` subset + 4 shards + `--skip-cached`, full grid
+weekly/manual. Store bundles; `compare` vs baselines; drift = finding.
+Fold `ui/test/audit/*` into `doc/uisg/metrics.json` producers (axe totals
+already feed decide). Metric nodes: 13 planned — wire collector or delete
+each (no orphans, TODO45 §3.2). Reporter: capture console/network into
+bundles so the privacy gate is observation-backed (§4.6).
+**Exit:** documented command reproduces a sharded nightly run green;
+zero planned metric nodes without a collector-or-deletion decision.
+
+### 3.8 Evidence legibility: explain + changelog (S–M)
+
+`decide` writes a summary (`contexts`, cell count, per-surface metrics
+already present) into the committed decision file so reconstruction never
+depends on gitignored matrix reports. Then: `uisg explain <surfaceId>` —
+why this default for this context, what almost won, what evidence is
+missing (accelerant 10; dimension-aware after §3.1) — and a
+decisions→changelog generator (`decisions.jsonl` → promotion notes,
+accelerant 8, now feasible since #19 records real promotions).
+**Exit:** `uisg explain surface.match-card` answers from committed
+artifacts alone on a fresh clone.
+
+### 3.9 Caution-tier simulated evidence producer (M)
+
+Caution-tier promotion needs simulator personas in ≥2 contexts
+(`evidenceGate` simulated record exists; no producer). Wire the #17
+graph-based scenario generator (17 scenarios) to emit manifest entries
+(simulated sampleCount/contexts) per flow, consumed by `decide --evidence`.
+Until this lands, caution surfaces stay candidate — state it, don't fake it.
+**Exit:** one caution-risk surface promoted end-to-end with zero human
+evidence, labeled simulated/provisional.
+
+### 3.10 Gate-3-blocked items (do not start; dispositions recorded)
+
+Gate 3 (Unified) blocked (TODO41). Carried, not forgotten:
+- P2.3 skeleton fallback → production-importable (TODO45 §2.3; needs §3.1
+  input). Acceptance tension noted: TODO45 claims "generated fallback
+  renders any candidate flow" — true only as dev preview until Gate 3.
+- 12 planned flows (help ×6, empty-state ×3, mobile-property-editor,
+  settings-task/wizard): journeys land with their surfaces; help ×6 waits
+  on §3.4 help-system reality.
+- Accelerants 1/2/3/6/10 (TODO41 waiver required): one-spec compiler,
+  `uisg impact`, journey recorder, testId codemod, explain (explain pulled
+  forward to §3.8 — read-only, no new harness). Accelerant 5 (watch-mode
+  regen) and 7 (nightly mutation fuzz; seeded regressions now 7) ride
+  §3.7's nightly. Accelerant 4 (AI-drafted variants) exists, evidence-gated
+  by §1 discipline. Accelerant 9 (864-note corpus fixture) is a §3.11 input.
+
+### 3.11 P4 frontier coverage + P5 prerequisites (audit first, M)
+
+Procedure: extract README2 Tier 0–3 items → per item query graph
+(intent → capability/effect risk-classified → candidate flow → simulated
+journey) → coverage table appended to this section. Fill gaps graph-only.
+Carry TODO45 §4.4 explicitly: ontology convergence (39.1% → corpus-driven
+audit, corpus = accelerant-9 fixture), LM intent pipeline (flows +
+injection predicate), keys/encryption/recovery flows, relay
+centralization, i18n/RTL cells (→§3.5), corpus-scale perf cells (§3.7).
+Kernel work stays sequenced per TODO41 (§3.10 gates).
+P5 prerequisites (no separate P5 tasks): intent composer ← this audit;
+adaptive home ← §3.5; agent co-presence ← simulator multi-agent (#17,
+done); self-governing ontology ← `flow.ontology-conflict` (exists);
+shareable UI profiles ← #13 settings persistence (done; export/import UI
+rides settings); every modality ← §3.5.
+**Exit:** coverage table complete; every Tier item has graph coverage or
+a recorded gap with an owner section above.
 
 ## 4. Open decisions
 
-1. **Presentation-surface risk default.** Surfaces without a graph
-   `risk` field default to `normal` (reversible, synthetic evidence
-   promotes provisionally with auto-demotion on drift). Dissent path:
-   set `risk` on the surface node; consequential surfaces then require
-   human evidence. Ratify or amend per surface during §3.2.
-2. **Notesview promotion freeze** until §3.1 lands (evidence may be
-   collected; defaults must not flip).
-3. **Bundle size in dev-server runs.** When `ui/dist` is absent the
-   reporter omits `bundleSize`; collectors treat it as 0 and decide's
-   bundle-delta gate is inert. CI/preview runs (dist present) are the
-   source of truth for that gate.
+1. **Presentation-surface risk default.** Surfaces without graph `risk`
+   default to `normal` (reversible; synthetic promotes provisionally,
+   auto-demotion on drift). Set `risk` on the node to dissent. Ratify or
+   amend per surface during §3.2/§3.4.
+2. **Notesview promotion freeze** until §3.1 lands (evidence yes,
+   default flips no).
+3. **Bundle size in dev-server runs.** Absent `ui/dist`, reporter omits
+   `bundleSize` and the bundle-delta gate is inert; CI/preview runs are
+   that gate's source of truth.
+4. **Legacy `promoted` grandfathering** (§3.4): bulk decision record vs
+   demotion — decide in §3.4, default recommendation: grandfather named
+   inventory, require records henceforth (check-enforced).
+5. **Catalogue modelling depth** (§3.3): graph-only candidates now
+   (recommended, P4 rule) vs defer modelling until surfaces are built.
+6. **Privacy-gate backing.** Currently zero-failed-assertions proxy;
+   reporter console/network capture (§3.7) upgrades it to observation.
+   Until then, privacy= true in synth evidence means "no failed
+   assertions recorded", nothing more.
+7. **Decision-file naming.** `decide` writes `decision-decision-<ts>.json`
+   (runId already prefixed). Rename breaks tracked history; leave it,
+   document flag usage (§5).
 
 ## 5. Verification commands
 
 ```sh
-pnpm uisg check
-pnpm --filter @notention/optimize test   # decide/matrix/variants units
-pnpm --filter @notention/ui test         # batched UI unit tests
+pnpm uisg check                                # the gate (0 findings, sync 0)
+pnpm uisg analyze --strict                     # must agree with check
+pnpm --filter @notention/optimize test         # 281 tests (decide/matrix/variants/…)
+pnpm --filter @notention/ui test               # batched UI suites
+pnpm --filter @notention/ui exec tsc --noEmit  # UI typecheck 0
+
+# One P1.4 dimension end-to-end (baseline run first, then candidate):
 pnpm uisg matrix --journeys organize-notes --contexts desktop \
   --themes default --viewports desktop-1440 \
-  --surface-variant=surface.notesview=board-fit-columns
-pnpm uisg decide --matrix doc/uisg/matrix-<runId>.json
-pnpm uisg auto-promote --decision <decisionRunId>
+  --surface-variant=surface.notesview=sidebar-docked        # baseline
+pnpm uisg matrix --journeys organize-notes --contexts desktop \
+  --themes default --viewports desktop-1440 \
+  --surface-variant=surface.notesview=board-fit-columns     # candidate
+pnpm uisg decide --matrix doc/uisg/matrix-<candidateRunId>.json \
+                 --baseline doc/uisg/matrix-<baselineRunId>.json
+pnpm uisg auto-promote   # latest decision; or --decision decision-<ts>
+                         # (flag value is the ts part: file is
+                         #  decision-decision-<ts>.json, §4.7)
 ```
 
-After any promotion: regenerate selection data (`pnpm uisg types` or the
-`optimize` pipeline per `doc/uisg/README.md`), re-run `pnpm uisg check`,
-and commit graph + generated outputs together.
+After any promotion, regenerate **both** (learned in #19):
+`pnpm uisg types` and `pnpm uisg skeleton --write`, then `pnpm uisg check`,
+committing graph + generated outputs + decision file + `decisions.jsonl`
+together. Run records (`runs.jsonl`) and matrix reports are local
+artifacts — restore/ignore them at commit time; bundles live in
+`~/.notention/evidence`, never in-repo.
 
-## 6. Acceptance criteria (this plan)
+## 6. Acceptance criteria (this plan; numbers current at #19)
 
-- Every P1.4 dimension is either an evidence-backed promoted default, an
-  evidence-backed candidate with a rendering difference, or archived
-  with a decision record. No label-only variants.
-- `decisions.jsonl` alone reconstructs why each default won, for which
-  context, on what evidence class/sample count.
-- `pnpm uisg check` green on a fresh tree after every promotion batch.
-- Zero screenshot-audit findings remain as prose: each is a graph
-  variant with status or a shipped default (TODO45 P1.4 acceptance).
+- **Promotion integrity:** every `promoted` variant has a rendering
+  difference, a journey assertion, a matrix cell, and a
+  `decisions.jsonl` record (§1 discipline, §3.4 check-enforced).
+  Legacy promoted inventory dispositioned (§3.4/§4.4).
+- **Legibility:** committed `decision-*.json` + `decisions.jsonl` alone
+  reconstruct winner/context/evidence per surface (§3.8); matrix reports
+  are never load-bearing (gitignored).
+- **Dimensions:** ≥3 catalogue dimensions demonstrated end-to-end —
+  already met (notesview board, notesview sidebar, timeline, match-card
+  evidence; 2 promoted). Target by plan end: every §3.3 row modelled,
+  promoted-or-candidate-with-evidence, none label-only.
+- **Flows:** implemented flows with green journeys 17/29 → 100% of
+  *unblocked* flows (§3.10 gates the rest explicitly).
+- **Metrics:** zero planned metric nodes (§3.7); axe critical/serious 0;
+  typecheck 0; time-to-first-match ≤ golden-path baseline (metric exists).
+- **Tiers:** README2 Tier 0–3 graph coverage 100% or recorded gaps (§3.11).
+- **Caution tier:** ≥1 simulated-evidence promotion (§3.9) or an honest
+  "candidate-only" record per caution surface.
+- `pnpm uisg check` green on a fresh tree after every batch; zero
+  screenshot findings remain as prose (each is a variant or a default).
