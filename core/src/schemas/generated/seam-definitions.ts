@@ -72,8 +72,8 @@ export const SEAM_DEFINITIONS: SeamDefinition[] = [
             "observed"
         ],
         "version": "1.0.0",
-        "createdAt": "2026-12-09T21:26:15.513Z",
-        "updatedAt": "2026-12-09T21:26:15.513Z"
+        "createdAt": "2026-12-09T22:32:05.248Z",
+        "updatedAt": "2026-12-09T22:32:05.248Z"
     },
     {
         "id": "extraction-0",
@@ -118,8 +118,8 @@ export const SEAM_DEFINITIONS: SeamDefinition[] = [
             "observed"
         ],
         "version": "1.0.0",
-        "createdAt": "2026-12-09T21:26:15.513Z",
-        "updatedAt": "2026-12-09T21:26:15.513Z"
+        "createdAt": "2026-12-09T22:32:05.248Z",
+        "updatedAt": "2026-12-09T22:32:05.248Z"
     },
     {
         "id": "template-0",
@@ -153,8 +153,8 @@ export const SEAM_DEFINITIONS: SeamDefinition[] = [
             "observed"
         ],
         "version": "1.0.0",
-        "createdAt": "2026-12-09T21:26:15.513Z",
-        "updatedAt": "2026-12-09T21:26:15.513Z"
+        "createdAt": "2026-12-09T22:32:05.248Z",
+        "updatedAt": "2026-12-09T22:32:05.248Z"
     },
     {
         "id": "elicit-0",
@@ -205,8 +205,8 @@ export const SEAM_DEFINITIONS: SeamDefinition[] = [
             "observed"
         ],
         "version": "1.0.0",
-        "createdAt": "2026-12-09T21:26:15.513Z",
-        "updatedAt": "2026-12-09T21:26:15.513Z"
+        "createdAt": "2026-12-09T22:32:05.248Z",
+        "updatedAt": "2026-12-09T22:32:05.248Z"
     },
     {
         "id": "match-0",
@@ -267,8 +267,8 @@ export const SEAM_DEFINITIONS: SeamDefinition[] = [
             "observed"
         ],
         "version": "1.0.0",
-        "createdAt": "2026-12-09T21:26:15.513Z",
-        "updatedAt": "2026-12-09T21:26:15.513Z"
+        "createdAt": "2026-12-09T22:32:05.248Z",
+        "updatedAt": "2026-12-09T22:32:05.248Z"
     },
     {
         "id": "matches-panel-0",
@@ -302,8 +302,8 @@ export const SEAM_DEFINITIONS: SeamDefinition[] = [
             "observed"
         ],
         "version": "1.0.0",
-        "createdAt": "2026-12-09T21:26:15.513Z",
-        "updatedAt": "2026-12-09T21:26:15.513Z"
+        "createdAt": "2026-12-09T22:32:05.248Z",
+        "updatedAt": "2026-12-09T22:32:05.248Z"
     },
     {
         "id": "layout-0",
@@ -353,16 +353,6 @@ export const SEAM_DEFINITIONS: SeamDefinition[] = [
                     "board-fit-columns"
                 ]
             },
-            "densityVariant": {
-                "type": "enum",
-                "description": "Notes view density variant (density dimension)",
-                "options": [
-                    "dense",
-                    "compact",
-                    "dense-ai",
-                    "ai-dense-v2"
-                ]
-            },
             "defaultMode": {
                 "type": "enum",
                 "description": "Default browse mode",
@@ -392,8 +382,8 @@ export const SEAM_DEFINITIONS: SeamDefinition[] = [
             "observed"
         ],
         "version": "1.0.0",
-        "createdAt": "2026-12-09T21:26:15.513Z",
-        "updatedAt": "2026-12-09T21:26:15.513Z"
+        "createdAt": "2026-12-09T22:32:05.248Z",
+        "updatedAt": "2026-12-09T22:32:05.248Z"
     },
     {
         "id": "intent-0",
@@ -442,8 +432,8 @@ export const SEAM_DEFINITIONS: SeamDefinition[] = [
             "observed"
         ],
         "version": "1.0.0",
-        "createdAt": "2026-12-09T21:26:15.513Z",
-        "updatedAt": "2026-12-09T21:26:15.513Z"
+        "createdAt": "2026-12-09T22:32:05.248Z",
+        "updatedAt": "2026-12-09T22:32:05.248Z"
     },
     {
         "id": "display-0",
@@ -474,8 +464,8 @@ export const SEAM_DEFINITIONS: SeamDefinition[] = [
             "observed"
         ],
         "version": "1.0.0",
-        "createdAt": "2026-12-09T21:26:15.513Z",
-        "updatedAt": "2026-12-09T21:26:15.513Z"
+        "createdAt": "2026-12-09T22:32:05.248Z",
+        "updatedAt": "2026-12-09T22:32:05.248Z"
     },
     {
         "id": "explain-0",
@@ -504,8 +494,8 @@ export const SEAM_DEFINITIONS: SeamDefinition[] = [
             "observed"
         ],
         "version": "1.0.0",
-        "createdAt": "2026-12-09T21:26:15.513Z",
-        "updatedAt": "2026-12-09T21:26:15.513Z"
+        "createdAt": "2026-12-09T22:32:05.248Z",
+        "updatedAt": "2026-12-09T22:32:05.248Z"
     },
     {
         "id": "ontology-0",
@@ -530,8 +520,8 @@ export const SEAM_DEFINITIONS: SeamDefinition[] = [
             "observed"
         ],
         "version": "1.0.0",
-        "createdAt": "2026-12-09T21:26:15.513Z",
-        "updatedAt": "2026-12-09T21:26:15.513Z"
+        "createdAt": "2026-12-09T22:32:05.248Z",
+        "updatedAt": "2026-12-09T22:32:05.248Z"
     },
     {
         "id": "render-0",
@@ -557,8 +547,8 @@ export const SEAM_DEFINITIONS: SeamDefinition[] = [
             "observed"
         ],
         "version": "1.0.0",
-        "createdAt": "2026-12-09T21:26:15.513Z",
-        "updatedAt": "2026-12-09T21:26:15.513Z"
+        "createdAt": "2026-12-09T22:32:05.248Z",
+        "updatedAt": "2026-12-09T22:32:05.248Z"
     }
 ];
 
@@ -793,16 +783,6 @@ export const STRATEGY_CONFIGS = [
                 "options": [
                     "board-scroll",
                     "board-fit-columns"
-                ]
-            },
-            "densityVariant": {
-                "type": "enum",
-                "description": "Notes view density variant (density dimension)",
-                "options": [
-                    "dense",
-                    "compact",
-                    "dense-ai",
-                    "ai-dense-v2"
                 ]
             },
             "defaultMode": {

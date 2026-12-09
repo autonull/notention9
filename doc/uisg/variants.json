@@ -1,36 +1,40 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T21:27:40.050Z",
+  "updatedAt": "2026-12-09T22:30:34.290Z",
   "variants": [
     {
       "surface": "surface.confirmationmodal",
       "id": "dense",
+      "updatedAt": "2026-12-09T22:30:21.247Z",
       "template": "item",
       "description": "Dense list view for mobile",
-      "status": "experimental"
+      "status": "archived"
     },
     {
       "surface": "surface.describeitcomposer",
       "id": "contextual-hint",
+      "updatedAt": "2026-12-09T22:30:19.386Z",
       "template": "inline-promo",
       "description": "Contextual hint based on user behavior",
-      "status": "experimental",
+      "status": "archived",
       "metrics": {}
     },
     {
       "surface": "surface.describeitcomposer",
       "id": "pulse",
+      "updatedAt": "2026-12-09T22:30:15.795Z",
       "template": "inline-promo",
       "description": "Pulsing animation variant",
-      "status": "experimental",
+      "status": "archived",
       "metrics": {}
     },
     {
       "surface": "surface.describeitcomposer",
       "id": "tooltip",
+      "updatedAt": "2026-12-09T22:30:17.570Z",
       "template": "inline-promo",
       "description": "Tooltip on hover variant",
-      "status": "experimental",
+      "status": "archived",
       "metrics": {}
     },
     {
@@ -46,17 +50,19 @@
     {
       "surface": "surface.emptystate",
       "id": "chat",
+      "updatedAt": "2026-12-09T22:30:30.698Z",
       "template": "empty-state",
       "description": "Chat view - no conversations",
-      "status": "experimental",
+      "status": "archived",
       "metrics": {}
     },
     {
       "surface": "surface.emptystate",
       "id": "map",
+      "updatedAt": "2026-12-09T22:30:27.104Z",
       "template": "empty-state",
       "description": "Map view - no locations",
-      "status": "experimental",
+      "status": "archived",
       "metrics": {}
     },
     {
@@ -86,41 +92,46 @@
     {
       "surface": "surface.emptystate",
       "id": "notes-search",
+      "updatedAt": "2026-12-09T22:30:25.330Z",
       "template": "empty-state",
       "description": "Notes view - search results empty",
-      "status": "experimental",
+      "status": "archived",
       "metrics": {}
     },
     {
       "surface": "surface.emptystate",
       "id": "ontology",
+      "updatedAt": "2026-12-09T22:30:32.517Z",
       "template": "empty-state",
       "description": "Ontology view - no schemas",
-      "status": "experimental",
+      "status": "archived",
       "metrics": {}
     },
     {
       "surface": "surface.emptystate",
       "id": "skills",
+      "updatedAt": "2026-12-09T22:30:34.280Z",
       "template": "empty-state",
       "description": "Skills view - no skills",
-      "status": "experimental",
+      "status": "archived",
       "metrics": {}
     },
     {
       "surface": "surface.emptystate",
       "id": "timeline",
+      "updatedAt": "2026-12-09T22:30:28.838Z",
       "template": "empty-state",
       "description": "Timeline view - no dates",
-      "status": "experimental",
+      "status": "archived",
       "metrics": {}
     },
     {
       "surface": "surface.help-system",
       "id": "contextual",
+      "updatedAt": "2026-12-09T22:30:05.081Z",
       "template": "help-system",
       "description": "Contextual help variant with proactive triggers",
-      "status": "experimental",
+      "status": "archived",
       "metrics": {}
     },
     {
@@ -214,33 +225,37 @@
     {
       "surface": "surface.mobile-arrange-menu",
       "id": "default",
+      "updatedAt": "2026-12-09T22:30:08.660Z",
       "template": "bottom-sheet",
       "description": "Standard bottom sheet",
-      "status": "experimental",
+      "status": "archived",
       "metrics": {}
     },
     {
       "surface": "surface.mobile-context-rail",
       "id": "default",
+      "updatedAt": "2026-12-09T22:30:10.450Z",
       "template": "bottom-tabs",
       "description": "Standard bottom tabs",
-      "status": "experimental",
+      "status": "archived",
       "metrics": {}
     },
     {
       "surface": "surface.mobile-header",
       "id": "default",
+      "updatedAt": "2026-12-09T22:30:12.209Z",
       "template": "header-compact",
       "description": "Standard compact header",
-      "status": "experimental",
+      "status": "archived",
       "metrics": {}
     },
     {
       "surface": "surface.mobile-map",
       "id": "default",
+      "updatedAt": "2026-12-09T22:30:13.984Z",
       "template": "map-full",
       "description": "Standard mobile map",
-      "status": "experimental",
+      "status": "archived",
       "metrics": {}
     },
     {
@@ -266,20 +281,22 @@
     {
       "surface": "surface.notecontextrail",
       "id": "dense",
+      "updatedAt": "2026-12-09T22:30:06.907Z",
       "template": "item",
       "description": "Dense list view for mobile",
-      "status": "experimental"
+      "status": "archived"
     },
     {
       "surface": "surface.notesview",
       "id": "ai-dense-v2",
+      "updatedAt": "2026-12-09T22:30:03.251Z",
       "template": "item",
       "strategyOverrides": {
         "layout": "stacked",
         "display": "inline"
       },
       "description": "Dense list view for mobile",
-      "status": "experimental"
+      "status": "archived"
     },
     {
       "surface": "surface.notesview",
@@ -303,27 +320,30 @@
     {
       "surface": "surface.notesview",
       "id": "compact",
+      "updatedAt": "2026-12-09T22:29:59.632Z",
       "template": "item",
       "description": "Compact desktop view",
-      "status": "experimental"
+      "status": "archived"
     },
     {
       "surface": "surface.notesview",
       "id": "dense",
+      "updatedAt": "2026-12-09T22:29:57.849Z",
       "template": "item",
       "description": "Dense list view for mobile",
-      "status": "experimental"
+      "status": "archived"
     },
     {
       "surface": "surface.notesview",
       "id": "dense-ai",
+      "updatedAt": "2026-12-09T22:30:01.425Z",
       "template": "item",
       "strategyOverrides": {
         "layout": "stacked",
         "display": "inline"
       },
       "description": "Dense list view for mobile",
-      "status": "experimental"
+      "status": "archived"
     },
     {
       "surface": "surface.notesview",
@@ -359,9 +379,10 @@
     {
       "surface": "surface.propertyeditor",
       "id": "dense",
+      "updatedAt": "2026-12-09T22:30:23.329Z",
       "template": "item",
       "description": "Dense list view for mobile",
-      "status": "experimental"
+      "status": "archived"
     },
     {
       "surface": "surface.propertyeditor",

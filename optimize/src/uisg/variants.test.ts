@@ -190,6 +190,19 @@ describe('variant registry', () => {
         expect(node().variantDimensions!.board.default).toBe('board-b');
     });
 
+    it('archive removes the variant from its dimension and drops empty dimensions (§3.4)', () => {
+        const dimNode = () => (JSON.parse(readFileSync(graphPath, 'utf8')).nodes
+            .find((n: { id: string }) => n.id === 'surface.dim')) as UisgSurface;
+
+        archiveVariant('surface.dim', 'board-a');
+        expect(dimNode().variantDimensions!.board.variants).toEqual(['board-b']);
+        expect(dimNode().variantDimensions!.board.default).toBeUndefined();
+        archiveVariant('surface.dim', 'board-b');
+        expect(dimNode().variantDimensions!.board).toBeUndefined();
+        expect(dimNode().defaultVariant).toBe('sidebar-a');
+        expect(validateGraph(JSON.parse(readFileSync(graphPath, 'utf8'))).ok).toBe(true);
+    });
+
     it('keeps a variant without human evidence as candidate', () => {
         createVariant('surface.test', 'guarded', { description: 'Guarded' });
 

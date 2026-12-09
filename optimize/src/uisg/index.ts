@@ -28,7 +28,7 @@ export * from './matrix.js';
 export * from './diff.js';
 
 // Records exports (avoid FindingStatus conflict with finding.js, Provenance conflict with synthesis)
-export { appendRunRecord, loadRuns, loadDecisions, loadFindings, markFindingFixed, verifyFinding, transitionLifecycle, updateImplementationStatus, type LifecycleTransition, type DecisionRecord, type RunRecord, type FindingRecord, type EvidenceBundle as UisgEvidenceBundle, type Provenance as UisgProvenance, type LifecycleStatus, type ImplementationStatus, type EvidenceSource, type FindingStatus as UisgFindingStatus, type NodeRecord } from './records.js';
+export { appendRunRecord, loadRuns, loadDecisions, loadVariantPromotionRecords, variantPromotionKeys, loadFindings, markFindingFixed, verifyFinding, transitionLifecycle, updateImplementationStatus, type LifecycleTransition, type DecisionRecord, type VariantPromotionRecord, type RunRecord, type FindingRecord, type EvidenceBundle as UisgEvidenceBundle, type Provenance as UisgProvenance, type LifecycleStatus, type ImplementationStatus, type EvidenceSource, type FindingStatus as UisgFindingStatus, type NodeRecord } from './records.js';
 
 // Compare exports (avoid EvidenceBundle conflict with evidence.js, loadBundle conflict with replay.js)
 export { compareBundles, loadBundle as loadUisgBundle, type BundleSummary, type BundleComparison } from './compare.js';

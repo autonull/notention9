@@ -79,6 +79,26 @@
         "nodeId": "surface.editormanager"
       },
       "expectedCode": "variant-as-surface"
+    },
+    {
+      "id": "reg-integrity-promoted-without-decision",
+      "family": "integrity",
+      "description": "A variant is promoted with no decisions.jsonl record (TODO46 §3.4 promotion integrity).",
+      "mutation": {
+        "kind": "promote-undocumented-variant",
+        "nodeId": "surface.editormanager"
+      },
+      "expectedCode": "promoted-without-decision"
+    },
+    {
+      "id": "reg-integrity-variant-cap-exceeded",
+      "family": "integrity",
+      "description": "A surface accumulates more than 4 live candidate variants (TODO46 §3.4 cap).",
+      "mutation": {
+        "kind": "exceed-variant-cap",
+        "nodeId": "surface.editormanager"
+      },
+      "expectedCode": "variant-cap-exceeded"
     }
   ]
 }

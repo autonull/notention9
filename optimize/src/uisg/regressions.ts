@@ -18,7 +18,9 @@ export type MutationKind =
     | 'rename-cancel-branch'
     | 'strip-result-assertion'
     | 'strip-surface-grounding'
-    | 'variant-as-surface';
+    | 'variant-as-surface'
+    | 'promote-undocumented-variant'
+    | 'exceed-variant-cap';
 
 export interface RegressionMutation {
     kind: MutationKind;
@@ -124,6 +126,24 @@ export function applyMutation(graph: UisgGraph, mutation: RegressionMutation): U
             if (node) node.id = `variant.${node.id.replace(/^surface\./, '')}`;
             break;
         }
+        case 'promote-undocumented-variant': {
+            const node = next.nodes.find(n => n.id === nodeId && n.type === 'surface');
+            if (node?.type === 'surface') {
+                node.variants = { 'seeded-undocumented': { description: 'Seeded regression: promoted without a decision record', status: 'promoted' } };
+                node.defaultVariant = 'seeded-undocumented';
+            }
+            break;
+        }
+        case 'exceed-variant-cap': {
+            const node = next.nodes.find(n => n.id === nodeId && n.type === 'surface');
+            if (node?.type === 'surface') {
+                node.variants = Object.fromEntries(Array.from({ length: 5 }, (_, i) => [
+                    `seeded-cap-${i + 1}`,
+                    { description: `Seeded regression: live candidate ${i + 1} over the cap`, status: 'experimental' as const },
+                ]));
+            }
+            break;
+        }
         
     }
     return next;
@@ -136,10 +156,11 @@ export function loadRegressionCatalogue(file: string = CATALOGUE_FILE): Regressi
 export function runSeededRegressions(
     graph: UisgGraph,
     catalogue: RegressionCatalogue,
-    journeyIds: ReadonlySet<string>
+    journeyIds: ReadonlySet<string>,
+    decisionRecords?: ReadonlySet<string> | undefined
 ): RegressionOutcome[] {
     return catalogue.seeds.map(seed => {
-        const findings = analyzeGraph(applyMutation(graph, seed.mutation), { journeyIds });
+        const findings = analyzeGraph(applyMutation(graph, seed.mutation), { journeyIds, decisionRecords });
         const codes = new Set(findings.map(({ issue }) => issue));
         return {
             seedId: seed.id,

@@ -6,6 +6,7 @@
 import { ROOT } from '../paths.js';
 import { loadGraph, type UisgGraph, uiTestIds } from '../cliUtils.js';
 import { collectFindings } from '../analyze.js';
+import { variantPromotionKeys } from '../records.js';
 import { getAllJourneys } from '../../registry.js';
 import type { Flags } from './sharedTypes.js';
 import { resolve } from 'node:path';
@@ -21,7 +22,7 @@ export async function runAnalyze(
     const rawGraph = JSON.parse(readFileSync(file, 'utf8'));
     const graph = rawGraph as UisgGraph;
     const journeys = getAllJourneys();
-    const findings = collectFindings(graph, journeys, uiTestIds(), true);
+    const findings = collectFindings(graph, journeys, uiTestIds(), true, variantPromotionKeys());
     const highFindings = findings.filter(f => f.severity === 'high');
     
     if (json) {

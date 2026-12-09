@@ -177,6 +177,7 @@ function semanticIssues(graph: UisgGraph): GraphIssue[] {
                 for (const vid of spec.variants) {
                     if (!declared.has(vid)) issues.push(issue('error', 'variant-dimension-unknown', `${node.id} dimension ${dim} lists unknown variant ${vid}`, node.id));
                     if (seen.has(vid)) issues.push(issue('error', 'variant-dimension-overlap', `${node.id} variant ${vid} belongs to more than one dimension`, node.id));
+                    if (node.variants?.[vid]?.status === 'archived') issues.push(issue('error', 'variant-dimension-archived', `${node.id} dimension ${dim} lists archived variant ${vid}`, node.id));
                     seen.add(vid);
                 }
                 if (spec.default && !spec.variants.includes(spec.default))

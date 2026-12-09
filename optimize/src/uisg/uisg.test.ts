@@ -17,7 +17,7 @@ import { rankItems, loadPriority } from './rank.js';
 import { selectFeature, loadSelection } from './select.js';
 import { loadGraph } from './cliUtils.js';
 import { canonicalize, roundTripTest, diffGraphs } from './canonicalize.js';
-import { appendRunRecord, loadRuns, appendDecision, loadDecisions, appendFinding, loadFindings, markFindingFixed, verifyFinding, transitionLifecycle } from './records.js';
+import { appendRunRecord, loadRuns, appendDecision, loadDecisions, variantPromotionKeys, appendFinding, loadFindings, markFindingFixed, verifyFinding, transitionLifecycle } from './records.js';
 import { adoptFlow } from './adopt.js';
 import { loadRegressionCatalogue, runSeededRegressions } from './regressions.js';
 import { buildManifest, loadManifest } from './manifest.js';
@@ -162,6 +162,25 @@ describe('analyzeGraph', () => {
         const issues = analyzeGraph(clone(), { requireSeamCoverage: true }).map(({ issue }) => issue);
         expect(issues).toContain('seam-without-capability');
         expect(analyzeGraph(clone()).map(({ issue }) => issue)).not.toContain('seam-without-capability');
+    });
+
+    it('flags live candidate variants over the cap (§3.4)', () => {
+        const graph = clone();
+        const surface = graph.nodes.find(n => n.id === 'surface.test') as Extract<UisgGraph['nodes'][number], { type: 'surface' }>;
+        surface.variants = Object.fromEntries(Array.from({ length: 5 }, (_, i) => [`v${i}`, { description: `v${i}`, status: 'experimental' as const }]));
+        expect(analyzeGraph(graph).map(({ issue }) => issue)).toContain('variant-cap-exceeded');
+        delete surface.variants!.v4;
+        expect(analyzeGraph(graph).map(({ issue }) => issue)).not.toContain('variant-cap-exceeded');
+    });
+
+    it('flags promoted variants without a decision record only when records are supplied (§3.4)', () => {
+        const graph = clone();
+        const surface = graph.nodes.find(n => n.id === 'surface.test') as Extract<UisgGraph['nodes'][number], { type: 'surface' }>;
+        surface.variants = { shipped: { description: 'Shipped', status: 'promoted' } };
+        surface.defaultVariant = 'shipped';
+        expect(analyzeGraph(graph).map(({ issue }) => issue)).not.toContain('promoted-without-decision');
+        expect(analyzeGraph(graph, { decisionRecords: new Set() }).map(({ issue }) => issue)).toContain('promoted-without-decision');
+        expect(analyzeGraph(graph, { decisionRecords: new Set(['surface.test/shipped']) }).map(({ issue }) => issue)).not.toContain('promoted-without-decision');
     });
 
     it('flags untargeted steps and stale journey links', () => {
@@ -615,7 +634,7 @@ describe('seeded regressions', () => {
     const journeyIds = new Set(getAllJourneys().map(({ id }) => id));
 
     it('detects every seeded regression', () => {
-        const outcomes = runSeededRegressions(graph, catalogue, journeyIds);
+        const outcomes = runSeededRegressions(graph, catalogue, journeyIds, variantPromotionKeys());
         expect(outcomes).toHaveLength(catalogue.seeds.length);
         expect(outcomes.filter(outcome => !outcome.detected)).toEqual([]);
     });

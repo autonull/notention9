@@ -177,13 +177,7 @@ export const notesViewParamSpec: ParamSpec = {
         options: ['board-scroll', 'board-fit-columns'],
         mechanism: 'NotesView.tsx reads the board dimension to determine Board column layout. Affects: horizontal overflow on narrow widths.'
     },
-    densityVariant: {
-        type: 'enum',
-        description: 'Notes view density variant (density dimension)',
-        options: ['dense', 'compact', 'dense-ai', 'ai-dense-v2'],
-        mechanism: 'ViewNavigationContext maps the density dimension to app density settings. Affects: information density.'
-    },
-    defaultMode: { 
+    defaultMode: {
         type: 'enum', 
         description: 'Default browse mode', 
         default: 'list', 

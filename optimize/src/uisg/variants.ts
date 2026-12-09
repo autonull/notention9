@@ -221,7 +221,13 @@ export function archiveVariant(surface: string, id: string): VariantRecord {
         variant.updatedAt = new Date().toISOString();
         const dim = dimensionOf(node, id);
         if (dim) {
-            if (dim[1].default === id) dim[1].default = latestPromotedIn(node, dim[1].variants, id);
+            const [dimName, spec] = dim;
+            spec.variants = spec.variants.filter(v => v !== id);
+            if (spec.default === id) spec.default = latestPromotedIn(node, spec.variants, id);
+            for (const [ctx, vid] of Object.entries(spec.contextDefaults ?? {}))
+                if (vid === id) delete spec.contextDefaults![ctx];
+            if (spec.contextDefaults && !Object.keys(spec.contextDefaults).length) delete spec.contextDefaults;
+            if (!spec.variants.length) delete node.variantDimensions![dimName];
             syncLegacyDefault(node);
         } else if (node.defaultVariant === id) {
             node.defaultVariant = undefined;

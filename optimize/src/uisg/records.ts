@@ -129,6 +129,27 @@ export function loadDecisions(): DecisionRecord[] {
     }
 }
 
+/** Variant-promotion lines in decisions.jsonl (written by promoteVariant). */
+export interface VariantPromotionRecord {
+    type: 'variant-promotion';
+    surface: string;
+    variant: string;
+    status: string;
+    at?: string | undefined;
+    [key: string]: unknown;
+}
+
+export function loadVariantPromotionRecords(): VariantPromotionRecord[] {
+    return (loadDecisions() as unknown as Array<Record<string, unknown>>)
+        .filter((r): r is VariantPromotionRecord =>
+            r.type === 'variant-promotion' && typeof r.surface === 'string' && typeof r.variant === 'string');
+}
+
+/** `${surfaceId}/${variantId}` keys for every recorded variant promotion. */
+export function variantPromotionKeys(records: VariantPromotionRecord[] = loadVariantPromotionRecords()): Set<string> {
+    return new Set(records.map(r => `${r.surface}/${r.variant}`));
+}
+
 export function loadFindings(): FindingRecord[] {
     try {
         const content = readFileSync(FINDINGS_FILE, 'utf8');

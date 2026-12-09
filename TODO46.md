@@ -5,21 +5,26 @@ pass same day). **This file is the single current plan.** TODO45 remains
 the historical record (objectives §0, catalogue, accelerants, P5 live
 there); do not append continuations to it — new work lands here.
 
-**Gate baseline (verified 2026-12-09, continuation #21):**
+**Gate baseline (verified 2026-12-09, continuation #22):**
 `pnpm uisg check` CHECK OK (0 findings, sync warnings 0, seeded
-regressions 7/7, dead modules 0, variants export current), graph 267
-nodes, flows 17/29 implemented, graph variant store 49 records (15
-promoted / 5 candidate / 29 experimental; board-fit-columns promoted
-as the notesview board-dimension default, §2d), metric nodes 13
-implemented / 13 planned, optimize 288 tests, core 1186 tests, UI
-batched suites pass, all three typecheck programs 0. M1 demonstrated
-(U9): mobile board-fit active with no URL params (journey + unit).
+regressions 9/9, dead modules 0, variant audit OK, variants export
+current), graph 267 nodes, flows 17/29 implemented, graph variant
+store 49 records (15 promoted / 5 candidate / 8 experimental /
+21 archived, §2e), metric nodes 13 implemented / 13 planned,
+optimize 291 tests, core 1186 tests (1185 pass; 1 timing flake,
+standalone green), UI batched suites pass, all three typecheck
+programs 0. M1 demonstrated (U9): mobile board-fit active with no
+URL params (journey + unit).
 
 **Qualification:** TODO45 #1–#18 status claims ("P2.1 complete", "P2.2
 core wired") were made under pre-#19 evidence standards. §1 finding 2
 extends beyond notesview: context-rail and help-system variants are also
-label-only (verified §3.4). Treat #1–#18 machinery claims as standing,
-runtime-resolution claims as pending the §3.4 re-audit.
+label-only (verified §3.4). **[corrected #22, §2e: the §3.4 re-audit
+found help-system variants do render (`HelpSystemWrapper` branches on
+the resolved variant; only `contextual` was label-only and is now
+archived), while context-rail `dense` was a single-variant density
+label and is archived.]** Treat #1–#18 machinery claims as standing,
+runtime-resolution claims as pending the §3.4 re-audit. **[done #22]**
 
 **Efficiency rules (bind all §3 items):**
 1. Reuse existing journeys/commands; extend specs with env-gated
@@ -359,6 +364,77 @@ inventory (12 named in §2c; cap + decision-record check rules) →
 cells → U7 flake / U8 matrix cost → §3.6–3.11. Caution tier (§3.9)
 still blocked on a simulated-evidence producer.
 
+## 2e. Continuation #22 — §3.4 label-only prune + legacy-promoted inventory (2026-12-09)
+
+Rule used for every variant: live = resolver-read by a shipped
+component, or a §3.2/§3.3-owned candidate; otherwise archived
+(records stay in the graph as history; the runtime resolver treats
+archived as undeclared). 49 records: 15 promoted / 5 candidate /
+8 experimental / 21 archived.
+
+- [x] **Check rules (§3.4 exit):** `analyzeGraph` now emits
+      `variant-cap-exceeded` (>4 live experimental+candidate variants
+      per surface, unconditional) and `promoted-without-decision`
+      (every promoted variant needs a `decisions.jsonl`
+      variant-promotion record; opt-in via `decisionRecords`, wired
+      in `check` + `analyze --strict` so they agree). Two seeded
+      regressions added (9/9): `promote-undocumented-variant`,
+      `exceed-variant-cap`. `check` prints a `variant audit:` line;
+      `validate` rejects dimensions listing archived variants;
+      `archiveVariant` removes the variant from its dimension (empty
+      dimension deleted).
+- [x] **Legacy-promoted inventory (§4.4 decided: grandfather):**
+      bulk records appended for the 12 named in §2c
+      (editormanager/matchitem/ontologyview `dense`, mapview
+      `map-pin-first`, mobile-property-editor ×2, settings-directory
+      ×2, propertyeditor `value-raw`, notesview `sidebar-docked` +
+      `board-scroll`, timeline `timeline-dated-only`), each marked
+      `evidenceClass: grandfathered`, provisional, sampleCount 0,
+      with the §3.4/§4.4 reason — they claim no evidence; records
+      are required henceforth, check-enforced. Demotion rejected:
+      several are sole defaults of generated surfaces.
+- [x] **Archived as label-only (21):** notesview density four
+      (`dense/compact/dense-ai/ai-dense-v2` — all mapped to the same
+      app density; density dimension removed, `densityVariant`
+      removed from core `notesViewParamSpec`, `applyDensityVariant`
+      deleted; startup no longer force-sets compact density),
+      help-system `contextual` (the other four render via
+      `HelpSystemWrapper` branches — §1.6 corrected above; the
+      unread localStorage help-variant write deleted),
+      notecontextrail `dense` (single-variant label; its
+      density-setting effect deleted), mobile-arrange-menu /
+      mobile-context-rail / mobile-header / mobile-map `default`
+      (planned-surface placeholders), describeitcomposer ×3
+      (component renders per-prop but no shipped caller passes it;
+      revival = wire + resolver-read, then unarchive),
+      confirmationmodal `dense` (single-variant label; §3.3 models
+      inline/typed), propertyeditor `dense` (copy-paste template
+      label, no reader; `value-*` pair stays for §3.2), emptystate
+      ×6 (`notes-search/map/timeline/chat/ontology/skills`; kept
+      `notes-all/network/matches` — the three flow-backed contexts).
+- [x] **Kept live, by the rule:** notesview sidebar ×3 + board ×2
+      (render + §3.2 owns tabs/collapsed-promotion), match-card
+      `compact` (baseline branch of MatchItem) + `popover-reason`
+      (§3.2), mapview `map-list-first` (§3.2), propertyeditor
+      `value-humanized` (§3.2), help-system ×4, emptystate ×3,
+      all 15 promoted (3 with #19/#21 evidence records, 12
+      grandfathered above).
+- [x] **Verified:** `pnpm uisg check` CHECK OK (variant audit OK,
+      seeded 9/9); `analyze --strict` 0 findings, exit 0; optimize
+      291 tests; UI batched suites pass; tsc 0 (optimize/UI/core);
+      core 1185/1186 (FaultInjection AI-timeout flake under parallel
+      load; passes standalone, unrelated to this change);
+      organize-notes desktop + mobile journeys pass, and desktop
+      passes again with `sidebar-collapsed` env variant (evidence
+      survives the density removal). Regenerated: variants export,
+      seam-definitions, seamProps, selectionData, skeleton.
+
+Remaining after #22, in order: §3.2 audit dimensions (sidebar-tabs
+design note → map-list-first re-audit → value-humanized target-site
+audit → popover-reason disposition) → §3.3 catalogue modelling →
+§3.5 context cells → U7 flake / U8 matrix cost → §3.6–3.11. Caution
+tier (§3.9) still blocked on a simulated-evidence producer.
+
 ## 3. Remaining work (in dependency order; size + exit gate per item)
 
 ### 3.1 Dimension-scoped defaults — pilot on notesview (M, ~1 d)
@@ -404,14 +480,14 @@ Current state → action:
 | Notes layout | modelled (notesview) | §3.1 dimensions |
 | Sidebar in canvas | modelled; tabs label-only | §3.2 |
 | Match explanation | expanded promoted | §3.2 popover |
-| Confirmation style | `confirmationmodal` has only `dense` | model inline/typed candidates (graph-only) |
-| Onboarding | help-system variants label-only (§1.6) | §3.4 |
-| Empty states | `emptystate` 9 variants, all experimental, over cap | §3.4 prune+evidence |
-| Capture | describeitcomposer variants experimental | §3.4 audit |
-| Detail entry | propertyeditor `dense` experimental | §3.2 audit |
+| Confirmation style | `dense` archived #22 (single-variant label) | model inline/typed candidates (graph-only) |
+| Onboarding | help-system ×4 render live; `contextual` archived #22 (corrects §1.6) | §3.10 help flows when surfaces land |
+| Empty states | `emptystate` ×3 live (flow-backed), ×6 archived #22 | evidence per kept context when flows unblock (§3.10) |
+| Capture | describeitcomposer ×3 archived #22 (no shipped caller) | wire promo + resolver-read, then unarchive |
+| Detail entry | propertyeditor `dense` archived #22; `value-*` remain | §3.2 audit |
 | Publish | no variants modelled | model side-panel/diff candidates (graph-only) |
 | Theme/density | themes+profiles live (P2.2), not surface variants | §3.5 cells |
-| Navigation | `mobile-header` default-only | model bottom-bar/palette candidates (graph-only) |
+| Navigation | `mobile-header` `default` archived #22 (×4 mobile placeholders) | model bottom-bar/palette candidates (graph-only) |
 | Feed identity | unmodelled (needs P4 trust) | §3.11 tier audit |
 | Conflict handling | flow exists (`flow.ontology-conflict`), no surface variants | model merge/defer candidates (graph-only) |
 
@@ -433,6 +509,9 @@ naming this inventory, or demote to candidate — decide once, record it
 (§4.4). Add a `check` rule: >4 live candidate variants per surface fails;
 every `promoted` variant has a decision record (seeded regression).
 **Exit:** `pnpm uisg check` enforces cap + decision-record rule, green.
+**[done #22, §2e: cap + record rules check-enforced (seeded 9/9);
+21 label-only variants archived; 12 legacy promoted grandfathered
+per §4.4]**
 
 ### 3.5 P2.2 context re-resolution matrix cells (S, ~½ d)
 
@@ -543,6 +622,10 @@ a recorded gap with an owner section above.
 4. **Legacy `promoted` grandfathering** (§3.4): bulk decision record vs
    demotion — decide in §3.4, default recommendation: grandfather named
    inventory, require records henceforth (check-enforced).
+   **[decided #22: grandfathered — 12 bulk records appended
+   (evidenceClass grandfathered, claims no evidence); demotion
+   rejected (sole defaults of generated surfaces); check-enforced
+   henceforth via promoted-without-decision]**
 5. **Catalogue modelling depth** (§3.3): graph-only candidates now
    (recommended, P4 rule) vs defer modelling until surfaces are built.
 6. **Privacy-gate backing.** Currently zero-failed-assertions proxy;
@@ -558,6 +641,7 @@ a recorded gap with an owner section above.
    emptystate file-`promoted` → graph `experimental`). Legacy
    graph-`promoted` inventory without decision records (12, listed in
    §2c) stays grandfathered-in-place pending the §3.4 ruling (§4.4).
+   **[ruled #22 (§2e): bulk grandfather records appended; (§4.4)]**
 9. **Soft score reporting-only (#20/U6).** Relative-to-baseline scoring;
    status decided by hard gates, evidence verdict, visual baseline, and
    >2x baseline task time only. Synthetic floor ≥2 cells/≥2 contexts
@@ -568,7 +652,7 @@ a recorded gap with an owner section above.
 ```sh
 pnpm uisg check                                # the gate (0 findings, sync 0)
 pnpm uisg analyze --strict                     # must agree with check
-pnpm --filter @notention/optimize test         # 281 tests (decide/matrix/variants/…)
+pnpm --filter @notention/optimize test         # 291 tests (decide/matrix/variants/…)
 pnpm --filter @notention/ui test               # batched UI suites
 pnpm --filter @notention/ui exec tsc --noEmit  # UI typecheck 0
 
@@ -600,12 +684,16 @@ gitignored local artifacts (U4) — never commit them; bundles live in
 export of the graph variant store: regenerate it via any variants mutation
 (check fails when stale, U2).
 
-## 6. Acceptance criteria (this plan; numbers current at #21)
+## 6. Acceptance criteria (this plan; numbers current at #22)
 
 - **Promotion integrity:** every `promoted` variant has a rendering
   difference, a journey assertion, a matrix cell, and a
   `decisions.jsonl` record (§1 discipline, §3.4 check-enforced).
-  Legacy promoted inventory dispositioned (§3.4/§4.4).
+  Legacy promoted inventory dispositioned (§3.4/§4.4) **[met #22:
+  12 grandfathered with no-evidence records; cap ≤4 live candidates
+  per surface]; rendering/journey/matrix evidence for the 12 remains
+  owed per surface (§3.2/§3.11) — grandfathering records the debt,
+  it does not pay it.**
 - **Legibility:** committed `decision-*.json` + `decisions.jsonl` alone
   reconstruct winner/context/evidence per surface (§3.8); matrix reports
   are never load-bearing (gitignored).

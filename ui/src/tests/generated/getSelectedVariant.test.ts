@@ -55,7 +55,6 @@ describe('dimension-scoped variants (§3.1)', () => {
         expect(getSelectedVariants('surface.notesview')).toEqual({
             sidebar: 'sidebar-docked',
             board: 'board-scroll',
-            density: 'dense',
         });
         expect(getDefaultVariant('surface.notesview', 'board')).toBeDefined();
         expect(getSelectedVariant('surface.notesview', 'sidebar')).toBe('sidebar-docked');

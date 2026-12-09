@@ -3,32 +3,30 @@
 
 export const SURFACE_SELECTION = {
   "surface.confirmationmodal": {
-    "defaultVariant": "dense",
     "generated": false,
     "component": "ConfirmationModal",
     "variants": [
       {
         "id": "dense",
-        "status": "experimental"
+        "status": "archived"
       }
     ]
   },
   "surface.describeitcomposer": {
-    "defaultVariant": "contextual-hint",
     "generated": false,
     "component": "DescribeItComposer",
     "variants": [
       {
         "id": "contextual-hint",
-        "status": "experimental"
+        "status": "archived"
       },
       {
         "id": "pulse",
-        "status": "experimental"
+        "status": "archived"
       },
       {
         "id": "tooltip",
-        "status": "experimental"
+        "status": "archived"
       }
     ]
   },
@@ -50,11 +48,11 @@ export const SURFACE_SELECTION = {
     "variants": [
       {
         "id": "chat",
-        "status": "experimental"
+        "status": "archived"
       },
       {
         "id": "map",
-        "status": "experimental"
+        "status": "archived"
       },
       {
         "id": "matches",
@@ -70,19 +68,19 @@ export const SURFACE_SELECTION = {
       },
       {
         "id": "notes-search",
-        "status": "experimental"
+        "status": "archived"
       },
       {
         "id": "ontology",
-        "status": "experimental"
+        "status": "archived"
       },
       {
         "id": "skills",
-        "status": "experimental"
+        "status": "archived"
       },
       {
         "id": "timeline",
-        "status": "experimental"
+        "status": "archived"
       }
     ]
   },
@@ -93,7 +91,7 @@ export const SURFACE_SELECTION = {
     "variants": [
       {
         "id": "contextual",
-        "status": "experimental"
+        "status": "archived"
       },
       {
         "id": "default",
@@ -159,46 +157,42 @@ export const SURFACE_SELECTION = {
     ]
   },
   "surface.mobile-arrange-menu": {
-    "defaultVariant": "default",
     "generated": false,
     "component": "ArrangeMenuMobile",
     "variants": [
       {
         "id": "default",
-        "status": "experimental"
+        "status": "archived"
       }
     ]
   },
   "surface.mobile-context-rail": {
-    "defaultVariant": "default",
     "generated": false,
     "component": "ContextRailMobile",
     "variants": [
       {
         "id": "default",
-        "status": "experimental"
+        "status": "archived"
       }
     ]
   },
   "surface.mobile-header": {
-    "defaultVariant": "default",
     "generated": false,
     "component": "HeaderMobile",
     "variants": [
       {
         "id": "default",
-        "status": "experimental"
+        "status": "archived"
       }
     ]
   },
   "surface.mobile-map": {
-    "defaultVariant": "default",
     "generated": false,
     "component": "MapViewMobile",
     "variants": [
       {
         "id": "default",
-        "status": "experimental"
+        "status": "archived"
       }
     ]
   },
@@ -218,13 +212,12 @@ export const SURFACE_SELECTION = {
     ]
   },
   "surface.notecontextrail": {
-    "defaultVariant": "dense",
     "generated": false,
     "component": "NoteContextRail",
     "variants": [
       {
         "id": "dense",
-        "status": "experimental"
+        "status": "archived"
       }
     ]
   },
@@ -235,7 +228,7 @@ export const SURFACE_SELECTION = {
     "variants": [
       {
         "id": "ai-dense-v2",
-        "status": "experimental"
+        "status": "archived"
       },
       {
         "id": "board-fit-columns",
@@ -247,15 +240,15 @@ export const SURFACE_SELECTION = {
       },
       {
         "id": "compact",
-        "status": "experimental"
+        "status": "archived"
       },
       {
         "id": "dense",
-        "status": "experimental"
+        "status": "archived"
       },
       {
         "id": "dense-ai",
-        "status": "experimental"
+        "status": "archived"
       },
       {
         "id": "sidebar-collapsed",
@@ -303,26 +296,6 @@ export const SURFACE_SELECTION = {
             "status": "promoted"
           }
         ]
-      },
-      "density": {
-        "variants": [
-          {
-            "id": "dense",
-            "status": "experimental"
-          },
-          {
-            "id": "compact",
-            "status": "experimental"
-          },
-          {
-            "id": "dense-ai",
-            "status": "experimental"
-          },
-          {
-            "id": "ai-dense-v2",
-            "status": "experimental"
-          }
-        ]
       }
     }
   },
@@ -344,7 +317,7 @@ export const SURFACE_SELECTION = {
     "variants": [
       {
         "id": "dense",
-        "status": "experimental"
+        "status": "archived"
       },
       {
         "id": "value-humanized",

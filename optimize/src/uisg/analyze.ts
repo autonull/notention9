@@ -16,7 +16,12 @@ export interface GraphFinding {
 export interface AnalyzeOptions {
     journeyIds?: ReadonlySet<string> | undefined;
     requireSeamCoverage?: boolean | readonly string[] | undefined;
+    /** `${surfaceId}/${variantId}` keys from decisions.jsonl; enables the promoted-without-decision rule (§3.4). */
+    decisionRecords?: ReadonlySet<string> | undefined;
 }
+
+/** Max live (experimental+candidate) variants per surface (TODO46 §3.4 cap). */
+export const MAX_LIVE_VARIANT_CANDIDATES = 4;
 
 const finding = (severity: GraphFinding['severity'], issue: string, evidence: string[], impact: string, suggestedChange: string, nodeId?: string): GraphFinding =>
     ({ severity, issue, evidence, impact, suggestedChange, nodeId });
@@ -75,6 +80,16 @@ export function analyzeGraph(graph: UisgGraph, options: AnalyzeOptions = {}): Gr
             findings.push(finding('medium', 'ungrounded-capability', [node.id], 'Capability has no seam, strategy, skill, or source reference.', 'Ground it in a registry ID or source path.', node.id));
         if (node.type === 'surface' && isImplemented(node) && !node.component && !node.route && !node.configKey)
             findings.push(finding('low', 'ungrounded-surface', [node.id], 'Surface has no component, route, or configuration key.', 'Reference the view component, hash route, or uiSurfaces key.', node.id));
+        if (node.type === 'surface') {
+            const live = Object.entries(node.variants ?? {})
+                .filter(([, v]) => v.status === 'experimental' || v.status === 'candidate');
+            if (live.length > MAX_LIVE_VARIANT_CANDIDATES)
+                findings.push(finding('medium', 'variant-cap-exceeded', [node.id, ...live.map(([id]) => id)], `Surface has ${live.length} live candidate variants (cap ${MAX_LIVE_VARIANT_CANDIDATES}); candidates that do not render observably different are label-only debt.`, 'Render each candidate differently with a journey assertion, or archive it.', node.id));
+            if (options.decisionRecords)
+                for (const [vid, v] of Object.entries(node.variants ?? {}))
+                    if (v.status === 'promoted' && !options.decisionRecords.has(`${node.id}/${vid}`))
+                        findings.push(finding('high', 'promoted-without-decision', [node.id, vid], 'Promoted variant has no decisions.jsonl record; promotion integrity requires a recorded decision (§1 discipline).', 'Record the promotion decision, or demote the variant to candidate.', node.id));
+        }
     }
     if (options.requireSeamCoverage) {
         const covered = new Set(graph.nodes.flatMap(node => node.type === 'capability' && isImplemented(node) && node.seam ? [node.seam] : []));
@@ -122,11 +137,12 @@ export function collectFindings(
     graph: UisgGraph,
     journeys: readonly JourneySpec[],
     presentTestIds: ReadonlySet<string>,
-    requireSeamCoverage?: boolean | readonly string[]
+    requireSeamCoverage?: boolean | readonly string[],
+    decisionRecords?: ReadonlySet<string> | undefined
 ): GraphFinding[] {
     const journeyIds = new Set(journeys.map(({ id }) => id));
     return [
-        ...analyzeGraph(graph, { journeyIds, requireSeamCoverage }),
+        ...analyzeGraph(graph, { journeyIds, requireSeamCoverage, decisionRecords }),
         ...journeyTargetDrift([...journeys], presentTestIds),
     ];
 }

@@ -39,11 +39,11 @@
         "default": {
           "template": "bottom-sheet",
           "description": "Standard bottom sheet",
-          "status": "experimental",
-          "metrics": {}
+          "status": "archived",
+          "metrics": {},
+          "updatedAt": "2026-12-09T22:30:08.660Z"
         }
-      },
-      "defaultVariant": "default"
+      }
     },
     {
       "id": "surface.mobile-context-rail",
@@ -57,11 +57,11 @@
         "default": {
           "template": "bottom-tabs",
           "description": "Standard bottom tabs",
-          "status": "experimental",
-          "metrics": {}
+          "status": "archived",
+          "metrics": {},
+          "updatedAt": "2026-12-09T22:30:10.450Z"
         }
-      },
-      "defaultVariant": "default"
+      }
     },
     {
       "id": "surface.mobile-map",
@@ -75,11 +75,11 @@
         "default": {
           "template": "map-full",
           "description": "Standard mobile map",
-          "status": "experimental",
-          "metrics": {}
+          "status": "archived",
+          "metrics": {},
+          "updatedAt": "2026-12-09T22:30:13.984Z"
         }
-      },
-      "defaultVariant": "default"
+      }
     },
     {
       "id": "surface.mobile-header",
@@ -93,11 +93,11 @@
         "default": {
           "template": "header-compact",
           "description": "Standard compact header",
-          "status": "experimental",
-          "metrics": {}
+          "status": "archived",
+          "metrics": {},
+          "updatedAt": "2026-12-09T22:30:12.209Z"
         }
-      },
-      "defaultVariant": "default"
+      }
     },
     {
       "id": "surface.settings-directory",
@@ -1433,23 +1433,25 @@
         "pulse": {
           "template": "inline-promo",
           "description": "Pulsing animation variant",
-          "status": "experimental",
-          "metrics": {}
+          "status": "archived",
+          "metrics": {},
+          "updatedAt": "2026-12-09T22:30:15.795Z"
         },
         "tooltip": {
           "template": "inline-promo",
           "description": "Tooltip on hover variant",
-          "status": "experimental",
-          "metrics": {}
+          "status": "archived",
+          "metrics": {},
+          "updatedAt": "2026-12-09T22:30:17.570Z"
         },
         "contextual-hint": {
           "template": "inline-promo",
           "description": "Contextual hint based on user behavior",
-          "status": "experimental",
-          "metrics": {}
+          "status": "archived",
+          "metrics": {},
+          "updatedAt": "2026-12-09T22:30:19.386Z"
         }
-      },
-      "defaultVariant": "contextual-hint"
+      }
     },
     {
       "id": "surface.templateselector",
@@ -1524,10 +1526,10 @@
         "dense": {
           "template": "item",
           "description": "Dense list view for mobile",
-          "status": "experimental"
+          "status": "archived",
+          "updatedAt": "2026-12-09T22:30:21.247Z"
         }
-      },
-      "defaultVariant": "dense"
+      }
     },
     {
       "id": "surface.commandpalette",
@@ -1582,7 +1584,8 @@
         "dense": {
           "template": "item",
           "description": "Dense list view for mobile",
-          "status": "experimental"
+          "status": "archived",
+          "updatedAt": "2026-12-09T22:30:23.329Z"
         },
         "value-raw": {
           "description": "Current behavior: raw storage values (coordinates, ISO ranges, relative dates).",
@@ -1636,8 +1639,9 @@
         "notes-search": {
           "template": "empty-state",
           "description": "Notes view - search results empty",
-          "status": "experimental",
-          "metrics": {}
+          "status": "archived",
+          "metrics": {},
+          "updatedAt": "2026-12-09T22:30:25.330Z"
         },
         "network": {
           "template": "empty-state",
@@ -1648,14 +1652,16 @@
         "map": {
           "template": "empty-state",
           "description": "Map view - no locations",
-          "status": "experimental",
-          "metrics": {}
+          "status": "archived",
+          "metrics": {},
+          "updatedAt": "2026-12-09T22:30:27.104Z"
         },
         "timeline": {
           "template": "empty-state",
           "description": "Timeline view - no dates",
-          "status": "experimental",
-          "metrics": {}
+          "status": "archived",
+          "metrics": {},
+          "updatedAt": "2026-12-09T22:30:28.838Z"
         },
         "matches": {
           "template": "empty-state",
@@ -1666,20 +1672,23 @@
         "chat": {
           "template": "empty-state",
           "description": "Chat view - no conversations",
-          "status": "experimental",
-          "metrics": {}
+          "status": "archived",
+          "metrics": {},
+          "updatedAt": "2026-12-09T22:30:30.698Z"
         },
         "ontology": {
           "template": "empty-state",
           "description": "Ontology view - no schemas",
-          "status": "experimental",
-          "metrics": {}
+          "status": "archived",
+          "metrics": {},
+          "updatedAt": "2026-12-09T22:30:32.517Z"
         },
         "skills": {
           "template": "empty-state",
           "description": "Skills view - no skills",
-          "status": "experimental",
-          "metrics": {}
+          "status": "archived",
+          "metrics": {},
+          "updatedAt": "2026-12-09T22:30:34.280Z"
         }
       },
       "defaultVariant": "notes-all"
@@ -1761,10 +1770,10 @@
         "dense": {
           "template": "item",
           "description": "Dense list view for mobile",
-          "status": "experimental"
+          "status": "archived",
+          "updatedAt": "2026-12-09T22:30:06.907Z"
         }
-      },
-      "defaultVariant": "dense"
+      }
     },
     {
       "id": "surface.notesview",
@@ -1780,12 +1789,14 @@
         "dense": {
           "template": "item",
           "description": "Dense list view for mobile",
-          "status": "experimental"
+          "status": "archived",
+          "updatedAt": "2026-12-09T22:29:57.849Z"
         },
         "compact": {
           "template": "item",
           "description": "Compact desktop view",
-          "status": "experimental"
+          "status": "archived",
+          "updatedAt": "2026-12-09T22:29:59.632Z"
         },
         "dense-ai": {
           "template": "item",
@@ -1794,7 +1805,8 @@
             "display": "inline"
           },
           "description": "Dense list view for mobile",
-          "status": "experimental"
+          "status": "archived",
+          "updatedAt": "2026-12-09T22:30:01.425Z"
         },
         "ai-dense-v2": {
           "template": "item",
@@ -1803,7 +1815,8 @@
             "display": "inline"
           },
           "description": "Dense list view for mobile",
-          "status": "experimental"
+          "status": "archived",
+          "updatedAt": "2026-12-09T22:30:03.251Z"
         },
         "sidebar-docked": {
           "description": "Audit finding: canvas mode duplicates the sidebar list (~22% width saying the same thing). Current behavior.",
@@ -1855,14 +1868,6 @@
           "contextDefaults": {
             "desktop": "board-scroll"
           }
-        },
-        "density": {
-          "variants": [
-            "dense",
-            "compact",
-            "dense-ai",
-            "ai-dense-v2"
-          ]
         }
       }
     },
@@ -3269,8 +3274,9 @@
         "contextual": {
           "template": "help-system",
           "description": "Contextual help variant with proactive triggers",
-          "status": "experimental",
-          "metrics": {}
+          "status": "archived",
+          "metrics": {},
+          "updatedAt": "2026-12-09T22:30:05.081Z"
         }
       },
       "defaultVariant": "default"

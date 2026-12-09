@@ -13,7 +13,7 @@ import { syncGraphWithCode } from '../sync.js';
 import { buildSkeleton, skeletonOutputs } from '../skeleton.js';
 import { staleGeneratedSurfaces } from '../codegen.js';
 import { COMPOSITIONS, validateComposition } from '../compose.js';
-import { loadRuns, loadFindings } from '../records.js';
+import { loadRuns, loadFindings, variantPromotionKeys } from '../records.js';
 import { getEvidenceDirSync } from '@notention/core/constants/paths';
 import { getAllJourneys } from '../../registry.js';
 import { loadRegressionCatalogue, runSeededRegressions } from '../regressions.js';
@@ -45,13 +45,15 @@ export async function runCheck(
         validateComposition(composition).map(error => `${name}: ${error}`)
     );
     const journeyIds = new Set(getAllJourneys().map(({ id }) => id));
-    const findings = collectFindings(graph, getAllJourneys(), uiTestIds(), true);
+    const decisionRecords = variantPromotionKeys();
+    const findings = collectFindings(graph, getAllJourneys(), uiTestIds(), true, decisionRecords);
+    const variantAuditIssues = findings.filter(f => f.issue === 'variant-cap-exceeded' || f.issue === 'promoted-without-decision');
     const sync = syncGraphWithCode(graph);
     
     // Run seeded regressions against the legacy graph fixture
     const legacyGraphFile = resolve(ROOT, 'optimize/src/uisg/__fixtures__/legacy-graph.json');
     const legacyGraph = validateGraph(JSON.parse(readFileSync(legacyGraphFile, 'utf8'))).graph!;
-    const regressions = runSeededRegressions(legacyGraph, loadRegressionCatalogue(), journeyIds);
+    const regressions = runSeededRegressions(legacyGraph, loadRegressionCatalogue(), journeyIds, decisionRecords);
     const roundtrip = roundTripTest(graph);
     const staleSkeleton = skeletonOutputs(buildSkeleton(graph)).filter(({ path, content }) => {
         const file = resolve(ROOT, path);
@@ -220,6 +222,8 @@ export async function runCheck(
     console.log(`  generated surfaces: ${staleGenerated.length ? `${staleGenerated.length} stale` : 'current'}`);
     console.log(`  theme css: ${staleThemes.length ? `${staleThemes.length} stale` : 'current'}`);
     console.log(`  dead modules: ${deadModules.length ? `${deadModules.length} (${deadModules.join(', ')})` : '0'}`);
+    console.log(`  variant audit: ${variantAuditIssues.length ? `${variantAuditIssues.length} issues` : 'OK (cap 4, promoted-with-record)'}`);
+    for (const f of variantAuditIssues) console.log(`    ${f.issue}: ${f.evidence.join(' ')}`);
     console.log(`  variants export: ${variantsStale ? 'STALE' : 'current'}`);
     console.log(`  round-trip: ${roundtrip ? 'PASS' : 'FAIL'}`);
     console.log(`  types: ${typesOutOfDate ? 'OUT OF DATE' : 'current'}`);

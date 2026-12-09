@@ -28,8 +28,20 @@ export function isGeneratedSurfaceRequested(surfaceId: string): boolean {
 const hashQuery = (): URLSearchParams =>
     new URLSearchParams(window.location.hash.split('?')[1] ?? '');
 
-const selectionOf = (surfaceId: string): SurfaceSelection | undefined =>
-    SURFACE_SELECTION[surfaceId as SurfaceSelectionId] as SurfaceSelection | undefined;
+/** Archived variants are catalogue history, not selectable (§3.4 prune). */
+const selectionOf = (surfaceId: string): SurfaceSelection | undefined => {
+    const selection = SURFACE_SELECTION[surfaceId as SurfaceSelectionId] as SurfaceSelection | undefined;
+    if (!selection) return undefined;
+    const live = (vs: readonly SurfaceVariant[]) => vs.filter(v => v.status !== 'archived');
+    return {
+        ...selection,
+        variants: live(selection.variants),
+        ...(selection.dimensions ? {
+            dimensions: Object.fromEntries(Object.entries(selection.dimensions)
+                .map(([dim, spec]) => [dim, { ...spec, variants: live(spec.variants) }])),
+        } : {}),
+    };
+};
 
 const envVar = (name: string): string | undefined =>
     typeof import.meta !== 'undefined' ? import.meta.env[name] : undefined;

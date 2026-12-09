@@ -114,7 +114,6 @@ export const layoutSeamPropsSchema = z.object({
     showScores: z.boolean().default(true).optional(),
     sidebarVariant: z.enum(["sidebar-docked", "sidebar-collapsed", "sidebar-tabs"]),
     boardVariant: z.enum(["board-scroll", "board-fit-columns"]),
-    densityVariant: z.enum(["dense", "compact", "dense-ai", "ai-dense-v2"]).optional(),
     defaultMode: z.enum(["list", "grid", "board", "timeline", "map"]),
     showSidebar: z.boolean().default(true),
     properties: z.array(z.unknown()),
@@ -142,7 +141,6 @@ export interface LayoutSeamProps {
   showScores?: boolean;
   sidebarVariant?: "sidebar-docked" | "sidebar-collapsed" | "sidebar-tabs";
   boardVariant?: "board-scroll" | "board-fit-columns";
-  densityVariant?: "dense" | "compact" | "dense-ai" | "ai-dense-v2";
   defaultMode?: "list" | "grid" | "board" | "timeline" | "map";
   showSidebar?: boolean;
   properties?: any[];
