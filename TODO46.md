@@ -30,6 +30,10 @@ runtime-resolution claims as pending the §3.4 re-audit.
    (notesview), generalize only after the pilot promotes honestly.
 4. An item is done only at its gate command/artifact. No evidence
    theatre (discipline, §1).
+5. Freeze breadth until the engine proves user-visible value (§2b):
+   no new commands, no new graph surfaces/variants beyond §3.3 rows,
+   until U1+U2 land and milestone M1 (a per-context default active in a
+   normal app load, §2b U9) is demonstrated.
 
 ---
 
@@ -108,6 +112,118 @@ docked `matrix_00MXGJ4PYDY43BKQ9OSM`, board-fit `…00MXGJJ4O29IR478GAPH`,
 collapsed `…00MXGJJSF1V9IOKP11AM`, lane `…00MXGJLF609ZOZY97MKB`,
 dated-only `…00MXGJQBMS45H5J500C8`, compact `…00MXGJNAD5BSU5JBQB5I`,
 expanded `…00MXGJNYCPXORCAGOFAZ`.
+
+## 2b. Usability & de-overengineering program (added 2026-12-09)
+
+Guiding constraint: **undo overengineering without sacrificing
+capability.** Every deletion below preserves the live capability path
+(`cli2.ts` + `commands/`, graph-as-truth, Playwright journeys) and is
+proven by the same gates. Evidence gathered 2026-12-09 (file sizes,
+importer greps, store overlap counts, matrix timings).
+
+### U1. Delete dead code (S)
+`optimize/src/uisg/cli.ts` is 1,858 lines with **zero importers**
+(verified by grep across src/scripts/manifests; live path is
+`cli2.ts` + 41 files in `commands/`). `codegenFromYaml.ts` likewise
+zero importers; `commandRegistry.ts` probable (name collides with an
+unrelated registry in `optimize/src/cli/` — verify precisely).
+Action: importer-audit the whole `uisg/` tree (107 .ts files), delete
+the zero-importer set, keep the audit as a `check` rule or script so
+dead modules fail CI instead of accumulating.
+**Exit:** dead set deleted; `uisg check` + optimize tests green;
+importer audit reports zero orphans.
+
+### U2. Single variant store (M)
+Today: `graph.json` carries 49 surface variants; `variants.json`
+carries 26 records — 29 graph-only, 6 file-only with stale surface ids
+(`surface.describe-it-promo`, `surface.empty-state-actionable` — not in
+the graph). Two stores caused #19 finding 5 and will again.
+Action: make `graph.json` `surface.variants{}` canonical (the
+`SurfaceVariant` type already carries `promotedAt`/`metrics`);
+`variants.ts` reads/writes the graph only; `variants.json` becomes a
+generated export or is deleted (commands keep their CLI shape).
+**Exit:** one store; `uisg variants list/promote` work from graph;
+dual-write code deleted; check green. §3.4's prune then happens in one
+place only.
+
+### U3. Command-surface diet (S–M)
+~35 commands; several have ~zero footprint outside their own file
+(`ai-generate`, `pr-bot`, `predict`, `visual-diff`, `auto-demote`:
+no README/script/test references found 2026-12-09; `predict` has unit
+tests, `adopt`/`auto-promote` are documented and used). Action:
+usage audit per command with keep/merge/delete criteria — keep =
+documented or tested or in a §5 workflow; delete = none of those, with
+the capability disposition recorded here (e.g. pr-bot capability =
+post a PR comment; if deleted, note revival cost = 1 command file in
+git history). No capability silently dropped: each deletion gets a line.
+**Exit:** README command list == live command list; every deletion
+dispositioned in this section.
+
+### U4. Stop committing run artifacts (S)
+`runs.jsonl`, `matrix-cache.json`, `metrics.json` are tracked, but
+bundles live in `~/.notention/evidence` (never in-repo) — so records
+dangle on fresh clones and a past commit existed solely to clean them.
+Action: `git rm --cached` all three (+ `quality-cache.json` if tracked
+later), gitignore them, make `check` tolerate absence (it already
+tolerates missing bundles per-record; verify missing-file case).
+**Exit:** fresh-clone `uisg check` green with no run artifacts;
+no cleanup commits ever again.
+
+### U5. One-command promotion (S)
+#19's promotion ritual (decide → auto-promote → `types` → `skeleton
+--write` → check → commit-together) is 6 manual steps with two
+forgettable regens. Action: `uisg promote <surface>/<variant>
+--decision <ts>` (target; §5 stays manual until it lands) wrapping
+promoteVariant + both regens + check, printing the graph/generated
+diff summary. New decision files named `decision-<ts>.json` (stop the
+double prefix; old files untouched, §4.7 superseded for new files).
+**Exit:** a promotion is one command + one commit; forgetting a regen
+fails inside the command, not at the next `check`.
+
+### U6. Evidence quality floor (S)
+Soft scores are noise: targets assume ≤3s skeleton tasks; real journeys
+take 7–32s, so every #19 PASS scored 0.20–0.32 and the score decided
+nothing. Synthetic promotions rested on n=1 (match-card). Action:
+recalibrate soft gates for hand-built journeys (or drop soft-score
+from PASS/FAIL entirely and keep it as reporting only); synthetic
+promotion requires ≥2 passed cells spanning ≥2 contexts unless a
+waiver is recorded in the decision file; privacy gate upgraded per
+§3.7/§4.6 (console/network capture).
+**Exit:** decide scores discriminate (a deliberately slowed variant
+scores worse and can REGRESS); no n=1 synthetic promotions.
+
+### U7. Flake elimination (S–M)
+Every desktop organize-notes matrix run in #19 flake-failed first
+attempt (`browserContext.close: ENOENT …trace`), passing on retry —
+masked in metrics by reporter dedupe, but it doubles matrix wall time
+and would poison a nightly. Action: root-cause (retain-on-failure
+traces × retries × parallel artifact dirs is the prime suspect),
+fix in `playwright.config.ts` (per-worker outputDir, or traces off for
+journeys project — video is already off), keep retries as seatbelt.
+**Exit:** 3 consecutive organize-notes matrix runs, zero flakes.
+
+### U8. Matrix run cost (M)
+The runner spawns `pnpm test:e2e` per cell (`runner.ts`): process +
+Playwright startup per cell, dev-server reuse only via
+`reuseExistingServer`. A 2-cell matrix took ~3–4 min in #19.
+Action: measure first (report already carries per-cell durations; add
+wall time), then batch cells sharing (project, testFile) into one
+Playwright invocation with per-test grep/env where safe, or accept
+and document the budget. Target: 2-cell matrix ≤90s excluding first
+server boot.
+**Exit:** before/after timings recorded here; budget met or waived
+with reasons.
+
+### U9. User-visible resolution proof — milestone M1 (M, depends §3.1)
+The engine's vision (context → different default, per user) has never
+been visible in a normal app load — only via URL params in dev.
+Action: pick one context-dependent default during the §3.1 pilot
+(e.g. reduced-motion or mobile board-fit) that activates from
+emulation/settings alone, no URL hacking; journey (per §3.5 method)
+asserts the difference at two contexts in the shipped UI path.
+**Exit:** M1 demonstrated (journey + screenshots). Until M1 and §3.9's
+caution promotion land, the breadth freeze (header rule 5) holds:
+the engine earns new surface area by proving value, not by adding more.
 
 ## 3. Remaining work (in dependency order; size + exit gate per item)
 
@@ -322,6 +438,8 @@ pnpm uisg decide --matrix doc/uisg/matrix-<candidateRunId>.json \
 pnpm uisg auto-promote   # latest decision; or --decision decision-<ts>
                          # (flag value is the ts part: file is
                          #  decision-decision-<ts>.json, §4.7)
+                         # Target (§2b U5): one `uisg promote` command
+                         # wraps promote + regens + check.
 ```
 
 After any promotion, regenerate **both** (learned in #19):
@@ -353,3 +471,8 @@ artifacts — restore/ignore them at commit time; bundles live in
   "candidate-only" record per caution surface.
 - `pnpm uisg check` green on a fresh tree after every batch; zero
   screenshot findings remain as prose (each is a variant or a default).
+- **Usability (§2b):** zero dead modules in `uisg/` by importer audit;
+  one variant store; promotion is one command; no run artifacts tracked
+  in git; matrix runs flake-free (U7 exit) within budget (U8);
+  M1 demonstrated — a per-context default active in a normal app load
+  with no URL params (U9).
