@@ -66,7 +66,7 @@ Progress through 2026-12-08 continuation #16 (on top of the earlier
 
 **All gates green:** `pnpm uisg check` CHECK OK, `uisg analyze --strict` 0 findings, optimize 146 passed, core 1186 passed + build green, UI typecheck 0, UI batched tests pass.
 
-### Completed continuations (2026-12-08 #1 through #16)
+### Completed continuations (2026-12-08 #1 through #17)
 
 | # | Phase | Summary | Verification |
 |---|-------|---------|--------------|
@@ -86,6 +86,7 @@ Progress through 2026-12-08 continuation #16 (on top of the earlier
 | 14 | P3.1 auto-demotion | `uisg auto-demote` command, drift detection rolls back regressed promoted variants to candidate | all gates pass |
 | 15 | P2.2 matrix cells + verification | RTL contexts (desktop-rtl, mobile-rtl), 12 contexts × 2 themes × 2 viewports = 816 cells, PolicyResolutionStrategy liveContext test | 1186 core tests, all gates pass |
 | 16 | P3.2 volunteer funnel | `useFeedbackNote` hook + `FeedbackWidgetWithNote` component — feedback creates tagged notes with surface/variant/context | all gates pass |
+| 17 | P3.3 simulator rehearsal | Graph-based scenario generator (fromGraph.ts): 17 scenarios from implemented flows, step-to-event mapping, multi-agent support, fast/movie modes verified | all gates pass, simulator 79 tests pass |
 
 **Graph status:** 267 nodes (surface: 43, flow: 29, step: 107, metric: 26, capability: 29, predicate: 10, effect: 11, intent: 12), 170 implemented, 97 planned. 29 journeys registered & linked (27 ready, 2 draft).
 
@@ -338,8 +339,8 @@ now actually compiles, see below; optimize 278 passed, core 1185 passed
 2. **P2.2 context signals → profiles — DONE (continuations #7, #13, #15).** LiveContextProvider, ProfileRegistry live context, PolicyResolutionStrategy reads liveContext, 5 new profiles (keyboard-only, screen-reader, low-bandwidth, rtl, reduced-motion), policy rules. Profile persistence as workspace settings **DONE (continuation #13)**. Matrix cells per dimension **DONE (continuation #15: 12 contexts × 2 themes × 2 viewports = 816 cells)**. Runtime resolution verification **DONE (continuation #15: PolicyResolutionStrategy test confirms liveContext changes dynamically switch profiles without reload)**.
 3. **P2.4 gallery/tree unification — DONE (continuation #8).** Removed 3 duplicate generated surfaces, deleted 9 generated files. Graph 264→261.
 4. **P3.2 remaining metric collectors — DONE (continuation #11).** Help ×7 + settings-export-import-success wired, 8 nodes promoted to implemented. Remaining 13 nodes (describe-it ×3, shortcut/palette usage, empty-state clicks ×2, settings-search/wizard/diff-view, token-consistency, mobile-touch-target-compliance, mobile-task-completion) stay `planned` pending instrument decision or simulator wiring (§3.3).
-5. **P3.1 scheduled matrix + P1.1 mobile remainder — mobile DONE (continuation #12), auto-demotion DONE (continuation #14), volunteer funnel DONE (continuation #16).** Nightly CI cells per §3.1 still need CI integration. Simulator scenarios (§3.3) not yet started.
-6. **P3.3 Simulator as graph rehearsal** — Generate/record simulator scenarios from implemented flows (multi-agent), Movie Studio captures as promotion evidence, simulator personas for simulated evidence (§3.2). Not started.
+5. **P3.1 scheduled matrix + P1.1 mobile remainder — mobile DONE (continuation #12), auto-demotion DONE (continuation #14), volunteer funnel DONE (continuation #16).** Nightly CI cells per §3.1 still need CI integration.
+6. **P3.3 Simulator as graph rehearsal — STARTED (continuation #17).** Graph-based scenario generator implemented (`simulator/src/scenarios/fromGraph.ts`): 17 scenarios generated from all implemented flows, available as `--scenario=` targets. Fast-mode and movie-mode execution verified for match-and-respond, next-steps, skill-approval. **Remaining:** Movie Studio captures as promotion evidence, simulator personas for simulated evidence (§3.2), CI integration for nightly runs.
 7. **P4/P5** unchanged (graph-first per tier; kernels gated as written).
 
 ### Continuation pass 2026-12-08 #7 (P2.2 context signals → profiles — core wiring)
@@ -505,6 +506,24 @@ now actually compiles, see below; optimize 278 passed, core 1185 passed
   - `pnpm --filter @notention/core test` → 1186 passed
   - `pnpm --filter @notention/ui typecheck` → 0 errors
   - `pnpm --filter @notention/ui test` → all batches pass
+
+### Continuation pass 2026-12-08 #17 (P3.3 Simulator — graph-based scenario generation)
+
+**Done and gated (`pnpm uisg check` CHECK OK, `analyze --strict` 0, optimize 146 passed, core 1186 passed + build green, UI typecheck 0, UI tests pass):**
+
+- **Graph-based scenario generator** (`simulator/src/scenarios/fromGraph.ts`): new module that reads `doc/uisg/graph.json`, extracts all implemented flows with their step chains, and generates executable simulator scenarios. 17 scenarios produced (one per implemented flow), covering capture-and-edit, publish-gate, ontology-conflict, golden-path, match-and-respond, next-steps, organize-notes, network-discover, backup-and-restore, skill-approval, and mobile flows.
+- **Scenario registry integration** (`simulator/src/scenarios/index.ts`): graph scenarios merged into `SCENARIOS` record, available as `--scenario=<name>` targets (e.g., `match-and-respond`, `next-steps`, `skill-approval`).
+- **Step-to-event mapping**: Flow steps (open-matches, open-why, respond, approve, execute, see-suggestions, apply, done, etc.) mapped to simulator actions with appropriate actors and camera focus.
+- **Multi-agent support**: Flows with multiple roles (Requester/Offerer, User/SkillAgent) correctly spawn appropriate agents with properties/interests derived from flow intent/capability edges.
+- **Execution verified**: Fast mode (`--fast`) and movie mode (`--movie`) both work for key scenarios (match-and-respond, next-steps, skill-approval). Movie Maker captures VTT/SRT captions for evidence.
+- **All verification gates pass**:
+  - `pnpm uisg check` → CHECK OK
+  - `pnpm uisg analyze --strict` → 0 findings
+  - `pnpm --filter @notention/optimize exec vitest run src/uisg/` → 146 passed
+  - `pnpm --filter @notention/core test` → 1186 passed
+  - `pnpm --filter @notention/ui typecheck` → 0 errors
+  - `pnpm --filter @notention/ui test` → all batches pass
+  - Simulator tests: 79 passed, 38 skipped
 
 ## Verification addendum (2026-12-08) — trajectory confirmed, with amendments
 
