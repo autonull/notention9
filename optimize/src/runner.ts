@@ -9,13 +9,14 @@ const __dirname = dirname(__filename);
 export interface RunOptions {
     runId: string;
     originalRunId?: string | undefined;
-    grep: string;
+    grep?: string | undefined;
+    testFile?: string | undefined;
     env?: Record<string, string> | undefined;
-    project?: string;
+    project?: string | undefined;
 }
 
 export function runOptimizeTest(options: RunOptions): { status: number | null; runId: string } {
-    const { runId, originalRunId, grep, env = {}, project = 'journeys' } = options;
+    const { runId, originalRunId, grep, testFile, env = {}, project = 'journeys' } = options;
 
     const testEnv = {
         ...process.env,
@@ -26,12 +27,14 @@ export function runOptimizeTest(options: RunOptions): { status: number | null; r
         ...env,
     };
 
-    const result = spawnSync('pnpm', [
-        '--filter', '@notention/ui',
-        'test:e2e',
-        '--project', project,
-        `--grep=${grep}`
-    ], {
+    const args = ['--filter', '@notention/ui', 'test:e2e', `--project=${project}`];
+    if (testFile) {
+        args.push(testFile);
+    } else if (grep) {
+        args.push(`--grep=${grep}`);
+    }
+
+    const result = spawnSync('pnpm', args, {
         cwd: join(__dirname, '../..'),
         stdio: 'inherit',
         env: testEnv,
@@ -41,7 +44,7 @@ export function runOptimizeTest(options: RunOptions): { status: number | null; r
 }
 
 export function runOptimizeTestAsync(options: RunOptions): Promise<{ status: number | null; runId: string }> {
-    const { runId, originalRunId, grep, env = {}, project = 'journeys' } = options;
+    const { runId, originalRunId, grep, testFile, env = {}, project = 'journeys' } = options;
 
     const testEnv = {
         ...process.env,
@@ -52,13 +55,17 @@ export function runOptimizeTestAsync(options: RunOptions): Promise<{ status: num
         ...env,
     };
 
+    const args = ['--filter', '@notention/ui', 'test:e2e', `--project=${project}`];
+    if (testFile) {
+        args.push(testFile);
+    } else if (grep) {
+        args.push(`--grep=${grep}`);
+    }
+
+    console.log(`[runner] cwd=${join(__dirname, '../..')} args=`, args.join(' '));
+    
     return new Promise(resolve => {
-        const child = spawn('pnpm', [
-            '--filter', '@notention/ui',
-            'test:e2e',
-            '--project', project,
-            `--grep=${grep}`,
-        ], {
+        const child = spawn('pnpm', args, {
             cwd: join(__dirname, '../..'),
             stdio: 'inherit',
             env: testEnv,

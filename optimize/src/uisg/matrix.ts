@@ -12,6 +12,8 @@ export interface MatrixConfig {
     themes: string[];
     viewports: string[];
     variants: string[];
+    /** Per-surface variant configurations for testing (surfaceId -> variant) */
+    surfaceVariants?: Record<string, string> | undefined;
     parallelism: number;
     maxCells?: number | undefined;
     allowLarge?: boolean | undefined;
@@ -24,6 +26,10 @@ export interface MatrixJourney {
     flowId: string;
     journey: string;
     profile: string;
+    /** Test file path for hand-built journeys (e.g., 'journeys/next-steps.spec.ts') */
+    testFile?: string | undefined;
+    /** Playwright project to use (e.g., 'journeys', 'mobile') */
+    project?: string | undefined;
 }
 
 export interface MatrixCell {
@@ -34,6 +40,10 @@ export interface MatrixCell {
     theme: string;
     context?: string | undefined;
     variant?: string | undefined;
+    /** Test file path for hand-built journeys */
+    testFile?: string | undefined;
+    /** Playwright project to use */
+    project?: string | undefined;
 }
 
 export type MatrixCellStatus = 'passed' | 'failed' | 'skipped' | 'error';
@@ -150,6 +160,8 @@ export function buildMatrixCells(config: MatrixConfig, journeys: MatrixJourney[]
                         theme,
                         ...(context ? { context } : {}),
                         ...(variant ? { variant } : {}),
+                        ...(journey.testFile ? { testFile: journey.testFile } : {}),
+                        ...(journey.project ? { project: journey.project } : {}),
                     }))))));
 
     // Apply sharding

@@ -10,6 +10,8 @@ export interface SeedOptions {
     sidebarViewMode?: SidebarViewMode;
     hash?: string;
     storage?: Record<string, unknown>;
+    /** Variant overrides for surface variant testing (e.g., { notesview: 'sidebar-collapsed' }) */
+    variants?: Record<string, string>;
 }
 
 const put = async (page: Page, entries: Record<string, unknown>) => {
@@ -42,7 +44,25 @@ export async function seed(page: Page, options: SeedOptions) {
     // App uses hash-based routing; callers pass '#view' values.
     const hash = options.hash ? (options.hash.startsWith('#') ? options.hash : `#${options.hash}`) : '';
     const baseURL = process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:4199';
-    const url = hash ? `${baseURL}/${hash}` : baseURL;
+    
+    // Build variant query params from options.variants and process.env
+    const variantParams = new URLSearchParams();
+    if (options.variants) {
+        for (const [surfaceId, variant] of Object.entries(options.variants)) {
+            variantParams.set(`variant.${surfaceId}`, variant);
+        }
+    }
+    // Also read from process.env for matrix runner compatibility
+    // Format: NOTENTION_UISG_VARIANT_<SURFACE_ID>=<variant> (dots->underscores, uppercase)
+    for (const [key, value] of Object.entries(process.env)) {
+        if (key.startsWith('NOTENTION_UISG_VARIANT_') && value) {
+            const surfaceId = key.replace('NOTENTION_UISG_VARIANT_', '').toLowerCase().replace(/_/g, '.');
+            variantParams.set(`variant.${surfaceId}`, value);
+        }
+    }
+    
+    const queryString = variantParams.toString();
+    const url = hash ? `${baseURL}/${hash}${queryString ? `?${queryString}` : ''}` : (queryString ? `${baseURL}?${queryString}` : baseURL);
     await page.goto(url);
     await page.waitForSelector('[data-ready]');
     await page.evaluate(() => document.fonts.ready);

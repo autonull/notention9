@@ -13,10 +13,9 @@ import { buildMatrixCells, runMatrix, writeMatrixReport, type MatrixConfig, type
 import { createRunId, appendRunRecord, grepFor, dimensionEnv, buildOptimize, journeyTestFile, runOptimizeTestAsync, emitTest } from '../commandHelpers.js';
 import { collectBundleMetrics, collectRuntimeMetrics } from '../metrics.js';
 import { getEvidenceDirSync } from '@notention/core/constants/paths';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { cpus } from 'node:os';
 import type { Flags } from './sharedTypes.js';
-import { resolve } from 'node:path';
 import { readFileSync, existsSync } from 'node:fs';
 
 export async function runMatrixCmd(
@@ -54,6 +53,16 @@ export async function runMatrixCmd(
     let themes = flags.get('themes')?.split(',') ?? [];
     let viewports = flags.get('viewports')?.split(',') ?? [];
     const variants = flags.get('variants')?.split(',') ?? [];
+    
+    // Parse surface variant flags: --surface-variant=surfaceId=variant (can be repeated)
+    const surfaceVariantFlags = flags.get('surface-variant')?.split(',') ?? [];
+    const surfaceVariants: Record<string, string> = {};
+    for (const sv of surfaceVariantFlags) {
+        const [surfaceId, variant] = sv.split('=');
+        if (surfaceId && variant) {
+            surfaceVariants[surfaceId] = variant;
+        }
+    }
 
     // Quick mode: minimal matrix for fast feedback
     if (isQuick) {
@@ -88,6 +97,7 @@ export async function runMatrixCmd(
         themes,
         viewports,
         variants: variants.includes('all') ? [] : variants,
+        surfaceVariants,
         parallelism: Number(flags.get('parallelism') ?? defaultParallelism),
         maxCells: flags.has('max-cells') ? Number(flags.get('max-cells')) : undefined,
         allowLarge: flags.has('allow-large'),
@@ -100,13 +110,34 @@ export async function runMatrixCmd(
     for (const flowId of flows) {
         const flow = graph.nodes.find(node => node.id === flowId);
         const flowJourney = (flow as any).journey;
-        // Check if journey test file exists in optimize project (ui/test/optimize/)
-        const journeyTestExists = flowJourney && existsSync(journeyTestFile(flowJourney));
-        const handId = journeyTestExists ? flowJourney : undefined;
-        const journeyVariants: Array<{ id: string; profile: string }> = [];
-        if (handId) journeyVariants.push({ id: handId, profile: 'hand-built' });
+        
+        // Check for hand-built journey test files in ui/test/journeys/
+        const handBuiltDesktopPath = resolve(ROOT, 'ui/test/journeys', `${flowJourney}.spec.ts`);
+        const handBuiltMobilePath = resolve(ROOT, 'ui/test/journeys', `${flowJourney}.mobile.spec.ts`);
+        const hasDesktop = flowJourney && existsSync(handBuiltDesktopPath);
+        const hasMobile = flowJourney && existsSync(handBuiltMobilePath);
+        
+        const journeyVariants: Array<{ id: string; profile: string; testFile?: string; project?: string }> = [];
+        
+        if (hasDesktop) {
+            journeyVariants.push({ 
+                id: flowJourney, 
+                profile: 'hand-built',
+                testFile: `journeys/${flowJourney}.spec.ts`,
+                project: 'journeys'
+            });
+        }
+        if (hasMobile) {
+            journeyVariants.push({ 
+                id: `${flowJourney}.mobile`, 
+                profile: 'hand-built',
+                testFile: `journeys/${flowJourney}.mobile.spec.ts`,
+                project: 'mobile'
+            });
+        }
+        
         // Generate skeleton journey for any flow without a hand-built journey test file
-        if (!handId) {
+        if (!hasDesktop && !hasMobile) {
             const preview = ensureSkeletonJourney(flowId, graph);
             if (preview) {
                 // Emit skeleton journey test file to disk if not exists
@@ -114,12 +145,18 @@ export async function runMatrixCmd(
                 if (!existsSync(testFile)) {
                     emitTest(preview, new Map());
                 }
-                journeyVariants.push({ id: preview.id, profile: 'generated' });
+                journeyVariants.push({ id: preview.id, profile: 'generated', project: 'optimize' });
             }
         }
         if (!journeyVariants.length) { console.log(`SKIP ${flowId} (no registered journey)`); continue; }
         for (const variant of journeyVariants.filter(v => !profiles || profiles.includes(v.profile))) {
-            journeys.push({ flowId, journey: variant.id, profile: variant.profile });
+            journeys.push({ 
+                flowId, 
+                journey: variant.id, 
+                profile: variant.profile,
+                testFile: variant.testFile,
+                project: variant.project
+            });
         }
     }
 
@@ -135,7 +172,13 @@ export async function runMatrixCmd(
         const affectedJourneys: MatrixJourney[] = [];
         for (const cell of affectedCells) {
             if (!affectedJourneys.some(j => j.journey === cell.journey && j.profile === cell.profile)) {
-                affectedJourneys.push({ flowId: cell.flowId, journey: cell.journey, profile: cell.profile });
+                affectedJourneys.push({ 
+                    flowId: cell.flowId, 
+                    journey: cell.journey, 
+                    profile: cell.profile,
+                    testFile: cell.testFile,
+                    project: cell.project
+                });
             }
         }
         journeys.length = 0;
@@ -172,19 +215,28 @@ export async function runMatrixCmd(
         let status = 0;
         
         if (!skipPlaywright) {
-            // Run Playwright E2E tests - select project based on viewport
-            // Desktop viewports use 'optimize' project (journey tests in ui/test/optimize/)
-            // Mobile viewports use 'mobile' project (journey tests in ui/test/journeys/*.mobile.spec.ts)
-            const project = cell.viewport.startsWith('mobile') ? 'mobile' : 'optimize';
+            // Use journey's project and testFile if available (hand-built), otherwise fallback to viewport-based selection
+            const project = cell.project ?? (cell.viewport.startsWith('mobile') ? 'mobile' : 'optimize');
+            // Build surface variant env vars from config.surfaceVariants
+            const surfaceVariantEnv: Record<string, string> = {};
+            if (config.surfaceVariants) {
+                for (const [surfaceId, variant] of Object.entries(config.surfaceVariants)) {
+                    const envKey = `NOTENTION_UISG_VARIANT_${surfaceId.replace(/\./g, '_').toUpperCase()}`;
+                    surfaceVariantEnv[envKey] = variant;
+                }
+            }
+            
             const { status: s } = await runOptimizeTestAsync({
                 runId,
-                grep: grepFor(cell.journey),
+                grep: cell.testFile ? undefined : grepFor(cell.journey),
+                testFile: cell.testFile,
                 env: {
                     ...dimensionEnv(flags),
                     NOTENTION_VIEWPORT: cell.viewport,
                     NOTENTION_THEME: cell.theme,
                     ...(cell.context ? { NOTENTION_CONTEXT: cell.context } : {}),
                     ...(cell.variant ? { NOTENTION_UISG_VARIANT: cell.variant } : {}),
+                    ...surfaceVariantEnv,
                 },
                 project,
             });

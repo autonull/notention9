@@ -95,7 +95,7 @@ Progress through 2026-12-08 continuation #18 (on top of the earlier
 
 ---
 
-### Continuation pass 2026-12-08 #19 (Current — status consolidation, remaining work clarification)
+### Continuation pass 2026-12-09 (P1.4 variant matrix infrastructure + 4 notesview variants tested)
 
 **Status:** All gates green (`pnpm uisg check` CHECK OK, `analyze --strict` 0, optimize 146 passed, core 1186 passed + build green, UI typecheck 0, UI tests pass).
 
@@ -104,7 +104,7 @@ Progress through 2026-12-08 continuation #18 (on top of the earlier
 - **P1.1** ✓ complete — 17/29 flows implemented (6 promoted this plan), 12 planned (help ×6, empty-state ×3, mobile-property-editor, settings-task/wizard).
 - **P1.2** ✓ complete — `variant.*` surface nodes collapsed into `surface.variants` (25 nodes migrated, counts hack removed, validate rule + regression seed added).
 - **P1.3** ✓ complete — All 9 `SeamRole` values defined in `BUILTIN_SEAM_SPECS` (display/explain/ontology/intent/render added), `doc/decisions/020-seam-roles.md` recorded.
-- **P1.4** ✓ graph-modelled — 6 audit dimensions as `surface.variants` (sidebar-in-canvas, board overflow, map empty state, timeline, match card, detail value rendering). Remaining: `uisg matrix` runs per variant and promotions via tiered gate (§3.2).
+- **P1.4** ✓ graph-modelled + matrix infrastructure — 6 audit dimensions as `surface.variants`. Matrix command fixed to run hand-built journeys (`cli2.ts`), added `--surface-variant` flag for per-surface variant testing. Tested 4 `notesview` variants (sidebar-docked, sidebar-collapsed, sidebar-tabs, board-fit-columns) via `organize-notes` flow — all pass. Remaining: collect metrics from hand-built journeys, run `decide` to promote variants via tiered gate (§3.2).
 - **P2.1** ✓ complete — Runtime resolver MVP: selection data (45 surfaces), generalized `getGeneratedComponent()`, 3 strategy cells (match-card, notes-view, next-step-card), FlagsPanel/GraphEditor variant UI, variant budget check in `check`.
 - **P2.2** ✓ core wired — LiveContextProvider, ProfileRegistry live context, PolicyResolutionStrategy reads liveContext, 5 new profiles (keyboard-only, screen-reader, low-bandwidth, rtl, reduced-motion), policy rules, profile persistence as workspace settings.
 - **P2.3** — gated after Gate 3 (Unified). SkeletonRenderer remains dev-only; will become production-importable fallback after unified runtime.
@@ -114,7 +114,7 @@ Progress through 2026-12-08 continuation #18 (on top of the earlier
 - **P3.3** ✓ complete — Graph-based scenario generator (17 scenarios from implemented flows), step-to-event mapping, multi-agent support, fast/movie modes.
 
 **Remaining work (next sessions):**
-1. **P1.4 promotions** — Run `uisg matrix` per variant dimension (6 dimensions × contexts), collect synthetic/simulated evidence, promote via tiered gate (§3.2). Demonstrates "flipping a catalogue dimension is a graph/variant change + evidence, not a redesign" on ≥3 dimensions end-to-end.
+1. **P1.4 metric collection + promotions** — Add evidence bundle writing to hand-built journey tests so `collectBundleMetrics`/`collectRuntimeMetrics` work. Run `uisg matrix` for all 6 variant dimensions, collect synthetic evidence (duration, a11y, bundle size), run `decide` to promote ≥3 dimensions end-to-end.
 2. **P2.1 remaining cells** — Wire additional resolver cells: notes layout modes (sidebar-docked/collapsed/tabs/board-scroll/board-fit-columns), context rail placement, onboarding path.
 3. **P2.2 matrix cells** — Add matrix cells for new profile dimensions (keyboard, screen-reader, RTL, reduced-motion, low-bandwidth) and verify switching device/emulation or settings re-resolves surfaces without reload.
 4. **P2.4 seam-layer unification** — Make UISG the registry of record for selection: seam definitions reference surfaces; ontology UI hints reference property-widget variants; codegen outputs carry `generatedFrom` surface ids; `uisg sync` warnings = 0 as merge gate.
@@ -1199,7 +1199,7 @@ pnpm uisg matrix                                # P3.1 nightly cells (locally: s
 | Time-to-first-match (new user) | ≤ golden-path baseline, falling | baseline set | `metric.*` + task-first audit |
 | Typecheck errors | monotonic decrease to 0 in gated slices | 0 ✓ (both programs) | P0.2 |
 | Candidate variants per surface | ≤ 4 live; rest archived w/ reason | within limit | prune cadence below |
-| Variant dimensions with matrix evidence | ≥3 demonstrated end-to-end | 0/6 | P1.4 |
+| Variant dimensions with matrix evidence | ≥3 demonstrated end-to-end | 1/6 (notesview) | P1.4 |
 | README2 Tier 0–3 graph coverage | 100% | pending | audit |
 
 Prune rule: a candidate variant/flow with no new evidence in two
