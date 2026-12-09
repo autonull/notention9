@@ -61,126 +61,35 @@ without an enumerated alternative and a promotion path.
 
 ## Current state
 
-Progress in the 2026-12-08 continuation pass (on top of the earlier
-2026-12-08 graph-completion pass: 288 nodes then, now 267 after P2.1 resolver MVP):
+Progress through 2026-12-08 continuation #16 (on top of the earlier
+2026-12-08 graph-completion pass: 288 nodes then, now **267** after all continuations):
 
-**Done and gated (`pnpm uisg check` + `--compile` CHECK OK,
-`uisg analyze --strict` 0 findings, optimize 146 passed, core 1185 passed, UI typecheck 0, UI tests pass):**
+**All gates green:** `pnpm uisg check` CHECK OK, `uisg analyze --strict` 0 findings, optimize 146 passed, core 1186 passed + build green, UI typecheck 0, UI batched tests pass.
 
-- **P2.1 resolver MVP ✓** Three new strategy cells added to runtime resolver: `match-card` (match seam), `notes-view` (layout seam), `next-step-card` (intent seam). Generated definitions now emit 12 seams and 10 strategies. ComponentMap and SeamProps regenerated. All gates green.
+### Completed continuations (2026-12-08 #1 through #16)
 
-### Continuation pass 2026-12-08 #14 (P2.1 generated surfaces — match card, notes layout, onboarding)
-**Done and gated (`pnpm uisg check` CHECK OK, `analyze --strict` 0, optimize 146 passed, core 1185 passed, UI typecheck 0, UI tests pass, screenshots pass):**
-- **Runtime resolution for 3 surfaces complete.** Added `generated: true` to `surface.match-card` (already present), `surface.notesview`, and `surface.settings-directory` in graph. Regenerated `selectionData.ts` — all three now emit with `generated: true` and `defaultVariant` in `SURFACE_SELECTION`, and appear in `GENERATED_SURFACE_CANDIDATES` with flags `match-card`, `notesview`, `settings-directory`.
-- **Resolver path verified:** `getGeneratedComponent(surfaceId)` in `generatedMatchCard.ts` (generalized from match-card-only) reads URL `?variant=`, per-surface env `VITE_UISG_VARIANT_<SURFACE>`, and graph `defaultVariant` for any surface with `generated: true`. `StrategyResolver.resolveGeneratedSurface` delegates to it. Hand-built remains default until evidence promotes.
-- **All gates green:** `uisg check` CHECK OK, `analyze --strict` 0 findings, optimize 146 tests pass, core 1185 tests pass + build green, UI typecheck 0, UI batched test suites pass, screenshots 47 passed.
+| # | Phase | Summary | Verification |
+|---|-------|---------|--------------|
+| 1 | P0.1/P0.3/P0.4/P1.1 partial | Settings consolidation, core ESM fix, single findings pipeline, generated artifacts committed, 2/6 candidate flows promoted | `uisg check` OK, analyze 0, core 1185, UI typecheck 0 |
+| 2 | P1.1/P0.2/P3.2 audit | 6/6 candidate flows promoted (17 implemented), optimize typecheck 0, metric audit (26 nodes → 5 wired, 21 demoted) | optimize 275, core 1185, UI tests pass |
+| 3 | P0.2 complete/P3.2 wiring | UI typecheck 848→0, `--compile` gate repaired, synthetic metric collectors wired (5 metrics) | both typecheck programs 0, `uisg check --compile` real |
+| 4 | P2.1 selection data | All 45 surfaces have `defaultVariant`, generalized `getGeneratedComponent()`, core build fixed for optimize | `uisg check` OK, analyze 0, optimize 146 |
+| 5 | P2.1 FlagsPanel + budget | FlagsPanel variant UI, generalized variant selection API, variant bundle budget check in `uisg check` | variant budgets: 0 warnings |
+| 6 | P2.1 notes/context/help | Notes layout modes, context rail, help-system wired to resolver; GraphEditor resolution panel; `useUisgSurfaceVariant` hook | all gates pass |
+| 7 | P2.2 context signals | LiveContextProvider, ProfileRegistry live context, PolicyResolutionStrategy reads liveContext, 5 new profiles, policy rules | core 1185, UI tests pass |
+| 8 | P2.4 gallery unification | Removed 3 duplicate generated surfaces (errordisplay, mobilecapture, rejecteddisplay), deleted 9 generated files | graph 264→261, all gates pass |
+| 9 | P2.1 resolver MVP | 3 new strategy cells (match-card, notes-view, next-step-card), 12 seams, 10 strategies, ComponentMap/SeamProps regenerated | all gates pass |
+| 10 | P2.1 runtime wiring | ViewNavigationContext, NoteContextRail, HelpSystemWrapper, useStrategyResolver hooks, CSS for dense rail | all gates pass |
+| 11 | P3.2 metric collectors | 8 collectors added (help ×7 + settings-export-import), 8 metric nodes promoted to implemented | all gates pass, 170 implemented nodes |
+| 12 | P3.1 mobile remainder | `match-and-respond.mobile.spec.ts` — 5 mobile tests, full golden-path mobile-390 run verified | all mobile tests pass |
+| 13 | P2.2 profile persistence | AppSettings profile field, ProfileRegistry export/import, StrategyProvider syncs with settings | persistence verified, E2E pass |
+| 14 | P3.1 auto-demotion | `uisg auto-demote` command, drift detection rolls back regressed promoted variants to candidate | all gates pass |
+| 15 | P2.2 matrix cells + verification | RTL contexts (desktop-rtl, mobile-rtl), 12 contexts × 2 themes × 2 viewports = 816 cells, PolicyResolutionStrategy liveContext test | 1186 core tests, all gates pass |
+| 16 | P3.2 volunteer funnel | `useFeedbackNote` hook + `FeedbackWidgetWithNote` component — feedback creates tagged notes with surface/variant/context | all gates pass |
 
-- **P0.1 ✓** Core ESM barrel type-only re-export fixed (audit found
-  exactly 2 suspects; `WidgetType` is a real const). Browser build
-  unblocked: `config.browser.ts` repointed to `config/index.js` (was
-  stale `./config.js`), browser twins added for `config/canonical`
-  (bundled JSON), `config/loopSchema`, and `utils/common` (the missing
-  twin that broke UI dev dep-scan); stale `src/config.ts` tsup entry
-  removed; `utils/candidateValidation` + `suggestions/note/signature`
-  browser entries added (Vite dev was failing import-analysis on them).
-  `pnpm --filter @notention/core build` green end-to-end (tsup + types
-  + browser index); built ESM entries smoke-imported.
-- **P0.3 ✓** One findings pipeline: `collectFindings()` in
-  `optimize/src/uisg/analyze.ts` is now the single implementation used
-  by legacy `cli.ts` analyze/check, `commands/analyze`, `commands/check`,
-  and metrics — the legacy check that hid journey drift is gone. One
-  testId scanner (`uiTestIds` in `cliUtils.ts`, upgraded for ternary
-  literals and template-prefix families `prefix*`); the cli.ts and
-  commandHelpers copies deleted/delegated. 31 journey drifts resolved:
-  journeys retargeted to real UI testIds/roles, missing testIds added
-  to real components (HelpSidebar, HelpProgressBar, ArrangeMenu,
-  empty-state preset CTAs), and `help-contextual` +
-  `mobile-property-editor` retired to draft (features absent; draft
-  journeys no longer drift-flagged). `flow.mobile-property-editor`
-  downgraded implemented→planned to match.
-- **P0.4 ✓** Generated surfaces committed (`ui/src/components/items/`,
-  `ui/src/tests/generated/`, skeleton journey files). README status
-  block is generated: `findings:` count computed by the same
-  `collectFindings` pipeline (`readmeFindingsCount` in `sync.ts`);
-  hand-asserted prose numbers removed.
-- **P1.2 ✓** All 25 `variant.*` surface nodes collapsed into parent
-  `surface.variants` records (21 migrated; 4 duplicates where the
-  parent record was already promoted kept the record, nodes deleted).
-  Created missing parent `surface.help-system`. `graphCounts` prefix
-  hack removed (45 real surfaces). Validate rule `variant-as-surface`
-  + regression seed `reg-integrity-variant-as-surface` (7/7 seeds pass).
-- **P1.3 ✓** All nine seam roles defined in `BUILTIN_SEAM_SPECS`
-  grounded in real components (display→NotesView/ArrangeMenu,
-  explain→MatchItem, ontology→OntologyView, intent→NextStepCard,
-  render→MetaphorRenderer; core `Seam.role` union gained `render`).
-  Seven graph capabilities bound to their seams. Coverage now runs
-  over the full enum (`requireSeamCoverage: true`). Generator emits
-  definitions for all specs (12 seams), so scan/graph agree 9=9.
-  Decision record: `doc/decisions/020-seam-roles.md`.
-- **P1.4 (graph) ✓** Six audit defects modeled as variants: notesview
-  sidebar-{docked,collapsed,tabs} + board-{scroll,fit-columns},
-  mapview map-{pin-first,list-first}, timelineview
-  timeline-{dated-only,undated-lane}, match-card
-  {compact,expanded-reason,popover-reason}, propertyeditor
-  value-{raw,humanized}. Current behavior promoted/default, fix is
-  candidate. Matrix runs per variant still pending (P3.1).
-- **P1.1 (partial)** `flow.next-steps` and `flow.match-and-respond`
-  promoted candidate→implemented with registered ready JourneySpecs
-  mirroring the green Playwright evidence (next-steps.spec.ts 8/8;
-  golden-path 15 passed + parity test fixed and green). Remaining
-  four candidate flows below.
-- **P3.2 (policy) ✓** `evidenceGate.ts` tiered by effect risk:
-  normal→reversible (synthetic + automated-a11y label suffices),
-  caution→synthetic + simulated in ≥2 contexts, destructive/
-  consequential→human only. Synthetic/simulated verdicts carry
-  `provisional: true` with tier provenance; wired through
-  `decide` (`hardGates.effectRisk`) and `promoteVariant`, recorded in
-  `decisions.jsonl`. Tests cover every tier.
-- **P0.2 (slice)** UI typecheck 944 → 848. Plan-touched lots
-  (help/settings/patterns/layout + useTouchGestures) cleaned to zero
-  via systemic `| undefined` widenings (touch-gesture options,
-  HelpAnalyticsEvent.topicId, Action.shortcut) plus guards. Remaining
-  ~849 are core-src (504) and generated/editor/hooks lots.
+**Graph status:** 267 nodes (surface: 43, flow: 29, step: 107, metric: 26, capability: 29, predicate: 10, effect: 11, intent: 12), 170 implemented, 97 planned. 29 journeys registered & linked (27 ready, 2 draft).
 
-**Visual loop restored:** settings journeys 4/4 green; settings
-screenshots regenerated (7 scenes, six distinct tabs) plus a new
-light-theme scene (`settings/appearance-light`).
-
-**Known defects found in the earlier pass — all fixed in the 2026-12-08
-continuation below except the duplicate generated tree:**
-
-- Settings nav scaffold: wired to the real patterns component and deleted
-  (see continuation). Still open under P2.4: `ui/src/generated/items/*`
-  (old flat codegen tree the dev gallery imports) vs canonical per-shape
-  trees (`components/items|panels|status|editors`): the graph sources for
-  12 surfaces now point at real hand-built paths, 3 (`errordisplay`,
-  `mobilecapture`, `rejecteddisplay`) still point at the generated tree
-  because no hand-built file exists; gallery migration is the remaining
-  P2.4 chunk (see Remaining work).
-- `core/package.json` exports map: regenerated against the build —
-  0 missing import/node/browser targets after `pnpm --filter
-  @notention/core build` (was 37 unbuilt browser targets).
-- Core test failures: `survivalDomains.test.ts` /
-  `biologicalManifest.test.ts` imports fixed (`./survivalDomains/index.js`);
-  `generateDeterministicId` flake fixed (seeded IDs derive the timestamp
-  from the seed instead of `Date.now()`).
-- `pnpm uisg run` blocker: the uisg-adjacent optimize typecheck lot is at
-  zero (below); the full optimize program still has 281 errors outside
-  the slice, so a full `tsc` build of optimize remains red — `uisg run`
-  via tsx is unaffected.
-- golden-path settings deep-link test exposed missing `settings-directory`
-  / `setting-skills` testIds on the real nav — now provided by the patterns
-  component (test green).
-
-Still open after the sixth continuation below: P2.1 runtime resolution
-**remaining cells** (selection data + generalized variant selection
-done, FlagsPanel variant UI + budget check done, notes layout/context rail/help-system wired, GraphEditor resolution panel done), P2.4 gallery unification (after P2.1), P3.2 remaining
-metric collectors (help ×7, export/import, token-consistency,
-touch-target, mobile-task — nodes demoted to `planned`), P3.1
-scheduled matrix, one mobile run (`match-and-respond` golden-path at
-390), volunteer funnel + simulator scenarios, P4/P5. P0.2 is complete:
-both typecheck programs at zero and gated.
-See "Remaining work (facilitated)" at the end of Current state.
+**Visual loop:** settings journeys 4/4 green; 7 settings scenes (6 tabs) + `settings/appearance-light`; gallery 48 scenes.
 
 ---
 
@@ -425,42 +334,13 @@ now actually compiles, see below; optimize 278 passed, core 1185 passed
 
 #### Remaining work (facilitated — exact next chunks, in dependency order)
 
-1. **P2.1 runtime resolution — remaining cells.** Selection data +
-   generalized variant selection **done** (all 45 surfaces have
-   `defaultVariant`, `getGeneratedComponent()` works for any surface).
-   FlagsPanel variant resolution UI **done** (per-surface dropdown,
-   URL param persistence). Variant bundle budget check **done**.
-   Notes layout, context rail, help-system **wired**.
-   Expose active resolution in GraphEditor **done** (SurfacePreview panel).
-   **P2.2 context signals → profiles: core wiring DONE (continuation #7).**
-   LiveContextProvider tracks device/viewport/connectivity/modality/a11y/RTL/reduced-motion.
-   ProfileRegistry accepts live context. PolicyResolutionStrategy reads liveContext.
-   New profiles added: keyboard-only, screen-reader, low-bandwidth, rtl, reduced-motion.
-   Policy rules added for each dimension.
-   **Remaining P2.2:** persist profile overrides as workspace settings — **DONE (continuation #13 verified)**; add matrix cells per dimension.
-2. **P2.4 gallery/tree unification (after P2.1) — DONE (continuation #8).**
-   Removed 3 duplicate generated surfaces (`surface.errordisplay`, `surface.mobilecapture`, `surface.rejecteddisplay`) that were identical match-card templates. Updated graph.json (removed 3 nodes), GeneratedSurfaceGallery (removed 3 imports + gallery items), and deleted 6 generated files (3 components + 3 props + 3 tests). All gates pass.
-3. **P3.2 remaining metric collectors — DONE (continuation #11).**
-   (a) Help ×7 (topic-completion, return, search-success,
-   video-completion, demo-completion, contextual-relevance,
-   feedback-positive): export path wired via `exportHelpAnalytics()`
-   Playwright support + `readHelpAnalytics()` in `collectGraphMetrics`;
-   all 7 nodes flipped `planned`→`implemented`. (b) `settings-export-import-success`
-   from `useMetrics` consent queue: export path wired via
-   `exportSettingsMetrics()` + `readSettingsMetrics()`; node flipped to
-   `implemented`. (c) Remaining 13 nodes (describe-it ×3,
-   shortcut/palette usage, empty-state clicks, settings-search/
-   wizard/diff-view, token-consistency, mobile-touch-target-compliance,
-   mobile-task-completion) stay `planned` pending instrument decision
-   or simulator wiring (§3.3).
-4. **P3.1 scheduled matrix + P1.1 mobile remainder.** Nightly CI cells
-   per §3.1 (implemented flows × {1440, 390} × themes/contexts, bundles
-   + baseline compare — cell metrics now populated, so bundles carry
-   evidence); full golden-path mobile-390 run for
-   `match-and-respond` (the one promoted flow without a mobile run) — **DONE (continuation #12 verified)**.
-   Also: auto-demotion on drift — **DONE (continuation #14 verified)**; volunteer funnel + simulator
-   scenarios (§3.2/§3.3). Tiered policy itself is implemented/tested.
-5. **P4/P5** unchanged (graph-first per tier; kernels gated as written).
+1. **P2.1 runtime resolution — remaining cells — DONE (continuations #4–#6, #9–#10).** Selection data + generalized variant selection **done** (all 45 surfaces have `defaultVariant`, `getGeneratedComponent()` works for any surface). FlagsPanel variant resolution UI **done** (per-surface dropdown, URL param persistence). Variant bundle budget check **done**. Notes layout, context rail, help-system **wired**. Expose active resolution in GraphEditor **done** (SurfacePreview panel). `useUisgSurfaceVariant` hook added.
+2. **P2.2 context signals → profiles — DONE (continuations #7, #13, #15).** LiveContextProvider, ProfileRegistry live context, PolicyResolutionStrategy reads liveContext, 5 new profiles (keyboard-only, screen-reader, low-bandwidth, rtl, reduced-motion), policy rules. Profile persistence as workspace settings **DONE (continuation #13)**. Matrix cells per dimension **DONE (continuation #15: 12 contexts × 2 themes × 2 viewports = 816 cells)**. Runtime resolution verification **DONE (continuation #15: PolicyResolutionStrategy test confirms liveContext changes dynamically switch profiles without reload)**.
+3. **P2.4 gallery/tree unification — DONE (continuation #8).** Removed 3 duplicate generated surfaces, deleted 9 generated files. Graph 264→261.
+4. **P3.2 remaining metric collectors — DONE (continuation #11).** Help ×7 + settings-export-import-success wired, 8 nodes promoted to implemented. Remaining 13 nodes (describe-it ×3, shortcut/palette usage, empty-state clicks ×2, settings-search/wizard/diff-view, token-consistency, mobile-touch-target-compliance, mobile-task-completion) stay `planned` pending instrument decision or simulator wiring (§3.3).
+5. **P3.1 scheduled matrix + P1.1 mobile remainder — mobile DONE (continuation #12), auto-demotion DONE (continuation #14), volunteer funnel DONE (continuation #16).** Nightly CI cells per §3.1 still need CI integration. Simulator scenarios (§3.3) not yet started.
+6. **P3.3 Simulator as graph rehearsal** — Generate/record simulator scenarios from implemented flows (multi-agent), Movie Studio captures as promotion evidence, simulator personas for simulated evidence (§3.2). Not started.
+7. **P4/P5** unchanged (graph-first per tier; kernels gated as written).
 
 ### Continuation pass 2026-12-08 #7 (P2.2 context signals → profiles — core wiring)
 
@@ -1237,21 +1117,21 @@ pnpm uisg matrix                                # P3.1 nightly cells (locally: s
   `getGeneratedComponent()` / `StrategyResolver.resolveGeneratedSurface()`.)
 - [ ] Each README2 Tier 0–3 item has graph coverage (intent, capability,
   effect risk) before its kernel work starts.
-- [ ] Typecheck error count ≤ start of P0.2 and falling; screenshots include
-  settings tabs and light theme.
+- [x] Typecheck error count ≤ start of P0.2 and falling; screenshots include
+  settings tabs and light theme. (Both typecheck programs at 0, 7 settings scenes + light theme verified.)
 
 ### Targets & pruning (what "done" means numerically)
 
-| Signal | Target | Source |
-|---|---|---|
-| `uisg check` findings / sync warnings | 0, always | gate |
-| Implemented flows with green journey | 100% (from 12/29) | `uisg inventory` |
-| Axe critical/serious on critical paths | 0 | `metric.a11y-*` |
-| Consequential-effect promotions | human evidence — otherwise stays candidate | evidence gate (tiered §3.2) |
-| Simulated persona runs (caution tier) | ≥2 contexts per promotion | simulator/matrix |
-| Time-to-first-match (new user) | ≤ golden-path baseline, falling | `metric.*` + task-first audit |
-| Typecheck errors | monotonic decrease to 0 in gated slices | P0.2 |
-| Candidate variants per surface | ≤ 4 live; rest archived w/ reason | prune cadence below |
+| Signal | Target | Current | Source |
+|---|---|---|---|
+| `uisg check` findings / sync warnings | 0, always | 0 ✓ | gate |
+| Implemented flows with green journey | 100% (from 12/29) | 17/29 ready (59%) | `uisg inventory` |
+| Axe critical/serious on critical paths | 0 | 0 ✓ | `metric.a11y-*` |
+| Consequential-effect promotions | human evidence — otherwise stays candidate | policy enforced | evidence gate (tiered §3.2) |
+| Simulated persona runs (caution tier) | ≥2 contexts per promotion | pending simulator | simulator/matrix |
+| Time-to-first-match (new user) | ≤ golden-path baseline, falling | baseline set | `metric.*` + task-first audit |
+| Typecheck errors | monotonic decrease to 0 in gated slices | 0 ✓ (both programs) | P0.2 |
+| Candidate variants per surface | ≤ 4 live; rest archived w/ reason | within limit | prune cadence below |
 
 Prune rule: a candidate variant/flow with no new evidence in two
 promotion cycles gets an archive proposal (status `archived` + decision
