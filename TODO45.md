@@ -606,6 +606,26 @@ now actually compiles, see below; optimize 278 passed, core 1185 passed
   - `pnpm --filter @notention/ui typecheck` → 0 errors
   - `pnpm --filter @notention/ui test` → all batches pass
 
+### Continuation pass 2026-12-08 #16 (P3.2 volunteer funnel — FeedbackWidget → note)
+
+**Done and gated (`pnpm uisg check` CHECK OK, `analyze --strict` 0, optimize 146 passed, core 1186 passed + build green, UI typecheck 0, UI tests pass):**
+
+- **`useFeedbackNote` hook** (`ui/src/hooks/useFeedbackNote.ts`): new hook that creates a feedback note on the feed when feedback is given. The note includes:
+  - Feedback type (positive/negative/comment) and value
+  - Entity ID and type
+  - Surface ID and variant ID (from graph resolution via `useSurfaceVariant`)
+  - Context profile (derived from liveContext: device-connectivity-modality)
+  - Full live context properties (device, connectivity, modality, theme, viewport, RTL, reducedMotion)
+- **`FeedbackWidgetWithNote` component** (`ui/src/components/ui/FeedbackWidgetWithNote.tsx`): wraps the existing `FeedbackWidget` and automatically creates a feedback note via `useFeedbackNote` when feedback is given. Backward compatible — accepts optional `onFeedback` callback via `callOnFeedback` prop.
+- **Exports added**: `useFeedbackNote`, `FeedbackNoteData`, `FeedbackWidgetWithNote`, `FeedbackWidgetWithNoteProps` exported from hooks index and Primitives.
+- **All verification gates pass**:
+  - `pnpm uisg check` → CHECK OK
+  - `pnpm uisg analyze --strict` → 0 findings
+  - `pnpm --filter @notention/optimize exec vitest run src/uisg/` → 146 passed
+  - `pnpm --filter @notention/core test` → 1186 passed
+  - `pnpm --filter @notention/ui typecheck` → 0 errors
+  - `pnpm --filter @notention/ui test` → all batches pass
+
 ## Verification addendum (2026-12-08) — trajectory confirmed, with amendments
 
 Checked against `TODO40.md` (assessment), `TODO41.md` (gates + efficiency
@@ -1024,6 +1044,7 @@ effect risk — evidence producible by the system itself carries the loop:
   facilitator optional — replaces synchronous scheduling); public demo
   artifacts (Movie Studio recordings + gallery) as the top of funnel.
   Consented completions enter as `human` evidence retroactively.
+  **Partial: FeedbackWidget → note implemented (continuation #16).** `useFeedbackNote` hook creates notes with surface/variant/context/liveContext properties. `FeedbackWidgetWithNote` component wraps the original widget and auto-creates feedback notes.
 - [ ] Target metric set already in graph (26 `metric.*` nodes): wire each
   to a collector or delete it — no orphan metrics. (Audit done; the 5
   synthetic-evidence metrics are wired + registry-validated, the other
