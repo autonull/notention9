@@ -100,4 +100,8 @@ data/*
 optimize/test-*.mjs
 doc/uisg/matrix-*
 doc/uisg/axe-audit.jsonl
+doc/uisg/runs.jsonl
+doc/uisg/matrix-cache.json
+doc/uisg/metrics.json
+doc/uisg/quality-cache.json
 core/src/generated/

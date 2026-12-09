@@ -1,6 +1,6 @@
 /**
  * UISG Variants Command
- * Variant registry CRUD (doc/uisg/variants.json)
+ * Variant registry CRUD — graph.json is canonical; variants.json is a generated export (TODO46 U2)
  */
 
 import { ROOT } from '../paths.js';

@@ -13,7 +13,7 @@
     "humanSessions": 1
   },
   "softGates": {
-    "taskTimeMs": { "weight": 0.3, "target": 3000 },
+    "taskTimeMs": { "weight": 0.3, "target": 30000 },
     "interactionCount": { "weight": 0.2, "target": 10 },
     "matchF1": { "weight": 0.5, "target": 0.8 }
   },

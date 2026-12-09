@@ -18,10 +18,9 @@ import { runRun } from './run.js';
 import { runMatrixCmd } from './matrix.js';
 import { runDecide } from './decide.js';
 import { runAutoPromote } from './autoPromote.js';
+import { runPromote } from './promote.js';
 import { runAutoDemote } from './autoDemote.js';
 import { runBaselines } from './baselines.js';
-import { runVisualDiff } from './visualDiff.js';
-import { runPrBot } from './prBot.js';
 import { runCompare } from './compare.js';
 import { runSync } from './sync.js';
 import { runMetrics } from './metrics.js';
@@ -40,8 +39,6 @@ import { runDiff } from './diff.js';
 import { runFindings } from './findings.js';
 import { runRuns } from './runs.js';
 import { runTypes } from './types.js';
-import { runSeamProps } from './seamProps.js';
-import { runComponentMap } from './componentMap.js';
 import { runOptimize } from './optimize.js';
 
 export const COMMANDS: CommandDefinition[] = [
@@ -93,12 +90,6 @@ export const COMMANDS: CommandDefinition[] = [
         run: runRun,
     },
     {
-        name: 'skeleton',
-        description: 'Emit the generated skeleton preview + preview journeys',
-        usage: '[--write] [--check] [--json] [--flows <ids>]',
-        run: runSkeleton,
-    },
-    {
         name: 'generate',
         description: 'Generate surface component + test + props schema (target required)',
         usage: '--target=<react|html|json> [--surface <id>] [--all] [--dry-run] [--changed]',
@@ -135,6 +126,12 @@ export const COMMANDS: CommandDefinition[] = [
         run: runAutoPromote,
     },
     {
+        name: 'promote',
+        description: 'Promote one PASS variant: promote + regen types/skeleton + check',
+        usage: '<surfaceId>/<variantId> [--decision <ts>] [--dry]',
+        run: runPromote,
+    },
+    {
         name: 'auto-demote',
         description: 'Demote promoted variants that no longer pass decision criteria (drift detection)',
         usage: '[--decision <runId>] [--dry-run]',
@@ -145,18 +142,6 @@ export const COMMANDS: CommandDefinition[] = [
         description: 'Manage per-journey baselines (doc/uisg/baselines/)',
         usage: '<list|show|update> [journey] [variant] [--matrix <runId>]',
         run: runBaselines,
-    },
-    {
-        name: 'visual-diff',
-        description: 'Visual regression test with pixelmatch',
-        usage: '--baseline=<runId> --compare=<runId> [--contexts c|all] [--themes t|all] [--threshold=0.99] [--update-baselines]',
-        run: runVisualDiff,
-    },
-    {
-        name: 'pr-bot',
-        description: 'Post UISG status comment on PR',
-        usage: '--repo=owner/repo --pr=N --token=xxx [--matrix <runId>] [--visual <runId>]',
-        run: runPrBot,
     },
     {
         name: 'compare',
@@ -202,7 +187,7 @@ export const COMMANDS: CommandDefinition[] = [
     },
     {
         name: 'variants',
-        description: 'Variant registry CRUD (doc/uisg/variants.json)',
+        description: 'Variant registry CRUD (graph.json variants; variants.json is a generated export)',
         usage: '<list|create|promote|archive|rollback|diff|export> [surfaceId] [variantId] [otherId] [--patch] [--from] [--evidence <file>] [--metrics] [--format md|json]',
         run: runVariants,
     },
@@ -265,18 +250,6 @@ export const COMMANDS: CommandDefinition[] = [
         description: 'Generate seamProps.ts and componentMap.ts (or verify they match)',
         usage: '[--check]',
         run: runTypes,
-    },
-    {
-        name: 'seam-props',
-        description: 'Generate or verify ui/src/strategies/seamProps.ts',
-        usage: '[--check]',
-        run: runSeamProps,
-    },
-    {
-        name: 'component-map',
-        description: 'Generate or verify ui/src/strategies/componentMap.ts',
-        usage: '[--check]',
-        run: runComponentMap,
     },
     {
         name: 'optimize',

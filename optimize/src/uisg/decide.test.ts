@@ -117,4 +117,47 @@ describe('evidence-gated decisions', () => {
         expect(result.decisions[0].status).toBe('CANDIDATE');
         expect(result.decisions[0].evidenceReasons).toContain('manualA11yReview not recorded');
     });
+
+    const surfaceCell = (context: string, overrides: Partial<CellMetrics> = {}) => ({
+        journey: 'organize-notes', metrics: { ...metrics, taskTimeMs: 12000, ...overrides },
+        status: 'passed', context,
+        surfaceVariants: { 'surface.notesview': 'board-fit-columns' },
+    });
+
+    it('holds run-synthesized evidence to >=2 passed cells in >=2 contexts (U6 floor)', () => {
+        // Drop the manual-a11y gate so the verdict does not depend on the
+        // local axe-audit file; the floor is what is under test.
+        writeFileSync(policy, JSON.stringify({ ...DEFAULT_POLICY, hardGates: { ...DEFAULT_POLICY.hardGates, manualA11yReview: false } }));
+        const single = decide({ cells: [surfaceCell('desktop')] }, null, policy, {});
+        expect(single.decisions[0].status).toBe('CANDIDATE');
+        expect(single.decisions[0].evidenceReasons.join(' ')).toContain('synthetic floor');
+
+        const twoContexts = decide(
+            { cells: [surfaceCell('desktop'), surfaceCell('mobile')] }, null, policy, {});
+        expect(twoContexts.decisions[0].status).toBe('PASS');
+    });
+
+    it('scores a deliberately slowed variant worse and flags it REGRESS', () => {
+        writeFileSync(policy, JSON.stringify({ ...DEFAULT_POLICY, hardGates: { ...DEFAULT_POLICY.hardGates, manualA11yReview: false } }));
+        const baseline = { cells: [{ ...surfaceCell('desktop'), surfaceVariants: { 'surface.notesview': 'sidebar-docked' }, metrics: { ...metrics, taskTimeMs: 10000 } }] };
+        const equal = decide(
+            { cells: [surfaceCell('desktop'), surfaceCell('mobile')] },
+            { cells: baseline.cells }, policy, {},
+            { surfaceDefaults: { 'surface.notesview': 'sidebar-docked' } });
+        const slowed = decide(
+            { cells: [surfaceCell('desktop', { taskTimeMs: 30000 }), surfaceCell('mobile', { taskTimeMs: 30000 })] },
+            { cells: baseline.cells }, policy, {},
+            { surfaceDefaults: { 'surface.notesview': 'sidebar-docked' } });
+        expect(slowed.decisions[0].softScore).toBeLessThan(equal.decisions[0].softScore);
+        expect(slowed.decisions[0].status).toBe('REGRESS');
+        expect(slowed.flagged).toEqual(['surface.notesview/board-fit-columns']);
+    });
+
+    it('does not regress a slow journey on absolute soft score (reporting-only)', () => {
+        const slow = { ...metrics, taskTimeMs: 25000 };
+        const result = decide(
+            { cells: [{ journey: 'test.decide', variant: 'guarded', metrics: slow }] },
+            null, policy, { 'test.decide/guarded': complete });
+        expect(result.decisions[0].status).toBe('PASS');
+    });
 });

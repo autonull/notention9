@@ -1,280 +1,421 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T19:57:15.187Z",
+  "updatedAt": "2026-12-09T21:06:55.046Z",
   "variants": [
     {
-      "template": "item",
-      "description": "Dense list view for mobile",
-      "status": "experimental",
-      "surface": "surface.notesview",
+      "surface": "surface.confirmationmodal",
       "id": "dense",
-      "createdAt": "2026-11-24T22:53:11.485Z",
-      "updatedAt": "2026-11-24T22:53:11.485Z"
-    },
-    {
       "template": "item",
-      "description": "Compact desktop view",
-      "status": "experimental",
-      "surface": "surface.notesview",
-      "id": "compact",
-      "createdAt": "2026-11-24T22:54:12.025Z",
-      "updatedAt": "2026-11-24T22:54:12.025Z"
-    },
-    {
-      "template": "item",
-      "strategyOverrides": {
-        "layout": "stacked",
-        "display": "inline"
-      },
       "description": "Dense list view for mobile",
-      "status": "experimental",
-      "surface": "surface.notesview",
-      "id": "dense-ai",
-      "createdAt": "2026-11-25T02:16:39.768Z",
-      "updatedAt": "2026-11-25T02:16:39.768Z"
+      "status": "experimental"
     },
     {
-      "template": "item",
-      "strategyOverrides": {
-        "layout": "stacked",
-        "display": "inline"
-      },
-      "description": "Dense list view for mobile",
+      "surface": "surface.describeitcomposer",
+      "id": "contextual-hint",
+      "template": "inline-promo",
+      "description": "Contextual hint based on user behavior",
       "status": "experimental",
-      "surface": "surface.notesview",
-      "id": "ai-dense-v2",
-      "createdAt": "2026-11-25T03:18:20.611Z",
-      "updatedAt": "2026-11-25T03:18:20.611Z"
+      "metrics": {}
     },
     {
+      "surface": "surface.describeitcomposer",
+      "id": "pulse",
+      "template": "inline-promo",
+      "description": "Pulsing animation variant",
+      "status": "experimental",
+      "metrics": {}
+    },
+    {
+      "surface": "surface.describeitcomposer",
+      "id": "tooltip",
+      "template": "inline-promo",
+      "description": "Tooltip on hover variant",
+      "status": "experimental",
+      "metrics": {}
+    },
+    {
+      "surface": "surface.editormanager",
+      "id": "dense",
+      "updatedAt": "2026-11-25T19:48:55.313Z",
       "template": "item",
       "description": "Dense list view for mobile",
       "status": "promoted",
-      "surface": "surface.editormanager",
-      "id": "dense",
-      "createdAt": "2026-11-25T18:35:24.106400Z",
-      "updatedAt": "2026-11-25T19:48:55.313Z",
       "promotedAt": "2026-11-25T19:48:55.313Z",
       "metrics": {}
     },
     {
-      "template": "item",
-      "description": "Dense list view for mobile",
+      "surface": "surface.emptystate",
+      "id": "chat",
+      "template": "empty-state",
+      "description": "Chat view - no conversations",
       "status": "experimental",
-      "surface": "surface.propertyeditor",
-      "id": "dense",
-      "createdAt": "2026-11-25T18:35:24.106400Z",
-      "updatedAt": "2026-11-25T18:35:24.106400Z"
-    },
-    {
-      "template": "item",
-      "description": "Dense list view for mobile",
-      "status": "experimental",
-      "surface": "surface.confirmationmodal",
-      "id": "dense",
-      "createdAt": "2026-11-25T18:35:24.106400Z",
-      "updatedAt": "2026-11-25T18:35:24.106400Z"
-    },
-    {
-      "template": "item",
-      "description": "Dense list view for mobile",
-      "status": "experimental",
-      "surface": "surface.notecontextrail",
-      "id": "dense",
-      "createdAt": "2026-11-25T18:35:24.106400Z",
-      "updatedAt": "2026-11-25T18:35:24.106400Z"
-    },
-    {
-      "template": "item",
-      "description": "Dense list view for mobile",
-      "status": "promoted",
-      "surface": "surface.ontologyview",
-      "id": "dense",
-      "createdAt": "2026-11-25T18:35:24.106400Z",
-      "updatedAt": "2026-11-25T19:48:55.301Z",
-      "promotedAt": "2026-11-25T19:48:55.301Z",
       "metrics": {}
     },
     {
+      "surface": "surface.emptystate",
+      "id": "map",
+      "template": "empty-state",
+      "description": "Map view - no locations",
+      "status": "experimental",
+      "metrics": {}
+    },
+    {
+      "surface": "surface.emptystate",
+      "id": "matches",
+      "template": "empty-state",
+      "description": "Matches view - no matches",
+      "status": "experimental",
+      "metrics": {}
+    },
+    {
+      "surface": "surface.emptystate",
+      "id": "network",
+      "template": "empty-state",
+      "description": "Network view - no connections",
+      "status": "experimental",
+      "metrics": {}
+    },
+    {
+      "surface": "surface.emptystate",
+      "id": "notes-all",
+      "template": "empty-state",
+      "description": "Notes view - all notes empty",
+      "status": "experimental",
+      "metrics": {}
+    },
+    {
+      "surface": "surface.emptystate",
+      "id": "notes-search",
+      "template": "empty-state",
+      "description": "Notes view - search results empty",
+      "status": "experimental",
+      "metrics": {}
+    },
+    {
+      "surface": "surface.emptystate",
+      "id": "ontology",
+      "template": "empty-state",
+      "description": "Ontology view - no schemas",
+      "status": "experimental",
+      "metrics": {}
+    },
+    {
+      "surface": "surface.emptystate",
+      "id": "skills",
+      "template": "empty-state",
+      "description": "Skills view - no skills",
+      "status": "experimental",
+      "metrics": {}
+    },
+    {
+      "surface": "surface.emptystate",
+      "id": "timeline",
+      "template": "empty-state",
+      "description": "Timeline view - no dates",
+      "status": "experimental",
+      "metrics": {}
+    },
+    {
+      "surface": "surface.help-system",
+      "id": "contextual",
+      "template": "help-system",
+      "description": "Contextual help variant with proactive triggers",
+      "status": "experimental",
+      "metrics": {}
+    },
+    {
+      "surface": "surface.help-system",
+      "id": "default",
+      "template": "help-system",
+      "description": "Standard help system",
+      "status": "experimental",
+      "metrics": {}
+    },
+    {
+      "surface": "surface.help-system",
+      "id": "interactive",
+      "template": "help-system",
+      "description": "Interactive help variant with step-by-step guidance",
+      "status": "experimental",
+      "metrics": {}
+    },
+    {
+      "surface": "surface.help-system",
+      "id": "searchable",
+      "template": "help-system",
+      "description": "Search-optimized help variant",
+      "status": "experimental",
+      "metrics": {}
+    },
+    {
+      "surface": "surface.help-system",
+      "id": "video",
+      "template": "help-system",
+      "description": "Video-first help variant",
+      "status": "experimental",
+      "metrics": {}
+    },
+    {
+      "surface": "surface.mapview",
+      "id": "map-list-first",
+      "description": "Fix candidate: empty-state action/list first, map controls after.",
+      "status": "candidate",
+      "metrics": {}
+    },
+    {
+      "surface": "surface.mapview",
+      "id": "map-pin-first",
+      "description": "Current behavior: map controls precede the empty-state action in tab order.",
+      "status": "promoted",
+      "metrics": {}
+    },
+    {
+      "surface": "surface.match-card",
+      "id": "compact",
+      "description": "Current generated match card: compact, reason truncated.",
+      "status": "experimental",
+      "metrics": {}
+    },
+    {
+      "surface": "surface.match-card",
+      "id": "expanded-reason",
+      "updatedAt": "2026-12-09T19:57:15.187Z",
+      "description": "Candidate: reason expanded inline.",
+      "status": "promoted",
+      "promotedAt": "2026-12-09T19:57:15.187Z",
+      "metrics": {
+        "bundleSizeKb": 16155,
+        "chunkCount": 64,
+        "taskTimeMs": 57507,
+        "interactionCount": 5,
+        "errorCount": 0,
+        "toneViolations": 0,
+        "typeErrors": 0,
+        "accessibilityViolations": 0
+      }
+    },
+    {
+      "surface": "surface.match-card",
+      "id": "popover-reason",
+      "description": "Candidate: reason in a popover on demand.",
+      "status": "candidate",
+      "metrics": {}
+    },
+    {
+      "surface": "surface.matchitem",
+      "id": "dense",
+      "updatedAt": "2026-11-25T19:48:55.290Z",
       "template": "item",
       "description": "Dense list view for mobile",
       "status": "promoted",
-      "surface": "surface.matchitem",
-      "id": "dense",
-      "createdAt": "2026-11-25T18:35:24.106400Z",
-      "updatedAt": "2026-11-25T19:48:55.290Z",
       "promotedAt": "2026-11-25T19:48:55.290Z",
       "metrics": {}
     },
     {
-      "template": "empty-state",
-      "description": "Notes view - all notes empty",
-      "status": "promoted",
-      "surface": "surface.empty-state-actionable",
-      "id": "notes-all",
-      "createdAt": "2026-11-26T15:28:29.810Z",
-      "updatedAt": "2026-11-26T15:37:26.336Z",
-      "promotedAt": "2026-11-26T15:37:26.336Z",
+      "surface": "surface.mobile-arrange-menu",
+      "id": "default",
+      "template": "bottom-sheet",
+      "description": "Standard bottom sheet",
+      "status": "experimental",
       "metrics": {}
     },
     {
-      "template": "empty-state",
-      "description": "Network view - no connections",
-      "status": "promoted",
-      "surface": "surface.empty-state-actionable",
-      "id": "network",
-      "createdAt": "2026-11-26T15:28:36.023Z",
-      "updatedAt": "2026-11-26T15:37:26.337Z",
-      "promotedAt": "2026-11-26T15:37:26.337Z",
+      "surface": "surface.mobile-context-rail",
+      "id": "default",
+      "template": "bottom-tabs",
+      "description": "Standard bottom tabs",
+      "status": "experimental",
       "metrics": {}
     },
     {
-      "template": "empty-state",
-      "description": "Matches view - no matches",
-      "status": "promoted",
-      "surface": "surface.empty-state-actionable",
-      "id": "matches",
-      "createdAt": "2026-11-26T15:28:38.311Z",
-      "updatedAt": "2026-11-26T15:37:26.342Z",
-      "promotedAt": "2026-11-26T15:37:26.342Z",
+      "surface": "surface.mobile-header",
+      "id": "default",
+      "template": "header-compact",
+      "description": "Standard compact header",
+      "status": "experimental",
       "metrics": {}
     },
     {
-      "template": "help-system",
-      "description": "Interactive help variant",
-      "status": "promoted",
-      "surface": "surface.help-system",
-      "id": "interactive",
-      "createdAt": "2026-11-26T15:28:47.880Z",
-      "updatedAt": "2026-11-26T15:37:05.458Z",
-      "promotedAt": "2026-11-26T15:37:05.458Z",
+      "surface": "surface.mobile-map",
+      "id": "default",
+      "template": "map-full",
+      "description": "Standard mobile map",
+      "status": "experimental",
       "metrics": {}
     },
     {
-      "template": "help-system",
-      "description": "Video help variant",
-      "status": "promoted",
-      "surface": "surface.help-system",
-      "id": "video",
-      "createdAt": "2026-11-26T15:28:50.216Z",
-      "updatedAt": "2026-11-26T15:37:05.459Z",
-      "promotedAt": "2026-11-26T15:37:05.459Z",
-      "metrics": {}
-    },
-    {
-      "template": "help-system",
-      "description": "Searchable help variant",
-      "status": "promoted",
-      "surface": "surface.help-system",
-      "id": "searchable",
-      "createdAt": "2026-11-26T15:28:52.710Z",
-      "updatedAt": "2026-11-26T15:37:05.464Z",
-      "promotedAt": "2026-11-26T15:37:05.464Z",
-      "metrics": {}
-    },
-    {
-      "template": "help-system",
-      "description": "Contextual help variant",
-      "status": "promoted",
-      "surface": "surface.help-system",
-      "id": "contextual",
-      "createdAt": "2026-11-26T15:28:55.210Z",
-      "updatedAt": "2026-11-26T15:37:05.469Z",
-      "promotedAt": "2026-11-26T15:37:05.469Z",
-      "metrics": {}
-    },
-    {
-      "template": "inline-promo",
-      "description": "Pulsing animation variant",
-      "status": "promoted",
-      "surface": "surface.describe-it-promo",
-      "id": "pulse",
-      "createdAt": "2026-11-26T15:29:06.775Z",
-      "updatedAt": "2026-11-26T15:36:00.538Z",
-      "promotedAt": "2026-11-26T15:36:00.538Z",
-      "metrics": {}
-    },
-    {
-      "template": "inline-promo",
-      "description": "Tooltip on hover variant",
-      "status": "promoted",
-      "surface": "surface.describe-it-promo",
-      "id": "tooltip",
-      "createdAt": "2026-11-26T15:29:09.207Z",
-      "updatedAt": "2026-11-26T15:36:00.539Z",
-      "promotedAt": "2026-11-26T15:36:00.539Z",
-      "metrics": {}
-    },
-    {
-      "template": "inline-promo",
-      "description": "Contextual hint variant",
-      "status": "promoted",
-      "surface": "surface.describe-it-promo",
-      "id": "contextual-hint",
-      "createdAt": "2026-11-26T15:29:11.696Z",
-      "updatedAt": "2026-11-26T15:36:00.551Z",
-      "promotedAt": "2026-11-26T15:36:00.551Z",
-      "metrics": {}
-    },
-    {
+      "surface": "surface.mobile-property-editor",
+      "id": "bottom-sheet",
+      "updatedAt": "2026-11-26T15:36:28.343Z",
       "template": "modal-fullscreen",
       "description": "Bottom sheet variant",
       "status": "promoted",
-      "surface": "surface.mobile-property-editor",
-      "id": "bottom-sheet",
-      "createdAt": "2026-11-26T15:29:29.513Z",
-      "updatedAt": "2026-11-26T15:36:28.343Z",
       "promotedAt": "2026-11-26T15:36:28.343Z",
       "metrics": {}
     },
     {
+      "surface": "surface.mobile-property-editor",
+      "id": "fullscreen-modal",
+      "updatedAt": "2026-11-26T15:36:28.343Z",
       "template": "modal-fullscreen",
       "description": "Full-screen modal variant",
       "status": "promoted",
-      "surface": "surface.mobile-property-editor",
-      "id": "fullscreen-modal",
-      "createdAt": "2026-11-26T15:29:32.042Z",
-      "updatedAt": "2026-11-26T15:36:28.343Z",
       "promotedAt": "2026-11-26T15:36:28.343Z",
       "metrics": {}
     },
     {
+      "surface": "surface.notecontextrail",
+      "id": "dense",
+      "template": "item",
+      "description": "Dense list view for mobile",
+      "status": "experimental"
+    },
+    {
+      "surface": "surface.notesview",
+      "id": "ai-dense-v2",
+      "template": "item",
+      "strategyOverrides": {
+        "layout": "stacked",
+        "display": "inline"
+      },
+      "description": "Dense list view for mobile",
+      "status": "experimental"
+    },
+    {
+      "surface": "surface.notesview",
+      "id": "board-fit-columns",
+      "description": "Fix candidate: fit columns to width instead of horizontal overflow.",
+      "status": "candidate",
+      "metrics": {}
+    },
+    {
+      "surface": "surface.notesview",
+      "id": "board-scroll",
+      "description": "Current behavior: board columns scroll horizontally and overflow.",
+      "status": "promoted",
+      "metrics": {}
+    },
+    {
+      "surface": "surface.notesview",
+      "id": "compact",
+      "template": "item",
+      "description": "Compact desktop view",
+      "status": "experimental"
+    },
+    {
+      "surface": "surface.notesview",
+      "id": "dense",
+      "template": "item",
+      "description": "Dense list view for mobile",
+      "status": "experimental"
+    },
+    {
+      "surface": "surface.notesview",
+      "id": "dense-ai",
+      "template": "item",
+      "strategyOverrides": {
+        "layout": "stacked",
+        "display": "inline"
+      },
+      "description": "Dense list view for mobile",
+      "status": "experimental"
+    },
+    {
+      "surface": "surface.notesview",
+      "id": "sidebar-collapsed",
+      "description": "Fix candidate: collapse the sidebar list in canvas mode.",
+      "status": "candidate",
+      "metrics": {}
+    },
+    {
+      "surface": "surface.notesview",
+      "id": "sidebar-docked",
+      "description": "Audit finding: canvas mode duplicates the sidebar list (~22% width saying the same thing). Current behavior.",
+      "status": "promoted",
+      "metrics": {}
+    },
+    {
+      "surface": "surface.notesview",
+      "id": "sidebar-tabs",
+      "description": "Fix candidate: sidebar as switchable tabs instead of a second list.",
+      "status": "candidate",
+      "metrics": {}
+    },
+    {
+      "surface": "surface.ontologyview",
+      "id": "dense",
+      "updatedAt": "2026-11-25T19:48:55.301Z",
+      "template": "item",
+      "description": "Dense list view for mobile",
+      "status": "promoted",
+      "promotedAt": "2026-11-25T19:48:55.301Z",
+      "metrics": {}
+    },
+    {
+      "surface": "surface.propertyeditor",
+      "id": "dense",
+      "template": "item",
+      "description": "Dense list view for mobile",
+      "status": "experimental"
+    },
+    {
+      "surface": "surface.propertyeditor",
+      "id": "value-humanized",
+      "description": "Fix candidate: ontology-aware humanized rendering (place names over coordinates, ranges as spans, absolute dates).",
+      "status": "candidate",
+      "metrics": {}
+    },
+    {
+      "surface": "surface.propertyeditor",
+      "id": "value-raw",
+      "description": "Current behavior: raw storage values (coordinates, ISO ranges, relative dates).",
+      "status": "promoted",
+      "metrics": {}
+    },
+    {
+      "surface": "surface.settings-directory",
+      "id": "grouped",
+      "updatedAt": "2026-11-26T15:36:44.701Z",
       "template": "settings-wizard",
       "description": "Grouped collapsible sections",
       "status": "promoted",
-      "surface": "surface.settings-directory",
-      "id": "grouped",
-      "createdAt": "2026-11-26T15:29:39.384Z",
-      "updatedAt": "2026-11-26T15:36:44.701Z",
       "promotedAt": "2026-11-26T15:36:44.701Z",
       "metrics": {}
     },
     {
+      "surface": "surface.settings-directory",
+      "id": "wizard",
+      "updatedAt": "2026-11-26T15:36:44.702Z",
       "template": "settings-wizard",
       "description": "First-run wizard",
       "status": "promoted",
-      "surface": "surface.settings-directory",
-      "id": "wizard",
-      "createdAt": "2026-11-26T15:29:42.104Z",
-      "updatedAt": "2026-11-26T15:36:44.702Z",
       "promotedAt": "2026-11-26T15:36:44.702Z",
       "metrics": {}
     },
     {
-      "description": "Fix candidate: explicit undated lane with count + filter release.",
-      "status": "experimental",
       "surface": "surface.timelineview",
-      "id": "timeline-undated-lane",
-      "createdAt": "2026-12-09T19:57:02.571Z",
-      "updatedAt": "2026-12-09T19:57:02.571Z"
+      "id": "timeline-dated-only",
+      "description": "Current behavior: undated notes are invisible in timeline.",
+      "status": "promoted",
+      "metrics": {}
     },
     {
-      "description": "Candidate: reason expanded inline.",
-      "status": "experimental",
-      "surface": "surface.match-card",
-      "id": "expanded-reason",
-      "createdAt": "2026-12-09T19:57:15.186Z",
-      "updatedAt": "2026-12-09T19:57:15.186Z"
+      "surface": "surface.timelineview",
+      "id": "timeline-undated-lane",
+      "updatedAt": "2026-12-09T19:57:02.572Z",
+      "description": "Fix candidate: explicit undated lane with count + filter release.",
+      "status": "promoted",
+      "promotedAt": "2026-12-09T19:57:02.572Z",
+      "metrics": {
+        "bundleSizeKb": 16155,
+        "chunkCount": 64,
+        "taskTimeMs": 15103,
+        "interactionCount": 2,
+        "errorCount": 0,
+        "toneViolations": 0,
+        "typeErrors": 0,
+        "accessibilityViolations": 0
+      }
     }
   ]
 }

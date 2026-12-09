@@ -24,6 +24,8 @@ import { emitSelectionData } from '../selectionData.js';
 import { checkAllParity } from '../codegen.js';
 import { listThemes, emitThemeCss, themeCssPath } from '../themes.js';
 import { validateContextProfiles, validateThemes, validateVariants, validatePolicy, validateMatrix } from '../validate.js';
+import { findDeadModules } from '../deadModules.js';
+import { variantsExportStale } from '../variants.js';
 import type { Flags } from './sharedTypes.js';
 import { resolve } from 'node:path';
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
@@ -96,6 +98,17 @@ export async function runCheck(
             return !existsSync(path) || readFileSync(path, 'utf8') !== emitThemeCss(theme.id, theme);
         })
         .map(theme => themeCssPath(theme.id));
+
+    // Dead-module audit (TODO46 U1) + generated variants export freshness (U2).
+    const deadModules = findDeadModules(resolve(ROOT, 'optimize/src/uisg'),
+        [resolve(ROOT, 'optimize/src'), resolve(ROOT, 'scripts')]);
+    let variantsStale = false;
+    try {
+        variantsStale = variantsExportStale();
+    } catch {
+        variantsStale = true;
+    }
+    if (variantsStale) console.log('  ⚠️ variants.json export is stale (regenerate: any variants mutation, or syncVariants)');
 
     // Variant bundle budget check: compare generated vs hand-built bundle sizes
     // from latest matrix run (P2.1: VariantMetrics.bundleKb budgets)
@@ -206,6 +219,8 @@ export async function runCheck(
     console.log(`  skeleton artifacts: ${staleSkeleton.length ? `${staleSkeleton.length} stale` : 'current'}`);
     console.log(`  generated surfaces: ${staleGenerated.length ? `${staleGenerated.length} stale` : 'current'}`);
     console.log(`  theme css: ${staleThemes.length ? `${staleThemes.length} stale` : 'current'}`);
+    console.log(`  dead modules: ${deadModules.length ? `${deadModules.length} (${deadModules.join(', ')})` : '0'}`);
+    console.log(`  variants export: ${variantsStale ? 'STALE' : 'current'}`);
     console.log(`  round-trip: ${roundtrip ? 'PASS' : 'FAIL'}`);
     console.log(`  types: ${typesOutOfDate ? 'OUT OF DATE' : 'current'}`);
     console.log(`  schemas: ${schemaResults.length ? `${schemaResults.length} invalid` : 'valid'}`);
@@ -220,7 +235,7 @@ export async function runCheck(
         console.log(`  variant budgets: ${variantBudgetWarnings.length} warnings`);
         for (const w of variantBudgetWarnings) console.log(`    ${w}`);
     }
-    const failed = findings.length > 0 || !registryValidation.ok || graphTruthErrors.length > 0 || readmeErrors.length > 0 || compositionErrors.length > 0 || blocked.length > 0 || missed.length > 0 || unresolved.length > 0 || staleSkeleton.length > 0 || staleGenerated.length > 0 || staleThemes.length > 0 || !roundtrip || typesOutOfDate || schemaResults.length > 0 || compileErrors.length > 0;
+    const failed = findings.length > 0 || !registryValidation.ok || graphTruthErrors.length > 0 || readmeErrors.length > 0 || compositionErrors.length > 0 || blocked.length > 0 || missed.length > 0 || unresolved.length > 0 || staleSkeleton.length > 0 || staleGenerated.length > 0 || staleThemes.length > 0 || deadModules.length > 0 || variantsStale || !roundtrip || typesOutOfDate || schemaResults.length > 0 || compileErrors.length > 0;
     console.log(failed ? 'CHECK FAILED' : 'CHECK OK');
     return failed ? 1 : 0;
 }

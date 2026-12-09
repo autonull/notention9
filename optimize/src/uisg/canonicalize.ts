@@ -29,7 +29,7 @@ const NODE_FIELDS: Record<UisgNode['type'], readonly string[]> = {
 };
 const EDGE_FIELDS = ['from', 'type', 'to', 'when', 'notes', 'weight', 'confidence'];
 const HYPEREDGE_FIELDS = ['id', 'type', 'nodes', 'roles', 'when', 'notes', 'weight', 'confidence'];
-const VARIANT_FIELDS = ['template', 'propsSchema', 'strategyOverrides', 'description', 'status', 'promotedAt', 'metrics'];
+const VARIANT_FIELDS = ['template', 'propsSchema', 'strategyOverrides', 'description', 'status', 'promotedAt', 'metrics', 'createdAt', 'updatedAt'];
 
 function canonicalizeVariant(variant: SurfaceVariant, label: string, options: CanonicalizeOptions): SurfaceVariant {
     return {
@@ -43,6 +43,8 @@ function canonicalizeVariant(variant: SurfaceVariant, label: string, options: Ca
         status: variant.status,
         promotedAt: variant.promotedAt ?? undefined,
         metrics: variant.metrics ?? undefined,
+        createdAt: variant.createdAt ?? undefined,
+        updatedAt: variant.updatedAt ?? undefined,
     };
 }
 

@@ -86,6 +86,8 @@ export interface SurfaceVariant {
     status: SurfaceVariantStatus;
     promotedAt?: string | undefined;
     metrics?: VariantMetrics | undefined;
+    createdAt?: string | undefined;
+    updatedAt?: string | undefined;
 }
 
 export interface UisgSurface extends UisgBaseNode {

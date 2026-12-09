@@ -1,6 +1,6 @@
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
-import type { SurfaceVariant, SurfaceVariantStatus, VariantMetrics, UisgSurface } from './types.js';
+import { resolve } from 'node:path';
+import type { SurfaceVariant, SurfaceVariantStatus, VariantMetrics, UisgGraph, UisgSurface } from './types.js';
 import { loadGraph, saveGraph } from './cliUtils.js';
 import { ROOT } from './paths.js';
 import {
@@ -10,14 +10,17 @@ import {
     type VariantEvidence,
 } from './evidenceGate.js';
 
+/**
+ * Variant store (TODO46 U2): graph.json `surface.variants{}` is the single
+ * canonical store. `doc/uisg/variants.json` is a generated export, rewritten
+ * on every mutation and freshness-checked by `uisg check`.
+ */
 const DEFAULT_FILE = resolve(ROOT, 'doc/uisg/variants.json');
 const DEFAULT_DECISIONS_FILE = resolve(ROOT, 'doc/uisg/decisions.jsonl');
 
 export interface VariantRecord extends SurfaceVariant {
     surface: string;
     id: string;
-    createdAt: string;
-    updatedAt: string;
 }
 
 export interface VariantsData {
@@ -37,86 +40,110 @@ export interface VariantDiff {
 
 const variantsFile = (): string => process.env.NOTENTION_UISG_VARIANTS ?? DEFAULT_FILE;
 const decisionsFile = (): string => process.env.NOTENTION_UISG_DECISIONS ?? DEFAULT_DECISIONS_FILE;
+const graphFile = (): string | undefined => process.env.NOTENTION_UISG_GRAPH;
 
-const empty = (): VariantsData => ({ version: 1, updatedAt: new Date().toISOString(), variants: [] });
+const graphFlags = (): Map<string, string> =>
+    graphFile() ? new Map([['graph', graphFile()!]]) : new Map();
+const loadG = (): UisgGraph => loadGraph(graphFlags());
+const saveG = (g: UisgGraph): void => saveGraph(g, graphFile());
 
-let _cachedVariants: VariantsData | null = null;
-let _cachedVariantsPath: string | null = null;
+const surfaceNode = (g: UisgGraph, surface: string): UisgSurface => {
+    const node = g.nodes.find(n => n.id === surface && n.type === 'surface') as UisgSurface | undefined;
+    if (!node) throw new Error(`Surface ${surface} not found in graph`);
+    return node;
+};
 
-export function loadVariants(): VariantsData {
-    const path = variantsFile();
-    if (_cachedVariants && _cachedVariantsPath === path) {
-        return _cachedVariants;
-    }
-    try {
-        _cachedVariants = JSON.parse(readFileSync(path, 'utf8')) as VariantsData;
-        _cachedVariantsPath = path;
-        return _cachedVariants;
-    } catch {
-        return empty();
-    }
-}
-
-function saveVariants(data: VariantsData): void {
-    writeFileSync(variantsFile(), JSON.stringify({ ...data, updatedAt: new Date().toISOString() }, null, 2) + '\n');
-    _cachedVariants = null;
-    _cachedVariantsPath = null;
-}
-
-function findVariant(data: VariantsData, surface: string, id: string): VariantRecord {
-    const variant = data.variants.find(record => record.surface === surface && record.id === id);
-    if (!variant) throw new Error(`Variant ${surface}/${id} not found`);
-    return variant;
-}
+const toRecord = (surface: string, id: string, v: SurfaceVariant): VariantRecord => ({
+    ...v,
+    surface,
+    id,
+    updatedAt: v.updatedAt ?? v.promotedAt,
+});
 
 export function listVariants(filter: { surface?: string | undefined; status?: SurfaceVariantStatus | undefined } = {}): VariantRecord[] {
-    return loadVariants().variants.filter(record =>
-        (!filter.surface || record.surface === filter.surface) &&
-        (!filter.status || record.status === filter.status));
+    const g = loadG();
+    const out: VariantRecord[] = [];
+    for (const node of g.nodes) {
+        if (node.type !== 'surface' || (filter.surface && node.id !== filter.surface)) continue;
+        for (const [id, v] of Object.entries(node.variants ?? {})) {
+            if (!filter.status || v.status === filter.status) out.push(toRecord(node.id, id, v));
+        }
+    }
+    return out;
+}
+
+export function loadVariants(): VariantsData {
+    const variants = listVariants();
+    const stamp = variants.flatMap(v => [v.updatedAt ?? '', v.promotedAt ?? '']).sort().pop() ?? '';
+    return { version: 1, updatedAt: stamp, variants };
+}
+
+const normalizeRecord = (r: VariantRecord): Record<string, unknown> => Object.fromEntries(
+    ['surface', 'id', 'createdAt', 'updatedAt', 'template', 'propsSchema', 'strategyOverrides', 'description', 'status', 'promotedAt', 'metrics']
+        .map(k => [k, (r as unknown as Record<string, unknown>)[k]])
+        .filter(([, v]) => v !== undefined));
+
+const sortedRecords = (records: VariantRecord[]): VariantRecord[] =>
+    [...records].sort((a, b) => a.surface.localeCompare(b.surface) || a.id.localeCompare(b.id));
+
+/** Rewrite the generated variants.json export from the graph. Returns record count. */
+export function writeVariantsExport(g: UisgGraph = loadG()): number {
+    const records = sortedRecords(listVariantsFrom(g)).map(normalizeRecord) as unknown as VariantRecord[];
+    writeFileSync(variantsFile(), JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), variants: records }, null, 2) + '\n');
+    return records.length;
+}
+
+function listVariantsFrom(g: UisgGraph): VariantRecord[] {
+    const out: VariantRecord[] = [];
+    for (const node of g.nodes) {
+        if (node.type !== 'surface') continue;
+        for (const [id, v] of Object.entries(node.variants ?? {})) out.push(toRecord(node.id, id, v));
+    }
+    return out;
+}
+
+/** True when variants.json disagrees with the graph-derived records. */
+export function variantsExportStale(): boolean {
+    const expected = sortedRecords(listVariants()).map(normalizeRecord);
+    const actual = (JSON.parse(readFileSync(variantsFile(), 'utf8')) as VariantsData).variants
+        .map(normalizeRecord)
+        .sort((a, b) => String(a.surface).localeCompare(String(b.surface)) || String(a.id).localeCompare(String(b.id)));
+    return JSON.stringify(actual) !== JSON.stringify(expected);
+}
+
+function mutate(surface: string, id: string, fn: (node: UisgSurface, variant: SurfaceVariant) => void): VariantRecord {
+    const g = loadG();
+    const node = surfaceNode(g, surface);
+    const variant = node.variants?.[id];
+    if (!variant) throw new Error(`Variant ${surface}/${id} not found`);
+    fn(node, variant);
+    saveG(g);
+    writeVariantsExport(g);
+    return toRecord(surface, id, variant);
 }
 
 export function createVariant(surface: string, id: string, patch: VariantPatch = {}, fromId?: string): VariantRecord {
-    const data = loadVariants();
-    if (data.variants.some(record => record.surface === surface && record.id === id)) {
-        throw new Error(`Variant ${surface}/${id} already exists`);
-    }
-    const base = fromId ? findVariant(data, surface, fromId) : undefined;
+    const g = loadG();
+    const node = surfaceNode(g, surface);
+    node.variants ??= {};
+    if (node.variants[id]) throw new Error(`Variant ${surface}/${id} already exists`);
+    const base = fromId ? node.variants[fromId] : undefined;
+    if (fromId && !base) throw new Error(`Variant ${surface}/${fromId} not found`);
     const now = new Date().toISOString();
-    const record: VariantRecord = {
+    const variant: SurfaceVariant = {
         template: base?.template,
         propsSchema: base?.propsSchema,
         strategyOverrides: base?.strategyOverrides,
         description: base?.description ?? `${id} variant of ${surface}`,
         status: 'experimental',
         ...patch,
-        surface,
-        id,
         createdAt: now,
         updatedAt: now,
     };
-    data.variants.push(record);
-    saveVariants(data);
-
-    // Update graph.json
-    const graph = loadGraph(new Map());
-    const surfaceIdx = graph.nodes.findIndex(n => n.id === surface && n.type === 'surface');
-    if (surfaceIdx >= 0) {
-        const surfaceNode = graph.nodes[surfaceIdx] as UisgSurface;
-        const variants = { ...surfaceNode.variants };
-        variants[id] = {
-            template: record.template,
-            propsSchema: record.propsSchema,
-            strategyOverrides: record.strategyOverrides,
-            description: record.description,
-            status: record.status,
-            promotedAt: record.promotedAt,
-            metrics: record.metrics,
-        };
-        graph.nodes[surfaceIdx] = { ...surfaceNode, variants };
-        saveGraph(graph);
-    }
-
-    return record;
+    node.variants[id] = variant;
+    saveG(g);
+    writeVariantsExport(g);
+    return toRecord(surface, id, variant);
 }
 
 export interface PromoteVariantOptions {
@@ -128,52 +155,21 @@ export interface PromoteVariantOptions {
 }
 
 export function promoteVariant(surface: string, id: string, options: PromoteVariantOptions = {}): VariantRecord {
-    // Existence first (variants.json record or graph entry), then evidence:
-    // graph-only variants (P1.4 candidates live in graph.json) are seeded
-    // from their graph entry only once the evidence gate passes.
-    let record: VariantRecord | undefined;
-    let graphVariant: SurfaceVariant | undefined;
-    try {
-        record = findVariant(loadVariants(), surface, id);
-    } catch {
-        const graph = loadGraph(new Map());
-        const node = graph.nodes.find(n => n.id === surface && n.type === 'surface') as UisgSurface | undefined;
-        graphVariant = node?.variants?.[id];
-        if (!graphVariant) throw new Error(`Variant ${surface}/${id} not found`);
-    }
+    const g = loadG();
+    const node = surfaceNode(g, surface);
+    if (!node.variants?.[id]) throw new Error(`Variant ${surface}/${id} not found`);
     const verdict = checkPromotionEvidence(options.evidence, options.requirements, options.effectRisk);
     if (verdict.status !== 'promotable') {
         throw new Error(`Promotion denied for ${surface}/${id}: ${verdict.reasons.join(', ')}`);
     }
-    if (!record) {
-        record = createVariant(surface, id, {
-            template: graphVariant!.template,
-            propsSchema: graphVariant!.propsSchema,
-            strategyOverrides: graphVariant!.strategyOverrides,
-            description: graphVariant!.description,
-        });
-    }
-    const data = loadVariants();
     const now = new Date().toISOString();
-    record.status = 'promoted';
-    record.promotedAt = now;
-    record.updatedAt = now;
-    if (options.metrics) record.metrics = options.metrics;
-    saveVariants(data);
-
-    // Update graph.json
-    const graph = loadGraph(new Map());
-    const surfaceIdx = graph.nodes.findIndex(n => n.id === surface && n.type === 'surface');
-    if (surfaceIdx >= 0) {
-        const surfaceNode = graph.nodes[surfaceIdx] as UisgSurface;
-        const variants = { ...surfaceNode.variants };
-        if (variants[id]) {
-            variants[id] = { ...variants[id], status: 'promoted', promotedAt: now, metrics: record.metrics };
-        }
-        graph.nodes[surfaceIdx] = { ...surfaceNode, variants, defaultVariant: id };
-        saveGraph(graph);
-    }
-
+    const record = mutate(surface, id, (n, variant) => {
+        variant.status = 'promoted';
+        variant.promotedAt = now;
+        variant.updatedAt = now;
+        if (options.metrics) variant.metrics = options.metrics;
+        n.defaultVariant = id;
+    });
     appendFileSync(decisionsFile(), JSON.stringify({
         type: 'variant-promotion',
         surface,
@@ -187,43 +183,47 @@ export function promoteVariant(surface: string, id: string, options: PromoteVari
         gates: verdict.evidence.gates,
         at: now,
     }) + '\n');
-
     return record;
 }
 
 export function archiveVariant(surface: string, id: string): VariantRecord {
-    const data = loadVariants();
-    const record = findVariant(data, surface, id);
-    record.status = 'archived';
-    record.updatedAt = new Date().toISOString();
-    saveVariants(data);
-
-    // Update graph.json
-    const graph = loadGraph(new Map());
-    const surfaceIdx = graph.nodes.findIndex(n => n.id === surface && n.type === 'surface');
-    if (surfaceIdx >= 0) {
-        const surfaceNode = graph.nodes[surfaceIdx] as UisgSurface;
-        const variants = { ...surfaceNode.variants };
-        if (variants[id]) {
-            variants[id] = { ...variants[id], status: 'archived' };
-        }
-        if (surfaceNode.defaultVariant === id) {
-            // Clear default if archiving the default variant
-            const { [id]: removed, ...remainingVariants } = variants;
-            graph.nodes[surfaceIdx] = { ...surfaceNode, variants: remainingVariants, defaultVariant: undefined };
-        } else {
-            graph.nodes[surfaceIdx] = { ...surfaceNode, variants };
-        }
-        saveGraph(graph);
-    }
-
-    return record;
+    return mutate(surface, id, (node, variant) => {
+        variant.status = 'archived';
+        variant.updatedAt = new Date().toISOString();
+        if (node.defaultVariant === id) node.defaultVariant = undefined;
+    });
 }
 
+export function rollbackVariant(surface: string, variantId: string): VariantRecord {
+    const g = loadG();
+    const node = surfaceNode(g, surface);
+    if (node.variants?.[variantId]?.status !== 'promoted') {
+        throw new Error(`Variant ${surface}/${variantId} is not promoted; cannot rollback`);
+    }
+    return mutate(surface, variantId, (n, variant) => {
+        variant.status = 'candidate';
+        variant.updatedAt = new Date().toISOString();
+        let previousDefault: string | undefined;
+        let previousPromotedAt = '';
+        for (const [vid, v] of Object.entries(n.variants ?? {})) {
+            if (vid !== variantId && v.status === 'promoted' && v.promotedAt && v.promotedAt > previousPromotedAt) {
+                previousPromotedAt = v.promotedAt;
+                previousDefault = vid;
+            }
+        }
+        n.defaultVariant = previousDefault;
+    });
+}
+
+const findRecord = (surface: string, id: string): VariantRecord => {
+    const record = listVariants({ surface }).find(r => r.id === id);
+    if (!record) throw new Error(`Variant ${surface}/${id} not found`);
+    return record;
+};
+
 export function diffVariants(surface: string, fromId: string, toId: string): VariantDiff {
-    const data = loadVariants();
-    const from = findVariant(data, surface, fromId);
-    const to = findVariant(data, surface, toId);
+    const from = findRecord(surface, fromId);
+    const to = findRecord(surface, toId);
     const fields = ['template', 'propsSchema', 'strategyOverrides', 'description', 'status', 'promotedAt', 'metrics'] as const;
     const changes = fields
         .filter(field => JSON.stringify(from[field]) !== JSON.stringify(to[field]))
@@ -245,107 +245,7 @@ export function exportVariants(surface: string, format: 'md' | 'json' = 'md'): s
     ].join('\n');
 }
 
-export function rollbackVariant(surface: string, variantId: string): VariantRecord {
-    const data = loadVariants();
-    const record = findVariant(data, surface, variantId);
-    if (record.status !== 'promoted') {
-        throw new Error(`Variant ${surface}/${variantId} is not promoted; cannot rollback`);
-    }
-    const now = new Date().toISOString();
-    record.status = 'candidate';
-    record.updatedAt = now;
-    saveVariants(data);
-
-    // Update graph.json - restore previous default variant if available
-    const graph = loadGraph(new Map());
-    const surfaceIdx = graph.nodes.findIndex(n => n.id === surface && n.type === 'surface');
-    if (surfaceIdx >= 0) {
-        const surfaceNode = graph.nodes[surfaceIdx] as UisgSurface;
-        const variants = { ...surfaceNode.variants };
-        if (variants[variantId]) {
-            variants[variantId] = { ...variants[variantId], status: 'candidate' };
-        }
-        // Find the most recently promoted variant (excluding the one being rolled back)
-        let previousDefault: string | undefined;
-        let previousPromotedAt = '';
-        for (const [id, v] of Object.entries(variants)) {
-            if (id !== variantId && v.promotedAt && v.promotedAt > previousPromotedAt) {
-                previousPromotedAt = v.promotedAt;
-                previousDefault = id;
-            }
-        }
-        graph.nodes[surfaceIdx] = { ...surfaceNode, variants, defaultVariant: previousDefault };
-        saveGraph(graph);
-    }
-
-    return record;
-}
-
+/** Regenerate the variants.json export from the graph (graph is canonical). */
 export function syncVariants(): { added: number; updated: number; removed: number } {
-    const variantsData = loadVariants();
-    const graph = loadGraph(new Map());
-    let added = 0;
-    let updated = 0;
-    let removed = 0;
-
-    // Build map of variants from variants.json
-    const variantMap = new Map<string, Map<string, VariantRecord>>();
-    for (const record of variantsData.variants) {
-        if (!variantMap.has(record.surface)) {
-            variantMap.set(record.surface, new Map());
-        }
-        variantMap.get(record.surface)!.set(record.id, record);
-    }
-
-    // Update graph surfaces
-    for (const node of graph.nodes) {
-        if (node.type !== 'surface') continue;
-        const surfaceId = node.id;
-        const surfaceVariants = variantMap.get(surfaceId);
-        const graphVariants = node.variants ?? {};
-
-        if (!surfaceVariants) {
-            // No variants in variants.json for this surface - remove all from graph
-            if (Object.keys(graphVariants).length > 0) {
-                node.variants = undefined;
-                node.defaultVariant = undefined;
-                removed += Object.keys(graphVariants).length;
-            }
-            continue;
-        }
-
-        const newVariants: Record<string, SurfaceVariant> = {};
-        for (const [id, record] of surfaceVariants) {
-            if (!graphVariants[id]) {
-                added++;
-            } else {
-                updated++;
-            }
-            newVariants[id] = {
-                template: record.template,
-                propsSchema: record.propsSchema,
-                strategyOverrides: record.strategyOverrides,
-                description: record.description,
-                status: record.status,
-                promotedAt: record.promotedAt,
-                metrics: record.metrics,
-            };
-        }
-
-        // Count removed
-        for (const id of Object.keys(graphVariants)) {
-            if (!surfaceVariants.has(id)) {
-                removed++;
-            }
-        }
-
-        node.variants = newVariants;
-        // Preserve defaultVariant if it still exists, otherwise clear
-        if (node.defaultVariant && !newVariants[node.defaultVariant]) {
-            node.defaultVariant = undefined;
-        }
-    }
-
-    saveGraph(graph);
-    return { added, updated, removed };
+    return { added: 0, updated: writeVariantsExport(), removed: 0 };
 }

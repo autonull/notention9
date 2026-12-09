@@ -5,13 +5,14 @@ pass same day). **This file is the single current plan.** TODO45 remains
 the historical record (objectives §0, catalogue, accelerants, P5 live
 there); do not append continuations to it — new work lands here.
 
-**Gate baseline (verified 2026-12-09, commit `a5a38a87`):**
+**Gate baseline (verified 2026-12-09, continuation #20):**
 `pnpm uisg check` CHECK OK (0 findings, sync warnings 0, seeded
-regressions 7/7), graph 267 nodes / 170 implemented, flows 17/29
-implemented, `variants.json` 26 records (17 promoted / 9 experimental),
-metric nodes 13 implemented / 13 planned, optimize 281 tests, UI batched
-suites pass, both typecheck programs 0. Core untouched by #19 (1186
-tests at TODO45 baseline).
+regressions 7/7, dead modules 0, variants export current), graph 267
+nodes, flows 17/29 implemented, graph variant store 49 records (14
+promoted / 6 candidate / 29 experimental; `variants.json` is now a
+generated export, §2c), metric nodes 13 implemented / 13 planned,
+optimize 286 tests, UI batched suites pass, both typecheck programs 0.
+`pnpm uisg analyze --strict` agrees (0 findings).
 
 **Qualification:** TODO45 #1–#18 status claims ("P2.1 complete", "P2.2
 core wired") were made under pre-#19 evidence standards. §1 finding 2
@@ -131,7 +132,7 @@ Action: importer-audit the whole `uisg/` tree (107 .ts files), delete
 the zero-importer set, keep the audit as a `check` rule or script so
 dead modules fail CI instead of accumulating.
 **Exit:** dead set deleted; `uisg check` + optimize tests green;
-importer audit reports zero orphans.
+importer audit reports zero orphans. **[done #20, §2c]**
 
 ### U2. Single variant store (M)
 Today: `graph.json` carries 49 surface variants; `variants.json`
@@ -144,7 +145,7 @@ Action: make `graph.json` `surface.variants{}` canonical (the
 generated export or is deleted (commands keep their CLI shape).
 **Exit:** one store; `uisg variants list/promote` work from graph;
 dual-write code deleted; check green. §3.4's prune then happens in one
-place only.
+place only. **[done #20, §2c]**
 
 ### U3. Command-surface diet (S–M)
 ~35 commands; several have ~zero footprint outside their own file
@@ -157,7 +158,9 @@ the capability disposition recorded here (e.g. pr-bot capability =
 post a PR comment; if deleted, note revival cost = 1 command file in
 git history). No capability silently dropped: each deletion gets a line.
 **Exit:** README command list == live command list; every deletion
-dispositioned in this section.
+dispositioned in this section. **[partial #20, §2c: deletions
+pre-dispositioned in §2b; keepers recorded; README is curated workflow set;
+full list = `uisg --help`]**
 
 ### U4. Stop committing run artifacts (S)
 `runs.jsonl`, `matrix-cache.json`, `metrics.json` are tracked, but
@@ -167,7 +170,7 @@ Action: `git rm --cached` all three (+ `quality-cache.json` if tracked
 later), gitignore them, make `check` tolerate absence (it already
 tolerates missing bundles per-record; verify missing-file case).
 **Exit:** fresh-clone `uisg check` green with no run artifacts;
-no cleanup commits ever again.
+no cleanup commits ever again. **[done #20, §2c]**
 
 ### U5. One-command promotion (S)
 #19's promotion ritual (decide → auto-promote → `types` → `skeleton
@@ -178,7 +181,7 @@ promoteVariant + both regens + check, printing the graph/generated
 diff summary. New decision files named `decision-<ts>.json` (stop the
 double prefix; old files untouched, §4.7 superseded for new files).
 **Exit:** a promotion is one command + one commit; forgetting a regen
-fails inside the command, not at the next `check`.
+fails inside the command, not at the next `check`. **[done #20, §2c]**
 
 ### U6. Evidence quality floor (S)
 Soft scores are noise: targets assume ≤3s skeleton tasks; real journeys
@@ -190,7 +193,8 @@ promotion requires ≥2 passed cells spanning ≥2 contexts unless a
 waiver is recorded in the decision file; privacy gate upgraded per
 §3.7/§4.6 (console/network capture).
 **Exit:** decide scores discriminate (a deliberately slowed variant
-scores worse and can REGRESS); no n=1 synthetic promotions.
+scores worse and can REGRESS); no n=1 synthetic promotions. **[done
+#20, §2c; privacy observation-capture still §3.7]**
 
 ### U7. Flake elimination (S–M)
 Every desktop organize-notes matrix run in #19 flake-failed first
@@ -224,6 +228,81 @@ asserts the difference at two contexts in the shipped UI path.
 **Exit:** M1 demonstrated (journey + screenshots). Until M1 and §3.9's
 caution promotion land, the breadth freeze (header rule 5) holds:
 the engine earns new surface area by proving value, not by adding more.
+
+## 2c. Continuation #20 — §2b U1/U2/U4/U5/U6 landed, U3 partial (2026-12-09)
+
+- [x] **U4:** `runs.jsonl`, `matrix-cache.json`, `metrics.json`
+      untracked (`git rm --cached`) + gitignored (incl.
+      `quality-cache.json` prophylactically). Proven: `uisg check` green
+      with all three absent. No cleanup commits needed again.
+- [x] **U1:** importer audit (transitive reachability from `cli2.ts`,
+      `index.ts`, `*.test.ts`, external importers); deleted
+      `cli.ts` (1,858 lines, zero importers), `commandRegistry.ts`,
+      `codegenFromYaml.ts` + `optimize/uisg.yaml` (stale second truth
+      source — origin of the stale variant surface ids in U2),
+      `templates/types.ts`. Audit is now a `check` rule
+      (`deadModules.ts` + test; `dead modules: 0`). Script repoints:
+      `optimize:generate` → `pnpm uisg generate --target=react --all`,
+      `optimize:validate` → `pnpm uisg validate`, `optimize:sync-docs`
+      deleted (capability = yaml→markdown docs; revival = restore
+      `codegenFromYaml.ts` from git history), `optimize:ci` →
+      validate + `uisg check` + `check:ui`.
+- [x] **U2:** `graph.json` `surface.variants{}` is the single variant
+      store. `variants.ts` rewritten graph-only (create/promote/
+      archive/rollback mutate the graph only; `createVariant` now
+      requires the surface to exist in the graph — file-only records
+      with stale surface ids were the #19 split-brain). `variants.json`
+      regenerated as a deterministic export (49 records) and
+      freshness-checked by `check`. Canonical migration rulings
+      (graph wins): help-system ×4, describeitcomposer ×3, emptystate
+      ×3 `promoted` (file) → `experimental` (graph); stale surfaces
+      `surface.describe-it-promo` / `surface.empty-state-actionable`
+      dropped (their variants exist under `describeitcomposer` /
+      `emptystate`). `createdAt`/`updatedAt` added to `SurfaceVariant`
+      (optional; legacy graph variants carry none). Graph testing via
+      `NOTENTION_UISG_GRAPH` env (temp-graph fixtures).
+- [x] **U5:** `uisg promote <surfaceId>/<variantId> [--decision <ts>]`
+      = promoteVariant + types regen + skeleton write + check in one
+      command (proven end-to-end on timeline-undated-lane, then proof
+      churn reverted). New decision files are `decision-<ts>.json`
+      (no double prefix); `decisionFileFor()` resolves bare ts and
+      legacy spellings for auto-promote/auto-demote/promote.
+- [x] **U6:** soft score is reporting-only — it no longer decides
+      PASS/FAIL/REGRESS (journey path absolute-slowness REGRESS
+      removed); with a baseline it scores relative to baseline
+      (2× slower = 0.5 component), without one against recalibrated
+      targets (taskTimeMs 3000 → 30000 in `DEFAULT_POLICY` and
+      `doc/uisg/policy.json`). REGRESS now fires only on hard-gate
+      failure, visual regression vs baseline, or >2× baseline task
+      time. Synthetic floor: run-synthesized evidence promotes only
+      at ≥2 passed cells spanning ≥2 contexts; manifest evidence
+      (waiver field added to `VariantEvidence`) exempt. Tests cover
+      floor, relative scoring, slowed-variant REGRESS. Privacy gate
+      remains the zero-failed-assertions proxy until §3.7 capture.
+- [~] **U3 (partial):** deleted duplicate `skeleton` registry entry;
+      deleted `seam-props`/`component-map` commands (capability folded
+      into `types`, which generates all three artifacts); deleted
+      `pr-bot`/`visual-diff` thin spawn wrappers (capability intact as
+      `tsx scripts/pr-bot.ts` / `scripts/visual-diff.ts`; usage strings
+      updated; revival = 1 wrapper file each). Live commands: 36 unique
+      (was 39). **Kept, with reasons:** `predict` (unit-tested,
+      `predict.test.ts`), `ai-generate` (TODO46 §3.10 accelerant 4,
+      evidence-gated by §1 discipline), `auto-demote` (§4.1 drift
+      story; rides §3.7 nightly). README command list is the curated
+      §5 workflow set (+promote/types lines added), not exhaustive —
+      full list is `pnpm uisg --help`. Remaining U3 work: revisit
+      keepers only if still zero-footprint after §3.7 nightly lands.
+
+Remaining after #20, in order: §3.1 dimension-scoped defaults (pilot,
+unfreezes notesview promotions) → U9/M1 per-context default proof →
+§3.4 label-only prune + legacy-promoted inventory (12 graph-promoted
+without decision records: editormanager/ontologyview/matchitem
+`dense`, mobile-property-editor ×2, settings-directory ×2, mapview
+`map-pin-first`, propertyeditor `value-raw`, notesview
+`sidebar-docked`+`board-scroll`, timeline `timeline-dated-only` —
+grandfather-or-demote per §4.4, then check-enforced) → §3.2/§3.3 →
+U7/U8 matrix flake/cost → §3.5 → §3.6–3.11. U7/U8 still untouched.
+
 
 ## 3. Remaining work (in dependency order; size + exit gate per item)
 
@@ -415,7 +494,17 @@ a recorded gap with an owner section above.
    assertions recorded", nothing more.
 7. **Decision-file naming.** `decide` writes `decision-decision-<ts>.json`
    (runId already prefixed). Rename breaks tracked history; leave it,
-   document flag usage (§5).
+   document flag usage (§5). **[superseded for new files by #20/U5:
+   `decision-<ts>.json`; legacy files still resolvable]**
+8. **Graph-canonical variant statuses (#20/U2).** Where `variants.json`
+   and `graph.json` disagreed, graph won (help-system/describeitcomposer/
+   emptystate file-`promoted` → graph `experimental`). Legacy
+   graph-`promoted` inventory without decision records (12, listed in
+   §2c) stays grandfathered-in-place pending the §3.4 ruling (§4.4).
+9. **Soft score reporting-only (#20/U6).** Relative-to-baseline scoring;
+   status decided by hard gates, evidence verdict, visual baseline, and
+   >2x baseline task time only. Synthetic floor ≥2 cells/≥2 contexts
+   unless manifest evidence carries a waiver.
 
 ## 5. Verification commands
 
@@ -435,21 +524,26 @@ pnpm uisg matrix --journeys organize-notes --contexts desktop \
   --surface-variant=surface.notesview=board-fit-columns     # candidate
 pnpm uisg decide --matrix doc/uisg/matrix-<candidateRunId>.json \
                  --baseline doc/uisg/matrix-<baselineRunId>.json
-pnpm uisg auto-promote   # latest decision; or --decision decision-<ts>
-                         # (flag value is the ts part: file is
-                         #  decision-decision-<ts>.json, §4.7)
-                         # Target (§2b U5): one `uisg promote` command
-                         # wraps promote + regens + check.
+pnpm uisg auto-promote   # latest decision; or --decision <ts>
+                         # (bare ts resolves new decision-<ts>.json and
+                         #  legacy decision-decision-<ts>.json, §4.7)
+pnpm uisg promote surface.notesview/board-fit-columns --decision <ts>
+                         # one-command promotion (U5): promote + types +
+                         # skeleton regen + check; --dry previews
 ```
 
 After any promotion, regenerate **both** (learned in #19):
 `pnpm uisg types` and `pnpm uisg skeleton --write`, then `pnpm uisg check`,
 committing graph + generated outputs + decision file + `decisions.jsonl`
-together. Run records (`runs.jsonl`) and matrix reports are local
-artifacts — restore/ignore them at commit time; bundles live in
-`~/.notention/evidence`, never in-repo.
+together — or use `uisg promote` (U5), which does all of it in one command
+and fails inside the command if a regen is forgotten. Run records
+(`runs.jsonl`, `matrix-cache.json`, `metrics.json`) and matrix reports are
+gitignored local artifacts (U4) — never commit them; bundles live in
+`~/.notention/evidence`, never in-repo. `variants.json` is a generated
+export of the graph variant store: regenerate it via any variants mutation
+(check fails when stale, U2).
 
-## 6. Acceptance criteria (this plan; numbers current at #19)
+## 6. Acceptance criteria (this plan; numbers current at #20)
 
 - **Promotion integrity:** every `promoted` variant has a rendering
   difference, a journey assertion, a matrix cell, and a
@@ -471,8 +565,9 @@ artifacts — restore/ignore them at commit time; bundles live in
   "candidate-only" record per caution surface.
 - `pnpm uisg check` green on a fresh tree after every batch; zero
   screenshot findings remain as prose (each is a variant or a default).
-- **Usability (§2b):** zero dead modules in `uisg/` by importer audit;
-  one variant store; promotion is one command; no run artifacts tracked
-  in git; matrix runs flake-free (U7 exit) within budget (U8);
+- **Usability (§2b):** zero dead modules in `uisg/` by importer audit
+  **[met #20]**; one variant store **[met #20]**; promotion is one
+  command **[met #20]**; no run artifacts tracked in git **[met #20]**;
+  matrix runs flake-free (U7 exit) within budget (U8) **[open]**;
   M1 demonstrated — a per-context default active in a normal app load
-  with no URL params (U9).
+  with no URL params (U9) **[open, gates on §3.1]**.

@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -66,12 +66,16 @@ describe('variant registry', () => {
     let file: string;
     const previous = process.env.NOTENTION_UISG_VARIANTS;
     const previousDecisions = process.env.NOTENTION_UISG_DECISIONS;
+    const previousGraph = process.env.NOTENTION_UISG_GRAPH;
 
     beforeEach(() => {
         dir = mkdtempSync(join(tmpdir(), 'uisg-variants-'));
         file = join(dir, 'variants.json');
         process.env.NOTENTION_UISG_VARIANTS = file;
         process.env.NOTENTION_UISG_DECISIONS = join(dir, 'decisions.jsonl');
+        const graphFile = join(dir, 'graph.json');
+        writeFileSync(graphFile, JSON.stringify(graph(UISG_SCHEMA_VERSION)));
+        process.env.NOTENTION_UISG_GRAPH = graphFile;
     });
 
     afterEach(() => {
@@ -80,6 +84,8 @@ describe('variant registry', () => {
         else process.env.NOTENTION_UISG_VARIANTS = previous;
         if (previousDecisions === undefined) delete process.env.NOTENTION_UISG_DECISIONS;
         else process.env.NOTENTION_UISG_DECISIONS = previousDecisions;
+        if (previousGraph === undefined) delete process.env.NOTENTION_UISG_GRAPH;
+        else process.env.NOTENTION_UISG_GRAPH = previousGraph;
     });
 
     const humanEvidence = {
@@ -118,6 +124,12 @@ describe('variant registry', () => {
         const archived = archiveVariant('surface.test', 'sparse');
         expect(archived.status).toBe('archived');
         expect(listVariants({ surface: 'surface.test', status: 'archived' }).map(({ id }) => id)).toEqual(['sparse']);
+        // variants.json is a generated export of the graph store (U2)
+        expect(existsSync(file)).toBe(true);
+        const exported = JSON.parse(readFileSync(file, 'utf8')).variants;
+        expect(exported.map((v: { id: string }) => v.id)).toContain('dense');
+        expect(exported.map((v: { id: string }) => v.id)).toContain('sparse');
+        expect(exported.find((v: { id: string }) => v.id === 'dense').status).toBe('promoted');
     });
 
     it('rejects unknown variants', () => {

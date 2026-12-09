@@ -8,9 +8,10 @@ import { loadGraph, type UisgGraph } from '../cliUtils.js';
 import { indexGraph, edgesFrom } from '../query.js';
 import { promoteVariant } from '../variants.js';
 import { hasVariant } from '../resolve.js';
+import { decisionFileFor, latestDecisionFile } from '../decide.js';
 import type { Flags } from './sharedTypes.js';
 import { resolve } from 'node:path';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 
 export async function runAutoPromote(
     flags: Flags,
@@ -19,21 +20,14 @@ export async function runAutoPromote(
     json: boolean
 ): Promise<number> {
     const decisionRunId = flags.get('decision');
-    let decisionFile: string;
-    if (decisionRunId) {
-        decisionFile = resolve(ROOT, `doc/uisg/decision-${decisionRunId}.json`);
-    } else {
-        // Find latest decision file
-        const files = readdirSync(resolve(ROOT, 'doc/uisg'))
-            .filter(f => f.startsWith('decision-') && f.endsWith('.json'))
-            .sort()
-            .reverse();
-        if (files.length === 0) {
-            console.error('No decision files found');
-            return 1;
-        }
-        decisionFile = resolve(ROOT, `doc/uisg/${files[0]}`);
+    const latest = latestDecisionFile();
+    if (!decisionRunId && !latest) {
+        console.error('No decision files found');
+        return 1;
     }
+    const decisionFile = decisionRunId
+        ? decisionFileFor(decisionRunId)
+        : resolve(ROOT, 'doc/uisg', latest!);
     const decision = JSON.parse(readFileSync(decisionFile, 'utf8'));
     console.log(`Using decision: ${decision.runId}`);
     console.log(`Promoting ${decision.promoted.length} variant(s)...`);

@@ -50,6 +50,8 @@ const SurfaceVariantSchema = z.object({
     status: z.enum(VARIANT_STATUS_VALUES),
     promotedAt: z.string().optional(),
     metrics: VariantMetricsSchema.optional(),
+    createdAt: z.string().optional(),
+    updatedAt: z.string().optional(),
 });
 
 const NodeSchema = z.discriminatedUnion('type', [
@@ -292,8 +294,8 @@ export const VariantPatchSchema = z.object({
 export const VariantRecordSchema = z.object({
     surface: z.string().min(1),
     id: z.string().min(1),
-    createdAt: z.string().datetime(),
-    updatedAt: z.string().datetime(),
+    createdAt: z.string().datetime().optional(),
+    updatedAt: z.string().datetime().optional(),
     template: z.string().optional(),
     propsSchema: z.record(z.unknown()).optional(),
     strategyOverrides: z.record(z.string(), z.string()).optional(),

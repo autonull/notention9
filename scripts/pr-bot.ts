@@ -251,7 +251,7 @@ async function main(): Promise<void> {
     }
 
     if (!config.repo || !config.prNumber || !config.token) {
-        console.error('Usage: pnpm uisg pr-bot --repo=owner/repo --pr=123 --token=ghp_xxx');
+        console.error('Usage: tsx scripts/pr-bot.ts --repo=owner/repo --pr=123 --token=ghp_xxx');
         process.exit(1);
     }
 

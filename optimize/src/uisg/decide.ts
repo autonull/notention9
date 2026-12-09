@@ -18,6 +18,30 @@ const DECISIONS_DIR = resolve(ROOT, 'doc/uisg');
 const decisionFile = (runId: string): string =>
     resolve(process.env.NOTENTION_UISG_DECISION_DIR ?? DECISIONS_DIR, `decision-${runId}.json`);
 
+/**
+ * Resolve a --decision flag value to a decision file. New files are
+ * `decision-<ts>.json` (TODO46 U5); legacy `decision-decision-<ts>.json`
+ * files (§4.7) remain resolvable by bare ts or legacy flag spelling.
+ */
+export function decisionFileFor(flagValue: string): string {
+    const dir = process.env.NOTENTION_UISG_DECISION_DIR ?? DECISIONS_DIR;
+    const bare = flagValue.replace(/^decision-/, '').replace(/\.json$/, '');
+    const candidates = [`decision-${bare}.json`, `decision-decision-${bare}.json`];
+    for (const name of candidates) {
+        const path = resolve(dir, name);
+        if (existsSync(path)) return path;
+    }
+    return resolve(dir, candidates[0]!);
+}
+
+export function latestDecisionFile(): string | undefined {
+    const dir = process.env.NOTENTION_UISG_DECISION_DIR ?? DECISIONS_DIR;
+    return readdirSync(dir)
+        .filter(f => f.startsWith('decision-') && f.endsWith('.json'))
+        .sort()
+        .pop();
+}
+
 export interface DecisionPolicy {
     hardGates: {
         zeroTypeErrors: boolean;
@@ -100,7 +124,7 @@ export const DEFAULT_POLICY: DecisionPolicy = {
         humanSessions: 1,
     },
     softGates: {
-        taskTimeMs: { weight: 0.3, target: 3000 },
+        taskTimeMs: { weight: 0.3, target: 30000 },
         interactionCount: { weight: 0.2, target: 10 },
         matchF1: { weight: 0.5, target: 0.8 },
     },
@@ -184,15 +208,22 @@ function checkHardGates(metrics: CellMetrics, baseline: CellMetrics | undefined,
     return failures;
 }
 
-function calculateSoftScore(metrics: CellMetrics, baseline: CellMetrics | undefined, policy: DecisionPolicy): number {
+/**
+ * Soft score is reporting-only (TODO46 U6): it never decides PASS/FAIL.
+ * With a baseline, task/interaction components score relative to that
+ * baseline (equal = 1, 2x slower = 0.5); without one they score against
+ * the absolute policy targets (recalibrated for hand-built journeys).
+ */
+export function calculateSoftScore(metrics: CellMetrics, baseline: CellMetrics | undefined, policy: DecisionPolicy): number {
     const { taskTimeMs, interactionCount, matchF1 } = policy.softGates;
-    let score = 0;
-    let totalWeight = 0;
+    const relative = (value: number, base: number | undefined, target: number): number =>
+        base !== undefined && base > 0
+            ? (value <= 0 ? 1 : Math.min(1, base / value))
+            : normalizeMetric(value, target);
 
-    score += normalizeMetric(metrics.taskTimeMs, taskTimeMs.target) * taskTimeMs.weight;
-    totalWeight += taskTimeMs.weight;
-
-    score += normalizeMetric(metrics.interactionCount, interactionCount.target) * interactionCount.weight;
+    let score = relative(metrics.taskTimeMs, baseline?.taskTimeMs, taskTimeMs.target) * taskTimeMs.weight;
+    let totalWeight = taskTimeMs.weight;
+    score += relative(metrics.interactionCount, baseline?.interactionCount, interactionCount.target) * interactionCount.weight;
     totalWeight += interactionCount.weight;
 
     if (metrics.matchF1 !== undefined) {
@@ -266,6 +297,8 @@ export interface DecideCell {
     metrics: CellMetrics;
     visualPass?: boolean | undefined;
     status?: string | undefined;
+    context?: string | undefined;
+    profile?: string | undefined;
     surfaceVariants?: Record<string, string> | undefined;
 }
 
@@ -317,7 +350,7 @@ export function decide(
     options: DecideOptions = {}
 ): DecisionResult {
     const policy = loadPolicy(policyFile);
-    const runId = `decision-${Date.now()}`;
+    const runId = `${Date.now()}`;
 
     const baselineMap = new Map<string, CellMetrics>();
     const visualBaselineMap = new Map<string, boolean>();
@@ -369,9 +402,8 @@ export function decide(
             status = 'CANDIDATE';
         } else if (baseline && !visualPass) {
             status = 'REGRESS';
-        } else if (softScore < 0.5) {
-            status = 'REGRESS';
         }
+        // softScore is reporting-only (U6): absolute slowness never regresses.
 
         decisions.push({
             surface: cell.journey,
@@ -443,9 +475,19 @@ export function decide(
             ...checkHardGates(metrics, baseline, cellPolicy),
             ...verdict.failures.map(gate => `Evidence gate failed: ${gate}`),
         ];
+        // Synthetic-evidence floor (U6): run-synthesized evidence promotes
+        // only at >=2 passed cells spanning >=2 contexts. Manifest evidence
+        // (possibly carrying a recorded waiver) is exempt.
+        const passedCells = group.cells.filter(c => c.status === 'passed');
+        const contexts = new Set(passedCells.map(c => c.context ?? c.profile ?? '').filter(Boolean));
+        const floorUnmet = !evidence[key] && verdict.status === 'promotable'
+            && (passedCells.length < 2 || contexts.size < 2);
+        const reasons = floorUnmet
+            ? [...verdict.reasons, `synthetic floor: ${passedCells.length} passed cell(s) in ${contexts.size} context(s); needs >=2 cells in >=2 contexts or a waiver`]
+            : verdict.reasons;
         let status: VariantDecision['status'] = 'PASS';
         if (gateFailures.length > 0) status = 'FAIL';
-        else if (verdict.status === 'candidate') status = 'CANDIDATE';
+        else if (verdict.status === 'candidate' || floorUnmet) status = 'CANDIDATE';
         else if (baseline && baseline.taskTimeMs > 0 && metrics.taskTimeMs > 2 * baseline.taskTimeMs) status = 'REGRESS';
         decisions.push({
             surface: group.surface,
@@ -457,7 +499,7 @@ export function decide(
             baseline,
             evidence: verdict.evidence,
             evidenceStatus: verdict.status,
-            evidenceReasons: verdict.reasons,
+            evidenceReasons: reasons,
         });
     }
 

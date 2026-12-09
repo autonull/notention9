@@ -11,7 +11,7 @@ export interface ABReportOptions {
     policyFile?: string | undefined;
 }
 
-export function loadMatrixResult(runId: string): { cells: Array<{ journey: string; variant?: string; metrics: CellMetrics; visualPass?: boolean; status: string; durationMs: number }> } | null {
+export function loadMatrixResult(runId: string): { cells: Array<{ journey: string; variant?: string; metrics: CellMetrics; visualPass?: boolean; status: string; durationMs: number; context?: string; profile?: string; surfaceVariants?: Record<string, string> }> } | null {
     try {
         const file = resolve(ROOT, `doc/uisg/matrix-${runId}.json`);
         return JSON.parse(readFileSync(file, 'utf8'));

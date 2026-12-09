@@ -188,7 +188,7 @@ async function main(): Promise<void> {
     }
 
     if (!config.baseline || !config.compare) {
-        console.error('Usage: pnpm uisg visual-diff --baseline=<runId> --compare=<runId> [--contexts=...] [--themes=...] [--threshold=0.99] [--update-baselines]');
+        console.error('Usage: tsx scripts/visual-diff.ts --baseline=<runId> --compare=<runId> [--contexts=...] [--themes=...] [--threshold=0.99] [--update-baselines]');
         process.exit(1);
     }
 

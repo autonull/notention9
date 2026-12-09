@@ -29,6 +29,8 @@ export interface VariantEvidence {
     simulated?: SimulatedEvidence | undefined;
     /** How the manualA11yReview gate was satisfied, when recorded separately. */
     a11yEvidence?: 'automated' | 'manual' | undefined;
+    /** Recorded waiver of the synthetic-evidence floor (TODO46 U6), when granted. */
+    waiver?: string | undefined;
 }
 
 export interface EvidenceRequirements {
@@ -100,6 +102,7 @@ const parseEvidence = (value: unknown, source: string): VariantEvidence => {
         gates: parseGates(raw.gates),
         simulated: parseSimulated(raw.simulated, source),
         a11yEvidence: raw.a11yEvidence === 'automated' || raw.a11yEvidence === 'manual' ? raw.a11yEvidence : undefined,
+        waiver: typeof raw.waiver === 'string' && raw.waiver ? raw.waiver : undefined,
     };
 };
 
@@ -129,6 +132,7 @@ export function checkPromotionEvidence(
             runId: input.simulated.runId,
         } : undefined,
         a11yEvidence: input?.a11yEvidence,
+        waiver: input?.waiver,
     };
     const gateSatisfied = (gate: PromotionGate): boolean =>
         evidence.gates[gate] === true

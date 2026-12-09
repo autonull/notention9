@@ -8,9 +8,10 @@ import { loadGraph, type UisgGraph } from '../cliUtils.js';
 import { indexGraph, edgesFrom } from '../query.js';
 import { rollbackVariant, listVariants } from '../variants.js';
 import { hasVariant } from '../resolve.js';
+import { decisionFileFor, latestDecisionFile } from '../decide.js';
 import type { Flags } from './sharedTypes.js';
 import { resolve } from 'node:path';
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 
 export async function runAutoDemote(
     flags: Flags,
@@ -19,21 +20,14 @@ export async function runAutoDemote(
     json: boolean
 ): Promise<number> {
     const decisionRunId = flags.get('decision');
-    let decisionFile: string;
-    if (decisionRunId) {
-        decisionFile = resolve(ROOT, `doc/uisg/decision-${decisionRunId}.json`);
-    } else {
-        // Find latest decision file
-        const files = readdirSync(resolve(ROOT, 'doc/uisg'))
-            .filter(f => f.startsWith('decision-') && f.endsWith('.json'))
-            .sort()
-            .reverse();
-        if (files.length === 0) {
-            console.error('No decision files found');
-            return 1;
-        }
-        decisionFile = resolve(ROOT, `doc/uisg/${files[0]}`);
+    const latest = latestDecisionFile();
+    if (!decisionRunId && !latest) {
+        console.error('No decision files found');
+        return 1;
     }
+    const decisionFile = decisionRunId
+        ? decisionFileFor(decisionRunId)
+        : resolve(ROOT, 'doc/uisg', latest!);
     const decision = JSON.parse(readFileSync(decisionFile, 'utf8'));
     console.log(`Using decision: ${decision.runId}`);
     
@@ -99,7 +93,7 @@ export async function runAutoDemote(
             console.warn(`  ⚠️ Surface ${surface} does not have variant ${variant}, skipping`);
             continue;
         }
-        // Check if variant is currently promoted in variants.json
+        // Check if variant is currently promoted in the graph
         const variantRecords = listVariants({ surface, status: 'promoted' });
         const isPromoted = variantRecords.some(r => r.id === variant);
         if (!isPromoted) {
