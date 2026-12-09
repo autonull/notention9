@@ -3,25 +3,25 @@
     "cellKey": "journey.a|hand-built|desktop|default|mobile-390|&#39;",
     "runId": "run-desktop",
     "status": "passed",
-    "timestamp": "2026-12-08T22:14:12.838Z"
+    "timestamp": "2026-12-09T00:36:00.267Z"
   },
   {
     "cellKey": "journey.a|hand-built|mobile|default|mobile-390|&#39;",
     "runId": "run-mobile",
     "status": "passed",
-    "timestamp": "2026-12-08T22:14:12.838Z"
+    "timestamp": "2026-12-09T00:36:00.268Z"
   },
   {
     "cellKey": "journey.a|hand-built|desktop|brand-acme|mobile-390|&#39;",
     "runId": "run-desktop",
     "status": "passed",
-    "timestamp": "2026-12-08T22:14:12.838Z"
+    "timestamp": "2026-12-09T00:36:00.267Z"
   },
   {
     "cellKey": "journey.a|hand-built|mobile|brand-acme|mobile-390|&#39;",
     "runId": "run-mobile",
     "status": "passed",
-    "timestamp": "2026-12-08T22:14:12.839Z"
+    "timestamp": "2026-12-09T00:36:00.269Z"
   },
   {
     "cellKey": "uisg.skeleton.flow.ontology-conflict|generated|desktop|default|desktop-1440|&#39;",
@@ -199,15 +199,15 @@
   },
   {
     "cellKey": "publish-gate|hand-built|desktop|default|desktop-1440|&#39;",
-    "runId": "run_1795634092671_0gcj0s2",
+    "runId": "run_00MXFGWZFURIAHAYNXLT",
     "status": "passed",
-    "timestamp": "2026-11-25T19:14:52.675Z"
+    "timestamp": "2026-12-09T01:47:12.618Z"
   },
   {
     "cellKey": "capture-and-edit|hand-built|desktop|default|desktop-1440|&#39;",
-    "runId": "run_1795707368126_ts28gjb",
+    "runId": "run_00MXFGXH1DJDJORYWUIL",
     "status": "passed",
-    "timestamp": "2026-11-26T15:36:08.126Z"
+    "timestamp": "2026-12-09T01:47:59.826Z"
   },
   {
     "cellKey": "capture-and-edit|hand-built|desktop-expert-light|default|mobile-390|&#39;",
@@ -493,33 +493,33 @@
   },
   {
     "cellKey": "golden-path|hand-built|desktop|default|desktop-1440|&#39;",
-    "runId": "run_1795634092671_ufleaco",
+    "runId": "run_00MXFGWZFUYPH7PATG08",
     "status": "passed",
-    "timestamp": "2026-11-25T19:14:52.674Z"
+    "timestamp": "2026-12-09T01:47:12.619Z"
   },
   {
     "cellKey": "capture-and-edit-keyboard|hand-built|desktop|default|desktop-1440|&#39;",
-    "runId": "run_1795634092676_z39zwpf",
+    "runId": "run_00MXFA39XTUWM9KEJT5V",
     "status": "passed",
-    "timestamp": "2026-11-25T19:14:52.677Z"
+    "timestamp": "2026-12-08T22:36:08.850Z"
   },
   {
     "cellKey": "ontology-conflict|hand-built|desktop|default|desktop-1440|&#39;",
-    "runId": "run_1795634092677_l90ipdj",
+    "runId": "run_00MXFGWZFU94OF54BCQI",
     "status": "passed",
-    "timestamp": "2026-11-25T19:14:52.677Z"
+    "timestamp": "2026-12-09T01:47:12.619Z"
   },
   {
     "cellKey": "capture-and-edit-palette|hand-built|desktop|default|desktop-1440|&#39;",
-    "runId": "run_1795634092677_l19073s",
+    "runId": "run_00MXFGXL9C8ZKBFMJ4SX",
     "status": "passed",
-    "timestamp": "2026-11-25T19:14:52.678Z"
+    "timestamp": "2026-12-09T01:48:09.491Z"
   },
   {
     "cellKey": "help-system-completion|hand-built|desktop|default|desktop-1440|&#39;",
-    "runId": "run_00MXE1YQ0XLZGKWL8OLQ",
+    "runId": "run_00MXFA39XRVD8YUETP1T",
     "status": "passed",
-    "timestamp": "2026-12-08T02:00:53.740Z"
+    "timestamp": "2026-12-08T22:36:08.848Z"
   },
   {
     "cellKey": "mobile-property-editor|hand-built|desktop|default|desktop-1440|&#39;",
@@ -529,27 +529,27 @@
   },
   {
     "cellKey": "mobile-arrange-menu|hand-built|desktop|default|desktop-1440|&#39;",
-    "runId": "run_1795707368123_bd7nnbg",
+    "runId": "run_00MXFA39XR2V2FJCQX3C",
     "status": "passed",
-    "timestamp": "2026-11-26T15:36:08.123Z"
+    "timestamp": "2026-12-08T22:36:08.848Z"
   },
   {
     "cellKey": "mobile-context-rail|hand-built|desktop|default|desktop-1440|&#39;",
-    "runId": "run_1795707368123_cs179wc",
+    "runId": "run_00MXFGBQRJ6WKNWPNA1D",
     "status": "passed",
-    "timestamp": "2026-11-26T15:36:08.123Z"
+    "timestamp": "2026-12-09T01:30:44.609Z"
   },
   {
     "cellKey": "mobile-map|hand-built|desktop|default|desktop-1440|&#39;",
-    "runId": "run_1795707368124_a3lgtqm",
+    "runId": "run_00MXFA39XR5370O97PIJ",
     "status": "passed",
-    "timestamp": "2026-11-26T15:36:08.124Z"
+    "timestamp": "2026-12-08T22:36:08.849Z"
   },
   {
     "cellKey": "mobile-header|hand-built|desktop|default|desktop-1440|&#39;",
-    "runId": "run_1795707368124_nzeee8i",
+    "runId": "run_00MXFFYYAD5MOWE483NQ",
     "status": "passed",
-    "timestamp": "2026-11-26T15:36:08.124Z"
+    "timestamp": "2026-12-09T01:20:45.195Z"
   },
   {
     "cellKey": "help-search|hand-built|desktop|default|desktop-1440|&#39;",
@@ -796,5 +796,341 @@
     "runId": "run_00MXEK5YCA1LIDM32575",
     "status": "passed",
     "timestamp": "2026-12-08T10:30:24.695Z"
+  },
+  {
+    "cellKey": "match-and-respond|hand-built|desktop|default|desktop-1440|&#39;",
+    "runId": "run_00MXFA39XUOQ59RDOSX",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:36:08.851Z"
+  },
+  {
+    "cellKey": "next-steps|hand-built|desktop|default|desktop-1440|&#39;",
+    "runId": "run_00MXFA39XWX34ND8VUOD",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:36:08.852Z"
+  },
+  {
+    "cellKey": "organize-notes|hand-built|desktop|default|desktop-1440|&#39;",
+    "runId": "run_00MXFA39XWH9L8G219GZ",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:36:08.852Z"
+  },
+  {
+    "cellKey": "network-discover|hand-built|desktop|default|desktop-1440|&#39;",
+    "runId": "run_00MXFA39XWOM9PPCMVI7",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:36:08.852Z"
+  },
+  {
+    "cellKey": "backup-and-restore|hand-built|desktop|default|desktop-1440|&#39;",
+    "runId": "run_00MXFA39XWPHF6Q0D1CK",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:36:08.853Z"
+  },
+  {
+    "cellKey": "skill-approval|hand-built|desktop|default|desktop-1440|&#39;",
+    "runId": "run_00MXFA39XX0NEGL9RVOP",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:36:08.853Z"
+  },
+  {
+    "cellKey": "help-system-completion|hand-built|desktop|default|desktop-1440|compact",
+    "runId": "run_00MXFACPCYGKAC0WCS8I",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.739Z"
+  },
+  {
+    "cellKey": "help-system-completion|hand-built|desktop|default|desktop-1440|expanded-reason",
+    "runId": "run_00MXFACPCYXZTD01821B",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.739Z"
+  },
+  {
+    "cellKey": "mobile-arrange-menu|hand-built|desktop|default|desktop-1440|compact",
+    "runId": "run_00MXFACPCZ0LNBAVH1VT",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.739Z"
+  },
+  {
+    "cellKey": "mobile-arrange-menu|hand-built|desktop|default|desktop-1440|expanded-reason",
+    "runId": "run_00MXFACPCZ631T0F0CW7",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.740Z"
+  },
+  {
+    "cellKey": "mobile-context-rail|hand-built|desktop|default|desktop-1440|compact",
+    "runId": "run_00MXFACPD066DRC041V7",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.740Z"
+  },
+  {
+    "cellKey": "mobile-context-rail|hand-built|desktop|default|desktop-1440|expanded-reason",
+    "runId": "run_00MXFACPD0T6DY707YBQ",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.740Z"
+  },
+  {
+    "cellKey": "mobile-map|hand-built|desktop|default|desktop-1440|compact",
+    "runId": "run_00MXFACPD06H4G97T3G6",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.741Z"
+  },
+  {
+    "cellKey": "mobile-map|hand-built|desktop|default|desktop-1440|expanded-reason",
+    "runId": "run_00MXFACPD0Y8T8JYIXJF",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.741Z"
+  },
+  {
+    "cellKey": "mobile-header|hand-built|desktop|default|desktop-1440|compact",
+    "runId": "run_00MXFACPD16ZRGHBHHVE",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.741Z"
+  },
+  {
+    "cellKey": "mobile-header|hand-built|desktop|default|desktop-1440|expanded-reason",
+    "runId": "run_00MXFACPD123SD56684H",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.742Z"
+  },
+  {
+    "cellKey": "capture-and-edit|hand-built|desktop|default|desktop-1440|compact",
+    "runId": "run_00MXFACPD17ABPZ9LHOI",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.742Z"
+  },
+  {
+    "cellKey": "capture-and-edit|hand-built|desktop|default|desktop-1440|expanded-reason",
+    "runId": "run_00MXFACPD1P82GFRHEXE",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.742Z"
+  },
+  {
+    "cellKey": "capture-and-edit-keyboard|hand-built|desktop|default|desktop-1440|compact",
+    "runId": "run_00MXFACPD2TZIN6JICOX",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.742Z"
+  },
+  {
+    "cellKey": "capture-and-edit-keyboard|hand-built|desktop|default|desktop-1440|expanded-reason",
+    "runId": "run_00MXFACPD258ZIOHRMT2",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.749Z"
+  },
+  {
+    "cellKey": "capture-and-edit-palette|hand-built|desktop|default|desktop-1440|compact",
+    "runId": "run_00MXFACPD26U7FT87MKU",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.750Z"
+  },
+  {
+    "cellKey": "capture-and-edit-palette|hand-built|desktop|default|desktop-1440|expanded-reason",
+    "runId": "run_00MXFACPD2WTJKF7G4X3",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.750Z"
+  },
+  {
+    "cellKey": "publish-gate|hand-built|desktop|default|desktop-1440|compact",
+    "runId": "run_00MXFACPDALD9KTYY3KZ",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.750Z"
+  },
+  {
+    "cellKey": "publish-gate|hand-built|desktop|default|desktop-1440|expanded-reason",
+    "runId": "run_00MXFACPDA10LALSCP83",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.750Z"
+  },
+  {
+    "cellKey": "ontology-conflict|hand-built|desktop|default|desktop-1440|compact",
+    "runId": "run_00MXFACPDAHM7LU0HYF4",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.753Z"
+  },
+  {
+    "cellKey": "ontology-conflict|hand-built|desktop|default|desktop-1440|expanded-reason",
+    "runId": "run_00MXFACPDAN1JOXTTENJ",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.753Z"
+  },
+  {
+    "cellKey": "golden-path|hand-built|desktop|default|desktop-1440|compact",
+    "runId": "run_00MXFACPDEJB3ZBV2Y0U",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.754Z"
+  },
+  {
+    "cellKey": "golden-path|hand-built|desktop|default|desktop-1440|expanded-reason",
+    "runId": "run_00MXFACPDEPMRSODT9V4",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.754Z"
+  },
+  {
+    "cellKey": "match-and-respond|hand-built|desktop|default|desktop-1440|compact",
+    "runId": "run_00MXFACPDE4UXZB17W7Z",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.754Z"
+  },
+  {
+    "cellKey": "match-and-respond|hand-built|desktop|default|desktop-1440|expanded-reason",
+    "runId": "run_00MXFACPDELNUJJBBAVN",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.754Z"
+  },
+  {
+    "cellKey": "next-steps|hand-built|desktop|default|desktop-1440|compact",
+    "runId": "run_00MXFACPDFPUHE2A0NQ9",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.755Z"
+  },
+  {
+    "cellKey": "next-steps|hand-built|desktop|default|desktop-1440|expanded-reason",
+    "runId": "run_00MXFACPDF8T0WS3V2CK",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.755Z"
+  },
+  {
+    "cellKey": "organize-notes|hand-built|desktop|default|desktop-1440|compact",
+    "runId": "run_00MXFACPDFUH2V9PU0A3",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.755Z"
+  },
+  {
+    "cellKey": "organize-notes|hand-built|desktop|default|desktop-1440|expanded-reason",
+    "runId": "run_00MXFACPDFID2GVU537S",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.755Z"
+  },
+  {
+    "cellKey": "network-discover|hand-built|desktop|default|desktop-1440|compact",
+    "runId": "run_00MXFACPDG0QE5I3A0VA",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.756Z"
+  },
+  {
+    "cellKey": "network-discover|hand-built|desktop|default|desktop-1440|expanded-reason",
+    "runId": "run_00MXFACPDGJ18UU9Y3J9",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.756Z"
+  },
+  {
+    "cellKey": "backup-and-restore|hand-built|desktop|default|desktop-1440|compact",
+    "runId": "run_00MXFACPDGMSTC8EQIYS",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.756Z"
+  },
+  {
+    "cellKey": "backup-and-restore|hand-built|desktop|default|desktop-1440|expanded-reason",
+    "runId": "run_00MXFACPDG57LRNYSNUS",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.757Z"
+  },
+  {
+    "cellKey": "skill-approval|hand-built|desktop|default|desktop-1440|compact",
+    "runId": "run_00MXFACPDHVD1BPTG17C",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.757Z"
+  },
+  {
+    "cellKey": "skill-approval|hand-built|desktop|default|desktop-1440|expanded-reason",
+    "runId": "run_00MXFACPDH4LQ64EW7SM",
+    "status": "passed",
+    "timestamp": "2026-12-08T22:43:28.757Z"
+  },
+  {
+    "cellKey": "uisg.skeleton.flow.help-system-completion|generated|desktop|dark|desktop-1440|&#39;",
+    "runId": "run_00MXFGNLJPSTO8GNBJCS",
+    "status": "passed",
+    "timestamp": "2026-12-09T01:40:05.406Z"
+  },
+  {
+    "cellKey": "uisg.skeleton.flow.help-system-completion|generated|mobile|dark|desktop-1440|&#39;",
+    "runId": "run_00MXFGNFJDP4V79SU205",
+    "status": "passed",
+    "timestamp": "2026-12-09T01:39:47.342Z"
+  },
+  {
+    "cellKey": "uisg.skeleton.flow.help-system-completion|generated|desktop|default|desktop-1440|&#39;",
+    "runId": "run_00MXFGWZFQ0IAIW9ZZ2C",
+    "status": "passed",
+    "timestamp": "2026-12-09T01:47:12.614Z"
+  },
+  {
+    "cellKey": "uisg.skeleton.flow.help-system-completion|generated|desktop|default|mobile-390|&#39;",
+    "runId": "run_00MXFGVHV0XHLU2XJGLD",
+    "status": "passed",
+    "timestamp": "2026-12-09T01:46:06.179Z"
+  },
+  {
+    "cellKey": "uisg.skeleton.flow.help-system-completion|generated|desktop|dark|mobile-390|&#39;",
+    "runId": "run_00MXFGRH8RH20RVZZDHR",
+    "status": "passed",
+    "timestamp": "2026-12-09T01:42:59.154Z"
+  },
+  {
+    "cellKey": "uisg.skeleton.flow.mobile-arrange-menu|generated|desktop|default|desktop-1440|&#39;",
+    "runId": "run_00MXFGX9BWHFDWSH10QO",
+    "status": "passed",
+    "timestamp": "2026-12-09T01:47:35.435Z"
+  },
+  {
+    "cellKey": "uisg.skeleton.flow.mobile-context-rail|generated|desktop|default|desktop-1440|&#39;",
+    "runId": "run_00MXFGX9BYKF3Q9TBQJJ",
+    "status": "passed",
+    "timestamp": "2026-12-09T01:47:35.425Z"
+  },
+  {
+    "cellKey": "uisg.skeleton.flow.mobile-map|generated|desktop|default|desktop-1440|&#39;",
+    "runId": "run_00MXFGX9BZO5J9Q9FR3L",
+    "status": "passed",
+    "timestamp": "2026-12-09T01:47:35.387Z"
+  },
+  {
+    "cellKey": "uisg.skeleton.flow.mobile-header|generated|desktop|default|desktop-1440|&#39;",
+    "runId": "run_00MXFGWZFSISAUUFDGE1",
+    "status": "passed",
+    "timestamp": "2026-12-09T01:47:12.616Z"
+  },
+  {
+    "cellKey": "uisg.skeleton.flow.capture-and-edit-keyboard|generated|desktop|default|desktop-1440|&#39;",
+    "runId": "run_00MXFGXH1OC8L1GMS949",
+    "status": "passed",
+    "timestamp": "2026-12-09T01:47:50.765Z"
+  },
+  {
+    "cellKey": "uisg.skeleton.flow.match-and-respond|generated|desktop|default|desktop-1440|&#39;",
+    "runId": "run_00MXFGWZFU7EIY3FA1V2",
+    "status": "passed",
+    "timestamp": "2026-12-09T01:47:12.620Z"
+  },
+  {
+    "cellKey": "uisg.skeleton.flow.next-steps|generated|desktop|default|desktop-1440|&#39;",
+    "runId": "run_00MXFGWZFW76KXE4U7GH",
+    "status": "passed",
+    "timestamp": "2026-12-09T01:47:12.620Z"
+  },
+  {
+    "cellKey": "uisg.skeleton.flow.organize-notes|generated|desktop|default|desktop-1440|&#39;",
+    "runId": "run_00MXFGWZFWUTY99YUWFY",
+    "status": "passed",
+    "timestamp": "2026-12-09T01:47:12.621Z"
+  },
+  {
+    "cellKey": "uisg.skeleton.flow.network-discover|generated|desktop|default|desktop-1440|&#39;",
+    "runId": "run_00MXFGWZFWQSMM8XIKEG",
+    "status": "passed",
+    "timestamp": "2026-12-09T01:47:12.621Z"
+  },
+  {
+    "cellKey": "uisg.skeleton.flow.backup-and-restore|generated|desktop|default|desktop-1440|&#39;",
+    "runId": "run_00MXFGWZFWN0CH61YAL8",
+    "status": "passed",
+    "timestamp": "2026-12-09T01:47:12.621Z"
+  },
+  {
+    "cellKey": "uisg.skeleton.flow.skill-approval|generated|desktop|default|desktop-1440|&#39;",
+    "runId": "run_00MXFGWZFXK22RB8QG33",
+    "status": "passed",
+    "timestamp": "2026-12-09T01:47:12.622Z"
   }
 ]

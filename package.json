@@ -62,7 +62,7 @@
     "optimize:validate": "pnpm --filter @notention/optimize uisg:validate",
     "optimize:ci": "pnpm optimize:validate && pnpm optimize:generate && pnpm optimize:sync-docs && pnpm check:ui",
     "loop": "tsx optimize/src/loop/cli.ts",
-    "uisg": "tsx optimize/src/uisg/cli.ts",
+    "uisg": "tsx optimize/src/uisg/cli2.ts",
     "eval:match": "tsx optimize/src/eval/cli2.ts manifest:generate",
     "eval:local": "tsx optimize/src/eval/cli2.ts quality",
     "ontology:audit": "tsx optimize/src/cli.ts ontology:audit",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T17:40:38.897Z",
+  "generatedAt": "2026-12-08T21:32:27.203Z",
   "cases": [
     {
       "id": "notes-empty",
@@ -12,24 +12,40 @@
           "height": 900
         },
         "scrollHeight": 900,
-        "contentRatio": 0.099,
-        "wastedSpace": 0,
-        "wastedRatio": 0,
-        "trailingSpace": 303,
-        "contentHeight": 118,
+        "contentRatio": 0.445,
+        "wastedSpace": 40,
+        "wastedRatio": 0.044,
+        "trailingSpace": 94,
+        "contentHeight": 504,
         "root": "main",
         "overflowX": 0,
         "stretchDefects": [],
         "emptyState": {
-          "element": "mx-auto flex max-w-md flex-col items-center justify-center p",
-          "height": 279,
-          "footprint": 0.31
+          "element": "flex flex-col items-center justify-center px-4 py-8 text-cen",
+          "height": 383,
+          "footprint": 0.425
         },
-        "density": 8.5,
+        "density": 17.9,
         "actions": [
           {
-            "label": "New note",
-            "top": 550
+            "label": "Create your first note",
+            "top": 388
+          },
+          {
+            "label": "Load sample workspace",
+            "top": 444
+          },
+          {
+            "label": "New noteCtrl+N",
+            "top": 601
+          },
+          {
+            "label": "Command paletteCtrl+K",
+            "top": 601
+          },
+          {
+            "label": "Search notesCtrl+/",
+            "top": 601
           }
         ],
         "facts": 0
@@ -66,15 +82,15 @@
             "top": 64
           },
           {
-            "label": "All20",
+            "label": "All33",
             "top": 104
           },
           {
-            "label": "Tasks1",
+            "label": "Tasks3",
             "top": 104
           },
           {
-            "label": "Tags20",
+            "label": "Tags33",
             "top": 104
           }
         ],
@@ -112,15 +128,15 @@
             "top": 16
           },
           {
-            "label": "All20",
+            "label": "All33",
             "top": 56
           },
           {
-            "label": "Tasks1",
+            "label": "Tasks3",
             "top": 56
           },
           {
-            "label": "Tags20",
+            "label": "Tags33",
             "top": 56
           }
         ],
@@ -158,15 +174,15 @@
             "top": 64
           },
           {
-            "label": "All20",
+            "label": "All33",
             "top": 104
           },
           {
-            "label": "Tasks1",
+            "label": "Tasks3",
             "top": 104
           },
           {
-            "label": "Tags20",
+            "label": "Tags33",
             "top": 104
           }
         ],
@@ -250,15 +266,15 @@
             "top": 64
           },
           {
-            "label": "All20",
+            "label": "All33",
             "top": 104
           },
           {
-            "label": "Tasks1",
+            "label": "Tasks3",
             "top": 104
           },
           {
-            "label": "Tags20",
+            "label": "Tags33",
             "top": 104
           }
         ],
@@ -285,7 +301,7 @@
         "overflowX": 0,
         "stretchDefects": [],
         "emptyState": null,
-        "density": 25.8,
+        "density": 28.2,
         "actions": [
           {
             "label": "Search notes",
@@ -296,19 +312,19 @@
             "top": 64
           },
           {
-            "label": "All24",
+            "label": "All37",
             "top": 104
           },
           {
-            "label": "Tasks5",
+            "label": "Tasks7",
             "top": 104
           },
           {
-            "label": "Tags24",
+            "label": "Tags37",
             "top": 104
           }
         ],
-        "facts": 7
+        "facts": 9
       }
     },
     {
@@ -368,7 +384,7 @@
           "height": 900
         },
         "scrollHeight": 900,
-        "contentRatio": 0.892,
+        "contentRatio": 0.941,
         "wastedSpace": 0,
         "wastedRatio": 0,
         "trailingSpace": 6,
@@ -377,27 +393,27 @@
         "overflowX": 0,
         "stretchDefects": [],
         "emptyState": null,
-        "density": 53.2,
+        "density": 54.3,
         "actions": [
           {
+            "label": "Search settings",
+            "top": 48
+          },
+          {
             "label": "Profile",
-            "top": 71
+            "top": 115
           },
           {
             "label": "Appearance",
-            "top": 105
+            "top": 149
           },
           {
             "label": "Language & Region",
-            "top": 139
+            "top": 183
           },
           {
             "label": "Keyboard Shortcuts",
-            "top": 173
-          },
-          {
-            "label": "Accessibility",
-            "top": 207
+            "top": 217
           }
         ],
         "facts": 0
@@ -414,7 +430,7 @@
           "height": 900
         },
         "scrollHeight": 900,
-        "contentRatio": 0.919,
+        "contentRatio": 0.947,
         "wastedSpace": 0,
         "wastedRatio": 0,
         "trailingSpace": 0,
@@ -423,27 +439,27 @@
         "overflowX": 0,
         "stretchDefects": [],
         "emptyState": null,
-        "density": 49.3,
+        "density": 50.5,
         "actions": [
           {
+            "label": "Search settings",
+            "top": 48
+          },
+          {
             "label": "Profile",
-            "top": 71
+            "top": 115
           },
           {
             "label": "Appearance",
-            "top": 105
+            "top": 149
           },
           {
             "label": "Language & Region",
-            "top": 139
+            "top": 183
           },
           {
             "label": "Keyboard Shortcuts",
-            "top": 173
-          },
-          {
-            "label": "Accessibility",
-            "top": 207
+            "top": 217
           }
         ],
         "facts": 19
@@ -480,15 +496,15 @@
             "top": 64
           },
           {
-            "label": "All20",
+            "label": "All33",
             "top": 104
           },
           {
-            "label": "Tasks1",
+            "label": "Tasks3",
             "top": 104
           },
           {
-            "label": "Tags20",
+            "label": "Tags33",
             "top": 104
           }
         ],
@@ -506,36 +522,36 @@
           "height": 900
         },
         "scrollHeight": 900,
-        "contentRatio": 0.857,
-        "wastedSpace": 11,
-        "wastedRatio": 0.012,
-        "trailingSpace": 0,
-        "contentHeight": 852,
+        "contentRatio": 0.92,
+        "wastedSpace": 0,
+        "wastedRatio": 0,
+        "trailingSpace": 24,
+        "contentHeight": 828,
         "root": "main",
         "overflowX": 0,
         "stretchDefects": [],
         "emptyState": null,
-        "density": 23.5,
+        "density": 25.4,
         "actions": [
           {
+            "label": "Search settings",
+            "top": 48
+          },
+          {
             "label": "Profile",
-            "top": 71
+            "top": 115
           },
           {
             "label": "Appearance",
-            "top": 105
+            "top": 149
           },
           {
             "label": "Language & Region",
-            "top": 139
+            "top": 183
           },
           {
             "label": "Keyboard Shortcuts",
-            "top": 173
-          },
-          {
-            "label": "Accessibility",
-            "top": 207
+            "top": 217
           }
         ],
         "facts": 0
@@ -572,15 +588,15 @@
             "top": 64
           },
           {
-            "label": "All20",
+            "label": "All33",
             "top": 104
           },
           {
-            "label": "Tasks1",
+            "label": "Tasks3",
             "top": 104
           },
           {
-            "label": "Tags20",
+            "label": "Tags33",
             "top": 104
           }
         ],
@@ -607,7 +623,7 @@
         "overflowX": 0,
         "stretchDefects": [],
         "emptyState": null,
-        "density": 26.7,
+        "density": 27.8,
         "actions": [
           {
             "label": "Search notes",
@@ -664,15 +680,15 @@
             "top": 64
           },
           {
-            "label": "All20",
+            "label": "All33",
             "top": 104
           },
           {
-            "label": "Tasks1",
+            "label": "Tasks3",
             "top": 104
           },
           {
-            "label": "Tags20",
+            "label": "Tags33",
             "top": 104
           }
         ],
@@ -690,24 +706,40 @@
           "height": 844
         },
         "scrollHeight": 844,
-        "contentRatio": 0.105,
-        "wastedSpace": 0,
-        "wastedRatio": 0,
-        "trailingSpace": 339,
-        "contentHeight": 118,
+        "contentRatio": 0.749,
+        "wastedSpace": 40,
+        "wastedRatio": 0.047,
+        "trailingSpace": 0,
+        "contentHeight": 739,
         "root": "main",
         "overflowX": 0,
         "stretchDefects": [],
         "emptyState": {
-          "element": "mx-auto flex max-w-md flex-col items-center justify-center p",
-          "height": 151,
-          "footprint": 0.179
+          "element": "flex flex-col items-center justify-center px-4 py-8 text-cen",
+          "height": 275,
+          "footprint": 0.325
         },
-        "density": 8.5,
+        "density": 12.2,
         "actions": [
           {
-            "label": "New note",
-            "top": 458
+            "label": "Create your first note",
+            "top": 211
+          },
+          {
+            "label": "Load sample workspace",
+            "top": 267
+          },
+          {
+            "label": "New noteCtrl+N",
+            "top": 424
+          },
+          {
+            "label": "Command paletteCtrl+K",
+            "top": 489
+          },
+          {
+            "label": "Search notesCtrl+/",
+            "top": 555
           }
         ],
         "facts": 0
@@ -744,15 +776,15 @@
             "top": 64
           },
           {
-            "label": "All20",
+            "label": "All33",
             "top": 104
           },
           {
-            "label": "Tasks1",
+            "label": "Tasks3",
             "top": 104
           },
           {
-            "label": "Tags20",
+            "label": "Tags33",
             "top": 104
           }
         ],
@@ -790,7 +822,7 @@
             "top": 8
           },
           {
-            "label": "Context (4)",
+            "label": "Context (11)",
             "top": 8
           },
           {
@@ -916,11 +948,11 @@
             "top": 145
           },
           {
-            "label": "Nov 512:00Repair cafeCommunity Workshop,",
+            "label": "Nov 918:00Task: Nostr Relay Integration ",
             "top": 206
           },
           {
-            "label": "Nov 312:00Seed and plant swapCommunity C",
+            "label": "Nov 512:00Repair cafeCommunity Workshop,",
             "top": 267
           }
         ],
@@ -947,14 +979,14 @@
         "overflowX": 0,
         "stretchDefects": [],
         "emptyState": null,
-        "density": 10,
+        "density": 12.6,
         "actions": [
           {
             "label": "Notes",
             "top": 48
           }
         ],
-        "facts": 7
+        "facts": 9
       }
     },
     {
@@ -1080,11 +1112,11 @@
             "top": 208
           },
           {
-            "label": "Learning1",
+            "label": "Learning2",
             "top": 208
           },
           {
-            "label": "Conflicts0",
+            "label": "Conflicts1",
             "top": 208
           },
           {
@@ -1106,16 +1138,16 @@
           "height": 844
         },
         "scrollHeight": 844,
-        "contentRatio": 0.89,
+        "contentRatio": 1,
         "wastedSpace": 0,
         "wastedRatio": 0,
-        "trailingSpace": 93,
-        "contentHeight": 751,
+        "trailingSpace": 0,
+        "contentHeight": 844,
         "root": "main",
         "overflowX": 0,
         "stretchDefects": [],
         "emptyState": null,
-        "density": 8,
+        "density": 7.1,
         "actions": [
           {
             "label": "Notes",
@@ -1152,28 +1184,28 @@
           "height": 844
         },
         "scrollHeight": 844,
-        "contentRatio": 0.601,
-        "wastedSpace": 33,
-        "wastedRatio": 0.039,
-        "trailingSpace": 0,
-        "contentHeight": 780,
+        "contentRatio": 0.232,
+        "wastedSpace": 260,
+        "wastedRatio": 0.307,
+        "trailingSpace": 211,
+        "contentHeight": 569,
         "root": "main",
         "overflowX": 0,
         "stretchDefects": [],
         "emptyState": null,
-        "density": 3.8,
+        "density": 5.3,
         "actions": [
           {
             "label": "ProfileAppearanceLanguage & RegionKeyboa",
             "top": 85
           },
           {
-            "label": "Default — Balanced experience for all us",
-            "top": 313
+            "label": "Skip",
+            "top": 212
           },
           {
-            "label": "Strategy overrides",
-            "top": 399
+            "label": "Next",
+            "top": 585
           }
         ],
         "facts": 0
@@ -1210,15 +1242,15 @@
             "top": 64
           },
           {
-            "label": "All20",
+            "label": "All33",
             "top": 104
           },
           {
-            "label": "Tasks1",
+            "label": "Tasks3",
             "top": 104
           },
           {
-            "label": "Tags20",
+            "label": "Tags33",
             "top": 104
           }
         ],
@@ -1245,7 +1277,7 @@
         "overflowX": 0,
         "stretchDefects": [],
         "emptyState": null,
-        "density": 20.1,
+        "density": 21.3,
         "actions": [
           {
             "label": "Back to notes",
@@ -1302,15 +1334,15 @@
             "top": 64
           },
           {
-            "label": "All20",
+            "label": "All33",
             "top": 104
           },
           {
-            "label": "Tasks1",
+            "label": "Tasks3",
             "top": 104
           },
           {
-            "label": "Tags20",
+            "label": "Tags33",
             "top": 104
           }
         ],

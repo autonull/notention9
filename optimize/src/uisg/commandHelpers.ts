@@ -67,9 +67,9 @@ export function emitTest(spec: JourneySpec, flags: Map<string, string>): string 
     return file;
 }
 
-export function buildOptimize(): number {
+export async function buildOptimize(): Promise<number> {
     console.log('Building @notention/optimize (Playwright resolves dist)...');
-    const { spawnSync } = require('node:child_process');
+    const { spawnSync } = await import('node:child_process');
     return spawnSync('pnpm', ['--filter', '@notention/optimize', 'build'], { cwd: ROOT, stdio: 'inherit' }).status ?? 1;
 }
 

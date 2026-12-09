@@ -1,0 +1,758 @@
+{
+  "runId": "decision-1796769813827",
+  "decisions": [
+    {
+      "surface": "backup-and-restore",
+      "variant": "compact",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "backup-and-restore",
+      "variant": "expanded-reason",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "capture-and-edit-keyboard",
+      "variant": "compact",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "capture-and-edit-keyboard",
+      "variant": "expanded-reason",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "capture-and-edit-palette",
+      "variant": "compact",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "capture-and-edit-palette",
+      "variant": "expanded-reason",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "capture-and-edit",
+      "variant": "compact",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "capture-and-edit",
+      "variant": "expanded-reason",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "golden-path",
+      "variant": "compact",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "golden-path",
+      "variant": "expanded-reason",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "help-system-completion",
+      "variant": "compact",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "help-system-completion",
+      "variant": "expanded-reason",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "match-and-respond",
+      "variant": "compact",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "match-and-respond",
+      "variant": "expanded-reason",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "mobile-arrange-menu",
+      "variant": "compact",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "mobile-arrange-menu",
+      "variant": "expanded-reason",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "mobile-context-rail",
+      "variant": "compact",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "mobile-context-rail",
+      "variant": "expanded-reason",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "mobile-header",
+      "variant": "compact",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "mobile-header",
+      "variant": "expanded-reason",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "mobile-map",
+      "variant": "compact",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "mobile-map",
+      "variant": "expanded-reason",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "network-discover",
+      "variant": "compact",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "network-discover",
+      "variant": "expanded-reason",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "next-steps",
+      "variant": "compact",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "next-steps",
+      "variant": "expanded-reason",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "ontology-conflict",
+      "variant": "compact",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "ontology-conflict",
+      "variant": "expanded-reason",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "organize-notes",
+      "variant": "compact",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "organize-notes",
+      "variant": "expanded-reason",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "publish-gate",
+      "variant": "compact",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "publish-gate",
+      "variant": "expanded-reason",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "skill-approval",
+      "variant": "compact",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    },
+    {
+      "surface": "skill-approval",
+      "variant": "expanded-reason",
+      "status": "CANDIDATE",
+      "hardGateFailures": [],
+      "softScore": null,
+      "metrics": {},
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 0,
+        "gates": {}
+      },
+      "evidenceStatus": "candidate",
+      "evidenceReasons": [
+        "privacyInvariants not recorded",
+        "planValid not recorded",
+        "actionEffectsValid not recorded",
+        "manualA11yReview not recorded",
+        "no human session"
+      ]
+    }
+  ],
+  "promoted": [],
+  "rejected": [],
+  "flagged": [],
+  "candidates": [
+    "backup-and-restore/compact",
+    "backup-and-restore/expanded-reason",
+    "capture-and-edit-keyboard/compact",
+    "capture-and-edit-keyboard/expanded-reason",
+    "capture-and-edit-palette/compact",
+    "capture-and-edit-palette/expanded-reason",
+    "capture-and-edit/compact",
+    "capture-and-edit/expanded-reason",
+    "golden-path/compact",
+    "golden-path/expanded-reason",
+    "help-system-completion/compact",
+    "help-system-completion/expanded-reason",
+    "match-and-respond/compact",
+    "match-and-respond/expanded-reason",
+    "mobile-arrange-menu/compact",
+    "mobile-arrange-menu/expanded-reason",
+    "mobile-context-rail/compact",
+    "mobile-context-rail/expanded-reason",
+    "mobile-header/compact",
+    "mobile-header/expanded-reason",
+    "mobile-map/compact",
+    "mobile-map/expanded-reason",
+    "network-discover/compact",
+    "network-discover/expanded-reason",
+    "next-steps/compact",
+    "next-steps/expanded-reason",
+    "ontology-conflict/compact",
+    "ontology-conflict/expanded-reason",
+    "organize-notes/compact",
+    "organize-notes/expanded-reason",
+    "publish-gate/compact",
+    "publish-gate/expanded-reason",
+    "skill-approval/compact",
+    "skill-approval/expanded-reason"
+  ]
+}

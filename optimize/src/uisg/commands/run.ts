@@ -47,7 +47,7 @@ export async function runRun(
     const id = registeredId ?? spec!.id;
     
     if (!flags.has('no-build')) {
-        const status = buildOptimize();
+        const status = await buildOptimize();
         if (status !== 0) return status;
     }
     

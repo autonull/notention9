@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T17:42:29.513Z",
+  "generatedAt": "2026-12-08T21:59:54.299Z",
   "cases": [
     {
       "view": "notes",
@@ -8,14 +8,14 @@
       "metrics": {
         "primaries": [
           {
-            "label": "New note",
-            "top": 550,
-            "tabStops": 3,
+            "label": "Create your first note",
+            "top": 388,
+            "tabStops": 4,
             "visible": true
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 4,
+        "focusableCount": 13,
         "firstContentTop": null,
         "tabStopsToContent": null
       }
@@ -34,9 +34,9 @@
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 13,
+        "focusableCount": 14,
         "firstContentTop": 60,
-        "tabStopsToContent": 4
+        "tabStopsToContent": 5
       }
     },
     {
@@ -53,72 +53,9 @@
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 35,
+        "focusableCount": 32,
         "firstContentTop": 12,
         "tabStopsToContent": 0
-      }
-    },
-    {
-      "view": "notes",
-      "state": "populated",
-      "viewport": "desktop",
-      "metrics": {
-        "primaries": [
-          {
-            "label": "New note",
-            "top": 8,
-            "tabStops": 2,
-            "visible": true
-          }
-        ],
-        "duplicateLabels": [],
-        "focusableCount": 30,
-        "firstContentTop": 60,
-        "tabStopsToContent": 4
-      }
-    },
-    {
-      "view": "trash",
-      "state": "populated",
-      "viewport": "desktop",
-      "metrics": {
-        "primaries": [
-          {
-            "label": "New note",
-            "top": 8,
-            "tabStops": 2,
-            "visible": true
-          }
-        ],
-        "duplicateLabels": [],
-        "focusableCount": 11,
-        "firstContentTop": 60,
-        "tabStopsToContent": 4
-      }
-    },
-    {
-      "view": "timeline",
-      "state": "populated",
-      "viewport": "desktop",
-      "metrics": {
-        "primaries": [
-          {
-            "label": "New note",
-            "top": 8,
-            "tabStops": 2,
-            "visible": true
-          },
-          {
-            "label": "Month",
-            "top": 134,
-            "tabStops": 17,
-            "visible": true
-          }
-        ],
-        "duplicateLabels": [],
-        "focusableCount": 56,
-        "firstContentTop": 60,
-        "tabStopsToContent": 4
       }
     },
     {
@@ -137,7 +74,70 @@
         "duplicateLabels": [],
         "focusableCount": 28,
         "firstContentTop": 60,
-        "tabStopsToContent": 4
+        "tabStopsToContent": 5
+      }
+    },
+    {
+      "view": "trash",
+      "state": "populated",
+      "viewport": "desktop",
+      "metrics": {
+        "primaries": [
+          {
+            "label": "New note",
+            "top": 8,
+            "tabStops": 2,
+            "visible": true
+          }
+        ],
+        "duplicateLabels": [],
+        "focusableCount": 12,
+        "firstContentTop": 60,
+        "tabStopsToContent": 5
+      }
+    },
+    {
+      "view": "timeline",
+      "state": "populated",
+      "viewport": "desktop",
+      "metrics": {
+        "primaries": [
+          {
+            "label": "New note",
+            "top": 8,
+            "tabStops": 2,
+            "visible": true
+          },
+          {
+            "label": "Month",
+            "top": 134,
+            "tabStops": 18,
+            "visible": true
+          }
+        ],
+        "duplicateLabels": [],
+        "focusableCount": 57,
+        "firstContentTop": 60,
+        "tabStopsToContent": 5
+      }
+    },
+    {
+      "view": "notes",
+      "state": "populated",
+      "viewport": "desktop",
+      "metrics": {
+        "primaries": [
+          {
+            "label": "New note",
+            "top": 8,
+            "tabStops": 2,
+            "visible": true
+          }
+        ],
+        "duplicateLabels": [],
+        "focusableCount": 36,
+        "firstContentTop": 60,
+        "tabStopsToContent": 5
       }
     },
     {
@@ -154,7 +154,7 @@
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 30,
+        "focusableCount": 27,
         "firstContentTop": 12,
         "tabStopsToContent": 0
       }
@@ -168,13 +168,13 @@
           {
             "label": "Add",
             "top": 136,
-            "tabStops": 7,
+            "tabStops": 9,
             "visible": true
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 33,
-        "firstContentTop": 136,
+        "focusableCount": 35,
+        "firstContentTop": 48,
         "tabStopsToContent": 6
       }
     },
@@ -193,8 +193,8 @@
         ],
         "duplicateLabels": [],
         "focusableCount": 12,
-        "firstContentTop": 290,
-        "tabStopsToContent": -1
+        "firstContentTop": 48,
+        "tabStopsToContent": 6
       }
     },
     {
@@ -206,14 +206,14 @@
           {
             "label": "Drop a pin to capture a location",
             "top": 77,
-            "tabStops": 23,
+            "tabStops": 36,
             "visible": true
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 24,
+        "focusableCount": 37,
         "firstContentTop": 60,
-        "tabStopsToContent": 4
+        "tabStopsToContent": 5
       }
     },
     {
@@ -221,11 +221,18 @@
       "state": "populated",
       "viewport": "desktop",
       "metrics": {
-        "primaries": [],
+        "primaries": [
+          {
+            "label": "Next",
+            "top": 603,
+            "tabStops": 9,
+            "visible": true
+          }
+        ],
         "duplicateLabels": [],
-        "focusableCount": 8,
-        "firstContentTop": null,
-        "tabStopsToContent": null
+        "focusableCount": 10,
+        "firstContentTop": 48,
+        "tabStopsToContent": 6
       }
     },
     {
@@ -242,9 +249,9 @@
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 17,
+        "focusableCount": 18,
         "firstContentTop": 60,
-        "tabStopsToContent": 4
+        "tabStopsToContent": 5
       }
     },
     {
@@ -260,8 +267,13 @@
             "visible": true
           }
         ],
-        "duplicateLabels": [],
-        "focusableCount": 29,
+        "duplicateLabels": [
+          {
+            "label": "add detail",
+            "count": 2
+          }
+        ],
+        "focusableCount": 27,
         "firstContentTop": 12,
         "tabStopsToContent": 0
       }
@@ -282,7 +294,7 @@
         "duplicateLabels": [],
         "focusableCount": 27,
         "firstContentTop": 60,
-        "tabStopsToContent": 4
+        "tabStopsToContent": 5
       }
     },
     {
@@ -292,14 +304,14 @@
       "metrics": {
         "primaries": [
           {
-            "label": "New note",
-            "top": 458,
-            "tabStops": 3,
+            "label": "Create your first note",
+            "top": 211,
+            "tabStops": 4,
             "visible": true
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 4,
+        "focusableCount": 13,
         "firstContentTop": null,
         "tabStopsToContent": null
       }
@@ -318,9 +330,9 @@
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 11,
+        "focusableCount": 12,
         "firstContentTop": 60,
-        "tabStopsToContent": 4
+        "tabStopsToContent": 5
       }
     },
     {
@@ -337,7 +349,7 @@
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 26,
+        "focusableCount": 23,
         "firstContentTop": 0,
         "tabStopsToContent": -1
       }
@@ -356,7 +368,7 @@
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 10,
+        "focusableCount": 11,
         "firstContentTop": 0,
         "tabStopsToContent": -1
       }
@@ -375,9 +387,9 @@
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 10,
+        "focusableCount": 11,
         "firstContentTop": 60,
-        "tabStopsToContent": 4
+        "tabStopsToContent": 5
       }
     },
     {
@@ -394,7 +406,7 @@
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 18,
+        "focusableCount": 19,
         "firstContentTop": 0,
         "tabStopsToContent": -1
       }
@@ -413,7 +425,7 @@
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 21,
+        "focusableCount": 29,
         "firstContentTop": 0,
         "tabStopsToContent": -1
       }
@@ -432,7 +444,7 @@
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 21,
+        "focusableCount": 18,
         "firstContentTop": 0,
         "tabStopsToContent": -1
       }
@@ -446,14 +458,14 @@
           {
             "label": "Add",
             "top": 220,
-            "tabStops": 7,
+            "tabStops": 8,
             "visible": true
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 25,
-        "firstContentTop": 220,
-        "tabStopsToContent": 6
+        "focusableCount": 26,
+        "firstContentTop": 0,
+        "tabStopsToContent": -1
       }
     },
     {
@@ -465,13 +477,13 @@
           {
             "label": "Update Ontology",
             "top": 259,
-            "tabStops": 10,
+            "tabStops": 9,
             "visible": true
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 12,
-        "firstContentTop": 440,
+        "focusableCount": 11,
+        "firstContentTop": 0,
         "tabStopsToContent": -1
       }
     },
@@ -484,12 +496,12 @@
           {
             "label": "Drop a pin to capture a location",
             "top": 121,
-            "tabStops": 16,
+            "tabStops": 29,
             "visible": true
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 17,
+        "focusableCount": 30,
         "firstContentTop": 0,
         "tabStopsToContent": -1
       }
@@ -499,11 +511,18 @@
       "state": "populated",
       "viewport": "mobile",
       "metrics": {
-        "primaries": [],
+        "primaries": [
+          {
+            "label": "Next",
+            "top": 585,
+            "tabStops": 8,
+            "visible": true
+          }
+        ],
         "duplicateLabels": [],
-        "focusableCount": 8,
-        "firstContentTop": null,
-        "tabStopsToContent": null
+        "focusableCount": 9,
+        "firstContentTop": 0,
+        "tabStopsToContent": -1
       }
     },
     {
@@ -520,9 +539,9 @@
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 15,
+        "focusableCount": 16,
         "firstContentTop": 60,
-        "tabStopsToContent": 4
+        "tabStopsToContent": 5
       }
     },
     {
@@ -538,8 +557,13 @@
             "visible": true
           }
         ],
-        "duplicateLabels": [],
-        "focusableCount": 20,
+        "duplicateLabels": [
+          {
+            "label": "add detail",
+            "count": 2
+          }
+        ],
+        "focusableCount": 18,
         "firstContentTop": 0,
         "tabStopsToContent": -1
       }
@@ -558,9 +582,9 @@
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 25,
+        "focusableCount": 29,
         "firstContentTop": 60,
-        "tabStopsToContent": 4
+        "tabStopsToContent": 5
       }
     }
   ]

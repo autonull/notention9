@@ -21,8 +21,8 @@ async function main(): Promise<number> {
     const argv = process.argv.slice(2);
     // Handle --help as a flag, not a command
     const hasHelpFlag = argv.includes('--help') || argv.includes('-h');
-    const filtered = argv.filter(arg => !arg.startsWith('--') || arg === '--');
-    const [command, ...rest] = filtered;
+    // Don't filter out flags - parseArgs handles them
+    const [command, ...rest] = argv;
     const { flags, positionals } = parseArgs(rest);
     const dry = flags.has('dry');
     const json = flags.has('json');

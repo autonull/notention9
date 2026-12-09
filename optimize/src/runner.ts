@@ -11,10 +11,11 @@ export interface RunOptions {
     originalRunId?: string | undefined;
     grep: string;
     env?: Record<string, string> | undefined;
+    project?: string;
 }
 
 export function runOptimizeTest(options: RunOptions): { status: number | null; runId: string } {
-    const { runId, originalRunId, grep, env = {} } = options;
+    const { runId, originalRunId, grep, env = {}, project = 'journeys' } = options;
 
     const testEnv = {
         ...process.env,
@@ -28,7 +29,7 @@ export function runOptimizeTest(options: RunOptions): { status: number | null; r
     const result = spawnSync('pnpm', [
         '--filter', '@notention/ui',
         'test:e2e',
-        '--project=optimize',
+        '--project', project,
         `--grep=${grep}`
     ], {
         cwd: join(__dirname, '../..'),
@@ -40,7 +41,7 @@ export function runOptimizeTest(options: RunOptions): { status: number | null; r
 }
 
 export function runOptimizeTestAsync(options: RunOptions): Promise<{ status: number | null; runId: string }> {
-    const { runId, originalRunId, grep, env = {} } = options;
+    const { runId, originalRunId, grep, env = {}, project = 'journeys' } = options;
 
     const testEnv = {
         ...process.env,
@@ -55,7 +56,7 @@ export function runOptimizeTestAsync(options: RunOptions): Promise<{ status: num
         const child = spawn('pnpm', [
             '--filter', '@notention/ui',
             'test:e2e',
-            '--project=optimize',
+            '--project', project,
             `--grep=${grep}`,
         ], {
             cwd: join(__dirname, '../..'),

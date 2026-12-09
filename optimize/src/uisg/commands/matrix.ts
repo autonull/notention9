@@ -10,7 +10,7 @@ import { getJourney } from '../../registry.js';
 import { listThemes } from '../themes.js';
 import { listProfiles as listContextProfiles } from '../contexts.js';
 import { buildMatrixCells, runMatrix, writeMatrixReport, type MatrixConfig, type MatrixJourney, estimateMatrixDuration, getAffectedMatrixCells } from '../matrix.js';
-import { createRunId, appendRunRecord, grepFor, dimensionEnv, buildOptimize, journeyTestFile, runOptimizeTestAsync } from '../commandHelpers.js';
+import { createRunId, appendRunRecord, grepFor, dimensionEnv, buildOptimize, journeyTestFile, runOptimizeTestAsync, emitTest } from '../commandHelpers.js';
 import { collectBundleMetrics, collectRuntimeMetrics } from '../metrics.js';
 import { getEvidenceDirSync } from '@notention/core/constants/paths';
 import { join } from 'node:path';
@@ -100,16 +100,22 @@ export async function runMatrixCmd(
     for (const flowId of flows) {
         const flow = graph.nodes.find(node => node.id === flowId);
         const flowJourney = (flow as any).journey;
-        const handId = flow?.type === 'flow' && flowJourney
-            && (!!getJourney(flowJourney) || existsSync(journeyTestFile(flowJourney)))
-            ? flowJourney
-            : undefined;
+        // Check if journey test file exists in optimize project (ui/test/optimize/)
+        const journeyTestExists = flowJourney && existsSync(journeyTestFile(flowJourney));
+        const handId = journeyTestExists ? flowJourney : undefined;
         const journeyVariants: Array<{ id: string; profile: string }> = [];
         if (handId) journeyVariants.push({ id: handId, profile: 'hand-built' });
-        // Generate skeleton journey for any flow without a hand-built journey
+        // Generate skeleton journey for any flow without a hand-built journey test file
         if (!handId) {
             const preview = ensureSkeletonJourney(flowId, graph);
-            if (preview) journeyVariants.push({ id: preview.id, profile: 'generated' });
+            if (preview) {
+                // Emit skeleton journey test file to disk if not exists
+                const testFile = journeyTestFile(preview.id);
+                if (!existsSync(testFile)) {
+                    emitTest(preview, new Map());
+                }
+                journeyVariants.push({ id: preview.id, profile: 'generated' });
+            }
         }
         if (!journeyVariants.length) { console.log(`SKIP ${flowId} (no registered journey)`); continue; }
         for (const variant of journeyVariants.filter(v => !profiles || profiles.includes(v.profile))) {
@@ -148,7 +154,7 @@ export async function runMatrixCmd(
     }
 
     if (!flags.has('no-build')) {
-        const status = buildOptimize();
+        const status = await buildOptimize();
         if (status !== 0) return status;
     }
 
@@ -166,7 +172,10 @@ export async function runMatrixCmd(
         let status = 0;
         
         if (!skipPlaywright) {
-            // Run Playwright E2E tests
+            // Run Playwright E2E tests - select project based on viewport
+            // Desktop viewports use 'optimize' project (journey tests in ui/test/optimize/)
+            // Mobile viewports use 'mobile' project (journey tests in ui/test/journeys/*.mobile.spec.ts)
+            const project = cell.viewport.startsWith('mobile') ? 'mobile' : 'optimize';
             const { status: s } = await runOptimizeTestAsync({
                 runId,
                 grep: grepFor(cell.journey),
@@ -177,6 +186,7 @@ export async function runMatrixCmd(
                     ...(cell.context ? { NOTENTION_CONTEXT: cell.context } : {}),
                     ...(cell.variant ? { NOTENTION_UISG_VARIANT: cell.variant } : {}),
                 },
+                project,
             });
             status = s ?? 1;
         }
