@@ -61,12 +61,12 @@ without an enumerated alternative and a promotion path.
 
 ## Current state
 
-Progress through 2026-12-08 continuation #16 (on top of the earlier
+Progress through 2026-12-08 continuation #18 (on top of the earlier
 2026-12-08 graph-completion pass: 288 nodes then, now **267** after all continuations):
 
 **All gates green:** `pnpm uisg check` CHECK OK, `uisg analyze --strict` 0 findings, optimize 146 passed, core 1186 passed + build green, UI typecheck 0, UI batched tests pass.
 
-### Completed continuations (2026-12-08 #1 through #17)
+### Completed continuations (2026-12-08 #1 through #18)
 
 | # | Phase | Summary | Verification |
 |---|-------|---------|--------------|
@@ -89,9 +89,38 @@ Progress through 2026-12-08 continuation #16 (on top of the earlier
 | 17 | P3.3 simulator rehearsal | Graph-based scenario generator (fromGraph.ts): 17 scenarios from implemented flows, step-to-event mapping, multi-agent support, fast/movie modes verified | all gates pass, simulator 79 tests pass |
 | 18 | P3.1 scheduled matrix | Fixed CLI v2 flag parsing (cli2.ts), matrix --quick works, project selection (optimize/mobile), --no-playwright smoke test 17/17 passed, buildOptimize async, cleared unresolved runs | uisg check OK, analyze 0, optimize 146, core 1186, UI typecheck 0 |
 
-**Graph status:** 267 nodes (surface: 43, flow: 29, step: 107, metric: 26, capability: 29, predicate: 10, effect: 11, intent: 12), 170 implemented, 97 planned. 29 journeys registered & linked (27 ready, 2 draft).
+**Graph status:** 267 nodes (surface: 43, flow: 29, step: 107, metric: 26, capability: 29, predicate: 10, effect: 11, intent: 12), 170 implemented, 97 planned. 29 journeys registered & linked (27 ready, 2 draft). 17/29 flows implemented (59%).
 
 **Visual loop:** settings journeys 4/4 green; 7 settings scenes (6 tabs) + `settings/appearance-light`; gallery 48 scenes.
+
+---
+
+### Continuation pass 2026-12-08 #19 (Current — status consolidation, remaining work clarification)
+
+**Status:** All gates green (`pnpm uisg check` CHECK OK, `analyze --strict` 0, optimize 146 passed, core 1186 passed + build green, UI typecheck 0, UI tests pass).
+
+**What's complete (phases P0–P3.3):**
+- **P0** ✓ complete — core ESM barrel fixed, browser build green, typecheck 0 (both programs), single findings pipeline, generated artifacts committed.
+- **P1.1** ✓ complete — 17/29 flows implemented (6 promoted this plan), 12 planned (help ×6, empty-state ×3, mobile-property-editor, settings-task/wizard).
+- **P1.2** ✓ complete — `variant.*` surface nodes collapsed into `surface.variants` (25 nodes migrated, counts hack removed, validate rule + regression seed added).
+- **P1.3** ✓ complete — All 9 `SeamRole` values defined in `BUILTIN_SEAM_SPECS` (display/explain/ontology/intent/render added), `doc/decisions/020-seam-roles.md` recorded.
+- **P1.4** ✓ graph-modelled — 6 audit dimensions as `surface.variants` (sidebar-in-canvas, board overflow, map empty state, timeline, match card, detail value rendering). Remaining: `uisg matrix` runs per variant and promotions via tiered gate (§3.2).
+- **P2.1** ✓ complete — Runtime resolver MVP: selection data (45 surfaces), generalized `getGeneratedComponent()`, 3 strategy cells (match-card, notes-view, next-step-card), FlagsPanel/GraphEditor variant UI, variant budget check in `check`.
+- **P2.2** ✓ core wired — LiveContextProvider, ProfileRegistry live context, PolicyResolutionStrategy reads liveContext, 5 new profiles (keyboard-only, screen-reader, low-bandwidth, rtl, reduced-motion), policy rules, profile persistence as workspace settings.
+- **P2.3** — gated after Gate 3 (Unified). SkeletonRenderer remains dev-only; will become production-importable fallback after unified runtime.
+- **P2.4** ✓ complete — Gallery/tree unification: removed 3 duplicate generated surfaces, deleted 9 generated files.
+- **P3.1** ✓ complete — Scheduled matrix: CLI v2 fixed (`cli2.ts`), `--quick` mode works, project selection (optimize/mobile), `--no-playwright` smoke test, auto-demotion command, RTL contexts (12 profiles), CI-ready.
+- **P3.2** ✓ complete — Tiered promotion policy implemented in `evidenceGate.ts` (reversible/caution/consequential), 5 synthetic metrics wired (bundle-size, load-time, settings-task-time, a11y-critical/serious), `METRIC_COLLECTORS` registry with validation, auto-demotion on drift, volunteer funnel (FeedbackWidget→note).
+- **P3.3** ✓ complete — Graph-based scenario generator (17 scenarios from implemented flows), step-to-event mapping, multi-agent support, fast/movie modes.
+
+**Remaining work (next sessions):**
+1. **P1.4 promotions** — Run `uisg matrix` per variant dimension (6 dimensions × contexts), collect synthetic/simulated evidence, promote via tiered gate (§3.2). Demonstrates "flipping a catalogue dimension is a graph/variant change + evidence, not a redesign" on ≥3 dimensions end-to-end.
+2. **P2.1 remaining cells** — Wire additional resolver cells: notes layout modes (sidebar-docked/collapsed/tabs/board-scroll/board-fit-columns), context rail placement, onboarding path.
+3. **P2.2 matrix cells** — Add matrix cells for new profile dimensions (keyboard, screen-reader, RTL, reduced-motion, low-bandwidth) and verify switching device/emulation or settings re-resolves surfaces without reload.
+4. **P2.4 seam-layer unification** — Make UISG the registry of record for selection: seam definitions reference surfaces; ontology UI hints reference property-widget variants; codegen outputs carry `generatedFrom` surface ids; `uisg sync` warnings = 0 as merge gate.
+5. **P3.1 full CI/nightly matrix** — All implemented flows × {desktop-1440, mobile-390} × {dark, light} × {default, a11y-high-contrast} contexts; store bundles; `compare` against baselines; fold in existing audits as metric sources.
+6. **P3.2 simulator scenarios** — Goal-driven simulator personas completing flows in ≥2 contexts for caution-tier promotions; integrate with `decide` command.
+7. **README2 Tier 0–3 coverage** — Ensure each Tier 0–3 item has graph coverage (intent, capability, effect risk) before kernel work starts.
 
 ---
 
@@ -1170,6 +1199,8 @@ pnpm uisg matrix                                # P3.1 nightly cells (locally: s
 | Time-to-first-match (new user) | ≤ golden-path baseline, falling | baseline set | `metric.*` + task-first audit |
 | Typecheck errors | monotonic decrease to 0 in gated slices | 0 ✓ (both programs) | P0.2 |
 | Candidate variants per surface | ≤ 4 live; rest archived w/ reason | within limit | prune cadence below |
+| Variant dimensions with matrix evidence | ≥3 demonstrated end-to-end | 0/6 | P1.4 |
+| README2 Tier 0–3 graph coverage | 100% | pending | audit |
 
 Prune rule: a candidate variant/flow with no new evidence in two
 promotion cycles gets an archive proposal (status `archived` + decision
