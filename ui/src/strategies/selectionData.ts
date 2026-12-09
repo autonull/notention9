@@ -239,7 +239,7 @@ export const SURFACE_SELECTION = {
       },
       {
         "id": "board-fit-columns",
-        "status": "candidate"
+        "status": "promoted"
       },
       {
         "id": "board-scroll",
@@ -269,7 +269,62 @@ export const SURFACE_SELECTION = {
         "id": "sidebar-tabs",
         "status": "candidate"
       }
-    ]
+    ],
+    "dimensions": {
+      "sidebar": {
+        "default": "sidebar-docked",
+        "variants": [
+          {
+            "id": "sidebar-docked",
+            "status": "promoted"
+          },
+          {
+            "id": "sidebar-collapsed",
+            "status": "candidate"
+          },
+          {
+            "id": "sidebar-tabs",
+            "status": "candidate"
+          }
+        ]
+      },
+      "board": {
+        "default": "board-fit-columns",
+        "contextDefaults": {
+          "desktop": "board-scroll"
+        },
+        "variants": [
+          {
+            "id": "board-scroll",
+            "status": "promoted"
+          },
+          {
+            "id": "board-fit-columns",
+            "status": "promoted"
+          }
+        ]
+      },
+      "density": {
+        "variants": [
+          {
+            "id": "dense",
+            "status": "experimental"
+          },
+          {
+            "id": "compact",
+            "status": "experimental"
+          },
+          {
+            "id": "dense-ai",
+            "status": "experimental"
+          },
+          {
+            "id": "ai-dense-v2",
+            "status": "experimental"
+          }
+        ]
+      }
+    }
   },
   "surface.ontologyview": {
     "defaultVariant": "dense",

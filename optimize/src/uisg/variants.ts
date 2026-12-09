@@ -53,6 +53,29 @@ const surfaceNode = (g: UisgGraph, surface: string): UisgSurface => {
     return node;
 };
 
+/** Dimension-scoped defaults (§3.1): legacy `defaultVariant` mirrors the first dimension's default. */
+const dimensionOf = (node: UisgSurface, variantId: string) =>
+    Object.entries(node.variantDimensions ?? {}).find(([, spec]) => spec.variants.includes(variantId));
+
+const syncLegacyDefault = (node: UisgSurface): void => {
+    const first = Object.values(node.variantDimensions ?? {})[0];
+    if (first) node.defaultVariant = first.default;
+};
+
+const latestPromotedIn = (node: UisgSurface, variantIds: string[], exclude: string): string | undefined => {
+    let best: string | undefined;
+    let bestAt = '';
+    for (const vid of variantIds) {
+        const v = node.variants?.[vid];
+        if (vid === exclude || v?.status !== 'promoted') continue;
+        if (!best || (v.promotedAt ?? '') > bestAt) {
+            bestAt = v.promotedAt ?? '';
+            best = vid;
+        }
+    }
+    return best;
+};
+
 const toRecord = (surface: string, id: string, v: SurfaceVariant): VariantRecord => ({
     ...v,
     surface,
@@ -168,7 +191,13 @@ export function promoteVariant(surface: string, id: string, options: PromoteVari
         variant.promotedAt = now;
         variant.updatedAt = now;
         if (options.metrics) variant.metrics = options.metrics;
-        n.defaultVariant = id;
+        const dim = dimensionOf(n, id);
+        if (dim) {
+            dim[1].default = id;
+            syncLegacyDefault(n);
+        } else {
+            n.defaultVariant = id;
+        }
     });
     appendFileSync(decisionsFile(), JSON.stringify({
         type: 'variant-promotion',
@@ -190,7 +219,13 @@ export function archiveVariant(surface: string, id: string): VariantRecord {
     return mutate(surface, id, (node, variant) => {
         variant.status = 'archived';
         variant.updatedAt = new Date().toISOString();
-        if (node.defaultVariant === id) node.defaultVariant = undefined;
+        const dim = dimensionOf(node, id);
+        if (dim) {
+            if (dim[1].default === id) dim[1].default = latestPromotedIn(node, dim[1].variants, id);
+            syncLegacyDefault(node);
+        } else if (node.defaultVariant === id) {
+            node.defaultVariant = undefined;
+        }
     });
 }
 
@@ -203,6 +238,12 @@ export function rollbackVariant(surface: string, variantId: string): VariantReco
     return mutate(surface, variantId, (n, variant) => {
         variant.status = 'candidate';
         variant.updatedAt = new Date().toISOString();
+        const dim = dimensionOf(n, variantId);
+        if (dim) {
+            dim[1].default = latestPromotedIn(n, dim[1].variants, variantId);
+            syncLegacyDefault(n);
+            return;
+        }
         let previousDefault: string | undefined;
         let previousPromotedAt = '';
         for (const [vid, v] of Object.entries(n.variants ?? {})) {

@@ -4,6 +4,7 @@ import type { JSX } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
     getSelectedVariant,
+    getSelectedVariants,
     getDefaultVariant,
     getSurfaceVariants,
 } from '../dev/generatedMatchCard';
@@ -23,7 +24,8 @@ interface GraphNode {
     route?: string;
     template?: string;
     variants?: Record<string, any>;
-    defaultVariant?: string;
+    defaultVariant?: string | undefined;
+    variantDimensions?: Record<string, { variants: string[]; default?: string; contextDefaults?: Record<string, string> }>;
 }
 
 interface GraphEdge {
@@ -130,7 +132,17 @@ export function GraphEditor(): JSX.Element {
         const newGraph = { ...graph };
         const node = newGraph.nodes[nodeIdx];
         if (!node) return;
-        newGraph.nodes[nodeIdx] = { ...node, defaultVariant: variantId };
+        // Dimension-aware (§3.1): setting a dimensioned variant updates its
+        // dimension default; legacy defaultVariant mirrors the first dimension.
+        const dims = node.variantDimensions;
+        const dimName = dims ? Object.keys(dims).find(k => dims[k]!.variants.includes(variantId)) : undefined;
+        if (dims && dimName) {
+            const nextDims = { ...dims, [dimName]: { ...dims[dimName]!, default: variantId } };
+            const firstDefault = Object.values(nextDims)[0]?.default;
+            newGraph.nodes[nodeIdx] = { ...node, variantDimensions: nextDims, defaultVariant: firstDefault ?? node.defaultVariant };
+        } else {
+            newGraph.nodes[nodeIdx] = { ...node, defaultVariant: variantId };
+        }
 
         // In a real implementation, this would PATCH the graph.json
         console.log('Variant change:', surfaceId, variantId);
@@ -377,6 +389,7 @@ function CytoscapeGraph({
 function SurfacePreview({ surfaceId }: { surfaceId: string }) {
     const currentVariant = useMemo(() => getSelectedVariant(surfaceId), [surfaceId]);
     const defaultVariant = useMemo(() => getDefaultVariant(surfaceId), [surfaceId]);
+    const dimensions = useMemo(() => getSelectedVariants(surfaceId), [surfaceId]);
     const variants = useMemo(() => getSurfaceVariants(surfaceId) as SurfaceVariant[], [surfaceId]);
     const isOverridden = currentVariant !== null && currentVariant !== defaultVariant;
 
@@ -402,6 +415,11 @@ function SurfacePreview({ surfaceId }: { surfaceId: string }) {
                     <div style={styles.resolutionField}>
                         <strong>Source:</strong> {isOverridden ? 'URL / env override' : 'graph default'}
                     </div>
+                    {Object.keys(dimensions).length > 0 && (
+                        <div style={styles.resolutionField}>
+                            <strong>Dimensions:</strong> {Object.entries(dimensions).map(([dim, v]) => `${dim}=${v ?? '—'}`).join(', ')}
+                        </div>
+                    )}
                     <div style={styles.resolutionField}>
                         <strong>Available Variants:</strong>
                         {variants.length > 0 ? (

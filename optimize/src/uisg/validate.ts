@@ -59,7 +59,7 @@ const NodeSchema = z.discriminatedUnion('type', [
     z.object({ ...baseFields, type: z.literal('capability'), seam: SeamRoleSchema.optional(), strategy: z.string().optional(), skill: z.string().optional(), risk: z.enum(['normal', 'caution', 'destructive']).optional(), effect: z.string().optional() }),
     z.object({ ...baseFields, type: z.literal('flow'), entry: z.string().min(1), outcome: z.string().min(1), journey: z.string().optional() }),
     z.object({ ...baseFields, type: z.literal('step'), kind: z.enum(STEP_KIND_VALUES), target: TargetSchema.optional(), action: z.enum(['click', 'fill', 'press', 'select']).optional(), value: z.string().optional(), statePath: z.string().optional(), stateEquals: z.unknown().optional(), guard: z.string().optional() }),
-    z.object({ ...baseFields, type: z.literal('surface'), component: z.string().optional(), route: z.string().optional(), configKey: z.string().optional(), seam: SeamRoleSchema.optional(), template: z.string().optional(), propsSchema: z.record(z.unknown()).optional(), generatedFrom: z.string().optional(), generated: z.boolean().optional(), category: z.string().optional(), variants: z.record(z.string(), SurfaceVariantSchema).optional(), defaultVariant: z.string().optional() }),
+    z.object({ ...baseFields, type: z.literal('surface'), component: z.string().optional(), route: z.string().optional(), configKey: z.string().optional(), seam: SeamRoleSchema.optional(), template: z.string().optional(), propsSchema: z.record(z.unknown()).optional(), generatedFrom: z.string().optional(), generated: z.boolean().optional(), category: z.string().optional(), variants: z.record(z.string(), SurfaceVariantSchema).optional(), defaultVariant: z.string().optional(), variantDimensions: z.record(z.string(), z.object({ variants: z.array(z.string().min(1)).min(1), default: z.string().optional(), contextDefaults: z.record(z.string(), z.string()).optional() })).optional() }),
     z.object({ ...baseFields, type: z.literal('predicate'), expression: z.string().min(1), registryId: z.string().min(1) }),
     z.object({ ...baseFields, type: z.literal('effect'), reversibility: ReversibilitySchema, risk: EffectRiskSchema, confirmationRequired: z.boolean(), failureModes: z.array(z.string()), registryId: z.string().min(1) }),
     z.object({ ...baseFields, type: z.literal('metric'), expression: z.string().optional(), registryId: z.string().min(1), unit: z.string().optional() }),
@@ -170,6 +170,26 @@ function semanticIssues(graph: UisgGraph): GraphIssue[] {
     for (const node of graph.nodes) {
         if (node.type === 'surface' && node.id.startsWith('variant.'))
             issues.push(issue('error', 'variant-as-surface', `Surface ${node.id} uses the variant. prefix; variants belong in the parent surface's variants record`, node.id));
+        if (node.type === 'surface' && node.variantDimensions) {
+            const declared = new Set(Object.keys(node.variants ?? {}));
+            const seen = new Set<string>();
+            for (const [dim, spec] of Object.entries(node.variantDimensions)) {
+                for (const vid of spec.variants) {
+                    if (!declared.has(vid)) issues.push(issue('error', 'variant-dimension-unknown', `${node.id} dimension ${dim} lists unknown variant ${vid}`, node.id));
+                    if (seen.has(vid)) issues.push(issue('error', 'variant-dimension-overlap', `${node.id} variant ${vid} belongs to more than one dimension`, node.id));
+                    seen.add(vid);
+                }
+                if (spec.default && !spec.variants.includes(spec.default))
+                    issues.push(issue('error', 'variant-dimension-default', `${node.id} dimension ${dim} default ${spec.default} is not in the dimension`, node.id));
+                for (const [ctx, vid] of Object.entries(spec.contextDefaults ?? {})) {
+                    if (!spec.variants.includes(vid))
+                        issues.push(issue('error', 'variant-dimension-context', `${node.id} dimension ${dim} contextDefault ${ctx}=${vid} is not in the dimension`, node.id));
+                }
+            }
+            const firstDim = Object.values(node.variantDimensions)[0];
+            if (node.defaultVariant && firstDim && !firstDim.variants.includes(node.defaultVariant))
+                issues.push(issue('error', 'variant-dimension-legacy-default', `${node.id} defaultVariant ${node.defaultVariant} is not in the first dimension`, node.id));
+        }
         if (node.type === 'step' && !inFlow.has(node.id)) issues.push(issue('warning', 'orphan-step', `Step ${node.id} is not contained in any flow`, node.id));
         if (node.type !== 'flow') continue;
         const steps = contained.get(node.id) ?? new Set<string>();

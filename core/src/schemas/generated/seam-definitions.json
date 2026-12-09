@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-08T18:50:03.572Z",
-  "hash": "4b7f1d48",
+  "generatedAt": "2026-12-09T21:26:15.514Z",
+  "hash": "11830852",
   "strategies": [
     {
       "id": "quick-capture",
@@ -216,16 +216,29 @@
       "componentPath": "ui/src/components/views/NotesView",
       "componentName": "NotesView",
       "paramSpec": {
-        "variant": {
+        "sidebarVariant": {
           "type": "enum",
-          "description": "Notes view variant",
+          "description": "Notes view sidebar variant (sidebar dimension)",
           "default": "sidebar-docked",
           "options": [
             "sidebar-docked",
             "sidebar-collapsed",
-            "sidebar-tabs",
+            "sidebar-tabs"
+          ]
+        },
+        "boardVariant": {
+          "type": "enum",
+          "description": "Notes view board variant (board dimension)",
+          "default": "board-scroll",
+          "options": [
             "board-scroll",
-            "board-fit-columns",
+            "board-fit-columns"
+          ]
+        },
+        "densityVariant": {
+          "type": "enum",
+          "description": "Notes view density variant (density dimension)",
+          "options": [
             "dense",
             "compact",
             "dense-ai",
@@ -251,7 +264,8 @@
         }
       },
       "defaultProps": {
-        "variant": "sidebar-docked",
+        "sidebarVariant": "sidebar-docked",
+        "boardVariant": "board-scroll",
         "defaultMode": "list",
         "showSidebar": true
       }
@@ -362,8 +376,8 @@
         "observed"
       ],
       "version": "1.0.0",
-      "createdAt": "2026-12-08T18:50:03.571Z",
-      "updatedAt": "2026-12-08T18:50:03.571Z"
+      "createdAt": "2026-12-09T21:26:15.513Z",
+      "updatedAt": "2026-12-09T21:26:15.513Z"
     },
     {
       "id": "extraction-0",
@@ -408,8 +422,8 @@
         "observed"
       ],
       "version": "1.0.0",
-      "createdAt": "2026-12-08T18:50:03.571Z",
-      "updatedAt": "2026-12-08T18:50:03.571Z"
+      "createdAt": "2026-12-09T21:26:15.513Z",
+      "updatedAt": "2026-12-09T21:26:15.513Z"
     },
     {
       "id": "template-0",
@@ -443,8 +457,8 @@
         "observed"
       ],
       "version": "1.0.0",
-      "createdAt": "2026-12-08T18:50:03.571Z",
-      "updatedAt": "2026-12-08T18:50:03.571Z"
+      "createdAt": "2026-12-09T21:26:15.513Z",
+      "updatedAt": "2026-12-09T21:26:15.513Z"
     },
     {
       "id": "elicit-0",
@@ -495,8 +509,8 @@
         "observed"
       ],
       "version": "1.0.0",
-      "createdAt": "2026-12-08T18:50:03.571Z",
-      "updatedAt": "2026-12-08T18:50:03.571Z"
+      "createdAt": "2026-12-09T21:26:15.513Z",
+      "updatedAt": "2026-12-09T21:26:15.513Z"
     },
     {
       "id": "match-0",
@@ -557,8 +571,8 @@
         "observed"
       ],
       "version": "1.0.0",
-      "createdAt": "2026-12-08T18:50:03.571Z",
-      "updatedAt": "2026-12-08T18:50:03.571Z"
+      "createdAt": "2026-12-09T21:26:15.513Z",
+      "updatedAt": "2026-12-09T21:26:15.513Z"
     },
     {
       "id": "matches-panel-0",
@@ -592,8 +606,8 @@
         "observed"
       ],
       "version": "1.0.0",
-      "createdAt": "2026-12-08T18:50:03.571Z",
-      "updatedAt": "2026-12-08T18:50:03.571Z"
+      "createdAt": "2026-12-09T21:26:15.513Z",
+      "updatedAt": "2026-12-09T21:26:15.513Z"
     },
     {
       "id": "layout-0",
@@ -624,16 +638,29 @@
         "NotesView"
       ],
       "paramSpec": {
-        "variant": {
+        "sidebarVariant": {
           "type": "enum",
-          "description": "Notes view variant",
+          "description": "Notes view sidebar variant (sidebar dimension)",
           "default": "sidebar-docked",
           "options": [
             "sidebar-docked",
             "sidebar-collapsed",
-            "sidebar-tabs",
+            "sidebar-tabs"
+          ]
+        },
+        "boardVariant": {
+          "type": "enum",
+          "description": "Notes view board variant (board dimension)",
+          "default": "board-scroll",
+          "options": [
             "board-scroll",
-            "board-fit-columns",
+            "board-fit-columns"
+          ]
+        },
+        "densityVariant": {
+          "type": "enum",
+          "description": "Notes view density variant (density dimension)",
+          "options": [
             "dense",
             "compact",
             "dense-ai",
@@ -669,8 +696,8 @@
         "observed"
       ],
       "version": "1.0.0",
-      "createdAt": "2026-12-08T18:50:03.571Z",
-      "updatedAt": "2026-12-08T18:50:03.571Z"
+      "createdAt": "2026-12-09T21:26:15.513Z",
+      "updatedAt": "2026-12-09T21:26:15.513Z"
     },
     {
       "id": "intent-0",
@@ -719,8 +746,8 @@
         "observed"
       ],
       "version": "1.0.0",
-      "createdAt": "2026-12-08T18:50:03.571Z",
-      "updatedAt": "2026-12-08T18:50:03.571Z"
+      "createdAt": "2026-12-09T21:26:15.513Z",
+      "updatedAt": "2026-12-09T21:26:15.513Z"
     },
     {
       "id": "display-0",
@@ -751,8 +778,8 @@
         "observed"
       ],
       "version": "1.0.0",
-      "createdAt": "2026-12-08T18:50:03.571Z",
-      "updatedAt": "2026-12-08T18:50:03.571Z"
+      "createdAt": "2026-12-09T21:26:15.513Z",
+      "updatedAt": "2026-12-09T21:26:15.513Z"
     },
     {
       "id": "explain-0",
@@ -781,8 +808,8 @@
         "observed"
       ],
       "version": "1.0.0",
-      "createdAt": "2026-12-08T18:50:03.571Z",
-      "updatedAt": "2026-12-08T18:50:03.571Z"
+      "createdAt": "2026-12-09T21:26:15.513Z",
+      "updatedAt": "2026-12-09T21:26:15.513Z"
     },
     {
       "id": "ontology-0",
@@ -807,8 +834,8 @@
         "observed"
       ],
       "version": "1.0.0",
-      "createdAt": "2026-12-08T18:50:03.571Z",
-      "updatedAt": "2026-12-08T18:50:03.571Z"
+      "createdAt": "2026-12-09T21:26:15.513Z",
+      "updatedAt": "2026-12-09T21:26:15.513Z"
     },
     {
       "id": "render-0",
@@ -834,8 +861,8 @@
         "observed"
       ],
       "version": "1.0.0",
-      "createdAt": "2026-12-08T18:50:03.571Z",
-      "updatedAt": "2026-12-08T18:50:03.571Z"
+      "createdAt": "2026-12-09T21:26:15.513Z",
+      "updatedAt": "2026-12-09T21:26:15.513Z"
     }
   ]
 }

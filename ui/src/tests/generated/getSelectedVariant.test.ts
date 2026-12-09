@@ -1,7 +1,8 @@
 import {afterEach, describe, expect, it} from 'vitest';
-import {getSelectedVariant} from '../../dev/generatedMatchCard';
+import {getSelectedVariant, getSelectedVariants, getDefaultVariant, hasExplicitVariant} from '../../dev/generatedMatchCard';
 
 const setUrl = (url: string) => window.history.replaceState({}, '', url);
+const setWidth = (width: number) => Object.defineProperty(window, 'innerWidth', {value: width, configurable: true});
 
 describe('getSelectedVariant', () => {
     afterEach(() => setUrl('/'));
@@ -43,5 +44,46 @@ describe('getSelectedVariant', () => {
     it('returns null for unknown surfaces', () => {
         setUrl('/#/notes?variant=compact');
         expect(getSelectedVariant('surface.unknown')).toBeNull();
+    });
+});
+
+describe('dimension-scoped variants (§3.1)', () => {
+    afterEach(() => { setUrl('/'); setWidth(1024); });
+
+    it('resolves each notesview dimension independently', () => {
+        setUrl('/');
+        expect(getSelectedVariants('surface.notesview')).toEqual({
+            sidebar: 'sidebar-docked',
+            board: 'board-scroll',
+            density: 'dense',
+        });
+        expect(getDefaultVariant('surface.notesview', 'board')).toBeDefined();
+        expect(getSelectedVariant('surface.notesview', 'sidebar')).toBe('sidebar-docked');
+    });
+
+    it('reads per-dimension params without disturbing other dimensions', () => {
+        setUrl('/#/notes?variant.surface.notesview.board=board-fit-columns');
+        expect(getSelectedVariant('surface.notesview', 'board')).toBe('board-fit-columns');
+        expect(getSelectedVariant('surface.notesview', 'sidebar')).toBe('sidebar-docked');
+        expect(hasExplicitVariant('surface.notesview', 'board')).toBe(true);
+        expect(hasExplicitVariant('surface.notesview', 'sidebar')).toBe(false);
+    });
+
+    it('applies legacy surface params only to the dimension they belong to', () => {
+        setUrl('/#/notes?variant.surface.notesview=sidebar-collapsed');
+        expect(getSelectedVariant('surface.notesview', 'sidebar')).toBe('sidebar-collapsed');
+        expect(getSelectedVariant('surface.notesview', 'board')).toBe('board-scroll');
+        // Legacy single-slot resolution is unchanged for existing journeys.
+        expect(getSelectedVariant('surface.notesview')).toBe('sidebar-collapsed');
+    });
+
+    it('activates the mobile board default from viewport alone (U9/M1)', () => {
+        setUrl('/');
+        setWidth(1440);
+        expect(getSelectedVariant('surface.notesview', 'board')).toBe('board-scroll');
+        setWidth(390);
+        expect(getSelectedVariant('surface.notesview', 'board')).toBe('board-fit-columns');
+        // Context defaults are not explicit overrides.
+        expect(hasExplicitVariant('surface.notesview', 'board')).toBe(false);
     });
 });

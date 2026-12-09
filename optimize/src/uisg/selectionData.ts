@@ -27,6 +27,13 @@ export function emitSelectionData(graph: UisgGraph = loadGraph(new Map())): stri
             generated: node.generated === true,
             ...(node.component ? { component: node.component } : {}),
             variants,
+            ...(node.variantDimensions ? {
+                dimensions: Object.fromEntries(Object.entries(node.variantDimensions).map(([dim, spec]) => [dim, {
+                    ...(spec.default ? { default: spec.default } : {}),
+                    ...(spec.contextDefaults ? { contextDefaults: spec.contextDefaults } : {}),
+                    variants: spec.variants.map(id => ({ id, status: node.variants?.[id]?.status ?? 'experimental' })),
+                }])),
+            } : {}),
         };
         if (node.generated && node.component) {
             candidates[node.id] = { component: node.component, flag: node.id.replace(/^surface\./, '') };

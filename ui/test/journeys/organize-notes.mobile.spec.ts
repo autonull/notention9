@@ -17,6 +17,16 @@ test('organize notes across modes and sections at mobile width', async ({page}) 
     const notesVariant = process.env.NOTENTION_UISG_VARIANT_SURFACE_NOTESVIEW;
     if (notesVariant === 'board-fit-columns' || notesVariant === 'board-scroll') {
         await page.getByRole('button', {name: 'Notes', exact: true}).click();
+    } else {
+        // U9/M1: with no URL params, the mobile context default activates
+        // board-fit-columns in the shipped UI path (Board via arrange dialog).
+        const trigger = page.getByTestId('arrange-trigger');
+        await expect(trigger).toBeVisible();
+        await trigger.click();
+        await page.getByRole('button', {name: 'Board', exact: true}).click();
+        await expect(page.locator('[data-board-fit="true"]')).toBeVisible();
+        await expect(page.locator('[data-uisg-board-variant="board-fit-columns"]')).toBeVisible();
+        await page.getByRole('button', {name: 'Notes', exact: true}).click();
     }
 
     const trigger = page.getByTestId('arrange-trigger');

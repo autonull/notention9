@@ -5,14 +5,15 @@ pass same day). **This file is the single current plan.** TODO45 remains
 the historical record (objectives §0, catalogue, accelerants, P5 live
 there); do not append continuations to it — new work lands here.
 
-**Gate baseline (verified 2026-12-09, continuation #20):**
+**Gate baseline (verified 2026-12-09, continuation #21):**
 `pnpm uisg check` CHECK OK (0 findings, sync warnings 0, seeded
 regressions 7/7, dead modules 0, variants export current), graph 267
-nodes, flows 17/29 implemented, graph variant store 49 records (14
-promoted / 6 candidate / 29 experimental; `variants.json` is now a
-generated export, §2c), metric nodes 13 implemented / 13 planned,
-optimize 286 tests, UI batched suites pass, both typecheck programs 0.
-`pnpm uisg analyze --strict` agrees (0 findings).
+nodes, flows 17/29 implemented, graph variant store 49 records (15
+promoted / 5 candidate / 29 experimental; board-fit-columns promoted
+as the notesview board-dimension default, §2d), metric nodes 13
+implemented / 13 planned, optimize 288 tests, core 1186 tests, UI
+batched suites pass, all three typecheck programs 0. M1 demonstrated
+(U9): mobile board-fit active with no URL params (journey + unit).
 
 **Qualification:** TODO45 #1–#18 status claims ("P2.1 complete", "P2.2
 core wired") were made under pre-#19 evidence standards. §1 finding 2
@@ -34,7 +35,8 @@ runtime-resolution claims as pending the §3.4 re-audit.
 5. Freeze breadth until the engine proves user-visible value (§2b):
    no new commands, no new graph surfaces/variants beyond §3.3 rows,
    until U1+U2 land and milestone M1 (a per-context default active in a
-   normal app load, §2b U9) is demonstrated.
+   normal app load, §2b U9) is demonstrated. **[lifted #21: U1+U2+U9
+   all landed; §3.2+ unblocked subject to Gate-3 rules above]**
 
 ---
 
@@ -228,6 +230,7 @@ asserts the difference at two contexts in the shipped UI path.
 **Exit:** M1 demonstrated (journey + screenshots). Until M1 and §3.9's
 caution promotion land, the breadth freeze (header rule 5) holds:
 the engine earns new surface area by proving value, not by adding more.
+**[M1 done #21, §2d; freeze lifted — §3.9 still pending]**
 
 ## 2c. Continuation #20 — §2b U1/U2/U4/U5/U6 landed, U3 partial (2026-12-09)
 
@@ -304,6 +307,58 @@ grandfather-or-demote per §4.4, then check-enforced) → §3.2/§3.3 →
 U7/U8 matrix flake/cost → §3.5 → §3.6–3.11. U7/U8 still untouched.
 
 
+## 2d. Continuation #21 — §3.1 dimension-scoped defaults + U9/M1 (2026-12-09)
+
+- [x] **§3.1 pilot (notesview):** `variantDimensions` side-map on the
+      surface node — `sidebar` [docked/collapsed/tabs], `board`
+      [scroll/fit], `density` [dense/compact/dense-ai/ai-dense-v2]
+      (disjoint partition of all 9 notesview variants). Legacy
+      `defaultVariant` = first dimension's default, unchanged.
+      `validate` enforces: dimension variants declared + disjoint,
+      defaults/contextDefaults in-dimension, legacy default in first
+      dimension. Canonicalize preserves declared dimension order.
+- [x] `board-fit-columns` **promoted** via `uisg promote` on the #19
+      decision (`decision-decision-1796846070673`): board-dimension
+      default = fit, legacy default stays `sidebar-docked`, initial
+      mode unchanged (list). `promoteVariant`/rollback/archive are
+      dimension-aware (`syncLegacyDefault`); unit-tested incl. the
+      promoted-without-promotedAt legacy case.
+- [x] **U9/M1:** board dimension carries `contextDefaults: {desktop:
+      board-scroll}` — the promoted fit default applies at mobile/
+      tablet widths from viewport alone (resolver mirrors
+      LiveContext device thresholds: <600 mobile, <900 tablet;
+      `reduced-motion` key also supported), desktop keeps scroll.
+      No URL params: organize-notes mobile journey clicks Board in
+      the shipped UI and asserts `[data-board-fit="true"]`; desktop
+      spec asserts the contrary default. Unit tests stub innerWidth.
+- [x] Runtime: `getSelectedVariant(surfaceId, dimension?)`,
+      `getSelectedVariants`, `hasExplicitVariant`, per-dimension
+      defaults in `getDefaultVariant(surfaceId, dimension?)`.
+      Precedence per dimension: `variant.<surface>.<dim>` URL >
+      legacy surface/global params (when in-dimension) > per-dimension
+      env > surface env > contextDefault > dimension default.
+      Legacy no-dimension resolution byte-identical;
+      `data-uisg-variant` preserved (additive
+      `data-uisg-sidebar/board-variant` attrs). ViewNavigation init
+      split into sidebar/board/density appliers (board sets mode
+      only when explicitly selected). NotesView renders from
+      per-dimension reads. FlagsPanel/GraphEditor display dimensions;
+      GraphEditor default-setting is dimension-aware. Dead duplicate
+      hook `useUisgSurfaceVariant.ts` deleted (zero consumers).
+- [x] Seam split: core `notesViewParamSpec.variant` →
+      `sidebarVariant`/`boardVariant`/`densityVariant`; regenerated
+      seam-definitions + `seamProps.ts` (merged enum gone) + skeleton.
+- [x] Evidence survives: organize-notes desktop journey passes with
+      `board-fit-columns` and `sidebar-collapsed` env variants.
+      sidebar-collapsed remains candidate — promotion needs a fresh
+      ≥2-context matrix under the U6 floor (queued §3.2/§3.4).
+
+Remaining after #21, in order: §3.4 label-only prune + legacy-promoted
+inventory (12 named in §2c; cap + decision-record check rules) →
+§3.2 audit dimensions → §3.3 catalogue modelling → §3.5 context
+cells → U7 flake / U8 matrix cost → §3.6–3.11. Caution tier (§3.9)
+still blocked on a simulated-evidence producer.
+
 ## 3. Remaining work (in dependency order; size + exit gate per item)
 
 ### 3.1 Dimension-scoped defaults — pilot on notesview (M, ~1 d)
@@ -320,7 +375,7 @@ dimension; `getSelectedVariant(surfaceId, dimension?)`; update
 only after notesview promotes through it.
 **Exit:** `board-fit-columns` promoted without changing initial mode;
 collapsed evidence survives; `uisg check` OK; unit tests for per-dimension
-resolution. Unfreezes §4.2.
+resolution. Unfreezes §4.2. **[done #21, §2d]**
 
 ### 3.2 Remaining P1.4 audit dimensions (S–M each)
 
@@ -479,7 +534,9 @@ a recorded gap with an owner section above.
    auto-demotion on drift). Set `risk` on the node to dissent. Ratify or
    amend per surface during §3.2/§3.4.
 2. **Notesview promotion freeze** until §3.1 lands (evidence yes,
-   default flips no).
+   default flips no). **[lifted #21: board-fit promoted as board-dim
+   default; sidebar-collapsed promotion still needs ≥2-context
+   evidence under the U6 floor]**
 3. **Bundle size in dev-server runs.** Absent `ui/dist`, reporter omits
    `bundleSize` and the bundle-delta gate is inert; CI/preview runs are
    that gate's source of truth.
@@ -543,7 +600,7 @@ gitignored local artifacts (U4) — never commit them; bundles live in
 export of the graph variant store: regenerate it via any variants mutation
 (check fails when stale, U2).
 
-## 6. Acceptance criteria (this plan; numbers current at #20)
+## 6. Acceptance criteria (this plan; numbers current at #21)
 
 - **Promotion integrity:** every `promoted` variant has a rendering
   difference, a journey assertion, a matrix cell, and a
@@ -570,4 +627,4 @@ export of the graph variant store: regenerate it via any variants mutation
   command **[met #20]**; no run artifacts tracked in git **[met #20]**;
   matrix runs flake-free (U7 exit) within budget (U8) **[open]**;
   M1 demonstrated — a per-context default active in a normal app load
-  with no URL params (U9) **[open, gates on §3.1]**.
+  with no URL params (U9) **[met #21, §2d]**.

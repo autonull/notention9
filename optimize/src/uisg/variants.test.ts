@@ -6,12 +6,27 @@ import { canonicalize } from './canonicalize.js';
 import { validateGraph } from './validate.js';
 import { UISG_SCHEMA_VERSION, type UisgGraph, type UisgSurface } from './types.js';
 import {
-    archiveVariant, createVariant, diffVariants, exportVariants, listVariants, promoteVariant,
+    archiveVariant, createVariant, diffVariants, exportVariants, listVariants, promoteVariant, rollbackVariant,
 } from './variants.js';
+
+const dimensionedSurface: UisgSurface = {
+    id: 'surface.dim', name: 'Dimension surface', status: 'implemented', type: 'surface', component: 'Dim',
+    defaultVariant: 'sidebar-a',
+    variants: {
+        'sidebar-a': { description: 'Sidebar A', status: 'promoted' },
+        'sidebar-b': { description: 'Sidebar B', status: 'candidate' },
+        'board-a': { description: 'Board A', status: 'candidate' },
+        'board-b': { description: 'Board B', status: 'candidate' },
+    },
+    variantDimensions: {
+        sidebar: { variants: ['sidebar-a', 'sidebar-b'], default: 'sidebar-a' },
+        board: { variants: ['board-a', 'board-b'], default: 'board-a' },
+    },
+};
 
 const graph = (version: number): UisgGraph => ({
     version,
-    nodes: [{ id: 'surface.test', name: 'Test surface', status: 'implemented', type: 'surface', component: 'Test' }],
+    nodes: [{ id: 'surface.test', name: 'Test surface', status: 'implemented', type: 'surface', component: 'Test' }, dimensionedSurface],
     edges: [],
     hyperedges: [],
 });
@@ -40,6 +55,25 @@ describe('graph v3 schema', () => {
         expect((result.graph!.nodes[0] as UisgSurface).variants!.dense.template).toBe('item-dense');
     });
 
+    it('rejects overlapping or dangling variant dimensions', () => {
+        const result = validateGraph({
+            version: UISG_SCHEMA_VERSION,
+            nodes: [{
+                ...dimensionedSurface,
+                variantDimensions: {
+                    sidebar: { variants: ['sidebar-a', 'ghost'], default: 'sidebar-a' },
+                    board: { variants: ['sidebar-a', 'board-a'], default: 'nope' },
+                },
+            }],
+            edges: [],
+            hyperedges: [],
+        });
+        const codes = result.issues.map(i => i.code);
+        expect(codes).toContain('variant-dimension-unknown');
+        expect(codes).toContain('variant-dimension-overlap');
+        expect(codes).toContain('variant-dimension-default');
+    });
+
     it('canonicalizes variant maps deterministically', () => {
         const canon = canonicalize({
             version: UISG_SCHEMA_VERSION,
@@ -64,6 +98,7 @@ describe('graph v3 schema', () => {
 describe('variant registry', () => {
     let dir: string;
     let file: string;
+    let graphPath: string;
     const previous = process.env.NOTENTION_UISG_VARIANTS;
     const previousDecisions = process.env.NOTENTION_UISG_DECISIONS;
     const previousGraph = process.env.NOTENTION_UISG_GRAPH;
@@ -73,9 +108,9 @@ describe('variant registry', () => {
         file = join(dir, 'variants.json');
         process.env.NOTENTION_UISG_VARIANTS = file;
         process.env.NOTENTION_UISG_DECISIONS = join(dir, 'decisions.jsonl');
-        const graphFile = join(dir, 'graph.json');
-        writeFileSync(graphFile, JSON.stringify(graph(UISG_SCHEMA_VERSION)));
-        process.env.NOTENTION_UISG_GRAPH = graphFile;
+        graphPath = join(dir, 'graph.json');
+        writeFileSync(graphPath, JSON.stringify(graph(UISG_SCHEMA_VERSION)));
+        process.env.NOTENTION_UISG_GRAPH = graphPath;
     });
 
     afterEach(() => {
@@ -134,6 +169,25 @@ describe('variant registry', () => {
 
     it('rejects unknown variants', () => {
         expect(() => promoteVariant('surface.test', 'missing')).toThrow(/not found/);
+    });
+
+    it('promotes within a dimension without moving the legacy default (§3.1)', () => {
+        const node = () => (JSON.parse(readFileSync(graphPath, 'utf8')).nodes
+            .find((n: { id: string }) => n.id === 'surface.dim')) as UisgSurface;
+        const opts = { evidence: humanEvidence, effectRisk: 'normal' as const };
+
+        promoteVariant('surface.dim', 'board-b', opts);
+        expect(node().variantDimensions!.board.default).toBe('board-b');
+        expect(node().defaultVariant).toBe('sidebar-a');
+
+        promoteVariant('surface.dim', 'sidebar-b', opts);
+        expect(node().variantDimensions!.sidebar.default).toBe('sidebar-b');
+        expect(node().defaultVariant).toBe('sidebar-b');
+
+        rollbackVariant('surface.dim', 'sidebar-b');
+        expect(node().variantDimensions!.sidebar.default).toBe('sidebar-a');
+        expect(node().defaultVariant).toBe('sidebar-a');
+        expect(node().variantDimensions!.board.default).toBe('board-b');
     });
 
     it('keeps a variant without human evidence as candidate', () => {

@@ -4,6 +4,7 @@ import { useUisgFlags, useUisgFlagActions, resolveFlagsFromContext } from '../ho
 import {
     SURFACE_SELECTION,
     getSelectedVariant,
+    getSelectedVariants,
     getSurfaceVariants,
     getDefaultVariant,
     type SurfaceSelectionId,
@@ -50,7 +51,8 @@ export function FlagsPanel(): JSX.Element {
                 const currentVariant = getSelectedVariant(surfaceId);
                 const defaultVariant = getDefaultVariant(surfaceId);
                 const variants = getSurfaceVariants(surfaceId);
-                return { surfaceId, selection, currentVariant, defaultVariant, variants };
+                const dimensions = getSelectedVariants(surfaceId);
+                return { surfaceId, selection, currentVariant, defaultVariant, variants, dimensions };
             });
     }, []);
 
@@ -264,7 +266,7 @@ export function FlagsPanel(): JSX.Element {
                     Env vars: <code>VITE_UISG_VARIANT_SURFACE_ID</code>.
                 </p>
                 <div style={styles.variantsGrid}>
-                    {surfaceVariantData.map(({ surfaceId, selection, currentVariant, defaultVariant, variants }) => (
+                    {surfaceVariantData.map(({ surfaceId, selection, currentVariant, defaultVariant, variants, dimensions }) => (
                         <div key={surfaceId} style={styles.variantCard}>
                             <div style={styles.variantHeader}>
                                 <strong style={styles.variantLabel}>{surfaceId}</strong>
@@ -292,6 +294,11 @@ export function FlagsPanel(): JSX.Element {
                                 Source: {currentVariant ? 'url/env' : 'default'}
                                 {currentVariant === defaultVariant && ' (matches default)'}
                             </p>
+                            {Object.keys(dimensions).length > 0 && (
+                                <p style={styles.variantSource}>
+                                    Dimensions: {Object.entries(dimensions).map(([dim, v]) => `${dim}=${v ?? '—'}`).join(' · ')}
+                                </p>
+                            )}
                         </div>
                     ))}
                 </div>

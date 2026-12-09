@@ -1827,11 +1827,44 @@
         },
         "board-fit-columns": {
           "description": "Fix candidate: fit columns to width instead of horizontal overflow.",
-          "status": "candidate",
-          "metrics": {}
+          "status": "promoted",
+          "metrics": {
+            "bundleKb": 16155,
+            "taskTimeMs": 14577
+          },
+          "promotedAt": "2026-12-09T21:27:40.040Z",
+          "updatedAt": "2026-12-09T21:27:40.040Z"
         }
       },
-      "defaultVariant": "sidebar-docked"
+      "defaultVariant": "sidebar-docked",
+      "variantDimensions": {
+        "sidebar": {
+          "variants": [
+            "sidebar-docked",
+            "sidebar-collapsed",
+            "sidebar-tabs"
+          ],
+          "default": "sidebar-docked"
+        },
+        "board": {
+          "variants": [
+            "board-scroll",
+            "board-fit-columns"
+          ],
+          "default": "board-fit-columns",
+          "contextDefaults": {
+            "desktop": "board-scroll"
+          }
+        },
+        "density": {
+          "variants": [
+            "dense",
+            "compact",
+            "dense-ai",
+            "ai-dense-v2"
+          ]
+        }
+      }
     },
     {
       "id": "surface.ontologyview",

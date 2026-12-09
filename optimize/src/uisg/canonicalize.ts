@@ -22,7 +22,7 @@ const NODE_FIELDS: Record<UisgNode['type'], readonly string[]> = {
     capability: ['seam', 'strategy', 'skill', 'risk', 'effect'],
     flow: ['entry', 'outcome', 'journey'],
     step: ['kind', 'target', 'action', 'value', 'statePath', 'stateEquals', 'guard'],
-    surface: ['component', 'route', 'configKey', 'seam', 'template', 'propsSchema', 'generatedFrom', 'variants', 'defaultVariant'],
+    surface: ['component', 'route', 'configKey', 'seam', 'template', 'propsSchema', 'generatedFrom', 'generated', 'category', 'variants', 'defaultVariant', 'variantDimensions'],
     predicate: ['expression', 'registryId'],
     effect: ['reversibility', 'risk', 'confirmationRequired', 'failureModes', 'registryId'],
     metric: ['expression', 'registryId', 'unit'],
@@ -129,6 +129,16 @@ function canonicalizeNode(node: UisgNode, options: CanonicalizeOptions): UisgNod
                     ? canonicalizeVariants(node.variants, node.id, options)
                     : undefined,
                 defaultVariant: node.defaultVariant ?? undefined,
+                variantDimensions: node.variantDimensions && Object.keys(node.variantDimensions).length
+                    ? Object.fromEntries(Object.entries(node.variantDimensions)
+                        .map(([dim, spec]) => [dim, {
+                            variants: [...spec.variants],
+                            default: spec.default ?? undefined,
+                            contextDefaults: spec.contextDefaults
+                                ? Object.fromEntries(Object.entries(spec.contextDefaults).sort(([a], [b]) => a.localeCompare(b)))
+                                : undefined,
+                        }]))
+                    : undefined,
             };
         case 'predicate':
             return {

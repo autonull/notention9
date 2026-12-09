@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T21:06:55.046Z",
+  "updatedAt": "2026-12-09T21:27:40.050Z",
   "variants": [
     {
       "surface": "surface.confirmationmodal",
@@ -284,9 +284,14 @@
     {
       "surface": "surface.notesview",
       "id": "board-fit-columns",
+      "updatedAt": "2026-12-09T21:27:40.040Z",
       "description": "Fix candidate: fit columns to width instead of horizontal overflow.",
-      "status": "candidate",
-      "metrics": {}
+      "status": "promoted",
+      "promotedAt": "2026-12-09T21:27:40.040Z",
+      "metrics": {
+        "bundleKb": 16155,
+        "taskTimeMs": 14577
+      }
     },
     {
       "surface": "surface.notesview",

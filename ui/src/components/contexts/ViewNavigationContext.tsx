@@ -3,7 +3,7 @@ import { useLocalForage } from '../../hooks/useLocalForage';
 import type { NoteMode, NoteTab, NotesGroup, NotesSection, SettingsTab, SidebarViewMode, SortOrder, View } from '@notention/core';
 import { STORAGE_KEYS } from '../../config/storageKeys';
 import { getUrlRouter } from '../../utils/UrlRouter';
-import { getSelectedVariant, getDefaultVariant, getSurfaceVariants } from '../../dev/generatedMatchCard';
+import { getSelectedVariant, getDefaultVariant, getSelectedVariants, hasExplicitVariant } from '../../dev/generatedMatchCard';
 import type { AppSettings } from '@notention/core';
 import { useSettings } from '../../hooks/useSettingsContext';
 
@@ -85,17 +85,28 @@ export function ViewNavigationProvider({ children }: { children: ReactNode }) {
     const { setSettings } = useSettings();
 
     // Initialize notesMode from UISG variant resolution on first render
-    // Priority: URL/env override > stored preference > graph default
+    // Priority: URL/env override > stored preference > graph default.
+    // Dimension-scoped (§3.1): sidebar/density defaults apply at startup;
+    // the board dimension sets board mode only when explicitly selected
+    // (its default never changes the initial mode).
     useEffect(() => {
-        const resolvedVariant = getSelectedVariant('surface.notesview');
-        const defaultVariant = getDefaultVariant('surface.notesview');
-        
-        if (resolvedVariant && resolvedVariant !== defaultVariant) {
-            // URL or env override - apply immediately (don't persist to localForage)
-            applyVariantToView(resolvedVariant, setNotesMode, setNotesGroup, setSidebarViewMode, setSettings);
-        } else if (defaultVariant && notesMode === 'list' && notesGroup === 'status' && sidebarViewMode === 'list') {
-            // No user preference stored yet (still at defaults), apply graph default
-            applyVariantToView(defaultVariant, setNotesMode, setNotesGroup, setSidebarViewMode, setSettings);
+        const dims = getSelectedVariants('surface.notesview');
+        const explicit = dims && Object.keys(dims).length
+            ? Object.keys(dims).some(d => hasExplicitVariant('surface.notesview', d))
+            : hasExplicitVariant('surface.notesview');
+
+        if (explicit) {
+            applySidebarVariant(dims?.sidebar, setNotesMode, setNotesGroup, setSidebarViewMode);
+            applyDensityVariant(dims?.density, setSettings);
+            if (hasExplicitVariant('surface.notesview', 'board')) {
+                setNotesMode('board');
+                setNotesGroup('status');
+                setSidebarViewMode('list');
+            }
+        } else if (notesMode === 'list' && notesGroup === 'status' && sidebarViewMode === 'list') {
+            // No user preference stored yet (still at defaults), apply graph defaults
+            applySidebarVariant(dims?.sidebar ?? getDefaultVariant('surface.notesview'), setNotesMode, setNotesGroup, setSidebarViewMode);
+            applyDensityVariant(dims?.density, setSettings);
         }
         // If user has a stored preference (not at defaults), keep it - don't override
     }, []); // Run once on mount
@@ -130,35 +141,37 @@ export function ViewNavigationProvider({ children }: { children: ReactNode }) {
         }
     }, []);
 
-    // Helper to map graph variant to view settings
-    function applyVariantToView(
-        variant: string,
+    // Helper to map graph variants to view settings (dimension-scoped, §3.1)
+    function applySidebarVariant(
+        variant: string | null | undefined,
         setNotesMode: (mode: NoteMode) => void,
         setNotesGroup: (group: NotesGroup) => void,
-        setSidebarViewMode: (mode: SidebarViewMode) => void,
-        setSettings: (settings: AppSettings | ((prev: AppSettings) => AppSettings)) => void
+        setSidebarViewMode: (mode: SidebarViewMode) => void
     ) {
         const layoutMap: Record<string, { mode?: NoteMode; group?: NotesGroup; sidebar?: SidebarViewMode }> = {
             'sidebar-docked': { mode: 'list', group: 'status', sidebar: 'list' },
             'sidebar-collapsed': { mode: 'list', group: 'status', sidebar: 'list' }, // collapsed is UI state, not persisted
             'sidebar-tabs': { mode: 'list', group: 'status', sidebar: 'list' },
-            'board-scroll': { mode: 'board', group: 'status', sidebar: 'list' },
-            'board-fit-columns': { mode: 'board', group: 'status', sidebar: 'list' },
         };
+        const layout = variant ? layoutMap[variant] : undefined;
+        if (layout) {
+            if (layout.mode) setNotesMode(layout.mode);
+            if (layout.group) setNotesGroup(layout.group);
+            if (layout.sidebar) setSidebarViewMode(layout.sidebar);
+        }
+    }
+
+    function applyDensityVariant(
+        variant: string | null | undefined,
+        setSettings: (settings: AppSettings | ((prev: AppSettings) => AppSettings)) => void
+    ) {
         const densityMap: Record<string, AppSettings['density']> = {
             'compact': 'compact',
             'dense': 'compact',
             'dense-ai': 'compact',
             'ai-dense-v2': 'compact',
         };
-
-        const layout = layoutMap[variant];
-        if (layout) {
-            if (layout.mode) setNotesMode(layout.mode);
-            if (layout.group) setNotesGroup(layout.group);
-            if (layout.sidebar) setSidebarViewMode(layout.sidebar);
-        }
-        const density = densityMap[variant];
+        const density = variant ? densityMap[variant] : undefined;
         if (density) {
             setSettings(prev => ({ ...prev, density }));
         }

@@ -246,12 +246,12 @@ export { initializeStrategySystem } from './strategyResolverInit';
 // Hook for components to get the resolved variant for a surface
 import { getSelectedVariant as getSelectedVariantFn, getDefaultVariant as getDefaultVariantFn } from '../dev/generatedMatchCard';
 
-export function useSurfaceVariant(surfaceId: string): string | null {
-    // Return the resolved variant (URL/env > graph default)
-    return getSelectedVariantFn(surfaceId);
+export function useSurfaceVariant(surfaceId: string, dimension?: string): string | null {
+    // Return the resolved variant (URL/env > context > graph default, §3.1)
+    return getSelectedVariantFn(surfaceId, dimension);
 }
 
-export function useDefaultSurfaceVariant(surfaceId: string): string | null {
+export function useDefaultSurfaceVariant(surfaceId: string, dimension?: string): string | null {
     // Return the graph default variant
-    return getDefaultVariantFn(surfaceId);
+    return getDefaultVariantFn(surfaceId, dimension);
 }

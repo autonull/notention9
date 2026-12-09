@@ -31,6 +31,12 @@ test('organize notes across modes and sections', async ({page}) => {
         if (mode === 'Board' && notesVariant === 'board-fit-columns') {
             await expect(page.locator('[data-board-fit="true"]')).toBeVisible();
         }
+        if (mode === 'Board' && !notesVariant) {
+            // U9/M1: with no URL params, the desktop context default keeps
+            // board-scroll (fit is the mobile-context default).
+            await expect(page.locator('[data-board-fit="true"]')).toHaveCount(0);
+            await expect(page.locator('[data-uisg-board-variant="board-scroll"]')).toBeVisible();
+        }
         if (notesVariant === 'sidebar-collapsed') {
             await expect(page.getByTestId('note-history-rail')).toHaveCount(0);
             await expect(page.getByTestId('notesview-collapsed-bar')).toBeVisible();

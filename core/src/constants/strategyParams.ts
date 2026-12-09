@@ -161,14 +161,27 @@ export const matchCardParamSpec: ParamSpec = {
     },
 };
 
-/** NotesView - notes layout interface */
+/** NotesView - notes layout interface (dimension-scoped variants, TODO46 §3.1) */
 export const notesViewParamSpec: ParamSpec = {
-    variant: { 
-        type: 'enum', 
-        description: 'Notes view variant', 
-        default: 'sidebar-docked', 
-        options: ['sidebar-docked', 'sidebar-collapsed', 'sidebar-tabs', 'board-scroll', 'board-fit-columns', 'dense', 'compact', 'dense-ai', 'ai-dense-v2'],
-        mechanism: 'NotesView.tsx reads this prop to determine layout variant. Affects: information density, navigation pattern, screen real estate usage.'
+    sidebarVariant: {
+        type: 'enum',
+        description: 'Notes view sidebar variant (sidebar dimension)',
+        default: 'sidebar-docked',
+        options: ['sidebar-docked', 'sidebar-collapsed', 'sidebar-tabs'],
+        mechanism: 'NotesView.tsx reads the sidebar dimension to determine rail rendering. Affects: navigation pattern, screen real estate usage.'
+    },
+    boardVariant: {
+        type: 'enum',
+        description: 'Notes view board variant (board dimension)',
+        default: 'board-scroll',
+        options: ['board-scroll', 'board-fit-columns'],
+        mechanism: 'NotesView.tsx reads the board dimension to determine Board column layout. Affects: horizontal overflow on narrow widths.'
+    },
+    densityVariant: {
+        type: 'enum',
+        description: 'Notes view density variant (density dimension)',
+        options: ['dense', 'compact', 'dense-ai', 'ai-dense-v2'],
+        mechanism: 'ViewNavigationContext maps the density dimension to app density settings. Affects: information density.'
     },
     defaultMode: { 
         type: 'enum', 
@@ -278,7 +291,7 @@ export const STRATEGY_PARAM_CONFIGS: StrategyParamConfig[] = [
         'notes-view',
         layoutSpec,
         '1.0.0',
-        { variant: 'sidebar-docked', defaultMode: 'list', showSidebar: true },
+        { sidebarVariant: 'sidebar-docked', boardVariant: 'board-scroll', defaultMode: 'list', showSidebar: true },
         notesViewParamSpec
     ),
 

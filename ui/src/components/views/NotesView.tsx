@@ -57,11 +57,14 @@ export function NotesView() {
     const section: Section = notesSection;
     const activeMode = section === 'trash' ? 'list' : notesMode;
     const modeSurface = activeMode !== 'list' && !selectedNote;
-    // UISG notesview variants (P1.4): sidebar-collapsed replaces the duplicate
-    // history rail in board/map/timeline mode with a slim arrange bar;
-    // board-fit-columns changes Board layout (see Board below).
+    // UISG notesview variants (P1.4, dimension-scoped §3.1): the sidebar
+    // dimension drives rail collapsing in mode surfaces; the board
+    // dimension drives Board column fit (context-aware: mobile default
+    // is board-fit-columns, U9/M1).
     const uisgVariant = useMemo(() => getSelectedVariant('surface.notesview'), []);
-    const collapseRail = uisgVariant === 'sidebar-collapsed' && modeSurface;
+    const sidebarVariant = useMemo(() => getSelectedVariant('surface.notesview', 'sidebar'), []);
+    const boardVariant = useMemo(() => getSelectedVariant('surface.notesview', 'board'), []);
+    const collapseRail = sidebarVariant === 'sidebar-collapsed' && modeSurface;
 
     useEffect(() => {
         const saved = Number(sessionStorage.getItem(SCROLL_KEY) ?? '0');
@@ -195,7 +198,7 @@ export function NotesView() {
     }
 
     return (
-        <div className="flex h-full min-h-0" data-uisg-variant={uisgVariant ?? undefined}>
+        <div className="flex h-full min-h-0" data-uisg-variant={uisgVariant ?? undefined} data-uisg-sidebar-variant={sidebarVariant ?? undefined} data-uisg-board-variant={boardVariant ?? undefined}>
             {!collapseRail && (
             <NoteHistoryRail
                 notes={filteredNotes}
@@ -277,7 +280,7 @@ export function NotesView() {
                                         )}
                                     </div>
                                 ) : activeMode === 'board' ? (
-                                    <Board groups={index.groups} renderNote={renderNote} fit={uisgVariant === 'board-fit-columns'}/>
+                                    <Board groups={index.groups} renderNote={renderNote} fit={boardVariant === 'board-fit-columns'}/>
                                 ) : activeMode === 'map' ? (
                                     <MapView/>
                                 ) : activeMode === 'timeline' ? (

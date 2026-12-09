@@ -90,6 +90,15 @@ export interface SurfaceVariant {
     updatedAt?: string | undefined;
 }
 
+export interface VariantDimension {
+    /** Variant ids belonging to this dimension (disjoint across dimensions). */
+    variants: string[];
+    /** Declared default for the dimension; absent = first variant. */
+    default?: string | undefined;
+    /** Per-context defaults overriding `default` (e.g. mobile, desktop, reduced-motion). */
+    contextDefaults?: Record<string, string> | undefined;
+}
+
 export interface UisgSurface extends UisgBaseNode {
     type: 'surface';
     component?: string | undefined;
@@ -103,6 +112,8 @@ export interface UisgSurface extends UisgBaseNode {
     category?: string | undefined;
     variants?: Record<string, SurfaceVariant> | undefined;
     defaultVariant?: string | undefined;
+    /** Dimension-scoped variant groups (TODO46 §3.1 pilot: notesview). Legacy `defaultVariant` mirrors the first dimension's default. */
+    variantDimensions?: Record<string, VariantDimension> | undefined;
 }
 
 export interface UisgPredicate extends UisgBaseNode {
