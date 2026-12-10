@@ -110,7 +110,7 @@ export function useEditorPublishing({
         });
 
         try {
-            const eventId = await publishNote(dirtyNote, 'public');
+            const eventId = await publishNote(dirtyNote, 'public', {confirmed: true});
             const now = new Date().toISOString();
             const updatedNote: Note = {
                 ...dirtyNote,

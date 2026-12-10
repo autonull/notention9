@@ -94,6 +94,23 @@ describe('publishNoteToNostr', () => {
         expect(payloads[0].content).not.toContain('a@b.com');
     });
 
+    it('refuses to publish a private note publicly without confirmation', async () => {
+        const {signer} = createSigner();
+        const note = makeNote({privacy: 'private'});
+
+        await expect(publishNoteToNostr(note, 'priv', undefined, undefined, 'public', signer, {audience: 'public'}))
+            .rejects.toThrow('share not confirmed');
+    });
+
+    it('publishes a private note publicly when the caller already confirmed', async () => {
+        const {signer} = createSigner();
+        const note = makeNote({privacy: 'private'});
+
+        await publishNoteToNostr(note, 'priv', undefined, undefined, 'public', signer, {audience: 'public', confirmed: true});
+
+        expect(note.nostrEventId).toBe('event-1');
+    });
+
     it('records the event id and author on the note', async () => {
         const {signer} = createSigner();
         const note = makeNote();

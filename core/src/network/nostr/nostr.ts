@@ -31,6 +31,8 @@ export interface PublishOptions {
   purpose?: string | undefined;
   /** ISO timestamp after which relays must treat the share as expired. */
   expiresAt?: string | undefined;
+  /** Caller already obtained explicit user confirmation; skip promptUserCallback. */
+  confirmed?: boolean | undefined;
   /** @internal Sender key used to seal recipient shares. */
   senderPrivkey?: string | undefined;
   /** @internal Called with the signed event before it is sent to relays. */
@@ -177,9 +179,9 @@ export async function publishNoteToNostr(
   }
 
   if (decision.requiresConfirmation) {
-    const confirmed = promptUserCallback
+    const confirmed = options.confirmed ?? (promptUserCallback
       ? await promptUserCallback(`Share "${note.title}" (${decision.disclosure.envelope}) with ${audience}?`)
-      : false;
+      : false);
 
     if (!confirmed) {
       throw new PrivacyError('Publication cancelled - share not confirmed');

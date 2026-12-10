@@ -17,20 +17,6 @@ test('relay changes persist', async ({page}) => {
         await expect(page.getByText('ws://localhost:7001')).toBeVisible();
 });
 
-test('first-run wizard does not hijack a deep-linked settings tab', async ({page}) => {
-    await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/settings/appearance'});
-    await expect(page.getByTestId('wizard-skip')).toHaveCount(0);
-    await expect(page.getByText('Theme', {exact: true}).first()).toBeVisible();
-});
-
-test('first-run wizard offers Skip on the first step', async ({page}) => {
-    await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/settings'});
-    await expect(page.getByTestId('wizard-skip')).toBeVisible();
-    await expect(page.getByText(/Step 1 of 6 — Welcome/)).toBeVisible();
-    await page.getByTestId('wizard-skip').click();
-    await expect(page.getByTestId('wizard-skip')).toHaveCount(0);
-});
-
 test('theme and developer mode persist', async ({page}) => {
     await seed(page, {
         notes: demoNotes(),

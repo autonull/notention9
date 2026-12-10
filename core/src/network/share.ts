@@ -13,6 +13,8 @@ export interface ShareRequest {
     transport: string;
     recipient?: string | undefined;
     expiresAt?: string | undefined;
+    /** Caller already obtained explicit user confirmation for this share (e.g. a review modal); transports must not re-prompt silently. */
+    confirmed?: boolean | undefined;
 }
 
 export interface DisclosureField {
@@ -58,6 +60,7 @@ export interface CreateShareOptions {
     fields?: string[] | undefined;
     recipient?: string | undefined;
     expiresAt?: string | undefined;
+    confirmed?: boolean | undefined;
 }
 
 export function createShareRequest(note: Note, options: CreateShareOptions): ShareRequest {
@@ -69,6 +72,7 @@ export function createShareRequest(note: Note, options: CreateShareOptions): Sha
         transport: options.transport,
         ...(options.recipient ? {recipient: options.recipient} : {}),
         ...(options.expiresAt ? {expiresAt: options.expiresAt} : {}),
+        ...(options.confirmed ? {confirmed: true} : {}),
     };
 }
 

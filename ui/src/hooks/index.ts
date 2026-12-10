@@ -7,7 +7,6 @@ export { useViewLocation } from './useViewContext';
 export { useHelp } from './help';
 export { useHelpContextual } from './help';
 export { useHelpAnalytics } from './help';
-export { useDescribeItPromo } from './useDescribeItPromo';
 export { useMobile, useIsMobile, useIsTablet, useHasTouch, useSafeAreaInsets } from './useMobile';
 export { useVirtualKeyboard, useViewportHeight, useKeyboardAwareScrollView } from './useVirtualKeyboard';
 export { useFeedbackNote, type FeedbackNoteData } from './useFeedbackNote';

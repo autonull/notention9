@@ -772,6 +772,93 @@ unmounted dead surface (mount decision or delete with its
 generated test); StrategyResolver component consumer (needs a
 multi-strategy seam to consume). §3.9 revisit unchanged (§4.10).
 
+## 2j. Continuation #27 — orphan-spec remapping audit closed, publish confirmation plumbing fixed, DescribeItPromo deleted (2026-12-10)
+- [x] **Orphan-spec remapping audit closed (§2i Remaining).** Per-spec
+      disposition, verified by direct runs + matrix:
+  - `publish.spec.ts` → `publish-gate.spec.ts` (git rename; copy rot
+    repaired against current UI: "Review this share" heading,
+    "Share with the Nostr network" button, non-exact dialog content,
+    `Published` button no longer header-scoped). Direct PASS;
+    matrix hand-built 1/1 (`matrix_00MXHHJFRT8VWCXX2BB8`,
+    desktop/default/desktop-1440). No variant assertions added:
+    sharereviewmodal `side-panel`/`diff-review` stay graph-only
+    experimental and the component carries no variant gate/marker —
+    env assertions would fabricate a rendering difference.
+  - `settings.spec.ts` split by flow: `settings-task.spec.ts`
+    (relay persist + theme/developer persist) and
+    `settings-wizard.spec.ts` (no-hijack + Skip). Flows stay
+    `planned` (§3.10 gated); files now match flow journey names, so
+    matrix preview cells resolve hand-built (`--plan` verified).
+    Direct 4/4.
+  - `mobile.mobile.spec.ts` split where tests honestly map:
+    `mobile-context-rail.mobile.spec.ts` (detail test strengthened
+    with select-tab: Matches tab selected + `Respond` visible — the
+    rail renders no `tabpanel` role) and
+    `capture-and-edit.mobile.spec.ts` (capture test repaired:
+    empty-state `Create your first note` CTA, same entry rot as
+    #26 desktop). The remainder (header chrome; canvas-mode return)
+    stays in `mobile.mobile.spec.ts` as a direct-only orphan
+    recorded here: no 1:1 flow exists — `flow.mobile-header` steps
+    (tap-hamburger/sidebar-opens) are unexercised (no hamburger in
+    the current mobile header) and canvas mode is not
+    `flow.mobile-map` (open-map/tap-fab/geolocation). Canvas
+    assertion scoped to `notesview-tabs-bar` (sidebar-tabs added a
+    second exact "Canvas" label). Mobile direct PASS (2/2 + 1/1 +
+    1/1 across the three files).
+  - Hand-built coverage: implemented flows 10/17 (was 8/17).
+    Skeleton-only remainder recorded under Remaining below.
+- [x] **Publish confirmation plumbing bug fixed** (blocked the
+      publish-gate success path above). Reproduced:
+      `PrivacyError: Publication cancelled - share not confirmed`.
+      Root cause: the review modal confirmed, but
+      `usePublish.publishNote` minted a fresh unconfirmed
+      `ShareRequest` and `NostrNetworkProvider.sendShare` called
+      `publishNoteToNostr` with no prompt callback, so the gate
+      re-cancelled every private→public UI publish. Fix threads
+      `confirmed` through `ShareRequest`/`createShareRequest` →
+      registry → provider → `PublishOptions` (prompt skipped only
+      when the caller confirmed); `useEditorPublishing` passes
+      `{confirmed: true}` only after `reviewShare` resolves true
+      (its sole `publishNote` callsite). Core `publish.test.ts`
+      +2 (unconfirmed rejects; confirmed publishes); core network
+      177/177; core dist rebuilt.
+- [x] **DescribeItPromo deleted** (§2i Remaining). Generated
+      component + props + `useDescribeItPromo` hook + generated
+      test removed: zero mount importers, source surface
+      `surface.describe-it-promo` absent from the graph since
+      #20/U2, its variants (`pulse`/`tooltip`) already archived
+      #26. Barrel export removed; `uisg check` generated-surfaces
+      rule green post-deletion. Note: `doc/uisg/scan.json` still
+      references it — the file is stale in many respects since
+      2026-12-03 and regen is ~2.3k lines of churn, not
+      check-enforced; deferred (see Remaining).
+- [x] **StrategyResolver component consumer re-verified**
+      deferred-by-structure (§2i): one `createComponentStrategy`
+      callsite (match seam), no multi-strategy seam exists, so
+      profile selection stays resolver-level. No code change.
+- [x] **Verified:** `uisg check` CHECK OK; optimize 311 tests;
+      core network 177/177; UI tsc 0; UI batched suites all pass;
+      publish-gate direct 1/1 + matrix 1/1; settings direct 4/4;
+      mobile direct 4/4 (3 files); matrix `--plan` shows
+      settings-task/settings-wizard/mobile-context-rail/
+      capture-and-edit(.mobile) hand-built. Variant store
+      unchanged: 60 = 14 promoted / 1 candidate / 19 experimental
+      / 26 archived.
+
+Remaining after #27: §3.10 gated items unchanged (legacy
+mobile-property-editor ×2 + settings-directory grouped/wizard
+variant evidence still rides gated surfaces/flows — the settings
+*journeys* are hand-built files now, the flows/surfaces remain
+planned). Implemented skeleton-only flows (7): help-system-
+completion, mobile-arrange-menu, mobile-map, mobile-header,
+capture-and-edit-keyboard, capture-and-edit-palette,
+ontology-conflict — the last three have a single degenerate
+`seed` step; hand-built journeys are owed when steps are modelled
+honestly. `mobile.mobile.spec.ts` direct-only (above). `scan.json`
+stale-regen deferred (not check-enforced). StrategyResolver
+component consumer (needs a multi-strategy seam). §3.9 revisit
+unchanged (§4.10).
+
 ## 3. Remaining work (in dependency order; size + exit gate per item)
 
 ### 3.1 Dimension-scoped defaults — pilot on notesview (M, ~1 d)
@@ -823,7 +910,7 @@ Current state → action:
 | Confirmation style | `dense` archived #22 (single-variant label) | model inline/typed candidates (graph-only) **[done #24: `inline-confirm`/`typed-confirm` experimental on confirmationmodal]** |
 | Onboarding | help-system ×4 render live; `contextual` archived #22 (corrects §1.6) | §3.10 help flows when surfaces land |
 | Empty states | `emptystate` ×3 live (flow-backed), ×6 archived #22 | evidence per kept context when flows unblock (§3.10) |
-| Capture | `contextual-hint` promoted #26 (ontology chips, decide PASS n=2); `static-hint` experimental baseline; `pulse`/`tooltip` archived (DescribeItPromo variants, promo unmounted) | **[done #26, §2i: component gates via `useSurfaceVariant`, hand-built `capture-and-edit` journey (renamed orphan) asserts both renderings; promo disposition recorded in §2i Remaining]** |
+| Capture | `contextual-hint` promoted #26 (ontology chips, decide PASS n=2); `static-hint` experimental baseline; `pulse`/`tooltip` archived (DescribeItPromo variants, promo unmounted) | **[done #26, §2i: component gates via `useSurfaceVariant`, hand-built `capture-and-edit` journey (renamed orphan) asserts both renderings; promo deleted #27 (§2j)]** |
 | Detail entry | propertyeditor `dense` archived #22; `value-*` remain | §3.2 audit **[done #23/#24: value-humanized promoted]** |
 | Publish | no variants modelled | model side-panel/diff candidates (graph-only) **[done #24: `side-panel`/`diff-review` experimental on sharereviewmodal]** |
 | Theme/density | themes+profiles live (P2.2), not surface variants | §3.5 cells |
@@ -1133,7 +1220,7 @@ gitignored local artifacts (U4) — never commit them; bundles live in
 export of the graph variant store: regenerate it via any variants mutation
 (check fails when stale, U2).
 
-## 6. Acceptance criteria (this plan; numbers current at #26)
+## 6. Acceptance criteria (this plan; numbers current at #27)
 
 - **Promotion integrity:** every `promoted` variant has a rendering
   difference, a journey assertion, a matrix cell, and a
@@ -1165,6 +1252,12 @@ export of the graph variant store: regenerate it via any variants mutation
   (renamed orphan describe-it.spec, entry rot repaired); other
   orphan specs (publish/settings/mobile) remapping audit remains,
   §2i Remaining]**
+  **[#27: audit closed (§2j) — publish-gate renamed+repaired
+  (matrix 1/1 hand-built), settings split into settings-task/
+  settings-wizard (planned flows, hand-built preview cells),
+  mobile split (context-rail + capture-and-edit.mobile hand-built;
+  remainder direct-only orphan-by-design). Implemented hand-built
+  10/17; 7 skeleton-only named in §2j Remaining]**
 - **Metrics:** zero planned metric nodes (§3.7) **[met #24: 13 planned
   deleted with revival costs recorded; 13 implemented+wired]**; axe
   critical/serious 0; typecheck 0; time-to-first-match ≤ golden-path

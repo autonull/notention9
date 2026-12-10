@@ -191,6 +191,7 @@ export class NostrNetworkProvider extends BaseNetworkProvider implements Network
                 recipient: request.recipient,
                 expiresAt: request.expiresAt,
                 purpose: request.purpose,
+                confirmed: request.confirmed,
                 fields: request.fields,
                 onSigned: event => {
                     signedEvent = event;

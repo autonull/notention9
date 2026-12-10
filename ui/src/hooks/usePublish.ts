@@ -14,7 +14,7 @@ export function usePublish() {
 
     const relays = settings.nostr?.relays || DEFAULT_RELAYS;
 
-    const publishNote = useCallback(async (note: Note, audience: ShareAudience = note.privacy === 'public' ? 'public' : 'recipient') => {
+    const publishNote = useCallback(async (note: Note, audience: ShareAudience = note.privacy === 'public' ? 'public' : 'recipient', options?: {confirmed?: boolean}) => {
         setIsPublishing(true);
 
         try {
@@ -24,6 +24,7 @@ export function usePublish() {
                 audience,
                 transport: '*',
                 purpose: 'Publish note',
+                confirmed: options?.confirmed,
             });
 
             if (networkRegistry.getActiveProviders().length === 0) {
