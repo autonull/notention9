@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T22:30:34.290Z",
+  "updatedAt": "2026-12-10T00:00:19.497Z",
   "variants": [
     {
       "surface": "surface.confirmationmodal",
@@ -169,8 +169,9 @@
     {
       "surface": "surface.mapview",
       "id": "map-list-first",
+      "updatedAt": "2026-12-10T00:00:17.714Z",
       "description": "Fix candidate: empty-state action/list first, map controls after.",
-      "status": "candidate",
+      "status": "archived",
       "metrics": {}
     },
     {
@@ -208,8 +209,9 @@
     {
       "surface": "surface.match-card",
       "id": "popover-reason",
+      "updatedAt": "2026-12-10T00:00:19.487Z",
       "description": "Candidate: reason in a popover on demand.",
-      "status": "candidate",
+      "status": "archived",
       "metrics": {}
     },
     {

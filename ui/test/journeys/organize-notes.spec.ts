@@ -1,7 +1,7 @@
 import {test, expect} from '@playwright/test';
 import {seed} from '../support/seed';
 import {isolateNetwork} from '../fixtures/routes';
-import {demoNotes, defaultSettings} from '../fixtures/workspace';
+import {demoNotes, defaultSettings, taskNotes} from '../fixtures/workspace';
 
 test.beforeEach(async ({page}) => {
     await isolateNetwork(page);
@@ -41,6 +41,11 @@ test('organize notes across modes and sections', async ({page}) => {
             await expect(page.getByTestId('note-history-rail')).toHaveCount(0);
             await expect(page.getByTestId('notesview-collapsed-bar')).toBeVisible();
         }
+        if (notesVariant === 'sidebar-tabs') {
+            // ADR 021: rail replaced by the section tab bar in canvas modes.
+            await expect(page.getByTestId('note-history-rail')).toHaveCount(0);
+            await expect(page.getByTestId('notesview-tabs-bar')).toBeVisible();
+        }
         if (mode === 'Timeline' && timelineVariant === 'timeline-undated-lane') {
             await expect(page.getByTestId('timeline-undated-lane')).toBeVisible();
         }
@@ -53,9 +58,44 @@ test('organize notes across modes and sections', async ({page}) => {
         await expect(page.getByTestId('note-history-rail')).toBeVisible();
     }
 
+    if (notesVariant === 'sidebar-tabs') {
+        // Switching to the Trash tab forces list mode: the rail returns
+        // (with its own tablist) on the trash subset. The shared tail
+        // below then asserts the trash empty state and returns to All.
+        await page.getByTestId('notesview-tabs-bar').getByRole('tab', {name: /Trash/}).click();
+        await expect(page.getByTestId('note-history-rail')).toBeVisible();
+        // Return to List mode for the shared tail (notesMode is still Timeline).
+        await trigger.click();
+        await page.getByRole('button', {name: 'List', exact: true}).click();
+    }
+
     await page.getByRole('tab', {name: 'Trash'}).click();
     await expect(page.getByText('Trash is empty.')).toBeVisible();
 
     await page.getByRole('tab', {name: 'All'}).click();
     await expect(page.getByText('Looking for a React developer').first()).toBeVisible();
+});
+
+// §3.2 premise re-audit for map-list-first (archived): with no location
+// notes, MapView DOM-orders the empty-state overlay before the map
+// container and renders no map controls — the modelled defect is gone.
+test('map empty-state precedes map controls when no location notes exist', async ({page}) => {
+    await seed(page, {notes: taskNotes(), settings: defaultSettings(), hash: '#/notes'});
+
+    const trigger = page.getByTestId('arrange-trigger');
+    await trigger.click();
+    await page.getByRole('button', {name: 'Map', exact: true}).click();
+
+    const shortcuts = page.getByTestId('map-empty-shortcuts');
+    await expect(shortcuts).toBeVisible();
+    await expect(page.getByRole('button', {name: /Drop a pin/})).toHaveCount(0);
+
+    const emptyFirst = await page.evaluate(() => {
+        const shortcuts = document.querySelector('[data-testid="map-empty-shortcuts"]');
+        const overlay = shortcuts?.parentElement ?? null;
+        const container = overlay?.nextElementSibling ?? null;
+        return Boolean(overlay && container
+            && (overlay.compareDocumentPosition(container) & Node.DOCUMENT_POSITION_FOLLOWING));
+    });
+    expect(emptyFirst).toBe(true);
 });

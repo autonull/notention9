@@ -40,6 +40,16 @@ test('respond to a match from the mobile context sheet', async ({page}) => {
         await expect(page.locator('[data-uisg-expanded="true"]')).not.toHaveCount(0);
     }
 
+    // Variant evidence: value-humanized formats detail values for reading
+    // (§3.2). The rail renders the generated MatchCard, whose match lines
+    // show the demo location prop: humanized drops the raw coordinate dump.
+    if (process.env.NOTENTION_UISG_VARIANT_SURFACE_PROPERTYEDITOR === 'value-humanized') {
+        const card = page.getByTestId('match-card').first();
+        await expect(card).toHaveAttribute('data-uisg-value-variant', 'value-humanized');
+        await expect(card).toContainText('52.52, 13.405');
+        await expect(card).not.toContainText('52.52000');
+    }
+
     // Click Respond on the first match
     await rail.getByRole('button', {name: /Respond/}).first().click();
 

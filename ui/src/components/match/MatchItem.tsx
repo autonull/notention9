@@ -16,7 +16,7 @@ import {
     ArrowRightIcon,
 } from '../ui/icons';
 import {Button} from '../ui/Button';
-import {formatPropertyRange, formatPropertyValue} from '../../utils/propertyDisplay';
+import {formatPropertyRange, formatPropertyValue, formatPropertyValues} from '../../utils/propertyDisplay';
 import {getSelectedVariant} from '../../dev/generatedMatchCard';
 
 interface MatchItemProps {
@@ -69,6 +69,13 @@ export function MatchItem({
     // instead of trunc-switching to the title attribute.
     const uisgVariant = getSelectedVariant('surface.match-card');
     const expandedReason = uisgVariant === 'expanded-reason';
+    // Variant value-humanized (§3.2): expanded detail lines format dates,
+    // coordinates, and ontology paths for reading; the default (value-raw)
+    // keeps the storage dump. Editor inputs are never gated — they stay raw.
+    const valueVariant = getSelectedVariant('surface.propertyeditor');
+    const humanizedValues = valueVariant === 'value-humanized';
+    const displayValues = (values: string[]): string =>
+        humanizedValues ? formatPropertyValues(values) : values.join(', ');
     const score = Math.round(result.score * 100);
     const followThrough = followThroughActions(receiptState);
     const [explanationsOpen, setExplanationsOpen] = React.useState(false);
@@ -88,6 +95,7 @@ export function MatchItem({
             `}
             data-testid="match-item"
             data-uisg-variant={uisgVariant ?? undefined}
+            data-uisg-value-variant={valueVariant ?? undefined}
         >
             <div className="flex items-center gap-2">
                 <span className="text-[12px] font-semibold tabular-nums text-[var(--app-text-secondary)]">
@@ -251,7 +259,7 @@ export function MatchItem({
                 >
                     <div className="space-y-2">
                         {result.matches.map((m, i) => (
-                            <MatchDetail key={`detail-${i}`} match={m} index={i} />
+                            <MatchDetail key={`detail-${i}`} match={m} index={i} humanizedValues={humanizedValues} />
                         ))}
                     </div>
 
@@ -268,10 +276,10 @@ export function MatchItem({
                                         <span>{m.reason}</span>
                                     </div>
                                     <div className="text-xs text-[var(--app-faint)] ml-4">
-                                        Request: {m.requestProp.key} {m.requestProp.operator} {m.requestProp.values.join(', ')}
+                                        Request: {m.requestProp.key} {m.requestProp.operator} {displayValues(m.requestProp.values)}
                                     </div>
                                     <div className="text-xs text-[var(--app-faint)] ml-4">
-                                        Offer: {m.offerProp.key} {m.offerProp.operator} {m.offerProp.values.join(', ')}
+                                        Offer: {m.offerProp.key} {m.offerProp.operator} {displayValues(m.offerProp.values)}
                                     </div>
                                 </div>
                             ))}
@@ -291,7 +299,7 @@ export function MatchItem({
                                         Missing: {p.key}
                                     </div>
                                     <div className="text-xs text-[var(--app-faint)] ml-4">
-                                        Request expected: {p.key} {p.operator} {p.values.join(', ')}
+                                        Request expected: {p.key} {p.operator} {displayValues(p.values)}
                                     </div>
                                 </div>
                             ))}
@@ -360,7 +368,9 @@ const MatchBadge: React.FC<{ match: PropertyMatch; expanded?: boolean }> = ({ ma
     );
 };
 
-const MatchDetail: React.FC<{ match: PropertyMatch; index: number }> = ({ match, index }) => {
+const MatchDetail: React.FC<{ match: PropertyMatch; index: number; humanizedValues?: boolean | undefined }> = ({ match, index, humanizedValues }) => {
+    const displayValues = (values: string[]): string =>
+        humanizedValues ? formatPropertyValues(values) : values.join(', ');
     const type = match.details?.type || 'unknown';
     const key = match.requestProp.key;
     const offerValue = formatPropertyValue(match.offerProp.values[0] ?? '');
@@ -415,9 +425,9 @@ const MatchDetail: React.FC<{ match: PropertyMatch; index: number }> = ({ match,
                 </div>
                 <div className="text-meta text-[var(--app-muted)] mt-0.5">{detailText}</div>
                 <div className="text-xs text-[var(--app-faint)] mt-1 font-mono">
-                    Request: {match.requestProp.key} {match.requestProp.operator} {match.requestProp.values.join(', ')}
+                    Request: {match.requestProp.key} {match.requestProp.operator} {displayValues(match.requestProp.values)}
                     {' · '}
-                    Offer: {match.offerProp.key} {match.offerProp.operator} {match.offerProp.values.join(', ')}
+                    Offer: {match.offerProp.key} {match.offerProp.operator} {displayValues(match.offerProp.values)}
                 </div>
             </div>
         </div>

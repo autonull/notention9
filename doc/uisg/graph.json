@@ -1404,8 +1404,9 @@
         },
         "popover-reason": {
           "description": "Candidate: reason in a popover on demand.",
-          "status": "candidate",
-          "metrics": {}
+          "status": "archived",
+          "metrics": {},
+          "updatedAt": "2026-12-10T00:00:19.487Z"
         }
       },
       "defaultVariant": "expanded-reason"
@@ -1720,8 +1721,9 @@
         },
         "map-list-first": {
           "description": "Fix candidate: empty-state action/list first, map controls after.",
-          "status": "candidate",
-          "metrics": {}
+          "status": "archived",
+          "metrics": {},
+          "updatedAt": "2026-12-10T00:00:17.714Z"
         }
       },
       "defaultVariant": "map-pin-first"

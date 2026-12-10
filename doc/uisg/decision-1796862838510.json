@@ -1,0 +1,51 @@
+{
+  "runId": "1796862838510",
+  "decisions": [
+    {
+      "surface": "surface.propertyeditor",
+      "variant": "value-humanized",
+      "status": "PASS",
+      "hardGateFailures": [],
+      "softScore": 0.7988967299473213,
+      "metrics": {
+        "bundleSizeKb": 16155,
+        "chunkCount": 64,
+        "taskTimeMs": 60366,
+        "interactionCount": 10,
+        "errorCount": 0,
+        "toneViolations": 0,
+        "typeErrors": 0,
+        "accessibilityViolations": 0
+      },
+      "baseline": {
+        "bundleSizeKb": 16155,
+        "chunkCount": 64,
+        "taskTimeMs": 40133,
+        "interactionCount": 10,
+        "errorCount": 0,
+        "toneViolations": 0,
+        "typeErrors": 0,
+        "accessibilityViolations": 0
+      },
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 2,
+        "runId": "matrix_00MXGTOZDRH0GIZ3LBTR",
+        "gates": {
+          "privacyInvariants": true,
+          "planValid": true,
+          "actionEffectsValid": true
+        },
+        "a11yEvidence": "automated"
+      },
+      "evidenceStatus": "promotable",
+      "evidenceReasons": []
+    }
+  ],
+  "promoted": [
+    "surface.propertyeditor/value-humanized"
+  ],
+  "rejected": [],
+  "flagged": [],
+  "candidates": []
+}

@@ -5,12 +5,12 @@ pass same day). **This file is the single current plan.** TODO45 remains
 the historical record (objectives §0, catalogue, accelerants, P5 live
 there); do not append continuations to it — new work lands here.
 
-**Gate baseline (verified 2026-12-09, continuation #22):**
+**Gate baseline (verified 2026-12-10, continuation #23):**
 `pnpm uisg check` CHECK OK (0 findings, sync warnings 0, seeded
 regressions 9/9, dead modules 0, variant audit OK, variants export
 current), graph 267 nodes, flows 17/29 implemented, graph variant
-store 49 records (15 promoted / 5 candidate / 8 experimental /
-21 archived, §2e), metric nodes 13 implemented / 13 planned,
+store 49 records (15 promoted / 3 candidate / 8 experimental /
+23 archived, §2f), metric nodes 13 implemented / 13 planned,
 optimize 291 tests, core 1186 tests (1185 pass; 1 timing flake,
 standalone green), UI batched suites pass, all three typecheck
 programs 0. M1 demonstrated (U9): mobile board-fit active with no
@@ -212,6 +212,8 @@ traces × retries × parallel artifact dirs is the prime suspect),
 fix in `playwright.config.ts` (per-worker outputDir, or traces off for
 journeys project — video is already off), keep retries as seatbelt.
 **Exit:** 3 consecutive organize-notes matrix runs, zero flakes.
+**[met #23, §2f: traces off (journeys/mobile) + mobile workers:1;
+3 consecutive post-fix organize matrices 4/4 clean]**
 
 ### U8. Matrix run cost (M)
 The runner spawns `pnpm test:e2e` per cell (`runner.ts`): process +
@@ -435,6 +437,62 @@ audit → popover-reason disposition) → §3.3 catalogue modelling →
 §3.5 context cells → U7 flake / U8 matrix cost → §3.6–3.11. Caution
 tier (§3.9) still blocked on a simulated-evidence producer.
 
+## 2f. Continuation #23 — §3.2 audit dimensions done + U7 pulled forward (2026-12-10)
+
+- [x] **sidebar-tabs: rendered + journey + decide PASS.** ADR 021
+      (`doc/decisions/021-notesview-sidebar-tabs.md`): no
+      `NoteHistoryRail` API change; `NotesView` renders a section
+      tab bar (+ `ArrangeMenu`) in canvas modes instead of the rail.
+      Journey env assertions desktop+mobile (rail absent, tabs bar
+      visible, Trash tab returns rail in list mode). Matrix pair
+      4/4 + 4/4 (candidate `matrix_00MXGT3J2KGQOQI7LA0K`, baseline
+      docked `…00MXGT41KVRTBS34SS9G`) → decide PASS n=4
+      (`decision-1796861808968`). Stays `candidate` — promotion is a
+      separate step, queued with sidebar-collapsed.
+- [x] **map-list-first: archived.** Premise re-audit: shipped
+      `MapView` DOM-orders the empty-state overlay before the map
+      container and renders Drop Pin only when points exist — defect
+      already fixed. New journey test (no-location seed) asserts
+      empty-first DOM order + zero Drop Pin. Archive record in
+      `decisions.jsonl` (`variant-archive`); do not re-model.
+- [x] **value-humanized: rendered + journey + decide PASS.** Audit:
+      primary detail sites already format via `formatPropertyValue`
+      (chips/cards/previews/badges); remaining raw dumps were the
+      match detail lines in the hand `MatchItem` and — the shipped
+      rail path — the generated `MatchCard` from the item template.
+      Gated all nine template joins + hand twin on
+      `surface.propertyeditor` (`data-uisg-value-variant` marker;
+      editor inputs untouched). Unit proof (raw `2026-10-24` footer
+      vs humanized `24 Oct 2026`); journey asserts formatted
+      coordinates (`52.52, 13.405`, no raw dump) on the first card.
+      Matrix pair 2/2 + 2/2 (candidate `matrix_00MXGTOZDRH0GIZ3LBTR`,
+      baseline `…00MXGTQEGXD2EP5836BN`) → decide PASS n=2
+      (`decision-1796862838510`). Stays `candidate`.
+      Caution: `uisg generate --all` overwrites hand-edited
+      panel/status components — regen per-surface, revert spill.
+- [x] **popover-reason: archived.** Prune rule (§3.2): expanded-reason
+      promoted/settled; popover never rendered, no later round
+      unsettled it. Archive record in `decisions.jsonl`.
+- [x] **U7 pulled forward (blocked §3.2 matrices twice).** Root
+      causes: retain-on-failure traces race under parallel workers +
+      retries (`browserContext.close: ENOENT …trace` — the exact #19
+      flake, now triggered by the second organize test) → traces off
+      for journeys/mobile projects; mobile specs hardcode relay
+      `ws://localhost:7000` in settings → parallel workers
+      contaminate each other → mobile project `workers: 1`.
+      **Exit met:** 3 consecutive post-fix organize-notes matrix
+      runs 4/4 clean, zero flakes.
+- [x] **Verified:** `uisg check` OK (variant audit OK); optimize
+      291 tests; UI batched suites pass; UI tsc 0. Variant store:
+      49 records = 15 promoted / 3 candidate / 8 experimental /
+      23 archived.
+
+Remaining after #23, in order: §3.3 catalogue modelling → §3.5
+context cells → U8 matrix cost → §3.6–3.11. Caution tier (§3.9)
+still blocked on a simulated-evidence producer. Candidate
+promotions pending separate ≥2-context promote steps:
+sidebar-collapsed, sidebar-tabs, value-humanized (all decide-PASS).
+
 ## 3. Remaining work (in dependency order; size + exit gate per item)
 
 ### 3.1 Dimension-scoped defaults — pilot on notesview (M, ~1 d)
@@ -469,6 +527,9 @@ Render-first or archive, per dimension:
   dimension unsettled in a later matrix round; else archive (prune rule).
 **Exit per dimension:** rendering difference + journey assertion +
 decide PASS, or an archive decision record. No fifth state.
+**[done #23, §2f: tabs rendered+PASS (candidate), map-list-first
+archived (premise fixed), value-humanized rendered+PASS
+(candidate), popover-reason archived (prune rule)]**
 
 ### 3.3 Variant catalogue completeness (TODO45 §Catalogue, 13 rows)
 
@@ -684,7 +745,7 @@ gitignored local artifacts (U4) — never commit them; bundles live in
 export of the graph variant store: regenerate it via any variants mutation
 (check fails when stale, U2).
 
-## 6. Acceptance criteria (this plan; numbers current at #22)
+## 6. Acceptance criteria (this plan; numbers current at #23)
 
 - **Promotion integrity:** every `promoted` variant has a rendering
   difference, a journey assertion, a matrix cell, and a
@@ -713,6 +774,6 @@ export of the graph variant store: regenerate it via any variants mutation
 - **Usability (§2b):** zero dead modules in `uisg/` by importer audit
   **[met #20]**; one variant store **[met #20]**; promotion is one
   command **[met #20]**; no run artifacts tracked in git **[met #20]**;
-  matrix runs flake-free (U7 exit) within budget (U8) **[open]**;
+  matrix runs flake-free (U7 exit) **[met #23]** within budget (U8) **[open]**;
   M1 demonstrated — a per-context default active in a normal app load
   with no URL params (U9) **[met #21, §2d]**.

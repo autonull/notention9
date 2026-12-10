@@ -71,13 +71,22 @@ export default defineConfig({
             testIgnore: ['**/*.mobile.spec.ts'],
             use: {
                 viewport: {width: 1440, height: 900},
+                // U7: retain-on-failure traces race under parallel workers +
+                // retries (browserContext.close ENOENT on .trace), poisoning
+                // matrix cells. Screenshots still capture failures.
+                trace: 'off',
             },
         },
         {
             name: 'mobile',
             testMatch: 'journeys/**/*.mobile.spec.ts',
+            // Serial: mobile specs hardcode relay ws://localhost:7000 in
+            // settings, so parallel workers contaminate each other's relay
+            // state (U7 flake: decline/accept buttons never appear).
+            workers: 1,
             use: {
                 viewport: {width: 360, height: 640},
+                trace: 'off',
             },
         },
         {

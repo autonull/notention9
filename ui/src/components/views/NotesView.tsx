@@ -27,6 +27,14 @@ type Section = NotesSection;
 
 const SCROLL_KEY = 'notention-notes-scroll';
 
+/** Section tabs for the sidebar-tabs variant (ADR 021; mirrors the rail tablist). */
+const SIDEBAR_TABS: Array<{id: NotesSection; label: string}> = [
+    {id: 'all', label: 'All'},
+    {id: 'tasks', label: 'Tasks'},
+    {id: 'tags', label: 'Tags'},
+    {id: 'trash', label: 'Trash'},
+];
+
 export function NotesView() {
     const {selectedNote, updateNote} = useNotesView();
     const {
@@ -65,6 +73,8 @@ export function NotesView() {
     const sidebarVariant = useMemo(() => getSelectedVariant('surface.notesview', 'sidebar'), []);
     const boardVariant = useMemo(() => getSelectedVariant('surface.notesview', 'board'), []);
     const collapseRail = sidebarVariant === 'sidebar-collapsed' && modeSurface;
+    // sidebar-tabs (ADR 021): section tab bar replaces the rail in canvas modes.
+    const tabsRail = sidebarVariant === 'sidebar-tabs' && modeSurface;
 
     useEffect(() => {
         const saved = Number(sessionStorage.getItem(SCROLL_KEY) ?? '0');
@@ -199,7 +209,7 @@ export function NotesView() {
 
     return (
         <div className="flex h-full min-h-0" data-uisg-variant={uisgVariant ?? undefined} data-uisg-sidebar-variant={sidebarVariant ?? undefined} data-uisg-board-variant={boardVariant ?? undefined}>
-            {!collapseRail && (
+            {!collapseRail && !tabsRail && (
             <NoteHistoryRail
                 notes={filteredNotes}
                 counts={counts}
@@ -235,6 +245,32 @@ export function NotesView() {
                     <div className="flex h-full min-h-0 w-full flex-col">
                         {collapseRail && (
                             <div className="flex h-11 shrink-0 items-center gap-2 border-b border-[var(--app-line)] px-3" data-testid="notesview-collapsed-bar">
+                                <ArrangeMenu
+                                    mode={notesMode}
+                                    onModeChange={setNotesMode}
+                                    sortOrder={sortOrder}
+                                    onSortOrderChange={setSortOrder}
+                                    group={notesGroup}
+                                    onGroupChange={setNotesGroup}
+                                />
+                                <span className="ml-auto text-[11px] font-medium text-[var(--app-faint)]">{browseModeLabel(activeMode)}</span>
+                            </div>
+                        )}
+                        {tabsRail && (
+                            <div className="flex h-11 shrink-0 items-center gap-2 border-b border-[var(--app-line)] px-3" data-testid="notesview-tabs-bar" role="tablist" aria-label="Note filters">
+                                {SIDEBAR_TABS.map(tab => (
+                                    <button
+                                        key={tab.id}
+                                        type="button"
+                                        role="tab"
+                                        aria-selected={section === tab.id}
+                                        onClick={() => setNotesSection(tab.id)}
+                                        className={`flex h-7 min-w-0 shrink items-center gap-1 rounded-md px-1.5 text-[12px] font-medium transition-colors ${section === tab.id ? 'bg-[var(--app-raised)] text-[var(--app-text)]' : 'text-[var(--app-muted)] hover:bg-[var(--app-hover)] hover:text-[var(--app-text-secondary)]'}`}
+                                    >
+                                        <span className="truncate">{tab.label}</span>
+                                        <span className="text-[11px] tabular-nums text-[var(--app-faint)]">{counts[tab.id]}</span>
+                                    </button>
+                                ))}
                                 <ArrangeMenu
                                     mode={notesMode}
                                     onModeChange={setNotesMode}

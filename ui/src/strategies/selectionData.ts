@@ -118,7 +118,7 @@ export const SURFACE_SELECTION = {
     "variants": [
       {
         "id": "map-list-first",
-        "status": "candidate"
+        "status": "archived"
       },
       {
         "id": "map-pin-first",
@@ -141,7 +141,7 @@ export const SURFACE_SELECTION = {
       },
       {
         "id": "popover-reason",
-        "status": "candidate"
+        "status": "archived"
       }
     ]
   },

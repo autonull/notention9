@@ -26,6 +26,11 @@ test('organize notes across modes and sections at mobile width', async ({page}) 
         await page.getByRole('button', {name: 'Board', exact: true}).click();
         await expect(page.locator('[data-board-fit="true"]')).toBeVisible();
         await expect(page.locator('[data-uisg-board-variant="board-fit-columns"]')).toBeVisible();
+        if (notesVariant === 'sidebar-tabs') {
+            // ADR 021: section tab bar replaces the rail in canvas modes.
+            await expect(page.getByTestId('notesview-tabs-bar')).toBeVisible();
+            await expect(page.getByTestId('note-history-rail')).toHaveCount(0);
+        }
         await page.getByRole('button', {name: 'Notes', exact: true}).click();
     }
 

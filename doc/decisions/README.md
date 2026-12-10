@@ -21,6 +21,8 @@ Index of major architectural decisions. Each ADR is immutable once accepted.
 | [017](017-dual-prompt.md) | Dual Prompt Architecture | 2026-11-14 | Accepted |
 | [018](018-grammar-gating.md) | Grammar Gating with Auto-Probe | 2026-11-14 | Accepted |
 | [019](019-local-first-telemetry.md) | Local-First Telemetry | 2026-11-14 | Accepted |
+| [020](020-seam-roles.md) | Decide the Six Undefined Seams | 2026-12-08 | Accepted |
+| [021](021-notesview-sidebar-tabs.md) | Notesview Sidebar-Tabs Variant — NoteHistoryRail API Decision | 2026-12-09 | Accepted |
 
 ---
 

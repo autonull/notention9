@@ -9,6 +9,8 @@ import { Button } from '../ui/Button';
 import { tone } from '../../styles/tone';
 import { CheckCircleIcon, XCircleIcon, InfoIcon, ChevronDownIcon, ExternalLinkIcon, MessageSquareIcon, UserPlusIcon } from '../ui/icons';
 import type { Note, ScoredMatch, PropertyMatch, Property } from '@notention/core';
+import { formatPropertyValues } from '../../utils/propertyDisplay';
+import { getSelectedVariant } from '../../dev/generatedMatchCard';
 
 interface MatchItemProps {
     match: {
@@ -16,19 +18,19 @@ interface MatchItemProps {
         result: {
             score: number;
             matches: PropertyMatch[];
-            conflicts?: PropertyMatch[];
-            missing?: Property[];
+            conflicts?: PropertyMatch[] | undefined;
+            missing?: Property[] | undefined;
         };
-        direction?: string;
+        direction?: string | undefined;
     };
     isLocal: boolean;
-    isContact?: boolean;
-    onClick?: () => void;
-    onConnect?: () => void;
-    onChat?: () => void;
-    onRespond?: () => void;
-    onView?: () => void;
-    onExplanation?: (action: 'explained' | 'dismissed') => void;
+    isContact?: boolean | undefined;
+    onClick?: () => void | undefined;
+    onConnect?: () => void | undefined;
+    onChat?: () => void | undefined;
+    onRespond?: () => void | undefined;
+    onView?: () => void | undefined;
+    onExplanation?: (action: 'explained' | 'dismissed') => void | undefined;
 }
 
 const MATCH_TYPE_LABELS: Record<string, string> = {
@@ -70,6 +72,12 @@ export function MatchItem({
 
     const [showExplanation, setShowExplanation] = useState(false);
 
+    // value-humanized variant (TODO46 §3.2): detail values formatted for
+    // reading (dates, coordinates, ontology paths); default stays raw.
+    const valueVariant = getSelectedVariant('surface.propertyeditor');
+    const displayValues = (values: string[]): string =>
+        valueVariant === 'value-humanized' ? formatPropertyValues(values) : values.join(', ');
+
     return (
         <article
             className={cn(
@@ -80,6 +88,7 @@ export function MatchItem({
                 onClick && 'cursor-pointer'
             )}
             data-testid="match-item"
+            data-uisg-value-variant={valueVariant ?? undefined}
             data-selected={!!onClick}
             onClick={onClick}
             tabIndex={onClick ? 0 : undefined}
@@ -123,7 +132,7 @@ export function MatchItem({
                                         <div key={i} className="text-[12px] text-[var(--app-text-secondary)]">
                                             <span className="font-mono">{m.requestProp.key}</span>
                                             <span className="mx-1">{m.requestProp.operator}</span>
-                                            <span>{m.requestProp.values.join(', ')}</span>
+                                            <span>{displayValues(m.requestProp.values)}</span>
                                             {m.reason && (
                                                 <span className="ml-2 px-1.5 py-0.5 rounded text-xs bg-[var(--app-raised)]">
                                                     {formatExplanationReason(m.reason)}
@@ -146,9 +155,9 @@ export function MatchItem({
                                         <div key={i} className="text-[12px] text-[var(--color-danger)]">
                                             <span className="font-mono">{c.requestProp.key}</span>
                                             <span className="mx-1">{c.requestProp.operator}</span>
-                                            <span>expected {c.requestProp.values.join(', ')}</span>
+                                            <span>expected {displayValues(c.requestProp.values)}</span>
                                             <span className="ml-1">≠</span>
-                                            <span>{c.offerProp.values.join(', ')}</span>
+                                            <span>{displayValues(c.offerProp.values)}</span>
                                             {c.reason && (
                                                 <span className="ml-2 px-1.5 py-0.5 rounded text-xs bg-[var(--app-raised)]">
                                                     {formatExplanationReason(c.reason)}
@@ -171,7 +180,7 @@ export function MatchItem({
                                         <div key={i} className="text-[12px] text-[var(--color-warning)]">
                                             <span className="font-mono">{m.key}</span>
                                             <span className="mx-1">{m.operator}</span>
-                                            <span>{m.values.join(', ')}</span>
+                                            <span>{displayValues(m.values)}</span>
                                         </div>
                                     ))}
                                 </div>
@@ -204,20 +213,20 @@ export function MatchItem({
                                     <div key={i}>
                                         <span className="font-mono">{m.requestProp.key}</span>
                                         <span className="mx-1">{m.requestProp.operator}</span>
-                                        <span>{m.requestProp.values.join(', ')}</span>
+                                        <span>{displayValues(m.requestProp.values)}</span>
                                         {' → '}
-                                        <span className="font-medium">{m.offerProp.values.join(', ')}</span>
+                                        <span className="font-medium">{displayValues(m.offerProp.values)}</span>
                                         {m.reason && <span className="ml-2 text-[var(--app-muted)]">({formatExplanationReason(m.reason)})</span>}
                                     </div>
                                 ))}
                                 {result.conflicts?.map((c, i) => (
                                     <div key={i} className="text-[var(--color-danger)]">
-                                        CONFLICT: <span className="font-mono">{c.requestProp.key}</span> expected {c.requestProp.values.join(', ')} but got {c.offerProp.values.join(', ')}
+                                        CONFLICT: <span className="font-mono">{c.requestProp.key}</span> expected {displayValues(c.requestProp.values)} but got {displayValues(c.offerProp.values)}
                                     </div>
                                 ))}
                                 {result.missing?.map((m, i) => (
                                     <div key={i} className="text-[var(--color-warning)]">
-                                        MISSING: <span className="font-mono">{m.key}</span> {m.operator} {m.values.join(', ')}
+                                        MISSING: <span className="font-mono">{m.key}</span> {m.operator} {displayValues(m.values)}
                                     </div>
                                 ))}
                             </div>
