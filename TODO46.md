@@ -1144,6 +1144,61 @@ gates the flows). StrategyResolver revival conditions above.
 `mobile-header` folded test is matrix-selectable via its flow.
 §3.10 gated items unchanged; §3.9 unchanged.
 
+## 2o. Continuation #32 — runner-less registered specs closed (sync 4, retire 5), skeleton-preview failure observed (2026-12-10)
+- [x] **Last runner-less registered specs closed (§2n Remaining).**
+      Audit vs shipped UI + `SemanticState` (route/note/editor/review/
+      validation/dialogs/pendingConfirmations/matches/conflicts — no
+      `nextSteps`/`networkFeed`/`notes`/`arrange-dialog`/`notesMode`/
+      `notesSection`/`exportBlob`/`skill*` paths exist):
+  - **Synced + serial PASS** (new file-backed runners): `next-steps`
+    (strip visible → exact-name `Add` (avoids Add-detail strict-mode
+    collision) → `Edit detail` dialog consequent; missing-property
+    apply *opens the editor*, it does not apply — `useNextSteps`
+    handler), `empty-state-notes-all` (firstNote preset CTA → Note
+    title editor; `createNote` title is `''`, not `'New Note'`),
+    `empty-state-network` (rewritten to shipped semantics:
+    `network-empty-shortcuts` → `Create a note to publish` →
+    `first-note-shortcuts`; the real CTA carries no
+    `empty-state-primary-cta` testid), `backup-and-restore`
+    (`#/settings/data` deep link; `Export JSON` click).
+  - **Retired** (registration deleted; hand-built specs remain the
+    matrix record so graph journey links stay satisfied):
+    `match-and-respond` (sync attempted: seed-geometry `matches.length`
+    is real and `Show explanation` (Matches-tab label; `Why this
+    match?` is the rail `MatchItem` variant) + `Respond` work, but
+    respond creates+selects a response note whose status stays `open`
+    — `note.status='matched'` never lands within 15 s; golden-path
+    executor spec + hand-built mobile spec already prove respond),
+    `organize-notes` (`arrange-dialog`/`notesMode`/`notesSection`
+    fictional ×5; hand-built + remodelled graph steps are the record),
+    `network-discover` (`networkFeed`/`notes` fictional; premise needs
+    a post-seed relay publish the executor cannot perform),
+    `skill-approval` (`skillDialogOpen`/`Complete` fictional;
+    `skill-test-run` ×N cards ambiguous under executor `Target`
+    semantics; hand-built proves the full path),
+    `empty-state-matches` (no `matches` view exists — `View` union is
+    notes/settings/uisg-dev/help; graph journey link removed, flow
+    stays planned §3.10).
+  - Zero runner-less registrations remain: all 14 `journeys.ts`
+    registrations have file-backed runners (16 non-skeleton runner
+    files incl. mcp-contract/replay).
+- [x] **Observed, not fixed (pre-existing since #29):** skeleton
+      preview execution for remodelled flows fails serially
+      (`match-and-respond`: skeleton journey expects
+      `skeleton-run-step.*` testids the `GeneratedSkeleton` preview
+      never renders). Evidence unaffected (matrix resolves hand-built
+      first); fix = preview run-step support — separate scope.
+- [x] **Verified:** `uisg check` CHECK OK (skeleton regen); optimize
+      313 passed; UI tsc 0; optimize serial PASS ×4 (next-steps,
+      empty-state-notes-all, empty-state-network, backup-and-restore).
+      No ui/src logic changes (GeneratedSkeleton regen only) —
+      batched UI suites not re-run; core untouched.
+
+Remaining after #32: guided help actions (overlay/navigate-return
+redesign). Skeleton-preview run-step support (above). StrategyResolver
+revival conditions (§2n). Registered-spec debt category closed.
+§3.10 gated items unchanged; §3.9 unchanged.
+
 ## 3. Remaining work (in dependency order; size + exit gate per item)
 
 ### 3.1 Dimension-scoped defaults — pilot on notesview (M, ~1 d)
@@ -1567,6 +1622,12 @@ export of the graph variant store: regenerate it via any variants mutation
   wizard), 4 retired with graph links removed (help-interactive/
   contextual, mobile-property-editor, help-video-captions); flows stay
   planned per §3.10 (executor-verified specs ≠ implemented flows)]**
+  **[#32: runner-less registered specs all closed — 4 synced+verified
+  (next-steps, empty-state-notes-all/network, backup-and-restore), 5
+  retired to hand-built record (match-and-respond sync attempted,
+  seed-geometry status premise false; organize-notes, network-discover,
+  skill-approval fictional state paths; empty-state-matches no such
+  view). Zero runner-less registrations remain]**
 - **Metrics:** zero planned metric nodes (§3.7) **[met #24: 13 planned
   deleted with revival costs recorded; 13 implemented+wired]**; axe
   critical/serious 0; typecheck 0; time-to-first-match ≤ golden-path

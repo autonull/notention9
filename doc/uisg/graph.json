@@ -643,8 +643,7 @@
       "source": [],
       "type": "flow",
       "entry": "step.empty-state-matches.0",
-      "outcome": "User has no matches",
-      "journey": "empty-state-matches"
+      "outcome": "User has no matches"
     },
     {
       "id": "step.empty-state-matches.0",

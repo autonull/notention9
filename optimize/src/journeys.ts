@@ -187,51 +187,7 @@ register(
         .build()
 );
 
-// --- Match + Next-Step Journeys (TODO45 P1.1: candidate flows promoted) ---
-
-const matchNeedNote: Note = {
-    id: 'match-need-note',
-    title: 'Need a React developer in Berlin',
-    content: 'Looking for a React developer in Berlin for a two-week project.',
-    tags: ['request'],
-    properties: [{ key: 'skill', operator: 'contains', values: ['React'] }],
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-    source: { type: 'user', identifier: 'user-default', timestamp: Date.now() },
-    privacy: 'private',
-    priority: 1,
-};
-
-const matchOfferNote: Note = {
-    id: 'match-offer-note',
-    title: 'React developer available',
-    content: 'I am a React developer in Berlin with TypeScript.',
-    tags: ['offer'],
-    properties: [{ key: 'skill', operator: 'contains', values: ['React', 'TypeScript'] }],
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-    source: { type: 'user', identifier: 'user-default', timestamp: Date.now() },
-    privacy: 'private',
-    priority: 1,
-};
-
-register(
-    journey()
-        .id('match-and-respond')
-        .intent('Respond to an explained match')
-        .version(1)
-        .journeysTouched('match', 'respond')
-        .seed({ notes: [matchNeedNote, matchOfferNote], settings: baseSettings })
-        .navigate('#/notes/match-need-note')
-        .act(makeTarget('role', 'tab', { name: 'Matches' }), 'click')
-        .wait('matches.length', 1, 5000)
-        .act(makeTarget('role', 'button', { name: 'Why this match?' }), 'click')
-        .act(makeTarget('role', 'button', { name: 'Respond' }), 'click')
-        .wait('note.status', 'matched', 5000)
-        .capture('match-responded')
-        .status('ready')
-        .build()
-);
+// --- Next-Step Journey (TODO45 P1.1: candidate flow promoted) ---
 
 const nextStepSeedNote: Note = {
     id: 'journey-job-request',
@@ -256,13 +212,12 @@ register(
         .intent('Apply a next-step suggestion')
         .version(1)
         .journeysTouched('next-steps')
-        .seed({ notes: [nextStepSeedNote], settings: baseSettings })
+        .seed({ notes: [nextStepSeedNote], settings: { ...baseSettings, developerMode: true } })
         .navigate('#/notes/journey-job-request')
-        .act(makeTarget('role', 'tab', { name: 'Next' }), 'click')
-        .wait('nextSteps.length', 1, 10000)
-        .act(makeTarget('role', 'button', { name: 'Add' }), 'click')
-        .wait('note.properties', 'budget', 5000)
-        .capture('next-step-applied')
+        .assertVisible(makeTarget('testId', 'next-step-strip'))
+        .act(makeTarget('role', 'button', { name: 'Add', exact: true }), 'click')
+        .assertVisible(makeTarget('role', 'dialog', { name: 'Edit detail' }))
+        .capture('next-step-editor-opened')
         .status('ready')
         .build()
 );
@@ -367,9 +322,9 @@ register(
         .journeysTouched('empty-state', 'onboarding')
         .seed(emptyBase)
         .navigate('#/notes')
+        .assertVisible(makeTarget('testId', 'empty-state-primary-cta'))
         .act(makeTarget('testId', 'empty-state-primary-cta'), 'click')
-        .wait('note.title', 'New Note', 5000)
-        .assert('note.title', 'New Note')
+        .assertVisible(makeTarget('role', 'textbox', { name: 'Note title' }))
         .capture('empty-state-notes-cta-clicked')
         .status('ready')
         .build()
@@ -378,116 +333,20 @@ register(
 register(
     journey()
         .id('empty-state-network')
-        .intent('User has no network connections')
+        .intent('Empty network feed offers create-a-note path back to notes')
         .version(1)
         .journeysTouched('empty-state', 'network')
         .seed(emptyBase)
         .navigate('#/network')
-        .act(makeTarget('testId', 'empty-state-primary-cta'), 'click')
-        .wait('note.title', 'New Note', 5000)
-        .assert('note.title', 'New Note')
+        .assertVisible(makeTarget('testId', 'network-empty-shortcuts'))
+        .act(makeTarget('role', 'button', { name: 'Create a note to publish' }), 'click')
+        .assertVisible(makeTarget('testId', 'first-note-shortcuts'))
         .capture('empty-state-network-cta-clicked')
         .status('ready')
         .build()
 );
 
-register(
-    journey()
-        .id('empty-state-matches')
-        .intent('User has no matches')
-        .version(1)
-        .journeysTouched('empty-state', 'matches')
-        .seed(emptyBase)
-        .navigate('#/matches')
-        .act(makeTarget('testId', 'empty-state-primary-cta'), 'click')
-        .wait('note.title', 'New Note', 5000)
-        .assert('note.title', 'New Note')
-        .capture('empty-state-matches-cta-clicked')
-        .status('ready')
-        .build()
-);
-
 // --- Candidate Flow Journeys (TODO45 P1.1) ---
-
-// Sample notes for organize-notes
-const organizeNotes: Note[] = [
-    testNote,
-    {
-        ...testNote,
-        id: 'organize-note-2',
-        title: 'Task: Review PR',
-        tags: ['task'],
-        properties: [{ key: 'type', operator: 'is', values: ['work/task'] }],
-    },
-    {
-        ...testNote,
-        id: 'organize-note-3',
-        title: 'Idea: New feature',
-        tags: ['idea'],
-        properties: [{ key: 'type', operator: 'is', values: ['personal/idea'] }],
-    },
-];
-
-const organizeBase: { notes: Note[]; settings: Partial<AppSettings> } = { notes: organizeNotes, settings: baseSettings };
-
-register(
-    journey()
-        .id('organize-notes')
-        .intent('Organize notes across modes')
-        .version(1)
-        .journeysTouched('organize', 'layout', 'trash')
-        .seed(organizeBase)
-        .navigate('#/notes')
-        // Switch to board mode
-        .act(makeTarget('testId', 'arrange-trigger'), 'click')
-        .wait('arrange-dialog', true, 3000)
-        .act(makeTarget('role', 'button', { name: 'Board' }), 'click')
-        .wait('notesMode', 'board', 3000)
-        .assert('notesMode', 'board')
-        // Switch to map mode
-        .act(makeTarget('testId', 'arrange-trigger'), 'click')
-        .wait('arrange-dialog', true, 3000)
-        .act(makeTarget('role', 'button', { name: 'Map' }), 'click')
-        .wait('notesMode', 'map', 3000)
-        .assert('notesMode', 'map')
-        // Switch to timeline mode
-        .act(makeTarget('testId', 'arrange-trigger'), 'click')
-        .wait('arrange-dialog', true, 3000)
-        .act(makeTarget('role', 'button', { name: 'Timeline' }), 'click')
-        .wait('notesMode', 'timeline', 3000)
-        .assert('notesMode', 'timeline')
-        // Go to trash section
-        .act(makeTarget('role', 'tab', { name: 'Trash' }), 'click')
-        .wait('notesSection', 'trash', 3000)
-        .assert('notesSection', 'trash')
-        // Back to all
-        .act(makeTarget('role', 'tab', { name: 'All' }), 'click')
-        .wait('notesSection', 'all', 3000)
-        .assert('notesSection', 'all')
-        .capture('notes-organized')
-        .status('ready')
-        .build()
-);
-
-// Network discover - needs network notes to be available
-const networkBase: { notes: Note[]; settings: Partial<AppSettings> } = { notes: [], settings: { ...demoSettings, ontology: DEFAULT_ONTOLOGY } };
-
-register(
-    journey()
-        .id('network-discover')
-        .intent('Discover and save a public note')
-        .version(1)
-        .journeysTouched('network', 'discover')
-        .seed(networkBase)
-        .navigate('#/network')
-        .wait('networkFeed.length', 1, 15000)
-        .act(makeTarget('role', 'button', { name: 'Save' }), 'click') // Save forks the feed item locally (no confirmation dialog)
-        .wait('notes.length', 1, 5000)
-        .assert('notes.length', 1)
-        .capture('network-note-saved')
-        .status('ready')
-        .build()
-);
 
 // Backup and restore
 const backupBase: { notes: Note[]; settings: Partial<AppSettings> } = { notes: [testNote], settings: baseSettings };
@@ -499,35 +358,12 @@ register(
         .version(1)
         .journeysTouched('settings', 'data', 'backup')
         .seed(backupBase)
-        .navigate('#/settings')
-        .act(makeTarget('testId', 'settings-search'), 'fill', 'data')
-        .act(makeTarget('role', 'tab', { name: 'Data Management' }), 'click')
+        .navigate('#/settings/data')
+        .assertVisible(makeTarget('role', 'button', { name: 'Export JSON' }))
         .act(makeTarget('role', 'button', { name: 'Export JSON' }), 'click')
-        .wait('exportBlob', true, 10000)
-        .assert('exportBlob', true)
         .capture('workspace-exported')
         .status('ready')
         .build()
 );
 
-// Skill approval
-const skillBase: { notes: Note[]; settings: Partial<AppSettings> } = { notes: [], settings: { ...baseSettings, aiEnabled: true } };
-
-register(
-    journey()
-        .id('skill-approval')
-        .intent('Approve and execute a skill')
-        .version(1)
-        .journeysTouched('skills', 'approval')
-        .seed(skillBase)
-        .navigate('#/settings/skills')
-        .act(makeTarget('testId', 'skill-test-run'), 'click') // Test run requests approval for external actions
-        .wait('skillDialogOpen', true, 15000) // Wait for a skill approval dialog
-        .act(makeTarget('role', 'button', { name: 'Approve & Execute' }), 'click')
-        .wait('skillExecutionComplete', true, 30000)
-        .assert('skillExecutionComplete', true)
-        .capture('skill-approved-executed')
-        .status('ready')
-        .build()
-);
 
