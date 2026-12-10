@@ -137,7 +137,9 @@ export class TopicLoader {
 
   // Load full topic from cache or fetch
   async loadTopic(topicId: string): Promise<HelpTopic | null> {
-    const cacheKey = `${this.locale}:${topicId}`;
+    // Readers (getTopic/getAllTopics) key the cache by bare topicId;
+    // a locale-prefixed key here made every cache lookup miss.
+    const cacheKey = topicId;
     
     if (this.cache.has(cacheKey)) {
       return this.cache.get(cacheKey)!;

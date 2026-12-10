@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, useMemo } from 'react';
+import { useState, useCallback, useEffect, useMemo, useSyncExternalStore } from 'react';
 import { helpEngine, progressStore, getProgressStore, ProgressStore, type HelpTopic, type HelpCategory, type HelpSearchResult, type HelpProgress, type HelpAnalyticsEvent, type HelpSettings } from '@/lib/helpConfig';
 
 export interface UseHelpReturn {
@@ -48,10 +48,24 @@ function getStore(): ProgressStore {
   return progressStore ?? getProgressStore();
 }
 
+// Current-topic selection is app-level state shared by every useHelp()
+// consumer (sidebar sets it, renderer/card/feedback read it); a
+// per-hook useState left each component with its own disconnected copy.
+let currentTopicIdState: string | null = null;
+const topicListeners = new Set<() => void>();
+const subscribeToCurrentTopic = (listener: () => void) => {
+  topicListeners.add(listener);
+  return () => { topicListeners.delete(listener); };
+};
+const setCurrentTopicState = (topicId: string | null) => {
+  currentTopicIdState = topicId;
+  topicListeners.forEach(listener => listener());
+};
+
 export function useHelp(): UseHelpReturn {
   const [topics] = useState(() => helpEngine.getAllTopics());
   const [categories] = useState(() => helpEngine.getCategories());
-  const [currentTopicId, setCurrentTopicId] = useState<string | null>(null);
+  const currentTopicId = useSyncExternalStore(subscribeToCurrentTopic, () => currentTopicIdState);
   const [progressMap, setProgressMap] = useState<Map<string, HelpProgress>>(new Map());
   const store = getStore();
   
@@ -69,14 +83,14 @@ export function useHelp(): UseHelpReturn {
   }, [store]);
 
   const setCurrentTopic = useCallback((topicId: string | null) => {
-    setCurrentTopicId(topicId);
+    setCurrentTopicState(topicId);
     if (topicId) {
       store.startTopic(topicId);
     }
   }, [store]);
 
   const openTopic = useCallback((topicId: string) => {
-    setCurrentTopicId(topicId);
+    setCurrentTopicState(topicId);
     store.startTopic(topicId);
   }, [store]);
 

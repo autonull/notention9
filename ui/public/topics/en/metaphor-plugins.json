@@ -35,7 +35,7 @@
       "id": "step-3",
       "type": "explanation",
       "title": "Plugins vs Skills vs Metaphors",
-      "description": "Plugins extend Notention's core functionality. Skills are AI workflows that process notes. Metaphors define how concepts are displayed. Together they let you customize Notention for any workflow.",
+      "description": "Plugins extend Notention's core functionality. Skills are AI workflows that process notes. Metaphors define how concepts are displayed. Together they let you customize Notention for any workflow."
     },
     {
       "id": "step-4",
@@ -50,13 +50,13 @@
       "id": "step-5",
       "type": "explanation",
       "title": "Creating Custom Metaphors",
-      "description": "You can create custom metaphors by defining a name, icon, color, category, and property schema. The system will generate a UI component automatically.",
+      "description": "You can create custom metaphors by defining a name, icon, color, category, and property schema. The system will generate a UI component automatically."
     },
     {
       "id": "step-6",
       "type": "explanation",
       "title": "Plugin System",
-      "description": "Plugins can add new metaphors, skills, commands, and UI components. They are loaded at startup and integrate seamlessly with the core app.",
+      "description": "Plugins can add new metaphors, skills, commands, and UI components. They are loaded at startup and integrate seamlessly with the core app."
     },
     {
       "id": "step-7",

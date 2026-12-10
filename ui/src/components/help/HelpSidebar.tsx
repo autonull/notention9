@@ -11,7 +11,7 @@ export interface HelpSidebarProps {
 }
 
 export function HelpSidebar({ className, onTopicSelect, onSearch }: HelpSidebarProps) {
-  const { categories, topics, search, getProgress, currentTopicId } = useHelp();
+  const { categories, topics, search, getProgress, currentTopicId, setCurrentTopic } = useHelp();
   const [expandedCategories, setExpandedCategories] = useState<Set<string>>(new Set(['getting-started', 'core-skills']));
   const [searchQuery, setSearchQuery] = useState('');
   const [showSearchResults, setShowSearchResults] = useState(false);
@@ -52,7 +52,7 @@ export function HelpSidebar({ className, onTopicSelect, onSearch }: HelpSidebarP
     return (
       <button
         key={topicId}
-        onClick={() => { onTopicSelect?.(topicId); setShowSearchResults(false); }}
+        onClick={() => { setCurrentTopic(topicId); onTopicSelect?.(topicId); setShowSearchResults(false); }}
         className={cn(
           'w-full text-left px-3 py-2 rounded-lg transition-colors',
           'hover:bg-[var(--app-raised)] focus:outline-none focus:ring-2 focus:ring-[var(--app-accent)]',
@@ -87,7 +87,7 @@ export function HelpSidebar({ className, onTopicSelect, onSearch }: HelpSidebarP
               searchResults.map(result => (
                 <button
                   key={result.topicId}
-                  onClick={() => { onTopicSelect?.(result.topicId); setShowSearchResults(false); setSearchQuery(''); }}
+                  onClick={() => { setCurrentTopic(result.topicId); onTopicSelect?.(result.topicId); setShowSearchResults(false); setSearchQuery(''); }}
                   className="w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-[var(--app-raised)] transition-colors"
                   data-testid={`search-result-${result.topicId}`}
                 >

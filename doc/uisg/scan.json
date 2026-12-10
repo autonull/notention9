@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "scannedAt": "2026-12-03T08:55:34.217Z",
+  "scannedAt": "2026-12-10T13:37:22.280Z",
   "surfaces": [
     {
       "id": "surface.quickcapture",
@@ -43,11 +43,35 @@
       ]
     },
     {
+      "id": "surface.matchcard",
+      "component": "MatchCard",
+      "file": "ui/src/components/items/MatchCard.tsx",
+      "exports": [
+        "MatchCard"
+      ]
+    },
+    {
       "id": "surface.localmatchespanel",
       "component": "LocalMatchesPanel",
       "file": "ui/src/components/assistant/LocalMatchesPanel.tsx",
       "exports": [
         "LocalMatchesPanel"
+      ]
+    },
+    {
+      "id": "surface.notesview",
+      "component": "NotesView",
+      "file": "ui/src/components/views/NotesView.tsx",
+      "exports": [
+        "NotesView"
+      ]
+    },
+    {
+      "id": "surface.nextstepcard",
+      "component": "NextStepCard",
+      "file": "ui/src/components/next-steps/NextStepCard.tsx",
+      "exports": [
+        "NextStepCard"
       ]
     },
     {
@@ -107,137 +131,17 @@
       ]
     },
     {
-      "id": "surface.conditionalautomationview",
-      "component": "ConditionalAutomationView",
-      "file": "ui/src/components/items/ConditionalAutomationView.tsx",
+      "id": "surface.helpsystem",
+      "component": "HelpSystem",
+      "file": "ui/src/components/help/HelpSystem.tsx",
       "exports": [
-        "ConditionalAutomationView"
-      ]
-    },
-    {
-      "id": "surface.confirmationmodal",
-      "component": "ConfirmationModal",
-      "file": "ui/src/components/items/ConfirmationModal.tsx",
-      "exports": [
-        "ConfirmationModal"
-      ]
-    },
-    {
-      "id": "surface.emptystate",
-      "component": "EmptyState",
-      "file": "ui/src/components/items/EmptyState.tsx",
-      "exports": [
-        "EmptyState"
-      ]
-    },
-    {
-      "id": "surface.errordisplay",
-      "component": "ErrorDisplay",
-      "file": "ui/src/components/items/ErrorDisplay.tsx",
-      "exports": [
-        "ErrorDisplay"
-      ]
-    },
-    {
-      "id": "surface.loadingspinner",
-      "component": "LoadingSpinner",
-      "file": "ui/src/components/items/LoadingSpinner.tsx",
-      "exports": [
-        "LoadingSpinner"
-      ]
-    },
-    {
-      "id": "surface.mapview",
-      "component": "MapView",
-      "file": "ui/src/components/items/MapView.tsx",
-      "exports": [
-        "MapView"
-      ]
-    },
-    {
-      "id": "surface.mobilecapture",
-      "component": "MobileCapture",
-      "file": "ui/src/components/items/MobileCapture.tsx",
-      "exports": [
-        "MobileCapture"
-      ]
-    },
-    {
-      "id": "surface.networkview",
-      "component": "NetworkView",
-      "file": "ui/src/components/items/NetworkView.tsx",
-      "exports": [
-        "NetworkView"
-      ]
-    },
-    {
-      "id": "surface.notecontextrail",
-      "component": "NoteContextRail",
-      "file": "ui/src/components/items/NoteContextRail.tsx",
-      "exports": [
-        "NoteContextRail"
-      ]
-    },
-    {
-      "id": "surface.notesview",
-      "component": "NotesView",
-      "file": "ui/src/components/items/NotesView.tsx",
-      "exports": [
-        "NotesView"
-      ]
-    },
-    {
-      "id": "surface.ontologyview",
-      "component": "OntologyView",
-      "file": "ui/src/components/items/OntologyView.tsx",
-      "exports": [
-        "OntologyView"
-      ]
-    },
-    {
-      "id": "surface.rejecteddisplay",
-      "component": "RejectedDisplay",
-      "file": "ui/src/components/items/RejectedDisplay.tsx",
-      "exports": [
-        "RejectedDisplay"
-      ]
-    },
-    {
-      "id": "surface.settingsview",
-      "component": "SettingsView",
-      "file": "ui/src/components/items/SettingsView.tsx",
-      "exports": [
-        "SettingsView"
-      ]
-    },
-    {
-      "id": "surface.skillmanagementview",
-      "component": "SkillManagementView",
-      "file": "ui/src/components/items/SkillManagementView.tsx",
-      "exports": [
-        "SkillManagementView"
-      ]
-    },
-    {
-      "id": "surface.timelineview",
-      "component": "TimelineView",
-      "file": "ui/src/components/items/TimelineView.tsx",
-      "exports": [
-        "TimelineView"
-      ]
-    },
-    {
-      "id": "surface.toast",
-      "component": "Toast",
-      "file": "ui/src/components/items/Toast.tsx",
-      "exports": [
-        "Toast"
+        "HelpSystem"
       ]
     },
     {
       "id": "surface.matchitem",
       "component": "MatchItem",
-      "file": "ui/src/components/match/MatchItem.tsx",
+      "file": "ui/src/components/items/MatchItem.tsx",
       "exports": [
         "MatchItem"
       ]
@@ -248,6 +152,14 @@
       "file": "ui/src/components/modals/ShareReviewModal.tsx",
       "exports": [
         "ShareReviewModal"
+      ]
+    },
+    {
+      "id": "surface.notecontextrail",
+      "component": "NoteContextRail",
+      "file": "ui/src/components/note/NoteContextRail.tsx",
+      "exports": [
+        "NoteContextRail"
       ]
     },
     {
@@ -267,11 +179,27 @@
       ]
     },
     {
+      "id": "surface.settingsdirectory",
+      "component": "SettingsDirectory",
+      "file": "ui/src/components/patterns/SettingsDirectory.tsx",
+      "exports": [
+        "SettingsDirectory"
+      ]
+    },
+    {
       "id": "surface.unifiedselector",
       "component": "UnifiedSelector",
       "file": "ui/src/components/properties/UnifiedSelector.tsx",
       "exports": [
         "UnifiedSelector"
+      ]
+    },
+    {
+      "id": "surface.skillmanagementview",
+      "component": "SkillManagementView",
+      "file": "ui/src/components/skills/SkillManagementView.tsx",
+      "exports": [
+        "SkillManagementView"
       ]
     },
     {
@@ -296,6 +224,86 @@
       "file": "ui/src/components/status/OfflineBanner.tsx",
       "exports": [
         "OfflineBanner"
+      ]
+    },
+    {
+      "id": "surface.mapview",
+      "component": "MapView",
+      "file": "ui/src/components/views/MapView.tsx",
+      "exports": [
+        "MapView"
+      ]
+    },
+    {
+      "id": "surface.networkview",
+      "component": "NetworkView",
+      "file": "ui/src/components/views/NetworkView.tsx",
+      "exports": [
+        "NetworkView"
+      ]
+    },
+    {
+      "id": "surface.ontologyview",
+      "component": "OntologyView",
+      "file": "ui/src/components/views/OntologyView.tsx",
+      "exports": [
+        "OntologyView"
+      ]
+    },
+    {
+      "id": "surface.settingsview",
+      "component": "SettingsView",
+      "file": "ui/src/components/views/SettingsView.tsx",
+      "exports": [
+        "SettingsView"
+      ]
+    },
+    {
+      "id": "surface.timelineview",
+      "component": "TimelineView",
+      "file": "ui/src/components/views/TimelineView.tsx",
+      "exports": [
+        "TimelineView"
+      ]
+    },
+    {
+      "id": "surface.conditionalautomationview",
+      "component": "ConditionalAutomationView",
+      "file": "ui/src/generated/items/ConditionalAutomationView.tsx",
+      "exports": [
+        "ConditionalAutomationView"
+      ]
+    },
+    {
+      "id": "surface.confirmationmodal",
+      "component": "ConfirmationModal",
+      "file": "ui/src/generated/items/ConfirmationModal.tsx",
+      "exports": [
+        "ConfirmationModal"
+      ]
+    },
+    {
+      "id": "surface.emptystate",
+      "component": "EmptyState",
+      "file": "ui/src/generated/items/EmptyState.tsx",
+      "exports": [
+        "EmptyState"
+      ]
+    },
+    {
+      "id": "surface.loadingspinner",
+      "component": "LoadingSpinner",
+      "file": "ui/src/generated/items/LoadingSpinner.tsx",
+      "exports": [
+        "LoadingSpinner"
+      ]
+    },
+    {
+      "id": "surface.toast",
+      "component": "Toast",
+      "file": "ui/src/generated/items/Toast.tsx",
+      "exports": [
+        "Toast"
       ]
     }
   ],
@@ -443,205 +451,70 @@
       "file": "core/src/schemas/generated/seam-definitions.ts"
     },
     {
+      "role": "match",
+      "strategies": [
+        "MatchCard"
+      ],
+      "file": "core/src/schemas/generated/seam-definitions.ts"
+    },
+    {
       "role": "layout",
       "strategies": [
         "LocalMatchesPanel"
       ],
       "file": "core/src/schemas/generated/seam-definitions.ts"
+    },
+    {
+      "role": "layout",
+      "strategies": [
+        "NotesView"
+      ],
+      "file": "core/src/schemas/generated/seam-definitions.ts"
+    },
+    {
+      "role": "intent",
+      "strategies": [
+        "NextStepCard"
+      ],
+      "file": "core/src/schemas/generated/seam-definitions.ts"
+    },
+    {
+      "role": "display",
+      "strategies": [
+        "NotesView",
+        "ArrangeMenu"
+      ],
+      "file": "core/src/schemas/generated/seam-definitions.ts"
+    },
+    {
+      "role": "explain",
+      "strategies": [
+        "MatchItem"
+      ],
+      "file": "core/src/schemas/generated/seam-definitions.ts"
+    },
+    {
+      "role": "ontology",
+      "strategies": [
+        "OntologyView"
+      ],
+      "file": "core/src/schemas/generated/seam-definitions.ts"
+    },
+    {
+      "role": "render",
+      "strategies": [
+        "MetaphorRenderer"
+      ],
+      "file": "core/src/schemas/generated/seam-definitions.ts"
     }
   ],
-  "journeys": [
-    {
-      "id": "capture-and-edit",
-      "version": 1,
-      "intent": "capture a note and edit its properties",
-      "status": "ready",
-      "steps": 0,
-      "file": "optimize/src/journeys.ts"
-    },
-    {
-      "id": "capture-and-edit-keyboard",
-      "version": 1,
-      "intent": "capture a note and edit its properties using keyboard only",
-      "status": "ready",
-      "steps": 0,
-      "file": "optimize/src/journeys.ts"
-    },
-    {
-      "id": "capture-and-edit-palette",
-      "version": 1,
-      "intent": "capture a note and edit its properties through command palettes",
-      "status": "ready",
-      "steps": 0,
-      "file": "optimize/src/journeys.ts"
-    },
-    {
-      "id": "publish-gate",
-      "version": 1,
-      "intent": "verify publish gate requires confirmation for private notes",
-      "status": "ready",
-      "steps": 0,
-      "file": "optimize/src/journeys.ts"
-    },
-    {
-      "id": "ontology-conflict",
-      "version": 1,
-      "intent": "verify ontology conflict detection",
-      "status": "ready",
-      "steps": 0,
-      "file": "optimize/src/journeys.ts"
-    },
-    {
-      "id": "golden-path",
-      "version": 1,
-      "intent": "first-time user writes a request and an offer note, sees a relevant explained match",
-      "status": "ready",
-      "steps": 0,
-      "file": "optimize/src/journeys.ts"
-    },
-    {
-      "id": "help-system-completion",
-      "version": 1,
-      "intent": "User completes a help topic from start to finish",
-      "status": "ready",
-      "steps": 0,
-      "file": "optimize/src/journeys.ts"
-    },
-    {
-      "id": "help-search",
-      "version": 1,
-      "intent": "User searches for help topic",
-      "status": "ready",
-      "steps": 0,
-      "file": "optimize/src/journeys.ts"
-    },
-    {
-      "id": "help-video",
-      "version": 1,
-      "intent": "User watches help video",
-      "status": "ready",
-      "steps": 0,
-      "file": "optimize/src/journeys.ts"
-    },
-    {
-      "id": "help-video-captions",
-      "version": 1,
-      "intent": "User enables captions while watching a help video",
-      "status": "ready",
-      "steps": 0,
-      "file": "optimize/src/journeys.ts"
-    },
-    {
-      "id": "help-interactive",
-      "version": 1,
-      "intent": "User completes interactive demo",
-      "status": "ready",
-      "steps": 0,
-      "file": "optimize/src/journeys.ts"
-    },
-    {
-      "id": "help-progress",
-      "version": 1,
-      "intent": "User tracks progress across topics",
-      "status": "ready",
-      "steps": 0,
-      "file": "optimize/src/journeys.ts"
-    },
-    {
-      "id": "help-contextual",
-      "version": 1,
-      "intent": "Help appears contextually (idle, error, feature gate)",
-      "status": "ready",
-      "steps": 0,
-      "file": "optimize/src/journeys.ts"
-    },
-    {
-      "id": "mobile-property-editor",
-      "version": 1,
-      "intent": "User edits property on mobile",
-      "status": "ready",
-      "steps": 0,
-      "file": "optimize/src/journeys.ts"
-    },
-    {
-      "id": "mobile-arrange-menu",
-      "version": 1,
-      "intent": "User arranges items via bottom sheet",
-      "status": "ready",
-      "steps": 0,
-      "file": "optimize/src/journeys.ts"
-    },
-    {
-      "id": "mobile-context-rail",
-      "version": 1,
-      "intent": "User navigates context rail",
-      "status": "ready",
-      "steps": 0,
-      "file": "optimize/src/journeys.ts"
-    },
-    {
-      "id": "mobile-map",
-      "version": 1,
-      "intent": "User interacts with map on mobile",
-      "status": "ready",
-      "steps": 0,
-      "file": "optimize/src/journeys.ts"
-    },
-    {
-      "id": "mobile-header",
-      "version": 1,
-      "intent": "User opens sidebar via hamburger",
-      "status": "ready",
-      "steps": 0,
-      "file": "optimize/src/journeys.ts"
-    },
-    {
-      "id": "empty-state-notes-all",
-      "version": 1,
-      "intent": "New user sees empty notes view",
-      "status": "ready",
-      "steps": 0,
-      "file": "optimize/src/journeys.ts"
-    },
-    {
-      "id": "empty-state-network",
-      "version": 1,
-      "intent": "User has no network connections",
-      "status": "ready",
-      "steps": 0,
-      "file": "optimize/src/journeys.ts"
-    },
-    {
-      "id": "empty-state-matches",
-      "version": 1,
-      "intent": "User has no matches",
-      "status": "ready",
-      "steps": 0,
-      "file": "optimize/src/journeys.ts"
-    },
-    {
-      "id": "settings-task",
-      "version": 1,
-      "intent": "User completes a settings task",
-      "status": "ready",
-      "steps": 0,
-      "file": "optimize/src/journeys.ts"
-    },
-    {
-      "id": "settings-wizard",
-      "version": 1,
-      "intent": "First-run user completes settings wizard",
-      "status": "ready",
-      "steps": 0,
-      "file": "optimize/src/journeys.ts"
-    }
-  ],
+  "journeys": [],
   "strategies": [
     {
       "id": "quick-capture",
       "seam": "capture",
       "component": "QuickCapture",
-      "file": "ui/src/components/dashboard/QuickCapture.tsx"
+      "file": "ui/src/ui/src/components/dashboard/QuickCapture.tsx"
     },
     {
       "id": "property-form",
@@ -653,31 +526,49 @@
       "id": "describe-it-composer",
       "seam": "capture",
       "component": "DescribeItComposer",
-      "file": "ui/src/components/editor/DescribeItComposer.tsx"
+      "file": "ui/src/ui/src/components/editor/DescribeItComposer.tsx"
     },
     {
       "id": "template-selector",
       "seam": "capture",
       "component": "TemplateSelector",
-      "file": "ui/src/components/editor/TemplateSelector.tsx"
+      "file": "ui/src/ui/src/components/editor/TemplateSelector.tsx"
     },
     {
       "id": "tag-input",
       "seam": "elicit",
       "component": "TagInput",
-      "file": "ui/src/components/editor/TagInput.tsx"
+      "file": "ui/src/ui/src/components/editor/TagInput.tsx"
     },
     {
       "id": "inline-detail",
       "seam": "elicit",
       "component": "InlineDetailStrategy",
-      "file": "ui/src/strategies/InlineDetailStrategy.tsx"
+      "file": "ui/src/ui/src/strategies/InlineDetailStrategy.tsx"
+    },
+    {
+      "id": "match-card",
+      "seam": "match",
+      "component": "MatchCard",
+      "file": "ui/src/ui/src/components/items/MatchCard.tsx"
     },
     {
       "id": "local-matches-panel",
       "seam": "layout",
       "component": "LocalMatchesPanel",
-      "file": "ui/src/components/assistant/LocalMatchesPanel.tsx"
+      "file": "ui/src/ui/src/components/assistant/LocalMatchesPanel.tsx"
+    },
+    {
+      "id": "notes-view",
+      "seam": "layout",
+      "component": "NotesView",
+      "file": "ui/src/ui/src/components/views/NotesView.tsx"
+    },
+    {
+      "id": "next-step-card",
+      "seam": "intent",
+      "component": "NextStepCard",
+      "file": "ui/src/ui/src/components/next-steps/NextStepCard.tsx"
     }
   ],
   "components": [
@@ -707,14 +598,6 @@
       "file": "ui/src/components/MainView.tsx",
       "exports": [
         "MainView"
-      ]
-    },
-    {
-      "name": "StrategyResolver",
-      "file": "ui/src/components/StrategyResolver.tsx",
-      "exports": [
-        "StrategyResolver",
-        "SEAM_ROLES"
       ]
     },
     {
@@ -775,8 +658,14 @@
       "name": "BasePanel",
       "file": "ui/src/components/base/BasePanel.tsx",
       "exports": [
-        "BasePanel",
-        "CollapsiblePanel"
+        "BasePanel"
+      ]
+    },
+    {
+      "name": "BaseStatus",
+      "file": "ui/src/components/base/BaseStatus.tsx",
+      "exports": [
+        "BaseStatus"
       ]
     },
     {
@@ -865,13 +754,6 @@
       "file": "ui/src/components/editor/DescribeItComposer.tsx",
       "exports": [
         "DescribeItComposer"
-      ]
-    },
-    {
-      "name": "DescribeItPromo",
-      "file": "ui/src/components/editor/DescribeItPromo.tsx",
-      "exports": [
-        "DescribeItPromo"
       ]
     },
     {
@@ -1001,34 +883,6 @@
       ]
     },
     {
-      "name": "DescribeItComposer",
-      "file": "ui/src/components/editors/DescribeItComposer.tsx",
-      "exports": [
-        "DescribeItComposer"
-      ]
-    },
-    {
-      "name": "EditorManager",
-      "file": "ui/src/components/editors/EditorManager.tsx",
-      "exports": [
-        "EditorManager"
-      ]
-    },
-    {
-      "name": "PropertyEditor",
-      "file": "ui/src/components/editors/PropertyEditor.tsx",
-      "exports": [
-        "PropertyEditor"
-      ]
-    },
-    {
-      "name": "PropertyEditorMobile",
-      "file": "ui/src/components/editors/PropertyEditorMobile.tsx",
-      "exports": [
-        "PropertyEditorMobile"
-      ]
-    },
-    {
       "name": "HelpFeedback",
       "file": "ui/src/components/help/HelpFeedback.tsx",
       "exports": [
@@ -1085,6 +939,13 @@
       ]
     },
     {
+      "name": "HelpSystemWrapper",
+      "file": "ui/src/components/help/HelpSystemWrapper.tsx",
+      "exports": [
+        "HelpSystemWrapper"
+      ]
+    },
+    {
       "name": "HelpTopicCard",
       "file": "ui/src/components/help/HelpTopicCard.tsx",
       "exports": [
@@ -1106,83 +967,6 @@
       ]
     },
     {
-      "name": "AppShell",
-      "file": "ui/src/components/items/AppShell.tsx",
-      "exports": [
-        "AppShell"
-      ]
-    },
-    {
-      "name": "AutomationsView",
-      "file": "ui/src/components/items/AutomationsView.tsx",
-      "exports": [
-        "AutomationsView"
-      ]
-    },
-    {
-      "name": "CommandPalette",
-      "file": "ui/src/components/items/CommandPalette.tsx",
-      "exports": [
-        "CommandPalette"
-      ]
-    },
-    {
-      "name": "ConditionalAutomationView",
-      "file": "ui/src/components/items/ConditionalAutomationView.tsx",
-      "exports": [
-        "ConditionalAutomationView"
-      ]
-    },
-    {
-      "name": "ConfirmationModal",
-      "file": "ui/src/components/items/ConfirmationModal.tsx",
-      "exports": [
-        "ConfirmationModal"
-      ]
-    },
-    {
-      "name": "EditorManager",
-      "file": "ui/src/components/items/EditorManager.tsx",
-      "exports": [
-        "EditorManager"
-      ]
-    },
-    {
-      "name": "EmptyState",
-      "file": "ui/src/components/items/EmptyState.tsx",
-      "exports": [
-        "EmptyState"
-      ]
-    },
-    {
-      "name": "ErrorDisplay",
-      "file": "ui/src/components/items/ErrorDisplay.tsx",
-      "exports": [
-        "ErrorDisplay"
-      ]
-    },
-    {
-      "name": "LoadingSpinner",
-      "file": "ui/src/components/items/LoadingSpinner.tsx",
-      "exports": [
-        "LoadingSpinner"
-      ]
-    },
-    {
-      "name": "MainView",
-      "file": "ui/src/components/items/MainView.tsx",
-      "exports": [
-        "MainView"
-      ]
-    },
-    {
-      "name": "MapView",
-      "file": "ui/src/components/items/MapView.tsx",
-      "exports": [
-        "MapView"
-      ]
-    },
-    {
       "name": "MatchCard",
       "file": "ui/src/components/items/MatchCard.tsx",
       "exports": [
@@ -1190,136 +974,10 @@
       ]
     },
     {
-      "name": "MobileCapture",
-      "file": "ui/src/components/items/MobileCapture.tsx",
+      "name": "MatchItem",
+      "file": "ui/src/components/items/MatchItem.tsx",
       "exports": [
-        "MobileCapture"
-      ]
-    },
-    {
-      "name": "NetworkView",
-      "file": "ui/src/components/items/NetworkView.tsx",
-      "exports": [
-        "NetworkView"
-      ]
-    },
-    {
-      "name": "NoMatch",
-      "file": "ui/src/components/items/NoMatch.tsx",
-      "exports": [
-        "NoMatch"
-      ]
-    },
-    {
-      "name": "NoteContextRail",
-      "file": "ui/src/components/items/NoteContextRail.tsx",
-      "exports": [
-        "NoteContextRail"
-      ]
-    },
-    {
-      "name": "NotesView",
-      "file": "ui/src/components/items/NotesView.tsx",
-      "exports": [
-        "NotesView"
-      ]
-    },
-    {
-      "name": "OntologyView",
-      "file": "ui/src/components/items/OntologyView.tsx",
-      "exports": [
-        "OntologyView"
-      ]
-    },
-    {
-      "name": "PageSurface",
-      "file": "ui/src/components/items/PageSurface.tsx",
-      "exports": [
-        "PageSurface"
-      ]
-    },
-    {
-      "name": "PermissionDenied",
-      "file": "ui/src/components/items/PermissionDenied.tsx",
-      "exports": [
-        "PermissionDenied"
-      ]
-    },
-    {
-      "name": "PropertyEditor",
-      "file": "ui/src/components/items/PropertyEditor.tsx",
-      "exports": [
-        "PropertyEditor"
-      ]
-    },
-    {
-      "name": "PublishReady",
-      "file": "ui/src/components/items/PublishReady.tsx",
-      "exports": [
-        "PublishReady"
-      ]
-    },
-    {
-      "name": "QuickCapture",
-      "file": "ui/src/components/items/QuickCapture.tsx",
-      "exports": [
-        "QuickCapture"
-      ]
-    },
-    {
-      "name": "RejectedDisplay",
-      "file": "ui/src/components/items/RejectedDisplay.tsx",
-      "exports": [
-        "RejectedDisplay"
-      ]
-    },
-    {
-      "name": "SaveState",
-      "file": "ui/src/components/items/SaveState.tsx",
-      "exports": [
-        "SaveState"
-      ]
-    },
-    {
-      "name": "SettingsView",
-      "file": "ui/src/components/items/SettingsView.tsx",
-      "exports": [
-        "SettingsView"
-      ]
-    },
-    {
-      "name": "SkillManagementView",
-      "file": "ui/src/components/items/SkillManagementView.tsx",
-      "exports": [
-        "SkillManagementView"
-      ]
-    },
-    {
-      "name": "TagInput",
-      "file": "ui/src/components/items/TagInput.tsx",
-      "exports": [
-        "TagInput"
-      ]
-    },
-    {
-      "name": "TemplateSelector",
-      "file": "ui/src/components/items/TemplateSelector.tsx",
-      "exports": [
-        "TemplateSelector"
-      ]
-    },
-    {
-      "name": "TimelineView",
-      "file": "ui/src/components/items/TimelineView.tsx",
-      "exports": [
-        "TimelineView"
-      ]
-    },
-    {
-      "name": "Toast",
-      "file": "ui/src/components/items/Toast.tsx",
-      "exports": [
-        "Toast"
+        "MatchItem"
       ]
     },
     {
@@ -1724,6 +1382,13 @@
       ]
     },
     {
+      "name": "BooleanWidget",
+      "file": "ui/src/components/properties/widgets/BooleanWidget.tsx",
+      "exports": [
+        "BooleanWidget"
+      ]
+    },
+    {
       "name": "CurrencyWidget",
       "file": "ui/src/components/properties/widgets/CurrencyWidget.tsx",
       "exports": [
@@ -1906,13 +1571,6 @@
       ]
     },
     {
-      "name": "SettingsDirectory",
-      "file": "ui/src/components/settings/SettingsDirectory.tsx",
-      "exports": [
-        "SettingsDirectory"
-      ]
-    },
-    {
       "name": "SettingsWizard",
       "file": "ui/src/components/settings/SettingsWizard.tsx",
       "exports": [
@@ -2011,6 +1669,31 @@
       ]
     },
     {
+      "name": "Default",
+      "file": "ui/src/components/ui/Avatar.stories.tsx",
+      "exports": [
+        "Default",
+        "WithImage",
+        "Small",
+        "Large",
+        "ExtraLarge",
+        "ExtraSmall",
+        "AllSizes",
+        "Square",
+        "Rounded",
+        "WithStatusOnline",
+        "WithStatusOffline",
+        "WithStatusBusy",
+        "WithStatusAway",
+        "StatusPositions",
+        "WithBorder",
+        "LongName",
+        "SingleName",
+        "SpecialCharacters",
+        "UserList"
+      ]
+    },
+    {
       "name": "Avatar",
       "file": "ui/src/components/ui/Avatar.tsx",
       "exports": [
@@ -2025,11 +1708,43 @@
       ]
     },
     {
+      "name": "Primary",
+      "file": "ui/src/components/ui/Button.stories.tsx",
+      "exports": [
+        "Primary",
+        "Secondary",
+        "Ghost",
+        "Danger",
+        "Link",
+        "Small",
+        "Large",
+        "Disabled",
+        "Loading",
+        "FullWidth",
+        "AllVariants",
+        "AllSizes"
+      ]
+    },
+    {
       "name": "Button",
       "file": "ui/src/components/ui/Button.tsx",
       "exports": [
         "Button",
         "IconButton"
+      ]
+    },
+    {
+      "name": "Default",
+      "file": "ui/src/components/ui/Card.stories.tsx",
+      "exports": [
+        "Default",
+        "WithHeader",
+        "Outlined",
+        "Elevated",
+        "Filled",
+        "Interactive",
+        "CardGrid",
+        "WithFooter"
       ]
     },
     {
@@ -2110,12 +1825,50 @@
       ]
     },
     {
+      "name": "FeedbackWidgetWithNote",
+      "file": "ui/src/components/ui/FeedbackWidgetWithNote.tsx",
+      "exports": [
+        "FeedbackWidgetWithNote"
+      ]
+    },
+    {
+      "name": "Default",
+      "file": "ui/src/components/ui/Icon.stories.tsx",
+      "exports": [
+        "Default",
+        "AllIcons",
+        "CommonIcons",
+        "AllSizes",
+        "WithColors",
+        "InteractiveIcons",
+        "NavigationIcons",
+        "EditorIcons",
+        "AllIconsGrid"
+      ]
+    },
+    {
       "name": "BaseIcon",
       "file": "ui/src/components/ui/Icon.tsx",
       "exports": [
         "BaseIcon",
         "OutlineIcon",
         "SolidIcon"
+      ]
+    },
+    {
+      "name": "Default",
+      "file": "ui/src/components/ui/Input.stories.tsx",
+      "exports": [
+        "Default",
+        "WithLabel",
+        "WithError",
+        "WithHint",
+        "Disabled",
+        "Required",
+        "Small",
+        "Large",
+        "AllTypes",
+        "FormExample"
       ]
     },
     {
@@ -2130,6 +1883,19 @@
       "file": "ui/src/components/ui/InputModal.tsx",
       "exports": [
         "InputModal"
+      ]
+    },
+    {
+      "name": "Default",
+      "file": "ui/src/components/ui/Modal.stories.tsx",
+      "exports": [
+        "Default",
+        "WithActions",
+        "Small",
+        "Large",
+        "FullScreen",
+        "NoCloseButton",
+        "FormModal"
       ]
     },
     {
@@ -2170,6 +1936,28 @@
       "file": "ui/src/components/ui/ResizablePane.tsx",
       "exports": [
         "PaneResizer"
+      ]
+    },
+    {
+      "name": "Default",
+      "file": "ui/src/components/ui/Select.stories.tsx",
+      "exports": [
+        "Default",
+        "WithLabel",
+        "WithValue",
+        "WithError",
+        "WithHint",
+        "Disabled",
+        "Required",
+        "Multiple",
+        "Searchable",
+        "Clearable",
+        "Grouped",
+        "Small",
+        "Large",
+        "AllSizes",
+        "WithGroupsAndSearch",
+        "FormExample"
       ]
     },
     {
@@ -2221,6 +2009,22 @@
       ]
     },
     {
+      "name": "Success",
+      "file": "ui/src/components/ui/Toast.stories.tsx",
+      "exports": [
+        "Success",
+        "Error",
+        "Warning",
+        "Info",
+        "WithAction",
+        "Persistent",
+        "AllVariants",
+        "DifferentPositions",
+        "LongMessage",
+        "NoAutoDismiss"
+      ]
+    },
+    {
       "name": "Toast",
       "file": "ui/src/components/ui/Toast.tsx",
       "exports": [
@@ -2233,6 +2037,986 @@
       "file": "ui/src/components/ui/Toggle.tsx",
       "exports": [
         "Toggle"
+      ]
+    },
+    {
+      "name": "AlertCircleIcon",
+      "file": "ui/src/components/ui/icons/AlertCircleIcon.tsx",
+      "exports": [
+        "AlertCircleIcon"
+      ]
+    },
+    {
+      "name": "AlertTriangleIcon",
+      "file": "ui/src/components/ui/icons/AlertTriangleIcon.tsx",
+      "exports": [
+        "AlertTriangleIcon"
+      ]
+    },
+    {
+      "name": "ArrowDownIcon",
+      "file": "ui/src/components/ui/icons/ArrowDownIcon.tsx",
+      "exports": [
+        "ArrowDownIcon"
+      ]
+    },
+    {
+      "name": "ArrowLeftIcon",
+      "file": "ui/src/components/ui/icons/ArrowLeftIcon.tsx",
+      "exports": [
+        "ArrowLeftIcon"
+      ]
+    },
+    {
+      "name": "ArrowPathIcon",
+      "file": "ui/src/components/ui/icons/ArrowPathIcon.tsx",
+      "exports": [
+        "ArrowPathIcon"
+      ]
+    },
+    {
+      "name": "ArrowRightIcon",
+      "file": "ui/src/components/ui/icons/ArrowRightIcon.tsx",
+      "exports": [
+        "ArrowRightIcon"
+      ]
+    },
+    {
+      "name": "ArrowUpDownIcon",
+      "file": "ui/src/components/ui/icons/ArrowUpDownIcon.tsx",
+      "exports": [
+        "ArrowUpDownIcon"
+      ]
+    },
+    {
+      "name": "ArrowUpIcon",
+      "file": "ui/src/components/ui/icons/ArrowUpIcon.tsx",
+      "exports": [
+        "ArrowUpIcon"
+      ]
+    },
+    {
+      "name": "ArrowUpTrayIcon",
+      "file": "ui/src/components/ui/icons/ArrowUpTrayIcon.tsx",
+      "exports": [
+        "ArrowUpTrayIcon"
+      ]
+    },
+    {
+      "name": "BellIcon",
+      "file": "ui/src/components/ui/icons/BellIcon.tsx",
+      "exports": [
+        "BellIcon"
+      ]
+    },
+    {
+      "name": "BoldIcon",
+      "file": "ui/src/components/ui/icons/BoldIcon.tsx",
+      "exports": [
+        "BoldIcon"
+      ]
+    },
+    {
+      "name": "BoltIcon",
+      "file": "ui/src/components/ui/icons/BoltIcon.tsx",
+      "exports": [
+        "BoltIcon"
+      ]
+    },
+    {
+      "name": "BookOpenIcon",
+      "file": "ui/src/components/ui/icons/BookOpenIcon.tsx",
+      "exports": [
+        "BookOpenIcon"
+      ]
+    },
+    {
+      "name": "BrainIcon",
+      "file": "ui/src/components/ui/icons/BrainIcon.tsx",
+      "exports": [
+        "BrainIcon"
+      ]
+    },
+    {
+      "name": "BriefcaseIcon",
+      "file": "ui/src/components/ui/icons/BriefcaseIcon.tsx",
+      "exports": [
+        "BriefcaseIcon"
+      ]
+    },
+    {
+      "name": "CCIcon",
+      "file": "ui/src/components/ui/icons/CCIcon.tsx",
+      "exports": [
+        "CCIcon"
+      ]
+    },
+    {
+      "name": "CalendarIcon",
+      "file": "ui/src/components/ui/icons/CalendarIcon.tsx",
+      "exports": [
+        "CalendarIcon"
+      ]
+    },
+    {
+      "name": "ChartBarIcon",
+      "file": "ui/src/components/ui/icons/ChartBarIcon.tsx",
+      "exports": [
+        "ChartBarIcon"
+      ]
+    },
+    {
+      "name": "ChatIcon",
+      "file": "ui/src/components/ui/icons/ChatIcon.tsx",
+      "exports": [
+        "ChatIcon"
+      ]
+    },
+    {
+      "name": "CheckCircleIcon",
+      "file": "ui/src/components/ui/icons/CheckCircleIcon.tsx",
+      "exports": [
+        "CheckCircleIcon"
+      ]
+    },
+    {
+      "name": "CheckIcon",
+      "file": "ui/src/components/ui/icons/CheckIcon.tsx",
+      "exports": [
+        "CheckIcon"
+      ]
+    },
+    {
+      "name": "ChevronDownIcon",
+      "file": "ui/src/components/ui/icons/ChevronDownIcon.tsx",
+      "exports": [
+        "ChevronDownIcon"
+      ]
+    },
+    {
+      "name": "ChevronLeftIcon",
+      "file": "ui/src/components/ui/icons/ChevronLeftIcon.tsx",
+      "exports": [
+        "ChevronLeftIcon"
+      ]
+    },
+    {
+      "name": "ChevronRightIcon",
+      "file": "ui/src/components/ui/icons/ChevronRightIcon.tsx",
+      "exports": [
+        "ChevronRightIcon"
+      ]
+    },
+    {
+      "name": "ChevronUpIcon",
+      "file": "ui/src/components/ui/icons/ChevronUpIcon.tsx",
+      "exports": [
+        "ChevronUpIcon"
+      ]
+    },
+    {
+      "name": "ClipboardIcon",
+      "file": "ui/src/components/ui/icons/ClipboardIcon.tsx",
+      "exports": [
+        "ClipboardIcon"
+      ]
+    },
+    {
+      "name": "ClockIcon",
+      "file": "ui/src/components/ui/icons/ClockIcon.tsx",
+      "exports": [
+        "ClockIcon"
+      ]
+    },
+    {
+      "name": "CodeBlockIcon",
+      "file": "ui/src/components/ui/icons/CodeBlockIcon.tsx",
+      "exports": [
+        "CodeBlockIcon"
+      ]
+    },
+    {
+      "name": "CodeBracketsIcon",
+      "file": "ui/src/components/ui/icons/CodeBracketsIcon.tsx",
+      "exports": [
+        "CodeBracketsIcon"
+      ]
+    },
+    {
+      "name": "CodeIcon",
+      "file": "ui/src/components/ui/icons/CodeIcon.tsx",
+      "exports": [
+        "CodeIcon"
+      ]
+    },
+    {
+      "name": "CogIcon",
+      "file": "ui/src/components/ui/icons/CogIcon.tsx",
+      "exports": [
+        "CogIcon"
+      ]
+    },
+    {
+      "name": "ColumnsIcon",
+      "file": "ui/src/components/ui/icons/ColumnsIcon.tsx",
+      "exports": [
+        "ColumnsIcon"
+      ]
+    },
+    {
+      "name": "CpuChipIcon",
+      "file": "ui/src/components/ui/icons/CpuChipIcon.tsx",
+      "exports": [
+        "CpuChipIcon"
+      ]
+    },
+    {
+      "name": "CubeIcon",
+      "file": "ui/src/components/ui/icons/CubeIcon.tsx",
+      "exports": [
+        "CubeIcon"
+      ]
+    },
+    {
+      "name": "CubeTransparentIcon",
+      "file": "ui/src/components/ui/icons/CubeTransparentIcon.tsx",
+      "exports": [
+        "CubeTransparentIcon"
+      ]
+    },
+    {
+      "name": "CurrencyDollarIcon",
+      "file": "ui/src/components/ui/icons/CurrencyDollarIcon.tsx",
+      "exports": [
+        "CurrencyDollarIcon"
+      ]
+    },
+    {
+      "name": "DatabaseIcon",
+      "file": "ui/src/components/ui/icons/DatabaseIcon.tsx",
+      "exports": [
+        "DatabaseIcon"
+      ]
+    },
+    {
+      "name": "DocumentDuplicateIcon",
+      "file": "ui/src/components/ui/icons/DocumentDuplicateIcon.tsx",
+      "exports": [
+        "DocumentDuplicateIcon"
+      ]
+    },
+    {
+      "name": "DownloadIcon",
+      "file": "ui/src/components/ui/icons/DownloadIcon.tsx",
+      "exports": [
+        "DownloadIcon"
+      ]
+    },
+    {
+      "name": "EditIcon",
+      "file": "ui/src/components/ui/icons/EditIcon.tsx",
+      "exports": [
+        "EditIcon"
+      ]
+    },
+    {
+      "name": "EllipsisVerticalIcon",
+      "file": "ui/src/components/ui/icons/EllipsisVerticalIcon.tsx",
+      "exports": [
+        "EllipsisVerticalIcon"
+      ]
+    },
+    {
+      "name": "EnterIcon",
+      "file": "ui/src/components/ui/icons/EnterIcon.tsx",
+      "exports": [
+        "EnterIcon"
+      ]
+    },
+    {
+      "name": "EscapeIcon",
+      "file": "ui/src/components/ui/icons/EscapeIcon.tsx",
+      "exports": [
+        "EscapeIcon"
+      ]
+    },
+    {
+      "name": "ExclamationTriangleIcon",
+      "file": "ui/src/components/ui/icons/ExclamationTriangleIcon.tsx",
+      "exports": [
+        "ExclamationTriangleIcon"
+      ]
+    },
+    {
+      "name": "ExternalLinkIcon",
+      "file": "ui/src/components/ui/icons/ExternalLinkIcon.tsx",
+      "exports": [
+        "ExternalLinkIcon"
+      ]
+    },
+    {
+      "name": "EyeIcon",
+      "file": "ui/src/components/ui/icons/EyeIcon.tsx",
+      "exports": [
+        "EyeIcon"
+      ]
+    },
+    {
+      "name": "FileTextIcon",
+      "file": "ui/src/components/ui/icons/FileTextIcon.tsx",
+      "exports": [
+        "FileTextIcon"
+      ]
+    },
+    {
+      "name": "FolderIcon",
+      "file": "ui/src/components/ui/icons/FolderIcon.tsx",
+      "exports": [
+        "FolderIcon"
+      ]
+    },
+    {
+      "name": "GitBranchIcon",
+      "file": "ui/src/components/ui/icons/GitBranchIcon.tsx",
+      "exports": [
+        "GitBranchIcon"
+      ]
+    },
+    {
+      "name": "GitCompareIcon",
+      "file": "ui/src/components/ui/icons/GitCompareIcon.tsx",
+      "exports": [
+        "GitCompareIcon"
+      ]
+    },
+    {
+      "name": "GlobeIcon",
+      "file": "ui/src/components/ui/icons/GlobeIcon.tsx",
+      "exports": [
+        "GlobeIcon"
+      ]
+    },
+    {
+      "name": "GridIcon",
+      "file": "ui/src/components/ui/icons/GridIcon.tsx",
+      "exports": [
+        "GridIcon"
+      ]
+    },
+    {
+      "name": "Heading1Icon",
+      "file": "ui/src/components/ui/icons/Heading1Icon.tsx",
+      "exports": [
+        "Heading1Icon"
+      ]
+    },
+    {
+      "name": "Heading2Icon",
+      "file": "ui/src/components/ui/icons/Heading2Icon.tsx",
+      "exports": [
+        "Heading2Icon"
+      ]
+    },
+    {
+      "name": "Heading3Icon",
+      "file": "ui/src/components/ui/icons/Heading3Icon.tsx",
+      "exports": [
+        "Heading3Icon"
+      ]
+    },
+    {
+      "name": "HeartIcon",
+      "file": "ui/src/components/ui/icons/HeartIcon.tsx",
+      "exports": [
+        "HeartIcon"
+      ]
+    },
+    {
+      "name": "HelpCircleIcon",
+      "file": "ui/src/components/ui/icons/HelpCircleIcon.tsx",
+      "exports": [
+        "HelpCircleIcon"
+      ]
+    },
+    {
+      "name": "HelpIcon",
+      "file": "ui/src/components/ui/icons/HelpIcon.tsx",
+      "exports": [
+        "HelpIcon"
+      ]
+    },
+    {
+      "name": "HistoryIcon",
+      "file": "ui/src/components/ui/icons/HistoryIcon.tsx",
+      "exports": [
+        "HistoryIcon"
+      ]
+    },
+    {
+      "name": "HomeIcon",
+      "file": "ui/src/components/ui/icons/HomeIcon.tsx",
+      "exports": [
+        "HomeIcon"
+      ]
+    },
+    {
+      "name": "HorizontalRuleIcon",
+      "file": "ui/src/components/ui/icons/HorizontalRuleIcon.tsx",
+      "exports": [
+        "HorizontalRuleIcon"
+      ]
+    },
+    {
+      "name": "InboxIcon",
+      "file": "ui/src/components/ui/icons/InboxIcon.tsx",
+      "exports": [
+        "InboxIcon"
+      ]
+    },
+    {
+      "name": "InfoIcon",
+      "file": "ui/src/components/ui/icons/InfoIcon.tsx",
+      "exports": [
+        "InfoIcon"
+      ]
+    },
+    {
+      "name": "InformationCircleIcon",
+      "file": "ui/src/components/ui/icons/InformationCircleIcon.tsx",
+      "exports": [
+        "InformationCircleIcon"
+      ]
+    },
+    {
+      "name": "ItalicIcon",
+      "file": "ui/src/components/ui/icons/ItalicIcon.tsx",
+      "exports": [
+        "ItalicIcon"
+      ]
+    },
+    {
+      "name": "KeyIcon",
+      "file": "ui/src/components/ui/icons/KeyIcon.tsx",
+      "exports": [
+        "KeyIcon"
+      ]
+    },
+    {
+      "name": "KeyboardIcon",
+      "file": "ui/src/components/ui/icons/KeyboardIcon.tsx",
+      "exports": [
+        "KeyboardIcon"
+      ]
+    },
+    {
+      "name": "LightBulbIcon",
+      "file": "ui/src/components/ui/icons/LightBulbIcon.tsx",
+      "exports": [
+        "LightBulbIcon"
+      ]
+    },
+    {
+      "name": "LinkIcon",
+      "file": "ui/src/components/ui/icons/LinkIcon.tsx",
+      "exports": [
+        "LinkIcon"
+      ]
+    },
+    {
+      "name": "ListIcon",
+      "file": "ui/src/components/ui/icons/ListIcon.tsx",
+      "exports": [
+        "ListIcon"
+      ]
+    },
+    {
+      "name": "ListOlIcon",
+      "file": "ui/src/components/ui/icons/ListOlIcon.tsx",
+      "exports": [
+        "ListOlIcon"
+      ]
+    },
+    {
+      "name": "ListUlIcon",
+      "file": "ui/src/components/ui/icons/ListUlIcon.tsx",
+      "exports": [
+        "ListUlIcon"
+      ]
+    },
+    {
+      "name": "LoadingSpinner",
+      "file": "ui/src/components/ui/icons/LoadingSpinner.tsx",
+      "exports": [
+        "LoadingSpinner"
+      ]
+    },
+    {
+      "name": "LockIcon",
+      "file": "ui/src/components/ui/icons/LockIcon.tsx",
+      "exports": [
+        "LockIcon"
+      ]
+    },
+    {
+      "name": "MagicWandIcon",
+      "file": "ui/src/components/ui/icons/MagicWandIcon.tsx",
+      "exports": [
+        "MagicWandIcon"
+      ]
+    },
+    {
+      "name": "MapIcon",
+      "file": "ui/src/components/ui/icons/MapIcon.tsx",
+      "exports": [
+        "MapIcon"
+      ]
+    },
+    {
+      "name": "MapPinIcon",
+      "file": "ui/src/components/ui/icons/MapPinIcon.tsx",
+      "exports": [
+        "MapPinIcon"
+      ]
+    },
+    {
+      "name": "MaximizeIcon",
+      "file": "ui/src/components/ui/icons/MaximizeIcon.tsx",
+      "exports": [
+        "MaximizeIcon"
+      ]
+    },
+    {
+      "name": "MenuIcon",
+      "file": "ui/src/components/ui/icons/MenuIcon.tsx",
+      "exports": [
+        "MenuIcon"
+      ]
+    },
+    {
+      "name": "MergeIcon",
+      "file": "ui/src/components/ui/icons/MergeIcon.tsx",
+      "exports": [
+        "MergeIcon"
+      ]
+    },
+    {
+      "name": "MessageIcon",
+      "file": "ui/src/components/ui/icons/MessageIcon.tsx",
+      "exports": [
+        "MessageIcon"
+      ]
+    },
+    {
+      "name": "MessageSquareIcon",
+      "file": "ui/src/components/ui/icons/MessageSquareIcon.tsx",
+      "exports": [
+        "MessageSquareIcon"
+      ]
+    },
+    {
+      "name": "MicrophoneIcon",
+      "file": "ui/src/components/ui/icons/MicrophoneIcon.tsx",
+      "exports": [
+        "MicrophoneIcon"
+      ]
+    },
+    {
+      "name": "MinimizeIcon",
+      "file": "ui/src/components/ui/icons/MinimizeIcon.tsx",
+      "exports": [
+        "MinimizeIcon"
+      ]
+    },
+    {
+      "name": "MinusIcon",
+      "file": "ui/src/components/ui/icons/MinusIcon.tsx",
+      "exports": [
+        "MinusIcon"
+      ]
+    },
+    {
+      "name": "MonitorIcon",
+      "file": "ui/src/components/ui/icons/MonitorIcon.tsx",
+      "exports": [
+        "MonitorIcon"
+      ]
+    },
+    {
+      "name": "MoonIcon",
+      "file": "ui/src/components/ui/icons/MoonIcon.tsx",
+      "exports": [
+        "MoonIcon"
+      ]
+    },
+    {
+      "name": "MoreHorizontalIcon",
+      "file": "ui/src/components/ui/icons/MoreHorizontalIcon.tsx",
+      "exports": [
+        "MoreHorizontalIcon"
+      ]
+    },
+    {
+      "name": "MousePointerClickIcon",
+      "file": "ui/src/components/ui/icons/MousePointerClickIcon.tsx",
+      "exports": [
+        "MousePointerClickIcon"
+      ]
+    },
+    {
+      "name": "NetworkIcon",
+      "file": "ui/src/components/ui/icons/NetworkIcon.tsx",
+      "exports": [
+        "NetworkIcon"
+      ]
+    },
+    {
+      "name": "NoteIcon",
+      "file": "ui/src/components/ui/icons/NoteIcon.tsx",
+      "exports": [
+        "NoteIcon"
+      ]
+    },
+    {
+      "name": "OntologyIcon",
+      "file": "ui/src/components/ui/icons/OntologyIcon.tsx",
+      "exports": [
+        "OntologyIcon"
+      ]
+    },
+    {
+      "name": "PaletteIcon",
+      "file": "ui/src/components/ui/icons/PaletteIcon.tsx",
+      "exports": [
+        "PaletteIcon"
+      ]
+    },
+    {
+      "name": "PauseIcon",
+      "file": "ui/src/components/ui/icons/PauseIcon.tsx",
+      "exports": [
+        "PauseIcon"
+      ]
+    },
+    {
+      "name": "PencilIcon",
+      "file": "ui/src/components/ui/icons/PencilIcon.tsx",
+      "exports": [
+        "PencilIcon"
+      ]
+    },
+    {
+      "name": "PinIcon",
+      "file": "ui/src/components/ui/icons/PinIcon.tsx",
+      "exports": [
+        "PinIcon"
+      ]
+    },
+    {
+      "name": "PlayCircleIcon",
+      "file": "ui/src/components/ui/icons/PlayCircleIcon.tsx",
+      "exports": [
+        "PlayCircleIcon"
+      ]
+    },
+    {
+      "name": "PlayIcon",
+      "file": "ui/src/components/ui/icons/PlayIcon.tsx",
+      "exports": [
+        "PlayIcon"
+      ]
+    },
+    {
+      "name": "PlusCircleIcon",
+      "file": "ui/src/components/ui/icons/PlusCircleIcon.tsx",
+      "exports": [
+        "PlusCircleIcon"
+      ]
+    },
+    {
+      "name": "PlusIcon",
+      "file": "ui/src/components/ui/icons/PlusIcon.tsx",
+      "exports": [
+        "PlusIcon"
+      ]
+    },
+    {
+      "name": "QrCodeIcon",
+      "file": "ui/src/components/ui/icons/QrCodeIcon.tsx",
+      "exports": [
+        "QrCodeIcon"
+      ]
+    },
+    {
+      "name": "QuestionMarkCircleIcon",
+      "file": "ui/src/components/ui/icons/QuestionMarkCircleIcon.tsx",
+      "exports": [
+        "QuestionMarkCircleIcon"
+      ]
+    },
+    {
+      "name": "QuoteIcon",
+      "file": "ui/src/components/ui/icons/QuoteIcon.tsx",
+      "exports": [
+        "QuoteIcon"
+      ]
+    },
+    {
+      "name": "RefreshIcon",
+      "file": "ui/src/components/ui/icons/RefreshIcon.tsx",
+      "exports": [
+        "RefreshIcon"
+      ]
+    },
+    {
+      "name": "ResponseIcon",
+      "file": "ui/src/components/ui/icons/ResponseIcon.tsx",
+      "exports": [
+        "ResponseIcon"
+      ]
+    },
+    {
+      "name": "SearchIcon",
+      "file": "ui/src/components/ui/icons/SearchIcon.tsx",
+      "exports": [
+        "SearchIcon"
+      ]
+    },
+    {
+      "name": "SearchSparkleIcon",
+      "file": "ui/src/components/ui/icons/SearchSparkleIcon.tsx",
+      "exports": [
+        "SearchSparkleIcon"
+      ]
+    },
+    {
+      "name": "SendIcon",
+      "file": "ui/src/components/ui/icons/SendIcon.tsx",
+      "exports": [
+        "SendIcon"
+      ]
+    },
+    {
+      "name": "ServerIcon",
+      "file": "ui/src/components/ui/icons/ServerIcon.tsx",
+      "exports": [
+        "ServerIcon"
+      ]
+    },
+    {
+      "name": "SettingsIcon",
+      "file": "ui/src/components/ui/icons/SettingsIcon.tsx",
+      "exports": [
+        "SettingsIcon"
+      ]
+    },
+    {
+      "name": "ShieldIcon",
+      "file": "ui/src/components/ui/icons/ShieldIcon.tsx",
+      "exports": [
+        "ShieldIcon"
+      ]
+    },
+    {
+      "name": "SidebarIcon",
+      "file": "ui/src/components/ui/icons/SidebarIcon.tsx",
+      "exports": [
+        "SidebarIcon"
+      ]
+    },
+    {
+      "name": "SignalIcon",
+      "file": "ui/src/components/ui/icons/SignalIcon.tsx",
+      "exports": [
+        "SignalIcon"
+      ]
+    },
+    {
+      "name": "SkipBackIcon",
+      "file": "ui/src/components/ui/icons/SkipBackIcon.tsx",
+      "exports": [
+        "SkipBackIcon"
+      ]
+    },
+    {
+      "name": "SkipForwardIcon",
+      "file": "ui/src/components/ui/icons/SkipForwardIcon.tsx",
+      "exports": [
+        "SkipForwardIcon"
+      ]
+    },
+    {
+      "name": "SparklesIcon",
+      "file": "ui/src/components/ui/icons/SparklesIcon.tsx",
+      "exports": [
+        "SparklesIcon"
+      ]
+    },
+    {
+      "name": "StarIcon",
+      "file": "ui/src/components/ui/icons/StarIcon.tsx",
+      "exports": [
+        "StarIcon"
+      ]
+    },
+    {
+      "name": "StopIcon",
+      "file": "ui/src/components/ui/icons/StopIcon.tsx",
+      "exports": [
+        "StopIcon"
+      ]
+    },
+    {
+      "name": "StrikethroughIcon",
+      "file": "ui/src/components/ui/icons/StrikethroughIcon.tsx",
+      "exports": [
+        "StrikethroughIcon"
+      ]
+    },
+    {
+      "name": "SunIcon",
+      "file": "ui/src/components/ui/icons/SunIcon.tsx",
+      "exports": [
+        "SunIcon"
+      ]
+    },
+    {
+      "name": "TagIcon",
+      "file": "ui/src/components/ui/icons/TagIcon.tsx",
+      "exports": [
+        "TagIcon"
+      ]
+    },
+    {
+      "name": "ThumbsDownIcon",
+      "file": "ui/src/components/ui/icons/ThumbsDownIcon.tsx",
+      "exports": [
+        "ThumbsDownIcon"
+      ]
+    },
+    {
+      "name": "ThumbsUpIcon",
+      "file": "ui/src/components/ui/icons/ThumbsUpIcon.tsx",
+      "exports": [
+        "ThumbsUpIcon"
+      ]
+    },
+    {
+      "name": "ToggleLeftIcon",
+      "file": "ui/src/components/ui/icons/ToggleLeftIcon.tsx",
+      "exports": [
+        "ToggleLeftIcon"
+      ]
+    },
+    {
+      "name": "ToggleRightIcon",
+      "file": "ui/src/components/ui/icons/ToggleRightIcon.tsx",
+      "exports": [
+        "ToggleRightIcon"
+      ]
+    },
+    {
+      "name": "TrashIcon",
+      "file": "ui/src/components/ui/icons/TrashIcon.tsx",
+      "exports": [
+        "TrashIcon"
+      ]
+    },
+    {
+      "name": "TrendingUpIcon",
+      "file": "ui/src/components/ui/icons/TrendingUpIcon.tsx",
+      "exports": [
+        "TrendingUpIcon"
+      ]
+    },
+    {
+      "name": "UploadIcon",
+      "file": "ui/src/components/ui/icons/UploadIcon.tsx",
+      "exports": [
+        "UploadIcon"
+      ]
+    },
+    {
+      "name": "UserGroupIcon",
+      "file": "ui/src/components/ui/icons/UserGroupIcon.tsx",
+      "exports": [
+        "UserGroupIcon"
+      ]
+    },
+    {
+      "name": "UserPlusIcon",
+      "file": "ui/src/components/ui/icons/UserPlusIcon.tsx",
+      "exports": [
+        "UserPlusIcon"
+      ]
+    },
+    {
+      "name": "UsersIcon",
+      "file": "ui/src/components/ui/icons/UsersIcon.tsx",
+      "exports": [
+        "UsersIcon"
+      ]
+    },
+    {
+      "name": "VolumeIcon",
+      "file": "ui/src/components/ui/icons/VolumeIcon.tsx",
+      "exports": [
+        "VolumeIcon"
+      ]
+    },
+    {
+      "name": "VolumeXIcon",
+      "file": "ui/src/components/ui/icons/VolumeXIcon.tsx",
+      "exports": [
+        "VolumeXIcon"
+      ]
+    },
+    {
+      "name": "WifiIcon",
+      "file": "ui/src/components/ui/icons/WifiIcon.tsx",
+      "exports": [
+        "WifiIcon"
+      ]
+    },
+    {
+      "name": "WifiOffIcon",
+      "file": "ui/src/components/ui/icons/WifiOffIcon.tsx",
+      "exports": [
+        "WifiOffIcon"
+      ]
+    },
+    {
+      "name": "WorldIcon",
+      "file": "ui/src/components/ui/icons/WorldIcon.tsx",
+      "exports": [
+        "WorldIcon"
+      ]
+    },
+    {
+      "name": "XCircleIcon",
+      "file": "ui/src/components/ui/icons/XCircleIcon.tsx",
+      "exports": [
+        "XCircleIcon"
+      ]
+    },
+    {
+      "name": "XIcon",
+      "file": "ui/src/components/ui/icons/XIcon.tsx",
+      "exports": [
+        "XIcon"
+      ]
+    },
+    {
+      "name": "XMarkIcon",
+      "file": "ui/src/components/ui/icons/XMarkIcon.tsx",
+      "exports": [
+        "XMarkIcon"
+      ]
+    },
+    {
+      "name": "ZapIcon",
+      "file": "ui/src/components/ui/icons/ZapIcon.tsx",
+      "exports": [
+        "ZapIcon"
       ]
     },
     {
@@ -2396,6 +3180,13 @@
       ]
     },
     {
+      "name": "HelpView",
+      "file": "ui/src/components/views/HelpView.tsx",
+      "exports": [
+        "HelpView"
+      ]
+    },
+    {
       "name": "MapView",
       "file": "ui/src/components/views/MapView.tsx",
       "exports": [
@@ -2502,6 +3293,279 @@
       ]
     },
     {
+      "name": "DescribeItComposer",
+      "file": "ui/src/generated/editors/DescribeItComposer.tsx",
+      "exports": [
+        "DescribeItComposer"
+      ]
+    },
+    {
+      "name": "EditorManager",
+      "file": "ui/src/generated/editors/EditorManager.tsx",
+      "exports": [
+        "EditorManager"
+      ]
+    },
+    {
+      "name": "PropertyEditor",
+      "file": "ui/src/generated/editors/PropertyEditor.tsx",
+      "exports": [
+        "PropertyEditor"
+      ]
+    },
+    {
+      "name": "PropertyEditorMobile",
+      "file": "ui/src/generated/editors/PropertyEditorMobile.tsx",
+      "exports": [
+        "PropertyEditorMobile"
+      ]
+    },
+    {
+      "name": "AppShell",
+      "file": "ui/src/generated/items/AppShell.tsx",
+      "exports": [
+        "AppShell"
+      ]
+    },
+    {
+      "name": "ArrangeMenuMobile",
+      "file": "ui/src/generated/items/ArrangeMenuMobile.tsx",
+      "exports": [
+        "ArrangeMenuMobile"
+      ]
+    },
+    {
+      "name": "AutomationsView",
+      "file": "ui/src/generated/items/AutomationsView.tsx",
+      "exports": [
+        "AutomationsView"
+      ]
+    },
+    {
+      "name": "CommandPalette",
+      "file": "ui/src/generated/items/CommandPalette.tsx",
+      "exports": [
+        "CommandPalette"
+      ]
+    },
+    {
+      "name": "ConditionalAutomationView",
+      "file": "ui/src/generated/items/ConditionalAutomationView.tsx",
+      "exports": [
+        "ConditionalAutomationView"
+      ]
+    },
+    {
+      "name": "ConfirmationModal",
+      "file": "ui/src/generated/items/ConfirmationModal.tsx",
+      "exports": [
+        "ConfirmationModal"
+      ]
+    },
+    {
+      "name": "EditorManager",
+      "file": "ui/src/generated/items/EditorManager.tsx",
+      "exports": [
+        "EditorManager"
+      ]
+    },
+    {
+      "name": "EmptyState",
+      "file": "ui/src/generated/items/EmptyState.tsx",
+      "exports": [
+        "EmptyState"
+      ]
+    },
+    {
+      "name": "HeaderMobile",
+      "file": "ui/src/generated/items/HeaderMobile.tsx",
+      "exports": [
+        "HeaderMobile"
+      ]
+    },
+    {
+      "name": "LoadingSpinner",
+      "file": "ui/src/generated/items/LoadingSpinner.tsx",
+      "exports": [
+        "LoadingSpinner"
+      ]
+    },
+    {
+      "name": "MainView",
+      "file": "ui/src/generated/items/MainView.tsx",
+      "exports": [
+        "MainView"
+      ]
+    },
+    {
+      "name": "MapView",
+      "file": "ui/src/generated/items/MapView.tsx",
+      "exports": [
+        "MapView"
+      ]
+    },
+    {
+      "name": "MapViewMobile",
+      "file": "ui/src/generated/items/MapViewMobile.tsx",
+      "exports": [
+        "MapViewMobile"
+      ]
+    },
+    {
+      "name": "MatchCard",
+      "file": "ui/src/generated/items/MatchCard.tsx",
+      "exports": [
+        "MatchCard"
+      ]
+    },
+    {
+      "name": "MatchItem",
+      "file": "ui/src/generated/items/MatchItem.tsx",
+      "exports": [
+        "MatchItem"
+      ]
+    },
+    {
+      "name": "NetworkView",
+      "file": "ui/src/generated/items/NetworkView.tsx",
+      "exports": [
+        "NetworkView"
+      ]
+    },
+    {
+      "name": "NoMatch",
+      "file": "ui/src/generated/items/NoMatch.tsx",
+      "exports": [
+        "NoMatch"
+      ]
+    },
+    {
+      "name": "NoteContextRail",
+      "file": "ui/src/generated/items/NoteContextRail.tsx",
+      "exports": [
+        "NoteContextRail"
+      ]
+    },
+    {
+      "name": "NotesView",
+      "file": "ui/src/generated/items/NotesView.tsx",
+      "exports": [
+        "NotesView"
+      ]
+    },
+    {
+      "name": "OntologyView",
+      "file": "ui/src/generated/items/OntologyView.tsx",
+      "exports": [
+        "OntologyView"
+      ]
+    },
+    {
+      "name": "PageSurface",
+      "file": "ui/src/generated/items/PageSurface.tsx",
+      "exports": [
+        "PageSurface"
+      ]
+    },
+    {
+      "name": "PermissionDenied",
+      "file": "ui/src/generated/items/PermissionDenied.tsx",
+      "exports": [
+        "PermissionDenied"
+      ]
+    },
+    {
+      "name": "PropertyEditor",
+      "file": "ui/src/generated/items/PropertyEditor.tsx",
+      "exports": [
+        "PropertyEditor"
+      ]
+    },
+    {
+      "name": "PublishReady",
+      "file": "ui/src/generated/items/PublishReady.tsx",
+      "exports": [
+        "PublishReady"
+      ]
+    },
+    {
+      "name": "QuickCapture",
+      "file": "ui/src/generated/items/QuickCapture.tsx",
+      "exports": [
+        "QuickCapture"
+      ]
+    },
+    {
+      "name": "SaveState",
+      "file": "ui/src/generated/items/SaveState.tsx",
+      "exports": [
+        "SaveState"
+      ]
+    },
+    {
+      "name": "SettingsDirectory",
+      "file": "ui/src/generated/items/SettingsDirectory.tsx",
+      "exports": [
+        "SettingsDirectory"
+      ]
+    },
+    {
+      "name": "SettingsView",
+      "file": "ui/src/generated/items/SettingsView.tsx",
+      "exports": [
+        "SettingsView"
+      ]
+    },
+    {
+      "name": "ShareReviewModal",
+      "file": "ui/src/generated/items/ShareReviewModal.tsx",
+      "exports": [
+        "ShareReviewModal"
+      ]
+    },
+    {
+      "name": "SkillManagementView",
+      "file": "ui/src/generated/items/SkillManagementView.tsx",
+      "exports": [
+        "SkillManagementView"
+      ]
+    },
+    {
+      "name": "TagInput",
+      "file": "ui/src/generated/items/TagInput.tsx",
+      "exports": [
+        "TagInput"
+      ]
+    },
+    {
+      "name": "TemplateSelector",
+      "file": "ui/src/generated/items/TemplateSelector.tsx",
+      "exports": [
+        "TemplateSelector"
+      ]
+    },
+    {
+      "name": "TimelineView",
+      "file": "ui/src/generated/items/TimelineView.tsx",
+      "exports": [
+        "TimelineView"
+      ]
+    },
+    {
+      "name": "Toast",
+      "file": "ui/src/generated/items/Toast.tsx",
+      "exports": [
+        "Toast"
+      ]
+    },
+    {
+      "name": "UnifiedSelector",
+      "file": "ui/src/generated/items/UnifiedSelector.tsx",
+      "exports": [
+        "UnifiedSelector"
+      ]
+    },
+    {
       "name": "RESOLUTION_ORDER",
       "file": "ui/src/hooks/useStrategyResolver.tsx",
       "exports": [
@@ -2536,6 +3600,53 @@
       "file": "ui/src/plugins/metaphor/MetaphorViewPlugin.tsx",
       "exports": [
         "MetaphorViewPlugin"
+      ]
+    },
+    {
+      "name": "Primary",
+      "file": "ui/src/stories/Button.stories.tsx",
+      "exports": [
+        "Primary",
+        "Secondary",
+        "Large",
+        "Small"
+      ]
+    },
+    {
+      "name": "Button",
+      "file": "ui/src/stories/Button.tsx",
+      "exports": [
+        "Button"
+      ]
+    },
+    {
+      "name": "LoggedIn",
+      "file": "ui/src/stories/Header.stories.tsx",
+      "exports": [
+        "LoggedIn",
+        "LoggedOut"
+      ]
+    },
+    {
+      "name": "Header",
+      "file": "ui/src/stories/Header.tsx",
+      "exports": [
+        "Header"
+      ]
+    },
+    {
+      "name": "LoggedOut",
+      "file": "ui/src/stories/Page.stories.tsx",
+      "exports": [
+        "LoggedOut",
+        "LoggedIn"
+      ]
+    },
+    {
+      "name": "Page",
+      "file": "ui/src/stories/Page.tsx",
+      "exports": [
+        "Page"
       ]
     },
     {

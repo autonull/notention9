@@ -859,6 +859,80 @@ stale-regen deferred (not check-enforced). StrategyResolver
 component consumer (needs a multi-strategy seam). §3.9 revisit
 unchanged (§4.10).
 
+## 2k. Continuation #28 — 4 skeleton-only flows hand-built (help/ontology/keyboard/palette), help selection plumbing fixed, scan regenerated (2026-12-10)
+- [x] **Four implemented skeleton-only flows hand-built:**
+  - `flow.ontology-conflict`: seed a type-mismatched property
+    (`employees='many'` vs the number-typed ontology attribute) →
+    Conflicts tab lists it ('Not a number'). Direct + matrix PASS.
+  - `flow.capture-and-edit-palette`: the palette registers no plain
+    New Note action (`useCommands` has zero callers; registered
+    capture actions are Focus Capture/New Task/New Journal Entry),
+    so the journey runs Ctrl+K → New Task → title → Add detail
+    (`employees=12`) → property saved. Direct + matrix PASS.
+  - `flow.capture-and-edit-keyboard`: capture test extracted from
+    `keyboard-navigation.spec.ts` (that file stays the §3.5 cell)
+    and extended with a keyboard-only property add (Tab-loop to
+    Add detail, Enter, Tab to key/value inputs, Enter submits;
+    zero mouse targets). Direct + matrix PASS.
+  - `flow.help-system-completion` (partial, honest): open → browse
+    → select rendered step 1 → rate. Reaching this required three
+    shipped-UI fixes: (1) `useHelp` `currentTopicId` was per-hook
+    state, so sidebar/renderer/card each owned disconnected
+    copies — now module-level external store
+    (`useSyncExternalStore`); (2) `HelpSidebar` topic clicks called
+    only an `onTopicSelect` prop no parent passes — now calls
+    `setCurrentTopic`; (3) `TopicLoader.loadTopic` cached under
+    `en:<id>` while readers key by `<id>`, so full topics never
+    cached and `getTopic` returned step-less index entries
+    (crashing `HelpTopicCard` on `steps[0]`) — cache key unified,
+    card access optional-chained. **Complete-steps remains
+    blocked:** `StepExecutor` auto-clicks guided-tour targets
+    (`quick-capture-button/-editor/-save`, validation
+    `note-item-0`) that exist in no shipped view, so action steps
+    fail and Continue stays disabled; completing a topic awaits
+    executor navigation/spotlight redesign (product work).
+- [x] **Mobile-3 flows audited, remain skeleton-only with per-flow
+      blockers:** `mobile-header` tap-hamburger targets only the
+      unmounted generated `HeaderMobile` (shipped `Header` has no
+      hamburger); `mobile-map` tap-fab/use-geolocation have no
+      shipped targets (`MapView` contains no FAB or geolocation);
+      `mobile-arrange-menu` open step is feasible (`arrange-trigger`
+      in shipped `ArrangeMenu`) but swipe-to-reorder has no shipped
+      equivalent (the menu selects mode/sort). Surfaces stay
+      `planned` with generated components unmounted while flows say
+      `implemented` — journeys owed with graph steps remodelled to
+      shipped interactions.
+- [x] **scan.json regenerated** (#27 deferral closed; writers only,
+      no readers; `DescribeItPromo` refs now 0). Also fixed
+      malformed `ui/public/topics/en/metaphor-plugins.json`
+      (trailing comma; the only unparseable topic file — its fetch
+      failure spammed help-init console errors).
+- [x] **Matrix parallel-dev-server race recorded:** default
+      parallelism against the Vite dev server fails every cell but
+      the first at ~2s (strictPort webServer spawn race; solo and
+      `--parallelism=1` pass). Nightly CI runs the preview build
+      and is unaffected; local fix = sequential cells or a warm
+      server. Pre-existing, not introduced by the new journeys.
+- [x] **Verified:** `uisg check` CHECK OK; optimize 311; UI tsc 0;
+      UI batched suites all pass; core publish tests (post-rebuild
+      dist) pass; direct PASS for all 4 new journeys
+      (+ trimmed keyboard-navigation 8 passed/1 skipped);
+      matrix `--parallelism=1` 4/4 PASS
+      (`matrix_00MXHM3J2SVCJOK0NLCD`); `--plan` hand-built for all
+      4. Implemented hand-built coverage now 14/17 (was 10/17).
+
+Remaining after #28: §3.10 gated items unchanged (legacy
+mobile-property-editor ×2 + settings-directory grouped/wizard
+evidence still rides gated surfaces/flows). Skeleton-only
+implemented flows (3): mobile-header, mobile-map,
+mobile-arrange-menu — step remodelling to shipped interactions
+owed (above). Help complete-steps blocked on StepExecutor
+target/navigation redesign. Graph steps for keyboard/palette/
+ontology flows remain seed-only stubs (graph modelling debt;
+journeys prove the outcomes). `mobile.mobile.spec.ts`
+direct-only. StrategyResolver component consumer (needs a
+multi-strategy seam). §3.9 revisit unchanged (§4.10).
+
 ## 3. Remaining work (in dependency order; size + exit gate per item)
 
 ### 3.1 Dimension-scoped defaults — pilot on notesview (M, ~1 d)
@@ -1220,7 +1294,7 @@ gitignored local artifacts (U4) — never commit them; bundles live in
 export of the graph variant store: regenerate it via any variants mutation
 (check fails when stale, U2).
 
-## 6. Acceptance criteria (this plan; numbers current at #27)
+## 6. Acceptance criteria (this plan; numbers current at #28)
 
 - **Promotion integrity:** every `promoted` variant has a rendering
   difference, a journey assertion, a matrix cell, and a
@@ -1258,6 +1332,12 @@ export of the graph variant store: regenerate it via any variants mutation
   mobile split (context-rail + capture-and-edit.mobile hand-built;
   remainder direct-only orphan-by-design). Implemented hand-built
   10/17; 7 skeleton-only named in §2j Remaining]**
+  **[#28: 4 more hand-built (ontology-conflict, capture-and-edit-
+  palette, capture-and-edit-keyboard, help-system-completion
+  partial — complete-steps blocked on StepExecutor targets);
+  implemented hand-built 14/17, skeleton-only = mobile-3 with
+  per-flow blockers in §2k. Matrix local-parallel dev-server race
+  recorded (sequential 4/4)]**
 - **Metrics:** zero planned metric nodes (§3.7) **[met #24: 13 planned
   deleted with revival costs recorded; 13 implemented+wired]**; axe
   critical/serious 0; typecheck 0; time-to-first-match ≤ golden-path

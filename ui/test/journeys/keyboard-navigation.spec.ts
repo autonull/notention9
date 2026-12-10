@@ -68,21 +68,9 @@ test.describe('Keyboard Navigation', () => {
         await expect(focused).toBeVisible();
     });
 
-    test('Capture flow: blank page -> typed sentence (keyboard only)', async ({page}) => {
-        await page.keyboard.press('Control+N');
-        const title = page.locator('#note-title-input');
-        await expect(title).toBeFocused();
-        await page.keyboard.type('Test note for keyboard navigation');
-        await page.keyboard.press('Enter');
-        await page.keyboard.type('One sentence is enough.');
-
-        const editor = page.locator('[contenteditable="true"]');
-        await expect(editor).toBeVisible();
-        await expect(editor).toContainText('One sentence is enough.');
-
-        await page.keyboard.press('Control+S');
-        await expect(editor).toContainText('One sentence is enough.');
-    });
+    // The keyboard capture test moved to capture-and-edit-keyboard.spec.ts
+    // (flow.capture-and-edit-keyboard hand-built journey, TODO46 #28);
+    // this file remains the §3.5 keyboard-modality cell.
 
     test('Focus visible on all interactive elements', async ({page}) => {
         // §3.5 keyboard-only cell: a real Tab keystroke (not programmatic

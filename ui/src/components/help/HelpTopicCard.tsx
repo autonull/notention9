@@ -24,7 +24,7 @@ export function HelpTopicCard({ topic, className }: HelpTopicCardProps) {
   const progress = topic ? getProgress(topic.id) : undefined;
   const isCompleted = progress?.completedAt;
   const isInProgress = progress?.startedAt && !progress?.completedAt;
-  const currentStep = progress ? topic?.steps[progress.currentStepIndex] : topic?.steps[0];
+  const currentStep = progress ? topic?.steps?.[progress.currentStepIndex] : topic?.steps?.[0];
 
   if (!topic) {
     return (
