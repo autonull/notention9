@@ -40,9 +40,9 @@
     {
       "id": "step-6",
       "type": "action",
-      "title": "View Property Schema",
-      "description": "Open Command Palette → 'Help: Property Types Reference' for the full interactive table",
-      "target": { "testId": "command-palette" },
+      "title": "Open the Command Palette",
+      "description": "Click the search button in the header (or press Ctrl+K) to open the Command Palette",
+      "target": { "testId": "search-button" },
       "action": { "type": "click" },
       "autoAdvance": true
     }

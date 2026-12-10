@@ -1266,6 +1266,74 @@ surfaces/flows — re-verified unchanged (mobile surface planned +
 component unmounted; settings-directory does not gate on variant).
 §3.10 gated items unchanged; §3.9 unchanged.
 
+## 2q. Continuation #34 — four more guided topics performable, legacy-4 archived (gate-or-archive completed) (2026-12-10)
+- [x] **Guided topics remodelled ×4 (§2p Remaining).** Audit of every
+      topic action target vs shipped UI left four topics mappable to
+      shipped interactions (rest target surfaces that do not exist:
+      chat, automations, settings tabs, skills registry, smart views —
+      recorded below, not remodelled):
+  - `describe-it-basics` (en+es): fictional `describe-it-button`/
+    `describe-it-submit` → shipped `describe-it`/`describe-it-suggest`;
+    fill text changed to the capture-proven extraction sentence;
+    accept step targets real `describe-it-accept`. Inserted step-0
+    (open first history note via rail selector) — the topic presupposed
+    an open note. es step-5 validation `extracted-properties` →
+    `describe-it-suggestion`, step-6 apply → accept (es is dormant:
+    `supportedLocales` is `['en']`).
+  - `edit-note-properties` (en+es): `note-add-detail-button` →
+    `page-add-detail`; role-target submit → new `property-submit`
+    testid (PropertyEditor); `stateEquals` validation (executor
+    `getState` is undefined — could never pass) → elementExists on the
+    rendered chip (`[aria-label^="Edit detail mood"]`). Key/value are
+    free-form `mood`/`great`: `status` resolves to whichever enum def
+    the ontology finds first, and the topic's `active` value was not
+    universally valid (submit stayed disabled — observed, then fixed
+    by the free-form pair). Journey asserts submit enabled + modal
+    closed + chip visible.
+  - `search-basics` (en+es): `search-input` (exists only in HelpSearch)
+    → `command-palette-input`; step-1 `search-button` testid added to
+    the Header search IconButton (topic already named it).
+  - `property-types-reference` (en only): final step now clicks
+    `search-button` to open the Command Palette (was `command-palette`,
+    unmounted when closed — could never be clicked).
+  - Machinery fix: help panel z-40 → z-[600] (above Modal z-500 and
+    palette z-50). Guided steps open fullscreen modals; under the old
+    z the panel's Continue button was covered and unreachable — for
+    real users, not just tests. Proof: new
+    `ui/test/journeys/help-guided-actions.spec.ts` (4 tests, each
+    asserts the shipped effect per action step — editor opened,
+    composer filled, suggestion accepted (Apply enabled), detail
+    modal saved, palette queries filled) 4/4 PASS.
+- [x] **Legacy-4 paid by archive (§2p Remaining / §6).** #33 re-verified
+      the rationale for keeping them; #34 applies #26's own
+      gate-or-archive rule: no shipped component reads
+      `surface.settings-directory` (SettingsView imports the hand-built
+      `patterns/SettingsDirectory`, not the generated item) or
+      `surface.mobile-property-editor` (component unmounted), so all
+      four were label-only promoted claims. Archived via
+      `uisg variants archive` ×4 (wizard→grouped, fullscreen→bottom-sheet
+      order so defaults clear cleanly) + manually appended
+      `variant-archive` decision records with reasons/revivals (the
+      archive CLI writes graph+export only; promote appends records,
+      archive doesn't — gap noted). Types+skeleton regenerated; check
+      OK. §4.4 grandfathering superseded for these four. Store now
+      60 = 10 promoted / 1 candidate / 19 experimental / 30 archived.
+      All 12 legacy-promoted are now dispositioned (4 archived #26,
+      4 baseline-evidenced, 4 archived #34).
+- [x] **Verified:** `uisg check` CHECK OK; optimize 313 passed; UI tsc
+      0; UI batched suites pass; help-guided-actions 4/4 direct PASS;
+      help-system-completion direct PASS + matrix 1/1
+      (`matrix_00MXI5AJIUUGID1A37ZJ`, post-z-change); help optimize
+      runners 3/3 serial. Core untouched (topic JSON only).
+
+Remaining after #34: guided remodels for topics whose surfaces land
+(templates/semantic-matching/use-map/use-timeline still fictional or
+partial — use-map/use-timeline chains need the add-detail flow plus
+marker/timeline targets that don't exist as testids; semantic-matching
+needs an open-composer step its topic never had). StrategyResolver
+revival conditions (§2p). §3.10 gated items unchanged; §3.9 unchanged.
+Legacy-promoted inventory fully dispositioned — §6 debt closed.
+
 ## 3. Remaining work (in dependency order; size + exit gate per item)
 
 ### 3.1 Dimension-scoped defaults — pilot on notesview (M, ~1 d)
@@ -1465,7 +1533,10 @@ Gate 3 (Unified) blocked (TODO41). Carried, not forgotten:
   on §3.4 help-system reality. **[#33 (§2p): guided actions are
   performable for `create-first-note` via the help overlay; other
   topics' action targets remain fictional pending their surfaces —
-  per-topic remodel owed]**
+  per-topic remodel owed]** **[#34 (§2q): describe-it-basics,
+  edit-note-properties, search-basics, property-types-reference also
+  performable (5 topics total); templates/semantic-matching/use-map/
+  use-timeline/chat/settings topics still fictional pending surfaces]**
 - Accelerants 1/2/3/6/10 (TODO41 waiver required): one-spec compiler,
   `uisg impact`, journey recorder, testId codemod, explain (explain pulled
   forward to §3.8 — read-only, no new harness) **[landed #24]**. Accelerant 5 (watch-mode
@@ -1553,6 +1624,12 @@ with owners, not filled with blind nodes.]**
    matchitem/dense, mapview/map-pin-first) archived with records —
    gate-or-archive paid those debts by removing the claims.
    Remaining 8 grandfathered with per-variant reasons in §2i.]**
+   **[superseded #34 (§2q) for the remaining gated four
+   (settings-directory grouped+wizard, mobile-property-editor ×2):
+   archived under the same gate-or-archive rule — no shipped component
+   reads either surface. The 4 baseline-evidenced grandfathered
+   variants (notesview sidebar-docked/board-scroll, timeline-dated-only,
+   value-raw) stand.]**
 5. **Catalogue modelling depth** (§3.3): graph-only candidates now
    (recommended, P4 rule) vs defer modelling until surfaces are built.
 6. **Privacy-gate backing.** Currently zero-failed-assertions proxy;
@@ -1632,7 +1709,7 @@ gitignored local artifacts (U4) — never commit them; bundles live in
 export of the graph variant store: regenerate it via any variants mutation
 (check fails when stale, U2).
 
-## 6. Acceptance criteria (this plan; numbers current at #33)
+## 6. Acceptance criteria (this plan; numbers current at #34)
 
 - **Promotion integrity:** every `promoted` variant has a rendering
   difference, a journey assertion, a matrix cell, and a
@@ -1647,6 +1724,11 @@ export of the graph variant store: regenerate it via any variants mutation
   sidebar-docked/board-scroll, timeline-dated-only, value-raw);
   4 remain owed behind §3.10-gated surfaces/flows
   (mobile-property-editor ×2, settings-directory grouped+wizard)]**
+  **[#34 (§2q): those 4 paid by archive under the same gate-or-archive
+  rule (no shipped component reads either surface; SettingsView uses
+  the hand-built directory). All 12 legacy-promoted now dispositioned:
+  8 archived (#26+#34), 4 baseline-evidenced. Revival per variant =
+  gate → render+assert → decide, recorded in decisions.jsonl]**
 - **Legibility:** committed `decision-*.json` + `decisions.jsonl` alone
   reconstruct winner/context/evidence per surface (§3.8); matrix reports
   are never load-bearing (gitignored).
@@ -1703,6 +1785,10 @@ export of the graph variant store: regenerate it via any variants mutation
   actions performable for create-first-note via help overlay mount —
   journey completes with zero skips (direct + matrix 1/1); other
   topics' fictional targets remain owed per §2p Remaining]**
+  **[#34: four more topics performable end-to-end (describe-it-basics,
+  edit-note-properties, search-basics, property-types-reference;
+  help-guided-actions.spec.ts 4/4 with shipped-effect assertions);
+  panel z above modals so guided Continue stays reachable]**
 - **Metrics:** zero planned metric nodes (§3.7) **[met #24: 13 planned
   deleted with revival costs recorded; 13 implemented+wired]**; axe
   critical/serious 0; typecheck 0; time-to-first-match ≤ golden-path

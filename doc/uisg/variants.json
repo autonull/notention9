@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-10T10:30:58.723Z",
+  "updatedAt": "2026-12-10T22:40:23.985Z",
   "variants": [
     {
       "surface": "surface.confirmationmodal",
@@ -307,20 +307,20 @@
     {
       "surface": "surface.mobile-property-editor",
       "id": "bottom-sheet",
-      "updatedAt": "2026-11-26T15:36:28.343Z",
+      "updatedAt": "2026-12-10T22:40:23.972Z",
       "template": "modal-fullscreen",
       "description": "Bottom sheet variant",
-      "status": "promoted",
+      "status": "archived",
       "promotedAt": "2026-11-26T15:36:28.343Z",
       "metrics": {}
     },
     {
       "surface": "surface.mobile-property-editor",
       "id": "fullscreen-modal",
-      "updatedAt": "2026-11-26T15:36:28.343Z",
+      "updatedAt": "2026-12-10T22:40:22.201Z",
       "template": "modal-fullscreen",
       "description": "Full-screen modal variant",
-      "status": "promoted",
+      "status": "archived",
       "promotedAt": "2026-11-26T15:36:28.343Z",
       "metrics": {}
     },
@@ -489,20 +489,20 @@
     {
       "surface": "surface.settings-directory",
       "id": "grouped",
-      "updatedAt": "2026-11-26T15:36:44.701Z",
+      "updatedAt": "2026-12-10T22:40:20.347Z",
       "template": "settings-wizard",
       "description": "Grouped collapsible sections",
-      "status": "promoted",
+      "status": "archived",
       "promotedAt": "2026-11-26T15:36:44.701Z",
       "metrics": {}
     },
     {
       "surface": "surface.settings-directory",
       "id": "wizard",
-      "updatedAt": "2026-11-26T15:36:44.702Z",
+      "updatedAt": "2026-12-10T22:40:18.577Z",
       "template": "settings-wizard",
       "description": "First-run wizard",
-      "status": "promoted",
+      "status": "archived",
       "promotedAt": "2026-11-26T15:36:44.702Z",
       "metrics": {}
     },

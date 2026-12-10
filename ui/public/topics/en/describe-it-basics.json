@@ -8,6 +8,15 @@
   "tags": ["describe-it", "ai", "natural-language", "discovery", "creation"],
   "steps": [
     {
+      "id": "step-0",
+      "type": "action",
+      "title": "Open a Note",
+      "description": "Click the first note in the history list to open it in the editor",
+      "target": { "selector": "[aria-label=\"Note history\"] [data-row=\"true\"]" },
+      "action": { "type": "click" },
+      "autoAdvance": true
+    },
+    {
       "id": "step-1",
       "type": "explanation",
       "title": "What is Describe It?",
@@ -17,8 +26,8 @@
       "id": "step-2",
       "type": "action",
       "title": "Open Describe It",
-      "description": "Press Ctrl+Shift+/ or click the Describe It button in the toolbar",
-      "target": { "testId": "describe-it-button" },
+      "description": "Click the Describe it button in the note editor",
+      "target": { "testId": "describe-it" },
       "action": { "type": "click" },
       "autoAdvance": true
     },
@@ -26,17 +35,17 @@
       "id": "step-3",
       "type": "action",
       "title": "Describe Your Need",
-      "description": "Type: 'A meeting note template with attendees, agenda, and action items'",
+      "description": "Type: 'Looking for a React developer, budget under 900 USD'",
       "target": { "testId": "describe-it-input" },
-      "action": { "type": "fill", "value": "A meeting note template with attendees, agenda, and action items" },
+      "action": { "type": "fill", "value": "Looking for a React developer, budget under 900 USD" },
       "autoAdvance": true
     },
     {
       "id": "step-4",
       "type": "action",
-      "title": "Submit",
-      "description": "Press Enter to process your description",
-      "target": { "testId": "describe-it-submit" },
+      "title": "Suggest Details",
+      "description": "Click Suggest details to turn your description into proposed details",
+      "target": { "testId": "describe-it-suggest" },
       "action": { "type": "click" },
       "autoAdvance": true
     },
@@ -50,7 +59,7 @@
       "id": "step-6",
       "type": "action",
       "title": "Accept Result",
-      "description": "Click 'Use This' on the generated meeting note template",
+      "description": "Accept a suggestion with its check button",
       "target": { "testId": "describe-it-accept" },
       "action": { "type": "click" },
       "autoAdvance": true

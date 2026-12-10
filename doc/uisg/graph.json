@@ -13,19 +13,20 @@
         "bottom-sheet": {
           "template": "modal-fullscreen",
           "description": "Bottom sheet variant",
-          "status": "promoted",
+          "status": "archived",
           "promotedAt": "2026-11-26T15:36:28.343Z",
-          "metrics": {}
+          "metrics": {},
+          "updatedAt": "2026-12-10T22:40:23.972Z"
         },
         "fullscreen-modal": {
           "template": "modal-fullscreen",
           "description": "Full-screen modal variant",
-          "status": "promoted",
+          "status": "archived",
           "promotedAt": "2026-11-26T15:36:28.343Z",
-          "metrics": {}
+          "metrics": {},
+          "updatedAt": "2026-12-10T22:40:22.201Z"
         }
-      },
-      "defaultVariant": "bottom-sheet"
+      }
     },
     {
       "id": "surface.mobile-arrange-menu",
@@ -125,19 +126,20 @@
         "grouped": {
           "template": "settings-wizard",
           "description": "Grouped collapsible sections",
-          "status": "promoted",
+          "status": "archived",
           "promotedAt": "2026-11-26T15:36:44.701Z",
-          "metrics": {}
+          "metrics": {},
+          "updatedAt": "2026-12-10T22:40:20.347Z"
         },
         "wizard": {
           "template": "settings-wizard",
           "description": "First-run wizard",
-          "status": "promoted",
+          "status": "archived",
           "promotedAt": "2026-11-26T15:36:44.702Z",
-          "metrics": {}
+          "metrics": {},
+          "updatedAt": "2026-12-10T22:40:18.577Z"
         }
-      },
-      "defaultVariant": "grouped"
+      }
     },
     {
       "id": "flow.help-system-completion",

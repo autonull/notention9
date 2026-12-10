@@ -21,7 +21,7 @@
       "type": "action",
       "title": "Basic Search",
       "description": "Type keywords to search note content, titles, and tags",
-      "target": { "testId": "search-input" },
+      "target": { "testId": "command-palette-input" },
       "action": { "type": "fill", "value": "project alpha" },
       "autoAdvance": true
     },
@@ -36,7 +36,7 @@
       "type": "action",
       "title": "Advanced Search",
       "description": "Try: tag:#project-alpha property:status=active date:>2026-11-01",
-      "target": { "testId": "search-input" },
+      "target": { "testId": "command-palette-input" },
       "action": { "type": "fill", "value": "tag:#project-alpha property:status=active" },
       "autoAdvance": true
     },

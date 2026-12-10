@@ -91,6 +91,7 @@ export function Header() {
                 variant="ghost"
                 size="sm"
                 aria-label="Search notes, details, tags, and commands"
+                data-testid="search-button"
             />
             {!isFirstRun && (
                 <Button

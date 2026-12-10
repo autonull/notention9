@@ -21,7 +21,7 @@
       "type": "action",
       "title": "Búsqueda básica",
       "description": "Escribe palabras clave para buscar en el contenido, títulos y etiquetas de las notas",
-      "target": { "testId": "search-input" },
+      "target": { "testId": "command-palette-input" },
       "action": { "type": "fill", "value": "proyecto alpha" },
       "autoAdvance": true
     },
@@ -36,7 +36,7 @@
       "type": "action",
       "title": "Búsqueda avanzada",
       "description": "Prueba: tag:#proyecto-alpha propiedad:estado=activo fecha:>2026-11-01",
-      "target": { "testId": "search-input" },
+      "target": { "testId": "command-palette-input" },
       "action": { "type": "fill", "value": "tag:#proyecto-alpha propiedad:estado=activo" },
       "autoAdvance": true
     },

@@ -215,17 +215,16 @@ export const SURFACE_SELECTION = {
     ]
   },
   "surface.mobile-property-editor": {
-    "defaultVariant": "bottom-sheet",
     "generated": false,
     "component": "PropertyEditorMobile",
     "variants": [
       {
         "id": "bottom-sheet",
-        "status": "promoted"
+        "status": "archived"
       },
       {
         "id": "fullscreen-modal",
-        "status": "promoted"
+        "status": "archived"
       }
     ]
   },
@@ -370,17 +369,16 @@ export const SURFACE_SELECTION = {
     ]
   },
   "surface.settings-directory": {
-    "defaultVariant": "grouped",
     "generated": true,
     "component": "SettingsDirectory",
     "variants": [
       {
         "id": "grouped",
-        "status": "promoted"
+        "status": "archived"
       },
       {
         "id": "wizard",
-        "status": "promoted"
+        "status": "archived"
       }
     ]
   },

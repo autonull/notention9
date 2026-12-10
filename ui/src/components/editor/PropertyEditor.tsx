@@ -483,6 +483,7 @@ export function PropertyEditor({
                     variant="primary"
                     size="sm"
                     disabled={readonly || !canSave}
+                    data-testid="property-submit"
                 >
                     {isAdding ? 'Add detail' : 'Save changes'}
                 </Button>
