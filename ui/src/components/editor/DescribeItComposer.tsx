@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, useRef} from 'react';
 import type {OntologyNode, Property} from '@notention/core';
 import {Modal} from '../ui/Modal';
 import {Button} from '../ui/Button';
@@ -6,6 +6,7 @@ import {CheckIcon, SparklesIcon, XMarkIcon} from '../ui/icons';
 import {useDescribeIt} from '../../hooks/useDescribeIt';
 import {LmConsentModal} from '../modals/LmConsentModal';
 import {useAnnounce} from '../../hooks/useAccessibility';
+import {useSurfaceVariant} from '../../hooks/useStrategyResolver';
 
 interface DescribeItComposerProps {
     isOpen: boolean;
@@ -25,6 +26,18 @@ const SOURCE_LABEL: Record<string, string> = {
 export function DescribeItComposer({isOpen, onClose, onApply, ontology, placeholder, autoFocus}: DescribeItComposerProps) {
     const [text, setText] = useState('');
     const announce = useAnnounce();
+    const textareaRef = useRef<HTMLTextAreaElement>(null);
+    // Variant gate (TODO46 §3.3 Capture): contextual-hint renders
+    // ontology-derived hint chips; every other selection keeps the
+    // static empty-state hint (static-hint baseline).
+    const composerVariant = useSurfaceVariant('surface.describeitcomposer');
+    const contextualHints = composerVariant === 'contextual-hint'
+        ? [...new Map(ontology.map(node => [node.label, node])).values()].slice(0, 6)
+        : [];
+    const insertHint = (label: string) => {
+        setText(value => `${value ? `${value.replace(/\s*$/, ' ')}` : ''}${label}: `);
+        textareaRef.current?.focus();
+    };
     const {
         proposals,
         accepted,
@@ -71,12 +84,13 @@ export function DescribeItComposer({isOpen, onClose, onApply, ontology, placehol
     return (
         <>
             <Modal isOpen={isOpen} onClose={handleClose} title="Describe it" size="xl">
-                <div className="space-y-4">
+                <div className="space-y-4" data-uisg-variant={composerVariant ?? undefined}>
                     <p className="text-sm text-[var(--app-muted)]">
                         Describe the note in your own words. Suggestions stay proposals until you accept them.
                     </p>
 
                     <textarea
+                        ref={textareaRef}
                         data-testid="describe-it-input"
                         value={text}
                         onChange={event => setText(event.target.value)}
@@ -194,9 +208,27 @@ export function DescribeItComposer({isOpen, onClose, onApply, ontology, placehol
                     )}
 
                     {proposals.length === 0 && status === 'idle' && !error && (
-                        <div className="rounded-xl border border-dashed border-[var(--app-line)] bg-[var(--app-surface)] p-4 text-center text-xs text-[var(--app-muted)]">
-                            No suggestions yet. Describe the note and ask for details.
-                        </div>
+                        contextualHints.length > 0 ? (
+                            <div className="rounded-xl border border-dashed border-[var(--app-line)] bg-[var(--app-surface)] p-4 text-xs text-[var(--app-muted)]" data-testid="describe-it-contextual-hint">
+                                <div className="mb-2">Try mentioning a detail:</div>
+                                <div className="flex flex-wrap gap-1.5">
+                                    {contextualHints.map(node => (
+                                        <button
+                                            key={node.id}
+                                            type="button"
+                                            onClick={() => insertHint(node.label)}
+                                            className="rounded-full border border-[var(--app-line)] px-2 py-0.5 text-[var(--app-text-secondary)] transition-colors hover:bg-[var(--app-hover)]"
+                                        >
+                                            {node.label}
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+                        ) : (
+                            <div className="rounded-xl border border-dashed border-[var(--app-line)] bg-[var(--app-surface)] p-4 text-center text-xs text-[var(--app-muted)]">
+                                No suggestions yet. Describe the note and ask for details.
+                            </div>
+                        )
                     )}
 
                     <div className="flex justify-end gap-3 pt-1">

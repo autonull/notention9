@@ -688,6 +688,90 @@ profiles/experiment + StrategyResolver consumer wiring (resolver-level
 only until a component consumes it); §3.9 revisit needs variant-rendering
 simulator + human attestation. §3.5/§3.7/§3.8 closed.
 
+## 2i. Continuation #26 — §3.3 Capture wired+promoted, phantom strategy ids purged, legacy-12 partially paid (2026-12-10)
+- [x] **§3.3 Capture row closed.** `DescribeItComposer` gates on
+      `surface.describeitcomposer` via `useSurfaceVariant`:
+      `contextual-hint` (unarchived, redefined from the dead promo
+      claim) renders ontology-derived hint chips in the empty state —
+      click inserts `<label>: ` into the draft; `static-hint` (new
+      `experimental` baseline) keeps the prior static text. Root
+      carries `data-uisg-variant`. Unit proof in
+      `naturalLanguageCapture.test.tsx` (chips render+insert; static
+      keeps prior text; 9/9). Host journey: orphaned
+      `describe-it.spec.ts` renamed to `capture-and-edit.spec.ts` —
+      `flow.capture-and-edit` now resolves a hand-built journey in
+      matrix instead of the skeleton fallback (skeleton file deleted).
+      The orphan had rotted: entry click targeted the sidebar
+      `New note` button, which no longer opens an editor from the
+      empty workspace; spec now clicks the empty-state
+      `Create your first note` CTA. Env-gated variant assertions
+      added (marker + chips visible / static text, no chips).
+      Matrix pair 2/2 + 2/2 (candidate
+      `matrix_00MXHEZL892SEKMRZW0J`, baseline static-hint
+      `…00MXHEW89ZOZJBN1MCQ`, desktop+mobile contexts) → decide PASS
+      n=2 (`decision-1796898532653`, score 1.00) → promoted
+      one-command (`CHECK OK` in-command); `contextual-hint` is now
+      the surface default, `static-hint` stays selectable baseline.
+      `pulse`/`tooltip` stay archived: they are `DescribeItPromo`
+      variants mis-attached to this surface; the promo component
+      remains unmounted (recorded, not wired — see Remaining).
+- [x] **Phantom strategy ids purged (§2h Remaining).** `match-0`
+      registers exactly one strategy (`match-card`); every
+      `DEFAULT_PROFILES` MATCH selection now names it (core
+      `profileDefaults.ts`: default/compact/guided/accessible/
+      keyboard-only/rtl/reduced-motion). `match-display-v1`
+      experiment: both arms → `match-card`, descriptions record the
+      arms are inert until variant-param experiments exist (the old
+      detailed/compact arms named unregistered strategies and could
+      never resolve intentionally). Core rebuilt (tests import
+      `dist`); `profile.test.ts` expectation + dedupe-by-strategyId,
+      precedence test asserts every profile MATCH selection is
+      registered (24/24). Dead duplicates deleted:
+      `ui/src/constants/profiles.ts` (zero importers; barrel export
+      removed) and `ui/src/components/StrategyResolver.tsx` (zero
+      importers — hooks `useStrategy`/`useSurfaceVariant` remain the
+      consumed API). Optimizer integration fixture ids renamed off
+      the phantoms (`match-card` / `match-card-compact`).
+      StrategyResolver *component* consumer wiring stays deferred
+      with reason: no seam renders multiple strategies today
+      (match has one registered strategy), so profile selection
+      remains resolver-level by structure, not by omission.
+- [x] **Legacy-12 debt partially paid (§6).** Audit per variant
+      (component gate present?): gate-or-archive applied to the
+      four sole live variants no component reads —
+      `ontologyview/dense`, `editormanager/dense`,
+      `matchitem/dense`, `mapview/map-pin-first` archived with
+      `variant-archive` records (§4.4 grandfathering superseded for
+      these four only; records state revival = gate then
+      render+assert). Remaining 8 grandfathered, now recorded with
+      reasons: `mobile-property-editor` ×2 (surface+flow planned,
+      §3.10 gated — nothing renders to evidence yet),
+      `settings-directory` grouped+wizard (generated surface;
+      wizard flow planned/gated §3.10), and four baseline variants
+      whose evidence already exists as the baseline cells of their
+      surfaces' decision files — `notesview/sidebar-docked`,
+      `notesview/board-scroll`, `timelineview/timeline-dated-only`,
+      `propertyeditor/value-raw` (the last gates rendering in
+      `MatchItem`/`MatchCard`, unit-proven since #23).
+- [x] **Verified:** `uisg check` CHECK OK (incl. in-promote);
+      optimize 311 tests; core profile+precedence 24/24; UI tsc 0;
+      composer unit 9/9; ProfileSettings+paramFlow+App 12/12;
+      capture-and-edit direct (default now contextual-hint) +
+      organize-notes 3/3. Variant store: 60 records = 14 promoted /
+      1 candidate / 19 experimental / 26 archived. `uisg explain
+      surface.describeitcomposer` reconstructs default + PASS from
+      committed artifacts alone.
+
+Remaining after #26: §3.10 gated items unchanged (Gate-3-blocked
+flows; legacy mobile-property-editor + settings wizard evidence
+rides them). Ungated-but-deferred: orphan-spec remapping audit
+(`publish.spec`↔`publish-gate`, `settings.spec`, `mobile.mobile`
+vs mobile flows — capture-and-edit was the first; the rest are
+skeleton-fallback flows in matrix today); `DescribeItPromo`
+unmounted dead surface (mount decision or delete with its
+generated test); StrategyResolver component consumer (needs a
+multi-strategy seam to consume). §3.9 revisit unchanged (§4.10).
+
 ## 3. Remaining work (in dependency order; size + exit gate per item)
 
 ### 3.1 Dimension-scoped defaults — pilot on notesview (M, ~1 d)
@@ -739,7 +823,7 @@ Current state → action:
 | Confirmation style | `dense` archived #22 (single-variant label) | model inline/typed candidates (graph-only) **[done #24: `inline-confirm`/`typed-confirm` experimental on confirmationmodal]** |
 | Onboarding | help-system ×4 render live; `contextual` archived #22 (corrects §1.6) | §3.10 help flows when surfaces land |
 | Empty states | `emptystate` ×3 live (flow-backed), ×6 archived #22 | evidence per kept context when flows unblock (§3.10) |
-| Capture | describeitcomposer ×3 archived #22; caller+resolver exist #24 (`TiptapEditor`, strategyResolverInit) but no variant gating in component | DEFERRED #24: stays archived until component renders variants observably; unarchive = wire promo prop → hook, then render+assert |
+| Capture | `contextual-hint` promoted #26 (ontology chips, decide PASS n=2); `static-hint` experimental baseline; `pulse`/`tooltip` archived (DescribeItPromo variants, promo unmounted) | **[done #26, §2i: component gates via `useSurfaceVariant`, hand-built `capture-and-edit` journey (renamed orphan) asserts both renderings; promo disposition recorded in §2i Remaining]** |
 | Detail entry | propertyeditor `dense` archived #22; `value-*` remain | §3.2 audit **[done #23/#24: value-humanized promoted]** |
 | Publish | no variants modelled | model side-panel/diff candidates (graph-only) **[done #24: `side-panel`/`diff-review` experimental on sharereviewmodal]** |
 | Theme/density | themes+profiles live (P2.2), not surface variants | §3.5 cells |
@@ -965,6 +1049,11 @@ with owners, not filled with blind nodes.]**
    (evidenceClass grandfathered, claims no evidence); demotion
    rejected (sole defaults of generated surfaces); check-enforced
    henceforth via promoted-without-decision]**
+   **[partially superseded #26 (§2i): the 4 sole variants no
+   component gates on (ontologyview/dense, editormanager/dense,
+   matchitem/dense, mapview/map-pin-first) archived with records —
+   gate-or-archive paid those debts by removing the claims.
+   Remaining 8 grandfathered with per-variant reasons in §2i.]**
 5. **Catalogue modelling depth** (§3.3): graph-only candidates now
    (recommended, P4 rule) vs defer modelling until surfaces are built.
 6. **Privacy-gate backing.** Currently zero-failed-assertions proxy;
@@ -1044,7 +1133,7 @@ gitignored local artifacts (U4) — never commit them; bundles live in
 export of the graph variant store: regenerate it via any variants mutation
 (check fails when stale, U2).
 
-## 6. Acceptance criteria (this plan; numbers current at #25)
+## 6. Acceptance criteria (this plan; numbers current at #26)
 
 - **Promotion integrity:** every `promoted` variant has a rendering
   difference, a journey assertion, a matrix cell, and a
@@ -1053,7 +1142,12 @@ export of the graph variant store: regenerate it via any variants mutation
   12 grandfathered with no-evidence records; cap ≤4 live candidates
   per surface]; rendering/journey/matrix evidence for the 12 remains
   owed per surface (§3.2/§3.11) — grandfathering records the debt,
-  it does not pay it.**
+  it does not pay it.** **[#26 (§2i): 4 of the 12 paid by archive
+  (no component gated on them; claims removed, §4.4 superseded for
+  those four); 4 recorded as baseline-evidenced (notesview
+  sidebar-docked/board-scroll, timeline-dated-only, value-raw);
+  4 remain owed behind §3.10-gated surfaces/flows
+  (mobile-property-editor ×2, settings-directory grouped+wizard)]**
 - **Legibility:** committed `decision-*.json` + `decisions.jsonl` alone
   reconstruct winner/context/evidence per surface (§3.8); matrix reports
   are never load-bearing (gitignored).
@@ -1063,8 +1157,14 @@ export of the graph variant store: regenerate it via any variants mutation
   promoted-or-candidate-with-evidence, none label-only.
   **[#24: all §3.3 rows modelled or deferral recorded; sidebar-tabs +
   value-humanized promoted (17 promoted total)]**
+  **[#26: Capture row closed — contextual-hint promoted (decide
+  PASS n=2); 14 promoted total after the 4 legacy archives]**
 - **Flows:** implemented flows with green journeys 17/29 → 100% of
   *unblocked* flows (§3.10 gates the rest explicitly).
+  **[#26: capture-and-edit resolves a hand-built journey in matrix
+  (renamed orphan describe-it.spec, entry rot repaired); other
+  orphan specs (publish/settings/mobile) remapping audit remains,
+  §2i Remaining]**
 - **Metrics:** zero planned metric nodes (§3.7) **[met #24: 13 planned
   deleted with revival costs recorded; 13 implemented+wired]**; axe
   critical/serious 0; typecheck 0; time-to-first-match ≤ golden-path

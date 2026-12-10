@@ -62,7 +62,7 @@ describe.skip('Optimizer Integration', () => {
 
         // Register match seam strategies
         strategyRegistry.register(createComponentStrategy(
-            'local-match-preview',
+            'match-card',
             matchSeam,
             () => null,
             '1.0.0',
@@ -71,7 +71,7 @@ describe.skip('Optimizer Integration', () => {
         ));
 
         strategyRegistry.register(createComponentStrategy(
-            'dashboard-local-match',
+            'match-card-compact',
             matchSeam,
             () => null,
             '1.0.0',

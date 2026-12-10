@@ -98,13 +98,13 @@
           "updatedAt": "2026-12-09T22:30:12.209Z"
         },
         "bottom-bar": {
-          "description": "Graph-only (\u00a73.3): primary navigation as a bottom tab bar on mobile (surface planned; modelling precedes build).",
+          "description": "Graph-only (§3.3): primary navigation as a bottom tab bar on mobile (surface planned; modelling precedes build).",
           "status": "experimental",
           "createdAt": "2026-12-10T01:00:24.959Z",
           "updatedAt": "2026-12-10T01:00:24.959Z"
         },
         "palette": {
-          "description": "Graph-only (\u00a73.3): navigation via command palette (flow.capture-and-edit-palette) instead of a header.",
+          "description": "Graph-only (§3.3): navigation via command palette (flow.capture-and-edit-palette) instead of a header.",
           "status": "experimental",
           "createdAt": "2026-12-10T01:00:26.796Z",
           "updatedAt": "2026-12-10T01:00:26.796Z"
@@ -1341,13 +1341,23 @@
           "updatedAt": "2026-12-09T22:30:17.570Z"
         },
         "contextual-hint": {
-          "template": "inline-promo",
-          "description": "Contextual hint based on user behavior",
-          "status": "archived",
-          "metrics": {},
-          "updatedAt": "2026-12-09T22:30:19.386Z"
+          "description": "Ontology-derived contextual hints: in the empty state, chips of ontology properties replace the static hint; clicking a chip inserts its label into the draft.",
+          "status": "promoted",
+          "metrics": {
+            "bundleKb": 16155,
+            "taskTimeMs": 5960
+          },
+          "updatedAt": "2026-12-10T10:30:58.712Z",
+          "promotedAt": "2026-12-10T10:30:58.712Z"
+        },
+        "static-hint": {
+          "description": "Current behavior: static empty-state hint (No suggestions yet) when no proposals exist.",
+          "status": "experimental",
+          "createdAt": "2026-12-10T09:55:46.518Z",
+          "updatedAt": "2026-12-10T09:55:46.518Z"
         }
-      }
+      },
+      "defaultVariant": "contextual-hint"
     },
     {
       "id": "surface.templateselector",
@@ -1426,13 +1436,13 @@
           "updatedAt": "2026-12-09T22:30:21.247Z"
         },
         "inline-confirm": {
-          "description": "Graph-only (\u00a73.3): inline confirmation \u2014 destructive action arms in place on its trigger, no modal. Rendering gated on flow.publish-gate.",
+          "description": "Graph-only (§3.3): inline confirmation — destructive action arms in place on its trigger, no modal. Rendering gated on flow.publish-gate.",
           "status": "experimental",
           "createdAt": "2026-12-10T01:00:17.225Z",
           "updatedAt": "2026-12-10T01:00:17.225Z"
         },
         "typed-confirm": {
-          "description": "Graph-only (\u00a73.3): typed confirmation \u2014 user types the target name to confirm high-risk publish/delete. Rendering gated on predicate.share-allowed.",
+          "description": "Graph-only (§3.3): typed confirmation — user types the target name to confirm high-risk publish/delete. Rendering gated on predicate.share-allowed.",
           "status": "experimental",
           "createdAt": "2026-12-10T01:00:19.180Z",
           "updatedAt": "2026-12-10T01:00:19.180Z"
@@ -1472,12 +1482,12 @@
         "dense": {
           "template": "item",
           "description": "Dense list view for mobile",
-          "status": "promoted",
+          "status": "archived",
           "promotedAt": "2026-11-25T19:48:55.313Z",
-          "metrics": {}
+          "metrics": {},
+          "updatedAt": "2026-12-10T09:55:50.194Z"
         }
-      },
-      "defaultVariant": "dense"
+      }
     },
     {
       "id": "surface.propertyeditor",
@@ -1628,8 +1638,9 @@
       "variants": {
         "map-pin-first": {
           "description": "Current behavior: map controls precede the empty-state action in tab order.",
-          "status": "promoted",
-          "metrics": {}
+          "status": "archived",
+          "metrics": {},
+          "updatedAt": "2026-12-10T09:55:53.839Z"
         },
         "map-list-first": {
           "description": "Fix candidate: empty-state action/list first, map controls after.",
@@ -1637,8 +1648,7 @@
           "metrics": {},
           "updatedAt": "2026-12-10T00:00:17.714Z"
         }
-      },
-      "defaultVariant": "map-pin-first"
+      }
     },
     {
       "id": "surface.matchitem",
@@ -1653,12 +1663,12 @@
         "dense": {
           "template": "item",
           "description": "Dense list view for mobile",
-          "status": "promoted",
+          "status": "archived",
           "promotedAt": "2026-11-25T19:48:55.290Z",
-          "metrics": {}
+          "metrics": {},
+          "updatedAt": "2026-12-10T09:55:51.994Z"
         }
-      },
-      "defaultVariant": "dense"
+      }
     },
     {
       "id": "surface.networkview",
@@ -1672,13 +1682,13 @@
       "defaultVariant": "default",
       "variants": {
         "npub-display-name": {
-          "description": "Graph-only (\u00a73.3): feed identity shows display name with truncated npub secondary, replacing raw npub-primary. Rendering gated on P4 trust (\u00a73.11 Tier 2 #10).",
+          "description": "Graph-only (§3.3): feed identity shows display name with truncated npub secondary, replacing raw npub-primary. Rendering gated on P4 trust (§3.11 Tier 2 #10).",
           "status": "experimental",
           "createdAt": "2026-12-10T01:05:31.340Z",
           "updatedAt": "2026-12-10T01:05:31.340Z"
         },
         "trust-signals": {
-          "description": "Graph-only (\u00a73.3): feed identity carries trust signals (endorsements, vouches) beside display name. Rendering gated on P4 trust network (\u00a73.11 Tier 2 #10).",
+          "description": "Graph-only (§3.3): feed identity carries trust signals (endorsements, vouches) beside display name. Rendering gated on P4 trust network (§3.11 Tier 2 #10).",
           "status": "experimental",
           "createdAt": "2026-12-10T01:05:33.292Z",
           "updatedAt": "2026-12-10T01:05:33.292Z"
@@ -1818,24 +1828,24 @@
         "dense": {
           "template": "item",
           "description": "Dense list view for mobile",
-          "status": "promoted",
+          "status": "archived",
           "promotedAt": "2026-11-25T19:48:55.301Z",
-          "metrics": {}
+          "metrics": {},
+          "updatedAt": "2026-12-10T09:55:48.357Z"
         },
         "merge": {
-          "description": "Graph-only (\u00a73.3): ontology conflict resolved by merging conflicting values (flow.ontology-conflict).",
+          "description": "Graph-only (§3.3): ontology conflict resolved by merging conflicting values (flow.ontology-conflict).",
           "status": "experimental",
           "createdAt": "2026-12-10T01:00:28.613Z",
           "updatedAt": "2026-12-10T01:00:28.613Z"
         },
         "defer": {
-          "description": "Graph-only (\u00a73.3): ontology conflict deferred \u2014 both values stay provisional until resolved (flow.ontology-conflict).",
+          "description": "Graph-only (§3.3): ontology conflict deferred — both values stay provisional until resolved (flow.ontology-conflict).",
           "status": "experimental",
           "createdAt": "2026-12-10T01:00:30.493Z",
           "updatedAt": "2026-12-10T01:00:30.493Z"
         }
-      },
-      "defaultVariant": "dense"
+      }
     },
     {
       "id": "surface.settingsview",
@@ -1915,13 +1925,13 @@
       "defaultVariant": "default",
       "variants": {
         "side-panel": {
-          "description": "Graph-only (\u00a73.3): publish review as side panel beside the note instead of a modal dialog.",
+          "description": "Graph-only (§3.3): publish review as side panel beside the note instead of a modal dialog.",
           "status": "experimental",
           "createdAt": "2026-12-10T01:00:21.199Z",
           "updatedAt": "2026-12-10T01:00:21.199Z"
         },
         "diff-review": {
-          "description": "Graph-only (\u00a73.3): publish review shows a field-level diff against the currently public version.",
+          "description": "Graph-only (§3.3): publish review shows a field-level diff against the currently public version.",
           "status": "experimental",
           "createdAt": "2026-12-10T01:00:23.059Z",
           "updatedAt": "2026-12-10T01:00:23.059Z"
@@ -3046,7 +3056,7 @@
       "type": "step",
       "kind": "show",
       "target": {
-        "label": "List \u00b7 Updated"
+        "label": "List · Updated"
       }
     },
     {

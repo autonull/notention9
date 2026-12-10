@@ -16,7 +16,7 @@ export const DEFAULT_PROFILES: StrategyProfile[] = [
         strategySelections: {
             [SEAM_ROLES.CAPTURE]: 'quick-capture',
             [SEAM_ROLES.ELICIT]: 'tag-input',
-            [SEAM_ROLES.MATCH]: 'local-match-preview',
+            [SEAM_ROLES.MATCH]: 'match-card',
             [SEAM_ROLES.LAYOUT]: 'local-matches-panel',
         },
         isDefault: true,
@@ -30,7 +30,7 @@ export const DEFAULT_PROFILES: StrategyProfile[] = [
         strategySelections: {
             [SEAM_ROLES.CAPTURE]: 'quick-capture',
             [SEAM_ROLES.ELICIT]: 'tag-input',
-            [SEAM_ROLES.MATCH]: 'dashboard-local-match',
+            [SEAM_ROLES.MATCH]: 'match-card',
             [SEAM_ROLES.LAYOUT]: 'local-matches-panel',
         },
         context: { persona: 'power-user' },
@@ -44,7 +44,7 @@ export const DEFAULT_PROFILES: StrategyProfile[] = [
         strategySelections: {
             [SEAM_ROLES.CAPTURE]: 'quick-capture',
             [SEAM_ROLES.ELICIT]: 'tag-input',
-            [SEAM_ROLES.MATCH]: 'local-match-preview',
+            [SEAM_ROLES.MATCH]: 'match-card',
             [SEAM_ROLES.LAYOUT]: 'local-matches-panel',
         },
         context: { persona: 'new-user' },
@@ -58,7 +58,7 @@ export const DEFAULT_PROFILES: StrategyProfile[] = [
         strategySelections: {
             [SEAM_ROLES.CAPTURE]: 'quick-capture',
             [SEAM_ROLES.ELICIT]: 'tag-input',
-            [SEAM_ROLES.MATCH]: 'local-match-preview',
+            [SEAM_ROLES.MATCH]: 'match-card',
             [SEAM_ROLES.LAYOUT]: 'local-matches-panel',
         },
         context: { persona: 'accessibility' },
@@ -73,7 +73,7 @@ export const DEFAULT_PROFILES: StrategyProfile[] = [
         strategySelections: {
             [SEAM_ROLES.CAPTURE]: 'quick-capture',
             [SEAM_ROLES.ELICIT]: 'tag-input',
-            [SEAM_ROLES.MATCH]: 'local-match-preview',
+            [SEAM_ROLES.MATCH]: 'match-card',
             [SEAM_ROLES.LAYOUT]: 'local-matches-panel',
         },
         context: { modality: 'keyboard' },
@@ -115,7 +115,7 @@ export const DEFAULT_PROFILES: StrategyProfile[] = [
         strategySelections: {
             [SEAM_ROLES.CAPTURE]: 'quick-capture',
             [SEAM_ROLES.ELICIT]: 'tag-input',
-            [SEAM_ROLES.MATCH]: 'local-match-preview',
+            [SEAM_ROLES.MATCH]: 'match-card',
             [SEAM_ROLES.LAYOUT]: 'local-matches-panel',
         },
         context: { rtl: true },
@@ -129,7 +129,7 @@ export const DEFAULT_PROFILES: StrategyProfile[] = [
         strategySelections: {
             [SEAM_ROLES.CAPTURE]: 'quick-capture',
             [SEAM_ROLES.ELICIT]: 'tag-input',
-            [SEAM_ROLES.MATCH]: 'local-match-preview',
+            [SEAM_ROLES.MATCH]: 'match-card',
             [SEAM_ROLES.LAYOUT]: 'local-matches-panel',
         },
         context: { reducedMotion: true },
@@ -209,24 +209,24 @@ export const DEFAULT_POLICY: ProfilePolicy = {
 export const DEFAULT_MATCH_DISPLAY_EXPERIMENT: StrategyExperiment = {
     id: 'match-display-v1',
     name: 'Match Display: Detailed vs Compact',
-    description: 'Compare detailed explanations (local-match-preview) vs compact (dashboard-local-match)',
+    description: 'Detailed vs compact match display. Both arms resolve to match-card, the only registered match strategy; the arms differ by match-card variant param, which experiments cannot set yet — inert until variant-param experiments exist.',
     seamId: SEAM_ROLES.MATCH,
     variants: [
         {
             id: 'variant-detailed',
             seamId: SEAM_ROLES.MATCH,
-            strategyId: 'local-match-preview',
+            strategyId: 'match-card',
             label: 'Detailed with Explanations',
-            description: 'Shows why it fits, conflicts, missing details, and recovery options',
+            description: 'Shows why it fits, conflicts, missing details, and recovery options (expanded-reason arm, not yet wired)',
             isControl: true,
             weight: 0.5,
         },
         {
             id: 'variant-compact',
             seamId: SEAM_ROLES.MATCH,
-            strategyId: 'dashboard-local-match',
+            strategyId: 'match-card',
             label: 'Compact Summary',
-            description: 'Shows match score and basic actions only',
+            description: 'Shows match score and basic actions only (compact arm, not yet wired)',
             isControl: false,
             weight: 0.5,
         },

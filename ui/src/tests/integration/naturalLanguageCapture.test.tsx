@@ -33,6 +33,26 @@ describe('Natural Language Capture End-to-End (P1)', () => {
         );
 
     describe('DescribeItComposer', () => {
+        beforeEach(() => window.history.replaceState({}, '', '/'));
+
+        it('contextual-hint variant renders ontology hint chips that insert text', () => {
+            window.history.replaceState({}, '', '/?variant.surface.describeitcomposer=contextual-hint');
+            renderComposer();
+
+            expect(screen.getByTestId('describe-it-contextual-hint')).toBeInTheDocument();
+            expect(document.querySelector('[data-uisg-variant="contextual-hint"]')).not.toBeNull();
+            fireEvent.click(screen.getByRole('button', {name: ontology[0]!.label}));
+            expect(screen.getByTestId('describe-it-input')).toHaveValue(`${ontology[0]!.label}: `);
+        });
+
+        it('static-hint variant keeps the static empty-state hint', () => {
+            window.history.replaceState({}, '', '/?variant.surface.describeitcomposer=static-hint');
+            renderComposer();
+
+            expect(screen.queryByTestId('describe-it-contextual-hint')).not.toBeInTheDocument();
+            expect(screen.getByText(/No suggestions yet/)).toBeInTheDocument();
+        });
+
         it('renders without crashing', () => {
             renderComposer();
 

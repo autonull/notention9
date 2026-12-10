@@ -127,7 +127,7 @@ describe('ProfileRegistry', () => {
         // Register mock strategies for the experiment
         // Use 'match-0' seam ID format (resolveSeamId expects role-prefixed IDs)
         const seamId = `${SEAM_ROLES.MATCH}-0`;
-        for (const variant of experiment!.variants) {
+        for (const variant of [...new Map(experiment!.variants.map(v => [v.strategyId, v])).values()]) {
             const mockStrategy = {
                 id: variant.strategyId,
                 seam: { id: seamId, name: 'Match Display', description: '', components: [], propsShape: {}, role: SEAM_ROLES.MATCH },
@@ -146,6 +146,6 @@ describe('ProfileRegistry', () => {
         
         const resolved = profileRegistry.resolveStrategy('test-user-6', SEAM_ROLES.MATCH, strategyRegistry);
         expect(resolved).toBeDefined();
-        expect(['local-match-preview', 'dashboard-local-match']).toContain(resolved?.id);
+        expect(resolved?.id).toBe('match-card');
     });
 });

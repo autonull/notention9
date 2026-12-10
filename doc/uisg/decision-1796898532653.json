@@ -1,0 +1,76 @@
+{
+  "runId": "1796898532653",
+  "decisions": [
+    {
+      "surface": "surface.describeitcomposer",
+      "variant": "contextual-hint",
+      "status": "PASS",
+      "hardGateFailures": [],
+      "softScore": 1,
+      "metrics": {
+        "bundleSizeKb": 16155,
+        "chunkCount": 64,
+        "taskTimeMs": 5960,
+        "interactionCount": 2,
+        "errorCount": 0,
+        "toneViolations": 0,
+        "typeErrors": 0,
+        "accessibilityViolations": 0,
+        "consoleErrorCount": 0,
+        "networkFailureCount": 0
+      },
+      "baseline": {
+        "bundleSizeKb": 16155,
+        "chunkCount": 64,
+        "taskTimeMs": 6856,
+        "interactionCount": 2,
+        "errorCount": 0,
+        "toneViolations": 0,
+        "typeErrors": 0,
+        "accessibilityViolations": 0,
+        "consoleErrorCount": 0,
+        "networkFailureCount": 0
+      },
+      "evidence": {
+        "evidenceClass": "synthetic",
+        "sampleCount": 2,
+        "runId": "matrix_00MXHEZL892SEKMRZW0J",
+        "gates": {
+          "privacyInvariants": true,
+          "planValid": true,
+          "actionEffectsValid": true
+        },
+        "a11yEvidence": "automated"
+      },
+      "evidenceStatus": "promotable",
+      "evidenceReasons": []
+    }
+  ],
+  "promoted": [
+    "surface.describeitcomposer/contextual-hint"
+  ],
+  "rejected": [],
+  "flagged": [],
+  "candidates": [],
+  "summary": {
+    "matrixRunId": "matrix_00MXHEZL892SEKMRZW0J",
+    "contexts": [
+      "desktop",
+      "mobile"
+    ],
+    "cellCount": 2,
+    "passedCellCount": 2,
+    "surfaces": {
+      "surface.describeitcomposer": {
+        "variants": [
+          "contextual-hint"
+        ],
+        "contexts": [
+          "desktop",
+          "mobile"
+        ],
+        "cellCount": 2
+      }
+    }
+  }
+}

@@ -538,4 +538,14 @@ describe('ProfileRegistry: 5-layer precedence', () => {
         if (resolved!.reason.kind === 'policy') expect(resolved!.reason.ruleId).toBe('fallback');
         else throw new Error('expected policy fallback');
     });
+
+    it('every DEFAULT_PROFILE match selection names a registered strategy', () => {
+        // match-0 registers exactly one strategy (match-card); selections
+        // naming unregistered ids resolve by fallback, not by intent.
+        const registered = new Set(['match-card']);
+        for (const profile of DEFAULT_PROFILES) {
+            const selected = profile.strategySelections[SEAM_ROLES.MATCH];
+            if (selected) expect(registered.has(selected), `${profile.id} selects ${selected}`).toBe(true);
+        }
+    });
 });

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-10T01:05:33.302Z",
+  "updatedAt": "2026-12-10T10:30:58.723Z",
   "variants": [
     {
       "surface": "surface.confirmationmodal",
@@ -29,11 +29,14 @@
     {
       "surface": "surface.describeitcomposer",
       "id": "contextual-hint",
-      "updatedAt": "2026-12-09T22:30:19.386Z",
-      "template": "inline-promo",
-      "description": "Contextual hint based on user behavior",
-      "status": "archived",
-      "metrics": {}
+      "updatedAt": "2026-12-10T10:30:58.712Z",
+      "description": "Ontology-derived contextual hints: in the empty state, chips of ontology properties replace the static hint; clicking a chip inserts its label into the draft.",
+      "status": "promoted",
+      "promotedAt": "2026-12-10T10:30:58.712Z",
+      "metrics": {
+        "bundleKb": 16155,
+        "taskTimeMs": 5960
+      }
     },
     {
       "surface": "surface.describeitcomposer",
@@ -43,6 +46,14 @@
       "description": "Pulsing animation variant",
       "status": "archived",
       "metrics": {}
+    },
+    {
+      "surface": "surface.describeitcomposer",
+      "id": "static-hint",
+      "createdAt": "2026-12-10T09:55:46.518Z",
+      "updatedAt": "2026-12-10T09:55:46.518Z",
+      "description": "Current behavior: static empty-state hint (No suggestions yet) when no proposals exist.",
+      "status": "experimental"
     },
     {
       "surface": "surface.describeitcomposer",
@@ -56,10 +67,10 @@
     {
       "surface": "surface.editormanager",
       "id": "dense",
-      "updatedAt": "2026-11-25T19:48:55.313Z",
+      "updatedAt": "2026-12-10T09:55:50.194Z",
       "template": "item",
       "description": "Dense list view for mobile",
-      "status": "promoted",
+      "status": "archived",
       "promotedAt": "2026-11-25T19:48:55.313Z",
       "metrics": {}
     },
@@ -193,8 +204,9 @@
     {
       "surface": "surface.mapview",
       "id": "map-pin-first",
+      "updatedAt": "2026-12-10T09:55:53.839Z",
       "description": "Current behavior: map controls precede the empty-state action in tab order.",
-      "status": "promoted",
+      "status": "archived",
       "metrics": {}
     },
     {
@@ -233,10 +245,10 @@
     {
       "surface": "surface.matchitem",
       "id": "dense",
-      "updatedAt": "2026-11-25T19:48:55.290Z",
+      "updatedAt": "2026-12-10T09:55:51.994Z",
       "template": "item",
       "description": "Dense list view for mobile",
-      "status": "promoted",
+      "status": "archived",
       "promotedAt": "2026-11-25T19:48:55.290Z",
       "metrics": {}
     },
@@ -432,10 +444,10 @@
     {
       "surface": "surface.ontologyview",
       "id": "dense",
-      "updatedAt": "2026-11-25T19:48:55.301Z",
+      "updatedAt": "2026-12-10T09:55:48.357Z",
       "template": "item",
       "description": "Dense list view for mobile",
-      "status": "promoted",
+      "status": "archived",
       "promotedAt": "2026-11-25T19:48:55.301Z",
       "metrics": {}
     },

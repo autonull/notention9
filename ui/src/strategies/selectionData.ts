@@ -21,16 +21,21 @@ export const SURFACE_SELECTION = {
     ]
   },
   "surface.describeitcomposer": {
+    "defaultVariant": "contextual-hint",
     "generated": false,
     "component": "DescribeItComposer",
     "variants": [
       {
         "id": "contextual-hint",
-        "status": "archived"
+        "status": "promoted"
       },
       {
         "id": "pulse",
         "status": "archived"
+      },
+      {
+        "id": "static-hint",
+        "status": "experimental"
       },
       {
         "id": "tooltip",
@@ -39,13 +44,12 @@ export const SURFACE_SELECTION = {
     ]
   },
   "surface.editormanager": {
-    "defaultVariant": "dense",
     "generated": false,
     "component": "EditorManager",
     "variants": [
       {
         "id": "dense",
-        "status": "promoted"
+        "status": "archived"
       }
     ]
   },
@@ -120,7 +124,6 @@ export const SURFACE_SELECTION = {
     ]
   },
   "surface.mapview": {
-    "defaultVariant": "map-pin-first",
     "generated": false,
     "component": "MapView",
     "variants": [
@@ -130,7 +133,7 @@ export const SURFACE_SELECTION = {
       },
       {
         "id": "map-pin-first",
-        "status": "promoted"
+        "status": "archived"
       }
     ]
   },
@@ -154,13 +157,12 @@ export const SURFACE_SELECTION = {
     ]
   },
   "surface.matchitem": {
-    "defaultVariant": "dense",
     "generated": false,
     "component": "MatchItem",
     "variants": [
       {
         "id": "dense",
-        "status": "promoted"
+        "status": "archived"
       }
     ]
   },
@@ -331,7 +333,6 @@ export const SURFACE_SELECTION = {
     }
   },
   "surface.ontologyview": {
-    "defaultVariant": "dense",
     "generated": false,
     "component": "OntologyView",
     "variants": [
@@ -341,7 +342,7 @@ export const SURFACE_SELECTION = {
       },
       {
         "id": "dense",
-        "status": "promoted"
+        "status": "archived"
       },
       {
         "id": "merge",
