@@ -79,6 +79,8 @@ describe('journey matrix', () => {
         const json = JSON.parse(readFileSync(jsonPath, 'utf8'));
         expect(json.summary.total).toBe(4);
         expect(json.cells).toHaveLength(4);
+        expect(typeof json.wallMs).toBe('number');
+        expect(json.wallMs).toBeGreaterThanOrEqual(0);
         expect(readFileSync(htmlPath, 'utf8')).toContain('UISG Matrix');
         expect(readFileSync(htmlPath, 'utf8')).toContain('journey.a');
     });

@@ -1,5 +1,6 @@
 import React from 'react';
 import {buildWidgetMetadata, type OntologyAttribute, type WidgetType} from '@notention/core';
+import {BooleanWidget} from './BooleanWidget';
 import {CurrencyWidget} from './CurrencyWidget';
 import {DateWidget} from './DateWidget';
 import {EnumWidget} from './EnumWidget';
@@ -19,6 +20,7 @@ const WIDGET_COMPONENTS: Record<WidgetType, WidgetComponent> = {
     'map-picker': LocationWidget,
     'dropdown': EnumWidget,
     'contact-selector': TextWidget,
+    'toggle': BooleanWidget,
 };
 
 export interface AttributeWidgetProps extends WidgetProps {

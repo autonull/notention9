@@ -1,5 +1,9 @@
 import {test, expect} from '@playwright/test';
 
+// §3.5 keyboard-only cell: matrix contexts with keyboard modality.
+const uisgContext = process.env.NOTENTION_CONTEXT ?? '';
+const isKeyboardContext = uisgContext === 'desktop-expert-light' || uisgContext === 'desktop-a11y-high-contrast';
+
 test.describe('Keyboard Navigation', () => {
     test.beforeEach(async ({page}) => {
         await page.goto('/');
@@ -81,6 +85,17 @@ test.describe('Keyboard Navigation', () => {
     });
 
     test('Focus visible on all interactive elements', async ({page}) => {
+        // §3.5 keyboard-only cell: a real Tab keystroke (not programmatic
+        // focus) must land on the skip link with a visible focus indicator.
+        if (isKeyboardContext) {
+            await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+            await page.keyboard.press('Tab');
+            const indicator = await page.locator('.skip-link:focus').evaluate((node) => {
+                const computed = window.getComputedStyle(node);
+                return {outlineWidth: computed.outlineWidth, boxShadow: computed.boxShadow};
+            });
+            expect(indicator.outlineWidth !== '0px' || !indicator.boxShadow.includes('none')).toBe(true);
+        }
         // Check that focus styles are applied
         const focusableElements = await page.locator('button, a, input, select, textarea, [tabindex="0"], [role="button"]').all();
         

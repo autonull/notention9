@@ -9,6 +9,14 @@ export const SURFACE_SELECTION = {
       {
         "id": "dense",
         "status": "archived"
+      },
+      {
+        "id": "inline-confirm",
+        "status": "experimental"
+      },
+      {
+        "id": "typed-confirm",
+        "status": "experimental"
       }
     ]
   },
@@ -181,8 +189,16 @@ export const SURFACE_SELECTION = {
     "component": "HeaderMobile",
     "variants": [
       {
+        "id": "bottom-bar",
+        "status": "experimental"
+      },
+      {
         "id": "default",
         "status": "archived"
+      },
+      {
+        "id": "palette",
+        "status": "experimental"
       }
     ]
   },
@@ -211,6 +227,21 @@ export const SURFACE_SELECTION = {
       }
     ]
   },
+  "surface.networkview": {
+    "defaultVariant": "default",
+    "generated": false,
+    "component": "NetworkView",
+    "variants": [
+      {
+        "id": "npub-display-name",
+        "status": "experimental"
+      },
+      {
+        "id": "trust-signals",
+        "status": "experimental"
+      }
+    ]
+  },
   "surface.notecontextrail": {
     "generated": false,
     "component": "NoteContextRail",
@@ -222,7 +253,7 @@ export const SURFACE_SELECTION = {
     ]
   },
   "surface.notesview": {
-    "defaultVariant": "sidebar-docked",
+    "defaultVariant": "sidebar-tabs",
     "generated": true,
     "component": "NotesView",
     "variants": [
@@ -260,12 +291,12 @@ export const SURFACE_SELECTION = {
       },
       {
         "id": "sidebar-tabs",
-        "status": "candidate"
+        "status": "promoted"
       }
     ],
     "dimensions": {
       "sidebar": {
-        "default": "sidebar-docked",
+        "default": "sidebar-tabs",
         "variants": [
           {
             "id": "sidebar-docked",
@@ -277,7 +308,7 @@ export const SURFACE_SELECTION = {
           },
           {
             "id": "sidebar-tabs",
-            "status": "candidate"
+            "status": "promoted"
           }
         ]
       },
@@ -305,13 +336,21 @@ export const SURFACE_SELECTION = {
     "component": "OntologyView",
     "variants": [
       {
+        "id": "defer",
+        "status": "experimental"
+      },
+      {
         "id": "dense",
         "status": "promoted"
+      },
+      {
+        "id": "merge",
+        "status": "experimental"
       }
     ]
   },
   "surface.propertyeditor": {
-    "defaultVariant": "value-raw",
+    "defaultVariant": "value-humanized",
     "generated": false,
     "component": "PropertyEditor",
     "variants": [
@@ -321,7 +360,7 @@ export const SURFACE_SELECTION = {
       },
       {
         "id": "value-humanized",
-        "status": "candidate"
+        "status": "promoted"
       },
       {
         "id": "value-raw",
@@ -341,6 +380,21 @@ export const SURFACE_SELECTION = {
       {
         "id": "wizard",
         "status": "promoted"
+      }
+    ]
+  },
+  "surface.sharereviewmodal": {
+    "defaultVariant": "default",
+    "generated": false,
+    "component": "ShareReviewModal",
+    "variants": [
+      {
+        "id": "diff-review",
+        "status": "experimental"
+      },
+      {
+        "id": "side-panel",
+        "status": "experimental"
       }
     ]
   },

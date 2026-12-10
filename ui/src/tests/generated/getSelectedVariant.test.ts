@@ -9,8 +9,8 @@ describe('getSelectedVariant', () => {
 
     it('falls back to the graph default variant', () => {
         setUrl('/');
-        expect(getSelectedVariant('surface.notesview')).toBe('sidebar-docked');
-        // Promoted default (TODO46 continuation #19); selectionData is generated.
+        expect(getSelectedVariant('surface.notesview')).toBe('sidebar-tabs');
+        // Promoted defaults (TODO46 #19 match-card, #24 notesview sidebar); selectionData is generated.
         expect(getSelectedVariant('surface.match-card')).toBe('expanded-reason');
     });
 
@@ -38,7 +38,7 @@ describe('getSelectedVariant', () => {
 
     it('ignores variants the surface does not declare', () => {
         setUrl('/#/notes?variant.surface.notesview=expanded-reason');
-        expect(getSelectedVariant('surface.notesview')).toBe('sidebar-docked');
+        expect(getSelectedVariant('surface.notesview')).toBe('sidebar-tabs');
     });
 
     it('returns null for unknown surfaces', () => {
@@ -53,17 +53,17 @@ describe('dimension-scoped variants (§3.1)', () => {
     it('resolves each notesview dimension independently', () => {
         setUrl('/');
         expect(getSelectedVariants('surface.notesview')).toEqual({
-            sidebar: 'sidebar-docked',
+            sidebar: 'sidebar-tabs',
             board: 'board-scroll',
         });
         expect(getDefaultVariant('surface.notesview', 'board')).toBeDefined();
-        expect(getSelectedVariant('surface.notesview', 'sidebar')).toBe('sidebar-docked');
+        expect(getSelectedVariant('surface.notesview', 'sidebar')).toBe('sidebar-tabs');
     });
 
     it('reads per-dimension params without disturbing other dimensions', () => {
         setUrl('/#/notes?variant.surface.notesview.board=board-fit-columns');
         expect(getSelectedVariant('surface.notesview', 'board')).toBe('board-fit-columns');
-        expect(getSelectedVariant('surface.notesview', 'sidebar')).toBe('sidebar-docked');
+        expect(getSelectedVariant('surface.notesview', 'sidebar')).toBe('sidebar-tabs');
         expect(hasExplicitVariant('surface.notesview', 'board')).toBe(true);
         expect(hasExplicitVariant('surface.notesview', 'sidebar')).toBe(false);
     });

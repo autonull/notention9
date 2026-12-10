@@ -96,6 +96,18 @@
           "status": "archived",
           "metrics": {},
           "updatedAt": "2026-12-09T22:30:12.209Z"
+        },
+        "bottom-bar": {
+          "description": "Graph-only (\u00a73.3): primary navigation as a bottom tab bar on mobile (surface planned; modelling precedes build).",
+          "status": "experimental",
+          "createdAt": "2026-12-10T01:00:24.959Z",
+          "updatedAt": "2026-12-10T01:00:24.959Z"
+        },
+        "palette": {
+          "description": "Graph-only (\u00a73.3): navigation via command palette (flow.capture-and-edit-palette) instead of a header.",
+          "status": "experimental",
+          "createdAt": "2026-12-10T01:00:26.796Z",
+          "updatedAt": "2026-12-10T01:00:26.796Z"
         }
       }
     },
@@ -1199,87 +1211,6 @@
       "registryId": "feedback-positive-rate"
     },
     {
-      "id": "metric.describe-it-discovery-rate",
-      "name": "Describe It Discovery Rate",
-      "status": "planned",
-      "source": [],
-      "type": "metric",
-      "expression": ">= 0.5",
-      "registryId": "describe-it-discovery-rate"
-    },
-    {
-      "id": "metric.describe-it-acceptance-rate",
-      "name": "Describe It Acceptance Rate",
-      "status": "planned",
-      "source": [],
-      "type": "metric",
-      "expression": ">= 0.6",
-      "registryId": "describe-it-acceptance-rate"
-    },
-    {
-      "id": "metric.describe-it-time-to-first-use",
-      "name": "Time to First Use",
-      "status": "planned",
-      "source": [],
-      "type": "metric",
-      "expression": "<= 120",
-      "registryId": "describe-it-time-to-first-use"
-    },
-    {
-      "id": "metric.shortcut-usage-rate",
-      "name": "Shortcut Usage Rate",
-      "status": "planned",
-      "source": [],
-      "type": "metric",
-      "expression": ">= 0.1",
-      "registryId": "shortcut-usage-rate"
-    },
-    {
-      "id": "metric.command-palette-usage-rate",
-      "name": "Command Palette Usage Rate",
-      "status": "planned",
-      "source": [],
-      "type": "metric",
-      "expression": ">= 0.05",
-      "registryId": "command-palette-usage-rate"
-    },
-    {
-      "id": "metric.empty-state-cta-click-rate",
-      "name": "Empty State CTA Click Rate",
-      "status": "planned",
-      "source": [],
-      "type": "metric",
-      "expression": ">= 0.3",
-      "registryId": "empty-state-cta-click-rate"
-    },
-    {
-      "id": "metric.empty-state-help-click-rate",
-      "name": "Empty State Help Click Rate",
-      "status": "planned",
-      "source": [],
-      "type": "metric",
-      "expression": ">= 0.15",
-      "registryId": "empty-state-help-click-rate"
-    },
-    {
-      "id": "metric.mobile-touch-target-compliance",
-      "name": "Mobile Touch Target Compliance",
-      "status": "planned",
-      "source": [],
-      "type": "metric",
-      "expression": "= 1.0",
-      "registryId": "mobile-touch-target-compliance"
-    },
-    {
-      "id": "metric.mobile-task-completion-rate",
-      "name": "Mobile Task Completion Rate",
-      "status": "planned",
-      "source": [],
-      "type": "metric",
-      "expression": ">= 0.7",
-      "registryId": "mobile-task-completion-rate"
-    },
-    {
       "id": "metric.settings-task-time",
       "name": "Settings Task Time",
       "status": "implemented",
@@ -1289,24 +1220,6 @@
       "registryId": "settings-task-time"
     },
     {
-      "id": "metric.settings-search-usage-rate",
-      "name": "Settings Search Usage Rate",
-      "status": "planned",
-      "source": [],
-      "type": "metric",
-      "expression": ">= 0.3",
-      "registryId": "settings-search-usage-rate"
-    },
-    {
-      "id": "metric.settings-wizard-completion-rate",
-      "name": "Settings Wizard Completion Rate",
-      "status": "planned",
-      "source": [],
-      "type": "metric",
-      "expression": ">= 0.8",
-      "registryId": "settings-wizard-completion-rate"
-    },
-    {
       "id": "metric.settings-export-import-success",
       "name": "Settings Export/Import Success",
       "status": "implemented",
@@ -1314,24 +1227,6 @@
       "type": "metric",
       "expression": "= 1.0",
       "registryId": "settings-export-import-success"
-    },
-    {
-      "id": "metric.settings-diff-view-rate",
-      "name": "Settings Diff View Rate",
-      "status": "planned",
-      "source": [],
-      "type": "metric",
-      "expression": ">= 0.1",
-      "registryId": "settings-diff-view-rate"
-    },
-    {
-      "id": "metric.token-consistency-score",
-      "name": "Token Consistency Score",
-      "status": "planned",
-      "source": [],
-      "type": "metric",
-      "expression": "= 1.0",
-      "registryId": "token-consistency-score"
     },
     {
       "id": "metric.a11y-critical-violations",
@@ -1529,6 +1424,18 @@
           "description": "Dense list view for mobile",
           "status": "archived",
           "updatedAt": "2026-12-09T22:30:21.247Z"
+        },
+        "inline-confirm": {
+          "description": "Graph-only (\u00a73.3): inline confirmation \u2014 destructive action arms in place on its trigger, no modal. Rendering gated on flow.publish-gate.",
+          "status": "experimental",
+          "createdAt": "2026-12-10T01:00:17.225Z",
+          "updatedAt": "2026-12-10T01:00:17.225Z"
+        },
+        "typed-confirm": {
+          "description": "Graph-only (\u00a73.3): typed confirmation \u2014 user types the target name to confirm high-risk publish/delete. Rendering gated on predicate.share-allowed.",
+          "status": "experimental",
+          "createdAt": "2026-12-10T01:00:19.180Z",
+          "updatedAt": "2026-12-10T01:00:19.180Z"
         }
       }
     },
@@ -1595,11 +1502,16 @@
         },
         "value-humanized": {
           "description": "Fix candidate: ontology-aware humanized rendering (place names over coordinates, ranges as spans, absolute dates).",
-          "status": "candidate",
-          "metrics": {}
+          "status": "promoted",
+          "metrics": {
+            "bundleKb": 16155,
+            "taskTimeMs": 60366
+          },
+          "promotedAt": "2026-12-10T01:00:39.531Z",
+          "updatedAt": "2026-12-10T01:00:39.531Z"
         }
       },
-      "defaultVariant": "value-raw"
+      "defaultVariant": "value-humanized"
     },
     {
       "id": "surface.savestate",
@@ -1757,7 +1669,21 @@
       ],
       "type": "surface",
       "component": "NetworkView",
-      "defaultVariant": "default"
+      "defaultVariant": "default",
+      "variants": {
+        "npub-display-name": {
+          "description": "Graph-only (\u00a73.3): feed identity shows display name with truncated npub secondary, replacing raw npub-primary. Rendering gated on P4 trust (\u00a73.11 Tier 2 #10).",
+          "status": "experimental",
+          "createdAt": "2026-12-10T01:05:31.340Z",
+          "updatedAt": "2026-12-10T01:05:31.340Z"
+        },
+        "trust-signals": {
+          "description": "Graph-only (\u00a73.3): feed identity carries trust signals (endorsements, vouches) beside display name. Rendering gated on P4 trust network (\u00a73.11 Tier 2 #10).",
+          "status": "experimental",
+          "createdAt": "2026-12-10T01:05:33.292Z",
+          "updatedAt": "2026-12-10T01:05:33.292Z"
+        }
+      }
     },
     {
       "id": "surface.notecontextrail",
@@ -1832,8 +1758,13 @@
         },
         "sidebar-tabs": {
           "description": "Fix candidate: sidebar as switchable tabs instead of a second list.",
-          "status": "candidate",
-          "metrics": {}
+          "status": "promoted",
+          "metrics": {
+            "bundleKb": 16155,
+            "taskTimeMs": 21253
+          },
+          "promotedAt": "2026-12-10T01:00:34.736Z",
+          "updatedAt": "2026-12-10T01:00:34.736Z"
         },
         "board-scroll": {
           "description": "Current behavior: board columns scroll horizontally and overflow.",
@@ -1851,7 +1782,7 @@
           "updatedAt": "2026-12-09T21:27:40.040Z"
         }
       },
-      "defaultVariant": "sidebar-docked",
+      "defaultVariant": "sidebar-tabs",
       "variantDimensions": {
         "sidebar": {
           "variants": [
@@ -1859,7 +1790,7 @@
             "sidebar-collapsed",
             "sidebar-tabs"
           ],
-          "default": "sidebar-docked"
+          "default": "sidebar-tabs"
         },
         "board": {
           "variants": [
@@ -1871,7 +1802,8 @@
             "desktop": "board-scroll"
           }
         }
-      }
+      },
+      "risk": "caution"
     },
     {
       "id": "surface.ontologyview",
@@ -1889,6 +1821,18 @@
           "status": "promoted",
           "promotedAt": "2026-11-25T19:48:55.301Z",
           "metrics": {}
+        },
+        "merge": {
+          "description": "Graph-only (\u00a73.3): ontology conflict resolved by merging conflicting values (flow.ontology-conflict).",
+          "status": "experimental",
+          "createdAt": "2026-12-10T01:00:28.613Z",
+          "updatedAt": "2026-12-10T01:00:28.613Z"
+        },
+        "defer": {
+          "description": "Graph-only (\u00a73.3): ontology conflict deferred \u2014 both values stay provisional until resolved (flow.ontology-conflict).",
+          "status": "experimental",
+          "createdAt": "2026-12-10T01:00:30.493Z",
+          "updatedAt": "2026-12-10T01:00:30.493Z"
         }
       },
       "defaultVariant": "dense"
@@ -1968,7 +1912,21 @@
       ],
       "type": "surface",
       "component": "ShareReviewModal",
-      "defaultVariant": "default"
+      "defaultVariant": "default",
+      "variants": {
+        "side-panel": {
+          "description": "Graph-only (\u00a73.3): publish review as side panel beside the note instead of a modal dialog.",
+          "status": "experimental",
+          "createdAt": "2026-12-10T01:00:21.199Z",
+          "updatedAt": "2026-12-10T01:00:21.199Z"
+        },
+        "diff-review": {
+          "description": "Graph-only (\u00a73.3): publish review shows a field-level diff against the currently public version.",
+          "status": "experimental",
+          "createdAt": "2026-12-10T01:00:23.059Z",
+          "updatedAt": "2026-12-10T01:00:23.059Z"
+        }
+      }
     },
     {
       "id": "surface.mobilematchrail",
@@ -3088,7 +3046,7 @@
       "type": "step",
       "kind": "show",
       "target": {
-        "label": "List · Updated"
+        "label": "List \u00b7 Updated"
       }
     },
     {
@@ -3330,6 +3288,26 @@
       ],
       "type": "surface",
       "component": "NextStepCard"
+    },
+    {
+      "id": "surface.arrange-menu",
+      "name": "ArrangeMenu",
+      "status": "planned",
+      "source": [
+        "ui/src/components/patterns/ArrangeMenu.tsx"
+      ],
+      "type": "surface",
+      "component": "ArrangeMenu"
+    },
+    {
+      "id": "surface.metaphor-renderer",
+      "name": "MetaphorRenderer",
+      "status": "planned",
+      "source": [
+        "ui/src/components/metaphor/MetaphorRenderer.tsx"
+      ],
+      "type": "surface",
+      "component": "MetaphorRenderer"
     }
   ],
   "edges": [

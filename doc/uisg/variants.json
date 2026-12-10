@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-10T00:00:19.497Z",
+  "updatedAt": "2026-12-10T01:05:33.302Z",
   "variants": [
     {
       "surface": "surface.confirmationmodal",
@@ -9,6 +9,22 @@
       "template": "item",
       "description": "Dense list view for mobile",
       "status": "archived"
+    },
+    {
+      "surface": "surface.confirmationmodal",
+      "id": "inline-confirm",
+      "createdAt": "2026-12-10T01:00:17.225Z",
+      "updatedAt": "2026-12-10T01:00:17.225Z",
+      "description": "Graph-only (§3.3): inline confirmation — destructive action arms in place on its trigger, no modal. Rendering gated on flow.publish-gate.",
+      "status": "experimental"
+    },
+    {
+      "surface": "surface.confirmationmodal",
+      "id": "typed-confirm",
+      "createdAt": "2026-12-10T01:00:19.180Z",
+      "updatedAt": "2026-12-10T01:00:19.180Z",
+      "description": "Graph-only (§3.3): typed confirmation — user types the target name to confirm high-risk publish/delete. Rendering gated on predicate.share-allowed.",
+      "status": "experimental"
     },
     {
       "surface": "surface.describeitcomposer",
@@ -244,12 +260,28 @@
     },
     {
       "surface": "surface.mobile-header",
+      "id": "bottom-bar",
+      "createdAt": "2026-12-10T01:00:24.959Z",
+      "updatedAt": "2026-12-10T01:00:24.959Z",
+      "description": "Graph-only (§3.3): primary navigation as a bottom tab bar on mobile (surface planned; modelling precedes build).",
+      "status": "experimental"
+    },
+    {
+      "surface": "surface.mobile-header",
       "id": "default",
       "updatedAt": "2026-12-09T22:30:12.209Z",
       "template": "header-compact",
       "description": "Standard compact header",
       "status": "archived",
       "metrics": {}
+    },
+    {
+      "surface": "surface.mobile-header",
+      "id": "palette",
+      "createdAt": "2026-12-10T01:00:26.796Z",
+      "updatedAt": "2026-12-10T01:00:26.796Z",
+      "description": "Graph-only (§3.3): navigation via command palette (flow.capture-and-edit-palette) instead of a header.",
+      "status": "experimental"
     },
     {
       "surface": "surface.mobile-map",
@@ -279,6 +311,22 @@
       "status": "promoted",
       "promotedAt": "2026-11-26T15:36:28.343Z",
       "metrics": {}
+    },
+    {
+      "surface": "surface.networkview",
+      "id": "npub-display-name",
+      "createdAt": "2026-12-10T01:05:31.340Z",
+      "updatedAt": "2026-12-10T01:05:31.340Z",
+      "description": "Graph-only (§3.3): feed identity shows display name with truncated npub secondary, replacing raw npub-primary. Rendering gated on P4 trust (§3.11 Tier 2 #10).",
+      "status": "experimental"
+    },
+    {
+      "surface": "surface.networkview",
+      "id": "trust-signals",
+      "createdAt": "2026-12-10T01:05:33.292Z",
+      "updatedAt": "2026-12-10T01:05:33.292Z",
+      "description": "Graph-only (§3.3): feed identity carries trust signals (endorsements, vouches) beside display name. Rendering gated on P4 trust network (§3.11 Tier 2 #10).",
+      "status": "experimental"
     },
     {
       "surface": "surface.notecontextrail",
@@ -364,9 +412,22 @@
     {
       "surface": "surface.notesview",
       "id": "sidebar-tabs",
+      "updatedAt": "2026-12-10T01:00:34.736Z",
       "description": "Fix candidate: sidebar as switchable tabs instead of a second list.",
-      "status": "candidate",
-      "metrics": {}
+      "status": "promoted",
+      "promotedAt": "2026-12-10T01:00:34.736Z",
+      "metrics": {
+        "bundleKb": 16155,
+        "taskTimeMs": 21253
+      }
+    },
+    {
+      "surface": "surface.ontologyview",
+      "id": "defer",
+      "createdAt": "2026-12-10T01:00:30.493Z",
+      "updatedAt": "2026-12-10T01:00:30.493Z",
+      "description": "Graph-only (§3.3): ontology conflict deferred — both values stay provisional until resolved (flow.ontology-conflict).",
+      "status": "experimental"
     },
     {
       "surface": "surface.ontologyview",
@@ -379,6 +440,14 @@
       "metrics": {}
     },
     {
+      "surface": "surface.ontologyview",
+      "id": "merge",
+      "createdAt": "2026-12-10T01:00:28.613Z",
+      "updatedAt": "2026-12-10T01:00:28.613Z",
+      "description": "Graph-only (§3.3): ontology conflict resolved by merging conflicting values (flow.ontology-conflict).",
+      "status": "experimental"
+    },
+    {
       "surface": "surface.propertyeditor",
       "id": "dense",
       "updatedAt": "2026-12-09T22:30:23.329Z",
@@ -389,9 +458,14 @@
     {
       "surface": "surface.propertyeditor",
       "id": "value-humanized",
+      "updatedAt": "2026-12-10T01:00:39.531Z",
       "description": "Fix candidate: ontology-aware humanized rendering (place names over coordinates, ranges as spans, absolute dates).",
-      "status": "candidate",
-      "metrics": {}
+      "status": "promoted",
+      "promotedAt": "2026-12-10T01:00:39.531Z",
+      "metrics": {
+        "bundleKb": 16155,
+        "taskTimeMs": 60366
+      }
     },
     {
       "surface": "surface.propertyeditor",
@@ -419,6 +493,22 @@
       "status": "promoted",
       "promotedAt": "2026-11-26T15:36:44.702Z",
       "metrics": {}
+    },
+    {
+      "surface": "surface.sharereviewmodal",
+      "id": "diff-review",
+      "createdAt": "2026-12-10T01:00:23.059Z",
+      "updatedAt": "2026-12-10T01:00:23.059Z",
+      "description": "Graph-only (§3.3): publish review shows a field-level diff against the currently public version.",
+      "status": "experimental"
+    },
+    {
+      "surface": "surface.sharereviewmodal",
+      "id": "side-panel",
+      "createdAt": "2026-12-10T01:00:21.199Z",
+      "updatedAt": "2026-12-10T01:00:21.199Z",
+      "description": "Graph-only (§3.3): publish review as side panel beside the note instead of a modal dialog.",
+      "status": "experimental"
     },
     {
       "surface": "surface.timelineview",

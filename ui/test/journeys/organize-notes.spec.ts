@@ -9,9 +9,48 @@ test.beforeEach(async ({page}) => {
 
 const notesVariant = process.env.NOTENTION_UISG_VARIANT_SURFACE_NOTESVIEW;
 const timelineVariant = process.env.NOTENTION_UISG_VARIANT_SURFACE_TIMELINEVIEW;
+// §3.5 context cells: matrix passes the uisg context profile per cell.
+// Env-gated assertions prove the signal reaches the shipped UI (no new specs).
+const uisgContext = process.env.NOTENTION_CONTEXT ?? '';
+const isRtlContext = uisgContext === 'desktop-rtl' || uisgContext === 'mobile-rtl';
+const isReducedMotionContext = uisgContext === 'desktop-expert-light' || uisgContext === 'desktop-a11y-high-contrast';
+const isKeyboardContext = isReducedMotionContext;
 
 test('organize notes across modes and sections', async ({page}) => {
+    if (isReducedMotionContext) await page.emulateMedia({reducedMotion: 'reduce'});
+    if (isRtlContext) await page.addInitScript(() => localStorage.setItem('notention-language', 'ar'));
     await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/notes'});
+
+    // §3.5 RTL cell: ar locale sets dir=rtl at startup; flex row reverses so
+    // the history rail (first DOM child) renders right of the notes list.
+    if (isRtlContext) {
+        await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+        const railBox = await page.getByTestId('note-history-rail').boundingBox();
+        const listBox = await page.getByTestId('notes-list-items').boundingBox();
+        expect(railBox).not.toBeNull();
+        expect(listBox).not.toBeNull();
+        expect(railBox!.x).toBeGreaterThan(listBox!.x);
+    }
+    // §3.5 reduced-motion cell: the shipped stylesheet collapses every
+    // animation/transition duration under prefers-reduced-motion.
+    if (isReducedMotionContext) {
+        const duration = await page.getByTestId('arrange-trigger').evaluate(el => getComputedStyle(el).animationDuration);
+        const seconds = duration.endsWith('ms') ? parseFloat(duration) / 1000 : parseFloat(duration);
+        expect(seconds).toBeLessThan(0.001);
+    }
+    // §3.5 keyboard-only cell: a real Tab keystroke lands on the skip link
+    // with a visible focus indicator (programmatic focus would not match
+    // :focus-visible).
+    if (isKeyboardContext) {
+        await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+        await page.keyboard.press('Tab');
+        const indicator = await page.locator('.skip-link:focus').evaluate((node) => {
+            const computed = window.getComputedStyle(node);
+            return {outlineWidth: computed.outlineWidth, boxShadow: computed.boxShadow};
+        });
+        expect(indicator.outlineWidth !== '0px' || !indicator.boxShadow.includes('none')).toBe(true);
+        await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    }
 
     const trigger = page.getByTestId('arrange-trigger');
     await expect(trigger).toBeVisible();
@@ -41,7 +80,9 @@ test('organize notes across modes and sections', async ({page}) => {
             await expect(page.getByTestId('note-history-rail')).toHaveCount(0);
             await expect(page.getByTestId('notesview-collapsed-bar')).toBeVisible();
         }
-        if (notesVariant === 'sidebar-tabs') {
+        // Effective sidebar variant: env override, else the promoted default
+        // (sidebar-tabs since TODO46 #24).
+        if ((notesVariant ?? 'sidebar-tabs') === 'sidebar-tabs') {
             // ADR 021: rail replaced by the section tab bar in canvas modes.
             await expect(page.getByTestId('note-history-rail')).toHaveCount(0);
             await expect(page.getByTestId('notesview-tabs-bar')).toBeVisible();
@@ -58,7 +99,7 @@ test('organize notes across modes and sections', async ({page}) => {
         await expect(page.getByTestId('note-history-rail')).toBeVisible();
     }
 
-    if (notesVariant === 'sidebar-tabs') {
+    if ((notesVariant ?? 'sidebar-tabs') === 'sidebar-tabs') {
         // Switching to the Trash tab forces list mode: the rail returns
         // (with its own tablist) on the trash subset. The shared tail
         // below then asserts the trash empty state and returns to All.

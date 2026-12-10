@@ -60,14 +60,14 @@ describe('MatchItem ergonomics', () => {
 
         // The badge line is always formatted; only the Request/Offer footer
         // dump is variant-gated, so assertions target its exact phrasing.
-        it('renders raw storage values by default (value-raw)', () => {
+        it('renders raw storage values under value-raw', () => {
+            window.history.replaceState({}, '', '/?variant.surface.propertyeditor=value-raw');
             const details = openDetails();
             expect(details).toHaveTextContent('Offer: deadline is 2026-10-24');
             expect(details).not.toHaveTextContent('Offer: deadline is 24 Oct 2026');
         });
 
-        it('formats dates for reading under value-humanized', () => {
-            window.history.replaceState({}, '', '/?variant.surface.propertyeditor=value-humanized');
+        it('formats dates by default (value-humanized promoted, TODO46 #24)', () => {
             const details = openDetails();
             expect(details).toHaveTextContent('Offer: deadline is 24 Oct 2026');
             expect(details).not.toHaveTextContent('Offer: deadline is 2026-10-24');

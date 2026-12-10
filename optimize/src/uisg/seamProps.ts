@@ -46,7 +46,8 @@ interface StrategyConfig {
     defaultProps: Record<string, unknown>;
 }
 
-function loadGeneratedDefinitions(): { seams: SeamDefinition[]; strategies: StrategyConfig[] } {
+/** Shared loader for core's generated seam definitions (also used by seamRefs §3.6). */
+export function loadGeneratedDefinitions(): { seams: SeamDefinition[]; strategies: StrategyConfig[] } {
     const defsPath = resolve(ROOT, 'core/src/schemas/generated/seam-definitions.ts');
     
     try {

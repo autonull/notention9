@@ -153,6 +153,21 @@ describe('evidence-gated decisions', () => {
         expect(slowed.flagged).toEqual(['surface.notesview/board-fit-columns']);
     });
 
+    it('fails the privacy gate on captured console errors even when assertions pass (§3.7)', () => {
+        writeFileSync(policy, JSON.stringify({ ...DEFAULT_POLICY, hardGates: { ...DEFAULT_POLICY.hardGates, manualA11yReview: false } }));
+        const result = decide(
+            { cells: [surfaceCell('desktop', { consoleErrorCount: 2 }), surfaceCell('mobile', { consoleErrorCount: 2 })] },
+            null, policy, {});
+        expect(result.decisions[0].status).toBe('FAIL');
+        expect(result.decisions[0].hardGateFailures.join(' ')).toContain('privacyInvariants');
+        expect(result.decisions[0].metrics.consoleErrorCount).toBe(2);
+
+        const clean = decide(
+            { cells: [surfaceCell('desktop', { consoleErrorCount: 0, networkFailureCount: 0 }), surfaceCell('mobile', { consoleErrorCount: 0, networkFailureCount: 0 })] },
+            null, policy, {});
+        expect(clean.decisions[0].status).toBe('PASS');
+    });
+
     it('does not regress a slow journey on absolute soft score (reporting-only)', () => {
         const slow = { ...metrics, taskTimeMs: 25000 };
         const result = decide(

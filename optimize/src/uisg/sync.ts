@@ -10,6 +10,8 @@ import type { SeamRole } from '@notention/core/ui/strategy';
 import type { JourneySpec, Step as JourneyStep, Target } from '../journey.js';
 import { getAllJourneys, getReadyJourneys } from '../registry.js';
 import { ROOT } from './paths.js';
+import { DEFAULT_ONTOLOGY } from '@notention/core';
+import { mappedWidgetTypes, ontologyAttributeTypes, unmappedWidgetTypes } from './seamRefs.js';
 
 
 export interface SyncProposal {
@@ -593,6 +595,25 @@ export function syncGraphWithCode(
                 autoFixable: false,
             });
         }
+    }
+
+    // Ontology UI hints (§3.6): attribute types with no widget mapping
+    // silently fall back to text-input; warn instead of guessing.
+    try {
+        const widgetsPath = resolve(ROOT, 'core/src/ontology/widgets.ts');
+        const mapped = mappedWidgetTypes(readFileSync(widgetsPath, 'utf8'));
+        for (const type of unmappedWidgetTypes(ontologyAttributeTypes(DEFAULT_ONTOLOGY), mapped)) {
+            proposals.push({
+                type: 'fix-binding',
+                severity: 'warning',
+                description: `Ontology attribute type '${type}' has no property-widget mapping (falls back to text-input)`,
+                suggestedChange: `Add '${type}' to WIDGET_MAPPING in core/src/ontology/widgets.ts (and a widget component if needed)`,
+                autoFixable: false,
+            });
+        }
+    } catch {
+        // Ontology sources are a hard dependency of the app; absence here
+        // means a broken checkout, which graph-truth/sync-scan already flag.
     }
 
     const scanSeams = new Set(scan.seams.map(({ role }) => role));

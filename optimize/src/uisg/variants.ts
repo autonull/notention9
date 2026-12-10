@@ -210,6 +210,9 @@ export function promoteVariant(surface: string, id: string, options: PromoteVari
         tier: verdict.tier,
         provisional: verdict.provisional,
         gates: verdict.evidence.gates,
+        // Simulated provenance (§3.9): persisted so explain/changelog never
+        // lose that a caution promotion rested on simulated evidence.
+        ...(verdict.evidence.simulated ? { simulated: verdict.evidence.simulated } : {}),
         at: now,
     }) + '\n');
     return record;

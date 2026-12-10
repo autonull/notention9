@@ -226,6 +226,10 @@ and document the budget. Target: 2-cell matrix ≤90s excluding first
 server boot.
 **Exit:** before/after timings recorded here; budget met or waived
 with reasons.
+**[measured #24, §2g: `wallMs` in matrix reports; warm 2-cell walls
+17–50s meet ≤90s excl. first boot; batching waived — per-invocation
+env read at module load + per-invocation bundle attribution;
+reporter splitting is the prerequisite]**
 
 ### U9. User-visible resolution proof — milestone M1 (M, depends §3.1)
 The engine's vision (context → different default, per user) has never
@@ -493,6 +497,120 @@ still blocked on a simulated-evidence producer. Candidate
 promotions pending separate ≥2-context promote steps:
 sidebar-collapsed, sidebar-tabs, value-humanized (all decide-PASS).
 
+## 2g. Continuation #24 — §3.3 catalogue, 2 promotions, §3.5 cells, §3.6 seams, §3.7 metrics+capture, §3.8 explain, §3.9 producer, U8 measured (2026-12-10)
+
+- [x] **§3.3 catalogue complete.** 10 graph-only `experimental`
+      variants modelled: confirmationmodal `inline-confirm`/
+      `typed-confirm`, sharereviewmodal `side-panel`/`diff-review`,
+      mobile-header `bottom-bar`/`palette`, ontologyview `merge`/
+      `defer`, networkview `npub-display-name`/`trust-signals` (feed
+      identity; rendering gated on §3.11 Tier-2 trust). Capture row
+      corrected: `DescribeItComposer` has shipped caller
+      (`TiptapEditor`) + resolver entry, but its promo variants
+      (`pulse`/`tooltip`/`contextual-hint`) still render nowhere —
+      stay archived until the component gates on variant (deferral
+      recorded in §3.3 table). Every other row modelled or deferred
+      with owner.
+- [x] **Promotions landed (one-command each, `CHECK OK` in-command):**
+      `notesview/sidebar-tabs` (decision-1796861808968, n=4,
+      desktop+mobile — sidebar-dimension default now tabs) and
+      `propertyeditor/value-humanized` (decision-1796862838510, n=2,
+      desktop+mobile — plain default now humanized).
+      `sidebar-collapsed` NOT promoted: its PASS predates U6 (2 cells,
+      both desktop — 1 context) and tabs supersedes it as sidebar
+      default; it stays the sole `candidate` variant, now also the
+      §3.9 caution candidate (notesview `risk: caution`, below).
+      Organize-notes desktop journey updated to the tabs default
+      (effective-variant branch); mobile journey green unchanged.
+- [x] **§3.5 context cells (3 of 5 dimensions proven).** Env-gated
+      `NOTENTION_CONTEXT` assertions in existing specs (no new specs):
+      RTL (`desktop-rtl`: ar locale → `dir=rtl`, rail right of list),
+      reduced-motion (`desktop-a11y-high-contrast`: computed
+      animation ≈0), keyboard-only (`desktop-expert-light`: real Tab
+      → skip-link focus indicator; assert-free keyboard-navigation
+      test fixed). Matrix runs serial (`--parallelism 1`; parallel
+      mobile cells flake on shared relay — U7 class):
+      `matrix_00MXGV1ISOAKP4RDOGTP` (rtl 2/2),
+      `matrix_00MXGV8AOOOXHPL9UW37` (a11y 2/2),
+      `matrix_00MXGV91T0UPRQHZG9A8` (expert-light 2/2); keyboard spec
+      direct run 8 passed. Deferred with blockers: screen-reader
+      (profile unreachable — array-condition matcher bug +
+      identical profile strategies in `profileDefaults.ts`),
+      low-bandwidth (no light variants exist to select).
+- [x] **§3.6 seam refs.** New `seamRefs` validation in `uisg check`
+      (`seam refs: OK`): every seam `components[]` resolves to a graph
+      surface component or strategy component; every strategy
+      `seamId` names a real seam and lists its component. Two
+      unresolved components (`ArrangeMenu`, `MetaphorRenderer`) became
+      planned surface nodes. Ontology side: `boolean`→new `toggle`
+      widget (`BooleanWidget`), `relationship`→`contact-selector` in
+      `WIDGET_MAPPING`; `uisg sync` now warns on attribute types with
+      no widget mapping (0 today). Tests: seamRefs 6, core widgets 3.
+- [x] **§3.7 nightly + metrics + capture.** Nightly recipe documented
+      in `doc/uisg/README.md` (`--affected --shard i/4 --skip-cached`;
+      verified shard arithmetic 168→42/shard in `--plan`; no CI
+      workflow yet — cron/manual). All 13 planned metric nodes
+      DELETED (zero edges, no producer data path — help/settings
+      JSONL key sets verified; revival cost per metric in §3.7):
+      graph metrics now 13, all implemented+wired, zero planned.
+      Console/network capture: `seed()` listeners → per-run
+      `capture.jsonl` → `bundleReporter` merge into `bundle.json`
+      (proven: 70 console / 1740 network entries on a live cell);
+      cell metrics carry `consoleErrorCount`/`networkFailureCount`;
+      decide synth privacy gate is observation-backed when counts
+      present (legacy bundles keep the proxy). `wallMs` added to
+      matrix reports (U8).
+- [x] **§3.8 explain + changelog landed.** `decide` writes
+      `summary{contexts, cellCount, passedCellCount, per-surface
+      variants/contexts}` into new decision files (legacy files
+      unaffected). `uisg explain <surfaceId> [--json]` answers
+      defaults (dimension-aware + contextDefaults), promotion
+      records, latest-per-variant decisions, almost-won, missing
+      evidence from graph + decision-*.json + decisions.jsonl only
+      (verified on `surface.match-card` from committed artifacts).
+      `uisg changelog [--out]` renders decisions.jsonl variant notes.
+      Tests: explain 7 (+ decide summary), commands untested per
+      house convention.
+- [x] **§3.9 producer landed; promotion deferred (honest partial).**
+      Surface `risk` added to type+zod schema; `surface.notesview`
+      set `risk: caution` (organize-notes invokes caution
+      `capability.note.trash-restore`). `simEvidence.ts` aggregates
+      completed simulated runs → `decide --evidence` manifest;
+      `manualA11yReview` recorded only from explicit attestation.
+      `promoteVariant` now persists `simulated` provenance in
+      decisions.jsonl. Gate tests prove: caution + simulated(2
+      contexts) + attestation → promotable/provisional; without
+      attestation → candidate; 1 context → not promotable.
+      Remaining: first real emission needs a simulator relay run
+      (ScenarioRunner is networked; no completions fabricated here),
+      and promoting `sidebar-collapsed` flips the sidebar default
+      away from tabs — a product call (§4.10), not an evidence step.
+- [x] **U8 measured; batching waived with reasons.** Warm 2-cell
+      walls from reports: 17s (parallel) – 50s (serial), within the
+      ≤90s budget excluding first server boot; cold #19-era ~100s
+      included pre-U7 flake retries. Batching cells into one
+      Playwright invocation deferred: per-invocation env is read at
+      module load by specs and bundles are attributed per invocation
+      (reporter splitting is prerequisite work). `wallMs` now
+      reported per matrix run.
+- [x] **§3.11 audit table appended** (README2 Tier 0–3, 21 items +
+      TODO45 §4.4 six): per item graph anchor or recorded gap with
+      owner. Kernel-shaped items stay recorded gaps sequenced per
+      TODO41 (§3.10 gates) — no blind graph-only nodes minted.
+- [x] **Verified:** `uisg check` OK (incl. new `seam refs: OK`);
+      optimize tests green (see §5 counts at commit); core widgets
+      tests; UI tsc; organize-notes/keyboard journeys green;
+      matrix context cells 2/2 ×3. Variant store: 59 records =
+      17 promoted / 1 candidate / 18 experimental / 23 archived.
+      Graph: 256 nodes (45 surfaces, 29 flows, 13 metrics).
+
+Remaining after #24: §3.5 screen-reader + low-bandwidth cells
+(needs matcher fix + distinct profile behavior / light variants) →
+§3.9 first real simulated emission + caution promotion (product
+call §4.10) → §3.7 CI workflow for the nightly recipe. §3.10
+gated items unchanged. Caution surfaces stay candidate until the
+promotion lands — stated, not faked.
+
 ## 3. Remaining work (in dependency order; size + exit gate per item)
 
 ### 3.1 Dimension-scoped defaults — pilot on notesview (M, ~1 d)
@@ -541,19 +659,21 @@ Current state → action:
 | Notes layout | modelled (notesview) | §3.1 dimensions |
 | Sidebar in canvas | modelled; tabs label-only | §3.2 |
 | Match explanation | expanded promoted | §3.2 popover |
-| Confirmation style | `dense` archived #22 (single-variant label) | model inline/typed candidates (graph-only) |
+| Confirmation style | `dense` archived #22 (single-variant label) | model inline/typed candidates (graph-only) **[done #24: `inline-confirm`/`typed-confirm` experimental on confirmationmodal]** |
 | Onboarding | help-system ×4 render live; `contextual` archived #22 (corrects §1.6) | §3.10 help flows when surfaces land |
 | Empty states | `emptystate` ×3 live (flow-backed), ×6 archived #22 | evidence per kept context when flows unblock (§3.10) |
-| Capture | describeitcomposer ×3 archived #22 (no shipped caller) | wire promo + resolver-read, then unarchive |
-| Detail entry | propertyeditor `dense` archived #22; `value-*` remain | §3.2 audit |
-| Publish | no variants modelled | model side-panel/diff candidates (graph-only) |
+| Capture | describeitcomposer ×3 archived #22; caller+resolver exist #24 (`TiptapEditor`, strategyResolverInit) but no variant gating in component | DEFERRED #24: stays archived until component renders variants observably; unarchive = wire promo prop → hook, then render+assert |
+| Detail entry | propertyeditor `dense` archived #22; `value-*` remain | §3.2 audit **[done #23/#24: value-humanized promoted]** |
+| Publish | no variants modelled | model side-panel/diff candidates (graph-only) **[done #24: `side-panel`/`diff-review` experimental on sharereviewmodal]** |
 | Theme/density | themes+profiles live (P2.2), not surface variants | §3.5 cells |
-| Navigation | `mobile-header` `default` archived #22 (×4 mobile placeholders) | model bottom-bar/palette candidates (graph-only) |
-| Feed identity | unmodelled (needs P4 trust) | §3.11 tier audit |
-| Conflict handling | flow exists (`flow.ontology-conflict`), no surface variants | model merge/defer candidates (graph-only) |
+| Navigation | `mobile-header` `default` archived #22 (×4 mobile placeholders) | model bottom-bar/palette candidates (graph-only) **[done #24: `bottom-bar`/`palette` experimental on mobile-header]** |
+| Feed identity | unmodelled (needs P4 trust) | §3.11 tier audit **[done #24: `npub-display-name`/`trust-signals` experimental on networkview; rendering gated on Tier-2 trust]** |
+| Conflict handling | flow exists (`flow.ontology-conflict`), no surface variants | model merge/defer candidates (graph-only) **[done #24: `merge`/`defer` experimental on ontologyview]** |
 
 **Exit:** every row is modelled-as-variants (any status) or has a
 recorded deferral reason in this table.
+**[done #24, §2g: 10 graph-only variants modelled; Capture row
+deferral corrected + recorded above]**
 
 ### 3.4 Label-only re-audit + prune + legacy-promoted inventory (M, ~1 d)
 
@@ -584,6 +704,13 @@ RTL flips rail side, reduced-motion drops animation, keyboard-only shows
 focus chrome, low-bandwidth picks light variants. One dimension per cell.
 **Exit:** ≥1 passing matrix cell per new dimension, recorded in a
 decision file (no promotion required — this proves P2.2, feeds §6).
+**[partial #24, §2g: RTL / reduced-motion / keyboard cells proven
+(matrix runIds in §2g; recorded there + in gitignored matrix
+reports, not a decision-*.json — context cells carry no variant
+decision). Remaining: screen-reader (needs array-condition matcher
+fix in resolutionUtils + a distinct profile behavior; all profiles
+currently select identical strategies) and low-bandwidth (no light
+variants exist).]**
 
 ### 3.6 Seam-layer registry of record (S)
 
@@ -595,6 +722,9 @@ hints reference property-widget variants (audit `PropertyEditor`/
 ontology components, then a sync warning). 
 **Exit:** `uisg sync` warnings still 0 with the new refs validated;
 adding a surface = 1 graph node + 1 component.
+**[done #24, §2g: `seam refs` check rule green; ArrangeMenu +
+MetaphorRenderer nodes added; boolean/relationship widget mapping +
+sync warning for unmapped attribute types]**
 
 ### 3.7 Nightly matrix + metric completeness (M)
 
@@ -610,6 +740,21 @@ each (no orphans, TODO45 §3.2). Reporter: capture console/network into
 bundles so the privacy gate is observation-backed (§4.6).
 **Exit:** documented command reproduces a sharded nightly run green;
 zero planned metric nodes without a collector-or-deletion decision.
+**[done #24, §2g: nightly recipe in doc/uisg/README.md (shard
+arithmetic verified; no CI workflow yet — cron/manual remains).
+All 13 planned metrics DELETED (orphans: 0 edges, no producer):
+describe-it-discovery/acceptance/time-to-first-use (needs composer
+analytics events), shortcut-usage-rate + command-palette-usage-rate
+(needs usage analytics), empty-state-cta/help-click-rate (needs
+empty-state click events in help analytics), mobile-touch-target-
+compliance (space audit emits utilization only) + mobile-task-
+completion-rate (needs mobile journey completion feed),
+settings-search-usage-rate + settings-wizard-completion-rate +
+settings-diff-view-rate (surfaces/flows planned, §3.10),
+token-consistency-score (theme-matrix audit emits nothing).
+Revival = emit producer data + collector + node, in that order.
+Console/network capture landed: seed listeners → bundleReporter
+merge → cell counts → observation-backed privacy gate.]**
 
 ### 3.8 Evidence legibility: explain + changelog (S–M)
 
@@ -622,6 +767,8 @@ decisions→changelog generator (`decisions.jsonl` → promotion notes,
 accelerant 8, now feasible since #19 records real promotions).
 **Exit:** `uisg explain surface.match-card` answers from committed
 artifacts alone on a fresh clone.
+**[done #24, §2g: decide summary + explain + changelog landed;
+verified on surface.match-card]**
 
 ### 3.9 Caution-tier simulated evidence producer (M)
 
@@ -632,6 +779,13 @@ graph-based scenario generator (17 scenarios) to emit manifest entries
 Until this lands, caution surfaces stay candidate — state it, don't fake it.
 **Exit:** one caution-risk surface promoted end-to-end with zero human
 evidence, labeled simulated/provisional.
+**[partial #24, §2g: producer landed (simEvidence aggregator +
+surface risk schema + notesview caution + simulated provenance in
+promotion records; gate tests prove promotable/provisional with
+attestation). Remaining: first real emission needs a simulator
+relay run (ScenarioRunner is networked — no completions fabricated);
+promotion of sidebar-collapsed needs the manual-a11y attestation
+and the §4.10 product call (tabs vs collapsed sidebar default).]**
 
 ### 3.10 Gate-3-blocked items (do not start; dispositions recorded)
 
@@ -644,7 +798,7 @@ Gate 3 (Unified) blocked (TODO41). Carried, not forgotten:
   on §3.4 help-system reality.
 - Accelerants 1/2/3/6/10 (TODO41 waiver required): one-spec compiler,
   `uisg impact`, journey recorder, testId codemod, explain (explain pulled
-  forward to §3.8 — read-only, no new harness). Accelerant 5 (watch-mode
+  forward to §3.8 — read-only, no new harness) **[landed #24]**. Accelerant 5 (watch-mode
   regen) and 7 (nightly mutation fuzz; seeded regressions now 7) ride
   §3.7's nightly. Accelerant 4 (AI-drafted variants) exists, evidence-gated
   by §1 discipline. Accelerant 9 (864-note corpus fixture) is a §3.11 input.
@@ -666,6 +820,41 @@ shareable UI profiles ← #13 settings persistence (done; export/import UI
 rides settings); every modality ← §3.5.
 **Exit:** coverage table complete; every Tier item has graph coverage or
 a recorded gap with an owner section above.
+**[audit done #24, §2g: table below from README2 Tier 0–3
+(`README2.md:1799-1826`, 21 items) + TODO45 §4.4 (6 items), each
+queried against graph id/name/summary/source. "Gap" = no graph node;
+kernel sequencing stays per TODO41 (§3.10 gates) — gaps are recorded
+with owners, not filled with blind nodes.]**
+
+| # | Tier item | Graph anchor | Status / owner |
+|---|---|---|---|
+| 1 | Deterministic CBOR canonicalization | — | gap — kernel, TODO41 |
+| 2 | Content-addressed NoteID (SHA-256 CBOR) | — | gap — kernel, TODO41 |
+| 3 | Protocol signing digest + verification (DSN1) | — | gap — kernel, TODO41 |
+| 4 | Typed property values | `surface.propertyeditor` variants, ontology widgets (§3.6) | partial: rendering modelled; kernel typing is code-side |
+| 5 | Operators `approx,in,inter,exists` | — (core operators exist in code) | gap — graph node owed, TODO41 |
+| 6 | SealedNote publish integration | `flow.publish-gate`, `effect.publish-public` | partial: publish flow exists, sealed aspect absent |
+| 7 | Transition Note type + workflow engine | — | gap — kernel, TODO41 |
+| 8 | Tombstone Note type | `effect.trash-note` | partial: trash ≠ tombstone semantics |
+| 9 | Native PeerID + alias resolution | — | gap — kernel, TODO41 |
+| 10 | Trust Network (endorsements) | `intent.publish-and-discover`, networkview `trust-signals` variant (#24) | modelled graph-only; rendering gated on this item |
+| 11 | Payment objects + state machine | — | gap — P4, TODO41 |
+| 12 | Service registration + capability advertisement | `capability.network.discover` | partial: discovery only, advertisement absent |
+| 13 | Mesh transport integration | — | gap — kernel, TODO41 |
+| 14 | HTTP client binding | — | gap — kernel, TODO41 |
+| 15 | Revocation Notes | — | gap — kernel, TODO41 |
+| 16 | CRDT real-time sync | — | gap — kernel, TODO41 |
+| 17 | libp2p transport | — | gap — kernel, TODO41 |
+| 18 | Hardware device attestation | — | gap — kernel, TODO41 |
+| 19 | Governance workflow | `intent.govern-ontology`, `flow.ontology-conflict` | partial: single seed step; variants modelled #24 (§3.3) |
+| 20 | Sybil resistance signals | — | gap — P4, TODO41 |
+| 21 | Extension sandbox | `flow.skill-approval` | partial: approval flow exists, sandbox absent |
+| §4.4 | Ontology convergence 39.1% (corpus audit) | `flow.ontology-conflict` | gap: accelerant-9 corpus fixture not built (§3.10) |
+| §4.4 | LM intent pipeline + injection predicate | 12 `intent.*` nodes | partial: intents modelled; injection predicate gap |
+| §4.4 | Keys/encryption/recovery flows | `effect.encrypt-workspace` (destructive) | partial: effect exists, unlock/recover/rotate flows gap |
+| §4.4 | Relay centralization | degraded contexts (§3.5) | gap: one connection provider not modelled |
+| §4.4 | i18n/RTL cells | §3.5 RTL cell (#24) | done for RTL; screen-reader/low-bandwidth deferred (§3.5) |
+| §4.4 | Corpus-scale perf cells | §3.7 nightly recipe | gap: needs accelerant-9 fixture (§3.10) |
 
 ## 4. Open decisions
 
@@ -693,6 +882,11 @@ a recorded gap with an owner section above.
    reporter console/network capture (§3.7) upgrades it to observation.
    Until then, privacy= true in synth evidence means "no failed
    assertions recorded", nothing more.
+   **[upgraded #24: hand-built bundles carry captured console/network
+   (seed listeners → reporter merge); synth privacy requires zero
+   console errors + zero network failures when counts are present.
+   Legacy bundles without capture keep the proxy — the counts'
+   presence is what distinguishes observation from proxy.]**
 7. **Decision-file naming.** `decide` writes `decision-decision-<ts>.json`
    (runId already prefixed). Rename breaks tracked history; leave it,
    document flag usage (§5). **[superseded for new files by #20/U5:
@@ -707,13 +901,21 @@ a recorded gap with an owner section above.
    status decided by hard gates, evidence verdict, visual baseline, and
    >2x baseline task time only. Synthetic floor ≥2 cells/≥2 contexts
    unless manifest evidence carries a waiver.
+10. **Caution promotion candidate (§3.9, #24).** `surface.notesview`
+    is the caution surface (`risk: caution`); its only candidate
+    variant is `sidebar-collapsed`. Promoting it flips the sidebar
+    default from `sidebar-tabs` (promoted #24) to collapsed — product
+    call, not evidence. Also requires: a real simulator relay run
+    emitting the first manifest, plus a human `manualA11yReview`
+    attestation (producer never infers it). Until decided, collapsed
+    stays candidate and tabs stays default.
 
 ## 5. Verification commands
 
 ```sh
 pnpm uisg check                                # the gate (0 findings, sync 0)
 pnpm uisg analyze --strict                     # must agree with check
-pnpm --filter @notention/optimize test         # 291 tests (decide/matrix/variants/…)
+pnpm --filter @notention/optimize test         # 311 tests (decide/matrix/variants/explain/seamRefs/simEvidence/…)
 pnpm --filter @notention/ui test               # batched UI suites
 pnpm --filter @notention/ui exec tsc --noEmit  # UI typecheck 0
 
@@ -745,7 +947,7 @@ gitignored local artifacts (U4) — never commit them; bundles live in
 export of the graph variant store: regenerate it via any variants mutation
 (check fails when stale, U2).
 
-## 6. Acceptance criteria (this plan; numbers current at #23)
+## 6. Acceptance criteria (this plan; numbers current at #24)
 
 - **Promotion integrity:** every `promoted` variant has a rendering
   difference, a journey assertion, a matrix cell, and a
@@ -762,18 +964,26 @@ export of the graph variant store: regenerate it via any variants mutation
   already met (notesview board, notesview sidebar, timeline, match-card
   evidence; 2 promoted). Target by plan end: every §3.3 row modelled,
   promoted-or-candidate-with-evidence, none label-only.
+  **[#24: all §3.3 rows modelled or deferral recorded; sidebar-tabs +
+  value-humanized promoted (17 promoted total)]**
 - **Flows:** implemented flows with green journeys 17/29 → 100% of
   *unblocked* flows (§3.10 gates the rest explicitly).
-- **Metrics:** zero planned metric nodes (§3.7); axe critical/serious 0;
-  typecheck 0; time-to-first-match ≤ golden-path baseline (metric exists).
+- **Metrics:** zero planned metric nodes (§3.7) **[met #24: 13 planned
+  deleted with revival costs recorded; 13 implemented+wired]**; axe
+  critical/serious 0; typecheck 0; time-to-first-match ≤ golden-path
+  baseline (metric exists).
 - **Tiers:** README2 Tier 0–3 graph coverage 100% or recorded gaps (§3.11).
 - **Caution tier:** ≥1 simulated-evidence promotion (§3.9) or an honest
   "candidate-only" record per caution surface.
+  **[#24: producer + notesview caution risk landed; promotion pending
+  relay emission + a11y attestation + §4.10 product call — candidate-only
+  record is §2g/§3.9 above]**
 - `pnpm uisg check` green on a fresh tree after every batch; zero
   screenshot findings remain as prose (each is a variant or a default).
 - **Usability (§2b):** zero dead modules in `uisg/` by importer audit
   **[met #20]**; one variant store **[met #20]**; promotion is one
   command **[met #20]**; no run artifacts tracked in git **[met #20]**;
-  matrix runs flake-free (U7 exit) **[met #23]** within budget (U8) **[open]**;
+  matrix runs flake-free (U7 exit) **[met #23]** within budget (U8)
+  **[met #24: warm walls 17–50s ≤90s; batching waived w/ reasons]**;
   M1 demonstrated — a per-context default active in a normal app load
   with no URL params (U9) **[met #21, §2d]**.

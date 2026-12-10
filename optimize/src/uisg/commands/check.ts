@@ -18,7 +18,7 @@ import { getEvidenceDirSync } from '@notention/core/constants/paths';
 import { getAllJourneys } from '../../registry.js';
 import { loadRegressionCatalogue, runSeededRegressions } from '../regressions.js';
 import { roundTripTest } from '../canonicalize.js';
-import { emitSeamProps } from '../seamProps.js';
+import { emitSeamProps, loadGeneratedDefinitions } from '../seamProps.js';
 import { emitComponentMap } from '../componentMap.js';
 import { emitSelectionData } from '../selectionData.js';
 import { checkAllParity } from '../codegen.js';
@@ -26,6 +26,7 @@ import { listThemes, emitThemeCss, themeCssPath } from '../themes.js';
 import { validateContextProfiles, validateThemes, validateVariants, validatePolicy, validateMatrix } from '../validate.js';
 import { findDeadModules } from '../deadModules.js';
 import { variantsExportStale } from '../variants.js';
+import { validateSeamRefs } from '../seamRefs.js';
 import type { Flags } from './sharedTypes.js';
 import { resolve } from 'node:path';
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
@@ -111,6 +112,15 @@ export async function runCheck(
         variantsStale = true;
     }
     if (variantsStale) console.log('  ⚠️ variants.json export is stale (regenerate: any variants mutation, or syncVariants)');
+
+    // Seam-layer registry of record (§3.6): seam/strategy refs must resolve.
+    let seamIssues: string[] = [];
+    try {
+        const { seams, strategies } = loadGeneratedDefinitions();
+        seamIssues = validateSeamRefs(graph, seams, strategies);
+    } catch (e) {
+        seamIssues = [`failed to load seam definitions: ${e instanceof Error ? e.message : String(e)}`];
+    }
 
     // Variant bundle budget check: compare generated vs hand-built bundle sizes
     // from latest matrix run (P2.1: VariantMetrics.bundleKb budgets)
@@ -222,6 +232,8 @@ export async function runCheck(
     console.log(`  generated surfaces: ${staleGenerated.length ? `${staleGenerated.length} stale` : 'current'}`);
     console.log(`  theme css: ${staleThemes.length ? `${staleThemes.length} stale` : 'current'}`);
     console.log(`  dead modules: ${deadModules.length ? `${deadModules.length} (${deadModules.join(', ')})` : '0'}`);
+    console.log(`  seam refs: ${seamIssues.length ? `${seamIssues.length} issues` : 'OK'}`);
+    for (const issue of seamIssues) console.log(`    ${issue}`);
     console.log(`  variant audit: ${variantAuditIssues.length ? `${variantAuditIssues.length} issues` : 'OK (cap 4, promoted-with-record)'}`);
     for (const f of variantAuditIssues) console.log(`    ${f.issue}: ${f.evidence.join(' ')}`);
     console.log(`  variants export: ${variantsStale ? 'STALE' : 'current'}`);
@@ -239,7 +251,7 @@ export async function runCheck(
         console.log(`  variant budgets: ${variantBudgetWarnings.length} warnings`);
         for (const w of variantBudgetWarnings) console.log(`    ${w}`);
     }
-    const failed = findings.length > 0 || !registryValidation.ok || graphTruthErrors.length > 0 || readmeErrors.length > 0 || compositionErrors.length > 0 || blocked.length > 0 || missed.length > 0 || unresolved.length > 0 || staleSkeleton.length > 0 || staleGenerated.length > 0 || staleThemes.length > 0 || deadModules.length > 0 || variantsStale || !roundtrip || typesOutOfDate || schemaResults.length > 0 || compileErrors.length > 0;
+    const failed = findings.length > 0 || !registryValidation.ok || graphTruthErrors.length > 0 || readmeErrors.length > 0 || compositionErrors.length > 0 || blocked.length > 0 || missed.length > 0 || unresolved.length > 0 || staleSkeleton.length > 0 || staleGenerated.length > 0 || staleThemes.length > 0 || deadModules.length > 0 || variantsStale || seamIssues.length > 0 || !roundtrip || typesOutOfDate || schemaResults.length > 0 || compileErrors.length > 0;
     console.log(failed ? 'CHECK FAILED' : 'CHECK OK');
     return failed ? 1 : 0;
 }

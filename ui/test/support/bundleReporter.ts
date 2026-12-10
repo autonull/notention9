@@ -1,4 +1,4 @@
-import {mkdirSync, readdirSync, statSync, writeFileSync, existsSync} from 'node:fs';
+import {mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync, existsSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 import type {FullResult, Reporter, TestCase, TestResult} from '@playwright/test';
 import {getEvidenceDirSync} from '@notention/core/constants/paths';
@@ -38,6 +38,7 @@ export default class BundleReporter implements Reporter {
         if (existsSync(join(runDir, 'bundle.json'))) return; // fixture already wrote one
 
         const bundleSize = measureDistBundle();
+        const capture = readCapture(runDir);
         mkdirSync(runDir, {recursive: true});
         writeFileSync(join(runDir, 'bundle.json'), JSON.stringify({
             runId: this.runId,
@@ -47,14 +48,44 @@ export default class BundleReporter implements Reporter {
             status: result.status === 'passed' ? 'passed' : 'failed',
             steps: [],
             snapshots: [],
-            console: [],
-            network: [],
+            console: capture.console,
+            network: capture.network,
             promptTraces: [],
             actionTraces: [],
             assertions: [...this.assertionsByTitle].map(([id, ok]) => ({id, ok})),
             durationMs: this.durationMs,
             ...(bundleSize ? {bundleSize: bundleSize.bytes, chunks: bundleSize.chunks, bundleSizeSource: 'ui/dist'} : {}),
         }, null, 2) + '\n');
+    }
+}
+
+interface CaptureEntry { kind?: string; type?: string; text?: string; location?: string; method?: string; url?: string; status?: number }
+
+/** Merge seed()-captured console/network JSONL (TODO46 §3.7) into bundle arrays. */
+function readCapture(runDir: string): { console: Array<{type: string; text: string; location?: string}>; network: Array<{method: string; url: string; status?: number; blocked?: boolean}> } {
+    const file = join(runDir, 'capture.jsonl');
+    if (!existsSync(file)) return {console: [], network: []};
+    try {
+        const entries = readFileSync(file, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l) as CaptureEntry);
+        const network: Array<{method: string; url: string; status?: number; blocked?: boolean}> = [];
+        for (const entry of entries) {
+            if (entry.kind === 'network' && entry.method && entry.url) network.push({method: entry.method, url: entry.url});
+            else if (entry.kind === 'network-status') {
+                const found = network.find(n => n.url === entry.url && n.method === entry.method);
+                if (found) found.status = entry.status;
+            } else if (entry.kind === 'network-failed') {
+                const found = network.find(n => n.url === entry.url && n.method === entry.method);
+                if (found) found.blocked = true;
+            }
+        }
+        return {
+            console: entries.filter(e => e.kind === 'console').map(e => ({type: e.type ?? 'log', text: e.text ?? '', location: e.location})),
+            network,
+        };
+    } catch {
+        return {console: [], network: []};
+    } finally {
+        try { rmSync(file, {force: true}); } catch { /* leftover capture is harmless */ }
     }
 }
 

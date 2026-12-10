@@ -77,6 +77,8 @@ export interface MatrixResult {
     runId: string;
     startedAt: string;
     completedAt: string;
+    /** Wall time of the whole matrix run, ms (U8 measure-first). Absent in legacy reports. */
+    wallMs?: number | undefined;
     config: MatrixConfig;
     cells: MatrixCellResult[];
     summary: { total: number; passed: number; failed: number; skipped: number; errors: number };
@@ -294,10 +296,12 @@ export async function runMatrix(
         errors: results.filter(cell => cell.status === 'error').length,
     };
 
+    const completedAt = new Date().toISOString();
     return {
         runId: createRunId('matrix'),
         startedAt,
-        completedAt: new Date().toISOString(),
+        completedAt,
+        wallMs: Date.parse(completedAt) - Date.parse(startedAt),
         config,
         cells: results,
         summary,

@@ -19,6 +19,7 @@ import { runMatrixCmd } from './matrix.js';
 import { runDecide } from './decide.js';
 import { runAutoPromote } from './autoPromote.js';
 import { runPromote } from './promote.js';
+import { runExplain, runChangelog } from './explain.js';
 import { runAutoDemote } from './autoDemote.js';
 import { runBaselines } from './baselines.js';
 import { runCompare } from './compare.js';
@@ -130,6 +131,18 @@ export const COMMANDS: CommandDefinition[] = [
         description: 'Promote one PASS variant: promote + regen types/skeleton + check',
         usage: '<surfaceId>/<variantId> [--decision <ts>] [--dry]',
         run: runPromote,
+    },
+    {
+        name: 'explain',
+        description: 'Why this default for this surface: defaults, almost-won variants, missing evidence (committed artifacts only)',
+        usage: '<surfaceId> [--json]',
+        run: runExplain,
+    },
+    {
+        name: 'changelog',
+        description: 'decisions.jsonl -> variant promotion notes (markdown)',
+        usage: '[--out <file>]',
+        run: runChangelog,
     },
     {
         name: 'auto-demote',

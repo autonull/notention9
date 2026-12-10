@@ -12,6 +12,7 @@ export const WidgetType = {
     mapPicker: 'map-picker',
     dropdown: 'dropdown',
     contactSelector: 'contact-selector',
+    toggle: 'toggle',
 } as const;
 
 export type WidgetType = typeof WidgetType[keyof typeof WidgetType];
@@ -27,13 +28,15 @@ type WidgetMetadata = {
     operators: string[];
 };
 
-const WIDGET_MAPPING: Record<string, WidgetType> = {
+export const WIDGET_MAPPING: Record<string, WidgetType> = {
     'string': WidgetType.textInput,
     'number': WidgetType.numberInput,
     'datetime': WidgetType.datetimePicker,
     'date': WidgetType.datePicker,
     'geo': WidgetType.mapPicker,
-    'enum': WidgetType.dropdown
+    'enum': WidgetType.dropdown,
+    'boolean': WidgetType.toggle,
+    'relationship': WidgetType.contactSelector
 };
 
 /**

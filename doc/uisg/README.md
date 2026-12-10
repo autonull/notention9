@@ -63,7 +63,36 @@ pnpm uisg regressions                     # apply seeded damage; every expected 
 pnpm uisg diff <baseline> <variant> --semantic
 pnpm uisg findings                        # list; --mark-fixed/--verify update status
 pnpm uisg runs                            # recent records; --repair relocates or quarantines
+pnpm uisg explain surface.match-card      # why this default, almost-won, missing evidence (committed files only)
+pnpm uisg changelog                       # decisions.jsonl -> variant promotion notes (markdown)
 ```
+
+## Nightly matrix (TODO46 §3.7)
+
+Full grid (every implemented journey × {desktop-1440, mobile-390} ×
+{dark, light} × {default, a11y} ≈ 136 cells) is too blunt for nightly.
+Nightly = affected-first, sharded, cache-skipping:
+
+```bash
+# shard i of 4 (run all four; each is independent and reuses the dev server)
+pnpm uisg matrix --affected --shard 0/4 --skip-cached
+pnpm uisg matrix --affected --shard 1/4 --skip-cached
+pnpm uisg matrix --affected --shard 2/4 --skip-cached
+pnpm uisg matrix --affected --shard 3/4 --skip-cached
+```
+
+- `--affected` limits cells to journeys touched by recent changes;
+  `--skip-cached` reuses cells passed within the 7-day cache TTL.
+- Full grid runs weekly/manual without `--affected`/`--skip-cached`.
+- Reports land in `doc/uisg/matrix-<runId>.json` (gitignored) with `wallMs`;
+  bundles live in `~/.notention/evidence/<runId>/bundle.json` and capture
+  console/network per cell (the decide privacy gate reads those counts).
+- Drift = a cell whose metrics regress vs its baseline:
+  `pnpm uisg compare <baselineBundle> <candidateBundle>`; decide verdicts
+  are recorded in committed `decision-<ts>.json` files.
+- There is no scheduled CI workflow yet: run the recipe above from cron/CI
+  until a workflow lands; `scripts/verify.ts` exercises the affected path
+  non-fatally.
 
 Playwright resolves `@notention/optimize` through `dist`; `uisg run` rebuilds
 it automatically (`--no-build` skips). Journey edits outside `uisg run` need
@@ -91,9 +120,9 @@ it automatically (`--no-build` skips). Journey edits outside `uisg run` need
 ## Status
 
 <!-- uisg:counts -->
-nodes: 267
+nodes: 256
 edges: 276
-surfaces: 43
+surfaces: 45
 flows: 29
 seams: 9
 strategies: 10

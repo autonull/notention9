@@ -101,6 +101,8 @@ export interface VariantDimension {
 
 export interface UisgSurface extends UisgBaseNode {
     type: 'surface';
+    /** Effect-risk tier for promotion evidence (§3.9); absent = normal/reversible. */
+    risk?: 'normal' | 'caution' | 'destructive' | 'consequential' | undefined;
     component?: string | undefined;
     route?: string | undefined;
     configKey?: string | undefined;

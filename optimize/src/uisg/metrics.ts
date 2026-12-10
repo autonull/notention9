@@ -79,15 +79,19 @@ export async function collectBundleMetrics(bundlePath: string): Promise<{ bundle
     }
 }
 
-export async function collectRuntimeMetrics(bundlePath: string): Promise<{ taskTimeMs: number; interactionCount: number; errorCount: number }> {
+export async function collectRuntimeMetrics(bundlePath: string): Promise<{ taskTimeMs: number; interactionCount: number; errorCount: number; consoleErrorCount: number; networkFailureCount: number }> {
     try {
         const bundle = JSON.parse(readFileSync(bundlePath, 'utf8'));
         const taskTimeMs = bundle.durationMs ?? 0;
         const interactionCount = bundle.assertions?.length ?? 0;
         const errorCount = bundle.assertions?.filter((a: any) => !a.ok).length ?? 0;
-        return { taskTimeMs, interactionCount, errorCount };
+        // Observation-backed privacy inputs (§3.7): captured console errors
+        // and failed/HTTP-error network requests from the run bundle.
+        const consoleErrorCount = (bundle.console ?? []).filter((c: any) => c.type === 'error').length;
+        const networkFailureCount = (bundle.network ?? []).filter((n: any) => n.blocked === true || (typeof n.status === 'number' && n.status >= 400)).length;
+        return { taskTimeMs, interactionCount, errorCount, consoleErrorCount, networkFailureCount };
     } catch {
-        return { taskTimeMs: 0, interactionCount: 0, errorCount: 0 };
+        return { taskTimeMs: 0, interactionCount: 0, errorCount: 0, consoleErrorCount: 0, networkFailureCount: 0 };
     }
 }
 

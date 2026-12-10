@@ -88,9 +88,23 @@ export interface CellMetrics {
     toneViolations: number;
     typeErrors: number;
     accessibilityViolations: number;
+    /** Observation-backed privacy inputs (§3.7); absent on legacy bundles (proxy applies). */
+    consoleErrorCount?: number | undefined;
+    networkFailureCount?: number | undefined;
     matchF1?: number | undefined;
     matchPrecision?: number | undefined;
     matchRecall?: number | undefined;
+}
+
+/** Legibility summary (TODO46 §3.8): enough context to reconstruct the
+ *  decision from the committed decision file alone, without the gitignored
+ *  matrix report. */
+export interface DecisionSummary {
+    matrixRunId?: string | undefined;
+    contexts: string[];
+    cellCount: number;
+    passedCellCount: number;
+    surfaces: Record<string, { variants: string[]; contexts: string[]; cellCount: number }>;
 }
 
 export interface DecisionResult {
@@ -100,6 +114,31 @@ export interface DecisionResult {
     rejected: string[];
     flagged: string[];
     candidates: string[];
+    /** Absent in legacy decision files written before §3.8. */
+    summary?: DecisionSummary | undefined;
+}
+
+export function summarizeCells(cells: DecideCell[], matrixRunId?: string | undefined): DecisionSummary {
+    const contexts = new Set<string>();
+    const surfaces: DecisionSummary['surfaces'] = {};
+    for (const cell of cells) {
+        const ctx = cell.context ?? cell.profile;
+        if (ctx) contexts.add(ctx);
+        for (const [surfaceId, variantId] of Object.entries(cell.surfaceVariants ?? {})) {
+            const entry = surfaces[surfaceId] ?? { variants: [], contexts: [], cellCount: 0 };
+            if (!entry.variants.includes(variantId)) entry.variants.push(variantId);
+            if (ctx && !entry.contexts.includes(ctx)) entry.contexts.push(ctx);
+            entry.cellCount += 1;
+            surfaces[surfaceId] = entry;
+        }
+    }
+    return {
+        matrixRunId,
+        contexts: [...contexts].sort(),
+        cellCount: cells.length,
+        passedCellCount: cells.filter(c => c.status === 'passed').length,
+        surfaces,
+    };
 }
 
 export interface Baseline {
@@ -318,6 +357,8 @@ const normalizeCellMetrics = (metrics: Partial<CellMetrics>): CellMetrics => ({
     toneViolations: metrics.toneViolations ?? 0,
     typeErrors: metrics.typeErrors ?? 0,
     accessibilityViolations: metrics.accessibilityViolations ?? 0,
+    consoleErrorCount: metrics.consoleErrorCount,
+    networkFailureCount: metrics.networkFailureCount,
     matchF1: metrics.matchF1,
     matchPrecision: metrics.matchPrecision,
     matchRecall: metrics.matchRecall,
@@ -336,6 +377,8 @@ export function aggregateCellMetrics(cells: DecideCell[]): CellMetrics {
         toneViolations: max(m => m.toneViolations),
         typeErrors: max(m => m.typeErrors),
         accessibilityViolations: max(m => m.accessibilityViolations),
+        consoleErrorCount: norm.some(m => m.consoleErrorCount !== undefined) ? max(m => m.consoleErrorCount ?? 0) : undefined,
+        networkFailureCount: norm.some(m => m.networkFailureCount !== undefined) ? max(m => m.networkFailureCount ?? 0) : undefined,
         matchF1: norm.find(m => m.matchF1 !== undefined)?.matchF1,
         matchPrecision: norm.find(m => m.matchPrecision !== undefined)?.matchPrecision,
         matchRecall: norm.find(m => m.matchRecall !== undefined)?.matchRecall,
@@ -422,8 +465,9 @@ export function decide(
     // Surface-variant cells (P1.4): group by surfaceId/variantId across journeys/contexts.
     // Evidence, absent a manifest entry, is synthesized from the run itself —
     // only gates backed by recorded outcomes are marked: passed cells back
-    // plan/action validity, zero failed bundle assertions backs the privacy
-    // proxy, and fresh clean axe-audit totals back automated a11y review.
+    // plan/action validity, captured console/network counts back the privacy
+    // gate when present (§3.7; legacy bundles fall back to the failed-
+    // assertions proxy), and fresh clean axe totals back automated a11y.
     const seenKeys = new Set(decisions.map(d => `${d.surface}/${d.variant}`));
     const axe = readAxeAuditTotals(resolve(ROOT, 'doc/uisg'));
     const axeClean = axe.lines > 0 && axe.critical + axe.serious === 0;
@@ -459,7 +503,11 @@ export function decide(
             sampleCount: passed,
             runId: results.runId,
             gates: {
-                privacyInvariants: allPassed && metrics.errorCount === 0,
+                // Observation-backed when the bundle captured console/network
+                // (§3.7 counts present); legacy bundles keep the proxy.
+                privacyInvariants: allPassed && metrics.errorCount === 0
+                    && (metrics.consoleErrorCount ?? 0) === 0
+                    && (metrics.networkFailureCount ?? 0) === 0,
                 planValid: allPassed,
                 actionEffectsValid: allPassed && metrics.errorCount === 0,
                 manualA11yReview: undefined,
@@ -508,7 +556,10 @@ export function decide(
     const flagged = decisions.filter(d => d.status === 'REGRESS').map(d => `${d.surface}/${d.variant}`);
     const candidates = decisions.filter(d => d.status === 'CANDIDATE').map(d => `${d.surface}/${d.variant}`);
 
-    const result: DecisionResult = { runId, decisions, promoted, rejected, flagged, candidates };
+    const result: DecisionResult = {
+        runId, decisions, promoted, rejected, flagged, candidates,
+        summary: summarizeCells(results.cells, results.runId),
+    };
 
     writeFileSync(decisionFile(runId), JSON.stringify(result, null, 2) + '\n');
 

@@ -1,4 +1,7 @@
 import type {Page} from '@playwright/test';
+import {appendFileSync, mkdirSync} from 'node:fs';
+import {join} from 'node:path';
+import {getEvidenceDirSync} from '@notention/core/constants/paths';
 import {STORAGE_KEYS} from '../../src/config/storageKeys';
 import type {AppSettings, Note, SortOrder, SidebarViewMode} from '../../../core/src/index';
 import {clearRelay, sleep} from './relay';
@@ -33,7 +36,33 @@ const put = async (page: Page, entries: Record<string, unknown>) => {
     }, entries);
 };
 
+const captureAttached = new WeakSet<Page>();
+
+/**
+ * Console/network capture for the evidence bundle (TODO46 §3.7): the
+ * reporter process never sees the Page, so listeners append JSONL to the
+ * run dir synchronously and bundleReporter merges it in onEnd. This is
+ * what makes the decide privacy gate observation-backed instead of a
+ * zero-failed-assertions proxy (§4.6).
+ */
+function attachCapture(page: Page): void {
+    const runId = process.env.NOTENTION_OPTIMIZE_RUN_ID;
+    if (!runId || captureAttached.has(page)) return;
+    captureAttached.add(page);
+    const dir = join(getEvidenceDirSync(), runId);
+    mkdirSync(dir, {recursive: true});
+    const file = join(dir, 'capture.jsonl');
+    const write = (entry: Record<string, unknown>) => {
+        try { appendFileSync(file, JSON.stringify(entry) + '\n'); } catch { /* capture must never fail a test */ }
+    };
+    page.on('console', msg => write({kind: 'console', type: msg.type(), text: msg.text(), location: msg.location().url}));
+    page.on('request', req => write({kind: 'network', method: req.method(), url: req.url()}));
+    page.on('response', res => write({kind: 'network-status', method: res.request().method(), url: res.url(), status: res.status()}));
+    page.on('requestfailed', req => write({kind: 'network-failed', method: req.method(), url: req.url()}));
+}
+
 export async function seed(page: Page, options: SeedOptions) {
+    attachCapture(page);
     // Public feeds must not inherit notes from an earlier test. Showcase scenes
     // publish before seeding, so they clear the relay in their own beforeAll.
     if (process.env.SCREENSHOT_ISOLATION !== '1') {
