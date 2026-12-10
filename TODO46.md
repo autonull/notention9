@@ -933,6 +933,61 @@ journeys prove the outcomes). `mobile.mobile.spec.ts`
 direct-only. StrategyResolver component consumer (needs a
 multi-strategy seam). §3.9 revisit unchanged (§4.10).
 
+## 2l. Continuation #29 — mobile-3 remodelled to shipped interactions (17/17 hand-built), graph steps for 9 flows remodelled (2026-12-10)
+- [x] **Mobile-3 hand-built against shipped UI (premise corrections recorded):**
+  - `flow.mobile-header`: no hamburger exists in shipped mobile UI (the
+    note list/rail is the mobile home; a mode surface carries its own
+    `lg:hidden` bar). Journey extracted from `mobile.mobile.spec.ts`:
+    canvas fills screen → tap `Notes` → rail visible, grid gone. Flow
+    renamed/outcome remodelled to the back-navigation. Direct + matrix PASS.
+  - `flow.mobile-map`: no FAB/geolocation in shipped `MapView`; the
+    shipped interaction is marker → popup → View Note. Journey seeds a
+    `location` property in parseable `lat,lng` form, opens
+    `#/notes?mode=map`, clicks the Leaflet marker, follows `View Note →`,
+    asserts the located note opens. Direct + matrix PASS. Observed:
+    `MapView`'s Drop Pin button dispatches `drop-pin`, which has no
+    listener anywhere in `ui/src` (dead control; journey asserts its
+    visibility only — product fix owed, see Remaining).
+  - `flow.mobile-arrange-menu`: no swipe-to-reorder; shipped arranging
+    is the `ArrangeMenu` popover. Journey seeds two notes (newer first
+    under default Updated-desc), opens the menu, picks `Title A–Z`,
+    asserts trigger label and rail order flip. Direct + matrix PASS.
+- [x] **Graph steps remodelled for 9 flows** (nodes 256→268, edges
+      276→301; skeleton + README counts regenerated via `uisg skeleton
+      --write` + `sync --apply`; dead-end/unasserted-result findings
+      raised during the remodel fixed by modelling terminal steps as
+      results with renders/state assertions): mobile-header/map/
+      arrange-menu/context-rail (planned bogus targets → shipped
+      targets from the hand-built specs), `capture-and-edit` (steps now
+      mirror the describe-it spec, superseding the page-add-detail
+      modelling), `help-system-completion` (`complete-steps` →
+      `track-guided-progress`; guided-step completion itself remains
+      blocked, §2k), and the seed-stub flows `ontology-conflict`,
+      `capture-and-edit-palette`, `capture-and-edit-keyboard` (single
+      `registered` seed steps replaced with the specs' real steps).
+      Every implemented flow's steps are now `implemented` with real
+      targets — graph modelling debt from #28 paid.
+- [x] **`mobile.mobile.spec.ts` trimmed** to its one remaining
+      direct-only test (composer/no-bottom-bar); its mode-surface test
+      moved to the `mobile-header` journey (no duplication).
+- [x] **Verified:** `uisg check` CHECK OK; optimize 311 passed; UI tsc
+      0; UI batched suites pass; direct PASS for the 3 new mobile
+      journeys (+ trimmed `mobile.mobile.spec.ts` 1/1); matrix mobile
+      4/4 PASS (`matrix_00MXHOD2RDFXEYBJU5FH`, incl. context-rail
+      post-remodel); matrix desktop remodelled flows 6/6 PASS
+      (`matrix_00MXHO9IJGMM5WVLAK61`). Implemented hand-built coverage
+      now **17/17** (was 14/17); skeleton-only implemented flows: 0.
+
+Remaining after #29: help complete-steps still blocked on StepExecutor
+target/navigation redesign (§2k). `mobile.mobile.spec.ts` direct-only
+(1 test, orphan-by-design). Registered DevBridge journey specs in
+`optimize/src/journeys.ts` for the remodelled flows still encode
+pre-remodel interactions (e.g. `hamburger-menu`, `map-fab`); no gate
+executes them (check/matrix run graph + hand-built specs) — sync or
+retire owed. MapView Drop Pin `drop-pin` event has no listener (dead
+control). StrategyResolver component consumer (needs multi-strategy
+seam). §3.10 gated items unchanged; §3.9 revisit unchanged (§4.10).
+
 ## 3. Remaining work (in dependency order; size + exit gate per item)
 
 ### 3.1 Dimension-scoped defaults — pilot on notesview (M, ~1 d)
@@ -1294,7 +1349,7 @@ gitignored local artifacts (U4) — never commit them; bundles live in
 export of the graph variant store: regenerate it via any variants mutation
 (check fails when stale, U2).
 
-## 6. Acceptance criteria (this plan; numbers current at #28)
+## 6. Acceptance criteria (this plan; numbers current at #29)
 
 - **Promotion integrity:** every `promoted` variant has a rendering
   difference, a journey assertion, a matrix cell, and a
@@ -1338,6 +1393,12 @@ export of the graph variant store: regenerate it via any variants mutation
   implemented hand-built 14/17, skeleton-only = mobile-3 with
   per-flow blockers in §2k. Matrix local-parallel dev-server race
   recorded (sequential 4/4)]**
+  **[#29: mobile-3 remodelled to shipped interactions and hand-built
+  (header back-navigation, map marker→popup→note, arrange-menu order
+  select); implemented hand-built 17/17, skeleton-only implemented
+  flows 0. Graph steps for all 17 implemented flows now modelled
+  `implemented` with shipped targets (seed stubs + planned bogus
+  targets paid, §2l)]**
 - **Metrics:** zero planned metric nodes (§3.7) **[met #24: 13 planned
   deleted with revival costs recorded; 13 implemented+wired]**; axe
   critical/serious 0; typecheck 0; time-to-first-match ≤ golden-path

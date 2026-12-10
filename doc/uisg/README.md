@@ -121,8 +121,8 @@ it automatically (`--no-build` skips). Journey edits outside `uisg run` need
 ## Status
 
 <!-- uisg:counts -->
-nodes: 256
-edges: 276
+nodes: 268
+edges: 301
 surfaces: 45
 flows: 29
 seams: 9

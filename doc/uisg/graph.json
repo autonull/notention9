@@ -152,64 +152,61 @@
     {
       "id": "step.help-system-completion.0",
       "name": "open-help-system",
-      "status": "planned",
+      "status": "implemented",
       "source": [],
       "type": "step",
-      "kind": "action",
+      "kind": "show",
       "target": {
-        "testId": "open-help-system"
-      },
-      "action": "click"
+        "testId": "help-system"
+      }
     },
     {
       "id": "step.help-system-completion.1",
       "name": "browse-topics",
-      "status": "planned",
+      "status": "implemented",
       "source": [],
       "type": "step",
-      "kind": "action",
+      "kind": "show",
       "target": {
-        "testId": "browse-topics"
-      },
-      "action": "click"
+        "testId": "sidebar-topic-create-first-note"
+      }
     },
     {
       "id": "step.help-system-completion.2",
       "name": "select-topic",
-      "status": "planned",
+      "status": "implemented",
       "source": [],
       "type": "step",
       "kind": "action",
       "target": {
-        "testId": "select-topic"
+        "testId": "sidebar-topic-create-first-note"
       },
       "action": "click"
     },
     {
       "id": "step.help-system-completion.3",
-      "name": "complete-steps",
-      "status": "planned",
-      "source": [],
-      "type": "step",
-      "kind": "action",
-      "target": {
-        "testId": "complete-steps"
-      },
-      "action": "click"
-    },
-    {
-      "id": "step.help-system-completion.4",
-      "name": "rate-topic",
-      "status": "planned",
+      "name": "track-guided-progress",
+      "status": "implemented",
       "source": [],
       "type": "step",
       "kind": "result",
       "target": {
-        "testId": "rate-topic"
+        "testId": "step-next"
       },
-      "action": "click",
-      "statePath": "note.rate-topic",
-      "stateEquals": true
+      "statePath": "help.currentTopic",
+      "stateEquals": "create-first-note"
+    },
+    {
+      "id": "step.help-system-completion.4",
+      "name": "rate-topic",
+      "status": "implemented",
+      "source": [],
+      "type": "step",
+      "kind": "result",
+      "target": {
+        "testId": "rating-star-5"
+      },
+      "action": "click"
     },
     {
       "id": "flow.help-search",
@@ -758,46 +755,46 @@
       "source": [],
       "type": "flow",
       "entry": "step.mobile-arrange-menu.0",
-      "outcome": "User arranges items via bottom sheet",
+      "outcome": "User reorders notes through the mobile arrange menu",
       "journey": "mobile-arrange-menu"
     },
     {
       "id": "step.mobile-arrange-menu.0",
       "name": "open-arrange-menu",
-      "status": "planned",
+      "status": "implemented",
       "source": [],
       "type": "step",
       "kind": "action",
       "target": {
-        "testId": "open-arrange-menu"
+        "testId": "arrange-trigger"
       },
       "action": "click"
     },
     {
       "id": "step.mobile-arrange-menu.1",
-      "name": "swipe-to-reorder",
-      "status": "planned",
+      "name": "choose-title-order",
+      "status": "implemented",
       "source": [],
       "type": "step",
       "kind": "action",
       "target": {
-        "testId": "swipe-to-reorder"
+        "role": "button",
+        "name": "Title A–Z"
       },
       "action": "click"
     },
     {
       "id": "step.mobile-arrange-menu.2",
-      "name": "dismiss-sheet",
-      "status": "planned",
+      "name": "notes-ordered-by-title",
+      "status": "implemented",
       "source": [],
       "type": "step",
       "kind": "result",
       "target": {
-        "testId": "dismiss-sheet"
+        "testId": "arrange-trigger"
       },
-      "action": "click",
-      "statePath": "note.dismiss-sheet",
-      "stateEquals": true
+      "statePath": "sortOrder",
+      "stateEquals": "title_asc"
     },
     {
       "id": "flow.mobile-context-rail",
@@ -812,40 +809,40 @@
     {
       "id": "step.mobile-context-rail.0",
       "name": "open-context-rail",
-      "status": "planned",
+      "status": "implemented",
       "source": [],
       "type": "step",
-      "kind": "action",
+      "kind": "show",
       "target": {
-        "testId": "open-context-rail"
-      },
-      "action": "click"
+        "role": "complementary",
+        "name": "Note context"
+      }
     },
     {
       "id": "step.mobile-context-rail.1",
-      "name": "swipe-tabs",
-      "status": "planned",
+      "name": "select-matches-tab",
+      "status": "implemented",
       "source": [],
       "type": "step",
       "kind": "action",
       "target": {
-        "testId": "swipe-tabs"
+        "role": "tab",
+        "name": "Matches"
       },
       "action": "click"
     },
     {
       "id": "step.mobile-context-rail.2",
-      "name": "select-tab",
-      "status": "planned",
+      "name": "match-response-shown",
+      "status": "implemented",
       "source": [],
       "type": "step",
       "kind": "result",
       "target": {
-        "testId": "select-tab"
+        "role": "button",
+        "name": "Respond"
       },
-      "action": "click",
-      "statePath": "note.select-tab",
-      "stateEquals": true
+      "statePath": "context.activeTab"
     },
     {
       "id": "flow.mobile-map",
@@ -854,94 +851,90 @@
       "source": [],
       "type": "flow",
       "entry": "step.mobile-map.0",
-      "outcome": "User interacts with map on mobile",
+      "outcome": "User opens a located note from its map marker on mobile",
       "journey": "mobile-map"
     },
     {
       "id": "step.mobile-map.0",
-      "name": "open-map",
-      "status": "planned",
+      "name": "open-map-with-located-note",
+      "status": "implemented",
       "source": [],
       "type": "step",
-      "kind": "action",
+      "kind": "show",
       "target": {
-        "testId": "open-map"
-      },
-      "action": "click"
+        "role": "button",
+        "name": "Drop a pin to capture a location"
+      }
     },
     {
       "id": "step.mobile-map.1",
-      "name": "tap-fab",
-      "status": "planned",
+      "name": "open-marker-popup",
+      "status": "implemented",
       "source": [],
       "type": "step",
       "kind": "action",
       "target": {
-        "testId": "tap-fab"
+        "label": "Berlin meetup point"
       },
       "action": "click"
     },
     {
       "id": "step.mobile-map.2",
-      "name": "use-geolocation",
-      "status": "planned",
+      "name": "located-note-opened",
+      "status": "implemented",
       "source": [],
       "type": "step",
       "kind": "result",
       "target": {
-        "testId": "use-geolocation"
+        "label": "View Note →"
       },
       "action": "click",
-      "statePath": "note.use-geolocation",
-      "stateEquals": true
+      "statePath": "note.title",
+      "stateEquals": "Berlin meetup point"
     },
     {
       "id": "flow.mobile-header",
-      "name": "Mobile Header",
+      "name": "User returns to the note list from a mobile mode surface",
       "status": "implemented",
       "source": [],
       "type": "flow",
       "entry": "step.mobile-header.0",
-      "outcome": "User opens sidebar via hamburger",
+      "outcome": "User taps Notes to return from a mode surface to the note list on mobile",
       "journey": "mobile-header"
     },
     {
       "id": "step.mobile-header.0",
-      "name": "tap-hamburger",
-      "status": "planned",
+      "name": "open-mode-surface",
+      "status": "implemented",
       "source": [],
       "type": "step",
-      "kind": "action",
+      "kind": "show",
       "target": {
-        "testId": "tap-hamburger"
-      },
-      "action": "click"
+        "testId": "notes-grid-items"
+      }
     },
     {
       "id": "step.mobile-header.1",
-      "name": "sidebar-opens",
-      "status": "planned",
+      "name": "return-to-note-list",
+      "status": "implemented",
       "source": [],
       "type": "step",
       "kind": "action",
       "target": {
-        "testId": "sidebar-opens"
+        "role": "button",
+        "name": "Notes"
       },
       "action": "click"
     },
     {
       "id": "step.mobile-header.2",
-      "name": "navigate",
-      "status": "planned",
+      "name": "note-list-shown",
+      "status": "implemented",
       "source": [],
       "type": "step",
       "kind": "result",
-      "target": {
-        "testId": "navigate"
-      },
-      "action": "click",
-      "statePath": "note.navigate",
-      "stateEquals": true
+      "statePath": "notesMode",
+      "stateEquals": "list"
     },
     {
       "id": "flow.settings-task",
@@ -1063,89 +1056,92 @@
     },
     {
       "id": "step.capture-and-edit.0",
-      "name": "page-add-detail",
-      "status": "planned",
+      "name": "create-first-note",
+      "status": "implemented",
       "source": [],
       "type": "step",
       "kind": "action",
       "target": {
-        "testId": "page-add-detail"
+        "role": "button",
+        "name": "Create your first note"
       },
       "action": "click"
     },
     {
       "id": "step.capture-and-edit.1",
-      "name": "fill-key",
-      "status": "planned",
+      "name": "fill-note-title",
+      "status": "implemented",
       "source": [],
       "type": "step",
       "kind": "action",
       "target": {
-        "testId": "fill-key"
+        "role": "textbox",
+        "name": "Note title"
       },
-      "action": "click"
+      "action": "fill",
+      "value": "Looking for a React developer"
     },
     {
       "id": "step.capture-and-edit.2",
-      "name": "select-operator",
-      "status": "planned",
+      "name": "open-describe-it",
+      "status": "implemented",
       "source": [],
       "type": "step",
       "kind": "action",
       "target": {
-        "testId": "select-operator"
+        "testId": "describe-it"
       },
       "action": "click"
     },
     {
       "id": "step.capture-and-edit.3",
-      "name": "fill-value",
-      "status": "planned",
+      "name": "describe-note",
+      "status": "implemented",
       "source": [],
       "type": "step",
       "kind": "action",
       "target": {
-        "testId": "fill-value"
+        "testId": "describe-it-input"
       },
-      "action": "click"
+      "action": "fill",
+      "value": "Looking for a React developer, budget under 900 USD"
     },
     {
       "id": "step.capture-and-edit.4",
-      "name": "add-detail",
-      "status": "planned",
+      "name": "request-suggestions",
+      "status": "implemented",
       "source": [],
       "type": "step",
       "kind": "action",
       "target": {
-        "testId": "add-detail"
+        "testId": "describe-it-suggest"
       },
       "action": "click"
     },
     {
       "id": "step.capture-and-edit.5",
-      "name": "save-note",
-      "status": "planned",
+      "name": "accept-first-suggestion",
+      "status": "implemented",
       "source": [],
       "type": "step",
       "kind": "action",
       "target": {
-        "testId": "save-note"
+        "testId": "describe-it-accept"
       },
       "action": "click"
     },
     {
       "id": "step.capture-and-edit.6",
-      "name": "verify-property",
-      "status": "planned",
+      "name": "apply-suggestion",
+      "status": "implemented",
       "source": [],
       "type": "step",
       "kind": "result",
       "target": {
-        "testId": "verify-property"
+        "testId": "describe-it-apply"
       },
       "action": "click",
-      "statePath": "note.verify-property",
-      "stateEquals": true
+      "statePath": "note.properties"
     },
     {
       "id": "metric.topic-completion-rate",
@@ -2040,13 +2036,16 @@
     },
     {
       "id": "step.capture-and-edit-keyboard.0",
-      "name": "seed",
+      "name": "new-note-keyboard",
       "status": "implemented",
       "source": [],
       "type": "step",
-      "kind": "result",
-      "statePath": "journey.capture-and-edit-keyboard",
-      "stateEquals": "registered"
+      "kind": "action",
+      "target": {
+        "testId": "app-shell"
+      },
+      "action": "press",
+      "value": "Control+N"
     },
     {
       "id": "flow.capture-and-edit-palette",
@@ -2060,13 +2059,16 @@
     },
     {
       "id": "step.capture-and-edit-palette.0",
-      "name": "seed",
+      "name": "open-command-palette",
       "status": "implemented",
       "source": [],
       "type": "step",
-      "kind": "result",
-      "statePath": "journey.capture-and-edit-palette",
-      "stateEquals": "registered"
+      "kind": "action",
+      "target": {
+        "testId": "app-shell"
+      },
+      "action": "press",
+      "value": "Control+k"
     },
     {
       "id": "flow.publish-gate",
@@ -2090,13 +2092,16 @@
     },
     {
       "id": "step.ontology-conflict.0",
-      "name": "seed",
+      "name": "open-conflicts-tab",
       "status": "implemented",
       "source": [],
       "type": "step",
-      "kind": "result",
-      "statePath": "journey.ontology-conflict",
-      "stateEquals": "registered"
+      "kind": "action",
+      "target": {
+        "role": "tab",
+        "name": "Conflicts"
+      },
+      "action": "click"
     },
     {
       "id": "flow.golden-path",
@@ -3318,6 +3323,159 @@
       ],
       "type": "surface",
       "component": "MetaphorRenderer"
+    },
+    {
+      "id": "step.ontology-conflict.1",
+      "name": "type-conflict-shown",
+      "status": "implemented",
+      "source": [],
+      "type": "step",
+      "kind": "result",
+      "statePath": "conflicts.length",
+      "stateEquals": 1
+    },
+    {
+      "id": "step.capture-and-edit-palette.1",
+      "name": "search-new-task",
+      "status": "implemented",
+      "source": [],
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "testId": "command-palette-input"
+      },
+      "action": "fill",
+      "value": "New Task"
+    },
+    {
+      "id": "step.capture-and-edit-palette.2",
+      "name": "choose-new-task",
+      "status": "implemented",
+      "source": [],
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "role": "option",
+        "name": "New Task"
+      },
+      "action": "click"
+    },
+    {
+      "id": "step.capture-and-edit-palette.3",
+      "name": "fill-note-title",
+      "status": "implemented",
+      "source": [],
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "role": "textbox",
+        "name": "Note title"
+      },
+      "action": "fill",
+      "value": "Palette-captured note"
+    },
+    {
+      "id": "step.capture-and-edit-palette.4",
+      "name": "open-add-detail",
+      "status": "implemented",
+      "source": [],
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "testId": "page-add-detail"
+      },
+      "action": "click"
+    },
+    {
+      "id": "step.capture-and-edit-palette.5",
+      "name": "property-added",
+      "status": "implemented",
+      "source": [],
+      "type": "step",
+      "kind": "result",
+      "statePath": "note.propertyIndex.employees",
+      "stateEquals": [
+        "12"
+      ]
+    },
+    {
+      "id": "step.capture-and-edit-keyboard.1",
+      "name": "fill-note-title",
+      "status": "implemented",
+      "source": [],
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "role": "textbox",
+        "name": "Note title"
+      },
+      "action": "fill",
+      "value": "Test note for keyboard navigation"
+    },
+    {
+      "id": "step.capture-and-edit-keyboard.2",
+      "name": "write-note-body",
+      "status": "implemented",
+      "source": [],
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "role": "textbox",
+        "name": "Note body"
+      },
+      "action": "fill",
+      "value": "One sentence is enough."
+    },
+    {
+      "id": "step.capture-and-edit-keyboard.3",
+      "name": "open-add-detail-keyboard",
+      "status": "implemented",
+      "source": [],
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "testId": "page-add-detail"
+      },
+      "action": "press",
+      "value": "Enter"
+    },
+    {
+      "id": "step.capture-and-edit-keyboard.4",
+      "name": "fill-property-key",
+      "status": "implemented",
+      "source": [],
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "testId": "property-key-input"
+      },
+      "action": "fill",
+      "value": "employees"
+    },
+    {
+      "id": "step.capture-and-edit-keyboard.5",
+      "name": "fill-property-value",
+      "status": "implemented",
+      "source": [],
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "testId": "property-value-input"
+      },
+      "action": "fill",
+      "value": "12"
+    },
+    {
+      "id": "step.capture-and-edit-keyboard.6",
+      "name": "property-added-keyboard",
+      "status": "implemented",
+      "source": [],
+      "type": "step",
+      "kind": "result",
+      "statePath": "note.propertyIndex.employees",
+      "stateEquals": [
+        "12"
+      ]
     }
   ],
   "edges": [
@@ -4714,6 +4872,131 @@
       "from": "capability.seam.intent",
       "type": "provides",
       "to": "capability.strategy.next-step-card"
+    },
+    {
+      "from": "flow.ontology-conflict",
+      "type": "contains",
+      "to": "step.ontology-conflict.1"
+    },
+    {
+      "from": "step.ontology-conflict.0",
+      "type": "next",
+      "to": "step.ontology-conflict.1"
+    },
+    {
+      "from": "flow.capture-and-edit-palette",
+      "type": "contains",
+      "to": "step.capture-and-edit-palette.1"
+    },
+    {
+      "from": "flow.capture-and-edit-palette",
+      "type": "contains",
+      "to": "step.capture-and-edit-palette.2"
+    },
+    {
+      "from": "flow.capture-and-edit-palette",
+      "type": "contains",
+      "to": "step.capture-and-edit-palette.3"
+    },
+    {
+      "from": "flow.capture-and-edit-palette",
+      "type": "contains",
+      "to": "step.capture-and-edit-palette.4"
+    },
+    {
+      "from": "flow.capture-and-edit-palette",
+      "type": "contains",
+      "to": "step.capture-and-edit-palette.5"
+    },
+    {
+      "from": "step.capture-and-edit-palette.1",
+      "type": "next",
+      "to": "step.capture-and-edit-palette.2"
+    },
+    {
+      "from": "step.capture-and-edit-palette.2",
+      "type": "next",
+      "to": "step.capture-and-edit-palette.3"
+    },
+    {
+      "from": "step.capture-and-edit-palette.3",
+      "type": "next",
+      "to": "step.capture-and-edit-palette.4"
+    },
+    {
+      "from": "step.capture-and-edit-palette.4",
+      "type": "next",
+      "to": "step.capture-and-edit-palette.5"
+    },
+    {
+      "from": "step.capture-and-edit-palette.0",
+      "type": "next",
+      "to": "step.capture-and-edit-palette.1"
+    },
+    {
+      "from": "flow.capture-and-edit-keyboard",
+      "type": "contains",
+      "to": "step.capture-and-edit-keyboard.1"
+    },
+    {
+      "from": "flow.capture-and-edit-keyboard",
+      "type": "contains",
+      "to": "step.capture-and-edit-keyboard.2"
+    },
+    {
+      "from": "flow.capture-and-edit-keyboard",
+      "type": "contains",
+      "to": "step.capture-and-edit-keyboard.3"
+    },
+    {
+      "from": "flow.capture-and-edit-keyboard",
+      "type": "contains",
+      "to": "step.capture-and-edit-keyboard.4"
+    },
+    {
+      "from": "flow.capture-and-edit-keyboard",
+      "type": "contains",
+      "to": "step.capture-and-edit-keyboard.5"
+    },
+    {
+      "from": "flow.capture-and-edit-keyboard",
+      "type": "contains",
+      "to": "step.capture-and-edit-keyboard.6"
+    },
+    {
+      "from": "step.capture-and-edit-keyboard.1",
+      "type": "next",
+      "to": "step.capture-and-edit-keyboard.2"
+    },
+    {
+      "from": "step.capture-and-edit-keyboard.2",
+      "type": "next",
+      "to": "step.capture-and-edit-keyboard.3"
+    },
+    {
+      "from": "step.capture-and-edit-keyboard.3",
+      "type": "next",
+      "to": "step.capture-and-edit-keyboard.4"
+    },
+    {
+      "from": "step.capture-and-edit-keyboard.4",
+      "type": "next",
+      "to": "step.capture-and-edit-keyboard.5"
+    },
+    {
+      "from": "step.capture-and-edit-keyboard.5",
+      "type": "next",
+      "to": "step.capture-and-edit-keyboard.6"
+    },
+    {
+      "from": "step.capture-and-edit-keyboard.0",
+      "type": "next",
+      "to": "step.capture-and-edit-keyboard.1"
+    },
+    {
+      "from": "step.help-system-completion.4",
+      "type": "renders",
+      "to": "surface.help-system"
     }
   ],
   "hyperedges": [
