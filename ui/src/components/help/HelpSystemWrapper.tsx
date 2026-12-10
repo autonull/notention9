@@ -75,11 +75,12 @@ function HelpSystemWithVariant({
     showContextual,
     topic,
 }: HelpSystemWithVariantProps) {
+    const { openTopic } = useHelp();
     return (
         <div className="help-system" data-testid="help-system" data-help-variant={showContextual ? 'contextual' : showVideo ? 'video' : showInteractive ? 'interactive' : showSearch ? 'searchable' : 'default'}>
             <HelpSidebar />
             <div className="help-content">
-                {showSearch && <HelpSearch />}
+                {showSearch && <HelpSearch onResultSelect={result => openTopic(result.topicId)} />}
                 <HelpTopicCard topic={topic} />
                 <HelpStepRenderer />
                 {showVideo && (

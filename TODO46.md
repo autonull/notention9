@@ -167,7 +167,9 @@ git history). No capability silently dropped: each deletion gets a line.
 **Exit:** README command list == live command list; every deletion
 dispositioned in this section. **[partial #20, §2c: deletions
 pre-dispositioned in §2b; keepers recorded; README is curated workflow set;
-full list = `uisg --help`]**
+full list = `uisg --help`] [completed #31, §2n: post-nightly footprint
+audit; ai-generate + auto-demote deleted, keepers re-evidenced (predict
+tested, reducer/baselines/adopt live-footprint)]**
 
 ### U4. Stop committing run artifacts (S)
 `runs.jsonl`, `matrix-cache.json`, `metrics.json` are tracked, but
@@ -1054,6 +1056,94 @@ candidates with no runner files; sync-or-retire when those flows
 unblock (§3.10). StrategyResolver component consumer (needs a
 multi-strategy seam). §3.10 gated items unchanged; §3.9 unchanged.
 
+## 2n. Continuation #31 — planned-flow registered specs synced/retired, help search+video plumbing fixed, U3 completed, mobile orphan folded (2026-12-10)
+- [x] **Registered planned-flow specs closed (§2m Remaining): sync 5,
+      retire 4.** Per-spec audit of every target/state path against
+      shipped UI + DevBridge (`SemanticState`: route/note/editor/
+      matches/conflicts only — no `help.*`/`settings.*` paths exist, so
+      fictional state waits became `assertVisible` consequents; new
+      `JourneyBuilder.assertVisible` in `journeyFactory.ts`):
+  - **Synced + serial PASS** (new file-backed runners
+    `ui/test/optimize/<id>.journey.ts`, optimize project `--workers=1`):
+    `help-search` (fill `first note` → `search-result-create-first-note`
+    → `step-next` visible), `help-video` (sidebar topic →
+    `topic-video-play` → `help-video-player`), `help-progress`,
+    `settings-task` (deep link `#/settings/appearance` — the landing
+    route is hijacked by the first-run wizard; role-button Dark),
+    `settings-wizard` (fresh seed mounts wizard; 5× `wizard-next` +
+    `wizard-finish` on step 6).
+  - **Retired** (registration deleted; graph `journey` link removed so
+    no stale-link finding; flows stay `planned` per §3.10):
+    `help-interactive` (no topic JSON carries `interactiveDemo`, so
+    `topic-demo-start` renders for no topic), `help-contextual` (draft;
+    no contextual-prompt UI or state exists), `mobile-property-editor`
+    (targets fictional; `PropertyEditorMobile` is unmounted shipped),
+    `help-video-captions` (sync attempted: captions button renders only
+    when `metadata.captionsUrl` exists and no `/videos/*.json` assets
+    ship, so it can never render — revival = ship video metadata
+    assets, then restore spec + link).
+  - Untouched, same procedure owed: `empty-state-*` ×3 registered specs
+    (targets real — `empty-state-primary-cta` ships in `EmptyState`;
+    `note.title` state plausible) when §3.10 empty-state flows unblock;
+    registered specs for implemented flows with hand-built specs
+    (match-and-respond, next-steps, organize-notes, network-discover,
+    backup-and-restore, skill-approval) still have no runner files.
+- [x] **Help search/video plumbing fixed** (dead ends found by the sync
+      runs; the synced specs were their first executors):
+  - `HelpSearch` selection never opened a topic: live
+    `HelpSystemWithVariant` rendered `<HelpSearch />` without
+    `onResultSelect` (click only filled the query with the title). Now
+    wired to `useHelp.openTopic` (`HelpSystemWrapper.tsx`).
+  - `HelpVideoPlayer` never mounted: `topicId ? currentTopic : undefined`
+    gated on a prop no caller passes (now defaults to the open topic);
+    mount effect deps `[player]` missed the `<video>` element appearing
+    after topic selection (now `[player, videoId]`); missing-metadata
+    `loadVideo` rejection no longer `console.error`s (no video assets
+    ship; `fetchMetadata` already treats absence as null).
+  - Boundary: player + controls render; actual playback needs shipped
+    `/videos/<id>.json` + media (none exist — see captions retirement).
+- [x] **U3 completed (§2b).** Footprint audit of all 38 live commands;
+      §2c's revisit trigger met (nightly landed #25 and invokes neither
+      keeper). Deleted `ai-generate` (command + `ai-generate.ts`
+      module; accelerant-4 revival = restore from git history) and
+      `auto-demote` (command only; `decide`/`variants` modules remain;
+      revival = 1 file). Kept on evidence: `predict` (unit-tested),
+      `reducer` (generated `ui/src/hooks/reducers/*` consumed by
+      `useFlowState`), `baselines` (`decide` reads
+      `doc/uisg/baselines`), `adopt` (documented in `doc/uisg/README`).
+      Live commands 38 → 36; README stays the curated §5 set (§2c).
+- [x] **`mobile.mobile.spec.ts` folded:** its sole test (mobile home
+      chrome) is now the second test in `mobile-header.mobile.spec.ts`;
+      orphan file deleted (`mobile` journey id had no graph link;
+      check green, direct 2/2).
+- [x] **Dispositions made precise (no code):**
+  - StrategyResolver consumer: the capture seam *has* two same-seam
+    strategies (`quick-capture`, `property-form`) but incompatible
+    props (capture-shaped vs editor-shaped) and `QuickCapture` is
+    unmounted shipped; elicit's second strategy (`inline-detail`) is a
+    `() => null` placeholder. Revival = unify one seam's props contract
+    + shipped mount (or an adapter component). `useSeamStrategy`/
+    `useResolvedStrategy` remain unconsumed by shipped components
+    (`ProfileSettings`/`useFeedbackNote` consume `useStrategy` for
+    profile/settings, not variant rendering).
+  - Guided help actions: blocker refined — `HelpView` is a
+    route-replacing view, so executor DOM actions run in a document
+    where target views are unmounted. Redesign = overlay help mount or
+    navigate-and-return executor support (unchanged from #30).
+- [x] **Verified:** `uisg check` CHECK OK (skeleton regen after link
+      removals; dead modules 0); optimize 313 passed; UI tsc 0; UI
+      batched suites pass; optimize serial PASS ×5 (help-search,
+      help-video, help-progress, settings-task, settings-wizard);
+      direct PASS mobile-header 2/2 + help-system-completion 1/1.
+      Core untouched.
+
+Remaining after #31: guided help actions (overlay/navigate-return
+redesign, above). Registered-spec sync-or-retire for empty-state ×3
+and for implemented flows' runner-less specs (same procedure; §3.10
+gates the flows). StrategyResolver revival conditions above.
+`mobile-header` folded test is matrix-selectable via its flow.
+§3.10 gated items unchanged; §3.9 unchanged.
+
 ## 3. Remaining work (in dependency order; size + exit gate per item)
 
 ### 3.1 Dimension-scoped defaults — pilot on notesview (M, ~1 d)
@@ -1256,7 +1346,9 @@ Gate 3 (Unified) blocked (TODO41). Carried, not forgotten:
   forward to §3.8 — read-only, no new harness) **[landed #24]**. Accelerant 5 (watch-mode
   regen) and 7 (nightly mutation fuzz; seeded regressions now 7) ride
   §3.7's nightly. Accelerant 4 (AI-drafted variants) exists, evidence-gated
-  by §1 discipline. Accelerant 9 (864-note corpus fixture) is a §3.11 input.
+  by §1 discipline. **[#31: ai-generate command+module deleted under U3
+  (§2n) — revival = restore from git history, still evidence-gated]**
+  Accelerant 9 (864-note corpus fixture) is a §3.11 input.
 
 ### 3.11 P4 frontier coverage + P5 prerequisites (audit first, M)
 
@@ -1470,6 +1562,11 @@ export of the graph variant store: regenerate it via any variants mutation
   mobile-map proves drop-pin capture; stale registered DevBridge
   specs retired/synced and the journey-link invariant now accepts
   hand-built specs (registered ∪ hand-built)]**
+  **[#31: planned-flow registered specs closed — 5 synced+serial-verified
+  with file-backed runners (help-search/video/progress, settings-task/
+  wizard), 4 retired with graph links removed (help-interactive/
+  contextual, mobile-property-editor, help-video-captions); flows stay
+  planned per §3.10 (executor-verified specs ≠ implemented flows)]**
 - **Metrics:** zero planned metric nodes (§3.7) **[met #24: 13 planned
   deleted with revival costs recorded; 13 implemented+wired]**; axe
   critical/serious 0; typecheck 0; time-to-first-match ≤ golden-path

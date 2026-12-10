@@ -52,6 +52,13 @@ export function assertStep(path: string, equals: unknown): Step {
 }
 
 /**
+ * Creates an assertVisible step
+ */
+export function assertVisibleStep(target: Target): Step {
+    return { kind: 'assertVisible', target };
+}
+
+/**
  * Creates a capture step
  */
 export function captureStep(label: string): Step {
@@ -126,6 +133,10 @@ export class JourneyBuilder {
 
     assert(path: string, equals: unknown): this {
         return this.step(assertStep(path, equals));
+    }
+
+    assertVisible(target: Target): this {
+        return this.step(assertVisibleStep(target));
     }
 
     capture(label: string): this {

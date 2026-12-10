@@ -14,7 +14,7 @@ export interface HelpVideoPlayerProps {
   topicId?: string;
 }
 
-export function HelpVideoPlayer({ className, topicId }: HelpVideoPlayerProps) {
+export function HelpVideoPlayer({ className }: HelpVideoPlayerProps) {
   const { currentTopic, recordEvent } = useHelp();
   const { trackVideoPlay, trackVideoProgress, trackVideoComplete } = useHelpAnalytics();
   
@@ -35,7 +35,7 @@ export function HelpVideoPlayer({ className, topicId }: HelpVideoPlayerProps) {
   const [currentCaption, setCurrentCaption] = useState<string | null>(null);
   const controlsTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const topic = topicId ? currentTopic : undefined;
+  const topic = currentTopic;
   const videoId = topic?.videoId;
 
   useEffect(() => {
@@ -43,14 +43,14 @@ export function HelpVideoPlayer({ className, topicId }: HelpVideoPlayerProps) {
       player.mount(videoRef.current);
     }
     return () => player.unmount();
-  }, [player]);
+  }, [player, videoId]);
 
   useEffect(() => {
     if (videoId && !metadata) {
       player.loadVideo(videoId).then(() => {
         const meta = player.getMetadata();
         if (meta) setMetadata(meta);
-      }).catch(console.error);
+      }).catch(() => null);
     }
   }, [videoId, player, metadata]);
 

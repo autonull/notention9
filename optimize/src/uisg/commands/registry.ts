@@ -20,7 +20,6 @@ import { runDecide } from './decide.js';
 import { runAutoPromote } from './autoPromote.js';
 import { runPromote } from './promote.js';
 import { runExplain, runChangelog } from './explain.js';
-import { runAutoDemote } from './autoDemote.js';
 import { runBaselines } from './baselines.js';
 import { runCompare } from './compare.js';
 import { runSync } from './sync.js';
@@ -30,7 +29,6 @@ import { runSelect } from './select.js';
 import { runContexts } from './contexts.js';
 import { runThemes } from './themes.js';
 import { runAdopt } from './adopt.js';
-import { runAiGenerate } from './aiGenerate.js';
 import { runPredict } from './predict.js';
 import { runVariants } from './variants.js';
 import { runCanonicalize } from './canonicalize.js';
@@ -145,12 +143,6 @@ export const COMMANDS: CommandDefinition[] = [
         run: runChangelog,
     },
     {
-        name: 'auto-demote',
-        description: 'Demote promoted variants that no longer pass decision criteria (drift detection)',
-        usage: '[--decision <runId>] [--dry-run]',
-        run: runAutoDemote,
-    },
-    {
         name: 'baselines',
         description: 'Manage per-journey baselines (doc/uisg/baselines/)',
         usage: '<list|show|update> [journey] [variant] [--matrix <runId>]',
@@ -209,12 +201,6 @@ export const COMMANDS: CommandDefinition[] = [
         description: 'Compare bundles, update lifecycle, record decision',
         usage: '<flowId> --baseline <runId> --variant <runId> --hypothesis <text> --metric <name> --actor <name> [--expected <text>]',
         run: runAdopt,
-    },
-    {
-        name: 'ai-generate',
-        description: 'AI-assisted variant generation',
-        usage: '<surfaceId> <variantId> --prompt <text> [--context <id>] [--from <variant>] [--target <t>] [--create]',
-        run: runAiGenerate,
     },
     {
         name: 'predict',

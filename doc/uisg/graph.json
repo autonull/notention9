@@ -322,8 +322,7 @@
       "source": [],
       "type": "flow",
       "entry": "step.help-video-captions.0",
-      "outcome": "User enables captions while watching a help video",
-      "journey": "help-video-captions"
+      "outcome": "User enables captions while watching a help video"
     },
     {
       "id": "step.help-video-captions.0",
@@ -382,8 +381,7 @@
       "source": [],
       "type": "flow",
       "entry": "step.help-interactive.0",
-      "outcome": "User completes interactive demo",
-      "journey": "help-interactive"
+      "outcome": "User completes interactive demo"
     },
     {
       "id": "step.help-interactive.0",
@@ -490,8 +488,7 @@
       "source": [],
       "type": "flow",
       "entry": "step.help-contextual.0",
-      "outcome": "Help appears contextually (idle, error, feature gate)",
-      "journey": "help-contextual"
+      "outcome": "Help appears contextually (idle, error, feature gate)"
     },
     {
       "id": "step.help-contextual.0",
@@ -694,8 +691,7 @@
       "source": [],
       "type": "flow",
       "entry": "step.mobile-property-editor.0",
-      "outcome": "User edits property on mobile",
-      "journey": "mobile-property-editor"
+      "outcome": "User edits property on mobile"
     },
     {
       "id": "step.mobile-property-editor.0",
