@@ -7,42 +7,42 @@ test.beforeEach(async ({page}) => {
     await isolateNetwork(page);
 });
 
-// flow.help-system-completion: open → browse → select → advance
-// through every step → topic completed → rate. The topic's guided
-// action targets (`quick-capture-*`, `note-item-0`) exist in no
-// shipped view, so those steps execute-fail on arrival and are
-// skipped through the renderer's Skip path (TODO46 #30: failed
-// steps previously disabled Continue — a dead end — and the
-// displayed step index was desynced from the executor). Performing
-// the guided actions themselves remains executor redesign (product
-// work); this journey proves the topic can be completed honestly
-// with skips recorded as abandonments, not fake successes.
+// flow.help-system-completion: open → browse → select → guided steps
+// perform in the shipped notes view (help mounts as an overlay over
+// NotesView, TODO46 #33) → topic completed → rate. No step is skipped:
+// step 1 clicks the header New note button, step 2 fills the note
+// title (React-controlled, via the executor's native-setter fill),
+// step 3 validates the created note at the top of the notes list.
 test('user completes a help topic from start to finish', async ({page}) => {
     await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/help'});
 
     await expect(page.getByTestId('help-system')).toBeVisible();
+    await expect(page.getByTestId('help-overlay')).toBeVisible();
 
     // Browse: topic sidebar lists topics by category.
     const topicButton = page.getByTestId('sidebar-topic-create-first-note');
     await expect(topicButton).toBeVisible();
 
-    // Select: the step renderer mounts step 1 of the topic.
+    // Select: step 1 executes on arrival — its click creates a note in
+    // the shipped notes view underneath the overlay.
     await topicButton.click();
-    await expect(page.getByText('Step 1 of 4')).toBeVisible();
+    await expect(page.getByText('Step 1 of 3')).toBeVisible();
     await expect(page.getByTestId('step-next')).toBeVisible();
     await expect(page.getByText(/1 in progress/i).first()).toBeVisible();
+    await expect(page.getByTestId('note-title-input')).toBeVisible();
 
-    // Advance through all four steps: action steps 1-3 fail their
-    // absent targets and skip; validation step 4 fails its absent
-    // list item and skips via the validation Skip button.
+    // Step 2 fills the title in the shipped editor.
     await page.getByTestId('step-next').click();
-    await expect(page.getByText('Step 2 of 4', {exact: true})).toBeVisible();
-    await page.getByTestId('step-next').click();
-    await expect(page.getByText('Step 3 of 4', {exact: true})).toBeVisible();
-    await page.getByTestId('step-next').click();
-    await expect(page.getByText('Step 4 of 4', {exact: true})).toBeVisible();
-    await page.getByTestId('step-skip').click();
+    await expect(page.getByText('Step 2 of 3', {exact: true})).toBeVisible();
+    await expect(page.getByTestId('note-title-input')).toHaveValue('My first note in Notention!');
 
+    // Step 3 validates the created note as the selected notes-list item.
+    await page.getByTestId('step-next').click();
+    await expect(page.getByText('Step 3 of 3', {exact: true})).toBeVisible();
+    await expect(page.getByTestId('note-item-selected')).toBeVisible();
+    await expect(page.getByTestId('note-item-selected')).toContainText('My first note in Notention!');
+
+    await page.getByTestId('step-next').click();
     await expect(page.getByText('Topic Completed!')).toBeVisible();
 
     // Rate: the topic card stars record the rating (selected star

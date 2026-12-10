@@ -187,7 +187,11 @@ export class StepExecutor {
       case 'fill': {
         const element = this.context.findElement?.(step.target!) as HTMLInputElement | HTMLTextAreaElement | null;
         if (element) {
-          element.value = value ?? '';
+          // Native prototype setter bypasses React's value tracker, so the
+          // dispatched input event registers as a real change (#33).
+          const setter = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(element), 'value')?.set;
+          if (setter) setter.call(element, value ?? '');
+          else element.value = value ?? '';
           element.dispatchEvent(new Event('input', { bubbles: true }));
           element.dispatchEvent(new Event('change', { bubbles: true }));
           return { success: true, shouldAutoAdvance: true };

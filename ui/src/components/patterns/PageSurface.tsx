@@ -67,6 +67,7 @@ export function PageTitle({title, onChange, autoFocus = false, readOnly = false}
         <textarea
             ref={ref}
             id="note-title-input"
+            data-testid="note-title-input"
             rows={1}
             value={title}
             onChange={onChange}

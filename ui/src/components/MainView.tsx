@@ -40,7 +40,17 @@ export function MainView({loading = false}: MainViewProps) {
     }
 
     if (activeView === 'help') {
-        return <HelpView/>;
+        // Overlay mount (TODO46 #33): guided topic steps act on shipped
+        // views, so the notes view stays mounted underneath the help
+        // panel and executor targets remain in the document.
+        return (
+            <>
+                <NotesView/>
+                <div className="fixed inset-y-0 right-0 z-40 flex w-[min(640px,94vw)] flex-col overflow-y-auto border-l border-[var(--app-border)] bg-[var(--app-bg)] shadow-2xl" data-testid="help-overlay">
+                    <HelpView/>
+                </div>
+            </>
+        );
     }
 
     if (activeView === 'uisg-dev') {

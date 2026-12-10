@@ -152,6 +152,7 @@ export const NoteListItem = React.memo(({
         <div
             ref={divRef}
             data-row="true"
+            data-testid={isSelected ? 'note-item-selected' : undefined}
             style={swipeStyle as React.CSSProperties}
             onTouchStart={onTouchStart}
             onTouchMove={onTouchMove}

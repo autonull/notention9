@@ -30,7 +30,9 @@ export function Header() {
 
     const createNote = () => {
         const note = addNote({title: '', content: ''});
-        setActiveView('notes');
+        // Help mounts as an overlay over the notes view (#33): creating a
+        // note from a guided step must not unmount the overlay.
+        if (activeView !== 'help') setActiveView('notes');
         setSelectedNoteId(note.id);
     };
 
@@ -95,6 +97,7 @@ export function Header() {
                     type="button"
                     onClick={createNote}
                     aria-label="New note"
+                    data-testid="new-note-button"
                     variant={notesAreTheTask ? 'primary' : 'secondary'}
                     size="sm"
                     touchTarget={false}

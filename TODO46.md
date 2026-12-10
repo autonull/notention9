@@ -1199,6 +1199,73 @@ redesign). Skeleton-preview run-step support (above). StrategyResolver
 revival conditions (§2n). Registered-spec debt category closed.
 §3.10 gated items unchanged; §3.9 unchanged.
 
+## 2p. Continuation #33 — skeleton-preview run-steps fixed, guided help actions performable (create-first-note), StrategyResolver disposition re-verified (2026-12-10)
+- [x] **Skeleton-preview run-step support (§2o observed failure).**
+      Root cause: graph steps remodelled in #29 carry `target`, not
+      `action`, so `SkeletonRenderer` rendered no run button for any
+      effect step (all 6 effect steps verified action-less), while the
+      journey compiler clicks `skeleton-run-${step.id}` for the first
+      effect step. Fix: renderer renders the run button when the step
+      has an action *or* an effect (label falls back to `run`);
+      confirmation routing unchanged. Unit proof
+      (`ui/src/tests/dev/SkeletonRenderer.test.tsx`, 2/2: action-less
+      effect step fires; confirmation-required step routes through the
+      modal before firing). Serial optimize PASS 7/7 (match-and-respond,
+      next-steps, network-discover, organize-notes, backup-and-restore,
+      skill-approval, publish-gate guard-only). #32 observation closed.
+- [x] **Guided help actions performable — overlay mount (§2m Remaining).**
+      `MainView` help branch now mounts `NotesView` underneath a fixed
+      right help panel (`help-overlay`, scrollable), so executor targets
+      in shipped views stay in the document; route/testids unchanged
+      (help-search/video/progress optimize runners pass serially 3/3,
+      axe-audit 10/10). `Header.createNote` no longer flips
+      `activeView` to notes while help is open (it unmounted the
+      overlay mid-tour; the note still creates+selects underneath).
+      Topic `create-first-note` (en+es, core + `ui/public` copies)
+      remodelled from fictional `quick-capture-*` targets to shipped
+      interactions: click `new-note-button` (Header testid added) →
+      fill `note-title-input` (PageTitle testid added) → validate
+      `note-item-selected` (selected `NoteListItem` testid added).
+      Executor `fill` fixed for React controlled inputs: native
+      prototype setter bypasses React's value tracker before the
+      input/change dispatch (core tests 2/2). The hand-built journey
+      now proves the guided actions with **zero skips**: title filled
+      in the shipped editor, created note selected in the list with
+      that title (direct PASS 9.6s; matrix 1/1
+      `matrix_00MXI3AID9NITQHUYE6B`). Boundary recorded honestly: only
+      `create-first-note` is performable — every other topic's action
+      targets (chat, settings tabs, automations, `match-card-0`, …)
+      exist in no shipped view; per-topic remodel to shipped
+      interactions is owed when those surfaces land. Overlay + fill
+      machinery is the reusable half.
+- [x] **StrategyResolver disposition re-verified (no code).** Seam
+      inventory re-checked against generated seam-definitions: only
+      `capture-0` (quick-capture vs property-form — incompatible props,
+      QuickCapture unmounted shipped) and `elicit-0` (tag-input vs
+      `inline-detail` `() => null` placeholder) carry two strategies;
+      `useSeamStrategy`/`useResolvedStrategy` still have zero shipped
+      consumers. Revival conditions unchanged from §2n: unify one
+      seam's props contract + shipped mount (or an adapter component).
+      Mounting QuickCapture as a second capture surface is a product
+      decision, not evidence-engine work.
+- [x] **Verified:** `uisg check` CHECK OK; optimize 313 passed; core
+      1200 passed (1198 + 2 StepExecutor); UI tsc 0; UI batched suites
+      pass (incl. new SkeletonRenderer tests); direct PASS
+      help-system-completion (no skips) + golden-path/capture-and-edit/
+      organize-notes/settings-task/settings-wizard 24/24; matrix
+      help-system-completion 1/1 (`matrix_00MXI3AID9NITQHUYE6B`);
+      skeleton journeys 7/7 serial; help optimize runners 3/3 serial;
+      axe-audit 10/10. Core rebuilt locally (dist gitignored).
+
+Remaining after #33: per-topic guided-action remodels for topics
+whose surfaces have landed (overlay machinery ready; targets still
+fictional elsewhere). StrategyResolver revival conditions above.
+Legacy-4 promoted evidence (mobile-property-editor ×2,
+settings-directory grouped+wizard) still rides §3.10 gated
+surfaces/flows — re-verified unchanged (mobile surface planned +
+component unmounted; settings-directory does not gate on variant).
+§3.10 gated items unchanged; §3.9 unchanged.
+
 ## 3. Remaining work (in dependency order; size + exit gate per item)
 
 ### 3.1 Dimension-scoped defaults — pilot on notesview (M, ~1 d)
@@ -1395,7 +1462,10 @@ Gate 3 (Unified) blocked (TODO41). Carried, not forgotten:
   renders any candidate flow" — true only as dev preview until Gate 3.
 - 12 planned flows (help ×6, empty-state ×3, mobile-property-editor,
   settings-task/wizard): journeys land with their surfaces; help ×6 waits
-  on §3.4 help-system reality.
+  on §3.4 help-system reality. **[#33 (§2p): guided actions are
+  performable for `create-first-note` via the help overlay; other
+  topics' action targets remain fictional pending their surfaces —
+  per-topic remodel owed]**
 - Accelerants 1/2/3/6/10 (TODO41 waiver required): one-spec compiler,
   `uisg impact`, journey recorder, testId codemod, explain (explain pulled
   forward to §3.8 — read-only, no new harness) **[landed #24]**. Accelerant 5 (watch-mode
@@ -1455,7 +1525,7 @@ with owners, not filled with blind nodes.]**
 | §4.4 | LM intent pipeline + injection predicate | 12 `intent.*` nodes | partial: intents modelled; injection predicate gap |
 | §4.4 | Keys/encryption/recovery flows | `effect.encrypt-workspace` (destructive) | partial: effect exists, unlock/recover/rotate flows gap |
 | §4.4 | Relay centralization | degraded contexts (§3.5) | gap: one connection provider not modelled |
-| §4.4 | i18n/RTL cells | §3.5 RTL cell (#24) | done for RTL; screen-reader/low-bandwidth deferred (§3.5) |
+| §4.4 | i18n/RTL cells | §3.5 cells (#24 RTL/motion/keyboard; #25 screen-reader/low-bandwidth) | done #25: all 5 dimensions proven (§3.5) |
 | §4.4 | Corpus-scale perf cells | §3.7 nightly recipe | gap: needs accelerant-9 fixture (§3.10) |
 
 ## 4. Open decisions
@@ -1562,7 +1632,7 @@ gitignored local artifacts (U4) — never commit them; bundles live in
 export of the graph variant store: regenerate it via any variants mutation
 (check fails when stale, U2).
 
-## 6. Acceptance criteria (this plan; numbers current at #30)
+## 6. Acceptance criteria (this plan; numbers current at #33)
 
 - **Promotion integrity:** every `promoted` variant has a rendering
   difference, a journey assertion, a matrix cell, and a
@@ -1628,6 +1698,11 @@ export of the graph variant store: regenerate it via any variants mutation
   seed-geometry status premise false; organize-notes, network-discover,
   skill-approval fictional state paths; empty-state-matches no such
   view). Zero runner-less registrations remain]**
+  **[#33: skeleton-preview run-steps fixed (action-less effect steps
+  render run buttons; skeleton journeys 7/7 serial PASS); guided help
+  actions performable for create-first-note via help overlay mount —
+  journey completes with zero skips (direct + matrix 1/1); other
+  topics' fictional targets remain owed per §2p Remaining]**
 - **Metrics:** zero planned metric nodes (§3.7) **[met #24: 13 planned
   deleted with revival costs recorded; 13 implemented+wired]**; axe
   critical/serious 0; typecheck 0; time-to-first-match ≤ golden-path

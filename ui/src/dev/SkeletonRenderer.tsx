@@ -105,7 +105,7 @@ export function SkeletonRenderer({skeleton}: { skeleton: UisgSkeleton }) {
                                                 </span>
                                             ))}
                                         </div>
-                                        {step.action && (
+                                        {(step.action || effect) && (
                                             <div className="mt-2 flex items-center gap-2">
                                                 <Button
                                                     size="xs"
@@ -114,7 +114,7 @@ export function SkeletonRenderer({skeleton}: { skeleton: UisgSkeleton }) {
                                                     data-testid={`skeleton-run-${step.id}`}
                                                     onClick={() => effect && (effect.confirmationRequired ? setPendingEffect(effect) : fire(effect.id))}
                                                 >
-                                                    {step.action} {step.name}
+                                                    {step.action ?? 'run'} {step.name}
                                                 </Button>
                                                 {effect?.confirmationRequired && (
                                                     <span className="text-xs text-[var(--app-text-muted)]">requires confirmation</span>
