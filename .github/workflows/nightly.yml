@@ -1,0 +1,70 @@
+name: Nightly Matrix
+
+# TODO46 §3.7: scheduled version of the doc/uisg/README.md nightly recipe
+# (affected-first, sharded, cache-skipping). Full grid stays manual/weekly.
+
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+
+env:
+  NODE_VERSION: '22'
+  PNPM_VERSION: '9'
+  VITE_LLM_SOURCE: 'none'
+  VITE_ENABLE_AGENT: 'false'
+
+concurrency:
+  group: nightly-matrix
+  cancel-in-progress: false
+
+jobs:
+  matrix:
+    name: Matrix shard ${{ matrix.shard }}/4
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build @notention/optimize
+        run: pnpm --filter @notention/optimize build
+
+      - name: Install Playwright Chromium
+        run: pnpm --filter @notention/ui exec playwright install --with-deps chromium
+
+      - name: Nightly matrix shard ${{ matrix.shard }}/4
+        run: pnpm uisg matrix --affected --shard ${{ matrix.shard }}/4 --skip-cached
+
+      - name: Stage evidence bundles for upload
+        if: always()
+        run: cp -r ~/.notention/evidence nightly-evidence 2>/dev/null || true
+
+      - name: Upload matrix reports and bundles
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightly-shard-${{ matrix.shard }}
+          path: |
+            doc/uisg/matrix-*.json
+            nightly-evidence/**/bundle.json
+          retention-days: 14
+          if-no-files-found: ignore

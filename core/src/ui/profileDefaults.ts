@@ -83,11 +83,11 @@ export const DEFAULT_PROFILES: StrategyProfile[] = [
     {
         id: 'screen-reader',
         name: 'Screen Reader',
-        description: 'Optimized for screen reader users',
+        description: 'Optimized for screen reader users: structured property form capture, real match-card strategy',
         strategySelections: {
-            [SEAM_ROLES.CAPTURE]: 'quick-capture',
+            [SEAM_ROLES.CAPTURE]: 'property-form',
             [SEAM_ROLES.ELICIT]: 'tag-input',
-            [SEAM_ROLES.MATCH]: 'local-match-preview',
+            [SEAM_ROLES.MATCH]: 'match-card',
             [SEAM_ROLES.LAYOUT]: 'local-matches-panel',
         },
         context: { a11yConstraints: ['screen-reader'] },
@@ -97,11 +97,11 @@ export const DEFAULT_PROFILES: StrategyProfile[] = [
     {
         id: 'low-bandwidth',
         name: 'Low Bandwidth',
-        description: 'Optimized for degraded connectivity',
+        description: 'Optimized for degraded connectivity: local quick-capture (no AI extraction payload), real match-card strategy',
         strategySelections: {
             [SEAM_ROLES.CAPTURE]: 'quick-capture',
             [SEAM_ROLES.ELICIT]: 'tag-input',
-            [SEAM_ROLES.MATCH]: 'local-match-preview',
+            [SEAM_ROLES.MATCH]: 'match-card',
             [SEAM_ROLES.LAYOUT]: 'local-matches-panel',
         },
         context: { connectivity: 'degraded' },

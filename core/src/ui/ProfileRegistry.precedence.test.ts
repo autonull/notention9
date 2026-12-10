@@ -2,6 +2,8 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { ProfileRegistry, type Seam, type Strategy, type StrategyRegistrable, SEAM_ROLES, type SeamRole, getStrategyRegistry, resetStrategyRegistry } from '@notention/core';
 import { getRevisionStore, resetRevisionStore } from '../telemetry/revisionStore.js';
 import { LiveContext } from '../ui/resolutionStrategy.js';
+import { DEFAULT_POLICY, DEFAULT_PROFILES } from './profileDefaults.js';
+import { conditionMatches, matchConditions } from '../utils/resolutionUtils.js';
 
 beforeEach(() => {
     // Clear the global strategy registry between tests
@@ -469,5 +471,71 @@ describe('ProfileRegistry: 5-layer precedence', () => {
         if (resolved!.reason.kind === 'policy') {
             expect(resolved!.reason.ruleId).toBe('rule-reduced-motion');
         }
+    });
+
+    // TODO46 §3.5: array conditions (a11yConstraints) subset-match instead of
+    // reference equality, so the screen-reader policy rule is reachable.
+    it('conditionMatches: array subset + scalar membership semantics', () => {
+        expect(conditionMatches(['screen-reader'], ['screen-reader', 'high-contrast'])).toBe(true);
+        expect(conditionMatches(['screen-reader'], [])).toBe(false);
+        expect(conditionMatches(['screen-reader', 'large-text'], ['screen-reader'])).toBe(false);
+        expect(conditionMatches('screen-reader', ['screen-reader'])).toBe(true);
+        expect(conditionMatches('online', 'online')).toBe(true);
+        expect(conditionMatches('online', 'degraded')).toBe(false);
+        expect(conditionMatches(['screen-reader'], 'screen-reader')).toBe(false);
+    });
+
+    it('matchConditions: live and static branches both subset-match arrays', () => {
+        const live: LiveContext = {
+            device: 'desktop', connectivity: 'online', modality: 'pointer', expertise: 'novice',
+            theme: 'default', density: 'comfortable', language: 'en-US',
+            a11yConstraints: ['screen-reader', 'high-contrast'], viewport: 'desktop-1440',
+            reducedMotion: false, highContrast: true, rtl: false,
+        };
+        const profiles = new Map<string, any>([
+            ['screen-reader', { context: { a11yConstraints: ['screen-reader', 'high-contrast'] } }],
+        ]);
+        const config: any = { activeProfileId: 'screen-reader' };
+        expect(matchConditions({ a11yConstraints: ['screen-reader'] }, config, profiles, live)).toBe(true);
+        expect(matchConditions({ a11yConstraints: ['screen-reader'] }, config, profiles, { ...live, a11yConstraints: [] })).toBe(false);
+        expect(matchConditions({ a11yConstraints: ['screen-reader'] }, config, profiles)).toBe(true);
+        expect(matchConditions({ a11yConstraints: ['large-text'] }, config, profiles)).toBe(false);
+    });
+
+    it('DEFAULT_POLICY: screen-reader live context selects property-form; degraded selects low-bandwidth rule', () => {
+        const profileRegistry = new ProfileRegistry();
+        const strategyRegistry = getStrategyRegistry();
+        strategyRegistry.register(createMockStrategy('quick-capture', SEAM_ROLES.CAPTURE));
+        strategyRegistry.register(createMockStrategy('property-form', SEAM_ROLES.CAPTURE));
+        strategyRegistry.register(createMockStrategy('tag-input', SEAM_ROLES.ELICIT));
+        strategyRegistry.register(createMockStrategy('match-card', SEAM_ROLES.MATCH));
+        for (const p of DEFAULT_PROFILES) profileRegistry.registerProfile(p);
+        // Policies live in a shared map: earlier tests disable auto-profile.
+        profileRegistry.registerPolicy({ ...DEFAULT_POLICY, isEnabled: true });
+
+        const base: LiveContext = {
+            device: 'desktop', connectivity: 'online', modality: 'pointer', expertise: 'novice',
+            theme: 'default', density: 'comfortable', language: 'en-US',
+            a11yConstraints: ['screen-reader', 'high-contrast'], viewport: 'desktop-1440',
+            reducedMotion: false, highContrast: true, rtl: false,
+        };
+        profileRegistry.setManualMode(userId, false);
+        profileRegistry.setLiveContext(base);
+        let resolved = profileRegistry.resolveStrategyWithMeta(userId, SEAM_ROLES.CAPTURE, strategyRegistry);
+        expect(resolved!.strategy.id).toBe('property-form');
+        expect(resolved!.reason.kind).toBe('policy');
+        if (resolved!.reason.kind === 'policy') expect(resolved!.reason.ruleId).toBe('rule-screen-reader');
+
+        profileRegistry.setLiveContext({ ...base, a11yConstraints: [], connectivity: 'degraded', highContrast: false });
+        resolved = profileRegistry.resolveStrategyWithMeta(userId, SEAM_ROLES.CAPTURE, strategyRegistry);
+        expect(resolved!.strategy.id).toBe('quick-capture');
+        if (resolved!.reason.kind === 'policy') expect(resolved!.reason.ruleId).toBe('rule-low-bandwidth');
+        else throw new Error('expected policy resolution for degraded connectivity');
+
+        profileRegistry.setLiveContext({ ...base, a11yConstraints: [] });
+        resolved = profileRegistry.resolveStrategyWithMeta(userId, SEAM_ROLES.CAPTURE, strategyRegistry);
+        expect(resolved!.strategy.id).toBe('quick-capture');
+        if (resolved!.reason.kind === 'policy') expect(resolved!.reason.ruleId).toBe('fallback');
+        else throw new Error('expected policy fallback');
     });
 });

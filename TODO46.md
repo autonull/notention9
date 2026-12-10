@@ -611,6 +611,83 @@ call §4.10) → §3.7 CI workflow for the nightly recipe. §3.10
 gated items unchanged. Caution surfaces stay candidate until the
 promotion lands — stated, not faked.
 
+## 2h. Continuation #25 — §3.5 cells complete, §3.7 CI workflow, §3.9 disposition decided (2026-12-10)
+
+- [x] **§3.5 array-condition matcher fixed.** `conditionMatches` in
+      `core/src/utils/resolutionUtils.ts`: array condition = subset test,
+      scalar-vs-array = membership. Reference equality made the
+      `a11yConstraints: ['screen-reader']` policy rule unmatchable in both
+      live and static branches. Tests: direct semantics + live/static
+      branches + DEFAULT_POLICY resolution in
+      `ProfileRegistry.precedence.test.ts` (13/13; note: core tests import
+      `@notention/core` from `dist` — rebuild core after src edits).
+- [x] **Distinct, real profile selections.** Screen-reader profile:
+      capture `quick-capture`→`property-form` (real capture-0 strategy,
+      structured form), match `local-match-preview`→`match-card` (real
+      match-0; the old id is registered nowhere). Low-bandwidth: match→
+      `match-card`, capture stays `quick-capture` (local parse, no AI
+      extraction payload). Resolver proof: SR live context → property-form
+      via `rule-screen-reader`; degraded → `rule-low-bandwidth`; neither →
+      policy fallback. Recorded gap: other profiles/experiment still name
+      the phantom `local-match-preview`/`dashboard-local-match` ids and
+      `StrategyResolver` has no component consumers, so profile selection
+      is resolver-level only today (see Remaining).
+- [x] **LiveContext emits `screen-reader`.** `LiveContextContext` reads
+      `useAccessibility().settings.screenReaderOptimized` into
+      `a11yConstraints` (previously "would go here"); provider is mounted
+      above `LiveContextProvider` in App, settings UI mock covers tests.
+- [x] **AccessibilityProvider startup race fixed (found by the SR cell).**
+      The provider ignored `useLocalForage`'s loading flag and wrote
+      defaults back before the async read resolved, clobbering stored
+      accessibility settings on every load. Gated the hydrate effect on
+      `!loading`. Debug spec (deleted) proved seeded storage now survives
+      (`screen-reader-optimized` + `high-contrast` classes applied).
+- [x] **§3.5 screen-reader cell.** `axe-audit.spec.ts` env-gated for the
+      four contexts carrying `screen-reader` (desktop-a11y-high-contrast,
+      desktop-novice-dark, mobile-novice-dark, tablet-multilingual):
+      seeds the `notention-accessibility` store, asserts
+      `screen-reader-optimized` on `<html>`, axe critical/serious stay 0.
+      Direct Playwright run (matrix has no axe-audit flow: journey
+      resolution errors `Cannot read properties of undefined (reading
+      'journey')`; same direct-run precedent as #24 keyboard):
+      NOTENTION_CONTEXT=desktop-a11y-high-contrast → **10/10 passed**.
+- [x] **§3.5 low-bandwidth cell.** `organize-notes.spec.ts` env-gated
+      `mobile-expert-degraded`: dispatches the app's own `sync-failed`
+      event, asserts shipped `degraded-sync-failed` banner visible, journey
+      continues behind it. Matrix run `matrix_00MXH4ZBFUQ9I20EX10Q`
+      **2/2 passed** (desktop-spec cell executes the assertion; mobile-spec
+      cell passed as-is), wallMs 34906. All 5 §3.5 dimensions now proven.
+- [x] **§3.7 CI workflow landed.** `.github/workflows/nightly.yml`: cron
+      03:23 UTC + workflow_dispatch, 4 parallel shard jobs running the
+      documented recipe (`--affected --shard i/4 --skip-cached`), reports +
+      bundles uploaded (14d retention), concurrency-protected. README
+      nightly section updated (no longer "no workflow yet"). Local check:
+      YAML parses; `--affected --shard 0/4 --skip-cached --plan` runs
+      (40 cells). First scheduled run is GitHub-side; not executed here.
+- [x] **§3.9/§4.10 disposition decided — no promotion, honestly.**
+      First real simulated emission was assessed and NOT fabricated: the
+      simulator (ScenarioRunner over relay) exercises note protocol, not
+      rendered surface variants, so no run can attest
+      `notesview/sidebar-collapsed` per-context; mapping scenario outcomes
+      onto variant evidence would be invented data. `sidebar-collapsed`
+      also lacks the human `manualA11yReview` attestation and its last
+      PASS predates the U6 ≥2-context floor. Decision (§4.10): tabs stays
+      sidebar default, collapsed stays sole candidate; §6 caution-tier
+      alternative (honest candidate-only record) is the met criterion.
+      Revisit only with a variant-rendering simulator + attestation.
+- [x] **Verified:** `uisg check` CHECK OK; UI tsc 0; core precedence
+      13/13 + profile 10/10; UI App + naturalLanguageCapture 8/8;
+      direct axe+organize-notes 12/12 (non-context regression); matrix
+      degraded cell 2/2. No graph/variant mutations in #25 (counts
+      unchanged: 17 promoted / 1 candidate / 18 experimental / 23 archived).
+
+Remaining after #25: §3.10 gated items unchanged (Gate-3-blocked flows).
+Ungated-but-deferred: §3.3 Capture row (wire DescribeItComposer variant
+gating, then render+assert to unarchive); phantom strategy ids in remaining
+profiles/experiment + StrategyResolver consumer wiring (resolver-level
+only until a component consumes it); §3.9 revisit needs variant-rendering
+simulator + human attestation. §3.5/§3.7/§3.8 closed.
+
 ## 3. Remaining work (in dependency order; size + exit gate per item)
 
 ### 3.1 Dimension-scoped defaults — pilot on notesview (M, ~1 d)
@@ -711,6 +788,12 @@ decision). Remaining: screen-reader (needs array-condition matcher
 fix in resolutionUtils + a distinct profile behavior; all profiles
 currently select identical strategies) and low-bandwidth (no light
 variants exist).]**
+**[done #25, §2h: matcher subset semantics + distinct real selections
+(SR property-form/match-card, LB match-card) + LiveContext SR constraint;
+SR cell axe-audit direct 10/10 (desktop-a11y-high-contrast), degraded
+cell matrix_00MXH4ZBFUQ9I20EX10Q 2/2. All 5 dimensions proven. Caveat
+recorded in §2h: profile selection is resolver-level (no StrategyResolver
+consumers); journey cells prove context signals reach shipped UI.]**
 
 ### 3.6 Seam-layer registry of record (S)
 
@@ -755,6 +838,8 @@ token-consistency-score (theme-matrix audit emits nothing).
 Revival = emit producer data + collector + node, in that order.
 Console/network capture landed: seed listeners → bundleReporter
 merge → cell counts → observation-backed privacy gate.]**
+**[CI landed #25, §2h: `.github/workflows/nightly.yml` (cron + dispatch,
+4 shards, artifact upload); README updated; `--plan` verified locally.]**
 
 ### 3.8 Evidence legibility: explain + changelog (S–M)
 
@@ -786,6 +871,10 @@ attestation). Remaining: first real emission needs a simulator
 relay run (ScenarioRunner is networked — no completions fabricated);
 promotion of sidebar-collapsed needs the manual-a11y attestation
 and the §4.10 product call (tabs vs collapsed sidebar default).]**
+**[disposition #25, §2h/§4.10: decided NOT to promote — simulator runs
+cannot attest a rendered variant (no completions fabricated), no human
+attestation exists, tabs (promoted #24) stays default. Candidate-only
+record is the §6 criterion met.]**
 
 ### 3.10 Gate-3-blocked items (do not start; dispositions recorded)
 
@@ -909,6 +998,14 @@ with owners, not filled with blind nodes.]**
     emitting the first manifest, plus a human `manualA11yReview`
     attestation (producer never infers it). Until decided, collapsed
     stays candidate and tabs stays default.
+    **[decided #25 (§2h): keep `sidebar-tabs` as sidebar default;
+    `sidebar-collapsed` stays candidate. A real simulator relay run cannot
+    attest a rendered variant (ScenarioRunner is protocol-level, renders
+    nothing), so no simulated manifest for this variant can be emitted
+    honestly; mapping scenario outcomes to variant evidence would fabricate
+    completions. No human manualA11yReview attestation exists either, and
+    collapsed's last PASS predates the U6 floor. Revisit only with a
+    variant-rendering simulator + attestation + evidence ≥2 contexts.]**
 
 ## 5. Verification commands
 
@@ -947,7 +1044,7 @@ gitignored local artifacts (U4) — never commit them; bundles live in
 export of the graph variant store: regenerate it via any variants mutation
 (check fails when stale, U2).
 
-## 6. Acceptance criteria (this plan; numbers current at #24)
+## 6. Acceptance criteria (this plan; numbers current at #25)
 
 - **Promotion integrity:** every `promoted` variant has a rendering
   difference, a journey assertion, a matrix cell, and a
@@ -975,9 +1072,9 @@ export of the graph variant store: regenerate it via any variants mutation
 - **Tiers:** README2 Tier 0–3 graph coverage 100% or recorded gaps (§3.11).
 - **Caution tier:** ≥1 simulated-evidence promotion (§3.9) or an honest
   "candidate-only" record per caution surface.
-  **[#24: producer + notesview caution risk landed; promotion pending
-  relay emission + a11y attestation + §4.10 product call — candidate-only
-  record is §2g/§3.9 above]**
+  **[#25: decided candidate-only (§4.10) — simulated emission cannot attest
+  a rendered variant and no attestation exists; producer + gate tests from
+  #24 stand for any future variant-rendering simulator]**
 - `pnpm uisg check` green on a fresh tree after every batch; zero
   screenshot findings remain as prose (each is a variant or a default).
 - **Usability (§2b):** zero dead modules in `uisg/` by importer audit

@@ -90,9 +90,10 @@ pnpm uisg matrix --affected --shard 3/4 --skip-cached
 - Drift = a cell whose metrics regress vs its baseline:
   `pnpm uisg compare <baselineBundle> <candidateBundle>`; decide verdicts
   are recorded in committed `decision-<ts>.json` files.
-- There is no scheduled CI workflow yet: run the recipe above from cron/CI
-  until a workflow lands; `scripts/verify.ts` exercises the affected path
-  non-fatally.
+- Scheduled CI: `.github/workflows/nightly.yml` runs the recipe above
+  (cron 03:23 UTC + manual dispatch, 4 shard jobs in parallel, reports and
+  bundles uploaded as artifacts with 14-day retention). `scripts/verify.ts`
+  exercises the affected path non-fatally on push/PR.
 
 Playwright resolves `@notention/optimize` through `dist`; `uisg run` rebuilds
 it automatically (`--no-build` skips). Journey edits outside `uisg run` need

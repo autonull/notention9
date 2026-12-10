@@ -7,6 +7,14 @@ import {seed} from '../support/seed';
 import {settle} from '../support/settle';
 import {defaultSettings, demoNotes} from '../fixtures/workspace';
 
+// §3.5 screen-reader cell: matrix contexts whose a11yConstraints carry
+// 'screen-reader' seed the AccessibilityProvider store; the cell asserts the
+// shipped screen-reader-optimized mode activates, then axe must stay clean.
+const uisgContext = process.env.NOTENTION_CONTEXT ?? '';
+const isSrContext = ['desktop-a11y-high-contrast', 'desktop-novice-dark', 'mobile-novice-dark', 'tablet-multilingual'].includes(uisgContext);
+const SR_A11Y_STORAGE = {reducedMotion: false, highContrast: true, screenReaderOptimized: true, keyboardNavigation: true, fontSize: 'medium', focusIndicator: true, announceChanges: true};
+const srSeed = isSrContext ? {storage: {'notention-accessibility': SR_A11Y_STORAGE}} : {};
+
 // Evidence for metric.a11y-critical/serious-violations: one JSON line per
 // view appended to doc/uisg/axe-audit.jsonl; `collectGraphMetrics` sums
 // the last 24h.
@@ -34,7 +42,8 @@ async function openRail(page: any) {
 for (const theme of ['dark', 'light'] as const) {
     for (const view of VIEWS) {
         test(`axe: ${theme} ${view.name} has no serious or critical violations`, async ({page}) => {
-            await seed(page, {notes: demoNotes(), settings: defaultSettings({theme}), hash: view.hash});
+            await seed(page, {notes: demoNotes(), settings: defaultSettings({theme}), hash: view.hash, ...srSeed});
+            if (isSrContext) await expect(page.locator('html')).toHaveClass(/screen-reader-optimized/);
 
             const results = await new AxeBuilder({page})
                 .withTags(['wcag2aa', 'wcag21aa', 'best-practice'])
@@ -65,7 +74,7 @@ for (const theme of ['dark', 'light'] as const) {
 
     // Note with rail (matches tab) open
     test(`axe: ${theme} Note with rail open has no serious or critical violations`, async ({page}) => {
-        await seed(page, {notes: demoNotes(), settings: defaultSettings({theme}), hash: '#/notes/demo-request-react'});
+        await seed(page, {notes: demoNotes(), settings: defaultSettings({theme}), hash: '#/notes/demo-request-react', ...srSeed});
         await openRail(page);
 
         const results = await new AxeBuilder({page})

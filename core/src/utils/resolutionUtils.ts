@@ -43,6 +43,18 @@ export function assignToVariant(experiment: StrategyExperiment, userId: string):
 }
 
 /**
+ * Condition value vs context value: an array condition is a subset test
+ * (every required item present in the context array); a scalar condition
+ * against an array context is a membership test. Reference equality made
+ * array conditions (e.g. a11yConstraints: ['screen-reader']) unmatchable.
+ */
+export function conditionMatches(expected: unknown, actual: unknown): boolean {
+    if (Array.isArray(expected)) return Array.isArray(actual) && expected.every(v => (actual as unknown[]).includes(v));
+    if (Array.isArray(actual)) return (actual as unknown[]).includes(expected);
+    return actual === expected;
+}
+
+/**
  * Match policy conditions against user context (static) or live context (dynamic)
  */
 export function matchConditions(
@@ -69,7 +81,7 @@ export function matchConditions(
         };
         
         for (const [key, value] of Object.entries(conditions)) {
-            if (liveContextMap[key] !== value) {
+            if (!conditionMatches(value, liveContextMap[key])) {
                 return false;
             }
         }
@@ -83,7 +95,7 @@ export function matchConditions(
     const context = activeProfile?.context ?? {};
 
     for (const [key, value] of Object.entries(conditions)) {
-        if (context[key] !== value) {
+        if (!conditionMatches(value, context[key])) {
             return false;
         }
     }

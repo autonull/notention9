@@ -36,14 +36,17 @@ const AccessibilityContext = createContext<AccessibilityContextValue | null>(nul
 export function AccessibilityProvider({ children }: { children: ReactNode }) {
     const [settings, setSettings] = useState<AccessibilitySettings>(DEFAULT_SETTINGS);
     const [loaded, setLoaded] = useState(false);
-    const [storedSettings, setStoredSettings] = useLocalForage<AccessibilitySettings>(STORAGE_KEY, DEFAULT_SETTINGS);
+    const [storedSettings, setStoredSettings, loading] = useLocalForage<AccessibilitySettings>(STORAGE_KEY, DEFAULT_SETTINGS);
 
+    // Gate on loading: writing defaults back before the async read resolves
+    // clobbers stored settings (observed via seeded e2e fixtures).
     useEffect(() => {
+        if (loading) return;
         if (storedSettings) {
             setSettings(storedSettings);
         }
         setLoaded(true);
-    }, [storedSettings]);
+    }, [storedSettings, loading]);
 
     useEffect(() => {
         if (loaded) {

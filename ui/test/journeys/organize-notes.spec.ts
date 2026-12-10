@@ -15,6 +15,7 @@ const uisgContext = process.env.NOTENTION_CONTEXT ?? '';
 const isRtlContext = uisgContext === 'desktop-rtl' || uisgContext === 'mobile-rtl';
 const isReducedMotionContext = uisgContext === 'desktop-expert-light' || uisgContext === 'desktop-a11y-high-contrast';
 const isKeyboardContext = isReducedMotionContext;
+const isDegradedContext = uisgContext === 'mobile-expert-degraded';
 
 test('organize notes across modes and sections', async ({page}) => {
     if (isReducedMotionContext) await page.emulateMedia({reducedMotion: 'reduce'});
@@ -50,6 +51,14 @@ test('organize notes across modes and sections', async ({page}) => {
         });
         expect(indicator.outlineWidth !== '0px' || !indicator.boxShadow.includes('none')).toBe(true);
         await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    }
+
+    // §3.5 low-bandwidth cell: degraded connectivity surfaces the shipped
+    // sync-failed degraded-mode banner (AppShell 'sync-failed' listener);
+    // notes stay usable locally behind it.
+    if (isDegradedContext) {
+        await page.evaluate(() => window.dispatchEvent(new CustomEvent('sync-failed')));
+        await expect(page.getByTestId('degraded-sync-failed')).toBeVisible();
     }
 
     const trigger = page.getByTestId('arrange-trigger');

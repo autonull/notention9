@@ -1,6 +1,7 @@
 import React, { createContext, ReactNode, useState, useEffect, useCallback, useRef } from 'react';
 import { useSettings } from '../../hooks/useSettingsContext';
 import { useDegradedMode } from '../../hooks/useDegradedMode';
+import { useAccessibility } from '../../hooks/useAccessibility';
 
 export type DeviceType = 'desktop' | 'tablet' | 'mobile';
 export type ConnectivityType = 'online' | 'offline' | 'degraded';
@@ -52,11 +53,11 @@ function getExpertise(settings: { developerMode?: boolean }): ExpertiseType {
     return settings.developerMode ? 'expert' : 'novice';
 }
 
-function getA11yConstraints(settings: { accessibility?: { reducedMotion?: boolean; highContrast?: boolean } }): string[] {
+function getA11yConstraints(settings: { accessibility?: { reducedMotion?: boolean; highContrast?: boolean } }, screenReaderOptimized: boolean): string[] {
     const constraints: string[] = [];
     if (settings.accessibility?.reducedMotion) constraints.push('reduced-motion');
     if (settings.accessibility?.highContrast) constraints.push('high-contrast');
-    // Screen reader detection would go here if available
+    if (screenReaderOptimized) constraints.push('screen-reader');
     return constraints;
 }
 
@@ -76,6 +77,8 @@ function getRtl(language: string): boolean {
 export function LiveContextProvider({ children }: { children: ReactNode }) {
     const { settings } = useSettings();
     const { isDegraded } = useDegradedMode();
+    const { settings: a11ySettings } = useAccessibility();
+    const screenReaderOptimized = a11ySettings.screenReaderOptimized;
     const modalityRef = useRef<ModalityType>('pointer');
     const isDegradedFn = isDegraded as (type: string) => boolean;
     const [liveContext, setLiveContext] = useState<LiveContext>(() => ({
@@ -86,7 +89,7 @@ export function LiveContextProvider({ children }: { children: ReactNode }) {
         theme: settings.theme,
         density: settings.density,
         language: settings.language ?? 'en-US',
-        a11yConstraints: getA11yConstraints(settings),
+        a11yConstraints: getA11yConstraints(settings, screenReaderOptimized),
         viewport: getViewport(getDeviceType()),
         reducedMotion: settings.accessibility?.reducedMotion ?? false,
         highContrast: settings.accessibility?.highContrast ?? false,
@@ -119,13 +122,13 @@ export function LiveContextProvider({ children }: { children: ReactNode }) {
             theme: settings.theme,
             density: settings.density,
             language: settings.language ?? 'en-US',
-            a11yConstraints: getA11yConstraints(settings),
+            a11yConstraints: getA11yConstraints(settings, screenReaderOptimized),
             viewport: getViewport(getDeviceType()),
             reducedMotion: settings.accessibility?.reducedMotion ?? false,
             highContrast: settings.accessibility?.highContrast ?? false,
             rtl: getRtl(settings.language ?? 'en-US'),
         });
-    }, [settings, isDegraded]);
+    }, [settings, isDegraded, screenReaderOptimized]);
 
     // Update on settings change
     useEffect(() => {
