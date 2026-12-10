@@ -2,6 +2,7 @@ import type { JourneySpec } from '../journey.js';
 import { edgesFrom, indexGraph, type GraphIndex } from './query.js';
 import { validateGraph } from './validate.js';
 import { SEAM_ROLE_VALUES } from './constants.js';
+import { handBuiltJourneyIds } from './journeyLinks.js';
 import type { UisgCapability, UisgFlow, UisgGraph, UisgStep } from './types.js';
 
 export interface GraphFinding {
@@ -68,7 +69,7 @@ export function analyzeGraph(graph: UisgGraph, options: AnalyzeOptions = {}): Gr
             if (!node.journey)
                 findings.push(finding('medium', 'unexecutable-flow', [node.id], 'Implemented flow has no JourneySpec link; it cannot be simulated or compared.', 'Compile it with to-journey or link an existing journey.', node.id));
             else if (options.journeyIds && !options.journeyIds.has(node.journey))
-                findings.push(finding('high', 'stale-journey-link', [node.id, node.journey], `Linked journey ${node.journey} is not registered.`, 'Update the link or restore the journey.', node.id));
+                findings.push(finding('high', 'stale-journey-link', [node.id, node.journey], `Linked journey ${node.journey} has no registered or hand-built spec.`, 'Update the link or restore the journey.', node.id));
         }
         if (node.type === 'step' && isImplemented(node)) {
             if (['action', 'choice', 'confirm'].includes(node.kind) && !node.target)
@@ -140,7 +141,7 @@ export function collectFindings(
     requireSeamCoverage?: boolean | readonly string[],
     decisionRecords?: ReadonlySet<string> | undefined
 ): GraphFinding[] {
-    const journeyIds = new Set(journeys.map(({ id }) => id));
+    const journeyIds = new Set([...journeys.map(({ id }) => id), ...handBuiltJourneyIds()]);
     return [
         ...analyzeGraph(graph, { journeyIds, requireSeamCoverage, decisionRecords }),
         ...journeyTargetDrift([...journeys], presentTestIds),

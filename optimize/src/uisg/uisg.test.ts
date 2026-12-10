@@ -1,4 +1,4 @@
-import { readFileSync, rmSync, writeFileSync, existsSync, mkdtempSync } from 'node:fs';
+import { readFileSync, rmSync, writeFileSync, existsSync, mkdtempSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { resolve, dirname, join } from 'node:path';
@@ -6,6 +6,7 @@ import { JourneySpecSchema } from '../journey.js';
 import '../journeys.js';
 import { getAllJourneys, getJourney } from '../registry.js';
 import { analyzeGraph, journeyTargetDrift, testIdPresent } from './analyze.js';
+import { handBuiltJourneyIds, journeyLinkIds } from './journeyLinks.js';
 import { compareBundles } from './compare.js';
 import type { EvidenceBundle } from '../evidence.js';
 import { indexGraph, queryGraph, flowSteps } from './query.js';
@@ -631,7 +632,7 @@ describe('seeded regressions', () => {
     const file = fileURLToPath(new URL('./__fixtures__/legacy-graph.json', import.meta.url));
     const graph = validateGraph(JSON.parse(readFileSync(file, 'utf8'))).graph!;
     const catalogue = loadRegressionCatalogue();
-    const journeyIds = new Set(getAllJourneys().map(({ id }) => id));
+    const journeyIds = journeyLinkIds();
 
     it('detects every seeded regression', () => {
         const outcomes = runSeededRegressions(graph, catalogue, journeyIds, variantPromotionKeys());
@@ -849,5 +850,27 @@ describe('registry validation', () => {
         expect(surface).toMatchObject({ type: 'surface', component: 'MatchCard', template: 'item', status: 'planned' });
         if (surface?.type !== 'surface') throw new Error('match-card surface is missing');
         expect(registry.components.get(surface.component ?? '')?.file).toMatch(/MatchCard\.tsx$/);
+    });
+});
+
+describe('journey links', () => {
+    it('collects hand-built spec basenames (desktop + mobile) as journey ids', () => {
+        const root = mkdtempSync(join(tmpdir(), 'uisg-journey-links-'));
+        const dir = join(root, 'ui/test/journeys');
+        mkdirSync(dir, {recursive: true});
+        try {
+            writeFileSync(join(dir, 'alpha.spec.ts'), '');
+            writeFileSync(join(dir, 'beta.mobile.spec.ts'), '');
+            writeFileSync(join(dir, 'gamma.scene.ts'), '');
+            expect([...handBuiltJourneyIds(root)].sort()).toEqual(['alpha', 'beta']);
+            expect(journeyLinkIds(root).has('alpha')).toBe(true);
+            expect(journeyLinkIds(root).has('golden-path')).toBe(true);
+        } finally {
+            rmSync(root, {recursive: true, force: true});
+        }
+    });
+
+    it('returns an empty set when the journeys directory is absent', () => {
+        expect(handBuiltJourneyIds('/nonexistent-uisg-root')).toEqual(new Set());
     });
 });

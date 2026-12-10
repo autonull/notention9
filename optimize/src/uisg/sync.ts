@@ -4,6 +4,7 @@ import { indexGraph, queryGraph } from './query.js';
 import { validateGraph } from './validate.js';
 import { scanAll } from './scan.js';
 import { collectFindings } from './analyze.js';
+import { journeyLinkIds } from './journeyLinks.js';
 import { uiTestIds } from './cliUtils.js';
 import type { UisgGraph, UisgNode, UisgNodeType, UisgBaseNode, UisgStep, UisgFlow } from './types.js';
 import type { SeamRole } from '@notention/core/ui/strategy';
@@ -524,16 +525,17 @@ export function syncGraphWithCode(
     }
 
     // Check for stale journeys in graph. A draft journey is a registered
-    // candidate (planned flow), not a stale link; only journeys absent
-    // from the registry entirely are stale.
-    const registeredJourneyIds = new Set(getAllJourneys().map(s => s.id));
+    // candidate (planned flow), not a stale link; a hand-built spec
+    // also satisfies the link (TODO46 #30). Only journeys absent from
+    // both sources are stale.
+    const registeredJourneyIds = journeyLinkIds();
     for (const [id, graphJourney] of graphJourneys) {
         const exists = readyJourneys.some(s => s.id === id) || registeredJourneyIds.has(id);
         if (!exists) {
             proposals.push({
                 type: 'remove-stale',
                 severity: 'warning',
-                description: `Journey ${id} linked in graph but not found in registry`,
+                description: `Journey ${id} linked in graph but has no registered or hand-built spec`,
                 graphNodeId: id,
                 suggestedChange: `Remove journey link from flow or restore journey`,
                 autoFixable: false,
@@ -627,7 +629,7 @@ export function syncGraphWithCode(
             graphSeams: graphSeams.size,
             scanSeams: scanSeams.size,
             graphJourneys: graphJourneys.size,
-            scanJourneys: registeredJourneyIds.size, // registry source counts draft candidates too
+            scanJourneys: [...graphJourneys.keys()].filter(id => registeredJourneyIds.has(id)).length, // linked graph journeys backed by a registered or hand-built spec
             graphStrategies: graphStrategies.size,
             scanStrategies: scan.strategies.length,
         },

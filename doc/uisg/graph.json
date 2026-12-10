@@ -198,15 +198,14 @@
     },
     {
       "id": "step.help-system-completion.4",
-      "name": "rate-topic",
+      "name": "complete-topic-steps",
       "status": "implemented",
       "source": [],
       "type": "step",
       "kind": "result",
       "target": {
-        "testId": "rating-star-5"
-      },
-      "action": "click"
+        "testId": "step-reset"
+      }
     },
     {
       "id": "flow.help-search",
@@ -3476,6 +3475,43 @@
       "stateEquals": [
         "12"
       ]
+    },
+    {
+      "id": "step.help-system-completion.5",
+      "name": "rate-topic",
+      "status": "implemented",
+      "source": [],
+      "type": "step",
+      "kind": "result",
+      "target": {
+        "testId": "rating-star-5"
+      },
+      "action": "click"
+    },
+    {
+      "id": "step.mobile-map.3",
+      "name": "capture-location-pin",
+      "status": "implemented",
+      "source": [],
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "role": "button",
+        "name": "Drop a pin to capture a location"
+      },
+      "action": "click"
+    },
+    {
+      "id": "step.mobile-map.4",
+      "name": "located-note-created",
+      "status": "implemented",
+      "source": [],
+      "type": "step",
+      "kind": "result",
+      "target": {
+        "role": "button",
+        "name": "Drop a pin to capture a location"
+      }
     }
   ],
   "edges": [
@@ -4997,6 +5033,46 @@
       "from": "step.help-system-completion.4",
       "type": "renders",
       "to": "surface.help-system"
+    },
+    {
+      "from": "flow.help-system-completion",
+      "type": "contains",
+      "to": "step.help-system-completion.5"
+    },
+    {
+      "from": "step.help-system-completion.4",
+      "type": "next",
+      "to": "step.help-system-completion.5"
+    },
+    {
+      "from": "step.help-system-completion.5",
+      "type": "renders",
+      "to": "surface.help-system"
+    },
+    {
+      "from": "flow.mobile-map",
+      "type": "contains",
+      "to": "step.mobile-map.3"
+    },
+    {
+      "from": "flow.mobile-map",
+      "type": "contains",
+      "to": "step.mobile-map.4"
+    },
+    {
+      "from": "step.mobile-map.2",
+      "type": "next",
+      "to": "step.mobile-map.3"
+    },
+    {
+      "from": "step.mobile-map.3",
+      "type": "next",
+      "to": "step.mobile-map.4"
+    },
+    {
+      "from": "step.mobile-map.4",
+      "type": "renders",
+      "to": "surface.mobile-map"
     }
   ],
   "hyperedges": [

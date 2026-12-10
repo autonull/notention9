@@ -44,9 +44,10 @@ export function HelpStepRenderer({ className }: HelpStepRendererProps) {
     currentTopic, 
     currentTopicId, 
     getProgress, 
-    startTopic, 
-    updateStep, 
-    completeTopic, 
+    startTopic,
+    updateStep,
+    advanceStep,
+    completeTopic,
     resetTopic,
     recordEvent 
   } = useHelp();
@@ -60,7 +61,14 @@ export function HelpStepRenderer({ className }: HelpStepRendererProps) {
   const [announcement, setAnnouncement] = useState<string>('');
   
   const progress = currentTopicId ? getProgress(currentTopicId) : undefined;
-  const currentStepIndex = progress?.currentStepIndex ?? 0;
+  const executorRef = useRef<StepExecutor | null>(null);
+  const startedTopicRef = useRef<string | null>(null);
+  // The executor owns step navigation; progress.currentStepIndex only
+  // seeds it (resume) and persists advances. Reading the executor here
+  // keeps the displayed step in sync with next/previous/skip.
+  const currentStepIndex = executor
+    ? executor.getContext().currentStepIndex
+    : progress?.currentStepIndex ?? 0;
   const currentStep = currentTopic?.steps[currentStepIndex];
   const isTopicComplete = progress?.completedAt;
   
@@ -71,21 +79,16 @@ export function HelpStepRenderer({ className }: HelpStepRendererProps) {
   const highContrast = useHighContrast();
 
   useEffect(() => {
-    if (currentTopicId && !executor) {
+    if (!currentTopicId) return;
+    if (!executorRef.current) {
       const exec = createStepExecutor(helpEngine, {
         onSpotlight: (config) => setShowSpotlight(config),
-        onAutoAdvance: () => handleNext(),
         onStepComplete: (stepId, success) => {
-          if (success) {
-            recordEvent({ type: 'step_complete', topicId: currentTopicId, stepId, metadata: { stepId } });
-          } else {
-            recordEvent({ type: 'step_fail', topicId: currentTopicId, stepId, metadata: { stepId } });
-          }
+          const topicId = startedTopicRef.current;
+          if (!topicId) return;
+          recordEvent({ type: success ? 'step_complete' : 'step_fail', topicId, stepId, metadata: { stepId } });
         },
-        getState: (path) => {
-          // This would connect to the app's state management
-          return undefined;
-        },
+        getState: () => undefined,
         findElement: (target) => {
           if (target.testId) {
             return document.querySelector(`[data-testid="${target.testId}"]`);
@@ -99,72 +102,95 @@ export function HelpStepRenderer({ className }: HelpStepRendererProps) {
           return null;
         },
       });
+      executorRef.current = exec;
       setExecutor(exec);
-      startTopic(currentTopicId);
     }
-  }, [currentTopicId, executor, startTopic, recordEvent]);
-
-  useEffect(() => {
-    if (executor && currentTopic) {
-      executor.executeCurrentStep().then(result => {
+    if (startedTopicRef.current !== currentTopicId) {
+      startedTopicRef.current = currentTopicId;
+      const exec = executorRef.current;
+      const topic = currentTopic;
+      if (!topic) return;
+      startTopic(currentTopicId);
+      setIsExecuting(true);
+      void (async () => {
+        await exec.startTopic(currentTopicId);
+        const resumeIndex = getProgress(currentTopicId)?.currentStepIndex ?? 0;
+        const resumeStepId = topic.steps[resumeIndex]?.id;
+        const result = resumeIndex > 0 && resumeStepId
+          ? await exec.jumpToStep(resumeStepId)
+          : await exec.executeCurrentStep();
         setCurrentStepResult(result);
         setIsExecuting(false);
-      });
-      
-      // Announce step change for screen readers
-      if (currentStepIndex !== previousStepIndexRef.current && currentStep) {
-        const announcementText = `Step ${currentStepIndex + 1} of ${currentTopic.steps.length}: ${currentStep.title}. ${currentStep.description}`;
-        setAnnouncement(announcementText);
-        previousStepIndexRef.current = currentStepIndex;
-      }
+      })();
     }
-  }, [executor, currentStepIndex, currentTopic]);
+  }, [currentTopicId, currentTopic, executor, startTopic, getProgress, recordEvent]);
 
-  const handleNext = useCallback(async () => {
-    if (!executor || !currentTopicId) return;
+  useEffect(() => {
+    // Announce step change for screen readers
+    if (currentStep && currentStepIndex !== previousStepIndexRef.current) {
+      setAnnouncement(`Step ${currentStepIndex + 1} of ${currentTopic?.steps.length}: ${currentStep.title}. ${currentStep.description}`);
+      previousStepIndexRef.current = currentStepIndex;
+    }
+  }, [currentStepIndex, currentStep, currentTopic]);
+
+  // Manual advance only: steps execute on arrival (startTopic/jump/
+  // nextStep/previousStep), the user confirms with Continue or skips a
+  // step whose target/validation is unavailable in this view. A skip
+  // records abandonment and persists the new index without marking the
+  // step completed; advancing past the last step completes the topic.
+  const advance = useCallback(async (skip: boolean) => {
+    const exec = executorRef.current;
+    if (!exec || !currentTopicId || !currentStep || !currentTopic) return;
     setIsExecuting(true);
-    const result = await executor.nextStep();
+    if (skip) {
+      trackAbandon(currentTopicId, currentStep.id, currentStepIndex);
+    } else if (currentStepResult?.success) {
+      updateStep(currentTopicId, currentStepIndex, currentStep.id);
+    }
+    const result = await exec.nextStep();
     setCurrentStepResult(result);
-    if (result.success && executor.getProgress().current >= executor.getProgress().total) {
+    const nextIndex = exec.getContext().currentStepIndex;
+    if (nextIndex >= currentTopic.steps.length) {
       completeTopic(currentTopicId);
       recordEvent({ type: 'topic_complete', topicId: currentTopicId });
+    } else {
+      advanceStep(currentTopicId, nextIndex);
     }
     setIsExecuting(false);
-  }, [executor, currentTopicId, completeTopic, recordEvent]);
+  }, [currentTopicId, currentTopic, currentStep, currentStepIndex, currentStepResult, updateStep, advanceStep, completeTopic, recordEvent, trackAbandon]);
+
+  const handleNext = useCallback(() => advance(false), [advance]);
+  const handleSkip = useCallback(() => advance(true), [advance]);
 
   const handlePrevious = useCallback(async () => {
-    if (!executor) return;
+    const exec = executorRef.current;
+    if (!exec || !currentTopicId) return;
     setIsExecuting(true);
-    const result = await executor.previousStep();
+    const result = await exec.previousStep();
     setCurrentStepResult(result);
+    advanceStep(currentTopicId, exec.getContext().currentStepIndex);
     setIsExecuting(false);
-  }, [executor]);
+  }, [currentTopicId, advanceStep]);
 
   const handleRetry = useCallback(async () => {
-    if (!executor || !currentTopicId || !currentStep) return;
+    const exec = executorRef.current;
+    if (!exec || !currentTopicId || !currentStep) return;
     trackStepRetry(currentTopicId, currentStep.id);
     setIsExecuting(true);
-    const result = await executor.executeCurrentStep();
+    const result = await exec.executeCurrentStep();
     setCurrentStepResult(result);
     setIsExecuting(false);
-  }, [executor, currentTopicId, currentStep, trackStepRetry]);
-
-  const handleSkip = useCallback(async () => {
-    if (!executor || !currentTopicId || !currentStep) return;
-    trackAbandon(currentTopicId, currentStep.id, currentStepIndex);
-    const result = await executor.nextStep();
-    setCurrentStepResult(result);
-  }, [executor, currentTopicId, currentStep, currentStepIndex, trackAbandon]);
+  }, [currentTopicId, currentStep, trackStepRetry]);
 
   const handleReset = useCallback(() => {
     if (!currentTopicId) return;
     resetTopic(currentTopicId);
     setCurrentStepResult(null);
-    if (executor) {
-      executor.abort();
-    }
+    executorRef.current?.abort();
+    executorRef.current = null;
+    startedTopicRef.current = null;
     setExecutor(null);
-  }, [currentTopicId, resetTopic, executor]);
+  }, [currentTopicId, resetTopic]);
 
   if (!currentTopic) {
     return (
@@ -245,12 +271,12 @@ export function HelpStepRenderer({ className }: HelpStepRendererProps) {
             </div>
             
             <div className="flex gap-2">
-              <Button 
-                onClick={isExecuting ? undefined : handleNext}
-                disabled={isExecuting || !currentStepResult?.success}
+              <Button
+                onClick={isExecuting ? undefined : (currentStepResult?.success ? handleNext : handleSkip)}
+                disabled={isExecuting}
                 data-testid="step-next"
                 aria-label={isExecuting ? 'Step executing, please wait' : currentStepResult?.success ? 'Continue to next step' : 'Skip this step'}
-                aria-disabled={isExecuting || !currentStepResult?.success}
+                aria-disabled={isExecuting}
               >
                 {isExecuting ? (
                   <>
@@ -374,15 +400,26 @@ export function HelpStepRenderer({ className }: HelpStepRendererProps) {
                   Continue <ChevronRightIcon className="w-4 h-4 ml-1" aria-hidden="true" />
                 </Button>
               ) : (
-                <Button 
-                  onClick={handleRetry} 
-                  variant="outline" 
-                  data-testid="step-retry"
-                  aria-label="Try this step again"
-                >
-                  <ChevronLeftIcon className="w-4 h-4 mr-1" aria-hidden="true" />
-                  Try Again
-                </Button>
+                <>
+                  <Button
+                    onClick={handleRetry}
+                    variant="outline"
+                    data-testid="step-retry"
+                    aria-label="Try this step again"
+                  >
+                    <ChevronLeftIcon className="w-4 h-4 mr-1" aria-hidden="true" />
+                    Try Again
+                  </Button>
+                  <Button
+                    onClick={handleSkip}
+                    variant="ghost"
+                    data-testid="step-skip"
+                    aria-label="Skip this validation step"
+                  >
+                    <SkipForwardIcon className="w-4 h-4 mr-1" aria-hidden="true" />
+                    Skip Step
+                  </Button>
+                </>
               )}
             </div>
           </div>

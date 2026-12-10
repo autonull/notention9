@@ -988,6 +988,72 @@ retire owed. MapView Drop Pin `drop-pin` event has no listener (dead
 control). StrategyResolver component consumer (needs multi-strategy
 seam). §3.10 gated items unchanged; §3.9 revisit unchanged (§4.10).
 
+## 2m. Continuation #30 — help completion unblocked, drop-pin capture wired, registered-journey debt closed (2026-12-10)
+- [x] **Help dead-end fixed (`HelpStepRenderer` + `ProgressStore.advanceStep`):**
+      a failed action step previously disabled its own button (labelled
+      Skip but `disabled`, with `handleSkip` defined yet unreachable) and
+      validation failure offered only Try Again. Executor lifecycle was
+      also broken: `startTopic` was never called (every step failed
+      "No topic started"), topic switches never restarted the executor,
+      an auto-execute effect double-executed steps, and the displayed
+      index read `useHelp` progress while navigation mutated only the
+      executor. Now the executor owns navigation (display index from
+      executor context, seeded/resumed from progress, persisted via
+      `advanceStep` on skip without marking completed; core test added),
+      failed steps expose working Skip, and manual Continue/Skip
+      replaces the broken `autoAdvance`. The journey proves open →
+      browse → select → advance all 4 steps → `Topic Completed!` →
+      rate (direct + matrix PASS); graph steps updated
+      (`track-guided-progress`, `complete-topic-steps`, `rate-topic`;
+      nodes 271, edges 309). **Honest boundary:** guided-action targets
+      (`quick-capture-*`, `note-item-0`) exist in no shipped view, so
+      those steps skip (recorded abandonment) — performing the guided
+      actions (spotlight + user action + shipped-UI validation) remains
+      product redesign.
+- [x] **Drop-pin capture wired:** `useMapView` attaches the Leaflet
+      click → `drop-pin(lat,lng)` at map init; the Drop Pin button
+      captures at the current map center (was a fake `{0,0}` dispatch);
+      `MapView`'s dead `useCallback`/`mapRef` removed. `NotesView`
+      listens and creates a located note (`location` property) opened
+      in the editor. `mobile-map` journey extended: map-click capture →
+      editor, captured note renders as a second marker, Drop Pin center
+      capture (direct + matrix PASS); graph capture steps added.
+- [x] **Registered-journey debt closed:**
+  - File-backed specs synced to graph steps and verified via the
+    optimize project (serial runs; parallel optimize specs interfere —
+    pre-existing): `ontology-conflict` fixed by removing the
+    `route.view` wait (DevBridge state has no such transition; the
+    conflicts paths were already correct); `capture-and-edit` rewritten
+    to the describe-it flow (`Accept budget` role target;
+    `note.propertyIndex.budget` = `["900"]`); `capture-and-edit-palette`
+    rewritten (New Task option click → Add detail dialog,
+    `employees=12`). golden-path/publish-gate regression PASS.
+  - No-file stale registered specs **retired** (mobile-header/map/
+    arrange-menu/context-rail, help-system-completion,
+    capture-and-edit-keyboard): their targets and state paths
+    (`hamburger-menu`, `map-fab`, `view.active`, `help.currentTopic`…)
+    exist in no shipped UI or DevBridge state (`SemanticState`:
+    route/note/matches/conflicts only), and hand-built specs + graph
+    steps are the record. Deletion required updating the journey-link
+    invariant: new `journeyLinks` helper (registered ∪ hand-built
+    `ui/test/journeys` basenames) satisfies flow links in check/
+    analyze/sync, with `scanJourneys` counting linked graph journeys;
+    unit tests added (optimize 313 = 311 + 2).
+- [x] **Verified:** `uisg check` CHECK OK; optimize 313 passed; core
+      1198 passed; UI tsc 0; UI batched suites pass; direct PASS help +
+      mobile-map; matrix help 1/1 (`matrix_00MXHSCQMXRZNGXZVASP`),
+      mobile-map 1/1 (`matrix_00MXHSD3F2YQU5FXWOF2`); optimize project
+      serial PASS for the 5 file-backed registered journeys.
+
+Remaining after #30: performing guided help actions (spotlight/user
+action redesign; completion now works via honest skips).
+`mobile.mobile.spec.ts` direct-only (1 test, orphan-by-design).
+Registered specs for planned flows (settings ×2, help ×5,
+mobile-property-editor) still encode fictional targets — draft executor
+candidates with no runner files; sync-or-retire when those flows
+unblock (§3.10). StrategyResolver component consumer (needs a
+multi-strategy seam). §3.10 gated items unchanged; §3.9 unchanged.
+
 ## 3. Remaining work (in dependency order; size + exit gate per item)
 
 ### 3.1 Dimension-scoped defaults — pilot on notesview (M, ~1 d)
@@ -1349,7 +1415,7 @@ gitignored local artifacts (U4) — never commit them; bundles live in
 export of the graph variant store: regenerate it via any variants mutation
 (check fails when stale, U2).
 
-## 6. Acceptance criteria (this plan; numbers current at #29)
+## 6. Acceptance criteria (this plan; numbers current at #30)
 
 - **Promotion integrity:** every `promoted` variant has a rendering
   difference, a journey assertion, a matrix cell, and a
@@ -1399,6 +1465,11 @@ export of the graph variant store: regenerate it via any variants mutation
   flows 0. Graph steps for all 17 implemented flows now modelled
   `implemented` with shipped targets (seed stubs + planned bogus
   targets paid, §2l)]**
+  **[#30: help-system-completion proves full step advance to
+  `Topic Completed!` (absent guided targets skip honestly, §2m);
+  mobile-map proves drop-pin capture; stale registered DevBridge
+  specs retired/synced and the journey-link invariant now accepts
+  hand-built specs (registered ∪ hand-built)]**
 - **Metrics:** zero planned metric nodes (§3.7) **[met #24: 13 planned
   deleted with revival costs recorded; 13 implemented+wired]**; axe
   critical/serious 0; typecheck 0; time-to-first-match ≤ golden-path

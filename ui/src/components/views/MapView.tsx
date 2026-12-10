@@ -1,6 +1,5 @@
-import React, {useCallback, useRef} from 'react';
+import React from 'react';
 import 'leaflet/dist/leaflet.css';
-import L from 'leaflet';
 
 import {useMapView} from '../../hooks/useMapView';
 import {MapPinIcon} from '../ui/icons';
@@ -9,24 +8,7 @@ import {Button} from '../ui/Button';
 import {HelpShortcutCard} from '../help/HelpShortcutCard';
 
 export function MapView() {
-    const {mapContainerRef, hasPoints} = useMapView();
-    const mapRef = useRef<L.Map | null>(null);
-
-    const onDropPin = useCallback(async (e: L.LeafletMouseEvent) => {
-        const {lat, lng} = e.latlng;
-        // Navigate to inbox with location pre-filled via custom event
-        window.dispatchEvent(new CustomEvent('drop-pin', {
-            detail: {lat, lng}
-        }));
-    }, []);
-
-    useCallback(() => {
-        if (mapRef.current) {
-            mapRef.current.on('click', onDropPin);
-            return () => mapRef.current?.off('click', onDropPin);
-        }
-        return undefined;
-    }, [onDropPin]);
+    const {mapContainerRef, hasPoints, captureAtCenter} = useMapView();
 
     return (
         <div className="relative flex h-full min-h-0 w-full flex-col gap-3 overflow-hidden rounded-lg border border-[var(--app-line)] bg-[var(--app-surface)] p-2">
@@ -48,11 +30,8 @@ export function MapView() {
                     </div>
                 </div>
             )}
-            <div 
-                ref={(el) => {
-                    mapContainerRef.current = el;
-                    mapRef.current = el ? (mapRef.current || null) : null;
-                }} 
+            <div
+                ref={mapContainerRef}
                 className="min-h-0 flex-grow w-full"
             />
             {hasPoints && (
@@ -61,7 +40,7 @@ export function MapView() {
                     variant="primary"
                     size="sm"
                     className="shadow-lg touch-target-48"
-                    onClick={() => window.dispatchEvent(new CustomEvent('drop-pin', {detail: {lat: 0, lng: 0}}))}
+                    onClick={captureAtCenter}
                     aria-label="Drop a pin to capture a location"
                 >
                     <MapPinIcon className="w-5 h-5"/> Drop Pin

@@ -9,6 +9,7 @@ import { validateAgainstRegistry, buildComponentRegistry } from '../registry.js'
 import { validateGraph } from '../validate.js';
 import { validateGraphTruth, checkReadmeCounts } from '../sync.js';
 import { collectFindings } from '../analyze.js';
+import { journeyLinkIds } from '../journeyLinks.js';
 import { syncGraphWithCode } from '../sync.js';
 import { buildSkeleton, skeletonOutputs } from '../skeleton.js';
 import { staleGeneratedSurfaces } from '../codegen.js';
@@ -45,7 +46,7 @@ export async function runCheck(
     const compositionErrors = COMPOSITIONS.flatMap(({ name, composition }) =>
         validateComposition(composition).map(error => `${name}: ${error}`)
     );
-    const journeyIds = new Set(getAllJourneys().map(({ id }) => id));
+    const journeyIds = journeyLinkIds();
     const decisionRecords = variantPromotionKeys();
     const findings = collectFindings(graph, getAllJourneys(), uiTestIds(), true, decisionRecords);
     const variantAuditIssues = findings.filter(f => f.issue === 'variant-cap-exceeded' || f.issue === 'promoted-without-decision');

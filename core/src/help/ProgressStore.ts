@@ -141,6 +141,19 @@ export class ProgressStore {
     return progress;
   }
 
+  /** Move the current step index without marking a step completed (skip path). */
+  advanceStep(topicId: string, stepIndex: number): HelpProgress | undefined {
+    const progress = this.progress.get(topicId);
+    if (!progress) return undefined;
+
+    progress.currentStepIndex = stepIndex;
+    progress.lastAccessedAt = Date.now();
+
+    this.save();
+    this.notify();
+    return progress;
+  }
+
   recordStepAttempt(topicId: string, stepId: string): void {
     const progress = this.progress.get(topicId);
     if (!progress) return;

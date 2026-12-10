@@ -107,6 +107,23 @@ export function NotesView() {
         setSelectedNoteId(note.id);
     };
 
+    // Map capture (TODO46 #30): MapView dispatches `drop-pin` with the
+    // clicked/center coordinates; create a located note and open it so
+    // the user can title it (same empty-title start as createNote).
+    useEffect(() => {
+        const onDropPin = (event: Event) => {
+            const {lat, lng} = (event as CustomEvent<{lat: number; lng: number}>).detail;
+            const note = addNote({
+                title: '',
+                content: '',
+                properties: [{key: 'location', operator: 'is', values: [`${lat.toFixed(5)},${lng.toFixed(5)}`]}],
+            });
+            setSelectedNoteId(note.id);
+        };
+        window.addEventListener('drop-pin', onDropPin);
+        return () => window.removeEventListener('drop-pin', onDropPin);
+    }, [addNote, setSelectedNoteId]);
+
     const renderNote = (note: Note) => (
         <NoteGridItem
             key={note.id}

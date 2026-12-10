@@ -21,6 +21,7 @@ export interface UseHelpReturn {
   getAllProgress: () => HelpProgress[];
   startTopic: (topicId: string) => HelpProgress;
   updateStep: (topicId: string, stepIndex: number, stepId: string) => HelpProgress | undefined;
+  advanceStep: (topicId: string, stepIndex: number) => HelpProgress | undefined;
   completeTopic: (topicId: string) => HelpProgress | undefined;
   resetTopic: (topicId: string) => void;
   setRating: (topicId: string, rating: number) => void;
@@ -114,6 +115,10 @@ export function useHelp(): UseHelpReturn {
     return store.updateStep(topicId, stepIndex, stepId);
   }, [store]);
 
+  const advanceStep = useCallback((topicId: string, stepIndex: number) => {
+    return store.advanceStep(topicId, stepIndex);
+  }, [store]);
+
   const completeTopic = useCallback((topicId: string) => {
     return store.completeTopic(topicId);
   }, [store]);
@@ -171,6 +176,7 @@ export function useHelp(): UseHelpReturn {
     getAllProgress,
     startTopic,
     updateStep,
+    advanceStep,
     completeTopic,
     resetTopic,
     setRating,

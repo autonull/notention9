@@ -92,6 +92,14 @@ export function useMapView() {
                 attribution:
                     '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
             }).addTo(mapRef.current);
+            // Capture gesture: clicking the map drops a pin at the
+            // clicked coordinates (NotesView listens and creates a
+            // located note). Attached once at init.
+            mapRef.current.on('click', (e: L.LeafletMouseEvent) => {
+                window.dispatchEvent(new CustomEvent('drop-pin', {
+                    detail: {lat: e.latlng.lat, lng: e.latlng.lng},
+                }));
+            });
         }
 
         const map = mapRef.current;
@@ -154,5 +162,13 @@ export function useMapView() {
         }
     }, [geoPoints, onSelectNote]);
 
-    return {mapContainerRef, hasPoints: geoPoints.length > 0};
+    const captureAtCenter = useCallback(() => {
+        const center = mapRef.current?.getCenter();
+        if (!center) return;
+        window.dispatchEvent(new CustomEvent('drop-pin', {
+            detail: {lat: center.lat, lng: center.lng},
+        }));
+    }, []);
+
+    return {mapContainerRef, hasPoints: geoPoints.length > 0, captureAtCenter};
 };
