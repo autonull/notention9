@@ -19,8 +19,7 @@
       "title": "Open a Note",
       "description": "Click the first note in the history list to open it in the editor",
       "target": {"selector": "[aria-label=\"Note history\"] [data-row=\"true\"]"},
-      "action": {"type": "click"},
-      "autoAdvance": true
+      "action": {"type": "click"}
     },
     {
       "id": "step-3",
@@ -28,8 +27,7 @@
       "title": "Open the Chat Tab",
       "description": "Click the 'Chat' tab in the note context pane",
       "target": {"testId": "tab-chat"},
-      "action": {"type": "click"},
-      "autoAdvance": true
+      "action": {"type": "click"}
     },
     {
       "id": "step-4",
@@ -50,8 +48,7 @@
       "title": "Open Add Contact",
       "description": "Click the Add contact button to reveal the npub field",
       "target": {"selector": "[aria-label=\"Add contact\"]"},
-      "action": {"type": "click"},
-      "autoAdvance": true
+      "action": {"type": "click"}
     },
     {
       "id": "step-7",
@@ -59,8 +56,7 @@
       "title": "Paste a Contact npub",
       "description": "Paste the contact's npub \u2014 you can copy any npub1\u2026 string into this field",
       "target": {"selector": "[aria-label=\"Contact npub\"]"},
-      "action": {"type": "fill", "value": "npub1zxkugzkmd5ya6kr28vckgntquhe45hshjhcdhw7wujyf9lue4gzqnkem0u"},
-      "autoAdvance": true
+      "action": {"type": "fill", "value": "npub1zxkugzkmd5ya6kr28vckgntquhe45hshjhcdhw7wujyf9lue4gzqnkem0u"}
     },
     {
       "id": "step-8",
@@ -68,8 +64,7 @@
       "title": "Add the Contact",
       "description": "Click Add \u2014 the contact joins your chat list on this device",
       "target": {"testId": "contact-add-submit"},
-      "action": {"type": "click"},
-      "autoAdvance": true
+      "action": {"type": "click"}
     },
     {
       "id": "step-9",
@@ -84,8 +79,7 @@
       "title": "Open the Conversation",
       "description": "Click the new contact row to open the conversation",
       "target": {"selector": "[data-testid=\"note-chat\"] [data-testid=\"contact-row\"]:last-of-type"},
-      "action": {"type": "click"},
-      "autoAdvance": true
+      "action": {"type": "click"}
     },
     {
       "id": "step-11",
@@ -93,8 +87,7 @@
       "title": "Write a Message",
       "description": "Type a first message in the conversation view",
       "target": {"selector": "[aria-label=\"Message\"]"},
-      "action": {"type": "fill", "value": "Hello from the guided tour"},
-      "autoAdvance": true
+      "action": {"type": "fill", "value": "Hello from the guided tour"}
     },
     {
       "id": "step-12",
@@ -102,8 +95,7 @@
       "title": "Send the Message",
       "description": "Click Send \u2014 the message is encrypted to the contact's key before it leaves this device",
       "target": {"selector": "[aria-label=\"Send message\"]"},
-      "action": {"type": "click"},
-      "autoAdvance": true
+      "action": {"type": "click"}
     },
     {
       "id": "step-13",

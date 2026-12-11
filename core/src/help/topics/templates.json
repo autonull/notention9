@@ -19,8 +19,7 @@
       "title": "Open a Note",
       "description": "Click the first note in the history list to open it in the editor",
       "target": { "selector": "[aria-label=\"Note history\"] [data-row=\"true\"]" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-3",
@@ -28,8 +27,7 @@
       "title": "Open the Editor Menu",
       "description": "Click the 'More actions' menu in the editor toolbar",
       "target": { "testId": "editor-more-actions" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-4",
@@ -37,8 +35,7 @@
       "title": "Save as Template",
       "description": "Choose 'Save as template' from the menu",
       "target": { "testId": "editor-save-template" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-5",
@@ -46,8 +43,7 @@
       "title": "Name the Template",
       "description": "Type 'Weekly Review' as the template name",
       "target": { "testId": "template-name-input" },
-      "action": { "type": "fill", "value": "Weekly Review" },
-      "autoAdvance": true
+      "action": { "type": "fill", "value": "Weekly Review" }
     },
     {
       "id": "step-6",
@@ -55,8 +51,7 @@
       "title": "Save",
       "description": "Click 'Save Template' — a confirmation toast shows the template was saved",
       "target": { "testId": "template-save-button" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-7",
@@ -64,8 +59,7 @@
       "title": "Type the Slash Query",
       "description": "At the end of the note body, type ' /Weekly' — the slash menu opens filtered to your saved template. The editor menu's 'Insert template' instead lists ontology templates, and none ship by default.",
       "target": { "selector": ".ProseMirror" },
-      "action": { "type": "fill", "value": " /Weekly" },
-      "autoAdvance": true
+      "action": { "type": "fill", "value": " /Weekly" }
     },
     {
       "id": "step-8",
@@ -80,8 +74,7 @@
       "title": "Insert the Template",
       "description": "Press Enter to insert the saved template's content at the caret",
       "target": { "selector": ".ProseMirror" },
-      "action": { "type": "key", "value": "Enter" },
-      "autoAdvance": true
+      "action": { "type": "key", "value": "Enter" }
     },
     {
       "id": "step-10",

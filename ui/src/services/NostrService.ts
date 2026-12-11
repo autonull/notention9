@@ -1,17 +1,9 @@
 import { getPublicKey, SimplePool, finalizeEvent } from 'nostr-tools';
 import {
-    convertEventToNote,
     DEFAULT_RELAYS,
     resolveRelays,
     hexToBytes,
     Logger,
-    Note,
-    publishNoteToNostr,
-    SEMANTIC_NOTE_KIND,
-    MatchEngine,
-    NetworkDiscoveryService,
-    ScoredMatch,
-    OntologyNode,
     pool as corePool,
     queryEvents
 } from '@notention/core';
@@ -22,8 +14,6 @@ class NostrService {
     private relays: string[] = DEFAULT_RELAYS;
     private pubkey: string | null = null;
     private logger = Logger.getInstance();
-    private _upsertCallback: ((note: Note) => void) | null = null;
-    private _sub: { close: () => void } | null = null;
 
     constructor() {
         this.pool = new SimplePool();
@@ -44,48 +34,6 @@ class NostrService {
 
     setRelays(relays: string[]) {
         this.relays = resolveRelays(relays);
-    }
-
-    setUpsertCallback(cb: (note: Note) => void) {
-        this._upsertCallback = cb;
-    }
-
-    async saveNote(note: Note, ontology?: OntologyNode[]) {
-        if (!this.privkey || !this.relays.length || note.privacy !== 'public') return;
-
-        try {
-            // Enhance note with property tags for discoverability
-            // Since ontology aliases were removed (canonical unified naming), we use property keys directly
-            const enhancedNote = { ...note, tags: [...note.tags] };
-            if (ontology) {
-                const propertyTags = new Set<string>();
-                for (const prop of note.properties) {
-                    // publishNoteToNostr already adds the current key as 'prop:KEY'
-                    // No aliases to add since ontology uses canonical unified naming
-                }
-
-                propertyTags.forEach(tag => {
-                    if (!enhancedNote.tags.includes(tag)) {
-                        enhancedNote.tags.push(tag);
-                    }
-                });
-            }
-
-            await publishNoteToNostr(enhancedNote, this.privkey, this.relays);
-        } catch (e) {
-            this.logger.warn("Failed to publish note to Nostr", e instanceof Error ? e : new Error(String(e)));
-        }
-    }
-
-    async findMatches(note: Note, ontology: OntologyNode[]): Promise<ScoredMatch[]> {
-        try {
-            const engine = new MatchEngine(ontology);
-            const discovery = new NetworkDiscoveryService(engine, ontology);
-            return await discovery.discoverMatches(note, this.relays, note.privacy);
-        } catch (e) {
-            this.logger.error("Failed to discover matches", e instanceof Error ? e : new Error(String(e)));
-            return [];
-        }
     }
 
     async addContact(newPubkey: string): Promise<void> {
@@ -130,50 +78,6 @@ class NostrService {
         } catch (e) {
             this.logger.error("Failed to add contact", e instanceof Error ? e : new Error(String(e)));
             throw e;
-        }
-    }
-
-    subscribe() {
-        this.unsubscribe();
-
-        if (!this.pubkey || !this.relays.length) return () => {};
-
-        this.logger.info(`Subscribing to Nostr sync for ${this.pubkey} on ${this.relays.length} relays`);
-
-        try {
-            // Use subscribeMany with a filter array for nostr-tools v2 SimplePool
-            const filters = [{ kinds: [1, SEMANTIC_NOTE_KIND], authors: [this.pubkey], limit: 100 }];
-            this._sub = this.pool.subscribeMany(
-                this.relays,
-                filters as any,
-                {
-                    onevent: (event) => {
-                        if (this._upsertCallback) {
-                            try {
-                                const note = convertEventToNote(event);
-                                const dTag = event.tags.find(t => t[0] === 'd');
-                                if (dTag && dTag[1]) {
-                                    note.id = dTag[1];
-                                }
-                                this._upsertCallback(note);
-                            } catch (err) {
-                                this.logger.error("Error processing Nostr event", err instanceof Error ? err : new Error(String(err)));
-                            }
-                        }
-                    }
-                }
-            );
-        } catch (e) {
-            this.logger.error("Failed to subscribe to relays", e instanceof Error ? e : new Error(String(e)));
-        }
-
-        return () => this.unsubscribe();
-    }
-
-    private unsubscribe() {
-        if (this._sub) {
-            this._sub.close();
-            this._sub = null;
         }
     }
 }

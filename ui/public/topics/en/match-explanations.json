@@ -13,8 +13,7 @@
       "title": "Open a Note",
       "description": "Click the first note in the history list to open it in the editor",
       "target": { "selector": "[aria-label=\"Note history\"] [data-row=\"true\"]" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-1",
@@ -35,8 +34,7 @@
       "title": "Open Matches Tab",
       "description": "Open the Matches tab in the note context pane, which opens beside the note",
       "target": { "testId": "tab-matches" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-4",
@@ -44,8 +42,7 @@
       "title": "View Match Details",
       "description": "Click the explanation toggle on a match card to see the full explanation breakdown",
       "target": { "testId": "match-card-explanation-toggle" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-5",

@@ -13,8 +13,7 @@
       "title": "Open a Note",
       "description": "Click the first note in the history list to open it in the editor",
       "target": { "selector": "[aria-label=\"Note history\"] [data-row=\"true\"]" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-1",
@@ -28,8 +27,7 @@
       "title": "Open Matches Tab",
       "description": "Open the Matches tab in the note context pane, which opens beside the note",
       "target": { "testId": "tab-matches" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-3",
@@ -44,8 +42,7 @@
       "title": "Open Describe It",
       "description": "Click the Describe it button in the note editor",
       "target": { "testId": "describe-it" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-5",
@@ -53,8 +50,7 @@
       "title": "Describe What You Need",
       "description": "Use 'Describe It' to express what you're looking for in natural language",
       "target": { "testId": "describe-it-input" },
-      "action": { "type": "fill", "value": "Notes about project planning and task management" },
-      "autoAdvance": true
+      "action": { "type": "fill", "value": "Notes about project planning and task management" }
     },
     {
       "id": "step-6",
@@ -62,8 +58,7 @@
       "title": "Suggest Details",
       "description": "Click Suggest details to turn your description into proposed details",
       "target": { "testId": "describe-it-suggest" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-7",

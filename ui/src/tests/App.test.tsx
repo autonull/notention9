@@ -125,8 +125,6 @@ vi.mock('../components/i18n', () => ({
 vi.mock('@notention/core/ui/ProfileRegistry', () => ({
     profileRegistry: {
         getUserConfig: vi.fn(() => ({ activeProfileId: 'default', overrides: {}, manualMode: false })),
-        resolveStrategyWithMeta: vi.fn(() => undefined),
-        resolveStrategy: vi.fn(() => undefined),
         getProfile: vi.fn(() => undefined),
         setActiveProfile: vi.fn(() => false),
         setOverride: vi.fn(),

@@ -29,8 +29,7 @@
       },
       "action": {
         "type": "click"
-      },
-      "autoAdvance": true
+      }
     },
     {
       "id": "step-3",
@@ -42,8 +41,7 @@
       },
       "target": {
         "testId": "page-add-detail"
-      },
-      "autoAdvance": true
+      }
     },
     {
       "id": "step-4",
@@ -57,8 +55,7 @@
       "action": {
         "type": "fill",
         "value": "if"
-      },
-      "autoAdvance": true
+      }
     },
     {
       "id": "step-5",
@@ -71,8 +68,7 @@
       },
       "action": {
         "type": "click"
-      },
-      "autoAdvance": true
+      }
     },
     {
       "id": "step-6",
@@ -86,8 +82,7 @@
       "action": {
         "type": "fill",
         "value": "the note title changes"
-      },
-      "autoAdvance": true
+      }
     },
     {
       "id": "step-7",
@@ -99,8 +94,7 @@
       },
       "action": {
         "type": "click"
-      },
-      "autoAdvance": true
+      }
     },
     {
       "id": "step-8",
@@ -112,8 +106,7 @@
       },
       "target": {
         "testId": "page-add-detail"
-      },
-      "autoAdvance": true
+      }
     },
     {
       "id": "step-9",
@@ -127,8 +120,7 @@
       "action": {
         "type": "fill",
         "value": "then"
-      },
-      "autoAdvance": true
+      }
     },
     {
       "id": "step-10",
@@ -141,8 +133,7 @@
       },
       "action": {
         "type": "click"
-      },
-      "autoAdvance": true
+      }
     },
     {
       "id": "step-11",
@@ -156,8 +147,7 @@
       "action": {
         "type": "fill",
         "value": "save a summary note"
-      },
-      "autoAdvance": true
+      }
     },
     {
       "id": "step-12",
@@ -169,8 +159,7 @@
       },
       "action": {
         "type": "click"
-      },
-      "autoAdvance": true
+      }
     },
     {
       "id": "step-13",

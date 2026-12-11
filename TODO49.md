@@ -6,16 +6,21 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Gate baseline (verified 2026-12-11, #47; carried, docs-only #48):**
+**Status (#49, 2026-12-11):** §1.1–§1.5 executed (records below).
+Remaining: §1.6 (external real-user data; no engineering owed) and
+§1.7 (Gate-3-blocked — do not start). Nothing else is open.
+
+**Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
-optimize 315 tests (+4 skipped); core 1213 tests; UI tsc 0;
-`typecheck:test` 0; UI batched suites pass; help-guided-actions +
-completion direct 37/37 retries=0; help-system-completion matrix
-1/1 (`matrix_00MXJGNCBYOI2MG7NQGT`); theme-matrix 10/10; combined
-journeys+mobile single invocation 122 tests: 121 pass / 1 skipped
+optimize 315 tests (+4 skipped); core 1217 tests (+4 TopicLoader
+fallback); UI tsc 0; `typecheck:test` 0; UI batched suites pass;
+help-guided-actions + completion direct 40/40 retries=0 (37 prior
++ ES desktop + ES mobile + fr-fallback); help-system-completion
+matrix 1/1 (`matrix_00MXJIQPQJZTYTNBMKU9`); combined
+journeys+mobile single invocation 125 tests: 124 pass / 1 skipped
 (keyboard conditional) / 0 fail retries=0; `pnpm loop latency`
-14 events, n=1 p50 0.7s (seeded — instrument proof, not a
-baseline; §1.6 below).
+unchanged (seeded n=1 —
+instrument proof, not a baseline; §1.6 below).
 
 ## Usability assessment (#48 audit — are we progressing towards it?)
 
@@ -61,65 +66,98 @@ feature work.
 
 ## Remaining work (priority order; size + exit gate per item)
 
-### 1.1 ES guided-help wiring (S–M, decision first) — from TODO47 §6 item 6
+### 1.1 ES guided-help wiring — DONE #49
 
-Decide, then wire: derive help locale from the shipped language
-setting (only `es` has topics; fr/de/zh/ar fallback behaviour is
-part of the decision — per-topic EN fallback vs English help),
-ship `ui/public/topics/es/` (index generation path to determine;
-do not hand-write a divergent index), and define partial-
-catalogue sidebar behaviour (5 ES topics vs 22 EN). No
-test-only path exists; do not fake one.
-**Exit:** a journey with `settings.language='es'` loads the ES
-catalogue and completes an ES topic walk (e.g. connect-network,
-which has an ES copy) at desktop and 390px; EN tours unchanged;
-unknown-locale fallback behaves as decided.
+Decision: help locales are `en` + `es` only (the shipped topic
+catalogues). Locale derives from `settings.language` when set
+(`SettingsContext` → `syncHelpLocale`), from the shipped i18n
+selector (`useI18n.handleSetLanguage`), and from the stored
+`notention-language` at boot (`helpConfig`); base-language
+normalized (`es-*` → `es`, everything else → `en`), so
+fr/de/zh/ar chrome gets English help. Fallback is per-topic
+(HelpEngine parity): `TopicLoader` browser path now merges the
+EN index as base with the localized index overriding by id, and
+fetches the EN topic file on a localized 404. Sidebar therefore
+shows the full merged catalogue (22 topics: 5 ES + 17 EN).
+Shipping: `pnpm help:topics` (`scripts/generate-help-topics.mjs`)
+copies core topics to `ui/public/topics/<locale>/` and generates
+each `index.json` from topic metadata — no hand-written index
+(this also repaired the divergent EN index: `estimatedTime: 0`
+and two stale titles). The ES files previously nested at
+`en/es/` (unreachable) moved to `topics/es/`. `useHelp` refreshes
+topics/categories on catalogue (re)load (`TopicLoader.onIndexChange`)
+and `initializeHelp` awaits the current catalogue, so a seeded
+`settings.language='es'` never paints a stale EN snapshot.
+**Exit met:** journeys `es connect-network` (desktop + 390px)
+load the ES catalogue (`Conectar a la red`, ES step 1) and
+complete the walk with the shipped npub effect; EN tours
+unchanged; `fr` journey proves English-help fallback.
 
-### 1.2 Mobile guided-tour visibility (M, decision first) — new from #47 audit
+### 1.2 Mobile guided-tour visibility — DONE #49
 
-On <640px the panel must stop hiding the underlay it instructs
-about. Decide geometry (bottom sheet capped by height, narrower
-panel, or peek behaviour), integrating with — and possibly
-subsuming — the #47 modal-open top-bar rule while preserving
-its simultaneous-reachability property (dialog actions and
-tour Continue reachable at once, modal steps included).
-**Exit:** a mobile guided journey asserts the acted-on control
-and its shipped effect are visible outside the panel during
-their step (geometry + hit-test, not just completion), manual
-steps use real taps, and the #47 modal case (skill-management
-Reject) stays green without DOM clicks. Desktop guided stay
-37/37.
+Decision: bottom sheet on <640px — the overlay is capped at
+45dvh, flush to the viewport bottom (`ui/src/index.css`),
+leaving the upper underlay visible and tappable. The #47
+modal-open rule is subsumed: with a modal dialog open the sheet
+compacts to a 30dvh top bar instead, preserving simultaneous
+reachability of dialog actions and tour Continue. Desktop
+(≥640px) geometry unchanged.
+**Exit met:** mobile connect-network asserts during its step
+that the panel is a ≤45dvh bottom sheet, the acted-on
+`settings-section-select` lies outside the panel box, and
+`elementFromPoint` at its centre hits the control itself
+(`expectOutsidePanel`); all advances are real taps on
+`step-next`; the #47 skill-management Reject case stays green
+in the 40/40 guided+completion run; desktop guided unchanged
+within the same run.
 
-### 1.3 Profile-resolver path: pick a consumer or archive (decide, then S)
+### 1.3 Profile-resolver path — DONE #49 (archived, UI path)
 
-Unchanged trigger since TODO47 §1.7/#42: `useSeamStrategy` /
-`useResolvedStrategy` / `profileRegistry.resolveStrategy` have
-0 shipped `.tsx` consumers; the variant-selection path is done.
-**Exit:** either a named shipped component consumes the
-profile-selected strategy with an observable rendered
-difference proven by a journey, or the path is archived
-(archive-record precedent, consumer grep = 0). Grep obligation
-at continuations touching contexts/profiles until then.
+Decision: archive. No shipped component consumed the resolved
+strategy (`useFeedbackNote` destructured `resolveStrategyOnly`
+and never called it; the variant-selection path shipped via
+`useSurfaceVariant`/generatedMatchCard in #42 is the live one).
+Deleted: `useSeamStrategy`/`useResolvedStrategy`,
+`resolveStrategy`/`resolveStrategyOnly` context members and
+their provider implementations, `strategyResolutionTrace` and
+its tests, the dead destructure in `useFeedbackNote`, and stale
+mock fields. Kept deliberately: profile config (active profile,
+overrides, manual mode) — `ProfileSettings` is shipped UI that
+reads/writes it — and the core resolution subsystem
+(`ProfileRegistry.resolve*`, `resolutionStrategy`, precedence
+tests) as tested library API with no shipped UI consumer;
+deleting that subsystem is out of this item's S scope.
+**Exit met:** shipped `ui/src` (non-test) references to
+`resolveStrategy*`/`useSeamStrategy`/`useResolvedStrategy` = 0
+(archive comment only); core 1217 tests green; UI tsc 0.
+Reopen only with a named shipped consumer + journey.
 
-### 1.4 `nostrService` unwired methods: disposition per method (decide, then S)
+### 1.4 `nostrService` unwired methods — DONE #49 (deleted)
 
-`saveNote`/`subscribe`/`setUpsertCallback`/`findMatches` have
-0 shipped callers (publish ships via `NostrNetworkProvider`;
-re-verified #47). **Exit:** a recorded disposition per method —
-named consumer design (relay-notes ingestion) implemented, or
-dead method deleted with importer-grep evidence. No code until
-the decision.
+Disposition per method (all 0 shipped callers, re-grepped #49):
+`saveNote` deleted (publish ships via core
+`NostrNetworkProvider.publish` → `publishNoteToNostr`; the
+wrapper's ontology loop was dead code); `findMatches` deleted
+(discovery ships via `useNetworkDiscovery` providers);
+`subscribe`/`setUpsertCallback` deleted with their fields
+(relay-notes ingestion has no shipped consumer design to
+implement against; re-adding ingestion is future feature work,
+not hygiene). `setIdentity`/`setRelays`/`addContact` stay
+(shipped callers in `SettingsContext`, `useChat`, `useContacts`);
+`NostrService.test.ts` rewritten to cover the kept identity
+guard. **Exit met:** `grep nostrService.(saveNote|findMatches|
+subscribe|setUpsertCallback)` over `ui/src`+`core/src` = 0
+(unrelated same-name methods on other services untouched).
 
-### 1.5 Inert `autoAdvance` flags (XS–S, mechanical)
+### 1.5 Inert `autoAdvance` flags — DONE #49 (stripped)
 
-Topics declare `autoAdvance: true`; `StepExecutor.ts:139` only
-acts if `onAutoAdvance` is wired, and the renderer wires none
-(manual advance is the shipped design, #47). Decide: strip the
-flags from all topic copies (core en/es + ui en; schema field
-stays) or record them reserved-with-reason. **Exit:** decision
-executed; grep shows the decided state; guided+completion
-37/37 and core help tests green. (Wiring real auto-advance is
-a behaviour change across every tour — not this item.)
+Decision: strip all 123 flags from core en/es topic copies
+(schema field `core/src/types/help.ts` and the `StepExecutor`
+guard stay, reserved for a future wired behaviour change);
+UI copies regenerated byte-identically by `pnpm help:topics`.
+**Exit met:** `grep autoAdvance` over `core/src/help/topics` +
+`ui/public/topics` = 0; guided+completion 40/40; core help tests
+green within core 1217.
 
 ### 1.6 Time-to-first-match baseline (external data; no engineering owed)
 
@@ -137,13 +175,13 @@ skeleton-fallback production import, TODO41 waiver accelerants,
 864-note corpus fixture, README2 Tier 0–3 kernel gaps (catalogue
 in TODO48; graph-only modelling allowed, kernel work is not).
 
-## Verification commands (current at #47)
+## Verification commands (current at #49; counts in gate baseline)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
 pnpm uisg analyze --strict                     # must agree with check
 pnpm --filter @notention/optimize test         # 315 tests (+4 skipped)
-pnpm --filter @notention/core test             # 1213 tests
+pnpm --filter @notention/core test             # 1217 tests
 pnpm --filter @notention/ui test               # batched UI suites
 pnpm --filter @notention/ui exec tsc --noEmit  # UI typecheck 0
 pnpm --filter @notention/ui typecheck:test     # exit 0
@@ -174,15 +212,19 @@ assert shipped effects (testids/aria/formats) by regex step
 numbers not exact totals, `pnpm uisg check` green after every
 batch, an item is done only at its gate command/artifact.
 
-## Acceptance criteria (remaining)
+## Acceptance criteria
 
+Met in #49:
 - ES help reachable as decided (§1.1 exit met by journey).
 - Mobile tours show their effects (§1.2 exit met by journey).
-- Profile-resolver decided + executed (§1.3): consumer journey
-  proven, or path archived.
+- Profile-resolver path archived (§1.3, UI path; grep = 0).
 - `nostrService` methods dispositioned (§1.4), executed.
 - `autoAdvance` flags dispositioned (§1.5), executed.
-- Latency baseline claimed only with a real distribution (§1.6).
+
+Remaining:
+- Latency baseline claimed only with a real distribution (§1.6;
+  external data, no engineering owed).
+- Gate-3 items stay unstarted (§1.7).
 - `pnpm uisg check` green on a fresh tree after every batch.
 
 Met criteria are not reopened (TODO47 §4: typecheck:test,

@@ -15,6 +15,8 @@ export class TopicLoader {
   private locale: string;
   private topicIndex: Array<{ id: string; title: string; category: string; description: string; tags: string[]; estimatedTimeMinutes: number; difficulty: 'beginner' | 'intermediate' | 'advanced'; relatedTopics: string[]; version: number; locale: string; steps: any[] }> = [];
   private categories: HelpCategory[] = [];
+  private indexPromise: Promise<void> | null = null;
+  private indexListeners = new Set<() => void>();
 
   constructor(options: TopicLoaderOptions) {
     if (!isBrowser) {
@@ -41,19 +43,49 @@ export class TopicLoader {
         steps: t.steps,
       }));
       this.categories = this.engine.getCategories();
+      this.indexPromise = Promise.resolve();
+      this.notifyIndexChange();
     } else {
-      await this.fetchTopicIndex();
+      this.indexPromise = this.fetchTopicIndex();
+      await this.indexPromise;
+      this.notifyIndexChange();
     }
+  }
+
+  /** Subscribe to catalogue (re)loads: initial fetch and locale switches. */
+  onIndexChange(listener: () => void): () => void {
+    this.indexListeners.add(listener);
+    return () => { this.indexListeners.delete(listener); };
+  }
+
+  private notifyIndexChange(): void {
+    this.indexListeners.forEach(listener => listener());
+  }
+
+  /** Resolves when the current locale's topic index has landed. */
+  whenReady(): Promise<void> {
+    return this.indexPromise ?? Promise.resolve();
+  }
+
+  private async fetchIndex(locale: string): Promise<typeof this.topicIndex> {
+    const response = await fetch(`${this.baseUrl}/topics/${locale}/index.json`);
+    if (!response.ok) {
+      throw new Error(`Failed to load topic index: ${response.statusText}`);
+    }
+    return response.json();
   }
 
   private async fetchTopicIndex(): Promise<void> {
     try {
-      const response = await fetch(`${this.baseUrl}/topics/${this.locale}/index.json`);
-      if (!response.ok) {
-        throw new Error(`Failed to load topic index: ${response.statusText}`);
-      }
-      this.topicIndex = await response.json();
-      
+      // Per-topic fallback (HelpEngine parity): the default-locale catalogue
+      // is the base; a localized catalogue overrides entries it ships.
+      const base = await this.fetchIndex('en').catch(() => null);
+      const localized = this.locale === 'en' ? null : await this.fetchIndex(this.locale).catch(() => null);
+      const byId = new Map<string, (typeof this.topicIndex)[number]>();
+      for (const topic of base ?? []) byId.set(topic.id, topic);
+      for (const topic of localized ?? []) byId.set(topic.id, topic);
+      this.topicIndex = [...byId.values()];
+
       const categoryMap = new Map<string, { id: string; name: string; description: string; icon: string; order: number; topicIds: string[] }>();
       for (const topic of this.topicIndex) {
         if (!categoryMap.has(topic.category)) {
@@ -172,7 +204,12 @@ export class TopicLoader {
     }
 
     try {
-      const response = await fetch(`${this.baseUrl}/topics/${this.locale}/${topicId}.json`);
+      let response = await fetch(`${this.baseUrl}/topics/${this.locale}/${topicId}.json`);
+      // Topics the localized catalogue does not ship fall back to the
+      // default-locale copy (catalogue merge in fetchTopicIndex).
+      if (response.status === 404 && this.locale !== 'en') {
+        response = await fetch(`${this.baseUrl}/topics/en/${topicId}.json`);
+      }
       if (!response.ok) {
         if (response.status === 404) return null;
         throw new Error(`Failed to load topic: ${response.statusText}`);
@@ -201,13 +238,15 @@ export class TopicLoader {
   }
 
   setLocale(locale: string): void {
+    if (locale === this.locale) return;
     if (this.engine && this.engine.config.supportedLocales.includes(locale)) {
       this.locale = locale;
       this.cache.clear();
     } else if (!this.engine) {
       this.locale = locale;
       this.cache.clear();
-      this.fetchTopicIndex();
+      this.indexPromise = this.fetchTopicIndex();
+      void this.indexPromise.then(() => this.notifyIndexChange());
     }
   }
 

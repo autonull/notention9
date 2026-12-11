@@ -36,8 +36,7 @@
       "type": "action",
       "title": "Open Shortcuts Help",
       "description": "Press ? anywhere to open the shortcuts reference",
-      "action": { "type": "wait", "options": { "duration": 500 } },
-      "autoAdvance": true
+      "action": { "type": "wait", "options": { "duration": 500 } }
     },
     {
       "id": "step-6",

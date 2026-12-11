@@ -32,7 +32,6 @@
       "target": {
         "testId": "setting-nostr"
       },
-      "autoAdvance": true,
       "fallbackTarget": {
         "testId": "settings-section-select"
       }
@@ -53,8 +52,7 @@
       },
       "target": {
         "testId": "nostr-generate-keys"
-      },
-      "autoAdvance": true
+      }
     },
     {
       "id": "step-5",

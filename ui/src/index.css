@@ -309,15 +309,25 @@ html.high-contrast :focus-visible { outline-width: 3px; outline-color: #fff; }
     line-height: 1.1;
 }
 
-/* Narrow viewports: while a modal dialog is open, compact the help
-   overlay to a top bar. The full-height 94vw panel otherwise covers
-   the dialog entirely under 640px, leaving neither its actions nor
-   (if the panel simply yielded) the tour's Continue reachable;
-   tours advance manually (HelpStepRenderer), so both must stay
-   reachable at once. The panel scrolls internally as before. */
+/* Narrow viewports: the help overlay is a bottom sheet capped at 45dvh,
+   so the underlay it instructs about (upper screen) stays visible and
+   tappable during mobile tours instead of hiding behind a full-height
+   panel. While a modal dialog is open the sheet compacts to a top bar
+   at 30dvh instead, preserving the #47 property: dialog actions and
+   the tour's Continue stay reachable at once (tours advance manually).
+   The panel scrolls internally as before. */
 @media (max-width: 639.98px) {
+    [data-testid="help-overlay"] {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        width: auto;
+        max-height: 45dvh;
+    }
+
     body:has([role="dialog"][aria-modal="true"]) [data-testid="help-overlay"] {
         bottom: auto;
+        top: 0;
         max-height: 30dvh;
     }
 }

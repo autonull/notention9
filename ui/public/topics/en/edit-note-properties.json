@@ -13,8 +13,7 @@
       "title": "Open a Note",
       "description": "Click the first note in the history list to open it in the editor",
       "target": { "selector": "[aria-label=\"Note history\"] [data-row=\"true\"]" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-1",
@@ -22,8 +21,7 @@
       "title": "Open Property Editor",
       "description": "Click 'Add detail' under the note title",
       "target": { "testId": "page-add-detail" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-2",
@@ -31,8 +29,7 @@
       "title": "Select Property Key",
       "description": "Type a property key (e.g., 'mood', 'status', 'priority')",
       "target": { "testId": "property-key-input", "modal": "Add detail" },
-      "action": { "type": "fill", "value": "mood" },
-      "autoAdvance": true
+      "action": { "type": "fill", "value": "mood" }
     },
     {
       "id": "step-3",
@@ -40,8 +37,7 @@
       "title": "Select Operator",
       "description": "Choose an operator (=, !=, >, <, contains, etc.)",
       "target": { "testId": "property-operator-select", "modal": "Add detail" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-4",
@@ -49,8 +45,7 @@
       "title": "Enter Value",
       "description": "Type the property value (e.g., 'great', 'high', '2026-12-31')",
       "target": { "testId": "property-value-input", "modal": "Add detail" },
-      "action": { "type": "fill", "value": "great" },
-      "autoAdvance": true
+      "action": { "type": "fill", "value": "great" }
     },
     {
       "id": "step-5",
@@ -58,8 +53,7 @@
       "title": "Confirm Property",
       "description": "Click 'Add detail' to save the property",
       "target": { "testId": "property-submit" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-6",

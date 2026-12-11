@@ -13,8 +13,7 @@
       "title": "Open a Note",
       "description": "Click the first note in the history list to open it in the editor",
       "target": { "selector": "[aria-label=\"Note history\"] [data-row=\"true\"]" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-1",
@@ -28,8 +27,7 @@
       "title": "Open Describe It",
       "description": "Click the Describe it button in the note editor",
       "target": { "testId": "describe-it" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-3",
@@ -37,8 +35,7 @@
       "title": "Describe Your Need",
       "description": "Type: 'Looking for a React developer, budget under 900 USD'",
       "target": { "testId": "describe-it-input" },
-      "action": { "type": "fill", "value": "Looking for a React developer, budget under 900 USD" },
-      "autoAdvance": true
+      "action": { "type": "fill", "value": "Looking for a React developer, budget under 900 USD" }
     },
     {
       "id": "step-4",
@@ -46,8 +43,7 @@
       "title": "Suggest Details",
       "description": "Click Suggest details to turn your description into proposed details",
       "target": { "testId": "describe-it-suggest" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-5",
@@ -61,8 +57,7 @@
       "title": "Accept Result",
       "description": "Accept a suggestion with its check button",
       "target": { "testId": "describe-it-accept" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     }
   ],
   "relatedTopics": ["semantic-matching", "templates", "automation-basics"],

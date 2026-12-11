@@ -13,8 +13,7 @@
       "title": "Crear una nota",
       "description": "Haz clic en el botón Nueva nota en el encabezado para crear una nota",
       "target": { "testId": "new-note-button" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-2",
@@ -22,8 +21,7 @@
       "title": "Nombra tu nota",
       "description": "Escribe un título en el campo de título — las notas se guardan al escribir",
       "target": { "testId": "note-title-input" },
-      "action": { "type": "fill", "value": "¡Mi primera nota en Notention!" },
-      "autoAdvance": true
+      "action": { "type": "fill", "value": "¡Mi primera nota en Notention!" }
     },
     {
       "id": "step-3",

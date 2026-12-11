@@ -38,7 +38,6 @@
       "target": {
         "testId": "setting-ai"
       },
-      "autoAdvance": true,
       "fallbackTarget": {
         "testId": "settings-section-select"
       }
@@ -60,8 +59,7 @@
       },
       "target": {
         "testId": "ai-provider-select"
-      },
-      "autoAdvance": true
+      }
     },
     {
       "id": "step-6",
@@ -85,8 +83,7 @@
       },
       "target": {
         "testId": "ai-enable-toggle"
-      },
-      "autoAdvance": true
+      }
     },
     {
       "id": "step-8",

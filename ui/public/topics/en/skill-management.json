@@ -32,7 +32,6 @@
       "target": {
         "testId": "setting-skills"
       },
-      "autoAdvance": true,
       "fallbackTarget": {
         "testId": "settings-section-select"
       }
@@ -53,8 +52,7 @@
       },
       "target": {
         "testId": "skill-test-run"
-      },
-      "autoAdvance": true
+      }
     },
     {
       "id": "step-5",

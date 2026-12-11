@@ -21,7 +21,6 @@ vi.mock('../hooks/useStrategyResolver', async (importOriginal) => {
             isManualMode: false,
             activeProfileId: 'default',
             overrides: {},
-            resolveStrategy: vi.fn(),
         }),
     };
 });

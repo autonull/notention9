@@ -43,8 +43,7 @@
       "title": "Open the Command Palette",
       "description": "Click the search button in the header (or press Ctrl+K) to open the Command Palette",
       "target": { "testId": "search-button" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     }
   ],
   "relatedTopics": ["edit-note-properties", "tags-and-filters", "skills-and-ontology"],

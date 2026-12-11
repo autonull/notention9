@@ -454,6 +454,40 @@ test('connect-network: generates an identity in the embedded settings view', asy
     await advanceTo(page, 'Topic Completed!');
 });
 
+// ES guided help (TODO49 §1.1): settings.language='es' loads the ES
+// catalogue (per-topic EN fallback for topics without an ES copy) and
+// the ES connect-network walk performs the same shipped effects as EN.
+const advanceConnectNetwork = async (page: Page, step1Title: string) => {
+    await expect(page.getByText('Step 1 of 6', {exact: true})).toBeVisible();
+    await expect(page.getByTestId('topic-step-step-1').getByText(step1Title)).toBeVisible();
+    await advanceTo(page, 'Step 2 of 6');
+    await advanceTo(page, 'Step 3 of 6');
+    await advanceTo(page, 'Step 4 of 6');
+    await expect(page.getByTestId('nostr-npub-field')).toBeVisible();
+    await advanceTo(page, 'Step 5 of 6');
+    await expect(page.getByTestId('nostr-npub-field').locator('input')).toHaveValue(/^npub1/);
+    await advanceTo(page, 'Step 6 of 6');
+    await advanceTo(page, 'Topic Completed!');
+};
+
+test('es connect-network: settings.language=es loads ES catalogue and completes the walk', async ({page}) => {
+    await seed(page, {notes: demoNotes(), settings: defaultSettings({language: 'es'}), hash: '#/help'});
+    await page.getByTestId('sidebar-category-network').click();
+    await expect(page.getByTestId('sidebar-topic-connect-network')).toContainText('Conectar a la red');
+    // A topic without an ES copy falls back to its EN catalogue entry.
+    await expect(page.getByTestId('sidebar-topic-templates')).toContainText('Templates');
+    await page.getByTestId('sidebar-topic-connect-network').click();
+    await advanceConnectNetwork(page, 'Tu identidad es un par de claves Nostr');
+});
+
+test('fr connect-network: unsupported help locale falls back to English help', async ({page}) => {
+    await seed(page, {notes: demoNotes(), settings: defaultSettings({language: 'fr'}), hash: '#/help'});
+    await page.getByTestId('sidebar-category-network').click();
+    await expect(page.getByTestId('sidebar-topic-connect-network')).toContainText('Connect to Network');
+    await page.getByTestId('sidebar-topic-connect-network').click();
+    await advanceConnectNetwork(page, 'Your Identity Is a Nostr Keypair');
+});
+
 // #37 tests use step-number regexes (not exact totals) and assert shipped
 // effects (testids, aria-checked, field formats) rather than step copy, so
 // topic wording/step insertions fail at the effect assertion, not everywhere.
@@ -463,6 +497,23 @@ const expectStep = async (page: Page, n: number) => {
 const advanceN = async (page: Page, n: number) => {
     await page.getByTestId('step-next').click();
     await expectStep(page, n);
+};
+
+// Mobile tour visibility (TODO49 §1.2): the acted-on control sits
+// outside the help panel during its step — geometry does not overlap
+// the overlay, and a hit-test at the control's centre lands on it.
+const expectOutsidePanel = async (page: Page, testId: string) => {
+    const box = await page.getByTestId(testId).boundingBox();
+    const panel = await page.getByTestId('help-overlay').boundingBox();
+    expect(box, `${testId} bounding box`).toBeTruthy();
+    expect(panel, 'help-overlay bounding box').toBeTruthy();
+    const overlaps = box!.y + box!.height > panel!.y && box!.y < panel!.y + panel!.height;
+    expect(overlaps, `${testId} must be visible outside the help panel`).toBe(false);
+    const hit = await page.evaluate(({x, y}) => {
+        const el = document.elementFromPoint(x, y);
+        return el?.getAttribute('data-testid') ?? null;
+    }, {x: box!.x + box!.width / 2, y: box!.y + box!.height / 2});
+    expect(hit, `${testId} hit-test`).toBe(testId);
 };
 
 test('agent-capabilities: switches to the local provider and enables AI in embedded settings', async ({page}) => {
@@ -719,6 +770,33 @@ test.describe('mobile 390px', () => {
         await expect(page.getByTestId('setting-nostr')).toBeHidden();
         await expect(page.getByTestId('settings-section-select')).toBeVisible();
         await expect(page.getByTestId('settings-section-select')).toHaveValue('nostr');
+        // §1.2: panel is a bottom sheet (≤45dvh, flush with the viewport
+        // bottom); the select this step acted on stays visible above it.
+        const panelBox = await page.getByTestId('help-overlay').boundingBox();
+        expect(panelBox!.y + panelBox!.height).toBeCloseTo(844, 0);
+        expect(panelBox!.height).toBeLessThanOrEqual(844 * 0.45 + 1);
+        await expectOutsidePanel(page, 'settings-section-select');
+        await advanceN(page, 3);
+        await advanceN(page, 4);
+        await expect(page.getByTestId('nostr-npub-field')).toBeVisible();
+        await advanceN(page, 5);
+        await expect(page.getByTestId('nostr-npub-field').locator('input')).toHaveValue(/^npub1/);
+        await advanceN(page, 6);
+        await page.getByTestId('step-next').click();
+        await expect(page.getByText('Topic Completed!')).toBeVisible();
+    });
+
+    test('es mobile connect-network: ES catalogue walk at 390px', async ({page}) => {
+        await seed(page, {notes: demoNotes(), settings: defaultSettings({language: 'es'}), hash: '#/help'});
+        await page.getByTestId('sidebar-category-network').click();
+        await expect(page.getByTestId('sidebar-topic-connect-network')).toContainText('Conectar a la red');
+        await page.getByTestId('sidebar-topic-connect-network').click();
+        await expectStep(page, 1);
+        await expect(page.getByTestId('topic-step-step-1').getByText('Tu identidad es un par de claves Nostr')).toBeVisible();
+
+        await advanceN(page, 2);
+        await expect(page.getByTestId('settings-section-select')).toHaveValue('nostr');
+        await expectOutsidePanel(page, 'settings-section-select');
         await advanceN(page, 3);
         await advanceN(page, 4);
         await expect(page.getByTestId('nostr-npub-field')).toBeVisible();

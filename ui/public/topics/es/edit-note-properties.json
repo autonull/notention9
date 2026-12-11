@@ -13,8 +13,7 @@
       "title": "Abrir una nota",
       "description": "Haz clic en la primera nota de la lista de historial para abrirla en el editor",
       "target": { "selector": "[aria-label=\"Note history\"] [data-row=\"true\"]" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-1",
@@ -22,8 +21,7 @@
       "title": "Abrir editor de propiedades",
       "description": "Haz clic en 'Añadir detalle' bajo el título de la nota",
       "target": { "testId": "page-add-detail" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-2",
@@ -31,8 +29,7 @@
       "title": "Seleccionar clave de propiedad",
       "description": "Escribe una clave de propiedad (ej. 'mood', 'estado', 'prioridad')",
       "target": { "testId": "property-key-input", "modal": "Add detail" },
-      "action": { "type": "fill", "value": "mood" },
-      "autoAdvance": true
+      "action": { "type": "fill", "value": "mood" }
     },
     {
       "id": "step-3",
@@ -40,8 +37,7 @@
       "title": "Seleccionar operador",
       "description": "Elige un operador (=, !=, >, <, contiene, etc.)",
       "target": { "testId": "property-operator-select", "modal": "Add detail" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-4",
@@ -49,8 +45,7 @@
       "title": "Introducir valor",
       "description": "Escribe el valor de la propiedad (ej. 'great', 'alto', '2026-12-31')",
       "target": { "testId": "property-value-input", "modal": "Add detail" },
-      "action": { "type": "fill", "value": "great" },
-      "autoAdvance": true
+      "action": { "type": "fill", "value": "great" }
     },
     {
       "id": "step-5",
@@ -58,8 +53,7 @@
       "title": "Confirmar propiedad",
       "description": "Haz clic en 'Añadir detalle' para guardar la propiedad",
       "target": { "testId": "property-submit" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-6",

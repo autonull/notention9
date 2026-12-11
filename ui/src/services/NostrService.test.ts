@@ -1,21 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { nostrService } from './NostrService';
-import { publishNoteToNostr } from '@notention/core';
-import {createTestNote} from '../tests/utils/testNote';
+import { queryEvents } from '@notention/core';
 
-// Mock dependencies
 vi.mock('@notention/core', async (importOriginal) => {
     const actual = await importOriginal<any>();
     return {
         ...(actual as any),
-        publishNoteToNostr: vi.fn(),
-        // Mock other dependencies used in constructor or methods
-        SimplePool: class {
-            subscribeMany() { return { close: vi.fn() } }
-            publish() { return [] }
-        },
-        convertEventToNote: vi.fn(),
+        queryEvents: vi.fn(),
         Logger: {
             getInstance: () => ({
                 error: vi.fn(),
@@ -26,61 +18,29 @@ vi.mock('@notention/core', async (importOriginal) => {
     };
 });
 
+const PRIVKEY = 'a'.repeat(64);
+const CONTACT = 'b'.repeat(64);
+
 describe('NostrService', () => {
     beforeEach(() => {
         vi.clearAllMocks();
-        // Reset identity
         nostrService.setIdentity(null);
+        nostrService.setRelays(['ws://localhost:7000']);
     });
 
-    it('should save a public note without alias tags (canonical naming)', async () => {
-        // Setup
-        const mockNote = createTestNote({
-            id: 'note1',
-            content: 'test content',
-            properties: [{ key: 'role', values: ['developer'], operator: 'is' }],
-            tags: [],
-            privacy: 'public',
-            author: 'pubkey1',
-            priority: 1
-        });
-
-        const mockOntology = [{ id: 'root', label: 'root' }]; // Dummy ontology
-
-        // Set identity to allow publishing
-        const mockPrivKey = 'a'.repeat(64); // Valid hex
-        nostrService.setIdentity(mockPrivKey);
-
-        // Act
-        await nostrService.saveNote(mockNote, mockOntology);
-
-        // Assert
-        expect(publishNoteToNostr).toHaveBeenCalledTimes(1);
-        const calledNote = (publishNoteToNostr as any).mock.calls[0][0];
-
-        // Check tags - should not add extra alias tags since ontology uses canonical unified naming
-        const tags = calledNote.tags;
-        // No alias tags should be added by NostrService
-        // publishNoteToNostr may add 'prop:role' for the property key
-        expect(tags.filter((t: string) => t.startsWith('prop:')).length).toBeGreaterThanOrEqual(0);
+    it('rejects addContact without an identity', async () => {
+        await expect(nostrService.addContact(CONTACT)).rejects.toThrow('No identity configured');
     });
 
-    it('should not save private notes', async () => {
-        const mockNote = createTestNote({
-            id: 'note2',
-            content: 'private content',
-            properties: [],
-            tags: [],
-            privacy: 'private',
-            author: 'pubkey1',
-            priority: 1
-        });
+    it('rejects addContact after an invalid privkey (pubkey never derived)', async () => {
+        nostrService.setIdentity('zz'.repeat(32));
+        await expect(nostrService.addContact(CONTACT)).rejects.toThrow('No identity configured');
+    });
 
-        const mockPrivKey = 'a'.repeat(64);
-        nostrService.setIdentity(mockPrivKey);
-
-        await nostrService.saveNote(mockNote, []);
-
-        expect(publishNoteToNostr).not.toHaveBeenCalled();
+    it('addContact is a no-op when the contact is already in the kind-3 event', async () => {
+        nostrService.setIdentity(PRIVKEY);
+        vi.mocked(queryEvents).mockResolvedValue([{ tags: [['p', CONTACT]], content: '' }] as any);
+        await nostrService.addContact(CONTACT);
+        expect(queryEvents).toHaveBeenCalledTimes(1);
     });
 });

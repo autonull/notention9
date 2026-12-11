@@ -32,7 +32,6 @@
       "target": {
         "testId": "setting-automation"
       },
-      "autoAdvance": true,
       "fallbackTarget": {
         "testId": "settings-section-select"
       }
@@ -53,8 +52,7 @@
       },
       "target": {
         "testId": "automation-enable-toggle"
-      },
-      "autoAdvance": true
+      }
     },
     {
       "id": "step-5",
@@ -78,8 +76,7 @@
       },
       "target": {
         "testId": "automation-advanced-button"
-      },
-      "autoAdvance": true
+      }
     },
     {
       "id": "step-7",

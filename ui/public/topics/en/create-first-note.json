@@ -13,8 +13,7 @@
       "title": "Create a Note",
       "description": "Click the New note button in the header to create a note",
       "target": { "testId": "new-note-button" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-2",
@@ -22,8 +21,7 @@
       "title": "Name Your Note",
       "description": "Type a title in the note title field — notes save as you type",
       "target": { "testId": "note-title-input" },
-      "action": { "type": "fill", "value": "My first note in Notention!" },
-      "autoAdvance": true
+      "action": { "type": "fill", "value": "My first note in Notention!" }
     },
     {
       "id": "step-3",

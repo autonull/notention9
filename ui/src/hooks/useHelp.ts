@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect, useMemo, useSyncExternalStore } from 'react';
-import { helpEngine, progressStore, getProgressStore, ProgressStore, type HelpTopic, type HelpCategory, type HelpSearchResult, type HelpProgress, type HelpAnalyticsEvent, type HelpSettings } from '@/lib/helpConfig';
+import { helpEngine, topicLoader, progressStore, getProgressStore, ProgressStore, type HelpTopic, type HelpCategory, type HelpSearchResult, type HelpProgress, type HelpAnalyticsEvent, type HelpSettings } from '@/lib/helpConfig';
 
 export interface UseHelpReturn {
   // Topics
@@ -64,15 +64,20 @@ const setCurrentTopicState = (topicId: string | null) => {
 };
 
 export function useHelp(): UseHelpReturn {
-  const [topics] = useState(() => helpEngine.getAllTopics());
-  const [categories] = useState(() => helpEngine.getCategories());
+  const [topics, setTopics] = useState(() => helpEngine.getAllTopics());
+  const [categories, setCategories] = useState(() => helpEngine.getCategories());
+  // Refresh when the loader (re)loads a catalogue (init, locale switch).
+  useEffect(() => topicLoader?.onIndexChange(() => {
+    setTopics(helpEngine.getAllTopics());
+    setCategories(helpEngine.getCategories());
+  }), []);
   const currentTopicId = useSyncExternalStore(subscribeToCurrentTopic, () => currentTopicIdState);
   const [progressMap, setProgressMap] = useState<Map<string, HelpProgress>>(new Map());
   const store = getStore();
-  
-  const currentTopic = useMemo(() => 
-    currentTopicId ? helpEngine.getTopic(currentTopicId) : undefined, 
-    [currentTopicId]
+
+  const currentTopic = useMemo(() =>
+    currentTopicId ? helpEngine.getTopic(currentTopicId) : undefined,
+    [currentTopicId, topics]
   );
 
   useEffect(() => {

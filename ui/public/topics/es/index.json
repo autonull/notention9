@@ -1,0 +1,107 @@
+[
+  {
+    "id": "connect-network",
+    "title": "Conectar a la red",
+    "category": "network",
+    "description": "Configura tu identidad y conecta con la red Notention",
+    "tags": [
+      "red",
+      "nostr",
+      "identidad",
+      "conexión",
+      "reles"
+    ],
+    "estimatedTimeMinutes": 5,
+    "difficulty": "beginner",
+    "relatedTopics": [
+      "nostr-keys",
+      "relay-management",
+      "encrypted-chat",
+      "chat-basics"
+    ],
+    "version": 1,
+    "locale": "es"
+  },
+  {
+    "id": "create-first-note",
+    "title": "Crea tu primera nota",
+    "category": "getting-started",
+    "description": "Aprende cómo crear y guardar tu primera nota en Notention",
+    "tags": [
+      "notas",
+      "básico",
+      "captura-rápida"
+    ],
+    "estimatedTimeMinutes": 3,
+    "difficulty": "beginner",
+    "relatedTopics": [
+      "edit-note-properties",
+      "tags-and-filters"
+    ],
+    "version": 1,
+    "locale": "es"
+  },
+  {
+    "id": "describe-it-basics",
+    "title": "Conceptos básicos de Describe It",
+    "category": "ai-features",
+    "description": "Usa IA para estructurar tus notas automáticamente",
+    "tags": [
+      "ia",
+      "describe-it",
+      "estructura",
+      "automatización"
+    ],
+    "estimatedTimeMinutes": 4,
+    "difficulty": "beginner",
+    "relatedTopics": [
+      "edit-note-properties",
+      "tags-and-filters",
+      "semantic-matching"
+    ],
+    "version": 1,
+    "locale": "es"
+  },
+  {
+    "id": "edit-note-properties",
+    "title": "Editar propiedades de nota",
+    "category": "core-skills",
+    "description": "Añade propiedades estructuradas a tus notas para una organización potente",
+    "tags": [
+      "propiedades",
+      "metadatos",
+      "organización",
+      "detalles"
+    ],
+    "estimatedTimeMinutes": 4,
+    "difficulty": "beginner",
+    "relatedTopics": [
+      "create-first-note",
+      "tags-and-filters",
+      "property-types-reference"
+    ],
+    "version": 1,
+    "locale": "es"
+  },
+  {
+    "id": "search-basics",
+    "title": "Conceptos básicos de búsqueda",
+    "category": "core-skills",
+    "description": "Encuentra cualquier cosa al instante con búsqueda y filtros potentes",
+    "tags": [
+      "búsqueda",
+      "encontrar",
+      "filtro",
+      "consulta",
+      "descubrimiento"
+    ],
+    "estimatedTimeMinutes": 4,
+    "difficulty": "beginner",
+    "relatedTopics": [
+      "tags-and-filters",
+      "keyboard-shortcuts-reference"
+    ],
+    "version": 1,
+    "locale": "es"
+  }
+]

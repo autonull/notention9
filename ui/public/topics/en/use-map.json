@@ -13,8 +13,7 @@
       "title": "Create a Note",
       "description": "Click 'New note' in the header to create and open a new note",
       "target": { "testId": "new-note-button" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-1",
@@ -22,8 +21,7 @@
       "title": "Name the Note",
       "description": "Give the note a title",
       "target": { "testId": "note-title-input" },
-      "action": { "type": "fill", "value": "Map tour note" },
-      "autoAdvance": true
+      "action": { "type": "fill", "value": "Map tour note" }
     },
     {
       "id": "step-2",
@@ -31,8 +29,7 @@
       "title": "Open Property Editor",
       "description": "Click 'Add detail' under the note title",
       "target": { "testId": "page-add-detail" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-3",
@@ -40,8 +37,7 @@
       "title": "Set Location Key",
       "description": "Enter 'location' as the detail key",
       "target": { "testId": "property-key-input", "modal": "Add detail" },
-      "action": { "type": "fill", "value": "location" },
-      "autoAdvance": true
+      "action": { "type": "fill", "value": "location" }
     },
     {
       "id": "step-4",
@@ -49,8 +45,7 @@
       "title": "Select Operator",
       "description": "Choose an operator (=, !=, >, <, contains, etc.)",
       "target": { "testId": "property-operator-select", "modal": "Add detail" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-5",
@@ -58,8 +53,7 @@
       "title": "Set Location",
       "description": "Enter coordinates as latitude,longitude (e.g. '52.5200,13.4050')",
       "target": { "testId": "property-value-input", "modal": "Add detail" },
-      "action": { "type": "fill", "value": "52.5200,13.4050" },
-      "autoAdvance": true
+      "action": { "type": "fill", "value": "52.5200,13.4050" }
     },
     {
       "id": "step-6",
@@ -67,8 +61,7 @@
       "title": "Confirm Detail",
       "description": "Click 'Add detail' to save the detail",
       "target": { "testId": "property-submit" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-7",
@@ -83,8 +76,7 @@
       "title": "Back to Notes",
       "description": "Click 'Back to notes' in the editor header",
       "target": { "testId": "editor-back-button" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-9",
@@ -92,8 +84,7 @@
       "title": "Open Arrange Menu",
       "description": "Open the Arrange menu in the notes rail",
       "target": { "testId": "arrange-trigger" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-10",
@@ -101,8 +92,7 @@
       "title": "Switch to Map Layout",
       "description": "Choose the Map layout",
       "target": { "testId": "arrange-layout-map" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-11",

@@ -1,6 +1,5 @@
 import { useCallback } from 'react';
 import { useNotes } from './useNotes';
-import { useStrategy } from './useStrategyResolver';
 import { useLiveContext } from '../components/contexts/LiveContextContext';
 import type { Note } from '@notention/core';
 
@@ -16,20 +15,12 @@ export interface FeedbackNoteData {
 
 export function useFeedbackNote() {
     const { addNote } = useNotes();
-    const { resolveStrategyOnly } = useStrategy();
     const { liveContext } = useLiveContext();
 
     const createFeedbackNote = useCallback((data: FeedbackNoteData): Note => {
         const now = new Date().toISOString();
         
-        // Get the current variant for the surface if available
-        let variantId = data.variantId;
-        let surfaceId = data.surfaceId;
-        
-        // If no surface/variant provided, try to infer from current strategy resolution
-        if (!surfaceId || !variantId) {
-            // This is a best-effort attempt to capture the current UI context
-        }
+        const {variantId, surfaceId} = data;
 
         const feedbackNote: Note = {
             id: crypto.randomUUID(),

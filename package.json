@@ -40,6 +40,7 @@
     "eval:verify-manifest": "tsx -e \"import {verifyManifest} from '@notention/core/eval/caseManifest'; const v=verifyManifest(); console.log(v.valid?'\u2705 OK':'\u274c '+v.error); if(!v.valid)process.exit(1)\"",
     "taxonomy:coverage": "tsx scripts/taxonomy-coverage.ts",
     "generate:definitions": "tsx scripts/generate-definitions.ts",
+    "help:topics": "node scripts/generate-help-topics.mjs",
     "lint:schemas": "tsx scripts/lint-schemas.ts",
     "lint:contracts": "tsx scripts/lint-contracts.ts",
     "space:audit": "pnpm --filter @notention/ui space:audit",

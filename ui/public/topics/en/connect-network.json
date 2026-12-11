@@ -20,8 +20,7 @@
       "description": "Open 'Nostr Keys' in Settings (directory on desktop; Section selector on mobile)",
       "target": { "testId": "setting-nostr" },
       "fallbackTarget": { "testId": "settings-section-select" },
-      "action": { "type": "click", "value": "nostr" },
-      "autoAdvance": true
+      "action": { "type": "click", "value": "nostr" }
     },
     {
       "id": "step-3",
@@ -35,8 +34,7 @@
       "title": "Generate New Keys",
       "description": "Click 'Generate New Keys' to create a fresh identity",
       "target": { "testId": "nostr-generate-keys" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-5",

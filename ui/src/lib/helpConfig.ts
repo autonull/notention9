@@ -23,10 +23,28 @@ const VIDEO_BASE_URL = '/videos';
 // Use TopicLoader in browser (fetches via HTTP), HelpEngine in Node (loads from FS)
 const isBrowser = typeof window !== 'undefined';
 
+// Help locales with shipped topics (pnpm help:topics generates both
+// catalogues). Only 'es' localizes; every other UI language falls back
+// to English help (per-topic EN fallback inside the loader).
+export const HELP_LOCALES = ['en', 'es'] as const;
+export type HelpLocale = (typeof HELP_LOCALES)[number];
+
+export function helpLocaleFor(language: string | null | undefined): HelpLocale {
+  return language?.toLowerCase().split('-')[0] === 'es' ? 'es' : 'en';
+}
+
+const storedLanguage = (): string | null => {
+  try {
+    return window.localStorage.getItem('notention-language');
+  } catch {
+    return null;
+  }
+};
+
 const helpEngineConfig: HelpEngineConfig = {
   topicsPath: 'core/src/help/topics',
-  defaultLocale: 'en',
-  supportedLocales: ['en'],
+  defaultLocale: isBrowser ? helpLocaleFor(storedLanguage()) : 'en',
+  supportedLocales: [...HELP_LOCALES],
   videoBaseUrl: VIDEO_BASE_URL,
 };
 
@@ -54,4 +72,16 @@ export type { HelpTopic, HelpCategory, HelpSearchResult, HelpProgress, HelpAnaly
 
 export async function initializeHelp(): Promise<void> {
   await initializePromise;
+  // A locale switch (syncHelpLocale) starts a fresh index fetch; await the
+  // current one so first paint after a switch shows the right catalogue.
+  if (topicLoader) await topicLoader.whenReady();
+}
+
+/** Point the browser loader at the catalogue for a UI/settings language. */
+export function syncHelpLocale(language: string | null | undefined): void {
+  if (!topicLoader) return;
+  const locale = helpLocaleFor(language);
+  if (locale !== topicLoader.getLocale()) {
+    topicLoader.setLocale(locale);
+  }
 }

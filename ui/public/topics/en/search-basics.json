@@ -13,8 +13,7 @@
       "title": "Open Search",
       "description": "Press Ctrl+F or click the search icon in the toolbar",
       "target": { "testId": "search-button" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-2",
@@ -22,8 +21,7 @@
       "title": "Basic Search",
       "description": "Type keywords to search note content, titles, and tags",
       "target": { "testId": "command-palette-input" },
-      "action": { "type": "fill", "value": "project alpha" },
-      "autoAdvance": true
+      "action": { "type": "fill", "value": "project alpha" }
     },
     {
       "id": "step-3",
@@ -37,8 +35,7 @@
       "title": "Advanced Search",
       "description": "Try: tag:#project-alpha property:status=active date:>2026-11-01",
       "target": { "testId": "command-palette-input" },
-      "action": { "type": "fill", "value": "tag:#project-alpha property:status=active" },
-      "autoAdvance": true
+      "action": { "type": "fill", "value": "tag:#project-alpha property:status=active" }
     },
     {
       "id": "step-5",

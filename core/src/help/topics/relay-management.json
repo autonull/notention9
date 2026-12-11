@@ -31,7 +31,6 @@
       "target": {
         "testId": "setting-nostr"
       },
-      "autoAdvance": true,
       "fallbackTarget": {
         "testId": "settings-section-select"
       }
@@ -53,8 +52,7 @@
       },
       "target": {
         "testId": "relay-new-input"
-      },
-      "autoAdvance": true
+      }
     },
     {
       "id": "step-5",
@@ -66,8 +64,7 @@
       },
       "target": {
         "testId": "relay-add-button"
-      },
-      "autoAdvance": true
+      }
     },
     {
       "id": "step-6",

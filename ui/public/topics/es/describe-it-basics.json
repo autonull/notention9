@@ -13,8 +13,7 @@
       "title": "Abrir una nota",
       "description": "Haz clic en la primera nota de la lista de historial para abrirla en el editor",
       "target": { "selector": "[aria-label=\"Note history\"] [data-row=\"true\"]" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-1",
@@ -34,8 +33,7 @@
       "title": "Abrir Describe It",
       "description": "Haz clic en el botón Describe It en el editor de notas o usa el atajo Ctrl+Shift+/",
       "target": { "testId": "describe-it" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-3",
@@ -43,8 +41,7 @@
       "title": "Introducir o seleccionar texto",
       "description": "Escribe una nota en lenguaje natural o selecciona una nota existente para estructurar",
       "target": { "testId": "describe-it-input" },
-      "action": { "type": "fill", "value": "Looking for a React developer, budget under 900 USD" },
-      "autoAdvance": true
+      "action": { "type": "fill", "value": "Looking for a React developer, budget under 900 USD" }
     },
     {
       "id": "step-4",
@@ -52,8 +49,7 @@
       "title": "Sugerir detalles",
       "description": "Haz clic en Suggest details para convertir tu descripción en detalles propuestos",
       "target": { "testId": "describe-it-suggest" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-5",
@@ -68,8 +64,7 @@
       "title": "Aceptar un resultado",
       "description": "Acepta una sugerencia con su botón de verificación",
       "target": { "testId": "describe-it-accept" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     }
   ],
   "relatedTopics": ["edit-note-properties", "tags-and-filters", "semantic-matching"],

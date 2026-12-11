@@ -1,6 +1,9 @@
 /**
- * Strategy resolver hook - simplified version
- * Uses centralized profile registry and strategy resolver
+ * Strategy/profile context provider.
+ * Seam-strategy resolution (useSeamStrategy/useResolvedStrategy) was
+ * archived in TODO49 §1.3: 0 shipped consumers, and the shipped variant
+ * path is useSurfaceVariant below. Profile config (active profile,
+ * overrides, manual mode) stays for ProfileSettings.
  */
 
 import { useMemo, useContext, createContext, useState, useEffect, useCallback, ReactNode } from 'react';
@@ -8,11 +11,7 @@ import { emitActionTrace, type ActionTrace } from '@notention/core';
 import {
     profileRegistry,
     type StrategyProfile,
-    type UserProfileConfig,
-    type ResolvedStrategy,
-    type ResolutionReason,
 } from '@notention/core/ui/ProfileRegistry';
-import { strategyRegistry, type Seam, type Strategy } from '@notention/core/ui/strategy';
 import { JsonStore } from '@notention/core/storage';
 import { SEAM_ROLES, type SeamRole, resolveSeamId } from '../constants/seams';
 import { initializeStrategySystem } from './strategyResolverInit';
@@ -28,25 +27,6 @@ import {
 export const RESOLUTION_ORDER = [
     'intent', 'flow', 'surface', 'strategy', 'generated-component',
 ] as const;
-
-export function strategyResolutionTrace(
-    seamRole: SeamRole,
-    resolved: ResolvedStrategy | Strategy | undefined,
-): ActionTrace {
-    const strategy = resolved && 'strategy' in resolved ? resolved.strategy : resolved;
-    return {
-        source: 'ui',
-        intent: `resolve ${seamRole}`,
-        outcome: strategy ? 'ok' : 'failed',
-        stateChanges: [
-            { path: 'uisg.order', to: RESOLUTION_ORDER.join(' -> ') },
-            { path: 'uisg.surface', to: seamRole },
-            { path: 'uisg.strategy', to: strategy?.id ?? 'none' },
-            { path: 'uisg.component', to: strategy?.id ?? 'none' },
-            ...(strategy ? [] : [{ path: 'uisg.fallback', to: 'no strategy for seam role' }]),
-        ],
-    };
-}
 
 export type GeneratedSurfaceFallback = 'not-requested' | 'hand-built-only-callbacks';
 
@@ -90,8 +70,6 @@ export function resolveGeneratedSurface(
 }
 
 interface StrategyContextValue {
-    resolveStrategy: (seamRole: SeamRole) => ResolvedStrategy | undefined;
-    resolveStrategyOnly: (seamRole: SeamRole) => Strategy | undefined;
     getActiveProfile: () => StrategyProfile | undefined;
     setActiveProfile: (profileId: string) => boolean;
     setOverride: (seamRole: SeamRole, strategyId: string) => void;
@@ -147,20 +125,6 @@ export function StrategyProvider({ children, userId = 'default-user' }: Strategy
         }
     }, [userId, setSettings]);
 
-    const resolveStrategyWithMeta = useMemo(
-        () => (seamRole: SeamRole) => {
-            return profileRegistry.resolveStrategyWithMeta(userId, seamRole, strategyRegistry);
-        },
-        [userId]
-    );
-
-    const resolveStrategyOnly = useMemo(
-        () => (seamRole: SeamRole) => {
-            return profileRegistry.resolveStrategy(userId, seamRole, strategyRegistry);
-        },
-        [userId]
-    );
-
     const getActiveProfile = useMemo(
         () => () => {
             const config = profileRegistry.getUserConfig(userId);
@@ -198,8 +162,6 @@ export function StrategyProvider({ children, userId = 'default-user' }: Strategy
 
     const value = useMemo(
         () => ({
-            resolveStrategy: resolveStrategyWithMeta,
-            resolveStrategyOnly,
             getActiveProfile,
             setActiveProfile,
             setOverride,
@@ -211,8 +173,6 @@ export function StrategyProvider({ children, userId = 'default-user' }: Strategy
             overrides: userConfig.overrides.overrides,
         }),
         [
-            resolveStrategyWithMeta,
-            resolveStrategyOnly,
             getActiveProfile,
             setActiveProfile,
             setOverride,
@@ -226,18 +186,6 @@ export function StrategyProvider({ children, userId = 'default-user' }: Strategy
     );
 
     return <StrategyContext.Provider value={value}>{children}</StrategyContext.Provider>;
-}
-
-// Hook for components to use a specific seam's strategy (backward compatible)
-export function useSeamStrategy<P extends object = Record<string, unknown>>(seamRole: SeamRole): Strategy<P> | undefined {
-    const { resolveStrategyOnly } = useStrategy();
-    return resolveStrategyOnly(seamRole) as Strategy<P> | undefined;
-}
-
-// Hook for components that need full provenance metadata
-export function useResolvedStrategy<P extends object = Record<string, unknown>>(seamRole: SeamRole): ResolvedStrategy<P> | undefined {
-    const { resolveStrategy } = useStrategy();
-    return resolveStrategy(seamRole) as ResolvedStrategy<P> | undefined;
 }
 
 // Re-export for convenience

@@ -20,8 +20,7 @@
       "description": "Abre 'Nostr Keys' en Ajustes (directorio en escritorio; selector de sección en móvil)",
       "target": { "testId": "setting-nostr" },
       "fallbackTarget": { "testId": "settings-section-select" },
-      "action": { "type": "click", "value": "nostr" },
-      "autoAdvance": true
+      "action": { "type": "click", "value": "nostr" }
     },
     {
       "id": "step-3",
@@ -35,8 +34,7 @@
       "title": "Generar claves nuevas",
       "description": "Haz clic en 'Generate New Keys' para crear una identidad nueva",
       "target": { "testId": "nostr-generate-keys" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-5",

@@ -12,8 +12,16 @@
       "configuration",
       "skills"
     ],
-    "estimatedTime": 0,
-    "difficulty": "advanced"
+    "estimatedTimeMinutes": 7,
+    "difficulty": "advanced",
+    "relatedTopics": [
+      "automation-basics",
+      "skill-management",
+      "skills-and-ontology",
+      "semantic-matching"
+    ],
+    "version": 1,
+    "locale": "en"
   },
   {
     "id": "automation-basics",
@@ -28,8 +36,16 @@
       "no-code",
       "productivity"
     ],
-    "estimatedTime": 0,
-    "difficulty": "advanced"
+    "estimatedTimeMinutes": 8,
+    "difficulty": "advanced",
+    "relatedTopics": [
+      "agent-capabilities",
+      "skill-management",
+      "templates",
+      "metaphor-plugins"
+    ],
+    "version": 1,
+    "locale": "en"
   },
   {
     "id": "chat-basics",
@@ -43,12 +59,20 @@
       "messaging",
       "contacts"
     ],
-    "estimatedTime": 0,
-    "difficulty": "beginner"
+    "estimatedTimeMinutes": 5,
+    "difficulty": "beginner",
+    "relatedTopics": [
+      "connect-network",
+      "encrypted-chat",
+      "nostr-keys",
+      "relay-management"
+    ],
+    "version": 1,
+    "locale": "en"
   },
   {
     "id": "connect-network",
-    "title": "Connect to the Network",
+    "title": "Connect to Network",
     "category": "network",
     "description": "Set up your Nostr identity and connect to relays for decentralized sync",
     "tags": [
@@ -59,8 +83,16 @@
       "sync",
       "decentralized"
     ],
-    "estimatedTime": 0,
-    "difficulty": "intermediate"
+    "estimatedTimeMinutes": 8,
+    "difficulty": "intermediate",
+    "relatedTopics": [
+      "relay-management",
+      "encrypted-chat",
+      "nostr-keys",
+      "chat-basics"
+    ],
+    "version": 1,
+    "locale": "en"
   },
   {
     "id": "create-first-note",
@@ -72,8 +104,14 @@
       "basics",
       "quick-capture"
     ],
-    "estimatedTime": 0,
-    "difficulty": "beginner"
+    "estimatedTimeMinutes": 3,
+    "difficulty": "beginner",
+    "relatedTopics": [
+      "edit-note-properties",
+      "tags-and-filters"
+    ],
+    "version": 1,
+    "locale": "en"
   },
   {
     "id": "describe-it-basics",
@@ -87,8 +125,15 @@
       "discovery",
       "creation"
     ],
-    "estimatedTime": 0,
-    "difficulty": "beginner"
+    "estimatedTimeMinutes": 4,
+    "difficulty": "beginner",
+    "relatedTopics": [
+      "semantic-matching",
+      "templates",
+      "automation-basics"
+    ],
+    "version": 1,
+    "locale": "en"
   },
   {
     "id": "edit-note-properties",
@@ -101,8 +146,15 @@
       "organization",
       "details"
     ],
-    "estimatedTime": 0,
-    "difficulty": "beginner"
+    "estimatedTimeMinutes": 4,
+    "difficulty": "beginner",
+    "relatedTopics": [
+      "create-first-note",
+      "tags-and-filters",
+      "property-types-reference"
+    ],
+    "version": 1,
+    "locale": "en"
   },
   {
     "id": "encrypted-chat",
@@ -117,8 +169,16 @@
       "messaging",
       "security"
     ],
-    "estimatedTime": 0,
-    "difficulty": "intermediate"
+    "estimatedTimeMinutes": 6,
+    "difficulty": "intermediate",
+    "relatedTopics": [
+      "chat-basics",
+      "connect-network",
+      "nostr-keys",
+      "relay-management"
+    ],
+    "version": 1,
+    "locale": "en"
   },
   {
     "id": "keyboard-shortcuts-reference",
@@ -131,8 +191,13 @@
       "reference",
       "productivity"
     ],
-    "estimatedTime": 0,
-    "difficulty": "beginner"
+    "estimatedTimeMinutes": 3,
+    "difficulty": "beginner",
+    "relatedTopics": [
+      "search-basics"
+    ],
+    "version": 1,
+    "locale": "en"
   },
   {
     "id": "match-explanations",
@@ -146,8 +211,16 @@
       "semantic",
       "network"
     ],
-    "estimatedTime": 0,
-    "difficulty": "intermediate"
+    "estimatedTimeMinutes": 5,
+    "difficulty": "intermediate",
+    "relatedTopics": [
+      "semantic-matching",
+      "skills-and-ontology",
+      "connect-network",
+      "describe-it-basics"
+    ],
+    "version": 1,
+    "locale": "en"
   },
   {
     "id": "metaphor-plugins",
@@ -161,8 +234,16 @@
       "extensibility",
       "customization"
     ],
-    "estimatedTime": 0,
-    "difficulty": "intermediate"
+    "estimatedTimeMinutes": 8,
+    "difficulty": "intermediate",
+    "relatedTopics": [
+      "skills-and-ontology",
+      "automation-basics",
+      "agent-capabilities",
+      "skill-management"
+    ],
+    "version": 1,
+    "locale": "en"
   },
   {
     "id": "nostr-keys",
@@ -177,8 +258,16 @@
       "nsec",
       "npub"
     ],
-    "estimatedTime": 0,
-    "difficulty": "beginner"
+    "estimatedTimeMinutes": 4,
+    "difficulty": "beginner",
+    "relatedTopics": [
+      "connect-network",
+      "relay-management",
+      "encrypted-chat",
+      "chat-basics"
+    ],
+    "version": 1,
+    "locale": "en"
   },
   {
     "id": "property-types-reference",
@@ -192,8 +281,15 @@
       "reference",
       "validation"
     ],
-    "estimatedTime": 0,
-    "difficulty": "intermediate"
+    "estimatedTimeMinutes": 5,
+    "difficulty": "intermediate",
+    "relatedTopics": [
+      "edit-note-properties",
+      "tags-and-filters",
+      "skills-and-ontology"
+    ],
+    "version": 1,
+    "locale": "en"
   },
   {
     "id": "relay-management",
@@ -207,8 +303,16 @@
       "connectivity",
       "redundancy"
     ],
-    "estimatedTime": 0,
-    "difficulty": "intermediate"
+    "estimatedTimeMinutes": 6,
+    "difficulty": "intermediate",
+    "relatedTopics": [
+      "connect-network",
+      "nostr-keys",
+      "encrypted-chat",
+      "chat-basics"
+    ],
+    "version": 1,
+    "locale": "en"
   },
   {
     "id": "search-basics",
@@ -222,8 +326,14 @@
       "query",
       "discovery"
     ],
-    "estimatedTime": 0,
-    "difficulty": "beginner"
+    "estimatedTimeMinutes": 4,
+    "difficulty": "beginner",
+    "relatedTopics": [
+      "tags-and-filters",
+      "keyboard-shortcuts-reference"
+    ],
+    "version": 1,
+    "locale": "en"
   },
   {
     "id": "semantic-matching",
@@ -238,8 +348,16 @@
       "connections",
       "network"
     ],
-    "estimatedTime": 0,
-    "difficulty": "intermediate"
+    "estimatedTimeMinutes": 6,
+    "difficulty": "intermediate",
+    "relatedTopics": [
+      "describe-it-basics",
+      "chat-basics",
+      "connect-network",
+      "skills-and-ontology"
+    ],
+    "version": 1,
+    "locale": "en"
   },
   {
     "id": "skill-management",
@@ -254,8 +372,16 @@
       "development",
       "ai"
     ],
-    "estimatedTime": 0,
-    "difficulty": "advanced"
+    "estimatedTimeMinutes": 8,
+    "difficulty": "advanced",
+    "relatedTopics": [
+      "skills-and-ontology",
+      "agent-capabilities",
+      "automation-basics",
+      "metaphor-plugins"
+    ],
+    "version": 1,
+    "locale": "en"
   },
   {
     "id": "skills-and-ontology",
@@ -270,8 +396,16 @@
       "extensibility",
       "metaphor"
     ],
-    "estimatedTime": 0,
-    "difficulty": "advanced"
+    "estimatedTimeMinutes": 10,
+    "difficulty": "advanced",
+    "relatedTopics": [
+      "metaphor-plugins",
+      "automation-basics",
+      "agent-capabilities",
+      "skill-management"
+    ],
+    "version": 1,
+    "locale": "en"
   },
   {
     "id": "tags-and-filters",
@@ -283,12 +417,20 @@
       "search",
       "organization"
     ],
-    "estimatedTime": 0,
-    "difficulty": "intermediate"
+    "estimatedTimeMinutes": 5,
+    "difficulty": "intermediate",
+    "relatedTopics": [
+      "edit-note-properties",
+      "search-basics",
+      "create-first-note",
+      "keyboard-shortcuts-reference"
+    ],
+    "version": 1,
+    "locale": "en"
   },
   {
     "id": "templates",
-    "title": "Note Templates",
+    "title": "Templates",
     "category": "core-skills",
     "description": "Save any note as a template and insert it with the slash menu",
     "tags": [
@@ -297,8 +439,15 @@
       "consistency",
       "slash-menu"
     ],
-    "estimatedTime": 0,
-    "difficulty": "beginner"
+    "estimatedTimeMinutes": 4,
+    "difficulty": "beginner",
+    "relatedTopics": [
+      "describe-it-basics",
+      "create-first-note",
+      "keyboard-shortcuts-reference"
+    ],
+    "version": 1,
+    "locale": "en"
   },
   {
     "id": "use-map",
@@ -311,8 +460,14 @@
       "geospatial",
       "visualization"
     ],
-    "estimatedTime": 0,
-    "difficulty": "beginner"
+    "estimatedTimeMinutes": 4,
+    "difficulty": "beginner",
+    "relatedTopics": [
+      "use-timeline",
+      "edit-note-properties"
+    ],
+    "version": 1,
+    "locale": "en"
   },
   {
     "id": "use-timeline",
@@ -326,7 +481,13 @@
       "scheduling",
       "calendar"
     ],
-    "estimatedTime": 0,
-    "difficulty": "beginner"
+    "estimatedTimeMinutes": 4,
+    "difficulty": "beginner",
+    "relatedTopics": [
+      "use-map",
+      "edit-note-properties"
+    ],
+    "version": 1,
+    "locale": "en"
   }
 ]

@@ -19,8 +19,7 @@
       "title": "Create a Note to Tag",
       "description": "Click 'New note' in the header to create and open a fresh note",
       "target": { "testId": "new-note-button" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-3",
@@ -28,8 +27,7 @@
       "title": "Name the Note",
       "description": "Give the note a title — notes save as you type",
       "target": { "testId": "note-title-input" },
-      "action": { "type": "fill", "value": "Tag tour note" },
-      "autoAdvance": true
+      "action": { "type": "fill", "value": "Tag tour note" }
     },
     {
       "id": "step-4",
@@ -37,8 +35,7 @@
       "title": "Open the Tag Input",
       "description": "Click '+ tag' under the note title",
       "target": { "testId": "tag-add-button" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-5",
@@ -46,8 +43,7 @@
       "title": "Type the Tag",
       "description": "Type 'project-alpha' in the tag input",
       "target": { "testId": "tag-input" },
-      "action": { "type": "fill", "value": "project-alpha" },
-      "autoAdvance": true
+      "action": { "type": "fill", "value": "project-alpha" }
     },
     {
       "id": "step-6",
@@ -55,8 +51,7 @@
       "title": "Confirm the Tag",
       "description": "Press Enter to add the tag to the note",
       "target": { "testId": "tag-input" },
-      "action": { "type": "key", "value": "Enter" },
-      "autoAdvance": true
+      "action": { "type": "key", "value": "Enter" }
     },
     {
       "id": "step-7",
@@ -77,8 +72,7 @@
       "title": "Back to the Notes List",
       "description": "Click the back button to leave the editor — the header (with search) returns once no note is open",
       "target": { "testId": "editor-back-button" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-10",
@@ -86,8 +80,7 @@
       "title": "Open Search",
       "description": "Click the search icon in the header (or press Ctrl+K)",
       "target": { "testId": "search-button" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-11",
@@ -95,8 +88,7 @@
       "title": "Search the Tag",
       "description": "Type 'project-alpha' — your tagged note appears in the results",
       "target": { "testId": "command-palette-input" },
-      "action": { "type": "fill", "value": "project-alpha" },
-      "autoAdvance": true
+      "action": { "type": "fill", "value": "project-alpha" }
     },
     {
       "id": "step-12",

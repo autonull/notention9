@@ -13,8 +13,7 @@
       "title": "Open a Note",
       "description": "Click the first note in the history list to open it in the editor",
       "target": { "selector": "[aria-label=\"Note history\"] [data-row=\"true\"]" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-1",
@@ -22,8 +21,7 @@
       "title": "Open Property Editor",
       "description": "Click 'Add detail' under the note title",
       "target": { "testId": "page-add-detail" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-2",
@@ -31,8 +29,7 @@
       "title": "Set Due Date Key",
       "description": "Enter 'dueDate' as the detail key",
       "target": { "testId": "property-key-input", "modal": "Add detail" },
-      "action": { "type": "fill", "value": "dueDate" },
-      "autoAdvance": true
+      "action": { "type": "fill", "value": "dueDate" }
     },
     {
       "id": "step-3",
@@ -40,8 +37,7 @@
       "title": "Select Operator",
       "description": "Choose an operator (=, !=, >, <, contains, etc.)",
       "target": { "testId": "property-operator-select", "modal": "Add detail" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-4",
@@ -49,8 +45,7 @@
       "title": "Set Due Date",
       "description": "Enter a future date in YYYY-MM-DD format",
       "target": { "testId": "property-value-input", "modal": "Add detail" },
-      "action": { "type": "fill", "value": "2028-01-15" },
-      "autoAdvance": true
+      "action": { "type": "fill", "value": "2028-01-15" }
     },
     {
       "id": "step-5",
@@ -58,8 +53,7 @@
       "title": "Confirm Detail",
       "description": "Click 'Add detail' to save the detail",
       "target": { "testId": "property-submit" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-6",
@@ -74,8 +68,7 @@
       "title": "Back to Notes",
       "description": "Click 'Back to notes' in the editor header",
       "target": { "testId": "editor-back-button" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-8",
@@ -83,8 +76,7 @@
       "title": "Open Arrange Menu",
       "description": "Open the Arrange menu in the notes rail",
       "target": { "testId": "arrange-trigger" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-9",
@@ -92,8 +84,7 @@
       "title": "Switch to Timeline Layout",
       "description": "Choose the Timeline layout",
       "target": { "testId": "arrange-layout-timeline" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "action": { "type": "click" }
     },
     {
       "id": "step-10",
