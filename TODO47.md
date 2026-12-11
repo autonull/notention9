@@ -10,7 +10,7 @@ Tier coverage table (§3.11), open-decision history (§4), acceptance
 history (§6). Do not append continuations to TODO46 — new work lands
 here. TODO45 remains the older historical record, as before.
 
-**Gate baseline (verified 2026-12-11, #43):**
+**Gate baseline (verified 2026-12-11, #44):**
 `pnpm uisg check` CHECK OK (0 findings, sync 0, seeded regressions
 9/9, dead modules 0, variant audit OK, variants export current);
 `analyze --strict` 0; optimize 315 tests (+4 skipped); core 1213
@@ -18,12 +18,14 @@ tests; UI tsc 0; `typecheck:test` 0 errors; UI batched suites pass;
 help-guided-actions + completion direct 37/37 (0 flaky, incl.
 repeat-each checks #42; templates tippy hideOnClick flake fixed
 #40); help-system-completion matrix 1/1
-(`matrix_00MXJ2E0G7MV67Y6CSGP` — matrix runs all 6 tests in the
+(`matrix_00MXJ49Q1AXORLCOE22O` — matrix runs all 6 tests in the
 completion file incl. variant-selection #42); theme-matrix audit
 10/10; audit project full sweep 28/28 + showcase 48/48 (#43);
-`pnpm loop latency` 14 events, n=1 p50 0.7s unchanged #43
+journeys+mobile sweeps #44 (desktop 62 pass / 9 fail
+dispositioned §5; mobile 16/16 after fix);
+`pnpm loop latency` 14 events, n=1 p50 0.7s unchanged #44
 (seeded tour session — instrument proof, not a baseline;
-§5 #39–#43).
+§5 #39–#44).
 
 **Efficiency rules (carried from TODO46):**
 1. Reuse existing journeys/commands; extend specs with env-gated
@@ -546,15 +548,17 @@ latency` 14 events, n=1, p50 0.7s (see §4).
 completion matrix 1/1 (`matrix_00MXIXJEX2EM7LNJ39ZG`); latency
 re-checked n=1.
 
-## 6. Remaining work after #43 (clarified)
+## 6. Remaining work after #44 (clarified)
 
 Everything actionable from #38/#39 was executed (#39 §5, #40 §5);
 #41 re-audited every §6 item (#41 §5); #42 executed the
 variant-selection revival (§1.7 split) and the mobile settings
 extension (§1.5); #43 swept audit+showcase (one shipped
 loading-state bug fixed, §5) and dispositioned ES guided
-coverage as a product wiring decision (§6 item 6). What remains,
-in order — all conditional or external-trigger:
+coverage as a product wiring decision (§6 item 6); #44 swept
+journeys+mobile projects (export-metrics deleted as vacuous,
+one spec race fixed, matching cluster dispositioned §5). What
+remains, in order — all conditional or external-trigger:
 
 1. **§1.7 profile-resolver revival only** — the variant-selection
    path is DONE #42 (see §1.7 split). `useSeamStrategy`/
@@ -596,6 +600,21 @@ in order — all conditional or external-trigger:
    ship ES index/topics + partial-catalogue sidebar behaviour
    for the 17 untranslated topics), then ES guided journeys can
    mirror EN. No test-only path exists; do not fake one.
+7. **Matching/respond known-red cluster** — `golden-path.spec.ts`
+   (respond→`matched` never lands, `Review this share` dialog
+   absent, accept/decline/view-response timeouts) and
+   `two-client-relay.spec.ts` (composed notes produce no
+   match-item) fail reproducibly (#44 sweep; known lineage
+   TODO46 #32). Mobile `match-and-respond` passes, so the gap is
+   desktop matching/respond semantics, not harness or relay.
+   Revival = matching-semantics surface picked (TODO48
+   Q-family: composed-note property encoding vs seeded demo
+   geometry, which guided semantic-matching proves works);
+   two-client helper remodel (shipped testids/first-run CTA)
+   was probed #44, worked end-to-end, and was reverted pending
+   semantics — reapply then. Parallel-run relay contention
+   (AggregateError under 20-file load, green isolated) is a
+   watch item under the same revival.
 
 **Continuation #41 record (2026-12-11) — full re-verification; no
 revival trigger met; one local scratch spec removed.**
@@ -753,4 +772,63 @@ unaffected.
 typecheck:test 0; UI batched pass; guided+completion direct
 37/37; completion matrix 1/1 (`matrix_00MXJ2E0G7MV67Y6CSGP`);
 theme-matrix 10/10; audit sweep 28/28; showcase 48/48;
+latency 14 events n=1 p50 0.7s unchanged.
+
+**Continuation #44 record (2026-12-11) — journeys+mobile project
+sweeps; export-metrics deleted (vacuous); mobile next-steps race
+fixed; matching cluster dispositioned.**
+
+**Desktop journeys sweep** (20 spec files excl. help-guided/
+completion, default retries, 5.1m): 62 passed, 9 failed,
+1 skipped (keyboard-navigation conditional skip, by design).
+Dispositions:
+- `export-metrics.spec.ts` (2 fails) DELETED with
+  `test/support/export-metrics.ts` (sole importer = the spec).
+  Audit: help analytics are in-memory only (`useHelpAnalytics`
+  has no localStorage; collector read the fictional key
+  `notention:help:analytics`); settings metrics queue is
+  consent-gated and fed by export/import events that tab
+  clicks never emit; the jsonl outputs never existed on disk
+  (`optimize/src/uisg/metrics.ts` tolerates absence via
+  try/catch — uisg check stayed green). Third test passed
+  vacuously on a blank page via catch-alls. Evidence theatre;
+  revival rule unchanged (shipped producer persistence +
+  collector + graph node, theme-matrix precedent #38/#39).
+- `relay-isolation` + `network-discover`: AggregateError in
+  the 20-file parallel run; PASS isolated. Disposition:
+  parallel relay-startup contention watch item (8 relay
+  webServers, reuseExistingServer), recorded §6.7 — not
+  claimed flake-free under full load.
+- `golden-path` (3 timeouts in sweep; isolated retries=0:
+  5 fails — respond→`matched` never lands (`Status open`
+  received), `Review this share` dialog absent,
+  accept/decline/view-response timeouts) and
+  `two-client-relay` (2): matching/respond semantics
+  known-red, lineage TODO46 #32 ("respond selects response
+  note, note.status matched never lands"). GUIDED
+  semantic-matching passes on seeded demo geometry, and
+  mobile match-and-respond passes at 360px serial — the gap
+  is desktop composed/respond semantics (TODO48 Q-family),
+  recorded §6.7. Two-client helper remodel was probed
+  (first-run CTA `empty-state-primary-cta` when zero notes —
+  Header hides `new-note-button` while isFirstRun; modal via
+  `property-key/-value-input`+`property-submit`): helpers
+  then pass end-to-end, final match-item assertion still
+  fails. Remodel reverted (no red-spec commits).
+
+**Mobile project sweep** (serial, 11 files): 15/16 initial —
+`next-steps.mobile` failed (Next tab click timeout). Root
+cause (spec race, probe-proven): the rail auto-opens via
+EditorManager effect when contextCount>0; the spec's blind
+Context toggle on a stale isVisible() check raced the
+auto-open and toggled it shut. Fixed to the desktop
+next-steps shape (wait editor → wait auto-opened rail → tab);
+repeat-each=3 retries=0: 3/3. Mobile total 16/16.
+(demo-video capture/stitch projects not exercised #44.)
+
+**Verification (#44):** uisg check OK 0 findings (post-
+deletion); analyze --strict 0; optimize 315 (+4 skipped);
+core 1213; UI tsc 0; typecheck:test 0; UI batched pass;
+guided+completion direct 37/37; completion matrix 1/1
+(`matrix_00MXJ49Q1AXORLCOE22O`); theme-matrix 10/10;
 latency 14 events n=1 p50 0.7s unchanged.

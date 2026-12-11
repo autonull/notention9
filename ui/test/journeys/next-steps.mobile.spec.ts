@@ -36,7 +36,12 @@ test('next steps strip appears on mobile note detail', async ({page}) => {
     });
 
     const rail = page.getByRole('complementary', {name: 'Note context'});
-    if (!(await rail.isVisible())) await page.getByRole('button', {name: /Context/}).click();
+    // No blind Context toggle (#44): the rail auto-opens when
+    // contextCount > 0 (EditorManager effect), and toggling on a stale
+    // isVisible() check raced that auto-open shut. Wait for the editor,
+    // then for the auto-opened rail (mirrors next-steps.spec.ts).
+    await expect(page.getByTestId('note-title-input')).toBeVisible();
+    await expect(rail).toBeVisible({timeout: 15_000});
     await rail.getByRole('tab', {name: 'Next'}).click();
 
     await expect(rail.locator('[data-testid="next-step-strip"]')).toBeVisible({timeout: 15_000});
