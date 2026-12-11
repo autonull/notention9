@@ -1,178 +1,255 @@
-# Notention — Development Opportunity Catalog
+# Notention — TODO47: Remaining work, clarified (successor to TODO46)
 
-A decision-ready specification of the tractable development space, grounded in TODO46's remaining work, the §3.11 Tier 0–3 coverage table, TODO45's catalogue/accelerants/P5, the README frontier, and the simulator/corpus/ontology findings. Built for the strategy we agreed: **simulator-native evidence, substance over scaffolding, gate-aware, humans deferred until the bug rate drops.**
+**Created:** 2026-12-10 (continuation #38 reorganization, post-#37).
+**This file is the single current plan.** (The previous file of this
+name — the Development Opportunity Catalog, commit `578e63a7` — is
+preserved verbatim as `TODO48.md`; see §1.8.) TODO46 is frozen as the
+historical record: audit findings (§1), continuations #19–#37 (§2–§2t),
+decided items (§3.1–§3.9 done-markers), Gate-3 dispositions (§3.10),
+Tier coverage table (§3.11), open-decision history (§4), acceptance
+history (§6). Do not append continuations to TODO46 — new work lands
+here. TODO45 remains the older historical record, as before.
 
-## How to read this
+**Gate baseline (verified 2026-12-10, #37):**
+`pnpm uisg check` CHECK OK (0 findings, sync 0, seeded regressions
+9/9, dead modules 0, variant audit OK, variants export current);
+`analyze --strict` 0; optimize 313 tests (+4 skipped); core 1201
+tests; UI tsc 0; UI batched suites pass; help-guided-actions 20/20
+direct; help-system-completion direct PASS + matrix 1/1
+(`matrix_00MXICNYGMTZLXKWJ927`); guided topics performable 22/22.
+Known pre-existing failure, unchanged: `typecheck:test` 45 errors /
+18 files (§1.1 is its payoff batch).
 
-**Gate legend**
-- `OPEN` — startable now, no governance decision needed
-- `G3` — behind TODO41 Gate 3 (kernel sequencing / new surfaces)
-- `W` — needs a change-control waiver (accelerants 1/2/3/6/10)
-- `D:x` — depends on item x
-
-**Size** (rough): `S` ≤1 session · `M` a few sessions · `L` multi-week · `XL` major subsystem
-
-**Validation** (rides the TODO46 discipline — every item lands with a journey/evidence/decision record): `KRN` kernel/conformance tests · `SIM` simulator · `SYN` synthetic matrix/axe/perf · `HUM` human (deferred)
-
-**Alignment shorthand**: *identity / coordination / matching* = Notention's distinctive substance; *UX / evidence / shipping* = enablement.
-
----
-
-## K · Kernel & protocol frontier
-*The substance that makes Notention different from any note app. Almost all G3. The identity spine (K1→K2→K3) unlocks the rest.*
-
-| ID | Opportunity — what it builds | Gate · Size · Valid | Exit / unlocks |
-|----|------------------------------|---------------------|----------------|
-| K1 | **Deterministic CBOR canonicalization** — byte-stable note encoding so identity is reproducible | G3 · M · KRN | cross-impl conformance vectors green → K2 |
-| K2 | **Content-addressed NoteID** (SHA-256 of canonical CBOR) — immutable identity, dedup, auditability | G3 · S–M · KRN | id stability + collision tests → K3, K9 |
-| K3 | **Signing digest + verification (DSN1)** — signed notes, authorship, tamper-evidence | G3 · M–L · KRN | sign/verify/tamper tests → K4,K7,K8,K10,K11 |
-| K4 | **Native PeerID + alias resolution** — keys-as-identity, human-readable aliases | G3 · M · KRN | resolution + alias tests → K11 |
-| K5 | **Typed property values (kernel)** — formal typing behind the already-modelled editor widgets | G3 · M · KRN | type coercion/validation tests |
-| K6 | **Operators `approx/in/inter/exists`** — graph node owed; kernel formalization | OPEN(graph)/G3 · S–M · KRN+SYN | operator conformance cells |
-| K7 | **SealedNote / sealed visibility** — private collaboration over public carriers | G3 · L · KRN+SIM | seal/unseal/visibility scenarios → publish-gate sealed aspect |
-| K8 | **Transition Note + workflow engine** — authorized state changes; workflows from evidence, not mutable status | G3 · L–XL · KRN+SIM | transition lifecycle tests → K13,K16 |
-| K9 | **Tombstone Note semantics** — true deletion semantics (trash ≠ tombstone) | G3 · M · KRN | tombstone vs trash tests |
-| K10 | **Revocation Notes** — revoke signatures/attestations/keys | G3 · M · KRN | revocation propagation tests |
-| K11 | **Trust network / endorsements** — local reputation graph, signed attestations | G3 · L · SIM | endorsement scenarios → networkview `trust-signals` renders |
-| K12 | **Sybil resistance signals** — cost/weight signals against fake identities | G3 · M–L · SIM | adversarial persona scenarios |
-| K13 | **Payment objects + state machine** — invoices, escrow, receipts, refunds as notes | G3 · XL · KRN+SIM | escrow lifecycle scenarios |
-| K14 | **Service registration + capability advertisement** — discovery beyond mere discover | G3 · M · SIM | advertise/discover scenarios |
-| K15 | **Extension sandbox** — isolate skill/plugin execution (approval flow exists; sandbox absent) | G3 · L · KRN | sandbox escape tests |
-| K16 | **Governance workflow** — ontology governance beyond a single seed step | G3 · M–L · SIM | govern-ontology multi-step scenarios |
-| K17 | **CRDT real-time sync** — branches, merges, conflict surfacing across devices | G3 · XL · KRN+SIM | convergence + conflict tests |
-| K18 | **libp2p transport** — peer-to-peer carrier for the same note objects | G3 · L · KRN+SIM | transport conformance |
-| K19 | **HTTP client binding** — HTTP carrier binding | G3 · M · KRN | binding conformance |
-| K20 | **Meshtastic mesh maturity** — works with hardware; reduce setup/range friction | OPEN(partial) · M–L · KRN | hardware-in-loop + compact-CBOR cells |
-| K21 | **Hardware device attestation** — device-bound identity proofs | G3 · L · KRN | attestation verification tests |
-| K22 | **Keys/encryption/recovery flows** — unlock, recover, rotate, social recovery (encrypt-workspace effect exists) | G3 · M–L · SIM+SYN | recovery journeys; destructive-effect gates |
-| K23 | **Relay centralization** — one connection provider behind network/chat/feed; degraded/offline/resume variants from contexts | G3 · M · SYN | degraded-context cells; no bespoke banners |
-| K24 | **LM intent pipeline + injection predicate** — IntentDraft, risk classes, ambiguity; prompt-injection defense as a predicate on every LM step; PII redaction | G3 · M–L · KRN+SIM | injection-rejection tests; `predicate.ai-enabled` cells |
+**Efficiency rules (carried from TODO46):**
+1. Reuse existing journeys/commands; extend specs with env-gated
+   assertions instead of new harnesses (TODO41 change control: no
+   new recorder/harness before Gate 3 without waiver — Gate 3 is
+   blocked per TODO41).
+2. Graph-only modelling is allowed (P4 rule); building gated
+   surfaces/kernels is not.
+3. An item is done only at its gate command/artifact. No evidence
+   theatre.
+4. New journey tests: assert shipped effects (testids, aria, formats)
+   and step numbers by regex, not exact totals or step copy (#37
+   brittleness rule).
+5. `pnpm uisg check` green after every batch.
 
 ---
 
-## Q · Semantics & match quality
-*The core product claim — "matches meaning, not keywords." Mostly OPEN and simulator/corpus-native. Highest near-term leverage.*
+## 1. Remaining work (dependency order; size + exit gate per item)
 
-| ID | Opportunity — what it builds | Gate · Size · Valid | Exit / unlocks |
-|----|------------------------------|---------------------|----------------|
-| Q1 | **Corpus fixture (accelerant 9)** — wire the 864-note CC0 corpus (14 domains) as deterministic matrix/simulator seed | OPEN · S–M · SYN+SIM | fixture seeds cells reproducibly → Q2,Q3,Q6,S1 |
-| Q2 | **Ontology convergence audit** — close the 39.1% coverage finding (303 unused / 88 missing keys); corpus-driven deprecate-or-define sweep | OPEN · M–L · SIM | coverage % rises; gardener-merge variants as UI |
-| Q3 | **Match-quality evaluation harness** — relevance/precision/recall, forward+reverse matching, explanation quality against corpus | OPEN · M · SIM | quality metrics produced + baselined |
-| Q4 | **Property-extraction quality** — tune deterministic vs LLM stages, confidence thresholds, explicit-over-inferred precedence | OPEN · M · SYN+SIM | extraction accuracy cells |
-| Q5 | **Gardener evolution** — learning suggestions, conflict detection, merge/prune from usage | OPEN(partial) · M · SIM | gardener scenarios; ontology-conflict flow exercised |
-| Q6 | **Corpus-scale performance cells** — canvas/board/load regressions as numbers at 864 notes | OPEN · S–M · SYN | perf budgets enforced in matrix |
-| Q7 | **i18n completeness** — pseudo-localized cells, RTL variants per surface, untranslated strings as findings | OPEN · M · SYN | per-locale screenshot-verified cells |
+### 1.1 typecheck:test hygiene — fix-or-delete per file (S–M)
 
----
+`pnpm --filter @notention/ui typecheck:test` fails: 45 errors, 18
+files (re-enumerated #38). The `stateMatrix.spec.ts` parse blocker
+was deleted in #36, so the signal is now file-level. Two batches:
 
-## S · Simulator & synthetic evidence
-*The intended engine. Point it at substance, not UI plumbing. S4 is the strategic bridge to eventually measuring UX without humans.*
+**Batch A — live files, fix types (no behavior change):**
 
-| ID | Opportunity — what it builds | Gate · Size · Valid | Exit / unlocks |
-|----|------------------------------|---------------------|----------------|
-| S1 | **Corpus-driven multi-agent scenarios** — run 864 notes through goal-driven matching across domains | OPEN · M · SIM | sensible-match evidence without humans |
-| S2 | **Protocol-flow rehearsal** — publish-gate, ontology-conflict, skill-approval end-to-end multi-agent | OPEN · M · SIM | flows verified beyond UI rendering |
-| S3 | **Kernel rehearsal** — virtual agents sign/publish/verify/seal as kernel lands | D:K1–K3 · M · SIM | identity substrate exercised pre-UI |
-| S4 | **Variant-rendering simulator** — a simulator that *renders UI*, not just protocol (the §3.9 revisit condition); proxy for human comprehension | OPEN/W · L–XL · SIM | attests rendered variants → U11; UX friction proxy |
-| S5 | **Persona/goal expansion + friction modeling** — more diverse goals, hesitation, error paths | OPEN · M · SIM | richer synthetic evidence |
-| S6 | **Simulator as metrics producer** — emit producer data to revive deleted metrics (E7) | OPEN · M · SIM | producer→collector→node path |
-| S7 | **Movie/evidence capture pipeline** — VTT/SRT captions, recorded runs as committed evidence artifacts | OPEN(partial) · S–M · SIM | reviewable demonstration evidence |
-| S8 | **Nightly mutation fuzz (accelerant 7)** — random graph mutations nightly; assert analyzer catches each class | rides nightly · S–M · SYN | gate trustworthiness as rules grow |
+| File | Errors | Cause (from tsc output) | Fix sketch |
+|---|---|---|---|
+| `test/support/bundleReporter.ts` | 6 | `@playwright/test` exports no `FullResult`/`Reporter`/`TestCase`/`TestResult` types in this version; `exactOptionalPropertyTypes` on `location` | Import reporter types from the reporter's own module path; make `location` optional-typed consistently |
+| `test/optimize/support/journeyTest.ts` | 5 | `Window.__OPTIMIZE_RUN_ID__` undeclared; `exactOptionalPropertyTypes` on `dimensions`; possibly-undefined object | `declare global` Window augmentation (shared with replay); narrow/guard |
+| `test/optimize/replay.journey.ts` | 5 | Same Window declaration; implicit `any` runId; `SemanticState` vs `{}` state; number/string comparison | Same augmentation; type runId; align state type with `SemanticState` |
+| `test/playwright.config.ts` | 4 | `defineConfig` overload mismatches | Minimal restructure/cast at the mismatched project entries; keep runtime config identical |
+| `test/support/seed.ts` | 2 | `Promise` resolve called with 0 args, expected 1 | `new Promise<void>(...)` |
+| `test/fixtures/workspace.ts` | 1 | `exactOptionalPropertyTypes` vs fixture's optional keys | Omit undefined-valued keys in `defaultSettings()` — **careful: every seed consumes this**; run full guided spec after |
+| `test/journeys/next-steps.spec.ts`, `next-steps.mobile.spec.ts`, `next-steps-a11y.spec.ts` | 1 each | `Note` imported from fixtures, which declares it locally but does not re-export | Re-export the type from `fixtures/workspace.ts` (or import from core types) |
+| `test/audit/space.spec.ts`, `test/audit/task-first.spec.ts` | 1 each | `string \| undefined` passed as `string` | Guard + non-null assertion at the read site |
+| `test/profileRegistry/profileRegistry.browser.spec.ts` | 1 | Implicit `any` parameter | Annotate |
 
----
+**Batch B — audit first, then fix or delete (record the call per file):**
 
-## U · UI & product completeness
-*Real user-facing gaps. The redesigns are OPEN; the planned flows ride G3. P5 items are the long-horizon payoff of the deferral engine.*
+| File | Errors | Audit question |
+|---|---|---|
+| `test/uisg/template.spec.ts` | 5 | Uses an `axeBuilder` fixture that does not exist on Playwright test args. Which project (if any) runs it? If none: delete. If intended live: fix the fixture wiring |
+| `test/help/captions.spec.ts` | 5 | `string \| undefined` args throughout; help-video-captions journey was retired in #31 (no captions metadata ships). Live or dead? |
+| `test/audit/theme-matrix.spec.ts` | 1 | Imports `THEMES`, no longer exported from `config/uiSurfaces`; §3.7 already recorded this audit emits nothing. Delete, or remap to the current theme source with a producer |
+| `test/showcase/gallery.scene.ts` (3), `next-steps.scene.ts` (1), `suggestions.scene.ts` (1) | 5 | Showcase harness: still consumed? `next-steps`/`suggestions` also import unexported `Note` from fixtures |
 
-| ID | Opportunity — what it builds | Gate · Size · Valid | Exit / unlocks |
-|----|------------------------------|---------------------|----------------|
-| U1 | **Guided-help actions redesign** — spotlight + user action + shipped-UI validation (the #30 honest boundary; completion currently works via skips) | OPEN · M · SYN | guided steps performable, not skipped |
-| U2 | **Help flows ×6** — surfaces + journeys for the planned help flows | G3 · M–L · SYN | flows implemented + journeyed |
-| U3 | **Empty-state flows ×3** — evidence per kept context (notes-all/network/matches) | G3 · M · SYN | flow-backed empty states |
-| U4 | **Mobile property editor** — surface + journeys; pays 2 grandfathered evidence debts | G3 · M · SYN | variants evidenced |
-| U5 | **Settings-task / settings-wizard flows** — pays settings-directory grouped+wizard debts | G3 · M · SYN | variants evidenced → U8 |
-| U6 | **StrategyResolver component consumer** — a multi-strategy seam so profile selection reaches components (currently resolver-level only) | OPEN · M · SYN | distinct strategies render per profile |
-| U7 | **P2.3 skeleton fallback → production-importable** — generated fallback renders any candidate flow in prod, not just dev preview | G3 · M · SYN | production import path |
-| U8 | **Per-user / shareable UI profiles (P5)** — export/import UI rides settings; UI resolution as data | D:U5 · M · SYN | shareable profile artifacts |
-| U9 | **Adaptive home (P5)** — home resolves from context cells | D:§3.5 · M · SYN | per-context home default |
-| U10 | **Intent composer (P5)** — intent authoring from the §3.11 audit + LM pipeline | D:K24 · L · SYN+SIM | composer flow |
-| U11 | **Caution-tier promotion (sidebar-collapsed)** — revisit only with variant-rendering sim + attestation + ≥2-context evidence | D:S4 · S · SIM+HUM | honest promotion or candidate-only record |
-| U12 | **Sync/retire planned-flow registered specs** — settings ×2, help ×5, mobile-prop encode fictional targets; sync when unblocked | G3 · S · SYN | no fictional targets in registry |
+**Exit:** `pnpm --filter @notention/ui typecheck:test` exits 0;
+live suites (guided 20/20, completion, UI batched) green; every
+deletion recorded in the continuation entry with its importer-grep
+evidence (precedent: #36 stateMatrix deletion). No `@ts-nocheck`
+blankets without a recorded reason.
 
----
+### 1.2 Dangling `relatedTopics` cleanup (XS)
 
-## E · Evidence infrastructure & accelerants
-*Process capabilities that make the loop cheaper. Most need waivers; two already landed. E9 is explicitly deferred per strategy.*
+Six untouched topics reference topic ids that do not exist
+(audit #37; the rewritten topics were fixed, these were not):
 
-| ID | Opportunity — what it builds | Gate · Size · Valid | Exit / unlocks |
-|----|------------------------------|---------------------|----------------|
-| E1 | **One spec, four harnesses (accel 1)** — JourneySpec compiles to scene/axe/matrix/simulator; kills drift | W · M–L · SYN | single source compiles to all four |
-| E2 | **Impact-driven regeneration / `uisg impact` (accel 2)** — rerun only what changed | W · M · SYN | affected-only loop; 2-min vs 20-min |
-| E3 | **Journey recorder (accel 3)** — perform a flow → emit JourneySpec draft from live DOM | W/G3 · L · SYN | authoring hours→minutes |
-| E4 | **AI-drafted variants, evidence-gated (accel 4)** — `ai-generate` exists; feed finding/screenshot/graph slice → candidates → tiered gate | OPEN · M · SIM+SYN | AI enumerates, evidence decides |
-| E5 | **Watch-mode regeneration (accel 5)** — graph save → skeleton/counts/journeys regen locally | rides nightly · S–M · SYN | stale-artifact failure class gone |
-| E6 | **testId codemod (accel 6)** — generate minimal role+name-first testId patches from drift findings | W · M · SYN | 31 findings → one reviewed diff |
-| E7 | **Metric revival (13 deleted)** — emit producer data → collector → node, in that order (describe-it analytics, shortcut/palette usage, empty-state CTA, help-click, mobile touch-target/task-completion, settings search/wizard/diff, token-consistency) | OPEN · M each · SIM+SYN | zero orphan metrics; each wired |
-| E8 | **Decisions→changelog / `uisg explain` (accels 8/10)** — landed #24; maintain | DONE · S · — | keep legible from committed artifacts |
-| E9 | **Human-evidence funnel + real-session instruments** — volunteer funnel (#16), `pnpm probe`, `pnpm loop latency`, friction journal | DEFERRED · M · HUM | ratify/revert when bug rate drops; never blocks |
+| Topic | Dangling refs |
+|---|---|
+| `use-map` | `add-location-to-note`, `timeline-view`, `geolocation-basics`, `map-layers` |
+| `use-timeline` | `add-date-property`, `map-view`, `recurring-dates`, `calendar-integration` |
+| `keyboard-shortcuts-reference` | `command-palette`, `help-system-overview` |
+| `property-types-reference` | `ontology-basics` |
+| `search-basics` | `command-palette` |
+| `templates` | `command-palette` |
 
----
+Per ref: retarget to the nearest existing topic (`use-map` ↔
+`use-timeline`, searches → `search-basics`/`keyboard-shortcuts-reference`)
+or strip. Topics live in two identical copies (`core/src/help/topics/`
++ `ui/public/topics/en/`) — edit both, or fix the copy path if one
+is generated.
+**Exit:** zero dangling refs (grep audit script in the continuation
+entry) + a core help validation test asserting
+`relatedTopics ⊆ topic ids` so refs cannot dangle again; core tests
+green.
 
-## A · Agent, skills & automation
-*Note-driven, capability-gated action. Mostly OPEN hardening of working systems.*
+### 1.3 Executor contenteditable typing → templates slash-insertion (M)
 
-| ID | Opportunity — what it builds | Gate · Size · Valid | Exit / unlocks |
-|----|------------------------------|---------------------|----------------|
-| A1 | **Note-defined skills + autonomous executor hardening** — confidence thresholds, authorization, retries, approval states | OPEN(partial) · M · SIM | executor scenarios; approval gates |
-| A2 | **MCP tool surface expansion** — broaden note/create/update/search/batch tools | OPEN · M · KRN | tool contract tests |
-| A3 | **Browser/API capability guards + approval UX** — runtime flag checks, localhost guards, inspectable actions | OPEN(partial) · M · SYN | capability-gate journeys |
-| A4 | **Pattern predictions / counterfactual suggestions** — need prediction, counterfactual widen, LLM-source gating | OPEN(partial) · M · SIM | suggestion quality cells |
-| A5 | **Skill plugin manifest verification hardening** — SHA-256 + author + permissions; unlisted ignored | OPEN · S–M · KRN | tamper/reject tests |
+Templates topic: slash-insertion of a saved template into the note
+editor is still prose — StepExecutor `fill` sets `.value` via the
+prototype setter, which does not exist on TipTap's contenteditable
+ProseMirror surface (#35/#36 record).
 
----
+Audit/spike first: inspect the shipped editor DOM, then pick the
+smallest reliable mechanism (e.g. focus + `document.execCommand('insertText')`
+in Chromium, dispatched `InputEvent`, or per-character key events) —
+weigh deprecation risk explicitly in the spike note. Extend
+StepExecutor (new `type` action or contenteditable-aware `fill`)
+with core unit tests in `StepExecutor.test.ts`.
+**Exit:** core tests cover the contenteditable path; templates
+topic's slash step becomes action + validation; guided test
+performs the insertion and asserts the editor content contains the
+template text (effect assertion, regex step numbers).
 
-## R · Release, ops & distribution
-*Getting the usable workspace in front of people — without wasting their time on bugs. Mostly OPEN, low-risk.*
+### 1.4 Identity seed path → chat identified-user steps (M)
 
-| ID | Opportunity — what it builds | Gate · Size · Valid | Exit / unlocks |
-|----|------------------------------|---------------------|----------------|
-| R1 | **First public release + versioning** — none published; tag, changelog (from E8), release notes | OPEN · S–M · — | a published release |
-| R2 | **PWA install / offline polish** — installable, offline workspace reliability | OPEN · M · SYN | offline journey green |
-| R3 | **CI hardening** — nightly landed (#25); add weekly full grid, verify.yml coverage | OPEN · S–M · SYN | full grid reproducible green |
-| R4 | **Contributor onboarding / docs** — AGENTS/ARCHITECTURE walk-through, good-first-issues | OPEN · S · — | documented entry points |
-| R5 | **Golden-path demo refresh** — TODO44's 65s demo updated to post-#30 reality | OPEN · S · SYN | demo asserts no console errors, 0 serious axe |
-| R6 | **Dogfood the deferral** — run the project's own work items as notes with phase/dependsOn/effort/gate; match to contributors | OPEN · M · SIM | the loop runs the project |
+Chat topics (chat-basics, encrypted-chat) teach up to the identity
+gate; add-contact/send steps stay prose because seeded tours have
+no keypair and no seed path exists (#36).
 
----
+Design constraint: **no private-key material in fixtures or seed
+defaults.** Preferred shape: seed generates a keypair in-page at
+seed time (browser-side, deterministic assertions on format/UI
+state only) and injects it into settings before app load.
+Delivery to relays is out of scope (tests isolate the network);
+exit is shipped *local UI state*.
+**Exit:** chat identified-user steps are actions; journey(s) assert
+contact/message UI state under the seeded identity; no key material
+committed (grep-verifiable).
 
-## Decision layer
+### 1.5 Mobile guided-tour coverage (S–M)
 
-### The unblocked-now cluster (no gate decision required)
-**Q1–Q7, S1–S2, S5–S8, U1, U6, E4, E7, A1–A5, R1–R6, K20.** This is where momentum can start immediately, and it is overwhelmingly *substance* (matching quality, simulator, corpus) plus *shipping* — exactly the pivot we agreed.
+Guided topics are proven at desktop-1440 only. Mobile flow journeys
+exist (11 `*.mobile.spec.ts`), but no tour runs at 390px — the help
+overlay is `w-[min(640px,94vw)]` and settings underlay layout there
+is unverified.
 
-### The critical path (the identity spine)
-`K1 → K2 → K3` unlocks `K4, K7, K8, K9, K10, K11`, which unlock `K12, K13, K16`. **Everything distinctive about Notention hangs off deterministic encoding + content-addressed identity + signing.** This is G3, so it needs the gate decision first — but it is the single highest-leverage *substance* investment.
+Scope: run the guided spec under a mobile viewport (extend the
+existing `mobile` Playwright project or a viewport param in the
+spec — no new harness). Fix overlay/settings defects found, with
+#37-style effect assertions.
+**Exit:** guided subset green at 390px (record which topics), or
+each failure dispositioned as defect-fixed or recorded gap.
 
-### Quick wins (S, high signal)
-- **Q1** corpus fixture — unlocks half the Q/S families.
-- **R1** first release + **R5** demo refresh — external proof of life.
-- **U12** retire fictional specs — closes a honesty debt.
-- **K6** operators graph node — small, unblocked graph work.
+### 1.6 storybook-static decision (XS decide, S execute)
 
-### Recommended first wave (if choosing 4–5)
-1. **Q1 + Q3 + S1** (corpus → match-quality harness → corpus-driven scenarios): tests the core claim, simulator-native, no humans, no gate.
-2. **Q2** (ontology convergence): the 39.1% finding is the most concrete quality debt.
-3. **U1** (guided-help redesign): the most visible OPEN product gap.
-4. **Gate 3 decision → K1–K3**: open the dam and start the identity spine so the deferral engine's graph homes finally receive kernel substance.
-5. **S4** (variant-rendering simulator): the strategic bridge that eventually lets you measure UX without spending anyone's time.
+Facts (#38 audit): `ui/storybook-static/` is 179 **tracked** files —
+a generated build artifact committed to git. Its 26 topic copies
+are stale: they include deleted topics (`smart-views`,
+`quick-capture-shortcuts`) and pre-#37 content
+(`agent-capabilities.json` differs from `ui/public/topics/en/`).
+No script or workflow consumes it (only `storybook dev` exists).
 
-### Deferred (human-dependent, by choice)
-**E9, U11's attestation.** Instrumented and ready; intentionally not run until the stupid-bug rate drops. The loop never blocks on them.
+Options: **(a)** untrack + gitignore (recommended default —
+generated artifacts do not belong in git, cf. matrix reports, U4);
+**(b)** regenerate via storybook build and commit, accepting
+recurring staleness. Record the decision, then execute it.
+**Exit:** decision recorded in the continuation entry; either
+`git ls-files ui/storybook-static` is empty with an ignore rule, or
+the tree is regenerated current in the same commit. `uisg check`
+unaffected either way.
 
----
+### 1.7 StrategyResolver consumer — deferred, with revival conditions (no work until triggered)
 
-## Notes on grounding
-- **Grounded** in repo artifacts: K1–K24 (§3.11 table + §4.4), Q1–Q7 (corpus/ontology findings + §4.4), S1–S8 (#17 simulator + §3.9 + accelerants), U1–U12 (§2m remaining + §3.10 + P5), E1–E9 (TODO45 accelerants), A/R (README status + frontier).
-- **Extrapolated** (reasonable, flagged): R1–R6 distribution/ops and A2/A5 hardening are strategic additions not enumerated as TODO items; sizes are rough estimates; exact Gate 3 criteria live in TODO41 (not re-read here).
-- This catalog is bounded by the project's *stated* frontier plus obvious enablement — not an infinite feature wishlist.
+Verified unchanged since #24/#25/#33: `StrategyResolver` has no
+shipped component consumers; profile selection is proven at
+resolver level only (TODO46 §2h caveat). Revival requires, all
+three: (1) a named shipped component that consumes the selected
+strategy, (2) an observable rendered difference, (3) a journey
+asserting that difference from a context signal. Until a surface
+is picked, the only obligation is the 1-command consumer grep
+(`grep -rn StrategyResolver ui/src --include='*.tsx'`) recorded at
+each continuation touching contexts/profiles.
 
+### 1.8 Gate-3-blocked carried items — do not start
+
+Unchanged from TODO46 §3.10/§3.11 (read there; not re-litigated
+here):
+
+- P2.3 skeleton-fallback → production-importable (needs Gate 3;
+  the dev-preview skeleton journeys are the current truth).
+- Accelerants needing a TODO41 waiver (1/2/3/6); 5/7 ride the
+  nightly (§3.7 done); 9 (864-note corpus fixture) blocks
+  ontology-convergence audit and corpus-scale perf cells.
+- README2 Tier 0–3: 21 items tabled in TODO46 §3.11 — modelled/
+  partial where graph-only, kernel gaps owned by TODO41 sequencing.
+  Graph-only modelling of new gaps is allowed; kernel work is not.
+  The opportunity-level breakdown (kernel K, semantics Q, simulator
+  S, evidence E, UX U) lives in `TODO48.md` (the preserved former
+  TODO47 catalog); TODO47 §1.8 items map to its G3/W rows.
+
+## 2. Open decisions carried
+
+Decided in TODO46 §4 (not reopened): notesview freeze lifted
+(#21), bundle-size gate source = CI/preview (§4.3, still the
+standing rule), legacy-promoted grandfathering + gate-or-archive
+(#22/#26/#34), privacy gate observation-backed (#24), decision-file
+naming (#20), single variant store (#20), soft-score
+reporting-only (#20), caution candidate-only (§4.10 met #25).
+
+Still open:
+
+1. **Presentation-surface risk default** (TODO46 §4.1): surfaces
+   without graph `risk` default to `normal`. Ratify or set `risk`
+   per surface as they are touched; no standalone sweep owed.
+2. **storybook-static** (§1.6): decide (a)/(b) when scheduled.
+
+## 3. Verification commands
+
+```sh
+pnpm uisg check                                # the gate (0 findings, sync 0)
+pnpm uisg analyze --strict                     # must agree with check
+pnpm --filter @notention/optimize test         # 313 tests
+pnpm --filter @notention/core test             # 1201 tests
+pnpm --filter @notention/ui test               # batched UI suites
+pnpm --filter @notention/ui exec tsc --noEmit  # UI typecheck 0
+pnpm --filter @notention/ui typecheck:test     # target: exit 0 (§1.1)
+
+# Guided help topics (shipped-effect assertions, #37 style):
+pnpm --filter @notention/ui exec playwright test \
+  --config test/playwright.config.ts \
+  test/journeys/help-guided-actions.spec.ts \
+  test/journeys/help-system-completion.spec.ts --reporter=list
+
+# Help completion through the matrix runner:
+pnpm uisg matrix --journeys help-system-completion \
+  --contexts desktop --themes default --viewports desktop-1440
+```
+
+Journey tests need `--config test/playwright.config.ts` (it owns
+the dev-server webServer on :4199); running the spec without it
+fails with connection-refused (observed #37).
+
+## 4. Acceptance criteria (remaining)
+
+- `typecheck:test` exits 0 (§1.1); no live test deleted without a
+  recorded audit.
+- Zero dangling `relatedTopics`, test-enforced (§1.2).
+- Templates slash-insertion performable end-to-end (or spike
+  records why the mechanism was rejected and prose stays) (§1.3).
+- Chat identified-user steps performable to local UI state, with
+  no committed key material (§1.4).
+- Mobile guided coverage green or gaps recorded (§1.5).
+- storybook-static decision executed (§1.6).
+- One re-verification bundled into any batch: time-to-first-match
+  metric ≤ golden-path baseline (metric exists since #24; never
+  re-checked — cheap, fold it in).
+- `pnpm uisg check` green on a fresh tree after every batch.
+
+Met criteria are not reopened: promotion integrity, legibility,
+dimension coverage, caution-tier disposition, usability §2b exits
+— see TODO46 §6 for the full history.

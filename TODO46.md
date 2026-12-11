@@ -1,9 +1,17 @@
 # Notention — TODO46: The Deferral Engine, made honest (successor to TODO45)
 
 **Created:** 2026-12-09 (continuation #19 audit of TODO45; completeness
-pass same day). **This file is the single current plan.** TODO45 remains
-the historical record (objectives §0, catalogue, accelerants, P5 live
-there); do not append continuations to it — new work lands here.
+pass same day). TODO45 remains the historical record (objectives §0,
+catalogue, accelerants, P5 live there); do not append continuations
+to it.
+
+**Successor (2026-12-10, continuation #38): TODO47.md is the single
+current plan.** Remaining work after #37 (§2t Remaining) is clarified
+and itemized there (§1.1 typecheck:test hygiene, §1.2 relatedTopics,
+§1.3 TipTap typing, §1.4 identity seed, §1.5 mobile tours, §1.6
+storybook-static, §1.7 StrategyResolver, §1.8 Gate-3 carried items).
+This file is frozen as the historical record (§1–§2t, §3, §4, §6);
+do not append continuations here — new work lands in TODO47.
 
 **Gate baseline (verified 2026-12-10, continuation #23):**
 `pnpm uisg check` CHECK OK (0 findings, sync warnings 0, seeded
