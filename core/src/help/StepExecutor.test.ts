@@ -173,3 +173,75 @@ describe('StepExecutor fill', () => {
         expect(result).toMatchObject({success: false, error: 'Element not found'});
     });
 });
+
+describe('StepExecutor click fallbackTarget', () => {
+    const clickTopic = (withFallback = true) => ({
+        ...topic,
+        steps: [{
+            id: 'step-1',
+            type: 'action',
+            title: 'Open settings section',
+            description: 'Open settings section',
+            target: {testId: 'setting-nostr'},
+            ...(withFallback ? {fallbackTarget: {testId: 'settings-section-select'}} : {}),
+            action: {type: 'click', value: 'nostr'},
+        }],
+    } as unknown as HelpTopic);
+    const button = (visible: boolean) => ({
+        click: vi.fn(),
+        tagName: 'BUTTON',
+        offsetParent: visible ? {} : null,
+        getClientRects: () => visible ? [{}] : [],
+    });
+    const executorFor = (primary: unknown, fallback: unknown, withFallback = true) => new StepExecutor(
+        {getTopic: () => clickTopic(withFallback)} as never,
+        {findElement: (target: {testId?: string}) => (target.testId === 'setting-nostr' ? primary : fallback) as never},
+    );
+
+    it('clicks the visible primary and leaves the fallback untouched', async () => {
+        const primary = button(true);
+        const fallback = button(true);
+        const executor = executorFor(primary, fallback);
+        await executor.startTopic('test-topic');
+        expect((await executor.executeCurrentStep()).success).toBe(true);
+        expect(primary.click).toHaveBeenCalledTimes(1);
+        expect(fallback.click).not.toHaveBeenCalled();
+    });
+
+    it('sets the fallback select value when the primary is hidden', async () => {
+        const setter = vi.fn();
+        const primary = button(false);
+        const fallback = Object.create({set value(v: string) { setter(v); }});
+        fallback.tagName = 'SELECT';
+        fallback.value = '';
+        fallback.dispatchEvent = vi.fn(() => true);
+        const executor = executorFor(primary, fallback);
+        await executor.startTopic('test-topic');
+        expect((await executor.executeCurrentStep()).success).toBe(true);
+        expect(primary.click).not.toHaveBeenCalled();
+        expect(setter).toHaveBeenCalledWith('nostr');
+        expect(fallback.dispatchEvent).toHaveBeenCalledTimes(2);
+    });
+
+    it('clicks the fallback when the primary is absent', async () => {
+        const fallback = button(true);
+        const executor = executorFor(null, fallback);
+        await executor.startTopic('test-topic');
+        expect((await executor.executeCurrentStep()).success).toBe(true);
+        expect(fallback.click).toHaveBeenCalledTimes(1);
+    });
+
+    it('still clicks a hidden primary when no fallback is declared', async () => {
+        const primary = button(false);
+        const executor = executorFor(primary, null, false);
+        await executor.startTopic('test-topic');
+        expect((await executor.executeCurrentStep()).success).toBe(true);
+        expect(primary.click).toHaveBeenCalledTimes(1);
+    });
+
+    it('reports failure when primary and fallback are both absent', async () => {
+        const executor = executorFor(null, null);
+        await executor.startTopic('test-topic');
+        expect(await executor.executeCurrentStep()).toMatchObject({success: false, error: 'Element not found'});
+    });
+});

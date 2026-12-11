@@ -234,6 +234,9 @@ export function NoteContextRail({
                             const generated = resolveGeneratedSurface('surface.match-card', !!chain);
                             const {author, ...noteWithoutAuthor} = match.note;
                             const matchCardNote = {...noteWithoutAuthor, ...(author !== undefined ? {author} : {})};
+                            const onExplanation = (action: 'explained' | 'dismissed') => {
+                                if (action === 'explained') recordMatchExplained(match.note.id);
+                            };
                             if (generated.component === 'MatchCard') {
                                 return (
                                     <MatchCard
@@ -242,6 +245,7 @@ export function NoteContextRail({
                                         isLocal
                                         isContact={false}
                                         onRespond={() => onRespond(match)}
+                                        onExplanation={onExplanation}
                                     />
                                 );
                             }
@@ -255,9 +259,7 @@ export function NoteContextRail({
                                     onClick={() => onNavigateToNote(match.note.id)}
                                     onRespond={() => onRespond(match)}
                                     onFollowThrough={(action) => followThrough(match, action)}
-                                    onExplanation={(action) => {
-                                        if (action === 'explained') recordMatchExplained(match.note.id);
-                                    }}
+                                    onExplanation={onExplanation}
                                     onCorrect={(key) => {
                                         recordMatchCorrection(note.id);
                                         onCorrectMatch?.(key);

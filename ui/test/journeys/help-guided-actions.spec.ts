@@ -2,6 +2,7 @@ import {test, expect, type Page} from '@playwright/test';
 import {seed} from '../support/seed';
 import {isolateNetwork} from '../fixtures/routes';
 import {defaultSettings, demoNotes} from '../fixtures/workspace';
+import {readFrictionJournal, waitForFrictionEvent} from '../support/journal';
 
 test.beforeEach(async ({page}) => {
     await isolateNetwork(page);
@@ -253,6 +254,13 @@ test('match-explanations: opens a match card explanation breakdown', async ({pag
     await advanceTo(page, 'Step 9 of 9');
     await expect(page.getByTestId('match-card-explanation-details').first()).toBeVisible();
     await advanceTo(page, 'Topic Completed!');
+
+    // Time-to-first-match anchors (#39): the seeded session expresses needs
+    // on load, and opening the explanation must journal match_explained in
+    // the same session — the pair `pnpm loop latency` measures.
+    const explained = await waitForFrictionEvent(page, 'match_explained');
+    const events = await readFrictionJournal(page);
+    expect(events.some(e => e.kind === 'need_expressed' && e.sessionId === explained.sessionId)).toBe(true);
 });
 
 test('keyboard-shortcuts-reference: lists the shipped bindings', async ({page}) => {
@@ -677,9 +685,12 @@ test.describe('mobile 390px', () => {
         await expectStep(page, 1);
 
         await advanceN(page, 2);
-        // Below lg the settings directory is replaced by the Section select
-        // (SettingsView); the executor's tab click still switches the panel.
-        await expect(page.locator('select:has(option[value="nostr"])')).toBeVisible();
+        // Below lg the settings directory is hidden and the Section select
+        // is the visible path (SettingsView). The executor's fallbackTarget
+        // drives the select (#39); the select value is the shipped effect.
+        await expect(page.getByTestId('setting-nostr')).toBeHidden();
+        await expect(page.getByTestId('settings-section-select')).toBeVisible();
+        await expect(page.getByTestId('settings-section-select')).toHaveValue('nostr');
         await advanceN(page, 3);
         await advanceN(page, 4);
         await expect(page.getByTestId('nostr-npub-field')).toBeVisible();

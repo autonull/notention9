@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { decide, DEFAULT_POLICY, type CellMetrics } from './decide.js';
+import { decide, resolveSurfaceRisk, DEFAULT_POLICY, type CellMetrics } from './decide.js';
 
 const metrics: CellMetrics = {
     bundleSizeKb: 10,
@@ -174,5 +174,21 @@ describe('evidence-gated decisions', () => {
             { cells: [{ journey: 'test.decide', variant: 'guarded', metrics: slow }] },
             null, policy, { 'test.decide/guarded': complete });
         expect(result.decisions[0].status).toBe('PASS');
+    });
+});
+
+describe('resolveSurfaceRisk', () => {
+    it('passes valid graph tiers through', () => {
+        expect(resolveSurfaceRisk('normal')).toBe('normal');
+        expect(resolveSurfaceRisk('caution')).toBe('caution');
+        expect(resolveSurfaceRisk('destructive')).toBe('destructive');
+        expect(resolveSurfaceRisk('consequential')).toBe('consequential');
+    });
+
+    it('defaults absent or invalid risk to normal (ratified #39)', () => {
+        expect(resolveSurfaceRisk(undefined)).toBe('normal');
+        expect(resolveSurfaceRisk(null)).toBe('normal');
+        expect(resolveSurfaceRisk('bogus')).toBe('normal');
+        expect(resolveSurfaceRisk(3)).toBe('normal');
     });
 });

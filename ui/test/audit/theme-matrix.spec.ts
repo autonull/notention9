@@ -33,12 +33,8 @@ for (const themeId of APP_THEMES) {
             // Check that the theme is applied
             await expect(page.locator('html')).toHaveAttribute('data-theme', themeId);
 
-            // Take a screenshot for visual verification
-            await page.screenshot({
-                path: `test-results/theme-matrix/app-${themeId}-${view.name.toLowerCase().replace(/\s+/g, '-')}.png`,
-                fullPage: true,
-            });
-
+            // No screenshots: nothing consumes them (recorded gap closed
+            // #39 — revival = producer + collector + graph node, TODO46 §3.7).
             // Verify no console errors
             const errors: string[] = [];
             page.on('console', msg => {

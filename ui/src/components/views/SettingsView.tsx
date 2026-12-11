@@ -107,6 +107,7 @@ export function SettingsView({embedded = false}: {embedded?: boolean} = {}) {
                 <label className="mb-3 pt-4 md:mb-4 md:pt-5 lg:hidden">
                     <span className="mb-1 block text-[11px] font-medium text-[var(--app-muted)]">Section</span>
                     <select
+                        data-testid="settings-section-select"
                         value={settingsTab}
                         onChange={(event) => selectTab(event.target.value as SettingsTab)}
                         className="h-9 w-full rounded-lg border border-[var(--app-line)] bg-[var(--app-surface)] px-2.5 text-[13px] text-[var(--app-text)] focus:border-[var(--app-accent-line)] focus:outline-none"

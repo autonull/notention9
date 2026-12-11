@@ -26,12 +26,16 @@
       "title": "Open Ontology Settings",
       "description": "Go to Settings, Advanced group, then click 'Ontology'",
       "action": {
-        "type": "click"
+        "type": "click",
+        "value": "ontology"
       },
       "target": {
         "testId": "setting-ontology"
       },
-      "autoAdvance": true
+      "autoAdvance": true,
+      "fallbackTarget": {
+        "testId": "settings-section-select"
+      }
     },
     {
       "id": "step-3",
@@ -76,12 +80,16 @@
       "title": "Browse Skills",
       "description": "Go to Settings, Advanced group, then click 'Skills'",
       "action": {
-        "type": "click"
+        "type": "click",
+        "value": "skills"
       },
       "target": {
         "testId": "setting-skills"
       },
-      "autoAdvance": true
+      "autoAdvance": true,
+      "fallbackTarget": {
+        "testId": "settings-section-select"
+      }
     },
     {
       "id": "step-8",

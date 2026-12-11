@@ -26,12 +26,16 @@
       "title": "View Your Keys",
       "description": "Go to Settings, Network & Identity group, then click 'Nostr Keys'",
       "action": {
-        "type": "click"
+        "type": "click",
+        "value": "nostr"
       },
       "target": {
         "testId": "setting-nostr"
       },
-      "autoAdvance": true
+      "autoAdvance": true,
+      "fallbackTarget": {
+        "testId": "settings-section-select"
+      }
     },
     {
       "id": "step-3",

@@ -19,7 +19,8 @@
       "title": "Open Nostr Keys Settings",
       "description": "Click 'Nostr Keys' in the settings directory",
       "target": { "testId": "setting-nostr" },
-      "action": { "type": "click" },
+      "fallbackTarget": { "testId": "settings-section-select" },
+      "action": { "type": "click", "value": "nostr" },
       "autoAdvance": true
     },
     {

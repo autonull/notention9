@@ -8,7 +8,7 @@ import { loadGraph, type UisgGraph } from '../cliUtils.js';
 import { indexGraph, edgesFrom } from '../query.js';
 import { promoteVariant } from '../variants.js';
 import { hasVariant } from '../resolve.js';
-import { decisionFileFor, latestDecisionFile } from '../decide.js';
+import { decisionFileFor, latestDecisionFile, resolveSurfaceRisk } from '../decide.js';
 import type { Flags } from './sharedTypes.js';
 import { resolve } from 'node:path';
 import { readFileSync } from 'node:fs';
@@ -81,13 +81,10 @@ export async function runAutoPromote(
         // Find the decision entry for this surface/variant to get metrics and evidence
         const decisionEntry = decision.decisions.find((d: any) => d.surface === journeyOrFlow && d.variant === variant);
         const metrics = decisionEntry?.metrics;
-        // Same risk resolution as decide(): graph `risk`, else the reversible
-        // presentation default — promoteVariant alone defaults consequential.
-        const surfaceNode = graph.nodes.find(n => n.id === surface) as { risk?: string } | undefined;
-        const effectRisk = (surfaceNode?.risk === 'normal' || surfaceNode?.risk === 'caution'
-            || surfaceNode?.risk === 'destructive' || surfaceNode?.risk === 'consequential')
-            ? surfaceNode.risk as 'normal' | 'caution' | 'destructive' | 'consequential'
-            : 'normal';
+        // Same risk resolution as decide() (resolveSurfaceRisk) —
+        // promoteVariant alone defaults consequential.
+        const effectRisk = resolveSurfaceRisk(
+            (graph.nodes.find(n => n.id === surface) as { risk?: unknown } | undefined)?.risk);
         try {
             const record = promoteVariant(surface, variant, { metrics, evidence: decisionEntry?.evidence, effectRisk });
             console.log(`  ✅ Promoted ${surface}/${variant} (from ${journeyOrFlow})`);

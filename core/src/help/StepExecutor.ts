@@ -21,6 +21,22 @@ export interface StepResult {
   shouldAutoAdvance: boolean;
 }
 
+/** Visible enough to act on in-page: offsetParent covers display:none
+ * hiding (the mobile settings directory); fixed elements report a null
+ * offsetParent but have client rects. Stub elements without either
+ * property report visible, preserving unit-test behavior. */
+export function isElementVisible(element: HTMLElement): boolean {
+  return element.offsetParent !== null || (element.getClientRects?.().length ?? 0) > 0;
+}
+
+/** Native prototype setter bypasses React's value tracker, so the
+ * dispatched events register as real changes (#33). */
+function setNativeValue(element: HTMLElement, value: string): void {
+  const setter = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(element), 'value')?.set;
+  if (setter) setter.call(element, value);
+  else (element as HTMLInputElement).value = value;
+}
+
 // Contenteditable (TipTap/ProseMirror) has no value setter: typing must go
 // through DOM editing. insertText via execCommand is the verified Chromium
 // path (spike #38: synthetic InputEvent/KeyboardEvent alone insert nothing);
@@ -206,11 +222,27 @@ export class StepExecutor {
     switch (type) {
       case 'click': {
         const element = this.context.findElement?.(step.target!);
-        if (element) {
-          element.click();
-          return { success: true, shouldAutoAdvance: true };
+        // Dual-target (#39): when the target is absent or hidden at this
+        // viewport, act on the declared fallback instead (visible control
+        // with the same effect, e.g. the mobile settings Section select).
+        // Without a usable fallback the primary is still clicked, matching
+        // pre-#39 behavior for targets hidden at this viewport.
+        const visible = element !== null && element !== undefined && isElementVisible(element);
+        const fallback = !visible && step.fallbackTarget
+          ? this.context.findElement?.(step.fallbackTarget)
+          : null;
+        const acted = visible ? element : fallback ?? element ?? null;
+        if (!acted) {
+          return { success: false, error: 'Element not found', shouldAutoAdvance: false };
         }
-        return { success: false, error: 'Element not found', shouldAutoAdvance: false };
+        if (acted === fallback && acted.tagName === 'SELECT') {
+          setNativeValue(acted, value ?? '');
+          acted.dispatchEvent(new Event('input', { bubbles: true }));
+          acted.dispatchEvent(new Event('change', { bubbles: true }));
+        } else {
+          acted.click();
+        }
+        return { success: true, shouldAutoAdvance: true };
       }
       case 'fill': {
         const element = this.context.findElement?.(step.target!) as (HTMLInputElement | HTMLTextAreaElement | HTMLElement) | null;
@@ -220,11 +252,7 @@ export class StepExecutor {
               ? { success: true, shouldAutoAdvance: true }
               : { success: false, error: 'Contenteditable insert failed', shouldAutoAdvance: false };
           }
-          // Native prototype setter bypasses React's value tracker, so the
-          // dispatched input event registers as a real change (#33).
-          const setter = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(element), 'value')?.set;
-          if (setter) setter.call(element, value ?? '');
-          else (element as HTMLInputElement).value = value ?? '';
+          setNativeValue(element, value ?? '');
           element.dispatchEvent(new Event('input', { bubbles: true }));
           element.dispatchEvent(new Event('change', { bubbles: true }));
           return { success: true, shouldAutoAdvance: true };

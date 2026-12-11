@@ -10,18 +10,19 @@ Tier coverage table (§3.11), open-decision history (§4), acceptance
 history (§6). Do not append continuations to TODO46 — new work lands
 here. TODO45 remains the older historical record, as before.
 
-**Gate baseline (verified 2026-12-10, #38):**
+**Gate baseline (verified 2026-12-11, #39):**
 `pnpm uisg check` CHECK OK (0 findings, sync 0, seeded regressions
 9/9, dead modules 0, variant audit OK, variants export current);
-`analyze --strict` 0; optimize 313 tests (+4 skipped); core 1208
-tests (+3 topics catalog, +4 StepExecutor); UI tsc 0;
-`typecheck:test` 0 errors (was 45/18, §1.1 closed);
-UI batched suites pass; help-guided-actions 25/25 direct (22 desktop
-incl. seeded chat-basics/encrypted-chat + 3 mobile-390px);
-help-system-completion direct PASS + matrix 1/1
-(`matrix_00MXIHPAC9CPQ0JR7AD4`); theme-matrix audit 10/10;
-guided topics performable 22/22 with templates slash-insertion and
-chat identified-user steps now actions (§1.3/§1.4).
+`analyze --strict` 0; optimize 315 tests (+4 skipped, +2
+resolveSurfaceRisk #39); core 1213 tests (+5 dual-target
+StepExecutor #39); UI tsc 0; `typecheck:test` 0 errors;
+UI batched suites pass; help-guided-actions + completion direct:
+24 passed + 2 flaky-pass (templates desktop/mobile, retry-recovered,
+#39 observation); help-system-completion matrix 1/1
+(`matrix_00MXIK2N8CM5J300X242`); theme-matrix audit 10/10 with no
+screenshot emission (#39); `pnpm loop latency` first paired sample
+n=1 p50 0.7s (seeded tour session — instrument proof, not a
+baseline; §5 #39).
 
 **Efficiency rules (carried from TODO46):**
 1. Reuse existing journeys/commands; extend specs with env-gated
@@ -207,8 +208,11 @@ reporting-only (#20), caution candidate-only (§4.10 met #25).
 Still open:
 
 1. **Presentation-surface risk default** (TODO46 §4.1): surfaces
-   without graph `risk` default to `normal`. Ratify or set `risk`
-   per surface as they are touched; no standalone sweep owed.
+   without graph `risk` default to `normal`. **[Ratified #39 —
+   absent defaults to `normal` by decision; `resolveSurfaceRisk`
+   (optimize decide.ts) is the single resolver for
+   decide/promote/auto-promote. Set explicit `risk` per surface
+   when touched with a known effect tier; no standalone sweep.]**
 2. **storybook-static** (§1.6): **[decided #38: option (a) — untracked +
    gitignored; `pnpm build-storybook` regenerates on demand]**.
 
@@ -251,9 +255,11 @@ fails with connection-refused (observed #37).
   3 topics green; settings-directory gap recorded in §5]**.
 - storybook-static decision executed (§1.6) **[met #38: option (a)]**.
 - One re-verification bundled into any batch: time-to-first-match
-  metric ≤ golden-path baseline **[re-checked #38: `pnpm loop latency`
-  runs, 8 journal events, 0 paired samples — comparison vacuous until
-  a paired session exists; see §5]**.
+  metric ≤ golden-path baseline **[re-checked #39: first paired
+  sample exists (n=1, p50 0.7s, seeded tour session; guided
+  assertion guards pairing). ≤ baseline NOT claimable until real
+  sessions form a distribution — seeded p50 is not a baseline;
+  see §5 #39]**.
 - `pnpm uisg check` green on a fresh tree after every batch.
 
 Met criteria are not reopened: promotion integrity, legibility,
@@ -401,9 +407,91 @@ vacuously unmeasurable until a paired session exists — recorded,
 not claimed as met. (`pnpm uisg loop latency` is not a route; the
 loop CLI is `pnpm loop`.)
 
-## 6. Remaining work after #38 (clarified)
+**Continuation #39 record (2026-12-11) — §6 recorded smalls executed.**
 
-Everything in §1.1–§1.6 is done. What remains, in order:
+**profileRegistry.browser.spec.ts DELETED** (wire-or-delete #38
+follow-up; audit shape of #38 Batch B): no Playwright project
+matches `profileRegistry/**` (config projects: journeys, mobile,
+showcase, demo-video-*, audit, optimize). Premises fictional:
+probes `__PROFILE_REGISTRY_STATE__` / `__NOTENTION__.profileRegistry`
+— shipped bridge (`ui/src/dev/bridge.ts`) exposes only
+runId/state/promptTraces/actionTraces/flush; asserts body class
+`theme-`/`theme-dark` — shipped theme is `data-theme` on `<html>`
+(`useTheme.ts:11`); sidebar-toggle and localStorage-persist tests
+carry no assertions (conditional clicks pass vacuously). Importer
+grep: only a historical TODO37 row. Real coverage already exists:
+`core/src/tests/ui/profile.test.ts` (10 tests) +
+`ProfileSettings.test.tsx`.
+
+**Mobile settings-directory dual-target shipped** (#38 recorded
+gap closed): `HelpStep.fallbackTarget` (core `types/help.ts`);
+StepExecutor click — visible primary clicked; hidden/absent
+primary acts on fallback (SELECT → native setter + input/change
+with `action.value`; else click); hidden primary without fallback
+keeps pre-#39 click-anyway (purely additive). `isElementVisible`
+(offsetParent or client rects) exported; `setNativeValue` shared
+with fill. 5 new core unit tests. `SettingsView` mobile select
+gains `data-testid="settings-section-select"`. All 9 `setting-*`
+steps (7 EN topics + ES connect-network; core/ui copies
+byte-identical) carry fallbackTarget + value=tab id. Guided:
+mobile nostr-keys asserts `setting-nostr` hidden + select
+visible/value `nostr` (#39 effect); desktop nostr-keys unchanged.
+
+**theme-matrix screenshots removed:** emission deleted (nothing
+consumed the PNGs; `test-results/` gitignored) — assertions
+(data-theme + no console errors, dark/light × 5 views) unchanged,
+10/10 re-run, 0 PNGs produced. Revival rule unchanged (TODO46
+§3.7: producer + collector + graph node).
+
+**Risk default ratified + consolidated** (§2.1): `resolveSurfaceRisk`
+(optimize `decide.ts`) is now the single resolver for
+commands/decide (surfaceRisks map), promote, auto-promote —
+identical semantics (valid graph tier else `normal`); 2 new
+decide tests. Inventory: 45 surface nodes, 1 explicit risk
+(`surface.notesview` caution); effects keep their own tiers
+(`tierForRisk` consequential default is the effect domain,
+untouched).
+
+**Time-to-first-match pairing fixed + first sample:** temporary
+probes (deleted) showed guided sessions journal `need_expressed`
+(5 seeded request notes) but never `match_explained`. Root cause,
+shipped bug: NoteContextRail's generated-MatchCard branch passed
+no `onExplanation` (only the MatchItem branch recorded) —
+explanation opened in UI, event lost. Fix: one shared
+`onExplanation` handler passed to both branches (`MatchCardProps`
+already declared it). Guided match-explanations now asserts both
+anchors in the same session (first user of
+`test/support/journal.ts`). The tour session's 6 real events were
+appended to the gitignored node journal (probe deleted):
+`pnpm loop latency` → 14 events, 1 session, n=1, p50 0.7s.
+Seeded-session figure only — no baseline claim (see §4/§6).
+
+**§1.7 StrategyResolver grep (#39):** `-rnw` finds 0 identifier
+consumers in `ui/src`; 13 `.tsx` hits are all hook-module imports.
+Revival conditions unmet; this batch touched SettingsView/rail,
+no strategy surface.
+
+**nostrService audit (no code change):** `setUpsertCallback` /
+`saveNote` / `subscribe` / `findMatches` have zero shipped callers
+(grep #39); publishing ships via core `NostrNetworkProvider`
+direct `publishNoteToNostr` (ShareRequest flow). `saveNote`'s
+ontology-tag loop is dead (`propertyTags` never populated) —
+left with the method. Revival = named consumer first (relay-notes
+ingestion vs local-store dedupe design); recorded in §6.
+
+**Verification (#39):** uisg check OK 0 findings; analyze --strict
+0; optimize 315 (+4 skipped); core 1213; UI tsc 0; typecheck:test
+0; UI batched pass; guided+completion direct 24 passed + 2 flaky
+(templates desktop/mobile passed on retry — untouched routes,
+watch item §6); completion matrix 1/1
+(`matrix_00MXIK2N8CM5J300X242`); theme-matrix 10/10; latency n=1.
+
+## 6. Remaining work after #39 (clarified)
+
+Everything in §1.1–§1.6 plus the #38 recorded smalls is done
+(profileRegistry orphan deleted, mobile dual-target shipped,
+theme-matrix screenshots removed, risk default ratified — §5
+#39). What remains, in order:
 
 1. **§1.7 StrategyResolver revival** — no work until all three
    revival conditions met (named shipped consumer + observable
@@ -412,19 +500,25 @@ Everything in §1.1–§1.6 is done. What remains, in order:
 2. **§1.8 Gate-3-blocked carried items** — unchanged, do not start
    (P2.3 skeleton-fallback production import, TODO41 waiver
    accelerants, corpus fixture, README2 kernel gaps via TODO48).
-3. **Presentation-surface risk default** (§2.1) — still open by
-   design: ratify `normal` default or set per surface as touched;
-   no sweep owed.
-4. **Recorded gaps/new decisions owed (small, facilitable):**
-   - `profileRegistry.browser.spec.ts` matches no project —
-     wire into a project or delete (same audit shape as #38 Batch B).
-   - Mobile settings-directory step targets hidden tab below `lg`
-     (Section select is the visible path) — wording or dual-target
-     executor support if a future batch touches topics/settings.
-   - `nostrService.setUpsertCallback`/`saveNote` unwired (no
-     consumers) — revival = named consumer first.
-   - time-to-first-match needs a paired `need_expressed` →
-     `match_explained` session before any baseline comparison.
-   - theme-matrix spec emits screenshots nothing consumes
-     (TODO46 §3.7 revival rule stands).
-
+3. **`nostrService` unwired methods** — re-audited #39 (see §5):
+   `saveNote`/`subscribe`/`setUpsertCallback`/`findMatches` have
+   no shipped callers; publish path ships via
+   `NostrNetworkProvider`. Revival = named consumer first
+   (relay-notes ingestion design); no code change owed until then.
+4. **Time-to-first-match baseline** — pairing proven #39 (tour
+   session pairs, guided assertion guards regression). Still owed:
+   real-user sessions forming a distribution before any
+   ≤ golden-path-baseline claim; the seeded n=1 p50 (0.7s) is
+   instrument proof, not a baseline. Harvest path if needed:
+   DataTab journal export, or browser journal via
+   `test/support/journal.ts` (transport only — events must come
+   from real shipped UI flows).
+5. **Topic wording on mobile** — `setting-*` step descriptions
+   still say "click in the settings directory"; below `lg` the
+   executor now drives the visible Section select (#39) while
+   narration stays desktop-centric. Wording sync (en+es, both
+   copies) if a future batch touches those topics.
+6. **Templates guided flake (watch)** — desktop + mobile templates
+   tests passed on retry in the #39 full guided run (24 passed +
+   2 flaky). No change made #39 (routes untouched); if it recurs,
+   probe editor timing before touching the executor.

@@ -26,12 +26,16 @@
       "title": "Open Automation Settings",
       "description": "Go to Settings, AI & Automation group, then click 'Automation'",
       "action": {
-        "type": "click"
+        "type": "click",
+        "value": "automation"
       },
       "target": {
         "testId": "setting-automation"
       },
-      "autoAdvance": true
+      "autoAdvance": true,
+      "fallbackTarget": {
+        "testId": "settings-section-select"
+      }
     },
     {
       "id": "step-3",

@@ -19,7 +19,8 @@
       "title": "Abrir los ajustes de claves Nostr",
       "description": "Haz clic en 'Nostr Keys' en el directorio de ajustes",
       "target": { "testId": "setting-nostr" },
-      "action": { "type": "click" },
+      "fallbackTarget": { "testId": "settings-section-select" },
+      "action": { "type": "click", "value": "nostr" },
       "autoAdvance": true
     },
     {

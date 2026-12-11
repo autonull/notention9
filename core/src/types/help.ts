@@ -20,6 +20,9 @@ export interface HelpStep {
   title: string;
   description: string;
   target?: HelpTarget;
+  /** Visible-at-this-viewport substitute for `target` (e.g. the mobile
+   *  Section select replacing the hidden settings directory, #39). */
+  fallbackTarget?: HelpTarget;
   action?: HelpAction;
   validation?: HelpValidation;
   choices?: HelpChoice[];

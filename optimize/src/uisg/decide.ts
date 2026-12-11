@@ -348,6 +348,16 @@ export interface DecideOptions {
     surfaceDefaults?: Record<string, string> | undefined;
 }
 
+/**
+ * Presentation-surface risk resolution (ratified #39, TODO47 §2.1): the
+ * graph `risk` when it is a valid tier, else the reversible 'normal'
+ * default. Single resolver for decide/promote/auto-promote. Surfaces gain
+ * an explicit graph `risk` when touched with a known effect tier; absent
+ * stays 'normal' by decision, not by omission.
+ */
+export const resolveSurfaceRisk = (risk: unknown): EffectRisk =>
+    risk === 'normal' || risk === 'caution' || risk === 'destructive' || risk === 'consequential' ? risk : 'normal';
+
 const normalizeCellMetrics = (metrics: Partial<CellMetrics>): CellMetrics => ({
     bundleSizeKb: metrics.bundleSizeKb ?? 0,
     chunkCount: metrics.chunkCount ?? 0,

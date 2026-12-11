@@ -6,7 +6,7 @@
 import { ROOT } from '../paths.js';
 import { loadGraph, type UisgGraph } from '../cliUtils.js';
 import { loadMatrixResult } from '../report.js';
-import { decide } from '../decide.js';
+import { decide, resolveSurfaceRisk } from '../decide.js';
 import type { EffectRisk } from '../evidenceGate.js';
 import type { Flags } from './sharedTypes.js';
 import { resolve } from 'node:path';
@@ -42,10 +42,7 @@ export async function runDecide(
     const surfaceDefaults: Record<string, string> = {};
     for (const node of graph.nodes) {
         if (node.type !== 'surface') continue;
-        const risk = (node as { risk?: string }).risk;
-        if (risk === 'normal' || risk === 'caution' || risk === 'destructive' || risk === 'consequential') {
-            surfaceRisks[node.id] = risk;
-        }
+        surfaceRisks[node.id] = resolveSurfaceRisk((node as { risk?: unknown }).risk);
         const dflt = (node as { defaultVariant?: string }).defaultVariant;
         if (dflt) surfaceDefaults[node.id] = dflt;
     }

@@ -32,12 +32,16 @@
       "title": "Open AI Assistant Settings",
       "description": "Go to Settings, AI & Automation group, then click 'AI Assistant'",
       "action": {
-        "type": "click"
+        "type": "click",
+        "value": "ai"
       },
       "target": {
         "testId": "setting-ai"
       },
-      "autoAdvance": true
+      "autoAdvance": true,
+      "fallbackTarget": {
+        "testId": "settings-section-select"
+      }
     },
     {
       "id": "step-4",

@@ -9,7 +9,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { ROOT } from '../paths.js';
 import { loadGraph } from '../cliUtils.js';
-import { decisionFileFor, latestDecisionFile, type DecisionResult } from '../decide.js';
+import { decisionFileFor, latestDecisionFile, resolveSurfaceRisk, type DecisionResult } from '../decide.js';
 import { promoteVariant } from '../variants.js';
 import { writeSeamProps } from '../seamProps.js';
 import { writeComponentMap } from '../componentMap.js';
@@ -55,12 +55,10 @@ export async function runPromote(
         return 0;
     }
 
-    // Same risk resolution as decide/auto-promote: graph `risk`, else the
-    // reversible presentation default.
+    // Same risk resolution as decide/auto-promote (resolveSurfaceRisk).
     const graph = loadGraph(flags);
-    const risk = (graph.nodes.find(n => n.id === surface) as { risk?: string } | undefined)?.risk;
-    const effectRisk: EffectRisk = (risk === 'normal' || risk === 'caution'
-        || risk === 'destructive' || risk === 'consequential') ? risk : 'normal';
+    const effectRisk: EffectRisk = resolveSurfaceRisk(
+        (graph.nodes.find(n => n.id === surface) as { risk?: unknown } | undefined)?.risk);
 
     try {
         promoteVariant(surface, variant, {
