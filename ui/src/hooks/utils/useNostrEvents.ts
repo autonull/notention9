@@ -176,7 +176,14 @@ export function useNostrEvents(
             );
 
             isConnectedRef.current = true;
-            console.log('[useNostrEvents] subscription created, setting loading timeout:', loadingTimeoutMs);
+            // The historical query settled above (EOSE or its maxWait), so
+            // the relay has answered: end loading now and let live events
+            // stream in via subscriptions. Waiting out loadingTimeoutMs
+            // after this point left the network/explore feed on its
+            // skeleton for a guaranteed 10s past the answer (TODO47 #43);
+            // the timeout remains below only as a backstop.
+            setIsLoading(false);
+            console.log('[useNostrEvents] subscription created, loading cleared; timeout backstop:', loadingTimeoutMs);
 
             loadingTimeoutRef.current = setTimeout(() => {
                 console.log('[useNostrEvents] loading timeout fired');

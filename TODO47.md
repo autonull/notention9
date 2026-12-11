@@ -10,7 +10,7 @@ Tier coverage table (§3.11), open-decision history (§4), acceptance
 history (§6). Do not append continuations to TODO46 — new work lands
 here. TODO45 remains the older historical record, as before.
 
-**Gate baseline (verified 2026-12-11, #42):**
+**Gate baseline (verified 2026-12-11, #43):**
 `pnpm uisg check` CHECK OK (0 findings, sync 0, seeded regressions
 9/9, dead modules 0, variant audit OK, variants export current);
 `analyze --strict` 0; optimize 315 tests (+4 skipped); core 1213
@@ -18,11 +18,12 @@ tests; UI tsc 0; `typecheck:test` 0 errors; UI batched suites pass;
 help-guided-actions + completion direct 37/37 (0 flaky, incl.
 repeat-each checks #42; templates tippy hideOnClick flake fixed
 #40); help-system-completion matrix 1/1
-(`matrix_00MXJ0UJTTTGODXTXVY1` — matrix runs all 6 tests in the
+(`matrix_00MXJ2E0G7MV67Y6CSGP` — matrix runs all 6 tests in the
 completion file incl. variant-selection #42); theme-matrix audit
-10/10; `pnpm loop latency` 14 events, n=1 p50 0.7s unchanged #42
+10/10; audit project full sweep 28/28 + showcase 48/48 (#43);
+`pnpm loop latency` 14 events, n=1 p50 0.7s unchanged #43
 (seeded tour session — instrument proof, not a baseline;
-§5 #39/#40/#41/#42).
+§5 #39–#43).
 
 **Efficiency rules (carried from TODO46):**
 1. Reuse existing journeys/commands; extend specs with env-gated
@@ -545,13 +546,15 @@ latency` 14 events, n=1, p50 0.7s (see §4).
 completion matrix 1/1 (`matrix_00MXIXJEX2EM7LNJ39ZG`); latency
 re-checked n=1.
 
-## 6. Remaining work after #42 (clarified)
+## 6. Remaining work after #43 (clarified)
 
 Everything actionable from #38/#39 was executed (#39 §5, #40 §5);
 #41 re-audited every §6 item (#41 §5); #42 executed the
 variant-selection revival (§1.7 split) and the mobile settings
-extension (§1.5). What remains, in order — all conditional or
-external-trigger:
+extension (§1.5); #43 swept audit+showcase (one shipped
+loading-state bug fixed, §5) and dispositioned ES guided
+coverage as a product wiring decision (§6 item 6). What remains,
+in order — all conditional or external-trigger:
 
 1. **§1.7 profile-resolver revival only** — the variant-selection
    path is DONE #42 (see §1.7 split). `useSeamStrategy`/
@@ -583,6 +586,16 @@ external-trigger:
    (modal above help, or tour-open modal exception) when a
    surface is picked; mobile test DOM-clicks meanwhile. No
    standalone sweep owed.
+6. **ES guided-help locale wiring** — audited #43: shipped UI
+   hardcodes `defaultLocale: 'en'` (`ui/src/lib/helpConfig.ts:28`)
+   and `ui/public/topics/es/` does not exist (core carries only 5
+   ES topics); the browser loader fetches
+   `/topics/<locale>/index.json`, so ES guided help is
+   unreachable in the shipped UI regardless of settings.language.
+   Wiring = product decision (derive locale from settings +
+   ship ES index/topics + partial-catalogue sidebar behaviour
+   for the 17 untranslated topics), then ES guided journeys can
+   mirror EN. No test-only path exists; do not fake one.
 
 **Continuation #41 record (2026-12-11) — full re-verification; no
 revival trigger met; one local scratch spec removed.**
@@ -687,3 +700,57 @@ typecheck:test 0; UI batched pass; guided+completion direct
 37/37 (was 26: +6 mobile, +5 variant); completion matrix 1/1
 (6 tests in file); theme-matrix 10/10; latency 14 events n=1
 p50 0.7s unchanged (§4: still not a baseline claim).
+
+**Continuation #43 record (2026-12-11) — audit+showcase sweeps;
+shipped network-loading bug fixed (showcase flake root-caused);
+ES locale dispositioned.**
+
+**Audit project sweep (first full run since #38):**
+motion + responsive-snapshots + space + task-first 28/28 PASS
+(theme-matrix already green). No defects. The specs regenerated
+tracked `doc/evidence/` artifacts (space-utilization,
+task-first, space screenshots); reverted, not committed —
+values shifted under run conditions (e.g. tabStopsToContent
+→ null) and an evidence refresh for GoldenCaseMiner is a
+deliberate verified act, not a test side effect.
+
+**Showcase sweep + flake root-cause:** full showcase project
+pre-fix 47 passed + 1 flaky (`gallery.search-explore`, retry
+pass). Repeat-each=5 retries=0 reproduced 2/10 fails — same
+discipline as #40. Failure snapshots (error-context): palette
+open in explore scope, network feed stuck on "Loading network
+feed" skeleton for the full 15s scene wait. Root cause (shipped
+bug): `useNostrEvents.connect()` cleared loading ONLY via
+`loadingTimeoutMs` (10000 for `useNetwork`/`useNetworkData` —
+comment at useNetworkData.ts:33 admits it was "Increased for
+test environment"), and that timer started only AFTER the
+historical query settled (EOSE or 5s maxWait,
+`core/src/utils/nostrQuery.ts`). Loading therefore lasted
+query-time + 10s — a guaranteed ≥10s skeleton after the relay
+had already answered, straddling the scene's 15s wait
+bimodally (fast EOSE ~11s pass; 5s-maxWait ~15s+ fail).
+Fix (`ui/src/hooks/utils/useNostrEvents.ts`): clear loading at
+subscription creation — the historical query settling IS the
+relay-answered signal; late/live events still stream via
+`handleEvent` (deduped, batched 500ms). Timeout kept as
+backstop; `loadingTimeoutMs` API unchanged; no test timeouts
+touched. Post-fix: search-explore repeat-each=10 retries=0
+20/20; full showcase project 48/48 (0 flaky).
+
+**ES guided coverage audited — product decision, not test
+work:** shipped `ui/src/lib/helpConfig.ts:28` hardcodes
+`defaultLocale: 'en'`; browser `TopicLoader` fetches
+`/topics/<locale>/index.json`; `ui/public/topics/es/` does not
+exist (core `topics/es/` has 5 of 22 topics — the ones kept in
+sync #38–#40). Forcing `settings.language='es'` in a journey
+would 404 the index → empty help (loader catch), proving only
+the absence. Recorded as §6 item 6; wiring requires the
+partial-catalogue product decision. EN guided coverage is
+unaffected.
+
+**Verification (#43):** uisg check OK 0 findings; analyze
+--strict 0; optimize 315 (+4 skipped); core 1213; UI tsc 0;
+typecheck:test 0; UI batched pass; guided+completion direct
+37/37; completion matrix 1/1 (`matrix_00MXJ2E0G7MV67Y6CSGP`);
+theme-matrix 10/10; audit sweep 28/28; showcase 48/48;
+latency 14 events n=1 p50 0.7s unchanged.
