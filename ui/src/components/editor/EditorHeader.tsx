@@ -58,6 +58,7 @@ export function EditorHeader({
             {onBack && (
                 <IconButton
                     onClick={onBack}
+                    data-testid="editor-back-button"
                     tooltip="Back to notes"
                     tooltipPosition="bottom"
                     icon={ArrowLeftIcon}

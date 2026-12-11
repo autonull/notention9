@@ -1334,6 +1334,112 @@ needs an open-composer step its topic never had). StrategyResolver
 revival conditions (§2p). §3.10 gated items unchanged; §3.9 unchanged.
 Legacy-promoted inventory fully dispositioned — §6 debt closed.
 
+## 2r. Continuation #35 — four more guided topics performable (use-map/use-timeline/semantic-matching/match-explanations), keyboard prose corrected, archive records land (2026-12-11)
+- [x] **Guided topics remodelled ×4 + keyboard prose (§2q Remaining).**
+      Full 24-topic target audit against shipped UI (testid/selector/
+      role existence in `ui/src` + interaction semantics), then:
+  - `use-map` (en): fictional `sidebar-map-button`/`note-add-detail-button`/
+    role-submit/`map-marker-0` → create a fresh note (`new-note-button` →
+    `note-title-input`, the create-first-note pattern — the first history
+    note already carries a parseable Berlin location, so adding location
+    there cannot produce a new marker; a new note makes the marker
+    causal) → `page-add-detail` → key `location` → value
+    `52.5200,13.4050` (place names do not parse: `parseGeoFromValues`
+    needs numeric lat,lng — premise corrected, not remodelled around) →
+    `property-submit` → chip validation → `editor-back-button` (new
+    testid) → `arrange-trigger` → `arrange-layout-map` (new testid) →
+    `.leaflet-marker-icon` validation.
+  - `use-timeline` (en): same spine with `dueDate`/`2028-01-15` (far-future
+    so the calendar anchors to the new event's month; demo 2026 events
+    are past) → `arrange-layout-timeline` → `.rbc-event` validation.
+  - `semantic-matching` (en): `sidebar-matches-button` fictional → open
+    note, then Matches tab directly. Probe proved the context pane
+    AUTO-OPENS beside a note with context (`EditorManager` contextCount
+    effect) — a toggle step would close it, so no toggle step exists;
+    tab target is new `tab-{id}` testid in kit `Tabs`. Describe-half
+    remodelled: `describe-it` → fill → `describe-it-suggest` (fictional
+    `describe-it-submit` gone) → `describe-it-suggestion` validation.
+  - `match-explanations` (en): open note → Matches tab →
+    `match-card-explanation-toggle` → `match-card-explanation-details`
+    validation ("How this match works"). Generated MatchCard is the
+    seeded default; receipt-chain notes render MatchItem (different
+    toggle testid) — that path skips honestly. Fictional feedback
+    steps dropped (no shipped feedback control); fictional spotlights
+    removed, first retargeted to `tab-matches`.
+  - `keyboard-shortcuts-reference` (en): prose lists rewritten to the
+    shipped `useKeyboardShortcuts` bindings (Ctrl+N/K, Ctrl+Shift+P//,
+    Alt+1/2/,, Alt+arrows, Ctrl+S/Enter/Z/V, Ctrl+B/\\, Ctrl+Alt+S;
+    fictional Ctrl+1..7/Ctrl+D... gone). Action was already wait-only.
+  - Machinery fixes proven by probe (temporary probe spec, deleted):
+    ArrangeMenu outside-close pointerdown→click + deferred (macrotask)
+    listener registration — pointerdown closed the dialog before the
+    executor's layout click; naive click-close let the opening click's
+    bubble close the just-opened dialog. Testids added:
+    `arrange-layout-{id}`, `editor-back-button`, `tab-{id}` (collision
+    check: `sidebar/ContextRailMobile` uses the same scheme but is an
+    unmounted generated component). A context-toggle testid was added
+    then reverted when the probe showed auto-open (no unused hooks).
+  - Proof: `help-guided-actions.spec.ts` 9/9 direct (4 prior + use-map
+    marker baseline+1, use-timeline `.rbc-event` with the opened note's
+    title, semantic match-card + suggestion, match-explanations details
+    text, keyboard exact shipped paragraphs — region-scoped, the live
+    announcement duplicates fragments into strict-mode violations).
+- [x] **Remaining 14 topics audited, dispositions recorded (not
+      remodelled — no fabricated interactions):** `templates` (no
+      built-in template data ships: TemplateSelector is empty on
+      DEFAULT_ONTOLOGY, slash templates come only from empty
+      customTemplates; Save-as-template creation exists but insertion
+      needs slash-menu typing the executor fill cannot perform on the
+      TipTap contenteditable); `chat-basics`/`encrypted-chat`
+      (ChatPanel exists in the context Chat tab but is identity-gated —
+      seeded privkey null shows ConnectIdentityPrompt — and every
+      target is fictional); settings-targeting ×8 (agent-capabilities,
+      automation-basics, connect-network, metaphor-plugins, nostr-keys,
+      relay-management, skill-management, skills-and-ontology — tabs
+      exist, but the help overlay mounts NotesView only (#33), so
+      SettingsView targets are unmounted mid-tour; revival = overlay
+      mount/navigation design, a §3.10 architecture call);
+      `smart-views`/`tags-and-filters` (save-view premise absent;
+      TagInput tag-add and palette `tag:` query ship but do not save
+      views); `quick-capture-shortcuts` (wait-only action performs
+      nothing; Ctrl+Shift+N premise dead since QuickCapture unmounted —
+      delete-or-rewrite decision owed, rewriting into new-note
+      shortcuts would duplicate create-first-note). Performable topics
+      now 10/24.
+- [x] **Archive decision records land (§2q noted gap).** `archiveVariant`
+      now appends a `variant-archive` record (same shape as the manual
+      #34 records) with optional `--reason`; promote already did.
+      Registry usage updated; variants test asserts the record. CLI
+      probe on a tmp graph copy appended correctly (real graph
+      untouched — no variant mutations this round; store still
+      60 = 10/1/19/30).
+- [x] **StrategyResolver disposition re-verified (no code).**
+      `useSeamStrategy`/`useResolvedStrategy` still defined only in
+      `hooks/useStrategyResolver.tsx` with zero shipped consumers.
+      Revival unchanged (§2p): unify one seam's props contract + shipped
+      mount/adapter; mounting QuickCapture is a product decision.
+- [x] **Verified:** `uisg check` OK (0 findings) + `analyze --strict`
+      0; optimize 313 passed (archive assertions inside existing
+      variants test) + build tsc OK; core help tests 5 passed; UI tsc
+      0; UI batched suites pass; help-guided-actions 9/9 direct;
+      help-system-completion direct PASS + matrix 1/1
+      (`matrix_00MXI8OJNHBK4A5HR64C`); organize-notes direct PASS +
+      mobile arrange PASS + mobile-map PASS (ArrangeMenu listener
+      regression cover). Observed, not fixed: `ui typecheck:test`
+      fails pre-existing in untouched `test/utils/stateMatrix.spec.ts`
+      (syntax errors at HEAD; 0 errors in changed files — §5 gate is
+      src tsc).
+
+Remaining after #35: guided remodels when surfaces/data land —
+templates (built-in template data + selector targets), chat
+(identity-gated panel; needs key/contact seed path), settings topics
+(notes-only overlay mount is the blocker — architecture decision owed),
+smart-views/tags-and-filters (save-view surface absent),
+quick-capture-shortcuts (delete-or-rewrite decision). Mobile tours are
+uncovered (desktop overlay; the mobile mode bar has no ArrangeMenu).
+StrategyResolver revival conditions unchanged (§2p). §3.10 gated items
+unchanged; §3.9 unchanged.
+
 ## 3. Remaining work (in dependency order; size + exit gate per item)
 
 ### 3.1 Dimension-scoped defaults — pilot on notesview (M, ~1 d)
@@ -1537,6 +1643,13 @@ Gate 3 (Unified) blocked (TODO41). Carried, not forgotten:
   edit-note-properties, search-basics, property-types-reference also
   performable (5 topics total); templates/semantic-matching/use-map/
   use-timeline/chat/settings topics still fictional pending surfaces]**
+  **[#35 (§2r): use-map/use-timeline/semantic-matching/
+  match-explanations remodelled + keyboard-shortcuts prose corrected
+  (10 topics performable); remaining 14 audited with per-topic
+  dispositions in §2r — templates has no shipped template data, chat is
+  identity-gated, settings topics are blocked by the notes-only overlay
+  mount, smart-views/tags save-view premise absent,
+  quick-capture-shortcuts premise dead]**
 - Accelerants 1/2/3/6/10 (TODO41 waiver required): one-spec compiler,
   `uisg impact`, journey recorder, testId codemod, explain (explain pulled
   forward to §3.8 — read-only, no new harness) **[landed #24]**. Accelerant 5 (watch-mode
@@ -1709,7 +1822,7 @@ gitignored local artifacts (U4) — never commit them; bundles live in
 export of the graph variant store: regenerate it via any variants mutation
 (check fails when stale, U2).
 
-## 6. Acceptance criteria (this plan; numbers current at #34)
+## 6. Acceptance criteria (this plan; numbers current at #35)
 
 - **Promotion integrity:** every `promoted` variant has a rendering
   difference, a journey assertion, a matrix cell, and a
@@ -1789,6 +1902,15 @@ export of the graph variant store: regenerate it via any variants mutation
   edit-note-properties, search-basics, property-types-reference;
   help-guided-actions.spec.ts 4/4 with shipped-effect assertions);
   panel z above modals so guided Continue stays reachable]**
+  **[#35: use-map/use-timeline/semantic-matching/match-explanations
+  performable end-to-end + keyboard-shortcuts-reference prose corrected
+  to shipped bindings (10 topics total; guided spec 9/9 with
+  shipped-effect assertions — marker baseline+1, timeline event title,
+  match-card details, describe suggestion); remaining 14 topics audited
+  per-topic in §2r (templates/chat/settings-overlay/smart-views/tags/
+  quick-capture dispositions, none fabricated); ArrangeMenu
+  outside-close now click-based + deferred registration (probe-proven
+  tour race); archive CLI appends variant-archive records]**
 - **Metrics:** zero planned metric nodes (§3.7) **[met #24: 13 planned
   deleted with revival costs recorded; 13 implemented+wired]**; axe
   critical/serious 0; typecheck 0; time-to-first-match ≤ golden-path

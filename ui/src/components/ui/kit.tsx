@@ -133,6 +133,7 @@ export function Tabs<T extends string>({options, value, onChange, label, size = 
                     ref={element => { refs.current[index] = element; }}
                     type="button"
                     role="tab"
+                    data-testid={`tab-${option.id}`}
                     aria-selected={value === option.id}
                     tabIndex={selected?.id === option.id ? 0 : -1}
                     disabled={disabled?.(option.id)}

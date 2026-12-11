@@ -193,7 +193,7 @@ export const COMMANDS: CommandDefinition[] = [
     {
         name: 'variants',
         description: 'Variant registry CRUD (graph.json variants; variants.json is a generated export)',
-        usage: '<list|create|promote|archive|rollback|diff|export> [surfaceId] [variantId] [otherId] [--patch] [--from] [--evidence <file>] [--metrics] [--format md|json]',
+        usage: '<list|create|promote|archive|rollback|diff|export> [surfaceId] [variantId] [otherId] [--patch] [--from] [--evidence <file>] [--metrics] [--format md|json] [--reason <text> (archive)]',
         run: runVariants,
     },
     {

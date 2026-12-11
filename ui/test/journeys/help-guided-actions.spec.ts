@@ -1,4 +1,4 @@
-import {test, expect} from '@playwright/test';
+import {test, expect, type Page} from '@playwright/test';
 import {seed} from '../support/seed';
 import {isolateNetwork} from '../fixtures/routes';
 import {defaultSettings, demoNotes} from '../fixtures/workspace';
@@ -7,7 +7,7 @@ test.beforeEach(async ({page}) => {
     await isolateNetwork(page);
 });
 
-// Guided topic actions performed in shipped UI (TODO46 #34): help
+// Guided topic actions performed in shipped UI (TODO46 #34, #35): help
 // mounts as an overlay over the notes view (#33), so executor steps
 // click/fill real controls. Each test advances a topic and asserts the
 // shipped effect of every action step — completion alone proves
@@ -118,4 +118,160 @@ test('property-types-reference: final step opens the command palette', async ({p
 
     await page.getByTestId('step-next').click();
     await expect(page.getByText('Topic Completed!')).toBeVisible();
+});
+
+const advanceTo = async (page: Page, step: string) => {
+    await page.getByTestId('step-next').click();
+    await expect(page.getByText(step, {exact: true})).toBeVisible();
+};
+
+test('use-map: adds a location detail and sees its marker on the map', async ({page}) => {
+    await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/help'});
+    // Baseline: markers the demo workspace already renders (parseable
+    // lat,lng locations only), so the tour must add exactly one more.
+    const trigger = page.getByTestId('arrange-trigger');
+    await trigger.click();
+    await page.getByRole('button', {name: 'Map', exact: true}).click();
+    await expect(page.locator('.leaflet-container')).toBeVisible();
+    await expect.poll(() => page.locator('.leaflet-marker-icon').count()).toBeGreaterThan(0);
+    const baselineMarkers = await page.locator('.leaflet-marker-icon').count();
+    await trigger.click();
+    await page.getByRole('button', {name: 'List', exact: true}).click();
+
+    await page.getByTestId('sidebar-category-views').click();
+    await page.getByTestId('sidebar-topic-use-map').click();
+    await expect(page.getByText('Step 1 of 12', {exact: true})).toBeVisible();
+    await expect(page.getByTestId('note-title-input')).toBeVisible();
+
+    await advanceTo(page, 'Step 2 of 12');
+    await expect(page.getByTestId('note-title-input')).toHaveValue('Map tour note');
+    await advanceTo(page, 'Step 3 of 12');
+    await expect(page.getByTestId('property-key-input')).toBeVisible();
+    await advanceTo(page, 'Step 4 of 12');
+    await expect(page.getByTestId('property-key-input')).toHaveValue('location');
+    await advanceTo(page, 'Step 5 of 12');
+    await advanceTo(page, 'Step 6 of 12');
+    await expect(page.getByTestId('property-value-input')).toHaveValue('52.5200,13.4050');
+    await expect(page.getByTestId('property-submit')).toBeEnabled();
+    await advanceTo(page, 'Step 7 of 12');
+    await expect(page.getByTestId('property-key-input')).toBeHidden();
+    await expect(page.locator('[aria-label^="Edit detail location"]')).toBeVisible();
+    await advanceTo(page, 'Step 8 of 12');
+    await advanceTo(page, 'Step 9 of 12');
+    await expect(page.getByTestId('note-title-input')).toBeHidden();
+    await advanceTo(page, 'Step 10 of 12');
+    await expect(page.getByTestId('arrange-dialog')).toBeVisible();
+    await advanceTo(page, 'Step 11 of 12');
+    await expect(page.locator('.leaflet-container')).toBeVisible();
+    await expect(page.locator('.leaflet-marker-icon')).toHaveCount(baselineMarkers + 1);
+    await advanceTo(page, 'Step 12 of 12');
+    await expect(page.locator('.leaflet-marker-icon').first()).toBeVisible();
+    await advanceTo(page, 'Topic Completed!');
+});
+
+test('use-timeline: adds a dueDate detail and sees its event on the timeline', async ({page}) => {
+    await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/help'});
+    await page.getByTestId('sidebar-category-views').click();
+    await page.getByTestId('sidebar-topic-use-timeline').click();
+    await expect(page.getByText('Step 1 of 11', {exact: true})).toBeVisible();
+    const titleInput = page.getByTestId('note-title-input');
+    await expect(titleInput).toBeVisible();
+    const openedTitle = await titleInput.inputValue();
+    expect(openedTitle).not.toBe('');
+
+    await advanceTo(page, 'Step 2 of 11');
+    await expect(page.getByTestId('property-key-input')).toBeVisible();
+    await advanceTo(page, 'Step 3 of 11');
+    await expect(page.getByTestId('property-key-input')).toHaveValue('dueDate');
+    await advanceTo(page, 'Step 4 of 11');
+    await advanceTo(page, 'Step 5 of 11');
+    await expect(page.getByTestId('property-value-input')).toHaveValue('2028-01-15');
+    await expect(page.getByTestId('property-submit')).toBeEnabled();
+    await advanceTo(page, 'Step 6 of 11');
+    await expect(page.getByTestId('property-key-input')).toBeHidden();
+    await expect(page.locator('[aria-label^="Edit detail dueDate"]')).toBeVisible();
+    await advanceTo(page, 'Step 7 of 11');
+    await advanceTo(page, 'Step 8 of 11');
+    await expect(page.getByTestId('note-title-input')).toBeHidden();
+    await advanceTo(page, 'Step 9 of 11');
+    await expect(page.getByTestId('arrange-dialog')).toBeVisible();
+    await advanceTo(page, 'Step 10 of 11');
+    await expect(page.locator('.rbc-event', {hasText: openedTitle}).first()).toBeVisible();
+    await advanceTo(page, 'Step 11 of 11');
+    await advanceTo(page, 'Topic Completed!');
+});
+
+test('semantic-matching: opens the context matches and describes a need', async ({page}) => {
+    await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/help'});
+    await page.getByTestId('sidebar-category-ai-features').click();
+    await page.getByTestId('sidebar-topic-semantic-matching').click();
+    await expect(page.getByText('Step 1 of 8', {exact: true})).toBeVisible();
+    await expect(page.getByTestId('note-title-input')).toBeVisible();
+    // Shipped: the context pane auto-opens beside a note with context.
+    await expect(page.getByTestId('note-context-pane')).toBeVisible();
+
+    await advanceTo(page, 'Step 2 of 8');
+    await advanceTo(page, 'Step 3 of 8');
+    await expect(page.getByTestId('note-matches')).toBeVisible();
+    await expect(page.getByTestId('match-card').first()).toBeVisible();
+    await advanceTo(page, 'Step 4 of 8');
+    await advanceTo(page, 'Step 5 of 8');
+    await expect(page.getByTestId('describe-it-input')).toBeVisible();
+    await advanceTo(page, 'Step 6 of 8');
+    await expect(page.getByTestId('describe-it-input')).toHaveValue('Notes about project planning and task management');
+    await advanceTo(page, 'Step 7 of 8');
+    await expect(page.getByTestId('describe-it-suggestion').first()).toBeVisible();
+    await advanceTo(page, 'Step 8 of 8');
+    await advanceTo(page, 'Topic Completed!');
+});
+
+test('match-explanations: opens a match card explanation breakdown', async ({page}) => {
+    await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/help'});
+    await page.getByTestId('sidebar-category-ai-features').click();
+    await page.getByTestId('sidebar-topic-match-explanations').click();
+    await expect(page.getByText('Step 1 of 9', {exact: true})).toBeVisible();
+    await expect(page.getByTestId('note-title-input')).toBeVisible();
+    await expect(page.getByTestId('note-context-pane')).toBeVisible();
+
+    const inStep = (text: string) => page.getByRole('region', {name: /Step \d+ of \d+/}).getByText(text, {exact: true});
+    await advanceTo(page, 'Step 2 of 9');
+    await expect(inStep('What Are Match Explanations?')).toBeVisible();
+    await advanceTo(page, 'Step 3 of 9');
+    await expect(inStep('Explanation Components')).toBeVisible();
+    await advanceTo(page, 'Step 4 of 9');
+    await expect(page.getByTestId('note-matches')).toBeVisible();
+    await expect(page.getByTestId('match-card').first()).toBeVisible();
+    await advanceTo(page, 'Step 5 of 9');
+    await expect(page.getByTestId('match-card-explanation-details').first()).toBeVisible();
+    await expect(page.getByTestId('match-card-explanation-details').first()).toContainText('How this match works');
+    await advanceTo(page, 'Step 6 of 9');
+    await expect(inStep('Semantic Similarity')).toBeVisible();
+    await advanceTo(page, 'Step 7 of 9');
+    await expect(inStep('Network Proximity')).toBeVisible();
+    await advanceTo(page, 'Step 8 of 9');
+    await expect(inStep('Skill Complementarity')).toBeVisible();
+    await advanceTo(page, 'Step 9 of 9');
+    await expect(page.getByTestId('match-card-explanation-details').first()).toBeVisible();
+    await advanceTo(page, 'Topic Completed!');
+});
+
+test('keyboard-shortcuts-reference: lists the shipped bindings', async ({page}) => {
+    await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/help'});
+    await page.getByTestId('sidebar-category-reference').click();
+    await page.getByTestId('sidebar-topic-keyboard-shortcuts-reference').click();
+    await expect(page.getByText('Step 1 of 6', {exact: true})).toBeVisible();
+    const inStep = (text: string) => page.getByRole('region', {name: /Step \d+ of \d+/}).getByText(text, {exact: true});
+    await expect(inStep('Ctrl+N: New note | Ctrl+K: Command palette | Ctrl+Shift+P: Property palette | Ctrl+Shift+/: Describe It | Ctrl+/: Search notes | ?: Shortcuts help')).toBeVisible();
+
+    await advanceTo(page, 'Step 2 of 6');
+    await expect(inStep('Alt+1: Notes | Alt+2 or Alt+,: Settings | Alt+ArrowUp/ArrowDown: Previous/next note | Alt+ArrowLeft: Back to notes list')).toBeVisible();
+    await advanceTo(page, 'Step 3 of 6');
+    await expect(inStep('Ctrl+S: Save note | Ctrl+Enter: Publish | Ctrl+Z: Undo | Ctrl+Shift+Z: Redo | Escape: Back or close | Ctrl+V: Capture copied text as a new note (outside text fields)')).toBeVisible();
+    await advanceTo(page, 'Step 4 of 6');
+    await expect(inStep('Ctrl+B or Ctrl+\\: Toggle sidebar | Ctrl+Alt+S: Skip to main content | Ctrl+Shift+F: Search notes')).toBeVisible();
+    await advanceTo(page, 'Step 5 of 6');
+    await expect(inStep('Press ? anywhere to open the shortcuts reference')).toBeVisible();
+    await advanceTo(page, 'Step 6 of 6');
+    await expect(inStep('Go to Settings → Shortcuts to customize or disable any shortcut')).toBeVisible();
+    await advanceTo(page, 'Topic Completed!');
 });

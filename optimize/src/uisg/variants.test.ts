@@ -156,8 +156,15 @@ describe('variant registry', () => {
         expect(exportVariants('surface.test', 'json')).toContain('"dense"');
         expect(exportVariants('surface.test', 'md')).toContain('| dense | promoted |');
 
-        const archived = archiveVariant('surface.test', 'sparse');
+        const archived = archiveVariant('surface.test', 'sparse', { reason: 'label-only claim, no rendering' });
         expect(archived.status).toBe('archived');
+        // Archive appends a variant-archive decision record like promote (#34 gap)
+        const decisions = readFileSync(join(dir, 'decisions.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l));
+        expect(decisions).toContainEqual(expect.objectContaining({
+            type: 'variant-archive', surface: 'surface.test', variant: 'sparse',
+            status: 'archived', reason: 'label-only claim, no rendering',
+        }));
+        expect(decisions.find((d: { type: string }) => d.type === 'variant-archive').at).toBeDefined();
         expect(listVariants({ surface: 'surface.test', status: 'archived' }).map(({ id }) => id)).toEqual(['sparse']);
         // variants.json is a generated export of the graph store (U2)
         expect(existsSync(file)).toBe(true);

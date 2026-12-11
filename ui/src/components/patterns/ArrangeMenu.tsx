@@ -32,7 +32,13 @@ export function ArrangeMenu({
 
     useEffect(() => {
         if (!isOpen) return;
-        const onPointerDown = (event: PointerEvent) => {
+        // Outside-close on click, not pointerdown: a guided tour's Continue
+        // click (help overlay) must not close the dialog before the
+        // executor's layout click runs (TODO46 #35 probe). Registration is
+        // deferred one macrotask so the opening click itself — which may
+        // still be bubbling to document when this effect runs — cannot
+        // immediately close the dialog it just opened.
+        const onClick = (event: MouseEvent) => {
             if (!root.current?.contains(event.target as Node)) setIsOpen(false);
         };
         const onKeyDown = (event: KeyboardEvent) => {
@@ -41,10 +47,11 @@ export function ArrangeMenu({
                 setIsOpen(false);
             }
         };
-        document.addEventListener('pointerdown', onPointerDown);
+        const registration = setTimeout(() => document.addEventListener('click', onClick), 0);
         document.addEventListener('keydown', onKeyDown, true);
         return () => {
-            document.removeEventListener('pointerdown', onPointerDown);
+            clearTimeout(registration);
+            document.removeEventListener('click', onClick);
             document.removeEventListener('keydown', onKeyDown, true);
         };
     }, [isOpen]);
@@ -102,6 +109,7 @@ export function ArrangeMenu({
                                     <button
                                         key={option.id}
                                         type="button"
+                                        data-testid={`arrange-layout-${option.id}`}
                                         aria-pressed={mode === option.id}
                                         onClick={() => chooseMode(option.id)}
                                         className={cn(

@@ -218,10 +218,15 @@ export function promoteVariant(surface: string, id: string, options: PromoteVari
     return record;
 }
 
-export function archiveVariant(surface: string, id: string): VariantRecord {
-    return mutate(surface, id, (node, variant) => {
+export interface ArchiveVariantOptions {
+    reason?: string | undefined;
+}
+
+export function archiveVariant(surface: string, id: string, options: ArchiveVariantOptions = {}): VariantRecord {
+    const now = new Date().toISOString();
+    const record = mutate(surface, id, (node, variant) => {
         variant.status = 'archived';
-        variant.updatedAt = new Date().toISOString();
+        variant.updatedAt = now;
         const dim = dimensionOf(node, id);
         if (dim) {
             const [dimName, spec] = dim;
@@ -236,6 +241,17 @@ export function archiveVariant(surface: string, id: string): VariantRecord {
             node.defaultVariant = undefined;
         }
     });
+    // Archive records (TODO46 #34 gap): promote appends a decision record;
+    // archive must too, or the changelog/explain trail loses the reason.
+    appendFileSync(decisionsFile(), JSON.stringify({
+        type: 'variant-archive',
+        surface,
+        variant: id,
+        status: 'archived',
+        ...(options.reason ? { reason: options.reason } : {}),
+        at: now,
+    }) + '\n');
+    return record;
 }
 
 export function rollbackVariant(surface: string, variantId: string): VariantRecord {

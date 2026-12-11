@@ -8,26 +8,38 @@
   "tags": ["timeline", "dates", "chronological", "scheduling", "calendar"],
   "steps": [
     {
+      "id": "step-0",
+      "type": "action",
+      "title": "Open a Note",
+      "description": "Click the first note in the history list to open it in the editor",
+      "target": { "selector": "[aria-label=\"Note history\"] [data-row=\"true\"]" },
+      "action": { "type": "click" },
+      "autoAdvance": true
+    },
+    {
       "id": "step-1",
       "type": "action",
-      "title": "Open Timeline View",
-      "description": "Click the timeline icon in the sidebar or press Ctrl+T",
-      "target": { "testId": "sidebar-timeline-button" },
+      "title": "Open Property Editor",
+      "description": "Click 'Add detail' under the note title",
+      "target": { "testId": "page-add-detail" },
       "action": { "type": "click" },
       "autoAdvance": true
     },
     {
       "id": "step-2",
-      "type": "explanation",
-      "title": "Timeline Interface",
-      "description": "The timeline shows notes with date properties on a chronological axis. Future dates appear to the right, past to the left."
+      "type": "action",
+      "title": "Set Due Date Key",
+      "description": "Enter 'dueDate' as the detail key",
+      "target": { "testId": "property-key-input", "modal": "Add detail" },
+      "action": { "type": "fill", "value": "dueDate" },
+      "autoAdvance": true
     },
     {
       "id": "step-3",
       "type": "action",
-      "title": "Add Date Property",
-      "description": "Open a note and add a 'dueDate' or 'scheduledDate' property",
-      "target": { "testId": "note-add-detail-button" },
+      "title": "Select Operator",
+      "description": "Choose an operator (=, !=, >, <, contains, etc.)",
+      "target": { "testId": "property-operator-select", "modal": "Add detail" },
       "action": { "type": "click" },
       "autoAdvance": true
     },
@@ -35,26 +47,60 @@
       "id": "step-4",
       "type": "action",
       "title": "Set Due Date",
-      "description": "Enter 'dueDate' as key, '=' as operator, and a future date (YYYY-MM-DD)",
-      "target": { "testId": "property-key-input", "modal": "Add detail" },
-      "action": { "type": "fill", "value": "dueDate" },
+      "description": "Enter a future date in YYYY-MM-DD format",
+      "target": { "testId": "property-value-input", "modal": "Add detail" },
+      "action": { "type": "fill", "value": "2028-01-15" },
       "autoAdvance": true
     },
     {
       "id": "step-5",
       "type": "action",
-      "title": "Enter Date Value",
-      "description": "Type tomorrow's date in YYYY-MM-DD format",
-      "target": { "testId": "property-value-input", "modal": "Add detail" },
-      "action": { "type": "fill", "value": "2026-11-27" },
+      "title": "Confirm Detail",
+      "description": "Click 'Add detail' to save the detail",
+      "target": { "testId": "property-submit" },
+      "action": { "type": "click" },
       "autoAdvance": true
     },
     {
       "id": "step-6",
       "type": "validation",
+      "title": "Detail Added",
+      "description": "Verify the dueDate chip appears under the note title",
+      "validation": { "type": "elementExists", "target": { "selector": "[aria-label^=\"Edit detail dueDate\"]" } }
+    },
+    {
+      "id": "step-7",
+      "type": "action",
+      "title": "Back to Notes",
+      "description": "Click 'Back to notes' in the editor header",
+      "target": { "testId": "editor-back-button" },
+      "action": { "type": "click" },
+      "autoAdvance": true
+    },
+    {
+      "id": "step-8",
+      "type": "action",
+      "title": "Open Arrange Menu",
+      "description": "Open the Arrange menu in the notes rail",
+      "target": { "testId": "arrange-trigger" },
+      "action": { "type": "click" },
+      "autoAdvance": true
+    },
+    {
+      "id": "step-9",
+      "type": "action",
+      "title": "Switch to Timeline Layout",
+      "description": "Choose the Timeline layout",
+      "target": { "testId": "arrange-layout-timeline" },
+      "action": { "type": "click" },
+      "autoAdvance": true
+    },
+    {
+      "id": "step-10",
+      "type": "validation",
       "title": "Event Appears on Timeline",
-      "description": "Return to timeline view and verify the note appears at the correct date",
-      "validation": { "type": "elementExists", "target": { "testId": "timeline-event-0" } }
+      "description": "Verify the note appears as an event on the timeline at its due date",
+      "validation": { "type": "elementExists", "target": { "selector": ".rbc-event" } }
     }
   ],
   "relatedTopics": ["add-date-property", "map-view", "recurring-dates", "calendar-integration"],

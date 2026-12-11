@@ -8,53 +8,108 @@
   "tags": ["map", "location", "geospatial", "visualization"],
   "steps": [
     {
+      "id": "step-0",
+      "type": "action",
+      "title": "Create a Note",
+      "description": "Click 'New note' in the header to create and open a new note",
+      "target": { "testId": "new-note-button" },
+      "action": { "type": "click" },
+      "autoAdvance": true
+    },
+    {
       "id": "step-1",
       "type": "action",
-      "title": "Open Map View",
-      "description": "Click the map icon in the sidebar or press Ctrl+M",
-      "target": { "testId": "sidebar-map-button" },
-      "action": { "type": "click" },
+      "title": "Name the Note",
+      "description": "Give the note a title",
+      "target": { "testId": "note-title-input" },
+      "action": { "type": "fill", "value": "Map tour note" },
       "autoAdvance": true
     },
     {
       "id": "step-2",
-      "type": "explanation",
-      "title": "Map Interface",
-      "description": "The map shows notes with location properties as markers. Clustered markers indicate multiple notes in one area."
-    },
-    {
-      "id": "step-3",
       "type": "action",
-      "title": "Add Location to Note",
-      "description": "Open a note, add a 'location' property with coordinates or place name",
-      "target": { "testId": "note-add-detail-button" },
+      "title": "Open Property Editor",
+      "description": "Click 'Add detail' under the note title",
+      "target": { "testId": "page-add-detail" },
       "action": { "type": "click" },
       "autoAdvance": true
     },
     {
-      "id": "step-4",
+      "id": "step-3",
       "type": "action",
-      "title": "Set Location",
-      "description": "Enter 'location' as key, '=' as operator, and 'San Francisco, CA' as value",
+      "title": "Set Location Key",
+      "description": "Enter 'location' as the detail key",
       "target": { "testId": "property-key-input", "modal": "Add detail" },
       "action": { "type": "fill", "value": "location" },
       "autoAdvance": true
     },
     {
-      "id": "step-5",
+      "id": "step-4",
       "type": "action",
-      "title": "Confirm Location",
-      "description": "Click Add detail to save the location",
-      "target": { "role": "button", "name": "Add detail", "modal": "Add detail" },
+      "title": "Select Operator",
+      "description": "Choose an operator (=, !=, >, <, contains, etc.)",
+      "target": { "testId": "property-operator-select", "modal": "Add detail" },
       "action": { "type": "click" },
       "autoAdvance": true
     },
     {
+      "id": "step-5",
+      "type": "action",
+      "title": "Set Location",
+      "description": "Enter coordinates as latitude,longitude (e.g. '52.5200,13.4050')",
+      "target": { "testId": "property-value-input", "modal": "Add detail" },
+      "action": { "type": "fill", "value": "52.5200,13.4050" },
+      "autoAdvance": true
+    },
+    {
       "id": "step-6",
+      "type": "action",
+      "title": "Confirm Detail",
+      "description": "Click 'Add detail' to save the detail",
+      "target": { "testId": "property-submit" },
+      "action": { "type": "click" },
+      "autoAdvance": true
+    },
+    {
+      "id": "step-7",
+      "type": "validation",
+      "title": "Detail Added",
+      "description": "Verify the location chip appears under the note title",
+      "validation": { "type": "elementExists", "target": { "selector": "[aria-label^=\"Edit detail location\"]" } }
+    },
+    {
+      "id": "step-8",
+      "type": "action",
+      "title": "Back to Notes",
+      "description": "Click 'Back to notes' in the editor header",
+      "target": { "testId": "editor-back-button" },
+      "action": { "type": "click" },
+      "autoAdvance": true
+    },
+    {
+      "id": "step-9",
+      "type": "action",
+      "title": "Open Arrange Menu",
+      "description": "Open the Arrange menu in the notes rail",
+      "target": { "testId": "arrange-trigger" },
+      "action": { "type": "click" },
+      "autoAdvance": true
+    },
+    {
+      "id": "step-10",
+      "type": "action",
+      "title": "Switch to Map Layout",
+      "description": "Choose the Map layout",
+      "target": { "testId": "arrange-layout-map" },
+      "action": { "type": "click" },
+      "autoAdvance": true
+    },
+    {
+      "id": "step-11",
       "type": "validation",
       "title": "Marker Appears",
-      "description": "Return to map view and verify a marker appears for your note",
-      "validation": { "type": "elementExists", "target": { "testId": "map-marker-0" } }
+      "description": "Verify a marker appears for your note on the map",
+      "validation": { "type": "elementExists", "target": { "selector": ".leaflet-marker-icon" } }
     }
   ],
   "relatedTopics": ["add-location-to-note", "timeline-view", "geolocation-basics", "map-layers"],

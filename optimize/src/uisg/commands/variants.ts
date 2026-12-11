@@ -45,7 +45,7 @@ export async function runVariants(
         }
         case 'archive': {
             if (!surfaceId || !variantId) { console.error('variants archive requires <surfaceId> <variantId>'); return 1; }
-            const record = archiveVariant(surfaceId, variantId);
+            const record = archiveVariant(surfaceId, variantId, { reason: flags.get('reason') });
             console.log(`Archived ${record.surface}/${record.id}`);
             return 0;
         }
