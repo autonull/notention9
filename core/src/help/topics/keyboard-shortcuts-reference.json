@@ -46,7 +46,7 @@
       "description": "Go to Settings → Shortcuts to customize or disable any shortcut"
     }
   ],
-  "relatedTopics": ["quick-capture-shortcuts", "command-palette", "help-system-overview"],
+  "relatedTopics": ["command-palette", "help-system-overview"],
   "version": 1,
   "locale": "en"
 }

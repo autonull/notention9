@@ -30,7 +30,7 @@ import { useSettings } from '../../hooks/useSettingsContext';
 const TABS = SETTINGS_GROUPS.flatMap(group => group.tabs);
 const FIRST_RUN_KEY = 'notention:settings:wizard:completed';
 
-export function SettingsView() {
+export function SettingsView({embedded = false}: {embedded?: boolean} = {}) {
     const { settings, setSettings } = useSettingsView();
     const { settings: allSettings, setSettings: setAllSettings } = useSettings();
     const isRTL = useDirection() === 'rtl';
@@ -54,7 +54,9 @@ export function SettingsView() {
     const selectTab = (id: SettingsTab) => {
         setShowWizard(false);
         setSettingsTab(id);
-        setActiveView('settings');
+        // Embedded under the help overlay (TODO46 #36): switching the
+        // main view would unmount the tour, so only the tab changes.
+        if (!embedded) setActiveView('settings');
     };
 
     const handleWizardComplete = () => {

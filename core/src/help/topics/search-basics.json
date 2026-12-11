@@ -53,7 +53,7 @@
       "description": "Recent searches appear below the input for quick re-use"
     }
   ],
-  "relatedTopics": ["tags-and-filters", "smart-views", "command-palette", "keyboard-shortcuts-reference"],
+  "relatedTopics": ["tags-and-filters", "command-palette", "keyboard-shortcuts-reference"],
   "videoId": "semantic-capture",
   "version": 1,
   "locale": "en"

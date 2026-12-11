@@ -1440,6 +1440,101 @@ uncovered (desktop overlay; the mobile mode bar has no ArrangeMenu).
 StrategyResolver revival conditions unchanged (§2p). §3.10 gated items
 unchanged; §3.9 unchanged.
 
+## 2s. Continuation #36 — dead topics deleted, tags/templates/chat/connect remodelled to shipped spines, settings-underlay architecture landed, typecheck:test parse blocker deleted (2026-12-11)
+- [x] **Dead-premise topics deleted (the §2r delete-or-rewrite calls).**
+      `quick-capture-shortcuts` (Ctrl+Shift+N premise dead since
+      QuickCapture unmounted; shipped equivalents already taught by
+      create-first-note + keyboard-shortcuts-reference — rewrite would
+      duplicate) and `smart-views` (saved-views feature absent entirely)
+      deleted from core + ui/public (en + es where present), index
+      entries removed (24 → 22 topics), `relatedTopics` refs stripped
+      in 20 files. storybook-static copies left stale per #34/#35
+      precedent (generated artifact; regeneration decision recorded in
+      Remaining).
+- [x] **tags-and-filters remodelled to shipped TagInput + palette.**
+      #tag-in-content and save-view steps were fictional. New spine:
+      create note → `tag-add-button` → fill `tag-input` → executor
+      `key` Enter → `tag-chip` validation → `editor-back-button`
+      (probe: Header unmounts while a note is open, `Header.tsx:39`,
+      so search-button does not exist in the editor) → palette fill
+      finds the note by tag scoring; closing step states honestly
+      that no saved views exist. Machinery: StepExecutor gains a
+      generic `key` action (keydown/keyup dispatch; HelpAction union
+      + unit test); TagInput no longer blur-collapses (a tour's
+      Continue click defocused the input and unmounted it before the
+      fill step — probe-proven; input now stays until Enter/Escape)
+      and gains `tag-add-button`/`tag-input`/`tag-chip` testids.
+- [x] **templates remodelled to the shipped save-as-template spine.**
+      Built-in-library claim corrected (none ship; TemplateSelector
+      reads ontology templates only). Spine: open first note →
+      `editor-more-actions` → `editor-save-template` → name →
+      `template-save-button` → toast assertion. Slash insertion stays
+      prose (executor still cannot type into TipTap — unchanged from
+      #35). Machinery: DropdownMenuItem optional `testId`;
+      DropdownMenu outside-close mousedown → deferred click
+      (macrotask registration, the #35 ArrangeMenu pattern — the
+      tour Continue mousedown closed the menu before the executor's
+      item click); testids on EditorControls items/trigger,
+      SaveTemplateModal input/button.
+- [x] **chat-basics + encrypted-chat remodelled to the identity-gate
+      spine; protocol claims corrected.** Every old target was
+      fictional. Shipped: context Chat tab (`tab-chat`) →
+      ChatPanel identity gate → `connect-identity-prompt` validation
+      (new testid). Encrypted-chat claims corrected against shipped
+      code: NIP-04 kind-4 (`nip04.encrypt`, `ChatWindow.tsx:69`), NOT
+      NIP-44; no forward secrecy, no group chats, no safety numbers —
+      limits now stated in-topic. Identified-user steps (add contact,
+      send) are prose: seeded tours have no keypair and no identity
+      seed path exists yet.
+- [x] **Settings-underlay architecture landed + connect-network
+      remodelled as proof.** The §2r architecture call: `MainView`
+      help branch now mounts the topic's view — SettingsView
+      `embedded` (new prop: directory tab clicks change only the tab,
+      never `setActiveView('settings')`, which would unmount the
+      tour) for the 8 settings-topic ids, NotesView otherwise;
+      `useHelp` is module-state so MainView reads `currentTopicId`
+      directly. connect-network remodelled: `setting-nostr` tab →
+      `nostr-generate-keys` → `nostr-npub-field` validation
+      (CopyableField gained optional `testId`); es copy remodelled
+      in the same commit (precedent #33). The other 7 settings
+      topics keep fictional targets until their remodel batch —
+      their steps now fail honestly against a mounted SettingsView
+      instead of an absent one.
+- [x] **stateMatrix.spec.ts deleted (the #35 typecheck:test
+      observation, paid).** Dead hybrid: Playwright `test` +
+      testing-library `render` in one file, JSX in a `.ts` file
+      (parse error aborting typecheck:test at HEAD), excluded from
+      vitest include, imports a non-exported `seed`, imported by
+      nothing. Deletion unblocks the file-level error signal:
+      typecheck:test now enumerates 45 pre-existing errors in 18
+      untouched files (audit/captions/fixtures/next-steps/optimize/
+      playwright.config/profileRegistry/showcase/support/template —
+      several are dead specs importing removed exports, e.g. THEMES);
+      none in #36-touched files. Fix-or-delete hygiene batch owed.
+- [x] **Verified:** `uisg check` OK (0 findings, sync 0) +
+      `analyze --strict` 0; optimize 313 passed (+4 skipped); core
+      1201 passed (95 files; StepExecutor `key` covered in-unit);
+      UI tsc 0; UI batched suites pass; help-guided-actions 13/13
+      direct (4 new shipped-effect tests: tag chip + palette finds
+      tagged note, template toast, chat identity prompt, embedded
+      settings generate→npub); help-system-completion direct PASS +
+      matrix 1/1 (`matrix_00MXIB790Q4TNK17FRZX`); organize-notes
+      direct PASS + mobile PASS.
+
+Remaining after #36: 7 settings-topic remodels (agent-capabilities,
+automation-basics, metaphor-plugins, nostr-keys, relay-management,
+skill-management, skills-and-ontology) — architecture unblocked,
+per-topic shipped-spine audit owed (`metaphor-plugins` premises a
+metaphors/plugins settings tab pair that SETTINGS_GROUPS does not
+contain — remap or delete); typecheck:test hygiene (45 errors/18
+files, fix-or-delete per file); templates slash-insertion and chat
+identified-user paths remain prose-only (executor TipTap typing /
+identity seed path are the blockers); mobile tours uncovered
+(unchanged); storybook-static topic copies are stale generated
+artifacts (regenerate-or-untrack decision); StrategyResolver revival
+conditions unchanged (§2p). Performable guided topics now 15/22.
+§3.10 gated items unchanged; §3.9 unchanged.
+
 ## 3. Remaining work (in dependency order; size + exit gate per item)
 
 ### 3.1 Dimension-scoped defaults — pilot on notesview (M, ~1 d)
@@ -1650,6 +1745,15 @@ Gate 3 (Unified) blocked (TODO41). Carried, not forgotten:
   identity-gated, settings topics are blocked by the notes-only overlay
   mount, smart-views/tags save-view premise absent,
   quick-capture-shortcuts premise dead]**
+  **[#36 (§2s): dispositions executed — quick-capture-shortcuts +
+  smart-views deleted (24 → 22 topics); tags-and-filters/templates/
+  chat-basics/encrypted-chat/connect-network remodelled to shipped
+  spines (15 topics performable); settings-underlay architecture
+  landed (embedded SettingsView keyed by topic id, proven by
+  connect-network); remaining 7 settings topics architecture-ready,
+  remodels owed; typecheck:test parse blocker (stateMatrix.spec.ts)
+  deleted, 45 pre-existing errors in 18 untouched files enumerated
+  as hygiene debt]**
 - Accelerants 1/2/3/6/10 (TODO41 waiver required): one-spec compiler,
   `uisg impact`, journey recorder, testId codemod, explain (explain pulled
   forward to §3.8 — read-only, no new harness) **[landed #24]**. Accelerant 5 (watch-mode
@@ -1822,7 +1926,7 @@ gitignored local artifacts (U4) — never commit them; bundles live in
 export of the graph variant store: regenerate it via any variants mutation
 (check fails when stale, U2).
 
-## 6. Acceptance criteria (this plan; numbers current at #35)
+## 6. Acceptance criteria (this plan; numbers current at #36)
 
 - **Promotion integrity:** every `promoted` variant has a rendering
   difference, a journey assertion, a matrix cell, and a
@@ -1911,6 +2015,16 @@ export of the graph variant store: regenerate it via any variants mutation
   quick-capture dispositions, none fabricated); ArrangeMenu
   outside-close now click-based + deferred registration (probe-proven
   tour race); archive CLI appends variant-archive records]**
+  **[#36: dead topics deleted (quick-capture-shortcuts, smart-views);
+  tags-and-filters/templates/chat-basics/encrypted-chat/connect-network
+  performable (15/22 topics; guided spec 13/13 — tag chip + palette,
+  template saved toast, identity prompt, embedded-settings npub);
+  settings-underlay architecture landed for the remaining 7 settings
+  topics (remodels owed, §2s Remaining); executor `key` action +
+  TagInput blur-collapse removal + DropdownMenu deferred click-close
+  (probe-proven tour races); stateMatrix.spec.ts deleted —
+  typecheck:test parse blocker paid, 45 pre-existing errors in 18
+  untouched files now enumerated]**
 - **Metrics:** zero planned metric nodes (§3.7) **[met #24: 13 planned
   deleted with revival costs recorded; 13 implemented+wired]**; axe
   critical/serious 0; typecheck 0; time-to-first-match ≤ golden-path

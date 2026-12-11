@@ -6,6 +6,7 @@ export interface DropdownMenuItem {
     onClick: () => void;
     disabled?: boolean;
     variant?: 'default' | 'danger';
+    testId?: string;
 }
 
 export interface DropdownMenuProps {
@@ -20,18 +21,21 @@ export function DropdownMenu({trigger, items, align = 'right', className = ''}: 
     const containerRef = useRef<HTMLDivElement>(null);
     const dropdownRef = useRef<HTMLDivElement>(null);
 
+    // Click (not mousedown) close, deferred by a macrotask: a tour's
+    // Continue click must reach the executor's item click during React
+    // dispatch before this closes the menu, and the opening click's own
+    // bubble must not close the just-opened menu (TODO46 #36, cf. #35).
     useEffect(() => {
+        if (!isOpen) return;
         const handleClickOutside = (event: MouseEvent) => {
             if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
                 setIsOpen(false);
             }
         };
-
-        if (isOpen) {
-            document.addEventListener('mousedown', handleClickOutside);
-        }
+        const timer = setTimeout(() => document.addEventListener('click', handleClickOutside), 0);
         return () => {
-            document.removeEventListener('mousedown', handleClickOutside);
+            clearTimeout(timer);
+            document.removeEventListener('click', handleClickOutside);
         };
     }, [isOpen]);
 
@@ -72,6 +76,7 @@ export function DropdownMenu({trigger, items, align = 'right', className = ''}: 
                             key={index}
                             type="button"
                             role="menuitem"
+                            data-testid={item.testId}
                             onClick={() => !item.disabled && handleItemClick(item.onClick)}
                             disabled={item.disabled}
                             className={`

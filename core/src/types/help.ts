@@ -36,7 +36,7 @@ export interface HelpTarget {
 }
 
 export interface HelpAction {
-  type: 'click' | 'fill' | 'hover' | 'scroll' | 'wait' | 'navigate';
+  type: 'click' | 'fill' | 'hover' | 'scroll' | 'wait' | 'navigate' | 'key';
   value?: string;
   options?: Record<string, unknown>;
 }

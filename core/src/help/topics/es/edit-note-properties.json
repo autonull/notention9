@@ -69,7 +69,7 @@
       "validation": { "type": "elementExists", "target": { "selector": "[aria-label^=\"Edit detail mood\"]" } }
     }
   ],
-  "relatedTopics": ["create-first-note", "tags-and-filters", "property-types-reference", "smart-views"],
+  "relatedTopics": ["create-first-note", "tags-and-filters", "property-types-reference"],
   "videoId": "semantic-capture",
   "version": 1,
   "locale": "es"

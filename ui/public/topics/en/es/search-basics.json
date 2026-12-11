@@ -53,7 +53,7 @@
       "description": "Las búsquedas recientes aparecen debajo del campo de entrada para reutilización rápida"
     }
   ],
-  "relatedTopics": ["tags-and-filters", "smart-views", "command-palette", "keyboard-shortcuts-reference"],
+  "relatedTopics": ["tags-and-filters", "command-palette", "keyboard-shortcuts-reference"],
   "videoId": "semantic-capture",
   "version": 1,
   "locale": "es"

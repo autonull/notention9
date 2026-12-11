@@ -54,6 +54,7 @@ export function EditorControls({
             label: 'Insert template',
             icon: CubeIcon,
             onClick: onInsertTemplate,
+            testId: 'editor-insert-template',
         }] : []),
         ...(onMagic ? [{
             label: 'Magic align',
@@ -64,6 +65,7 @@ export function EditorControls({
             label: 'Save as template',
             icon: DocumentDuplicateIcon,
             onClick: onSaveTemplate,
+            testId: 'editor-save-template',
         }] : []),
         ...(onCopyContent ? [{
             label: 'Copy content',
@@ -117,6 +119,7 @@ export function EditorControls({
                             size="sm"
                             tooltip="More actions"
                             tooltipPosition="bottom"
+                            data-testid="editor-more-actions"
                         />
                     }
                     items={menuItems}

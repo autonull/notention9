@@ -65,7 +65,7 @@
       "autoAdvance": true
     }
   ],
-  "relatedTopics": ["semantic-matching", "templates", "quick-capture-shortcuts", "automation-basics"],
+  "relatedTopics": ["semantic-matching", "templates", "automation-basics"],
   "videoId": "bidirectional-match",
   "version": 1,
   "locale": "en"

@@ -108,11 +108,11 @@
     "id": "encrypted-chat",
     "title": "Encrypted Chat",
     "category": "network",
-    "description": "Deep dive into end-to-end encrypted messaging with Nostr NIP-44",
+    "description": "How Nostr chat encryption works, and its limits",
     "tags": [
       "chat",
       "encryption",
-      "nip-44",
+      "nip-04",
       "privacy",
       "messaging",
       "security"
@@ -196,20 +196,6 @@
     "difficulty": "intermediate"
   },
   {
-    "id": "quick-capture-shortcuts",
-    "title": "Quick Capture Shortcuts",
-    "category": "getting-started",
-    "description": "Master keyboard shortcuts for rapid note capture",
-    "tags": [
-      "shortcuts",
-      "keyboard",
-      "productivity",
-      "quick-capture"
-    ],
-    "estimatedTime": 0,
-    "difficulty": "beginner"
-  },
-  {
     "id": "relay-management",
     "title": "Relay Management",
     "category": "network",
@@ -288,31 +274,14 @@
     "difficulty": "advanced"
   },
   {
-    "id": "smart-views",
-    "title": "Smart Views",
-    "category": "core-skills",
-    "description": "Create dynamic, saved views that automatically update based on filters",
-    "tags": [
-      "views",
-      "saved-views",
-      "dynamic",
-      "filters",
-      "organization"
-    ],
-    "estimatedTime": 0,
-    "difficulty": "intermediate"
-  },
-  {
     "id": "tags-and-filters",
     "title": "Tags and Filters",
     "category": "core-skills",
-    "description": "Organize and find notes using tags and advanced filters",
+    "description": "Add tags under a note title and find notes by tag",
     "tags": [
       "tags",
-      "filters",
       "search",
-      "organization",
-      "views"
+      "organization"
     ],
     "estimatedTime": 0,
     "difficulty": "intermediate"
@@ -321,13 +290,12 @@
     "id": "templates",
     "title": "Note Templates",
     "category": "core-skills",
-    "description": "Use and create templates for consistent note structures",
+    "description": "Save any note as a template and insert it with the slash menu",
     "tags": [
       "templates",
       "structure",
       "consistency",
-      "quick-capture",
-      "describe-it"
+      "slash-menu"
     ],
     "estimatedTime": 0,
     "difficulty": "beginner"

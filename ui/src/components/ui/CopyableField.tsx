@@ -7,12 +7,14 @@ export interface CopyableFieldProps {
     label: string;
     value: string;
     isSecret?: boolean;
+    testId?: string;
 }
 
 export function CopyableField({
     label,
     value,
     isSecret = false,
+    testId,
 }: CopyableFieldProps) {
     const {addToast} = useToast();
     const [visible, setVisible] = useState(!isSecret);
@@ -23,7 +25,7 @@ export function CopyableField({
     };
 
     return (
-        <div>
+        <div data-testid={testId}>
             <label className="block text-sm font-medium text-neutral-400 mb-1">
                 {label}
             </label>

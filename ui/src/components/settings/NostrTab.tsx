@@ -119,7 +119,7 @@ export function NostrTab({
                             Your keys are stored locally on this device. Keep your private key
                             safe and do not share it.
                         </p>
-                        <CopyableField label="Public Key (npub)" value={npub}/>
+                        <CopyableField label="Public Key (npub)" value={npub} testId="nostr-npub-field"/>
                         <CopyableField label="Private Key (nsec)" value={nsec} isSecret/>
                         <Button
                             onClick={() => setShowLogoutConfirm(true)}
@@ -141,6 +141,7 @@ export function NostrTab({
                                 variant="primary"
                                 className="mx-auto"
                                 icon={KeyIcon}
+                                data-testid="nostr-generate-keys"
                             >
                                 Generate New Keys
                             </Button>

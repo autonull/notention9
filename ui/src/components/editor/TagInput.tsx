@@ -49,11 +49,9 @@ export function TagInput({
         onChange(tags.filter((tag) => tag !== tagToRemove));
     };
 
-    const handleBlur = () => {
-        if (!input.trim()) {
-            setIsExpanded(false);
-        }
-    };
+    // No blur-collapse (TODO46 #36): the input stays until Enter commits
+    // or Escape collapses, so defocusing (e.g. clicking away) never
+    // unmounts a half-typed tag.
 
     return (
         <div className={`flex min-w-0 flex-wrap items-center gap-1.5 ${className}`}>
@@ -61,6 +59,7 @@ export function TagInput({
             {tags.map((tag) => (
                 <span
                     key={tag}
+                    data-testid="tag-chip"
                     className="flex shrink-0 items-center gap-1 rounded-md border border-[var(--app-line)] bg-[var(--app-raised)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--app-muted)]"
                 >
                     {tag}
@@ -77,11 +76,11 @@ export function TagInput({
                 <div className="flex min-w-[120px] flex-grow items-center gap-1">
                     <input
                         ref={inputRef}
+                        data-testid="tag-input"
                         type="text"
                         value={input}
                         onChange={(e) => setInput(e.target.value)}
                         onKeyDown={handleKeyDown}
-                        onBlur={handleBlur}
                         placeholder="Add tags…"
                         className="min-w-[80px] flex-grow bg-transparent text-[12px] text-[var(--app-text-secondary)] placeholder:text-[var(--app-faint)] focus:outline-none"
                     />
@@ -99,6 +98,7 @@ export function TagInput({
             ) : (
                 <button
                     type="button"
+                    data-testid="tag-add-button"
                     onClick={() => {
                         setIsExpanded(true);
                         requestAnimationFrame(() => inputRef.current?.focus());

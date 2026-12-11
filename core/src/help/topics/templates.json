@@ -1,59 +1,71 @@
 {
   "id": "templates",
-  "title": "Note Templates",
+  "title": "Templates",
   "category": "core-skills",
-  "description": "Use and create templates for consistent note structures",
+  "description": "Save any note as a template and insert it with the slash menu",
   "difficulty": "beginner",
   "estimatedTimeMinutes": 4,
-  "tags": ["templates", "structure", "consistency", "quick-capture", "describe-it"],
+  "tags": ["templates", "structure", "consistency", "slash-menu"],
   "steps": [
     {
       "id": "step-1",
       "type": "explanation",
-      "title": "Built-in Templates",
-      "description": "Notention includes templates for meetings, daily notes, project plans, decisions, and more."
+      "title": "Templates Are Your Own Saved Notes",
+      "description": "No built-in template library ships with Notention. Any note can become a named template: save it once, then insert it into other notes with the slash menu."
     },
     {
       "id": "step-2",
       "type": "action",
-      "title": "Use a Template",
-      "description": "Type /meeting in quick capture or the editor to insert the meeting template",
-      "target": { "testId": "quick-capture-editor" },
-      "action": { "type": "fill", "value": "/meeting" },
+      "title": "Open a Note",
+      "description": "Click the first note in the history list to open it in the editor",
+      "target": { "selector": "[aria-label=\"Note history\"] [data-row=\"true\"]" },
+      "action": { "type": "click" },
       "autoAdvance": true
     },
     {
       "id": "step-3",
       "type": "action",
-      "title": "Browse Templates",
-      "description": "Open Command Palette (Ctrl+K) and search 'Template:' to see all available",
-      "target": { "testId": "command-palette" },
+      "title": "Open the Editor Menu",
+      "description": "Click the 'More actions' menu in the editor toolbar",
+      "target": { "testId": "editor-more-actions" },
       "action": { "type": "click" },
       "autoAdvance": true
     },
     {
       "id": "step-4",
-      "type": "explanation",
-      "title": "Create Custom Template",
-      "description": "Go to Settings → Templates to create your own with placeholders and default properties"
-    },
-    {
-      "id": "step-5",
       "type": "action",
-      "title": "Create Template",
-      "description": "Click 'New Template', name it 'Weekly Review', and define the structure",
-      "target": { "testId": "template-new-button" },
+      "title": "Save as Template",
+      "description": "Choose 'Save as template' from the menu",
+      "target": { "testId": "editor-save-template" },
       "action": { "type": "click" },
       "autoAdvance": true
     },
     {
+      "id": "step-5",
+      "type": "action",
+      "title": "Name the Template",
+      "description": "Type 'Weekly Review' as the template name",
+      "target": { "testId": "template-name-input" },
+      "action": { "type": "fill", "value": "Weekly Review" },
+      "autoAdvance": true
+    },
+    {
       "id": "step-6",
+      "type": "action",
+      "title": "Save",
+      "description": "Click 'Save Template' — a confirmation toast shows the template was saved",
+      "target": { "testId": "template-save-button" },
+      "action": { "type": "click" },
+      "autoAdvance": true
+    },
+    {
+      "id": "step-7",
       "type": "explanation",
-      "title": "Template Variables",
-      "description": "Use {{date}}, {{time}}, {{title}}, {{cursor}} as placeholders that auto-fill on use"
+      "title": "Insert It Later",
+      "description": "In any editor, type /Weekly Review and pick the template from the slash menu to insert its content. The editor menu's 'Insert template' instead lists ontology templates — none ship by default."
     }
   ],
-  "relatedTopics": ["quick-capture-shortcuts", "describe-it-basics", "create-first-note", "command-palette"],
+  "relatedTopics": ["describe-it-basics", "create-first-note", "command-palette", "keyboard-shortcuts-reference"],
   "version": 1,
   "locale": "en"
 }

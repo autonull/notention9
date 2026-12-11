@@ -9,6 +9,20 @@ import {LoadingSpinner} from './ui/icons';
 import {NotesView} from './views/NotesView';
 import {SettingsView} from './views/SettingsView';
 import {HelpView} from './views/HelpView';
+import {useHelp} from '../hooks/useHelp';
+
+// Topics whose steps act on the settings view (TODO46 #36): the help
+// overlay mounts that view underneath instead of the notes view.
+const SETTINGS_TOPIC_IDS = new Set([
+    'agent-capabilities',
+    'automation-basics',
+    'connect-network',
+    'metaphor-plugins',
+    'nostr-keys',
+    'relay-management',
+    'skill-management',
+    'skills-and-ontology',
+]);
 
 const GraphEditor = React.lazy(() => import('../dev/GraphEditor').then(m => ({ default: m.GraphEditor })));
 const TemplatePlayground = React.lazy(() => import('../dev/TemplatePlayground').then(m => ({ default: m.TemplatePlayground })));
@@ -22,6 +36,7 @@ interface MainViewProps {
 export function MainView({loading = false}: MainViewProps) {
     const {activeView, uisgMode} = useView();
     const {settingsLoading} = useSettings();
+    const {currentTopicId} = useHelp();
 
     useBackgroundMatcher();
     useChatNotifications();
@@ -40,12 +55,17 @@ export function MainView({loading = false}: MainViewProps) {
     }
 
     if (activeView === 'help') {
-        // Overlay mount (TODO46 #33): guided topic steps act on shipped
-        // views, so the notes view stays mounted underneath the help
-        // panel and executor targets remain in the document.
+        // Overlay mount (TODO46 #33, settings #36): guided topic steps
+        // act on shipped views, so the topic's view stays mounted
+        // underneath the help panel and executor targets remain in the
+        // document. Settings topics mount the settings view embedded
+        // (tab clicks do not switch the main view away from help).
+        const underlay = SETTINGS_TOPIC_IDS.has(currentTopicId ?? '')
+            ? <SettingsView embedded/>
+            : <NotesView/>;
         return (
             <>
-                <NotesView/>
+                {underlay}
                 <div className="fixed inset-y-0 right-0 z-[600] flex w-[min(640px,94vw)] flex-col overflow-y-auto border-l border-[var(--app-border)] bg-[var(--app-bg)] shadow-2xl" data-testid="help-overlay">
                     <HelpView/>
                 </div>

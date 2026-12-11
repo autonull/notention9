@@ -38,6 +38,33 @@ describe('StepExecutor fill', () => {
         expect(element.dispatchEvent).toHaveBeenCalledTimes(2);
     });
 
+    it('dispatches keydown/keyup for a key action', async () => {
+        const keyTopic = {
+            ...topic,
+            steps: [{
+                id: 'step-1',
+                type: 'action',
+                title: 'Press Enter',
+                description: 'Press Enter',
+                target: {testId: 'tag-input'},
+                action: {type: 'key', value: 'Enter'},
+            }],
+        } as unknown as HelpTopic;
+        const events: Array<{type: string, key?: string}> = [];
+        const element = {
+            dispatchEvent: (event: {type: string, key?: string}) => { events.push(event); return true; },
+        };
+        const executor = new StepExecutor(
+            {getTopic: () => keyTopic} as never,
+            {findElement: () => element as never},
+        );
+        await executor.startTopic('test-topic');
+        const result = await executor.executeCurrentStep();
+        expect(result.success).toBe(true);
+        expect(events.map(e => e.type)).toEqual(['keydown', 'keyup']);
+        expect(events[0].key).toBe('Enter');
+    });
+
     it('reports failure when the fill target is absent', async () => {
         const executor = new StepExecutor(
             {getTopic: () => topic} as never,

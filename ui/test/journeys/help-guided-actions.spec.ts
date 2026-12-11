@@ -275,3 +275,90 @@ test('keyboard-shortcuts-reference: lists the shipped bindings', async ({page}) 
     await expect(inStep('Go to Settings → Shortcuts to customize or disable any shortcut')).toBeVisible();
     await advanceTo(page, 'Topic Completed!');
 });
+
+test('tags-and-filters: adds a tag chip and finds the note by searching the tag', async ({page}) => {
+    await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/help'});
+    await page.getByTestId('sidebar-topic-tags-and-filters').click();
+    await expect(page.getByText('Step 1 of 12', {exact: true})).toBeVisible();
+
+    await advanceTo(page, 'Step 2 of 12');
+    await expect(page.getByTestId('note-title-input')).toBeVisible();
+    await advanceTo(page, 'Step 3 of 12');
+    await expect(page.getByTestId('note-title-input')).toHaveValue('Tag tour note');
+    await advanceTo(page, 'Step 4 of 12');
+    await expect(page.getByTestId('tag-input')).toBeVisible();
+    await advanceTo(page, 'Step 5 of 12');
+    await expect(page.getByTestId('tag-input')).toHaveValue('project-alpha');
+    await advanceTo(page, 'Step 6 of 12');
+    await advanceTo(page, 'Step 7 of 12');
+    // Enter committed the tag: the chip renders under the title.
+    await expect(page.getByTestId('tag-chip')).toBeVisible();
+    await expect(page.getByTestId('tag-chip')).toContainText('project-alpha');
+    await advanceTo(page, 'Step 8 of 12');
+    await advanceTo(page, 'Step 9 of 12');
+    // Back in the list the header (and its search button) is mounted again.
+    await expect(page.getByTestId('note-title-input')).toBeHidden();
+    await advanceTo(page, 'Step 10 of 12');
+    await advanceTo(page, 'Step 11 of 12');
+    await expect(page.getByTestId('command-palette-input')).toHaveValue('project-alpha');
+    // Palette results include the just-tagged note (tag-text scoring).
+    await expect(page.getByRole('option', {name: /Tag tour note/})).toBeVisible();
+    await advanceTo(page, 'Step 12 of 12');
+    await advanceTo(page, 'Topic Completed!');
+});
+
+test('templates: saves the open note as a named template', async ({page}) => {
+    await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/help'});
+    await page.getByTestId('sidebar-topic-templates').click();
+    await expect(page.getByText('Step 1 of 7', {exact: true})).toBeVisible();
+
+    await advanceTo(page, 'Step 2 of 7');
+    await expect(page.getByTestId('note-title-input')).toBeVisible();
+    await advanceTo(page, 'Step 3 of 7');
+    await expect(page.getByTestId('editor-save-template')).toBeVisible();
+    await advanceTo(page, 'Step 4 of 7');
+    await expect(page.getByTestId('template-name-input')).toBeVisible();
+    await advanceTo(page, 'Step 5 of 7');
+    await expect(page.getByTestId('template-name-input')).toHaveValue('Weekly Review');
+    await advanceTo(page, 'Step 6 of 7');
+    // Save committed through the shipped modal: toast confirms, modal closes.
+    await expect(page.getByText('Saved as template: Weekly Review')).toBeVisible();
+    await expect(page.getByTestId('template-name-input')).toBeHidden();
+    await advanceTo(page, 'Step 7 of 7');
+    await advanceTo(page, 'Topic Completed!');
+});
+
+test('chat-basics: chat tab shows the identity prompt without a keypair', async ({page}) => {
+    await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/help'});
+    await page.getByTestId('sidebar-category-network').click();
+    await page.getByTestId('sidebar-topic-chat-basics').click();
+    await expect(page.getByText('Step 1 of 6', {exact: true})).toBeVisible();
+
+    await advanceTo(page, 'Step 2 of 6');
+    await expect(page.getByTestId('note-title-input')).toBeVisible();
+    await advanceTo(page, 'Step 3 of 6');
+    await advanceTo(page, 'Step 4 of 6');
+    await expect(page.getByTestId('connect-identity-prompt')).toBeVisible();
+    await advanceTo(page, 'Step 5 of 6');
+    await advanceTo(page, 'Step 6 of 6');
+    await advanceTo(page, 'Topic Completed!');
+});
+
+test('connect-network: generates an identity in the embedded settings view', async ({page}) => {
+    await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/help'});
+    await page.getByTestId('sidebar-category-network').click();
+    await page.getByTestId('sidebar-topic-connect-network').click();
+    await expect(page.getByText('Step 1 of 6', {exact: true})).toBeVisible();
+
+    await advanceTo(page, 'Step 2 of 6');
+    // Embedded settings underlay (#36): directory tab is in the document.
+    await expect(page.getByTestId('setting-nostr')).toBeVisible();
+    await advanceTo(page, 'Step 3 of 6');
+    await advanceTo(page, 'Step 4 of 6');
+    // Arrival at Step 4 already clicked Generate: the npub field replaces the button.
+    await expect(page.getByTestId('nostr-npub-field')).toBeVisible();
+    await advanceTo(page, 'Step 5 of 6');
+    await expect(page.getByTestId('nostr-npub-field').locator('input')).toHaveValue(/^npub1/);
+    await advanceTo(page, 'Step 6 of 6');
+    await advanceTo(page, 'Topic Completed!');
+});

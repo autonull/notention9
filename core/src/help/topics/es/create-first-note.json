@@ -33,7 +33,7 @@
       "validation": { "type": "elementExists", "target": { "testId": "note-item-selected" } }
     }
   ],
-  "relatedTopics": ["quick-capture-shortcuts", "edit-note-properties", "tags-and-filters"],
+  "relatedTopics": ["edit-note-properties", "tags-and-filters"],
   "version": 1,
   "locale": "es"
 }

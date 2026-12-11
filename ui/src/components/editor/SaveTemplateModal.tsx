@@ -30,6 +30,7 @@ export function SaveTemplateModal({
                 <div>
                     <Input
                         label="Template Name"
+                        data-testid="template-name-input"
                         type="text"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
@@ -51,6 +52,7 @@ export function SaveTemplateModal({
                         onClick={handleSave}
                         disabled={!name.trim()}
                         variant="primary"
+                        data-testid="template-save-button"
                     >
                         Save Template
                     </Button>

@@ -198,6 +198,18 @@ export class StepExecutor {
         }
         return { success: false, error: 'Element not found', shouldAutoAdvance: false };
       }
+      case 'key': {
+        const element = this.context.findElement?.(step.target!);
+        const key = value ?? (options?.key as string | undefined);
+        if (!element || !key) return { success: false, error: !element ? 'Element not found' : 'No key defined', shouldAutoAdvance: false };
+        for (const type of ['keydown', 'keyup'] as const) {
+          const KeyboardCtor = globalThis.KeyboardEvent;
+          element.dispatchEvent(KeyboardCtor
+            ? new KeyboardCtor(type, { key, bubbles: true, cancelable: true })
+            : Object.assign(new Event(type, { bubbles: true, cancelable: true }), { key }));
+        }
+        return { success: true, shouldAutoAdvance: true };
+      }
       case 'hover': {
         const element = this.context.findElement?.(step.target!);
         if (element) {
