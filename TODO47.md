@@ -10,16 +10,16 @@ Tier coverage table (§3.11), open-decision history (§4), acceptance
 history (§6). Do not append continuations to TODO46 — new work lands
 here. TODO45 remains the older historical record, as before.
 
-**Gate baseline (verified 2026-12-11, #40):**
+**Gate baseline (verified 2026-12-11, #41):**
 `pnpm uisg check` CHECK OK (0 findings, sync 0, seeded regressions
 9/9, dead modules 0, variant audit OK, variants export current);
 `analyze --strict` 0; optimize 315 tests (+4 skipped); core 1213
 tests; UI tsc 0; `typecheck:test` 0 errors; UI batched suites pass;
 help-guided-actions + completion direct 26/26 (0 flaky — templates
 tippy hideOnClick flake fixed #40); help-system-completion matrix
-1/1 (`matrix_00MXIXJEX2EM7LNJ39ZG`); theme-matrix audit 10/10;
-`pnpm loop latency` n=1 p50 0.7s unchanged #40 (seeded tour session
-— instrument proof, not a baseline; §5 #39/#40).
+1/1 (`matrix_00MXIZ3EQ9KJIBN0KZVG`); theme-matrix audit 10/10;
+`pnpm loop latency` 14 events, n=1 p50 0.7s unchanged #41 (seeded
+tour session — instrument proof, not a baseline; §5 #39/#40/#41).
 
 **Efficiency rules (carried from TODO46):**
 1. Reuse existing journeys/commands; extend specs with env-gated
@@ -519,10 +519,12 @@ latency` 14 events, n=1, p50 0.7s (see §4).
 completion matrix 1/1 (`matrix_00MXIXJEX2EM7LNJ39ZG`); latency
 re-checked n=1.
 
-## 6. Remaining work after #40 (clarified)
+## 6. Remaining work after #41 (clarified)
 
-Everything actionable from #38/#39 was executed (#39 §5, #40 §5).
-What remains, in order — all conditional or external-trigger:
+Everything actionable from #38/#39 was executed (#39 §5, #40 §5);
+#41 re-audited every §6 item and found no revival trigger met
+(#41 §5). What remains, in order — all conditional or
+external-trigger:
 
 1. **§1.7 StrategyResolver revival** — no work until all three
    revival conditions met (named shipped consumer + observable
@@ -538,9 +540,55 @@ What remains, in order — all conditional or external-trigger:
    (relay-notes ingestion design); no code change owed until then.
 4. **Time-to-first-match baseline** — pairing proven #39 (tour
    session pairs, guided assertion guards regression; re-checked
-   #40). Still owed: real-user sessions forming a distribution
+   #40/#41). Still owed: real-user sessions forming a distribution
    before any ≤ golden-path-baseline claim; the seeded n=1 p50
    (0.7s) is instrument proof, not a baseline. Harvest path if
    needed: DataTab journal export, or browser journal via
    `test/support/journal.ts` (transport only — events must come
    from real shipped UI flows).
+
+**Continuation #41 record (2026-12-11) — full re-verification; no
+revival trigger met; one local scratch spec removed.**
+
+**Gate re-verification (identical numbers to #40):** uisg check
+OK 0 findings; analyze --strict 0; optimize 315 passed (+4
+skipped); core 1213; UI tsc 0; typecheck:test 0; UI batched pass;
+guided+completion direct 26/26 (0 flaky); theme-matrix 10/10;
+completion matrix 1/1 (`matrix_00MXIZ3EQ9KJIBN0KZVG`); latency
+14 events, n=1, p50 0.7s. `playwright --list`: 253 tests in 95
+files across the 7 projects — no file outside the project
+testMatch globs remains tracked.
+
+**test-load orphan audited + removed (local only):**
+`ui/test/test-load.spec.ts` (app-loads smoke: `[data-ready]` +
+title) matched no Playwright project (projects cover
+`journeys/**`, `audit/**`, `showcase/**`, `optimize/**` only).
+Audit: untracked and gitignored (`test-*.ts`, .gitignore:86) —
+local scratch, never part of the repo; its premise is real
+(`data-ready` ships in `AppShell.tsx:300`) but already waited on
+by `test/support/seed.ts`/`settle.ts` in every journey, so wiring
+it would add a redundant boot-only spec. Removed locally; no
+tracked diff. Orphan class of #38 Batch B / #39 profileRegistry
+is now closed for tracked files: every tracked spec matches a
+project.
+
+**§6 revival conditions re-audited — none met, no code change:**
+(1) StrategyResolver: `grep -rnw StrategyResolver ui/src`
+(.tsx/.ts) = 0 identifier consumers; the 13 `.tsx`
+hook-module hits (`useSurfaceVariant`/`useStrategy`/
+`StrategyProvider`) are unchanged — resolver-level selection
+only, no named shipped consumer with an observable rendered
+difference. (2) Gate-3 items: unchanged, not started.
+(3) nostrService: `saveNote`/`setUpsertCallback`/`findMatches`
+still definition-only in shipped code (grep #41; `setIdentity`/
+`setRelays` keep their #38 SettingsProvider caller); publish
+path still via `NostrNetworkProvider`. (4) Latency: unchanged
+n=1 seeded sample — still instrument proof, not a baseline; no
+≤ golden-path claim made.
+
+**Topic coverage re-checked:** all 22 EN topics have guided
+specs (create-first-note via help-system-completion); skip
+markers in `ui/test` are env-gated only (`NOTENTION_MCP_URL`,
+`NOTENTION_REPLAY_RUN_ID`, conditional keyboard-navigation
+skip) — no actionable smalls remain in the #38–#40 classes
+(orphans, dangling refs, prose-only performable steps).
