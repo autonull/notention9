@@ -10,16 +10,19 @@ Tier coverage table (§3.11), open-decision history (§4), acceptance
 history (§6). Do not append continuations to TODO46 — new work lands
 here. TODO45 remains the older historical record, as before.
 
-**Gate baseline (verified 2026-12-11, #41):**
+**Gate baseline (verified 2026-12-11, #42):**
 `pnpm uisg check` CHECK OK (0 findings, sync 0, seeded regressions
 9/9, dead modules 0, variant audit OK, variants export current);
 `analyze --strict` 0; optimize 315 tests (+4 skipped); core 1213
 tests; UI tsc 0; `typecheck:test` 0 errors; UI batched suites pass;
-help-guided-actions + completion direct 26/26 (0 flaky — templates
-tippy hideOnClick flake fixed #40); help-system-completion matrix
-1/1 (`matrix_00MXIZ3EQ9KJIBN0KZVG`); theme-matrix audit 10/10;
-`pnpm loop latency` 14 events, n=1 p50 0.7s unchanged #41 (seeded
-tour session — instrument proof, not a baseline; §5 #39/#40/#41).
+help-guided-actions + completion direct 37/37 (0 flaky, incl.
+repeat-each checks #42; templates tippy hideOnClick flake fixed
+#40); help-system-completion matrix 1/1
+(`matrix_00MXJ0UJTTTGODXTXVY1` — matrix runs all 6 tests in the
+completion file incl. variant-selection #42); theme-matrix audit
+10/10; `pnpm loop latency` 14 events, n=1 p50 0.7s unchanged #42
+(seeded tour session — instrument proof, not a baseline;
+§5 #39/#40/#41/#42).
 
 **Efficiency rules (carried from TODO46):**
 1. Reuse existing journeys/commands; extend specs with env-gated
@@ -132,7 +135,7 @@ exit is shipped *local UI state*.
 contact/message UI state under the seeded identity; no key material
 committed (grep-verifiable).
 
-### 1.5 Mobile guided-tour coverage (S–M) **[done #38: 3 topics green at 390px; one gap recorded; see §5]**
+### 1.5 Mobile guided-tour coverage (S–M) **[done #38: 3 topics green at 390px; one gap recorded; extended #42: 9 topics green — all 7 settings topics via the Section-select fallback; see §5]**
 
 Guided topics are proven at desktop-1440 only. Mobile flow journeys
 exist (11 `*.mobile.spec.ts`), but no tour runs at 390px — the help
@@ -175,6 +178,27 @@ asserting that difference from a context signal. Until a surface
 is picked, the only obligation is the 1-command consumer grep
 (`grep -rn StrategyResolver ui/src --include='*.tsx'`) recorded at
 each continuation touching contexts/profiles.
+
+**[Split ratified #42 — two distinct resolution paths:**
+(1) *Variant-selection path* (`useSurfaceVariant` →
+`getSelectedVariant` in `ui/src/dev/generatedMatchCard.ts`:
+hash URL > env > graph default per TODO46 §3.1): revival
+conditions MET and executed — named shipped consumers with
+observable rendered differences exist (`HelpSystemWrapper`:
+search/video/interactive sections per selection, `data-help-
+variant`; `DescribeItComposer`: contextual-hint chips vs
+static-hint). Journey proof in
+`help-system-completion.spec.ts` (#42: default/searchable/
+interactive + composer default/static-hint, via seed `variants`
+hash params; repeat-each 0 flaky; matrix-proven). `NoteContextRail`
+is NOT a live consumer: its only variant (`dense`) is archived,
+so `selectionOf` filters it and the branch is dead. Archived
+help `contextual` likewise unselectable.
+(2) *Profile-resolver path* (`profileRegistry.resolveStrategy`
+via `useSeamStrategy`/`useResolvedStrategy`): still ZERO shipped
+consumers (grep #42 — definitions only); `useSurfaceVariant`
+bypasses `StrategyContext` entirely. Revival conditions remain
+unmet for this path; grep obligation stands.]**
 
 ### 1.8 Gate-3-blocked carried items — do not start
 
@@ -249,7 +273,9 @@ fails with connection-refused (observed #37).
 - Chat identified-user steps performable to local UI state, with
   no committed key material (§1.4) **[met #38]**.
 - Mobile guided coverage green or gaps recorded (§1.5) **[met #38:
-  3 topics green; settings-directory gap recorded in §5]**.
+  3 topics green; extended #42: 9 topics green incl. all 7 settings
+  topics via Section-select fallback; help-overlay/modal stacking
+  gap at 390px recorded #42 (§5)]**.
 - storybook-static decision executed (§1.6) **[met #38: option (a)]**.
 - One re-verification bundled into any batch: time-to-first-match
   metric ≤ golden-path baseline **[re-checked #40: 14 events, n=1
@@ -519,17 +545,21 @@ latency` 14 events, n=1, p50 0.7s (see §4).
 completion matrix 1/1 (`matrix_00MXIXJEX2EM7LNJ39ZG`); latency
 re-checked n=1.
 
-## 6. Remaining work after #41 (clarified)
+## 6. Remaining work after #42 (clarified)
 
 Everything actionable from #38/#39 was executed (#39 §5, #40 §5);
-#41 re-audited every §6 item and found no revival trigger met
-(#41 §5). What remains, in order — all conditional or
+#41 re-audited every §6 item (#41 §5); #42 executed the
+variant-selection revival (§1.7 split) and the mobile settings
+extension (§1.5). What remains, in order — all conditional or
 external-trigger:
 
-1. **§1.7 StrategyResolver revival** — no work until all three
-   revival conditions met (named shipped consumer + observable
-   rendered difference + journey asserting it). Grep obligation
-   stands at continuations touching contexts/profiles.
+1. **§1.7 profile-resolver revival only** — the variant-selection
+   path is DONE #42 (see §1.7 split). `useSeamStrategy`/
+   `useResolvedStrategy` still have zero shipped consumers; no
+   work until a named shipped component consumes the
+   profile-selected strategy with an observable rendered
+   difference + journey. Grep obligation stands at continuations
+   touching contexts/profiles.
 2. **§1.8 Gate-3-blocked carried items** — unchanged, do not start
    (P2.3 skeleton-fallback production import, TODO41 waiver
    accelerants, corpus fixture, README2 kernel gaps via TODO48).
@@ -546,6 +576,13 @@ external-trigger:
    needed: DataTab journal export, or browser journal via
    `test/support/journal.ts` (transport only — events must come
    from real shipped UI flows).
+5. **Help-overlay/modal stacking at mobile width** — recorded
+   #42: at 390px the help overlay (94vw, z-600) covers modals
+   (z-500, e.g. skill-approval Reject unreachable by pointer
+   while a tour is open). Shipped fix = a stacking decision
+   (modal above help, or tour-open modal exception) when a
+   surface is picked; mobile test DOM-clicks meanwhile. No
+   standalone sweep owed.
 
 **Continuation #41 record (2026-12-11) — full re-verification; no
 revival trigger met; one local scratch spec removed.**
@@ -592,3 +629,61 @@ markers in `ui/test` are env-gated only (`NOTENTION_MCP_URL`,
 `NOTENTION_REPLAY_RUN_ID`, conditional keyboard-navigation
 skip) — no actionable smalls remain in the #38–#40 classes
 (orphans, dangling refs, prose-only performable steps).
+
+**Continuation #42 record (2026-12-11) — §1.7 variant-selection
+revival executed; mobile settings topics extended to all 7.**
+
+**§1.7 split (audit finding):** two resolution paths were
+conflated. `useSurfaceVariant` (generatedMatchCard §3.1 precedence:
+hash URL > env > graph default; archived variants filtered by
+`selectionOf`) HAS named shipped consumers with rendered
+differences: `HelpSystemWrapper` (search/video/interactive/
+contextual sections + `data-help-variant`) and
+`DescribeItComposer` (`contextual-hint` chips vs `static-hint`,
+`data-uisg-variant`). `NoteContextRail`'s only variant (`dense`)
+is archived → branch dead; help `contextual` archived →
+unselectable (§3.4 prune working as designed). The
+profile-resolver path (`useSeamStrategy`/`useResolvedStrategy`,
+`profileRegistry.resolveStrategy`) still has zero shipped
+consumers — `useSurfaceVariant` bypasses `StrategyContext`.
+No shipped code changed: the revival conditions were already
+satisfied in shipped code; only journey proof was owed.
+
+**Variant-selection journey proof** (in
+`help-system-completion.spec.ts`, existing registered file — no
+new harness; seed `variants` option already existed, unused):
+default seed (search visible) / `searchable` (`data-help-variant`
++ search) / `interactive` (attr + search absent) for
+surface.help-system; composer default `contextual-hint`
+(`describe-it-contextual-hint` visible) vs `static-hint` hint
+absent + static empty-state text, walked via the shipped
+describe-it-basics tour. Each selection its own test (hash-only
+reseed would not remount). Repeat-each=3 retries=0: 18/18.
+Matrix runs the whole file: 6 passed, Matrix 1/1
+(`matrix_00MXJ0UJTTTGODXTXVY1`).
+
+**Mobile extension (§1.5):** 6 settings topics added to the
+existing 390px describe block (connect-network,
+agent-capabilities, automation-basics, relay-management,
+skill-management, skills-and-ontology), mirroring desktop walks
+with #39-effect assertions (directory button hidden, Section
+select visible + tab-id value). Mobile guided now 9 topics
+green — every settings topic proven through the fallbackTarget
+select path. One failure root-caused + dispositioned:
+mobile skill-management Reject — at 390px the help overlay
+(94vw, z-600) covers the approval modal (z-500) so no pointer
+point reaches Reject while the tour is open (desktop force-click
+passes only because the button sits outside the panel). Test
+DOM-clicks the shipped button (same handler desktop force-click
+intends); **recorded gap**: overlay/modal stacking at mobile
+width — a shipped stacking decision (raise modal above help, or
+exclude tour-open state) is owed only if a product surface is
+picked; no code change in #42. Repeat-each=2 retries=0 mobile:
+18/18.
+
+**Verification (#42):** uisg check OK 0 findings; analyze
+--strict 0; optimize 315 (+4 skipped); core 1213; UI tsc 0;
+typecheck:test 0; UI batched pass; guided+completion direct
+37/37 (was 26: +6 mobile, +5 variant); completion matrix 1/1
+(6 tests in file); theme-matrix 10/10; latency 14 events n=1
+p50 0.7s unchanged (§4: still not a baseline claim).

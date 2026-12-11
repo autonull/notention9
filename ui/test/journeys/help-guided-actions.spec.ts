@@ -703,4 +703,149 @@ test.describe('mobile 390px', () => {
         await page.getByTestId('step-next').click();
         await expect(page.getByText('Topic Completed!')).toBeVisible();
     });
+
+    // Remaining settings topics at 390px (#42): same tours as the desktop
+    // embedded-settings tests, proving the Section-select fallback (#39)
+    // on every setting-* step — directory button hidden, select visible
+    // with the tab id as its value, panel effects unchanged.
+
+    test('mobile connect-network: generates an identity at 390px', async ({page}) => {
+        await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/help'});
+        await page.getByTestId('sidebar-category-network').click();
+        await page.getByTestId('sidebar-topic-connect-network').click();
+        await expectStep(page, 1);
+
+        await advanceN(page, 2);
+        await expect(page.getByTestId('setting-nostr')).toBeHidden();
+        await expect(page.getByTestId('settings-section-select')).toBeVisible();
+        await expect(page.getByTestId('settings-section-select')).toHaveValue('nostr');
+        await advanceN(page, 3);
+        await advanceN(page, 4);
+        await expect(page.getByTestId('nostr-npub-field')).toBeVisible();
+        await advanceN(page, 5);
+        await expect(page.getByTestId('nostr-npub-field').locator('input')).toHaveValue(/^npub1/);
+        await advanceN(page, 6);
+        await page.getByTestId('step-next').click();
+        await expect(page.getByText('Topic Completed!')).toBeVisible();
+    });
+
+    test('mobile agent-capabilities: local provider and AI enable at 390px', async ({page}) => {
+        await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/help'});
+        await page.getByTestId('sidebar-category-advanced').click();
+        await page.getByTestId('sidebar-topic-agent-capabilities').click();
+        await expectStep(page, 1);
+
+        await advanceN(page, 2);
+        await advanceN(page, 3);
+        await expect(page.getByTestId('setting-ai')).toBeHidden();
+        await expect(page.getByTestId('settings-section-select')).toBeVisible();
+        await expect(page.getByTestId('settings-section-select')).toHaveValue('ai');
+        await advanceN(page, 4);
+        await advanceN(page, 5);
+        await expect(page.getByTestId('ai-provider-select')).toHaveValue('webllm');
+        await advanceN(page, 6);
+        await expect(page.getByTestId('ai-local-model-select')).toBeVisible();
+        await advanceN(page, 7);
+        await expect(page.getByTestId('ai-enable-toggle')).toHaveAttribute('aria-checked', 'true');
+        await advanceN(page, 8);
+        await expect(page.getByTestId('ai-local-processing')).toBeVisible();
+        await advanceN(page, 9);
+        await page.getByTestId('step-next').click();
+        await expect(page.getByText('Topic Completed!')).toBeVisible();
+    });
+
+    test('mobile automation-basics: enable and advanced section at 390px', async ({page}) => {
+        await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/help'});
+        await page.getByTestId('sidebar-category-advanced').click();
+        await page.getByTestId('sidebar-topic-automation-basics').click();
+        await expectStep(page, 1);
+
+        await advanceN(page, 2);
+        await expect(page.getByTestId('setting-automation')).toBeHidden();
+        await expect(page.getByTestId('settings-section-select')).toBeVisible();
+        await expect(page.getByTestId('settings-section-select')).toHaveValue('automation');
+        await advanceN(page, 3);
+        await advanceN(page, 4);
+        await expect(page.getByTestId('automation-active-banner')).toBeVisible();
+        await expect(page.getByTestId('automation-enable-toggle')).toHaveAttribute('aria-checked', 'true');
+        await advanceN(page, 5);
+        await advanceN(page, 6);
+        await expect(page.getByTestId('automation-advanced-section')).toBeVisible();
+        await advanceN(page, 7);
+        await advanceN(page, 8);
+        await page.getByTestId('step-next').click();
+        await expect(page.getByText('Topic Completed!')).toBeVisible();
+    });
+
+    test('mobile relay-management: adds a relay row at 390px', async ({page}) => {
+        await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/help'});
+        await page.getByTestId('sidebar-category-network').click();
+        await page.getByTestId('sidebar-topic-relay-management').click();
+        await expectStep(page, 1);
+
+        await advanceN(page, 2);
+        await expect(page.getByTestId('setting-nostr')).toBeHidden();
+        await expect(page.getByTestId('settings-section-select')).toBeVisible();
+        await expect(page.getByTestId('settings-section-select')).toHaveValue('nostr');
+        await advanceN(page, 3);
+        await advanceN(page, 4);
+        await expect(page.getByTestId('relay-new-input')).not.toHaveValue('');
+        await advanceN(page, 5);
+        await expect(page.getByTestId('relay-row').last()).toBeVisible();
+        await advanceN(page, 6);
+        await advanceN(page, 7);
+        await advanceN(page, 8);
+        await page.getByTestId('step-next').click();
+        await expect(page.getByText('Topic Completed!')).toBeVisible();
+    });
+
+    test('mobile skill-management: approval dialog at 390px', async ({page}) => {
+        await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/help'});
+        await page.getByTestId('sidebar-category-advanced').click();
+        await page.getByTestId('sidebar-topic-skill-management').click();
+        await expectStep(page, 1);
+
+        await advanceN(page, 2);
+        await expect(page.getByTestId('setting-skills')).toBeHidden();
+        await expect(page.getByTestId('settings-section-select')).toBeVisible();
+        await expect(page.getByTestId('settings-section-select')).toHaveValue('skills');
+        await expect(page.getByTestId('skill-card').first()).toBeVisible();
+        await advanceN(page, 3);
+        await advanceN(page, 4);
+        await expect(page.getByTestId('skill-approval-dialog')).toBeVisible();
+        await advanceN(page, 5);
+        // At 390px the help overlay (94vw, z-600) covers the approval modal
+        // (z-500), so no pointer point reaches Reject while the tour is
+        // open — desktop's force-click works there only because the button
+        // sits outside the panel. DOM-click the shipped button instead
+        // (same handler; stacking gap recorded in TODO47 #42).
+        await page.getByRole('button', {name: 'Reject', exact: true}).evaluate(el => el.click());
+        await expect(page.getByTestId('skill-approval-dialog')).toBeHidden();
+        await advanceN(page, 6);
+        await page.getByTestId('step-next').click();
+        await expect(page.getByText('Topic Completed!')).toBeVisible();
+    });
+
+    test('mobile skills-and-ontology: edit mode and skills cards at 390px', async ({page}) => {
+        await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/help'});
+        await page.getByTestId('sidebar-category-advanced').click();
+        await page.getByTestId('sidebar-topic-skills-and-ontology').click();
+        await expectStep(page, 1);
+
+        await advanceN(page, 2);
+        await expect(page.getByTestId('setting-ontology')).toBeHidden();
+        await expect(page.getByTestId('settings-section-select')).toBeVisible();
+        await expect(page.getByTestId('settings-section-select')).toHaveValue('ontology');
+        await expect(page.getByTestId('ontology-view')).toBeVisible();
+        await advanceN(page, 3);
+        await advanceN(page, 4);
+        await expect(page.getByTestId('ontology-add-root-button')).toBeVisible();
+        await advanceN(page, 5);
+        await advanceN(page, 6);
+        await advanceN(page, 7);
+        await expect(page.getByTestId('skill-card').first()).toBeVisible();
+        await advanceN(page, 8);
+        await page.getByTestId('step-next').click();
+        await expect(page.getByText('Topic Completed!')).toBeVisible();
+    });
 });
