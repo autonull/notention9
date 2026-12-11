@@ -64,7 +64,7 @@ export function SkillApprovalDialog({
                     </label>
 
                     <div className="flex justify-end gap-3 pt-1">
-                        <Button variant="secondary" onClick={onReject}>
+                        <Button variant="secondary" onClick={onReject} data-testid="skill-approval-reject">
                             Reject
                         </Button>
                         <Button
@@ -74,7 +74,7 @@ export function SkillApprovalDialog({
                         >
                             {autoExecute ? '✓' : '☐'} Auto-execute
                         </Button>
-                        <Button variant="primary" onClick={() => onApprove(autoExecute)}>
+                        <Button variant="primary" onClick={() => onApprove(autoExecute)} data-testid="skill-approval-approve">
                             Approve &amp; Execute
                         </Button>
                     </div>

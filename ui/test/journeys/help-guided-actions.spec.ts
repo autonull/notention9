@@ -562,9 +562,9 @@ test('skill-management: test run raises the approval dialog in embedded settings
     // Arrival at the test-run step already clicked it: approval comes first.
     await expect(page.getByTestId('skill-approval-dialog')).toBeVisible();
     await advanceN(page, 5);
-    // Resolve the pending approval (the help panel sits above the modal, so
-    // the Reject click is forced past the overlay).
-    await page.getByRole('button', {name: 'Reject', exact: true}).click({force: true});
+    // Resolve the pending approval with a real pointer click (the Reject
+    // button sits left of the help panel at desktop width).
+    await page.getByTestId('skill-approval-reject').click();
     await expect(page.getByTestId('skill-approval-dialog')).toBeHidden();
     await advanceN(page, 6);
     await advanceTo(page, 'Topic Completed!');
@@ -814,12 +814,10 @@ test.describe('mobile 390px', () => {
         await advanceN(page, 4);
         await expect(page.getByTestId('skill-approval-dialog')).toBeVisible();
         await advanceN(page, 5);
-        // At 390px the help overlay (94vw, z-600) covers the approval modal
-        // (z-500), so no pointer point reaches Reject while the tour is
-        // open — desktop's force-click works there only because the button
-        // sits outside the panel. DOM-click the shipped button instead
-        // (same handler; stacking gap recorded in TODO47 #42).
-        await page.getByRole('button', {name: 'Reject', exact: true}).evaluate(el => (el as HTMLElement).click());
+        // At 390px the help overlay compacts to a top bar while a modal
+        // dialog is open (index.css :has() rule, #47), so Reject is
+        // reachable by a real pointer tap — no DOM-click workaround.
+        await page.getByTestId('skill-approval-reject').click();
         await expect(page.getByTestId('skill-approval-dialog')).toBeHidden();
         await advanceN(page, 6);
         await page.getByTestId('step-next').click();

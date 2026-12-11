@@ -58,15 +58,9 @@
     },
     {
       "id": "step-5",
-      "type": "validation",
+      "type": "explanation",
       "title": "Approval Dialog Shown",
-      "description": "Verify the Approval Required dialog opens, naming the skill and the actions it wants to perform",
-      "validation": {
-        "type": "elementExists",
-        "target": {
-          "testId": "skill-approval-dialog"
-        }
-      }
+      "description": "Verify the Approval Required dialog opens, naming the skill and the actions it wants to perform. Reject it to dismiss the dialog without running anything; the tour continues once it closes."
     },
     {
       "id": "step-6",

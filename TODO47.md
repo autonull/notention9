@@ -10,7 +10,7 @@ Tier coverage table (§3.11), open-decision history (§4), acceptance
 history (§6). Do not append continuations to TODO46 — new work lands
 here. TODO45 remains the older historical record, as before.
 
-**Gate baseline (verified 2026-12-11, #46):**
+**Gate baseline (verified 2026-12-11, #47):**
 `pnpm uisg check` CHECK OK (0 findings, sync 0, seeded regressions
 9/9, dead modules 0, variant audit OK, variants export current);
 `analyze --strict` 0; optimize 315 tests (+4 skipped); core 1213
@@ -20,19 +20,19 @@ the #44 "0 errors" header line was stale); UI batched suites pass;
 help-guided-actions + completion direct 37/37 retries=0 (incl.
 repeat-each checks #42; templates tippy hideOnClick flake fixed
 #40); help-system-completion matrix 1/1
-(`matrix_00MXJDUFEO3DPAF6WKJG` — matrix runs all 6 tests in the
+(`matrix_00MXJGNCBYOI2MG7NQGT` — matrix runs all 6 tests in the
 completion file incl. variant-selection #42); theme-matrix audit
 10/10; audit project full sweep 28/28 + showcase 48/48 (#43);
 desktop journeys sweep serial 68 pass / 1 skipped (keyboard
 conditional) / 0 fail retries=0 + mobile 16/16 (#45); combined
-journeys+mobile single invocation 122 tests: 119 pass / 1 skipped /
-2 browser-closed infra fails (both green isolated), respond
-cluster 0 fails, cluster repeat-each=5 retries=0 combined 45/45
-(#46 — §6 item 7 root-caused to a seed-settings overwrite race and
-fixed in `test/support/seed.ts` putVerified; §5 #46);
-`pnpm loop latency` 14 events, n=1 p50 0.7s unchanged #46
+journeys+mobile single invocation 122 tests: 121 pass / 1 skipped /
+0 fail retries=0 (#47 — §6 item 5 stacking fixed: help overlay
+compacts to a top bar on <640px while a modal is open, so modal
+actions and tour Continue stay simultaneously reachable; §6
+item 7 seed-settings race fix stands from #46);
+`pnpm loop latency` 14 events, n=1 p50 0.7s unchanged #47
 (seeded tour session — instrument proof, not a baseline;
-§5 #39–#46).
+§5 #39–#47).
 
 **Efficiency rules (carried from TODO46):**
 1. Reuse existing journeys/commands; extend specs with env-gated
@@ -285,14 +285,15 @@ fails with connection-refused (observed #37).
 - Mobile guided coverage green or gaps recorded (§1.5) **[met #38:
   3 topics green; extended #42: 9 topics green incl. all 7 settings
   topics via Section-select fallback; help-overlay/modal stacking
-  gap at 390px recorded #42 (§5)]**.
+  at 390px fixed #47 (§5 #47: compact top-bar panel while a modal
+  is open; mobile Reject now a real tap)]**.
 - storybook-static decision executed (§1.6) **[met #38: option (a)]**.
 - One re-verification bundled into any batch: time-to-first-match
   metric ≤ golden-path baseline **[re-checked #40: 14 events, n=1
   p50 0.7s unchanged (first paired sample #39, seeded tour
   session; guided assertion guards pairing). ≤ baseline NOT
   claimable until real sessions form a distribution — seeded p50
-  is not a baseline; see §5 #39/#40; re-checked #46 unchanged]**.
+  is not a baseline; see §5 #39/#40; re-checked #47 unchanged]**.
 - `pnpm uisg check` green on a fresh tree after every batch.
 
 Met criteria are not reopened: promotion integrity, legibility,
@@ -555,7 +556,7 @@ latency` 14 events, n=1, p50 0.7s (see §4).
 completion matrix 1/1 (`matrix_00MXIXJEX2EM7LNJ39ZG`); latency
 re-checked n=1.
 
-## 6. Remaining work after #46 (clarified)
+## 6. Remaining work after #47 (clarified)
 
 Everything actionable from #38/#39 was executed (#39 §5, #40 §5);
 #41 re-audited every §6 item (#41 §5); #42 executed the
@@ -569,8 +570,9 @@ picked the §6.7 surface: two-client remodel landed + green,
 golden-path matching cluster proven sound serially — parallel/
 combined-run contention dispositioned as remaining watch (§5,
 §6 item 7); #46 root-caused + fixed it (seed-settings overwrite
-race in `test/support/seed.ts`, §5 #46 — item 7 closed below).
-What remains, in order — all conditional or external-trigger:
+race in `test/support/seed.ts`, §5 #46 — item 7 closed below);
+#47 executed item 5 (mobile help/modal stacking, §5 #47). What
+remains, in order — all conditional or external-trigger:
 
 1. **§1.7 profile-resolver revival only** — the variant-selection
    path is DONE #42 (see §1.7 split). `useSeamStrategy`/
@@ -595,13 +597,14 @@ What remains, in order — all conditional or external-trigger:
    needed: DataTab journal export, or browser journal via
    `test/support/journal.ts` (transport only — events must come
    from real shipped UI flows).
-5. **Help-overlay/modal stacking at mobile width** — recorded
-   #42: at 390px the help overlay (94vw, z-600) covers modals
-   (z-500, e.g. skill-approval Reject unreachable by pointer
-   while a tour is open). Shipped fix = a stacking decision
-   (modal above help, or tour-open modal exception) when a
-   surface is picked; mobile test DOM-clicks meanwhile. No
-   standalone sweep owed.
+5. **Help-overlay/modal stacking at mobile width** **[done #47 —
+   on <640px the help overlay compacts to a top bar (max-height
+   30dvh, internally scrollable) while an `aria-modal` dialog is
+   open (index.css `:has()` rule), so dialog actions below it and
+   the tour's Continue inside it stay simultaneously reachable;
+   desktop stacking unchanged (panel z-600 over modal z-500, #33).
+   Mobile skill-management Reject is now a real pointer tap (no
+   DOM-click workaround). §5 #47.]**
 6. **ES guided-help locale wiring** — audited #43: shipped UI
    hardcodes `defaultLocale: 'en'` (`ui/src/lib/helpConfig.ts:28`)
    and `ui/public/topics/es/` does not exist (core carries only 5
@@ -1002,4 +1005,62 @@ core 1213 (one load-flake exit-1 run, rerun green); UI tsc 0;
 typecheck:test 0; UI batched pass; guided+completion direct
 37/37 retries=0; completion matrix 1/1
 (`matrix_00MXJDUFEO3DPAF6WKJG`); theme-matrix 10/10; latency
+n=1 p50 0.7s unchanged.
+
+**Continuation #47 record (2026-12-11) — §6 item 5 executed:
+mobile help/modal stacking fixed via compact panel; Reject is
+a real tap at 390px.**
+
+**Audit:** at 390×844 the help overlay is 367px wide × full
+height (94vw, z-600) over the approval modal (z-500): Reject
+centre hit-tests to panel content, Continue at y≈389. Guided
+renderer is manual-advance only (`HelpStepRenderer` wires no
+`onAutoAdvance`; topic `autoAdvance` flags are inert), so a
+tour MUST be able to tap Continue while a dialog is open —
+simultaneous reachability is the constraint, at every width.
+
+**Rejected (measured, reverted):** mobile-only modal raise
+(`z-[700] sm:z-[500]` on `Modal.tsx`) → mobile skill test 0/3:
+dialog raised above the panel covers Continue/backdrop and
+deadlocks the manual-advance flow at the dialog step. A
+topic-step merge alone cannot fix that either.
+
+**Fix (shipped):** `ui/src/index.css` — under 640px, while any
+`[role="dialog"][aria-modal="true"]` is open
+(`body:has(...)`), `[data-testid="help-overlay"]` compacts to
+a top bar (`bottom: auto; max-height: 30dvh`, internal scroll
+unchanged as before). Both the dialog (Reject at y≈730 clears
+the ≤253px bar) and Continue (inside the scrollable panel)
+stay reachable; no-modal and ≥640px layouts untouched.
+`SkillApprovalDialog` footer buttons gain
+`skill-approval-reject` / `skill-approval-approve` testids.
+Topic `skill-management` step-5 validation → explanation in
+both byte-identical EN copies (core + ui/public; no ES copy
+exists): after a legitimate Reject tap the dialog-exists
+validation is unsatisfiable, so it no longer gates advance.
+
+**Spec:** desktop skill-management force-click → real click
+(Reject sits left of the panel at 1440px); mobile DOM-click →
+real tap on `skill-approval-reject` at 390px (same handler,
+now hit-testable) — the #42 DOM-click workaround is deleted.
+
+**Re-audits (#47):** StrategyResolver 0 `.tsx` consumers,
+unchanged (§6 item 1 trigger still unmet). `nostrService`
+`saveNote`/`subscribe`/`setUpsertCallback`/`findMatches`
+still 0 shipped callers (item 3). ES still en-only
+(`helpConfig.ts:28`, `ui/public/topics/` has only `en/`; item
+6 product decision unchanged). Gate-3 items not started
+(item 2). Latency n=1 p50 0.7s unchanged (item 4 still awaits
+real sessions).
+
+**Verification (#47):** skill-management desktop+mobile
+repeat-each=3 retries=0 → 6/6 (pre-fix mobile 0/3 under the
+rejected z-raise; DOM-click era mobile passed only via
+evaluate-click); guided+completion direct 37/37 retries=0;
+combined journeys+mobile full sweep retries=0: 122 tests,
+121 pass / 1 skipped (keyboard conditional) / 0 fail;
+uisg check OK 0 findings; analyze --strict 0; optimize 315
+(+4 skipped); core 1213; UI tsc 0; typecheck:test 0; UI
+batched pass; completion matrix 1/1
+(`matrix_00MXJGNCBYOI2MG7NQGT`); theme-matrix 10/10; latency
 n=1 p50 0.7s unchanged.
