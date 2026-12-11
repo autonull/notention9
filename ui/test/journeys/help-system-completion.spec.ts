@@ -85,7 +85,7 @@ test('help-system interactive variant hides search', async ({page}) => {
 // describe-it-basics tour to where the composer opens (step 3 arrival).
 
 const openComposer = async (page: import('@playwright/test').Page, variants?: Record<string, string>) => {
-    await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/help', variants});
+    await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/help', ...(variants ? {variants} : {})});
     await page.getByTestId('sidebar-category-ai-features').click();
     await page.getByTestId('sidebar-topic-describe-it-basics').click();
     await expect(page.getByText(/^Step 1 of \d+$/)).toBeVisible();

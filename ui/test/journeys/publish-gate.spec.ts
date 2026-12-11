@@ -1,6 +1,7 @@
 import {test, expect} from '@playwright/test';
 import {generateSecretKey} from 'nostr-tools';
 import {seed} from '../support/seed';
+import {RELAY_URL} from '../support/relay';
 import {isolateNetwork} from '../fixtures/routes';
 import {defaultSettings, property} from '../fixtures/workspace';
 
@@ -26,7 +27,7 @@ test('publish against the local relay with a disclosure preview', async ({page})
 
     await seed(page, {
         notes: [note],
-        settings: defaultSettings({nostr: {privkey, relays: ['ws://localhost:7000']}}),
+        settings: defaultSettings({nostr: {privkey, relays: [RELAY_URL]}}),
         hash: '#notes/journey-publish-note',
     });
 

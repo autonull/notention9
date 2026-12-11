@@ -10,22 +10,26 @@ Tier coverage table (§3.11), open-decision history (§4), acceptance
 history (§6). Do not append continuations to TODO46 — new work lands
 here. TODO45 remains the older historical record, as before.
 
-**Gate baseline (verified 2026-12-11, #44):**
+**Gate baseline (verified 2026-12-11, #45):**
 `pnpm uisg check` CHECK OK (0 findings, sync 0, seeded regressions
 9/9, dead modules 0, variant audit OK, variants export current);
 `analyze --strict` 0; optimize 315 tests (+4 skipped); core 1213
-tests; UI tsc 0; `typecheck:test` 0 errors; UI batched suites pass;
-help-guided-actions + completion direct 37/37 (0 flaky, incl.
+tests; UI tsc 0; `typecheck:test` 0 errors (2 pre-existing errors
+in the help specs found + fixed #45 — reproduced on a clean tree;
+the #44 "0 errors" header line was stale); UI batched suites pass;
+help-guided-actions + completion direct 37/37 retries=0 (incl.
 repeat-each checks #42; templates tippy hideOnClick flake fixed
 #40); help-system-completion matrix 1/1
-(`matrix_00MXJ49Q1AXORLCOE22O` — matrix runs all 6 tests in the
+(`matrix_00MXJ7NYMU13PTO0YZHX` — matrix runs all 6 tests in the
 completion file incl. variant-selection #42); theme-matrix audit
 10/10; audit project full sweep 28/28 + showcase 48/48 (#43);
-journeys+mobile sweeps #44 (desktop 62 pass / 9 fail
-dispositioned §5; mobile 16/16 after fix);
-`pnpm loop latency` 14 events, n=1 p50 0.7s unchanged #44
+desktop journeys sweep serial 68 pass / 1 skipped (keyboard
+conditional) / 0 fail retries=0 + mobile 16/16 (#45 — §6.7
+matching/respond cluster dispositioned §5; journeys project now
+`workers: 1`, mobile precedent);
+`pnpm loop latency` 14 events, n=1 p50 0.7s unchanged #45
 (seeded tour session — instrument proof, not a baseline;
-§5 #39–#44).
+§5 #39–#45).
 
 **Efficiency rules (carried from TODO46):**
 1. Reuse existing journeys/commands; extend specs with env-gated
@@ -285,7 +289,7 @@ fails with connection-refused (observed #37).
   p50 0.7s unchanged (first paired sample #39, seeded tour
   session; guided assertion guards pairing). ≤ baseline NOT
   claimable until real sessions form a distribution — seeded p50
-  is not a baseline; see §5 #39/#40]**.
+  is not a baseline; see §5 #39/#40; re-checked #45 unchanged]**.
 - `pnpm uisg check` green on a fresh tree after every batch.
 
 Met criteria are not reopened: promotion integrity, legibility,
@@ -548,7 +552,7 @@ latency` 14 events, n=1, p50 0.7s (see §4).
 completion matrix 1/1 (`matrix_00MXIXJEX2EM7LNJ39ZG`); latency
 re-checked n=1.
 
-## 6. Remaining work after #44 (clarified)
+## 6. Remaining work after #45 (clarified)
 
 Everything actionable from #38/#39 was executed (#39 §5, #40 §5);
 #41 re-audited every §6 item (#41 §5); #42 executed the
@@ -557,8 +561,12 @@ extension (§1.5); #43 swept audit+showcase (one shipped
 loading-state bug fixed, §5) and dispositioned ES guided
 coverage as a product wiring decision (§6 item 6); #44 swept
 journeys+mobile projects (export-metrics deleted as vacuous,
-one spec race fixed, matching cluster dispositioned §5). What
-remains, in order — all conditional or external-trigger:
+one spec race fixed, matching cluster dispositioned §5); #45
+picked the §6.7 surface: two-client remodel landed + green,
+golden-path matching cluster proven sound serially — parallel/
+combined-run contention dispositioned as remaining watch (§5,
+§6 item 7). What remains, in order — all conditional or
+external-trigger:
 
 1. **§1.7 profile-resolver revival only** — the variant-selection
    path is DONE #42 (see §1.7 split). `useSeamStrategy`/
@@ -600,21 +608,23 @@ remains, in order — all conditional or external-trigger:
    ship ES index/topics + partial-catalogue sidebar behaviour
    for the 17 untranslated topics), then ES guided journeys can
    mirror EN. No test-only path exists; do not fake one.
-7. **Matching/respond known-red cluster** — `golden-path.spec.ts`
-   (respond→`matched` never lands, `Review this share` dialog
-   absent, accept/decline/view-response timeouts) and
-   `two-client-relay.spec.ts` (composed notes produce no
-   match-item) fail reproducibly (#44 sweep; known lineage
-   TODO46 #32). Mobile `match-and-respond` passes, so the gap is
-   desktop matching/respond semantics, not harness or relay.
-   Revival = matching-semantics surface picked (TODO48
-   Q-family: composed-note property encoding vs seeded demo
-   geometry, which guided semantic-matching proves works);
-   two-client helper remodel (shipped testids/first-run CTA)
-   was probed #44, worked end-to-end, and was reverted pending
-   semantics — reapply then. Parallel-run relay contention
-   (AggregateError under 20-file load, green isolated) is a
-   watch item under the same revival.
+7. **Parallel/combined-run contention watch** (matching/respond
+   cluster dispositioned #45, §5): `golden-path` + `two-client-relay`
+   are green serially per project (desktop sweep 68 pass / 0 fail
+   retries=0; mobile 16/16) — the #44 "semantics" disposition was
+   wrong for golden-path (seeded demo geometry matches 93%; the
+   Respond→receipt sequence loses its click under contention:
+   4 workers, or journeys+mobile projects in one invocation where
+   both processes are worker 0 sharing relay 7000 + the dev
+   server). Mitigations landed #45: per-worker `RELAY_URL` in seed
+   settings (was hardcoded `ws://localhost:7000`), journeys
+   `workers: 1`, wait-for-receipt-button before post-Respond
+   navigation. Revival = a runner-level fix picked as a surface
+   (per-project relay ports for combined invocations, or a
+   receipt-landing wait in a shared helper); until then run
+   sweeps per project (the documented gate commands do). The
+   #44 parallel relay-startup AggregateErrors (green isolated)
+   ride this same watch.
 
 **Continuation #41 record (2026-12-11) — full re-verification; no
 revival trigger met; one local scratch spec removed.**
@@ -832,3 +842,86 @@ core 1213; UI tsc 0; typecheck:test 0; UI batched pass;
 guided+completion direct 37/37; completion matrix 1/1
 (`matrix_00MXJ49Q1AXORLCOE22O`); theme-matrix 10/10;
 latency 14 events n=1 p50 0.7s unchanged.
+
+**Continuation #45 record (2026-12-11) — §6.7 surface picked:
+two-client remodel landed + green; golden-path cluster proven
+sound, contention dispositioned; per-worker relay wiring fixed;
+typecheck:test pre-existing errors fixed.**
+
+**Re-baseline (supersedes #44 matching disposition for
+golden-path):** the respond cluster (respond/accept/decline/
+review-sealed/view-toast) passes isolated and serially —
+seeded demo geometry matches at 93% and receipts land
+(`matched`→`committed`→`done`, `cancelled`). Failures appear
+only under contention (4 workers; or journeys+mobile in one
+invocation): error snapshots show `Status open` + generated
+card with the Respond button `[active]` but no receipt/toast —
+the click is lost before its receipt lands, not a matching-
+semantics gap (TODO48 Q-family composed-note encoding matches
+80% outgoing once composed through the shipped popup, below).
+One accept flake in 5 serial full-file runs pre-fix (immediate
+post-click `open()` navigation); wait-for-receipt fixes below
+landed for exactly that window. Probe (temporary spec,
+deleted): calm sampling lands receipt+toast 6/6 within 3s.
+
+**Fixes (test/config only; no shipped code changed):**
+- **Per-worker relay:** specs hardcoded `ws://localhost:7000`
+  in seed settings, bypassing the per-worker design
+  (`RELAY_URL` = 7000+`TEST_WORKER_INDEX`, set by Playwright
+  per worker; `seed()`'s `clearRelay` already per-worker).
+  All browsers thus shared relay 7000 regardless of worker.
+  Now `[RELAY_URL]`: golden-path ×10, match-and-respond.mobile
+  ×5, publish-gate, showcase gallery + demo-video.
+- **Journeys project `workers: 1`** (mobile precedent + config
+  comment): parallel workers lose the Respond click/receipt
+  and cross-talk relays. Full sweeps run per project.
+- **Wait-for-receipt before navigation:** accept/decline specs
+  (desktop + mobile) now assert the accept/decline button
+  visible (the receipt-landed effect) before `open()`.
+- **Text-style race root-caused:** click on `.ProseMirror` +
+  Ctrl+End deposited text at document start in-sequence (alone:
+  pass). Editor content re-sets on load (warm dev server →
+  fast mount races notes load) and drops selection to start.
+  Spec now clicks the "Keep it simple and local." paragraph
+  with a bounded anchor-verified positioning retry (anchor in
+  last paragraph → End/Enter → anchor in new empty paragraph
+  → type). Heading assertion unchanged.
+- **Two-client remodel reapplied (#44 probe) + assertion
+  remodelled:** `createNote` uses the first-run CTA
+  (`empty-state-primary-cta` when zero notes — Header hides
+  New note while `isFirstRun`) else New note; `addDetail`
+  drives `property-key-input` / `property-value-input`
+  (SELECT-aware) / `property-submit`. Helpers pass end-to-end.
+  Final assertion was hand-built-only (`match-item`): the
+  pre-receipt rail renders the **generated** MatchCard
+  (`match-card` testid; hand-built renders only once a receipt
+  chain exists — the same transition golden-path rides).
+  Both tests now assert the generated card: title visible,
+  `Missing (2)` = intent (absent on offer; UI-composed
+  properties carry no marker role) + rate (`is` 800 vs
+  1200/500 evaluates no-match → missing, not conflict),
+  score 80% outgoing. Both green.
+- **typecheck:test 2 errors fixed** (pre-existing on clean
+  tree — stash-verified; #44 header stale): help-guided
+  `el.click()` cast (`HTMLElement | SVGElement`) and
+  help-completion exactOptional `variants` spread. Exit 0.
+
+**Re-audits (#45):** §1.7 profile-resolver grep — 0 identifier
+consumers outside hook modules, unchanged. `nostrService`
+unwired methods still definition-only in shipped code (only
+`NostrService.test.ts` calls `saveNote`). Latency re-checked:
+14 events, n=1, p50 0.7s — still instrument proof, no baseline
+claim. Combined journeys+mobile single-invocation run still
+flakes the Respond cluster (2 worker-0 processes, shared relay
+7000 + dev server) — recorded §6 item 7 watch; per-project
+sweeps (the documented form) are green.
+
+**Verification (#45):** uisg check OK 0 findings; analyze
+--strict 0; optimize 315 (+4 skipped); core 1213; UI tsc 0;
+typecheck:test 0; UI batched pass; guided+completion direct
+37/37 retries=0; completion matrix 1/1
+(`matrix_00MXJ7NYMU13PTO0YZHX`); theme-matrix 10/10; desktop
+journeys sweep serial 68 pass / 1 skipped (keyboard
+conditional) / 0 fail retries=0 (golden-path 17/17 incl.
+text-style in-sequence, two-client 2/2, publish-gate 1/1);
+mobile sweep 16/16 retries=0; latency n=1 p50 0.7s unchanged.

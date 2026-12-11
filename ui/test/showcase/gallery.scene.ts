@@ -5,7 +5,7 @@ import {isolateNetwork} from '../fixtures/routes';
 import {demoNotes, defaultSettings, property} from '../fixtures/workspace';
 import {generateSecretKey, getPublicKey} from 'nostr-tools';
 import {STORAGE_KEYS} from '../../src/config/storageKeys';
-import {clearRelay} from '../support/relay';
+import {clearRelay, RELAY_URL} from '../support/relay';
 
 test.beforeEach(async ({page}) => {
     await isolateNetwork(page);
@@ -117,7 +117,7 @@ test('note-chat', async ({page}) => {
         : note);
     await seed(page, {
         notes,
-        settings: defaultSettings({nostr: {privkey, relays: ['ws://localhost:7000']}}),
+        settings: defaultSettings({nostr: {privkey, relays: [RELAY_URL]}}),
         hash: '#/notes/demo-request-react?tab=chat',
         storage: {[STORAGE_KEYS.contextOpen]: true},
     });

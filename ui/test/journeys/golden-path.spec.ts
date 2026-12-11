@@ -2,6 +2,7 @@ import {test, expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {generateSecretKey} from 'nostr-tools';
 import {seed} from '../support/seed';
+import {RELAY_URL} from '../support/relay';
 import {isolateNetwork} from '../fixtures/routes';
 import {defaultSettings, demoNotes, noteWithDetails} from '../fixtures/workspace';
 
@@ -22,7 +23,7 @@ test.beforeEach(async ({page}) => {
 // });
 
 test('respond to a match from the note context rail', async ({page}) => {
-    await seed(page, {notes: demoNotes(), settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: ['ws://localhost:7000']}}), hash: '#/notes/demo-request-react?tab=matches'});
+    await seed(page, {notes: demoNotes(), settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: [RELAY_URL]}}), hash: '#/notes/demo-request-react?tab=matches'});
 
     const rail = page.getByRole('complementary', {name: 'Note context'});
     if (!(await rail.isVisible())) await page.getByRole('button', {name: /Context/}).click();
@@ -41,11 +42,14 @@ test('respond to a match from the note context rail', async ({page}) => {
 });
 
 test('accept and complete a response', async ({page}) => {
-    await seed(page, {notes: demoNotes(), settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: ['ws://localhost:7000']}}), hash: '#/notes/demo-request-react?tab=matches'});
+    await seed(page, {notes: demoNotes(), settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: [RELAY_URL]}}), hash: '#/notes/demo-request-react?tab=matches'});
 
     const rail = page.getByRole('complementary', {name: 'Note context'});
     if (!(await rail.isVisible())) await page.getByRole('button', {name: /Context/}).click();
     await rail.getByRole('button', {name: /Respond/}).first().click();
+    // Receipt must land (hand-built card renders) before navigating:
+    // an immediate hash change can lose the queued Respond click.
+    await expect(page.getByTestId('match-accept-button')).toBeVisible();
     await open(page, '#/notes/demo-request-react?tab=matches');
 
     await page.getByTestId('match-accept-button').click();
@@ -63,11 +67,12 @@ test('accept and complete a response', async ({page}) => {
 });
 
 test('decline a response', async ({page}) => {
-    await seed(page, {notes: demoNotes(), settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: ['ws://localhost:7000']}}), hash: '#/notes/demo-request-react?tab=matches'});
+    await seed(page, {notes: demoNotes(), settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: [RELAY_URL]}}), hash: '#/notes/demo-request-react?tab=matches'});
 
     const rail = page.getByRole('complementary', {name: 'Note context'});
     if (!(await rail.isVisible())) await page.getByRole('button', {name: /Context/}).click();
     await rail.getByRole('button', {name: /Respond/}).first().click();
+    await expect(page.getByTestId('match-decline-button')).toBeVisible();
     await open(page, '#/notes/demo-request-react?tab=matches');
 
     await page.getByTestId('match-decline-button').click();
@@ -79,7 +84,7 @@ test('review a sealed response for a remote match', async ({page}) => {
     const notes = demoNotes().map(note =>
         note.id === 'demo-offer-react' ? {...note, author: 'a'.repeat(64)} : note
     );
-    await seed(page, {notes, settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: ['ws://localhost:7000']}}), hash: '#/notes/demo-request-react?tab=matches'});
+    await seed(page, {notes, settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: [RELAY_URL]}}), hash: '#/notes/demo-request-react?tab=matches'});
 
     const rail = page.getByRole('complementary', {name: 'Note context'});
     if (!(await rail.isVisible())) await page.getByRole('button', {name: /Context/}).click();
@@ -97,7 +102,7 @@ test('review a sealed response for a remote match', async ({page}) => {
 });
 
 test('view a response from the toast', async ({page}) => {
-    await seed(page, {notes: demoNotes(), settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: ['ws://localhost:7000']}}), hash: '#/notes/demo-request-react?tab=matches'});
+    await seed(page, {notes: demoNotes(), settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: [RELAY_URL]}}), hash: '#/notes/demo-request-react?tab=matches'});
 
     const rail = page.getByRole('complementary', {name: 'Note context'});
     if (!(await rail.isVisible())) await page.getByRole('button', {name: /Context/}).click();
@@ -108,7 +113,7 @@ test('view a response from the toast', async ({page}) => {
 });
 
 test('one search overlay finds notes and commands', async ({page}) => {
-    await seed(page, {notes: demoNotes(), settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: ['ws://localhost:7000']}}), hash: '#/notes'});
+    await seed(page, {notes: demoNotes(), settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: [RELAY_URL]}}), hash: '#/notes'});
     await page.keyboard.press('Control+K');
 
     const dialog = page.getByRole('dialog', {name: 'Search'});
@@ -142,7 +147,7 @@ test('light theme applies to the workspace', async ({page}) => {
 });
 
 test('the top bar has one entry and no Inbox or Connections tabs', async ({page}) => {
-    await seed(page, {notes: demoNotes(), settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: ['ws://localhost:7000']}}), hash: '#/notes'});
+    await seed(page, {notes: demoNotes(), settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: [RELAY_URL]}}), hash: '#/notes'});
 
     const header = page.locator('header').first();
     await expect(header.getByRole('button', {name: /Inbox|Connections|Network/})).toHaveCount(0);
@@ -153,9 +158,30 @@ test('the top bar has one entry and no Inbox or Connections tabs', async ({page}
 
 test('the text style menu formats a block', async ({page}) => {
     await seed(page, {notes: [noteWithDetails()], settings: defaultSettings(), hash: '#/notes/scene-editor-note'});
-    await page.locator('.ProseMirror').click();
-    await page.keyboard.press('Control+End');
-    await page.keyboard.press('Enter');
+    const keepParagraph = page.locator('.ProseMirror p').filter({hasText: 'Keep it simple and local.'});
+    await expect(keepParagraph).toBeVisible();
+    // Editor content can re-set on load and drop the click selection to
+    // the document start; retry positioning until the anchor verifiably
+    // sits in the new paragraph, then type.
+    const anchoredInNewParagraph = () => page.waitForFunction(
+        () => {
+            const node = window.getSelection()?.anchorNode;
+            return node?.nodeType === Node.TEXT_NODE && node.textContent === '';
+        },
+        undefined,
+        {timeout: 2_000},
+    ).then(() => true).catch(() => false);
+    for (let attempt = 0; attempt < 5; attempt++) {
+        await keepParagraph.click();
+        await page.waitForFunction(
+            () => window.getSelection()?.anchorNode?.textContent?.includes('Keep it simple and local.') ?? false,
+            undefined,
+            {timeout: 2_000},
+        ).catch(() => undefined);
+        await page.keyboard.press('End');
+        await page.keyboard.press('Enter');
+        if (await anchoredInNewParagraph()) break;
+    }
     await page.keyboard.type('A new section');
 
     await page.getByRole('button', {name: 'Text style'}).click();
@@ -165,7 +191,7 @@ test('the text style menu formats a block', async ({page}) => {
 });
 
 test('settings deep link opens the named tab', async ({page}) => {
-    await seed(page, {notes: demoNotes(), settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: ['ws://localhost:7000']}}), hash: '#/settings/skills'});
+    await seed(page, {notes: demoNotes(), settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: [RELAY_URL]}}), hash: '#/settings/skills'});
 
     await expect(page.getByRole('heading', {name: 'Settings', exact: true})).toBeVisible();
     await expect(page.getByTestId('settings-directory')).toBeVisible();
@@ -176,7 +202,7 @@ test('settings deep link opens the named tab', async ({page}) => {
 test('chat and public notes stay reachable from the one overlay', async ({page}) => {
     await seed(page, {
         notes: demoNotes(),
-        settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: ['ws://localhost:7000']}}),
+        settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: [RELAY_URL]}}),
         hash: '#chat',
     });
 
@@ -262,7 +288,7 @@ test('a note with no next step offers the action instead of telling', async ({pa
 });
 
 test('reply to a note from the context rail', async ({page}) => {
-    await seed(page, {notes: demoNotes(), settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: ['ws://localhost:7000']}}), hash: '#/notes/demo-request-react?tab=replies'});
+    await seed(page, {notes: demoNotes(), settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: [RELAY_URL]}}), hash: '#/notes/demo-request-react?tab=replies'});
 
     const rail = page.getByRole('complementary', {name: 'Note context'});
     if (!(await rail.isVisible())) await page.getByRole('button', {name: /Context/}).click();

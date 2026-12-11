@@ -1,6 +1,7 @@
 import {test, expect} from '@playwright/test';
 import {generateSecretKey} from 'nostr-tools';
 import {seed} from '../support/seed';
+import {RELAY_URL} from '../support/relay';
 import {isolateNetwork} from '../fixtures/routes';
 import {defaultSettings, demoNotes} from '../fixtures/workspace';
 
@@ -19,7 +20,7 @@ test.beforeEach(async ({page}) => {
 test('respond to a match from the mobile context sheet', async ({page}) => {
     await seed(page, {
         notes: demoNotes(),
-        settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: ['ws://localhost:7000']}}),
+        settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: [RELAY_URL]}}),
         hash: '#/notes/demo-request-react?tab=matches'
     });
 
@@ -68,7 +69,7 @@ test('respond to a match from the mobile context sheet', async ({page}) => {
 test('accept and complete a response on mobile', async ({page}) => {
     await seed(page, {
         notes: demoNotes(),
-        settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: ['ws://localhost:7000']}}),
+        settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: [RELAY_URL]}}),
         hash: '#/notes/demo-request-react?tab=matches'
     });
 
@@ -78,6 +79,7 @@ test('accept and complete a response on mobile', async ({page}) => {
     }
     await rail.getByRole('tab', {name: 'Matches'}).click();
     await rail.getByRole('button', {name: /Respond/}).first().click();
+    await expect(page.getByTestId('match-accept-button')).toBeVisible();
     await open(page, '#/notes/demo-request-react?tab=matches');
 
     // Accept the match
@@ -100,7 +102,7 @@ test('accept and complete a response on mobile', async ({page}) => {
 test('decline a response on mobile', async ({page}) => {
     await seed(page, {
         notes: demoNotes(),
-        settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: ['ws://localhost:7000']}}),
+        settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: [RELAY_URL]}}),
         hash: '#/notes/demo-request-react?tab=matches'
     });
 
@@ -110,6 +112,7 @@ test('decline a response on mobile', async ({page}) => {
     }
     await rail.getByRole('tab', {name: 'Matches'}).click();
     await rail.getByRole('button', {name: /Respond/}).first().click();
+    await expect(page.getByTestId('match-decline-button')).toBeVisible();
     await open(page, '#/notes/demo-request-react?tab=matches');
 
     await page.getByTestId('match-decline-button').click();
@@ -120,7 +123,7 @@ test('decline a response on mobile', async ({page}) => {
 test('view a response from the toast on mobile', async ({page}) => {
     await seed(page, {
         notes: demoNotes(),
-        settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: ['ws://localhost:7000']}}),
+        settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: [RELAY_URL]}}),
         hash: '#/notes/demo-request-react?tab=matches'
     });
 
@@ -138,7 +141,7 @@ test('view a response from the toast on mobile', async ({page}) => {
 test('reply to a note from the mobile context sheet', async ({page}) => {
     await seed(page, {
         notes: demoNotes(),
-        settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: ['ws://localhost:7000']}}),
+        settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: [RELAY_URL]}}),
         hash: '#/notes/demo-request-react?tab=replies'
     });
 

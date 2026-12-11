@@ -66,6 +66,12 @@ export default defineConfig({
             name: 'journeys',
             testMatch: 'journeys/**/*.spec.ts',
             testIgnore: ['**/*.mobile.spec.ts'],
+            // Serial (mobile precedent): parallel workers lose the
+            // rail Respond click before its receipt lands and share
+            // relay state — golden-path accept/decline/review cluster
+            // (#44/#45: green serially, flaky at 4 workers). Specs seed
+            // per-worker relays via RELAY_URL; load contention remains.
+            workers: 1,
             use: {
                 viewport: {width: 1440, height: 900},
                 // U7: retain-on-failure traces race under parallel workers +

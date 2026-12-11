@@ -5,6 +5,7 @@ import {mkdirSync, readdirSync, rmSync, writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {generateSecretKey} from 'nostr-tools';
 import {seed} from '../support/seed';
+import {RELAY_URL} from '../support/relay';
 import {isolateNetwork} from '../fixtures/routes';
 import {demoNotes, defaultSettings} from '../fixtures/workspace';
 import {STORAGE_KEYS} from '../../src/config/storageKeys';
@@ -60,7 +61,7 @@ test('demo video: the loop from need to response', {tag: '@capture'}, async ({pa
 
     await seed(page, {
         notes: demoNotes(),
-        settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: ['ws://localhost:7000']}}),
+        settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: [RELAY_URL]}}),
         hash: '#/notes/demo-request-react?tab=matches',
         storage: {[STORAGE_KEYS.contextOpen]: true},
     });

@@ -7,29 +7,36 @@ import {defaultSettings} from '../fixtures/workspace';
 
 const addDetail = async (page: Page, key: string, value: string) => {
     await page.getByTestId('page-add-detail').click();
-    const dialog = page.getByRole('dialog');
-    await dialog.getByRole('combobox', {name: /Key/}).fill(key);
+    const dialog = page.getByRole('dialog', {name: 'Add detail'});
+    await expect(dialog).toBeVisible();
+    await dialog.getByTestId('property-key-input').fill(key);
     await settleFrame(page);
 
-    const valueSelect = dialog.locator('select').nth(1);
-    if (await valueSelect.count()) {
-        await valueSelect.selectOption({label: value});
+    const valueInput = dialog.getByTestId('property-value-input');
+    await expect(valueInput).toBeVisible();
+    if (await valueInput.evaluate(element => element.tagName === 'SELECT')) {
+        await valueInput.selectOption({label: value});
     } else {
-        await dialog.locator('input').nth(1).fill(value);
+        await valueInput.fill(value);
     }
 
-    const save = dialog.getByRole('button', {name: 'Add detail'});
-    await save.waitFor({state: 'visible'});
-    await save.click();
+    await dialog.getByTestId('property-submit').click();
     await expect(dialog).toBeHidden();
 };
 
 const createNote = async (page: Page, title: string) => {
     await page.evaluate(() => {
-        window.location.hash = '#inbox';
+        window.location.hash = '#/notes';
         window.dispatchEvent(new PopStateEvent('popstate'));
     });
-    await page.getByRole('button', {name: 'New note'}).first().click();
+    // First run (zero notes): the Header hides New note; the shipped
+    // entry is the empty-state primary CTA (#44 probe).
+    const cta = page.getByTestId('empty-state-primary-cta');
+    if (await cta.waitFor({state: 'visible', timeout: 3_000}).then(() => true).catch(() => false)) {
+        await cta.click();
+    } else {
+        await page.getByRole('button', {name: 'New note'}).first().click();
+    }
     const titleInput = page.locator('#note-title-input');
     await expect(titleInput).toBeVisible();
     await titleInput.fill(title);
@@ -73,7 +80,9 @@ test.describe('Local matching journey (two-note matching)', () => {
         await page.getByTestId('note-history-rail').getByRole('button', {name: /Looking for a React developer/}).click();
         const rail = page.getByRole('complementary', {name: 'Note context'});
         await rail.getByRole('tab', {name: 'Matches'}).click();
-        const match = page.getByTestId('note-matches').getByTestId('match-item').first();
+        // Pre-receipt the rail renders the generated MatchCard, not the
+        // hand-built MatchItem (that renders once a receipt chain exists).
+        const match = page.getByTestId('note-matches').getByTestId('match-card').first();
         await expect(match).toBeVisible({timeout: 20_000});
         await expect(match).toContainText('React developer available');
     });
@@ -92,7 +101,7 @@ test.describe('Local matching journey (two-note matching)', () => {
 
         await createNote(page, 'React developer available');
         await addDetail(page, 'skill', 'React');
-        await addDetail(page, 'rate', '500'); // Conflicts with rate >= 800
+        await addDetail(page, 'rate', '500'); // 500 vs request 800 under `is`: no-match (missing)
         await addDetail(page, 'stack', 'TypeScript');
         await addDetail(page, 'timezone', 'UTC');
         await addDetail(page, 'language', 'English');
@@ -106,8 +115,14 @@ test.describe('Local matching journey (two-note matching)', () => {
         await page.getByTestId('note-history-rail').getByRole('button', {name: /Looking for a React developer/}).click();
         const rail = page.getByRole('complementary', {name: 'Note context'});
         await rail.getByRole('tab', {name: 'Matches'}).click();
-        const match = page.getByTestId('note-matches').getByTestId('match-item').first();
+        const match = page.getByTestId('note-matches').getByTestId('match-card').first();
         await expect(match).toBeVisible({timeout: 20_000});
-        await expect(match).toContainText('Missing: rate');
+        await expect(match).toContainText('React developer available');
+        // Generated card lists missing constraints by count + key (the
+        // hand-built card's per-key "Missing: rate" badges render only
+        // after a receipt chain exists): intent (absent on the offer)
+        // and rate (800 vs 500 under `is` evaluates to no-match).
+        await expect(match).toContainText('Missing (2)');
+        await expect(match).toContainText('rate');
     });
 });

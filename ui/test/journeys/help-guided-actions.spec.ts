@@ -819,7 +819,7 @@ test.describe('mobile 390px', () => {
         // open — desktop's force-click works there only because the button
         // sits outside the panel. DOM-click the shipped button instead
         // (same handler; stacking gap recorded in TODO47 #42).
-        await page.getByRole('button', {name: 'Reject', exact: true}).evaluate(el => el.click());
+        await page.getByRole('button', {name: 'Reject', exact: true}).evaluate(el => (el as HTMLElement).click());
         await expect(page.getByTestId('skill-approval-dialog')).toBeHidden();
         await advanceN(page, 6);
         await page.getByTestId('step-next').click();
