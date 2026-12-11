@@ -1,7 +1,17 @@
 # Notention — TODO47: Remaining work, clarified (successor to TODO46)
 
 **Created:** 2026-12-10 (continuation #38 reorganization, post-#37).
-**This file is the single current plan.** (The previous file of this
+
+**Successor (2026-12-11, continuation #48): TODO49.md is the single
+current plan.** Remaining work is reprioritized there by usability
+(ES guided-help wiring and mobile tour visibility first;
+profile-resolver and `nostrService` decide-or-archive; latency
+baseline and Gate-3 unchanged). This file is frozen as the
+historical record (§1–§6, continuations #38–#47); do not append
+continuations here — new work lands in TODO49. `TODO48.md` (the
+preserved Development Opportunity Catalog) is untouched.
+
+**This file was the single current plan.** (The previous file of this
 name — the Development Opportunity Catalog, commit `578e63a7` — is
 preserved verbatim as `TODO48.md`; see §1.8.) TODO46 is frozen as the
 historical record: audit findings (§1), continuations #19–#37 (§2–§2t),
