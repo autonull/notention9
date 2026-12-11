@@ -24,7 +24,7 @@
       "id": "step-2",
       "type": "action",
       "title": "View Your Keys",
-      "description": "Go to Settings, Network & Identity group, then click 'Nostr Keys'",
+      "description": "Go to Settings, Network & Identity group, then open 'Nostr Keys' (directory on desktop; Section selector on mobile)",
       "action": {
         "type": "click",
         "value": "nostr"

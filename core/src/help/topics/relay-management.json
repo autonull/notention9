@@ -23,7 +23,7 @@
       "id": "step-2",
       "type": "action",
       "title": "Open Relay Settings",
-      "description": "Go to Settings, Network & Identity group, then click 'Nostr Keys': the manual relay list is the Network Relays section at the bottom of that page. (The separate Relay Discovery tab probes bootstrap relays over the network.)",
+      "description": "Go to Settings, Network & Identity group, then open 'Nostr Keys' (directory on desktop; Section selector on mobile): the manual relay list is the Network Relays section at the bottom of that page. (The separate Relay Discovery tab probes bootstrap relays over the network.)",
       "action": {
         "type": "click",
         "value": "nostr"

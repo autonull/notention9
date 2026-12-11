@@ -24,7 +24,7 @@
       "id": "step-2",
       "type": "action",
       "title": "Open Ontology Settings",
-      "description": "Go to Settings, Advanced group, then click 'Ontology'",
+      "description": "Go to Settings, Advanced group, then open 'Ontology' (directory on desktop; Section selector on mobile)",
       "action": {
         "type": "click",
         "value": "ontology"
@@ -78,7 +78,7 @@
       "id": "step-7",
       "type": "action",
       "title": "Browse Skills",
-      "description": "Go to Settings, Advanced group, then click 'Skills'",
+      "description": "Go to Settings, Advanced group, then open 'Skills' (directory on desktop; Section selector on mobile)",
       "action": {
         "type": "click",
         "value": "skills"

@@ -48,6 +48,10 @@ export const configureSuggestions = (
                         interactive: true,
                         trigger: 'manual',
                         placement: 'bottom-start',
+                        // Plugin lifecycle owns dismissal (onExit destroys);
+                        // tippy's outside-mousedown hide killed the menu when
+                        // the help tour's Continue was clicked (#40 flake).
+                        hideOnClick: false,
                     });
                 },
 

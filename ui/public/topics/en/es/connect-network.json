@@ -17,7 +17,7 @@
       "id": "step-2",
       "type": "action",
       "title": "Abrir los ajustes de claves Nostr",
-      "description": "Haz clic en 'Nostr Keys' en el directorio de ajustes",
+      "description": "Abre 'Nostr Keys' en Ajustes (directorio en escritorio; selector de sección en móvil)",
       "target": { "testId": "setting-nostr" },
       "fallbackTarget": { "testId": "settings-section-select" },
       "action": { "type": "click", "value": "nostr" },

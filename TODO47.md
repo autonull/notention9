@@ -10,19 +10,16 @@ Tier coverage table (§3.11), open-decision history (§4), acceptance
 history (§6). Do not append continuations to TODO46 — new work lands
 here. TODO45 remains the older historical record, as before.
 
-**Gate baseline (verified 2026-12-11, #39):**
+**Gate baseline (verified 2026-12-11, #40):**
 `pnpm uisg check` CHECK OK (0 findings, sync 0, seeded regressions
 9/9, dead modules 0, variant audit OK, variants export current);
-`analyze --strict` 0; optimize 315 tests (+4 skipped, +2
-resolveSurfaceRisk #39); core 1213 tests (+5 dual-target
-StepExecutor #39); UI tsc 0; `typecheck:test` 0 errors;
-UI batched suites pass; help-guided-actions + completion direct:
-24 passed + 2 flaky-pass (templates desktop/mobile, retry-recovered,
-#39 observation); help-system-completion matrix 1/1
-(`matrix_00MXIK2N8CM5J300X242`); theme-matrix audit 10/10 with no
-screenshot emission (#39); `pnpm loop latency` first paired sample
-n=1 p50 0.7s (seeded tour session — instrument proof, not a
-baseline; §5 #39).
+`analyze --strict` 0; optimize 315 tests (+4 skipped); core 1213
+tests; UI tsc 0; `typecheck:test` 0 errors; UI batched suites pass;
+help-guided-actions + completion direct 26/26 (0 flaky — templates
+tippy hideOnClick flake fixed #40); help-system-completion matrix
+1/1 (`matrix_00MXIXJEX2EM7LNJ39ZG`); theme-matrix audit 10/10;
+`pnpm loop latency` n=1 p50 0.7s unchanged #40 (seeded tour session
+— instrument proof, not a baseline; §5 #39/#40).
 
 **Efficiency rules (carried from TODO46):**
 1. Reuse existing journeys/commands; extend specs with env-gated
@@ -255,11 +252,11 @@ fails with connection-refused (observed #37).
   3 topics green; settings-directory gap recorded in §5]**.
 - storybook-static decision executed (§1.6) **[met #38: option (a)]**.
 - One re-verification bundled into any batch: time-to-first-match
-  metric ≤ golden-path baseline **[re-checked #39: first paired
-  sample exists (n=1, p50 0.7s, seeded tour session; guided
-  assertion guards pairing). ≤ baseline NOT claimable until real
-  sessions form a distribution — seeded p50 is not a baseline;
-  see §5 #39]**.
+  metric ≤ golden-path baseline **[re-checked #40: 14 events, n=1
+  p50 0.7s unchanged (first paired sample #39, seeded tour
+  session; guided assertion guards pairing). ≤ baseline NOT
+  claimable until real sessions form a distribution — seeded p50
+  is not a baseline; see §5 #39/#40]**.
 - `pnpm uisg check` green on a fresh tree after every batch.
 
 Met criteria are not reopened: promotion integrity, legibility,
@@ -486,12 +483,46 @@ ingestion vs local-store dedupe design); recorded in §6.
 watch item §6); completion matrix 1/1
 (`matrix_00MXIK2N8CM5J300X242`); theme-matrix 10/10; latency n=1.
 
-## 6. Remaining work after #39 (clarified)
+**Continuation #40 record (2026-12-11) — templates flake fixed; mobile wording synced.**
 
-Everything in §1.1–§1.6 plus the #38 recorded smalls is done
-(profileRegistry orphan deleted, mobile dual-target shipped,
-theme-matrix screenshots removed, risk default ratified — §5
-#39). What remains, in order:
+**Templates flake root-caused + fixed (shipped bug):** #39's full
+guided run flaked templates desktop+mobile (retry-pass). Repro:
+`--repeat-each=5 --retries=0` → 4/10 fail, all at the `.tippy-box`
+'Weekly Review' assertion. Probes (temporary, deleted): fill lands
+correctly ('/Weekly' at tail, anchor in editor) and the menu is
+present at step 7 (6/6); it dies ~200ms after advancing to step 8
+(6/6). Bisection: editor blur alone survives; keyboard and
+programmatic advance survive; a synthetic mousedown on Continue
+alone kills it (focus unchanged). Root cause: tippy's default
+`hideOnClick` in `configureSuggestions.ts` hid/destroyed the
+suggestion popup on any outside mousedown, while the
+tiptap-suggestion plugin lifecycle already owns dismissal
+(onExit). Fix: `hideOnClick: false` on the sole shipped tippy
+creation. Post-fix: templates repeat-each=5 retries=0 → 10/10;
+full guided run 26/26 with 0 flaky.
+
+**Mobile topic wording synced** (§6 item closed): all 9
+`setting-*` step descriptions now say "open 'X' (directory on
+desktop; Section selector on mobile)" (ES connect-network
+equivalent); titles unchanged (viewport-neutral). Core/ui copies
+byte-identical; guided assertions unaffected (effect/step-number
+based per #37 rule).
+
+**Re-verified unchanged:** StrategyResolver grep 0 identifier
+consumers (batch touched editor suggestions + topic JSON only);
+nostrService unwired methods still caller-free; `pnpm loop
+latency` 14 events, n=1, p50 0.7s (see §4).
+
+**Verification (#40):** uisg check OK 0 findings; analyze --strict
+0; optimize 315 (+4 skipped); core 1213; UI tsc 0; typecheck:test
+0; UI batched pass; guided+completion 26/26 direct (0 flaky);
+completion matrix 1/1 (`matrix_00MXIXJEX2EM7LNJ39ZG`); latency
+re-checked n=1.
+
+## 6. Remaining work after #40 (clarified)
+
+Everything actionable from #38/#39 was executed (#39 §5, #40 §5).
+What remains, in order — all conditional or external-trigger:
 
 1. **§1.7 StrategyResolver revival** — no work until all three
    revival conditions met (named shipped consumer + observable
@@ -500,25 +531,16 @@ theme-matrix screenshots removed, risk default ratified — §5
 2. **§1.8 Gate-3-blocked carried items** — unchanged, do not start
    (P2.3 skeleton-fallback production import, TODO41 waiver
    accelerants, corpus fixture, README2 kernel gaps via TODO48).
-3. **`nostrService` unwired methods** — re-audited #39 (see §5):
+3. **`nostrService` unwired methods** — re-audited #39:
    `saveNote`/`subscribe`/`setUpsertCallback`/`findMatches` have
    no shipped callers; publish path ships via
    `NostrNetworkProvider`. Revival = named consumer first
    (relay-notes ingestion design); no code change owed until then.
 4. **Time-to-first-match baseline** — pairing proven #39 (tour
-   session pairs, guided assertion guards regression). Still owed:
-   real-user sessions forming a distribution before any
-   ≤ golden-path-baseline claim; the seeded n=1 p50 (0.7s) is
-   instrument proof, not a baseline. Harvest path if needed:
-   DataTab journal export, or browser journal via
+   session pairs, guided assertion guards regression; re-checked
+   #40). Still owed: real-user sessions forming a distribution
+   before any ≤ golden-path-baseline claim; the seeded n=1 p50
+   (0.7s) is instrument proof, not a baseline. Harvest path if
+   needed: DataTab journal export, or browser journal via
    `test/support/journal.ts` (transport only — events must come
    from real shipped UI flows).
-5. **Topic wording on mobile** — `setting-*` step descriptions
-   still say "click in the settings directory"; below `lg` the
-   executor now drives the visible Section select (#39) while
-   narration stays desktop-centric. Wording sync (en+es, both
-   copies) if a future batch touches those topics.
-6. **Templates guided flake (watch)** — desktop + mobile templates
-   tests passed on retry in the #39 full guided run (24 passed +
-   2 flaky). No change made #39 (routes untouched); if it recurs,
-   probe editor timing before touching the executor.

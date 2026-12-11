@@ -24,7 +24,7 @@
       "id": "step-2",
       "type": "action",
       "title": "Open Automation Settings",
-      "description": "Go to Settings, AI & Automation group, then click 'Automation'",
+      "description": "Go to Settings, AI & Automation group, then open 'Automation' (directory on desktop; Section selector on mobile)",
       "action": {
         "type": "click",
         "value": "automation"
