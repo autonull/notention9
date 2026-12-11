@@ -42,7 +42,7 @@ export interface HelpAction {
 }
 
 export interface HelpValidation {
-  type: 'stateEquals' | 'stateContains' | 'elementVisible' | 'elementExists' | 'custom';
+  type: 'stateEquals' | 'stateContains' | 'elementVisible' | 'elementExists' | 'elementContainsText' | 'custom';
   statePath?: string;
   expectedValue?: unknown;
   target?: HelpTarget;

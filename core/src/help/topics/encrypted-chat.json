@@ -11,21 +11,21 @@
       "id": "step-1",
       "type": "explanation",
       "title": "NIP-04 Direct Messages",
-      "description": "Chat messages are kind-4 Nostr events encrypted with NIP-04 to the recipient's public key and signed with your private key. Relays only forward ciphertext — they cannot read your messages."
+      "description": "Chat messages are kind-4 Nostr events encrypted with NIP-04 to the recipient's public key and signed with your private key. Relays only forward ciphertext \u2014 they cannot read your messages."
     },
     {
       "id": "step-2",
       "type": "explanation",
       "title": "Limits Worth Knowing",
-      "description": "NIP-04 uses your long-term identity key, so there is no forward secrecy: anyone who obtains your private key later can decrypt past messages. Conversations are one-to-one — there are no group chats or safety-number checks."
+      "description": "NIP-04 uses your long-term identity key, so there is no forward secrecy: anyone who obtains your private key later can decrypt past messages. Conversations are one-to-one \u2014 there are no group chats or safety-number checks."
     },
     {
       "id": "step-3",
       "type": "action",
       "title": "Open a Note",
       "description": "Click the first note in the history list to open it in the editor",
-      "target": { "selector": "[aria-label=\"Note history\"] [data-row=\"true\"]" },
-      "action": { "type": "click" },
+      "target": {"selector": "[aria-label=\"Note history\"] [data-row=\"true\"]"},
+      "action": {"type": "click"},
       "autoAdvance": true
     },
     {
@@ -33,19 +33,93 @@
       "type": "action",
       "title": "Open the Chat Tab",
       "description": "Click the 'Chat' tab in the note context pane",
-      "target": { "testId": "tab-chat" },
-      "action": { "type": "click" },
+      "target": {"testId": "tab-chat"},
+      "action": {"type": "click"},
       "autoAdvance": true
     },
     {
       "id": "step-5",
-      "type": "validation",
-      "title": "Identity Prompt Shown",
-      "description": "Without an identity, the tab shows the connect-identity prompt — encryption needs a keypair to encrypt to and sign with",
-      "validation": { "type": "elementVisible", "target": { "testId": "connect-identity-prompt" } }
+      "type": "explanation",
+      "title": "Connect an Identity First",
+      "description": "Chat needs your identity: if this tab shows the read-only identity prompt, click 'Add identity' (or open Settings \u2192 Nostr Keys) and generate a fresh keypair, then return to this note's Chat tab. The next steps continue from the identified chat view."
     },
     {
       "id": "step-6",
+      "type": "validation",
+      "title": "Identified Chat View",
+      "description": "With an identity connected, the tab shows your chat list with an Add contact button instead of the identity prompt",
+      "validation": {"type": "elementVisible", "target": {"selector": "[aria-label=\"Add contact\"]"}}
+    },
+    {
+      "id": "step-7",
+      "type": "action",
+      "title": "Open Add Contact",
+      "description": "Click the Add contact button to reveal the npub field",
+      "target": {"selector": "[aria-label=\"Add contact\"]"},
+      "action": {"type": "click"},
+      "autoAdvance": true
+    },
+    {
+      "id": "step-8",
+      "type": "action",
+      "title": "Paste a Contact npub",
+      "description": "Paste the contact's npub \u2014 you can copy any npub1\u2026 string into this field",
+      "target": {"selector": "[aria-label=\"Contact npub\"]"},
+      "action": {"type": "fill", "value": "npub1zxkugzkmd5ya6kr28vckgntquhe45hshjhcdhw7wujyf9lue4gzqnkem0u"},
+      "autoAdvance": true
+    },
+    {
+      "id": "step-9",
+      "type": "action",
+      "title": "Add the Contact",
+      "description": "Click Add \u2014 the contact joins your chat list on this device",
+      "target": {"testId": "contact-add-submit"},
+      "action": {"type": "click"},
+      "autoAdvance": true
+    },
+    {
+      "id": "step-10",
+      "type": "validation",
+      "title": "Contact Listed",
+      "description": "The contact you just added appears as the last row of your chat list",
+      "validation": {"type": "elementExists", "target": {"selector": "[data-testid=\"note-chat\"] [data-testid=\"contact-row\"]:last-of-type"}}
+    },
+    {
+      "id": "step-11",
+      "type": "action",
+      "title": "Open the Conversation",
+      "description": "Click the new contact row to open the conversation",
+      "target": {"selector": "[data-testid=\"note-chat\"] [data-testid=\"contact-row\"]:last-of-type"},
+      "action": {"type": "click"},
+      "autoAdvance": true
+    },
+    {
+      "id": "step-12",
+      "type": "action",
+      "title": "Write a Message",
+      "description": "Type a first message in the conversation view",
+      "target": {"selector": "[aria-label=\"Message\"]"},
+      "action": {"type": "fill", "value": "Hello from the guided tour"},
+      "autoAdvance": true
+    },
+    {
+      "id": "step-13",
+      "type": "action",
+      "title": "Send the Message",
+      "description": "Click Send \u2014 the message is encrypted to the contact's key before it leaves this device",
+      "target": {"selector": "[aria-label=\"Send message\"]"},
+      "action": {"type": "click"},
+      "autoAdvance": true
+    },
+    {
+      "id": "step-14",
+      "type": "validation",
+      "title": "Message Shown in Conversation",
+      "description": "The sent message shows in your local conversation view; relays only ever see the NIP-04 ciphertext.",
+      "validation": {"type": "elementContainsText", "target": {"testId": "note-chat"}, "expectedValue": "Hello from the guided tour"}
+    },
+    {
+      "id": "step-15",
       "type": "explanation",
       "title": "Verify Your Contact Out of Band",
       "description": "Encryption protects content in transit, not the choice of recipient: confirm the contact's npub through a channel you already trust before sending anything sensitive."

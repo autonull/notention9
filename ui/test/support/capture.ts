@@ -12,7 +12,7 @@ export interface SnapOptions {
     area: string;
     state: string;
     description: string;
-    viewport?: 'desktop' | 'mobile';
+    viewport?: 'desktop' | 'mobile' | undefined;
     mask?: string[];
 }
 

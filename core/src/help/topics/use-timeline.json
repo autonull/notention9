@@ -103,7 +103,7 @@
       "validation": { "type": "elementExists", "target": { "selector": ".rbc-event" } }
     }
   ],
-  "relatedTopics": ["add-date-property", "map-view", "recurring-dates", "calendar-integration"],
+  "relatedTopics": ["use-map", "edit-note-properties"],
   "version": 1,
   "locale": "en"
 }

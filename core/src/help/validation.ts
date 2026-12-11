@@ -86,8 +86,8 @@ function validateHelpStep(step: HelpStep, index: number): string[] {
   if (step.type === 'validation') {
     if (!step.validation) {
       errors.push(`${prefix}: validation steps must have a validation`);
-    } else if (!['stateEquals', 'stateContains', 'elementVisible', 'elementExists', 'custom'].includes(step.validation.type)) {
-      errors.push(`${prefix}: validation type must be stateEquals, stateContains, elementVisible, elementExists, or custom`);
+    } else if (!['stateEquals', 'stateContains', 'elementVisible', 'elementExists', 'elementContainsText', 'custom'].includes(step.validation.type)) {
+      errors.push(`${prefix}: validation type must be stateEquals, stateContains, elementVisible, elementExists, elementContainsText, or custom`);
     }
   }
 

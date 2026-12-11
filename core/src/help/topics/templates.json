@@ -60,12 +60,37 @@
     },
     {
       "id": "step-7",
+      "type": "action",
+      "title": "Type the Slash Query",
+      "description": "At the end of the note body, type ' /Weekly' — the slash menu opens filtered to your saved template. The editor menu's 'Insert template' instead lists ontology templates, and none ship by default.",
+      "target": { "selector": ".ProseMirror" },
+      "action": { "type": "fill", "value": " /Weekly" },
+      "autoAdvance": true
+    },
+    {
+      "id": "step-8",
+      "type": "validation",
+      "title": "Slash Menu Open",
+      "description": "The slash menu is open and lists your saved Weekly Review template",
+      "validation": { "type": "elementExists", "target": { "selector": ".tippy-box" } }
+    },
+    {
+      "id": "step-9",
+      "type": "action",
+      "title": "Insert the Template",
+      "description": "Press Enter to insert the saved template's content at the caret",
+      "target": { "selector": ".ProseMirror" },
+      "action": { "type": "key", "value": "Enter" },
+      "autoAdvance": true
+    },
+    {
+      "id": "step-10",
       "type": "explanation",
-      "title": "Insert It Later",
-      "description": "In any editor, type /Weekly Review and pick the template from the slash menu to insert its content. The editor menu's 'Insert template' instead lists ontology templates — none ship by default."
+      "title": "Template Inserted",
+      "description": "The saved note's content now follows your text in the editor. Repeat the slash query in any note to insert the same template again."
     }
   ],
-  "relatedTopics": ["describe-it-basics", "create-first-note", "command-palette", "keyboard-shortcuts-reference"],
+  "relatedTopics": ["describe-it-basics", "create-first-note", "keyboard-shortcuts-reference"],
   "version": 1,
   "locale": "en"
 }

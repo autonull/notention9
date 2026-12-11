@@ -9,6 +9,8 @@ import {clearRelay, sleep} from './relay';
 export interface SeedOptions {
     notes?: Note[];
     settings?: AppSettings;
+    /** Generate a fresh keypair in-page and inject its privkey into the seeded settings (never committed, never logged; the app derives the pubkey). */
+    identity?: boolean;
     sortOrder?: SortOrder;
     sidebarViewMode?: SidebarViewMode;
     hash?: string;
@@ -99,11 +101,25 @@ export async function seed(page: Page, options: SeedOptions) {
     await page.goto(url);
     await page.waitForSelector('[data-ready]');
     await page.evaluate(() => document.fonts.ready);
-    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+    await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+
+    let settings = options.settings;
+    if (options.identity && settings) {
+        const privkey = await page.evaluate(() => {
+            const order = BigInt('0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141');
+            const hex = (bytes: Uint8Array) => [...bytes].map(b => b.toString(16).padStart(2, '0')).join('');
+            for (;;) {
+                const bytes = crypto.getRandomValues(new Uint8Array(32));
+                const scalar = BigInt('0x' + hex(bytes));
+                if (scalar > 0n && scalar < order) return hex(bytes);
+            }
+        });
+        settings = {...settings, nostr: {...settings.nostr, privkey}};
+    }
 
     const entries: Record<string, unknown> = {};
     if (options.notes) entries[STORAGE_KEYS.notes] = options.notes;
-    if (options.settings) entries[STORAGE_KEYS.settings] = options.settings;
+    if (settings) entries[STORAGE_KEYS.settings] = settings;
     if (options.sortOrder) entries[STORAGE_KEYS.sortOrder] = options.sortOrder;
     if (options.sidebarViewMode) entries[STORAGE_KEYS.sidebarViewMode] = options.sidebarViewMode;
     if (options.storage) Object.assign(entries, options.storage);
@@ -112,7 +128,7 @@ export async function seed(page: Page, options: SeedOptions) {
     await page.reload();
     await page.waitForSelector('[data-ready]');
     await page.evaluate(() => document.fonts.ready);
-    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+    await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
 }
 
 export async function clearStorage(page: Page) {

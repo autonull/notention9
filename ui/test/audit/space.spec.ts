@@ -26,7 +26,7 @@ test('space utilization baseline', async ({page}) => {
             await page.waitForTimeout(item.settleMs ?? 250);
 
             const metrics = await measureSpace(page);
-            results.push({id: item.id, view: item.id.split('-')[0], state: item.state, viewport, metrics});
+            results.push({id: item.id, view: item.id.split('-')[0] ?? item.id, state: item.state, viewport, metrics});
 
             const directory = path.join(SHOTS, viewport);
             await fs.mkdir(directory, {recursive: true});

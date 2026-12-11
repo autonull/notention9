@@ -23,7 +23,7 @@ const gallery = async (
         notes: options.notes === false ? [] : demoNotes(),
         settings: defaultSettings(options.theme ? {theme: options.theme} : {}),
         hash: options.hash,
-        storage: options.contextOpen ? {[STORAGE_KEYS.contextOpen]: true} : undefined,
+        ...(options.contextOpen ? {storage: {[STORAGE_KEYS.contextOpen]: true}} : {}),
     });
     if (options.name.startsWith('settings/')) {
         // Returning-user scene: the first-run wizard key lives in localStorage,
@@ -35,9 +35,10 @@ const gallery = async (
     if (options.waitFor) {
         await page.getByText(options.waitFor, {exact: false}).first().waitFor({timeout: 15_000});
     }
+    const [area = '', state = ''] = options.name.split('/');
     await snap(page, {
-        area: options.name.split('/')[0],
-        state: options.name.split('/')[1],
+        area,
+        state,
         description: options.description,
         viewport: options.viewport,
     });

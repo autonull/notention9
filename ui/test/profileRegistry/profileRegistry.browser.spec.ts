@@ -28,7 +28,7 @@ async function getProfileRegistryState(page: any) {
 }
 
 async function setProfileRegistryState(page: any, state: any) {
-    return page.evaluate((s) => {
+    return page.evaluate((s: any) => {
         if ((window as any).__NOTENTION__?.profileRegistry?.setState) {
             (window as any).__NOTENTION__?.profileRegistry?.setState(s);
         }

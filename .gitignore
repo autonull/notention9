@@ -23,6 +23,7 @@ agent/src/**/*.map
 # UI
 ui/node_modules/
 ui/dist/
+ui/storybook-static/
 ui/dev-dist/
 ui/.vite/
 ui/src/**/*.js

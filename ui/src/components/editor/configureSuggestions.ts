@@ -22,7 +22,7 @@ export const configureSuggestions = (
 ) => {
     return {
         char,
-        items: (query: string) => {
+        items: ({query}: {query: string}) => {
             return getItems(query);
         },
         render: () => {

@@ -307,41 +307,124 @@ test('tags-and-filters: adds a tag chip and finds the note by searching the tag'
     await advanceTo(page, 'Topic Completed!');
 });
 
-test('templates: saves the open note as a named template', async ({page}) => {
+test('templates: saves the open note as a named template and slash-inserts it', async ({page}) => {
     await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/help'});
     await page.getByTestId('sidebar-topic-templates').click();
-    await expect(page.getByText('Step 1 of 7', {exact: true})).toBeVisible();
+    const expectStepN = async (n: number) =>
+        expect(page.getByText(new RegExp(`^Step ${n} of \\d+$`))).toBeVisible();
+    const advanceStepN = async (n: number) => {
+        await page.getByTestId('step-next').click();
+        await expectStepN(n);
+    };
+    await expectStepN(1);
 
-    await advanceTo(page, 'Step 2 of 7');
+    await advanceStepN(2);
     await expect(page.getByTestId('note-title-input')).toBeVisible();
-    await advanceTo(page, 'Step 3 of 7');
+    await advanceStepN(3);
     await expect(page.getByTestId('editor-save-template')).toBeVisible();
-    await advanceTo(page, 'Step 4 of 7');
+    await advanceStepN(4);
     await expect(page.getByTestId('template-name-input')).toBeVisible();
-    await advanceTo(page, 'Step 5 of 7');
+    await advanceStepN(5);
     await expect(page.getByTestId('template-name-input')).toHaveValue('Weekly Review');
-    await advanceTo(page, 'Step 6 of 7');
+    await advanceStepN(6);
     // Save committed through the shipped modal: toast confirms, modal closes.
     await expect(page.getByText('Saved as template: Weekly Review')).toBeVisible();
     await expect(page.getByTestId('template-name-input')).toBeHidden();
-    await advanceTo(page, 'Step 7 of 7');
-    await advanceTo(page, 'Topic Completed!');
+
+    // Baseline: the saved template is this note's content, so insertion must
+    // duplicate a phrase that occurs once before the slash insert.
+    const editor = page.locator('.ProseMirror').first();
+    const beforeText = (await editor.textContent()) ?? '';
+    const phrase = beforeText.trim().slice(0, 40);
+    expect(phrase.length).toBeGreaterThan(0);
+    const occurrences = (text: string) => text.split(phrase).length - 1;
+    const beforeCount = occurrences(beforeText);
+    expect(beforeCount).toBe(1);
+
+    await advanceStepN(7);
+    // Slash fill executed on arrival: menu open, template listed.
+    await advanceStepN(8);
+    await expect(page.locator('.tippy-box').getByText('Weekly Review')).toBeVisible();
+    await advanceStepN(9);
+    // Enter inserted the template: the saved phrase now occurs twice.
+    await expect.poll(async () => occurrences((await editor.textContent()) ?? '')).toBe(beforeCount + 1);
+    await advanceStepN(10);
+    await page.getByTestId('step-next').click();
+    await expect(page.getByText('Topic Completed!')).toBeVisible();
 });
 
 test('chat-basics: chat tab shows the identity prompt without a keypair', async ({page}) => {
     await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/help'});
     await page.getByTestId('sidebar-category-network').click();
     await page.getByTestId('sidebar-topic-chat-basics').click();
-    await expect(page.getByText('Step 1 of 6', {exact: true})).toBeVisible();
+    const expectChatStep = async (n: number) =>
+        expect(page.getByText(new RegExp(`^Step ${n} of \\d+$`))).toBeVisible();
+    await expectChatStep(1);
 
-    await advanceTo(page, 'Step 2 of 6');
+    await page.getByTestId('step-next').click();
+    await expectChatStep(2);
     await expect(page.getByTestId('note-title-input')).toBeVisible();
-    await advanceTo(page, 'Step 3 of 6');
-    await advanceTo(page, 'Step 4 of 6');
+    await page.getByTestId('step-next').click();
+    await expectChatStep(3);
     await expect(page.getByTestId('connect-identity-prompt')).toBeVisible();
-    await advanceTo(page, 'Step 5 of 6');
-    await advanceTo(page, 'Step 6 of 6');
-    await advanceTo(page, 'Topic Completed!');
+    // Identified steps cannot run unseeded (failed validations offer Skip
+    // instead of Continue); the tour still completes.
+    for (let i = 0; i < 14; i++) {
+        if (await page.getByText('Topic Completed!').isVisible().catch(() => false)) break;
+        const next = page.getByTestId('step-next');
+        const skip = page.getByTestId('step-skip');
+        await (await next.isVisible().catch(() => false) ? next : skip).click();
+        await page.waitForTimeout(150);
+    }
+    await expect(page.getByText('Topic Completed!')).toBeVisible();
+});
+
+// Seeded-identity spine shared by chat-basics/encrypted-chat (#38): the seed
+// generates the keypair in-page, so the identified steps run for real —
+// contact row from the npub fill, message text in the conversation after send.
+const runSeededChatTopic = async (page: Page, topicTestId: string, identifiedStep: number) => {
+    await seed(page, {notes: demoNotes(), settings: defaultSettings(), identity: true, hash: '#/help'});
+    await page.getByTestId('sidebar-category-network').click();
+    await page.getByTestId(topicTestId).click();
+    const expectStep = async (n: number) =>
+        expect(page.getByText(new RegExp(`^Step ${n} of \\d+$`))).toBeVisible();
+    const advance = async (n: number) => {
+        await page.getByTestId('step-next').click();
+        await expectStep(n);
+    };
+    await expectStep(1);
+    // Walk explanation/open steps up to the identified-chat validation.
+    for (let n = 2; n <= identifiedStep; n++) await advance(n);
+    await expect(page.getByTestId('connect-identity-prompt')).toBeHidden();
+    await expect(page.locator('[aria-label="Add contact"]')).toBeVisible();
+
+    await advance(identifiedStep + 1);
+    await expect(page.locator('[aria-label="Contact npub"]')).toBeVisible();
+    await advance(identifiedStep + 2);
+    await expect(page.locator('[aria-label="Contact npub"]')).toHaveValue(/^npub1/);
+    await advance(identifiedStep + 3);
+    await expect(page.getByTestId('contact-row').last()).toContainText('npub1zxkug');
+    await advance(identifiedStep + 4);
+    await advance(identifiedStep + 5);
+    await expect(page.locator('[aria-label="Message"]')).toBeVisible();
+    await advance(identifiedStep + 6);
+    await expect(page.locator('[aria-label="Message"]')).toHaveValue('Hello from the guided tour');
+    await advance(identifiedStep + 7);
+    await expect(page.getByTestId('note-chat')).toContainText('Hello from the guided tour');
+    await advance(identifiedStep + 8);
+    for (let i = 0; i < 4; i++) {
+        if (await page.getByText('Topic Completed!').isVisible().catch(() => false)) break;
+        await page.getByTestId('step-next').click();
+    }
+    await expect(page.getByText('Topic Completed!')).toBeVisible();
+};
+
+test('chat-basics: seeded identity adds a contact and sends a message', async ({page}) => {
+    await runSeededChatTopic(page, 'sidebar-topic-chat-basics', 5);
+});
+
+test('encrypted-chat: seeded identity adds a contact and sends a message', async ({page}) => {
+    await runSeededChatTopic(page, 'sidebar-topic-encrypted-chat', 6);
 });
 
 test('connect-network: generates an identity in the embedded settings view', async ({page}) => {
@@ -527,4 +610,86 @@ test('metaphor-plugins: if/then details render the Conditional Automation metaph
     await expect(renderer).toContainText('Conditional Automation');
     await advanceN(page, 14);
     await advanceTo(page, 'Topic Completed!');
+});
+
+// Mobile guided coverage (#38, TODO47 §1.5): the same shipped tours at
+// 390px — help overlay is w-[min(640px,94vw)] there and the settings
+// underlay layout was previously unverified at this width.
+test.describe('mobile 390px', () => {
+    test.use({viewport: {width: 390, height: 844}});
+
+    test('mobile describe-it-basics: composer flow completes', async ({page}) => {
+        await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/help'});
+        await page.getByTestId('sidebar-category-ai-features').click();
+        await page.getByTestId('sidebar-topic-describe-it-basics').click();
+        await expectStep(page, 1);
+        await expect(page.getByTestId('note-title-input')).toBeVisible();
+
+        await advanceN(page, 2);
+        await advanceN(page, 3);
+        await expect(page.getByTestId('describe-it-input')).toBeVisible();
+        await advanceN(page, 4);
+        await expect(page.getByTestId('describe-it-input')).toHaveValue('Looking for a React developer, budget under 900 USD');
+        await advanceN(page, 5);
+        await expect(page.getByTestId('describe-it-suggestion').first()).toBeVisible();
+        await advanceN(page, 6);
+        await advanceN(page, 7);
+        await expect(page.getByTestId('describe-it-apply')).toBeEnabled();
+        await page.getByTestId('step-next').click();
+        await expect(page.getByText('Topic Completed!')).toBeVisible();
+    });
+
+    test('mobile templates: save and slash-insert at 390px', async ({page}) => {
+        await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/help'});
+        await page.getByTestId('sidebar-topic-templates').click();
+        await expectStep(page, 1);
+
+        await advanceN(page, 2);
+        await expect(page.getByTestId('note-title-input')).toBeVisible();
+        await advanceN(page, 3);
+        await advanceN(page, 4);
+        await expect(page.getByTestId('template-name-input')).toBeVisible();
+        await advanceN(page, 5);
+        await expect(page.getByTestId('template-name-input')).toHaveValue('Weekly Review');
+        await advanceN(page, 6);
+        await expect(page.getByText('Saved as template: Weekly Review')).toBeVisible();
+
+        const editor = page.locator('.ProseMirror').first();
+        const beforeText = (await editor.textContent()) ?? '';
+        const phrase = beforeText.trim().slice(0, 40);
+        const occurrences = (text: string) => text.split(phrase).length - 1;
+        expect(occurrences(beforeText)).toBe(1);
+
+        await advanceN(page, 7);
+        await advanceN(page, 8);
+        await expect(page.locator('.tippy-box').getByText('Weekly Review')).toBeVisible();
+        await advanceN(page, 9);
+        await expect.poll(async () => occurrences((await editor.textContent()) ?? '')).toBe(2);
+        await advanceN(page, 10);
+        await page.getByTestId('step-next').click();
+        await expect(page.getByText('Topic Completed!')).toBeVisible();
+    });
+
+    test('mobile nostr-keys: settings underlay generates keys at 390px', async ({page}) => {
+        await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/help'});
+        await page.getByTestId('sidebar-category-network').click();
+        await page.getByTestId('sidebar-topic-nostr-keys').click();
+        await expectStep(page, 1);
+
+        await advanceN(page, 2);
+        // Below lg the settings directory is replaced by the Section select
+        // (SettingsView); the executor's tab click still switches the panel.
+        await expect(page.locator('select:has(option[value="nostr"])')).toBeVisible();
+        await advanceN(page, 3);
+        await advanceN(page, 4);
+        await expect(page.getByTestId('nostr-npub-field')).toBeVisible();
+        await advanceN(page, 5);
+        await expect(page.getByTestId('nostr-npub-field').locator('input')).toHaveValue(/^npub1/);
+        await advanceN(page, 6);
+        await advanceN(page, 7);
+        await expect(page.getByTestId('nostr-nsec-field').locator('input')).toHaveValue(/^nsec1/);
+        await advanceN(page, 8);
+        await page.getByTestId('step-next').click();
+        await expect(page.getByText('Topic Completed!')).toBeVisible();
+    });
 });

@@ -108,7 +108,7 @@ export function ContactList({
                             <Button type="button" onClick={() => setIsAddingContact(false)} variant="ghost" size="xs">
                                 Cancel
                             </Button>
-                            <Button type="submit" variant="primary" size="xs">
+                            <Button type="submit" variant="primary" size="xs" data-testid="contact-add-submit">
                                 Add
                             </Button>
                         </div>
@@ -152,6 +152,7 @@ export function ContactList({
                         }
                         onSelect={() => onSelectContact(contact)}
                         selected={selectedContact?.pubkey === contact.pubkey}
+                        testId="contact-row"
                     />
                 ))}
 

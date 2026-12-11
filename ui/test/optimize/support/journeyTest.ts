@@ -1,4 +1,4 @@
-import { executeJourney, type ExecutionContext } from '@notention/optimize';
+import { executeJourney, type ExecutionContext, type SemanticState } from '@notention/optimize';
 import { getJourney } from '@notention/optimize';
 import { seed } from '../../support/seed';
 import { settle, settlePreview } from '../../support/settle';
@@ -12,10 +12,10 @@ const VIEWPORTS: Record<string, { width: number; height: number }> = {
 const previewFlowId = (journeyId: string) =>
     journeyId.startsWith('uisg.skeleton.') ? journeyId.slice('uisg.skeleton.'.length) : undefined;
 
-const appliedViewport = (journey: { dimensions?: { viewport?: string } }) =>
+const appliedViewport = (journey: { dimensions?: { viewport?: string | undefined } | undefined }) =>
     process.env.NOTENTION_VIEWPORT ?? journey.dimensions?.viewport;
 
-const appliedTheme = (journey: { dimensions?: { theme?: string } }) =>
+const appliedTheme = (journey: { dimensions?: { theme?: string | undefined } | undefined }) =>
     process.env.NOTENTION_THEME ?? journey.dimensions?.theme;
 
 export async function runJourneyTest(journeyId: string, page: any) {
@@ -45,9 +45,8 @@ export async function runJourneyTest(journeyId: string, page: any) {
         await settlePreview(page);
     } else {
         // Determine initial hash: if journey has seed notes, navigate to first note; otherwise inbox (W10.2)
-        const initialHash = journey.seed.notes.length > 0
-            ? `notes/${journey.seed.notes[0].id}`
-            : 'inbox';
+        const firstNoteId = journey.seed.notes[0]?.id;
+        const initialHash = firstNoteId ? `notes/${firstNoteId}` : 'inbox';
 
         // Seed the database with the journey's seed data
         await seed(page, {
@@ -89,7 +88,7 @@ export async function runJourneyTest(journeyId: string, page: any) {
             .filter(r => r.kind === 'capture' || r.kind === 'captureAria')
             .map(r => ({
                 label: r.label || `step-${r.index}`,
-                state: r.stateSnapshot ?? {},
+                state: (r.stateSnapshot ?? {}) as SemanticState,
                 aria: r.ariaSnapshot || '',
                 screenshot: r.screenshot ? Buffer.from(r.screenshot, 'base64') : undefined,
             })),

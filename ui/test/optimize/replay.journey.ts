@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { executeJourney, type ExecutionContext } from '@notention/optimize';
+import { executeJourney, type ExecutionContext, type SemanticState } from '@notention/optimize';
 import { getJourney } from '@notention/optimize';
 import { seed } from '../support/seed';
 import { settle } from '../support/settle';
@@ -16,11 +16,11 @@ async function runReplayTest(runId: string, page: any) {
     if (!journey) {
         throw new Error(`Journey ${bundle.journeyId} not found in registry`);
     }
-    if (journey.version !== bundle.journeyId.split('-').pop()) {
+    if (String(journey.version) !== bundle.journeyId.split('-').pop()) {
         console.warn(`Journey version mismatch: bundle has version for ${bundle.journeyId}, registry has ${journey.version}`);
     }
 
-    await page.addInitScript((runId) => {
+    await page.addInitScript((runId: string) => {
         window.__OPTIMIZE_RUN_ID__ = runId;
     }, runId);
 
@@ -61,7 +61,7 @@ async function runReplayTest(runId: string, page: any) {
             .filter(r => r.kind === 'capture' || r.kind === 'captureAria')
             .map(r => ({
                 label: r.label || `step-${r.index}`,
-                state: r.stateSnapshot ?? {},
+                state: (r.stateSnapshot ?? {}) as SemanticState,
                 aria: r.ariaSnapshot || '',
                 screenshot: r.screenshot ? Buffer.from(r.screenshot, 'base64') : undefined,
             })),
@@ -144,6 +144,7 @@ test('optimize: replay', async ({ page }) => {
     const runId = process.env.NOTENTION_REPLAY_RUN_ID;
     if (!runId) {
         test.skip(true, 'NOTENTION_REPLAY_RUN_ID not set - skipping replay test');
+        return;
     }
 
     page.on('console', msg => console.log('[BROWSER]', msg.type(), msg.text()));

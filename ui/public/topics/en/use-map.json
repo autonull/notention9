@@ -112,7 +112,7 @@
       "validation": { "type": "elementExists", "target": { "selector": ".leaflet-marker-icon" } }
     }
   ],
-  "relatedTopics": ["add-location-to-note", "timeline-view", "geolocation-basics", "map-layers"],
+  "relatedTopics": ["use-timeline", "edit-note-properties"],
   "version": 1,
   "locale": "en"
 }

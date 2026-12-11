@@ -1,6 +1,6 @@
 import {mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync, existsSync} from 'node:fs';
 import {join, resolve} from 'node:path';
-import type {FullResult, Reporter, TestCase, TestResult} from '@playwright/test';
+import type {FullResult, Reporter, TestCase, TestResult} from '@playwright/test/reporter';
 import {getEvidenceDirSync} from '@notention/core/constants/paths';
 
 /**
@@ -62,12 +62,12 @@ export default class BundleReporter implements Reporter {
 interface CaptureEntry { kind?: string; type?: string; text?: string; location?: string; method?: string; url?: string; status?: number }
 
 /** Merge seed()-captured console/network JSONL (TODO46 §3.7) into bundle arrays. */
-function readCapture(runDir: string): { console: Array<{type: string; text: string; location?: string}>; network: Array<{method: string; url: string; status?: number; blocked?: boolean}> } {
+function readCapture(runDir: string): { console: Array<{type: string; text: string; location?: string | undefined}>; network: Array<{method: string; url: string; status?: number | undefined; blocked?: boolean}> } {
     const file = join(runDir, 'capture.jsonl');
     if (!existsSync(file)) return {console: [], network: []};
     try {
         const entries = readFileSync(file, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l) as CaptureEntry);
-        const network: Array<{method: string; url: string; status?: number; blocked?: boolean}> = [];
+        const network: Array<{method: string; url: string; status?: number | undefined; blocked?: boolean}> = [];
         for (const entry of entries) {
             if (entry.kind === 'network' && entry.method && entry.url) network.push({method: entry.method, url: entry.url});
             else if (entry.kind === 'network-status') {

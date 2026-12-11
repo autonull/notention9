@@ -143,6 +143,10 @@ export class InteractiveExample {
         const element = target ? document.querySelector(target.selector ?? `[data-testid="${target.testId}"]`) : null;
         return element !== null;
       }
+      case 'elementContainsText': {
+        const element = target ? document.querySelector(target.selector ?? `[data-testid="${target.testId}"]`) : null;
+        return element !== null && (element.textContent ?? '').includes(String(expectedValue ?? ''));
+      }
       case 'custom': {
         if (customValidator && this.state.variables[customValidator]) {
           const validator = this.state.variables[customValidator] as () => boolean;

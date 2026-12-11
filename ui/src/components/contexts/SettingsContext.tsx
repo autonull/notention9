@@ -5,6 +5,7 @@ import type {AppSettings} from '@notention/core';
 import {validateSettings, DEFAULT_APP_SETTINGS} from '@notention/core/config';
 import {DEFAULT_ONTOLOGY, DEFAULT_RELAYS} from '@notention/core';
 import {STORAGE_KEYS} from '../../config/storageKeys';
+import {nostrService} from '../../services/NostrService';
 
 interface SettingsContextType {
     settings: AppSettings;
@@ -30,6 +31,15 @@ export function SettingsProvider({
             setSettings(prev => validateSettings(prev));
         }
     }, [settingsLoading, setSettings]);
+
+    // Keep the Nostr service singleton in sync with the stored identity:
+    // ChatPanel reads settings directly, but addContact goes through the
+    // service, which otherwise never learns the privkey (#38).
+    useEffect(() => {
+        if (settingsLoading) return;
+        nostrService.setIdentity(settings.nostr.privkey ?? null);
+        nostrService.setRelays(settings.nostr.relays ?? []);
+    }, [settingsLoading, settings.nostr.privkey, settings.nostr.relays]);
 
     // Populate with default ontology on first run
     useEffect(() => {

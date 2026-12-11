@@ -21,6 +21,34 @@ export interface StepResult {
   shouldAutoAdvance: boolean;
 }
 
+// Contenteditable (TipTap/ProseMirror) has no value setter: typing must go
+// through DOM editing. insertText via execCommand is the verified Chromium
+// path (spike #38: synthetic InputEvent/KeyboardEvent alone insert nothing);
+// the range-insert fallback covers engines without it.
+function fillContentEditable(element: HTMLElement, text: string): boolean {
+  element.focus?.();
+  const doc = element.ownerDocument ?? globalThis.document;
+  if (!doc) return false;
+  const sel = doc.getSelection?.();
+  if (sel && typeof doc.createRange === 'function') {
+    const range = doc.createRange();
+    range.selectNodeContents(element);
+    range.collapse(false);
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+  if (typeof doc.execCommand === 'function' && doc.execCommand('insertText', false, text)) return true;
+  if (typeof doc.createRange !== 'function' || typeof doc.createTextNode !== 'function') return false;
+  const range = sel?.rangeCount ? sel.getRangeAt(0) : doc.createRange();
+  if (!sel?.rangeCount) { range.selectNodeContents(element); range.collapse(false); }
+  range.insertNode(doc.createTextNode(text));
+  const InputCtor = globalThis.InputEvent;
+  element.dispatchEvent(InputCtor
+    ? new InputCtor('input', {bubbles: true, inputType: 'insertText', data: text})
+    : new Event('input', {bubbles: true}));
+  return true;
+}
+
 export class StepExecutor {
   private engine: HelpEngine | TopicLoader;
   private context: StepExecutionContext;
@@ -185,13 +213,18 @@ export class StepExecutor {
         return { success: false, error: 'Element not found', shouldAutoAdvance: false };
       }
       case 'fill': {
-        const element = this.context.findElement?.(step.target!) as HTMLInputElement | HTMLTextAreaElement | null;
+        const element = this.context.findElement?.(step.target!) as (HTMLInputElement | HTMLTextAreaElement | HTMLElement) | null;
         if (element) {
+          if (element.isContentEditable) {
+            return fillContentEditable(element, value ?? '')
+              ? { success: true, shouldAutoAdvance: true }
+              : { success: false, error: 'Contenteditable insert failed', shouldAutoAdvance: false };
+          }
           // Native prototype setter bypasses React's value tracker, so the
           // dispatched input event registers as a real change (#33).
           const setter = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(element), 'value')?.set;
           if (setter) setter.call(element, value ?? '');
-          else element.value = value ?? '';
+          else (element as HTMLInputElement).value = value ?? '';
           element.dispatchEvent(new Event('input', { bubbles: true }));
           element.dispatchEvent(new Event('change', { bubbles: true }));
           return { success: true, shouldAutoAdvance: true };
@@ -279,6 +312,11 @@ export class StepExecutor {
         const element = this.context.findElement?.(target!);
         const success = element !== null && element !== undefined;
         return { success, shouldAutoAdvance: success, error: success ? undefined : 'Element not found' };
+      }
+      case 'elementContainsText': {
+        const element = this.context.findElement?.(target!);
+        const success = !!element && (element.textContent ?? '').includes(String(expectedValue ?? ''));
+        return { success, shouldAutoAdvance: success, error: success ? undefined : `Element does not contain ${JSON.stringify(expectedValue)}` };
       }
       case 'custom': {
         if (customValidator && this.context.variables[customValidator]) {

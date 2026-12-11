@@ -46,7 +46,7 @@
       "description": "Go to Settings → Shortcuts to customize or disable any shortcut"
     }
   ],
-  "relatedTopics": ["command-palette", "help-system-overview"],
+  "relatedTopics": ["search-basics"],
   "version": 1,
   "locale": "en"
 }

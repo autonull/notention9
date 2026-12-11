@@ -1,4 +1,6 @@
 import type {AppSettings, Note, Property} from '../../../core/src/types/index';
+
+export type {Note};
 import {DEFAULT_ONTOLOGY} from '../../../core/src/ontology/ontology.default';
 import {buildDemoWorkspace} from '../../../core/src/fixtures/demoWorkspace';
 
@@ -10,10 +12,12 @@ export const defaultSettings = (overrides: Partial<AppSettings> = {}): AppSettin
     aiEnabled: false,
     developerMode: false,
     theme: 'dark',
+    density: 'comfortable',
+    accentColor: '#2563eb',
     nostr: {privkey: null, relays: ['ws://localhost:7000']},
     ontology: DEFAULT_ONTOLOGY,
     customTemplates: [],
-    ...overrides,
+    ...Object.fromEntries(Object.entries(overrides).filter(([, value]) => value !== undefined)),
 });
 
 export const property = (key: string, values: string[], operator = 'is'): Property => ({key, operator, values});

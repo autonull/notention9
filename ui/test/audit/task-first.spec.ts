@@ -20,7 +20,7 @@ for (const viewport of ['desktop', 'mobile'] as const) {
             await page.waitForTimeout(item.settleMs ?? 250);
 
             const metrics = await measureTaskFirst(page);
-            results.push({view: item.id.split('-')[0], state: item.state, viewport, metrics});
+            results.push({view: item.id.split('-')[0] ?? item.id, state: item.state, viewport, metrics});
             const primary = metrics.primaries[0];
             console.log(
                 `${viewport} ${item.id}: primaries=${metrics.primaries.length}` +

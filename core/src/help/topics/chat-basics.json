@@ -11,15 +11,15 @@
       "id": "step-1",
       "type": "explanation",
       "title": "Chat Lives in the Context Pane",
-      "description": "Every note has a context pane with a Chat tab. Chat is end-to-end encrypted between Nostr identities — and your private key never leaves this device."
+      "description": "Every note has a context pane with a Chat tab. Chat is end-to-end encrypted between Nostr identities \u2014 and your private key never leaves this device."
     },
     {
       "id": "step-2",
       "type": "action",
       "title": "Open a Note",
       "description": "Click the first note in the history list to open it in the editor",
-      "target": { "selector": "[aria-label=\"Note history\"] [data-row=\"true\"]" },
-      "action": { "type": "click" },
+      "target": {"selector": "[aria-label=\"Note history\"] [data-row=\"true\"]"},
+      "action": {"type": "click"},
       "autoAdvance": true
     },
     {
@@ -27,28 +27,90 @@
       "type": "action",
       "title": "Open the Chat Tab",
       "description": "Click the 'Chat' tab in the note context pane",
-      "target": { "testId": "tab-chat" },
-      "action": { "type": "click" },
+      "target": {"testId": "tab-chat"},
+      "action": {"type": "click"},
       "autoAdvance": true
     },
     {
       "id": "step-4",
-      "type": "validation",
-      "title": "Identity Prompt Shown",
-      "description": "Without an identity yet, the tab shows the connect-identity prompt instead of a conversation list",
-      "validation": { "type": "elementVisible", "target": { "testId": "connect-identity-prompt" } }
+      "type": "explanation",
+      "title": "Connect an Identity First",
+      "description": "Chat needs your identity: if this tab shows the read-only identity prompt, click 'Add identity' (or open Settings \u2192 Nostr Keys) and generate a fresh keypair, then return to this note's Chat tab. The next steps continue from the identified chat view."
     },
     {
       "id": "step-5",
-      "type": "explanation",
-      "title": "Connect an Identity First",
-      "description": "Use 'Add identity' on the prompt (or Settings → Nostr Keys) to generate a fresh keypair or import an existing nsec. Chat stays read-only until an identity exists."
+      "type": "validation",
+      "title": "Identified Chat View",
+      "description": "With an identity connected, the tab shows your chat list with an Add contact button instead of the identity prompt",
+      "validation": {"type": "elementVisible", "target": {"selector": "[aria-label=\"Add contact\"]"}}
     },
     {
       "id": "step-6",
-      "type": "explanation",
-      "title": "Add a Contact and Say Hello",
-      "description": "With an identity connected, add a contact by npub in the same Chat tab and send messages from the conversation view. Messages travel as encrypted kind-4 events — see the Encrypted Chat topic for how the encryption works."
+      "type": "action",
+      "title": "Open Add Contact",
+      "description": "Click the Add contact button to reveal the npub field",
+      "target": {"selector": "[aria-label=\"Add contact\"]"},
+      "action": {"type": "click"},
+      "autoAdvance": true
+    },
+    {
+      "id": "step-7",
+      "type": "action",
+      "title": "Paste a Contact npub",
+      "description": "Paste the contact's npub \u2014 you can copy any npub1\u2026 string into this field",
+      "target": {"selector": "[aria-label=\"Contact npub\"]"},
+      "action": {"type": "fill", "value": "npub1zxkugzkmd5ya6kr28vckgntquhe45hshjhcdhw7wujyf9lue4gzqnkem0u"},
+      "autoAdvance": true
+    },
+    {
+      "id": "step-8",
+      "type": "action",
+      "title": "Add the Contact",
+      "description": "Click Add \u2014 the contact joins your chat list on this device",
+      "target": {"testId": "contact-add-submit"},
+      "action": {"type": "click"},
+      "autoAdvance": true
+    },
+    {
+      "id": "step-9",
+      "type": "validation",
+      "title": "Contact Listed",
+      "description": "The contact you just added appears as the last row of your chat list",
+      "validation": {"type": "elementExists", "target": {"selector": "[data-testid=\"note-chat\"] [data-testid=\"contact-row\"]:last-of-type"}}
+    },
+    {
+      "id": "step-10",
+      "type": "action",
+      "title": "Open the Conversation",
+      "description": "Click the new contact row to open the conversation",
+      "target": {"selector": "[data-testid=\"note-chat\"] [data-testid=\"contact-row\"]:last-of-type"},
+      "action": {"type": "click"},
+      "autoAdvance": true
+    },
+    {
+      "id": "step-11",
+      "type": "action",
+      "title": "Write a Message",
+      "description": "Type a first message in the conversation view",
+      "target": {"selector": "[aria-label=\"Message\"]"},
+      "action": {"type": "fill", "value": "Hello from the guided tour"},
+      "autoAdvance": true
+    },
+    {
+      "id": "step-12",
+      "type": "action",
+      "title": "Send the Message",
+      "description": "Click Send \u2014 the message is encrypted to the contact's key before it leaves this device",
+      "target": {"selector": "[aria-label=\"Send message\"]"},
+      "action": {"type": "click"},
+      "autoAdvance": true
+    },
+    {
+      "id": "step-13",
+      "type": "validation",
+      "title": "Message Shown in Conversation",
+      "description": "Your message appears in the conversation view \u2014 it travels as encrypted kind-4 events, which the Encrypted Chat topic explains.",
+      "validation": {"type": "elementContainsText", "target": {"testId": "note-chat"}, "expectedValue": "Hello from the guided tour"}
     }
   ],
   "relatedTopics": ["connect-network", "encrypted-chat", "nostr-keys", "relay-management"],

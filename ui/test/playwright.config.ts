@@ -44,9 +44,6 @@ export default defineConfig({
         trace: 'retain-on-failure',
         screenshot: 'only-on-failure',
         video: 'off',
-        env: {
-            SCREENSHOT_ISOLATION: '1',
-        },
         launchOptions: {
             args: [
                 '--disable-dev-shm-usage',
@@ -100,7 +97,6 @@ export default defineConfig({
                 viewport: {width: 1440, height: 900},
             },
             timeout: 120_000,
-            require: ['./showcase/setup.ts'],
         },
         {
             name: 'demo-video-capture',
@@ -114,7 +110,6 @@ export default defineConfig({
                 viewport: {width: 1440, height: 900},
             },
             timeout: 240_000,
-            require: ['./showcase/setup.ts'],
         },
         {
             name: 'demo-video-stitch',
@@ -127,7 +122,6 @@ export default defineConfig({
                 viewport: {width: 1440, height: 900},
             },
             timeout: 60_000,
-            require: ['./showcase/setup.ts'],
         },
         {
             name: 'audit',
