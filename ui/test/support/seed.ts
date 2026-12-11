@@ -38,6 +38,44 @@ const put = async (page: Page, entries: Record<string, unknown>) => {
     }, entries);
 };
 
+/**
+ * Put + read-back verify loop. The first page load's own effects
+ * (settings validate/ontology writes) land async and can overwrite
+ * the seeded values when they commit after the put — under load the
+ * app then boots with DEFAULT settings (no seeded privkey), which
+ * silently routes match Respond down the local-draft path
+ * (TODO47 §6 item 7 root cause, #46 probe: landed ⟺ seeded privkey
+ * survived). Re-put until a read-back matches; effects fire once
+ * per load, so the loop converges before the reload below.
+ */
+const putVerified = async (page: Page, entries: Record<string, unknown>) => {
+    const matches = (read: Record<string, unknown>) =>
+        Object.entries(entries).every(([key, value]) => JSON.stringify(read[key]) === JSON.stringify(value));
+    for (let attempt = 0; attempt < 20; attempt++) {
+        await put(page, entries);
+        const read = await page.evaluate(async (keys: string[]) => {
+            const db = await new Promise<IDBDatabase>((resolve, reject) => {
+                const request = indexedDB.open('localforage');
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = () => reject(request.error);
+            });
+            const tx = db.transaction('keyvaluepairs', 'readonly');
+            const store = tx.objectStore('keyvaluepairs');
+            const out: Record<string, unknown> = {};
+            await Promise.all(keys.map(key => new Promise<void>((resolve) => {
+                const get = store.get(key);
+                get.onsuccess = () => { out[key] = get.result ?? null; resolve(); };
+                get.onerror = () => resolve();
+            })));
+            db.close();
+            return out;
+        }, Object.keys(entries));
+        if (matches(read)) return;
+        await sleep(250);
+    }
+    throw new Error(`seed putVerified: entries did not survive first-load writes (${Object.keys(entries).join(', ')})`);
+};
+
 const captureAttached = new WeakSet<Page>();
 
 /**
@@ -124,7 +162,7 @@ export async function seed(page: Page, options: SeedOptions) {
     if (options.sidebarViewMode) entries[STORAGE_KEYS.sidebarViewMode] = options.sidebarViewMode;
     if (options.storage) Object.assign(entries, options.storage);
 
-    await put(page, entries);
+    await putVerified(page, entries);
     await page.reload();
     await page.waitForSelector('[data-ready]');
     await page.evaluate(() => document.fonts.ready);

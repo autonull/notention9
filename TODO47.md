@@ -10,7 +10,7 @@ Tier coverage table (§3.11), open-decision history (§4), acceptance
 history (§6). Do not append continuations to TODO46 — new work lands
 here. TODO45 remains the older historical record, as before.
 
-**Gate baseline (verified 2026-12-11, #45):**
+**Gate baseline (verified 2026-12-11, #46):**
 `pnpm uisg check` CHECK OK (0 findings, sync 0, seeded regressions
 9/9, dead modules 0, variant audit OK, variants export current);
 `analyze --strict` 0; optimize 315 tests (+4 skipped); core 1213
@@ -20,16 +20,19 @@ the #44 "0 errors" header line was stale); UI batched suites pass;
 help-guided-actions + completion direct 37/37 retries=0 (incl.
 repeat-each checks #42; templates tippy hideOnClick flake fixed
 #40); help-system-completion matrix 1/1
-(`matrix_00MXJ7NYMU13PTO0YZHX` — matrix runs all 6 tests in the
+(`matrix_00MXJDUFEO3DPAF6WKJG` — matrix runs all 6 tests in the
 completion file incl. variant-selection #42); theme-matrix audit
 10/10; audit project full sweep 28/28 + showcase 48/48 (#43);
 desktop journeys sweep serial 68 pass / 1 skipped (keyboard
-conditional) / 0 fail retries=0 + mobile 16/16 (#45 — §6.7
-matching/respond cluster dispositioned §5; journeys project now
-`workers: 1`, mobile precedent);
-`pnpm loop latency` 14 events, n=1 p50 0.7s unchanged #45
+conditional) / 0 fail retries=0 + mobile 16/16 (#45); combined
+journeys+mobile single invocation 122 tests: 119 pass / 1 skipped /
+2 browser-closed infra fails (both green isolated), respond
+cluster 0 fails, cluster repeat-each=5 retries=0 combined 45/45
+(#46 — §6 item 7 root-caused to a seed-settings overwrite race and
+fixed in `test/support/seed.ts` putVerified; §5 #46);
+`pnpm loop latency` 14 events, n=1 p50 0.7s unchanged #46
 (seeded tour session — instrument proof, not a baseline;
-§5 #39–#45).
+§5 #39–#46).
 
 **Efficiency rules (carried from TODO46):**
 1. Reuse existing journeys/commands; extend specs with env-gated
@@ -289,7 +292,7 @@ fails with connection-refused (observed #37).
   p50 0.7s unchanged (first paired sample #39, seeded tour
   session; guided assertion guards pairing). ≤ baseline NOT
   claimable until real sessions form a distribution — seeded p50
-  is not a baseline; see §5 #39/#40; re-checked #45 unchanged]**.
+  is not a baseline; see §5 #39/#40; re-checked #46 unchanged]**.
 - `pnpm uisg check` green on a fresh tree after every batch.
 
 Met criteria are not reopened: promotion integrity, legibility,
@@ -552,7 +555,7 @@ latency` 14 events, n=1, p50 0.7s (see §4).
 completion matrix 1/1 (`matrix_00MXIXJEX2EM7LNJ39ZG`); latency
 re-checked n=1.
 
-## 6. Remaining work after #45 (clarified)
+## 6. Remaining work after #46 (clarified)
 
 Everything actionable from #38/#39 was executed (#39 §5, #40 §5);
 #41 re-audited every §6 item (#41 §5); #42 executed the
@@ -565,8 +568,9 @@ one spec race fixed, matching cluster dispositioned §5); #45
 picked the §6.7 surface: two-client remodel landed + green,
 golden-path matching cluster proven sound serially — parallel/
 combined-run contention dispositioned as remaining watch (§5,
-§6 item 7). What remains, in order — all conditional or
-external-trigger:
+§6 item 7); #46 root-caused + fixed it (seed-settings overwrite
+race in `test/support/seed.ts`, §5 #46 — item 7 closed below).
+What remains, in order — all conditional or external-trigger:
 
 1. **§1.7 profile-resolver revival only** — the variant-selection
    path is DONE #42 (see §1.7 split). `useSeamStrategy`/
@@ -608,23 +612,18 @@ external-trigger:
    ship ES index/topics + partial-catalogue sidebar behaviour
    for the 17 untranslated topics), then ES guided journeys can
    mirror EN. No test-only path exists; do not fake one.
-7. **Parallel/combined-run contention watch** (matching/respond
-   cluster dispositioned #45, §5): `golden-path` + `two-client-relay`
-   are green serially per project (desktop sweep 68 pass / 0 fail
-   retries=0; mobile 16/16) — the #44 "semantics" disposition was
-   wrong for golden-path (seeded demo geometry matches 93%; the
-   Respond→receipt sequence loses its click under contention:
-   4 workers, or journeys+mobile projects in one invocation where
-   both processes are worker 0 sharing relay 7000 + the dev
-   server). Mitigations landed #45: per-worker `RELAY_URL` in seed
-   settings (was hardcoded `ws://localhost:7000`), journeys
-   `workers: 1`, wait-for-receipt-button before post-Respond
-   navigation. Revival = a runner-level fix picked as a surface
-   (per-project relay ports for combined invocations, or a
-   receipt-landing wait in a shared helper); until then run
-   sweeps per project (the documented gate commands do). The
-   #44 parallel relay-startup AggregateErrors (green isolated)
-   ride this same watch.
+7. **Parallel/combined-run contention watch** **[done #46 —
+   root cause was the test seed, not runners or spec clicks (§5
+   #46): first-load settings-effect writes could overwrite seeded
+   settings after `seed()`'s put, booting the app on DEFAULT
+   settings (no seeded privkey), so Respond took the local-draft
+   path — response note created, no receipt, status stays open.
+   `putVerified` (put + read-back re-put loop) in
+   `test/support/seed.ts` closes it. Residual watch only:
+   `RELAY_URL` derives from Playwright's monotonic worker-host
+   index while only ports 7000–7007 are pre-started — a run with
+   >8 worker restarts could address a dead port (`clearRelay`
+   tolerates it, `publish` would fail); not observed.]**
 
 **Continuation #41 record (2026-12-11) — full re-verification; no
 revival trigger met; one local scratch spec removed.**
@@ -925,3 +924,82 @@ journeys sweep serial 68 pass / 1 skipped (keyboard
 conditional) / 0 fail retries=0 (golden-path 17/17 incl.
 text-style in-sequence, two-client 2/2, publish-gate 1/1);
 mobile sweep 16/16 retries=0; latency n=1 p50 0.7s unchanged.
+
+**Continuation #46 record (2026-12-11) — §6 item 7 executed:
+seed-settings overwrite race root-caused + fixed; combined
+journeys+mobile invocation green for the respond cluster.**
+
+**Reproduction (baseline, pre-fix):** combined
+`--project=journeys --project=mobile` golden-path +
+match-and-respond.mobile respond cluster (9 tests),
+repeat-each=3 retries=0 → 25/27 (accept: `match-accept-button`
+never appears; mobile view-toast: `View response` click times
+out at 45s). Serial single-project repeat-each=10 → 47/50.
+Error snapshots: first Respond button `[active]`, status
+`open`, no receipt/toast/dialog.
+
+**Premise corrections:** combined runs use 2 workers but with
+DISTINCT worker-host indices/relays (probe: journeys
+`TEST_WORKER_INDEX=0` → 7000, mobile `=1` → 7001, started the
+same millisecond) — the #45 "shared relay 7000" note was
+wrong; relays were never shared. Two orphan relay sets from
+2-day-old runs were killed locally (no repo diff).
+
+**Rejected surfaces (measured, reverted):** (a) shared
+click-retry-until-receipt helper at 3s click timeouts →
+8/45 combined repeat-each=5. (b) Global workers=1 for combined
+runs (argv-detected) → still 25/27 ("using 1 worker") —
+serialization alone does not fix it. (c) `note-matches`
+settle-wait before Respond clicks (7 sites) → 11–14/45.
+All three chased load/timing; none touched the actual state.
+
+**Root cause (probe-proven):** instrumented replicas of the
+accept flow (init-script click recorder + DOM sampling, then
+toast/IDB-aware variants; probes deleted after use) showed:
+DOM click fires on `match-card-respond-button` (down/up/click
+same node, ms apart), no JS errors, response note IS created
+(IDB notes 33 seeded → 34), but receipts localStorage stays
+empty, status stays `open`, generated cards remain — the
+handler took the no-privkey local-draft path
+(`useRespondToMatch.respondLocally`: addNote, then
+privkey-gated receipt). End-state IDB read-back correlated
+perfectly over 30 repeats: landed ⟺ seeded privkey survived
+(64 chars, receipts 958B); failed ⟺ privkey absent.
+Mechanism: the first page load's settings effects
+(validate/ontology writes in `SettingsProvider`) commit
+their IDB writes async; under load they can land AFTER
+`seed()`'s put, overwriting seeded settings with defaults.
+The reloaded app then boots on DEFAULT settings (privkey
+null) while notes load fine — matches render, Respond
+dead-ends as local draft, repeat clicks alike.
+
+**Fix (test support only; no shipped code changed):**
+`putVerified` in `ui/test/support/seed.ts` — put + read-back
+verify loop (re-put until IDB read-back JSON-matches the
+seeded entries; effects fire once per load so it converges
+pre-reload). Specs unchanged from #45 baseline.
+
+**Re-audits (#46):** profile-resolver — `StrategyResolver`
+0 `.tsx` consumers, unchanged. `nostrService`
+`saveNote`/`subscribe`/`setUpsertCallback`/`findMatches`
+still definition-only in shipped code. ES: `helpConfig.ts:28`
+`defaultLocale: 'en'`, `ui/public/topics/` en-only, unchanged.
+Stacking unchanged (help overlay z-[600] `MainView.tsx:68` vs
+modal z-[500] `Modal.tsx:57`/`BaseModal.tsx:178`). Gate-3
+items not started. Latency n=1 p50 0.7s unchanged.
+
+**Verification (#46):** probe accept replica repeat-each=30
+retries=0 post-fix 30/30 (pre-fix same probe 27/30);
+combined respond cluster repeat-each=5 retries=0 45/45;
+combined full journeys+mobile single invocation retries=0:
+122 tests, 119 pass / 1 skipped (keyboard conditional) /
+2 failed — both `Target page, context or browser has been
+closed` infra kills (axe-audit light settings, mobile reply),
+green isolated after (axe 10/10, mobile match-and-respond
+5/5); respond cluster 0 fails in the sweep. uisg check OK
+0 findings; analyze --strict 0; optimize 315 (+4 skipped);
+core 1213 (one load-flake exit-1 run, rerun green); UI tsc 0;
+typecheck:test 0; UI batched pass; guided+completion direct
+37/37 retries=0; completion matrix 1/1
+(`matrix_00MXJDUFEO3DPAF6WKJG`); theme-matrix 10/10; latency
+n=1 p50 0.7s unchanged.
