@@ -18,7 +18,7 @@ export function MetaphorRenderer({note, metaphor}: MetaphorRendererProps) {
     }), [note.properties, metaphor.properties]);
 
     return (
-        <div className="bg-[var(--app-raised)] border border-[var(--app-line)] rounded-lg p-3 my-2 shadow-[var(--app-shadow)]">
+        <div data-testid="metaphor-renderer" className="bg-[var(--app-raised)] border border-[var(--app-line)] rounded-lg p-3 my-2 shadow-[var(--app-shadow)]">
             <div className="flex items-center gap-2 mb-2">
         <span className="text-xl" role="img" aria-label={metaphor.name}>
           {metaphor.icon}

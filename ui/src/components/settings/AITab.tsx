@@ -69,6 +69,7 @@ export function AITab({settings, setSettings}: AITabProps) {
 
             <div className="p-4 bg-[var(--app-raised)] rounded-lg border border-[var(--app-line)]">
                 <Select
+                    data-testid="ai-provider-select"
                     label="AI Provider"
                     value={settings.aiProvider || 'remote'}
                     onChange={handleProviderChange}
@@ -82,6 +83,7 @@ export function AITab({settings, setSettings}: AITabProps) {
                 {settings.aiProvider === 'webllm' ? (
                     <>
                         <Select
+                            data-testid="ai-local-model-select"
                             label="Local Model"
                             value={settings.aiModel || AVAILABLE_MODELS[0]?.id || ''}
                             onChange={(e) => setSettings(prev => ({...prev, aiModel: e.target.value}))}
@@ -90,6 +92,7 @@ export function AITab({settings, setSettings}: AITabProps) {
                         />
 
                         <div
+                            data-testid="ai-local-processing"
                             className="p-3 bg-[var(--app-accent-soft)] border border-[var(--app-accent-line)] rounded-lg text-sm text-[var(--app-accent-text)] flex gap-2">
                             <CpuChipIcon className="w-5 h-5 flex-shrink-0"/>
                             <div>
@@ -106,6 +109,7 @@ export function AITab({settings, setSettings}: AITabProps) {
                         <div className="flex gap-2 items-end">
                             <div className="flex-1">
                                 <Input
+                                    data-testid="ai-api-key-input"
                                     label="Google Gemini API Key"
                                     type="password"
                                     value={keyInput}
@@ -114,6 +118,7 @@ export function AITab({settings, setSettings}: AITabProps) {
                                 />
                             </div>
                             <Button
+                                data-testid="ai-save-key"
                                 onClick={saveKey}
                                 variant="primary"
                                 icon={CheckIcon}
@@ -143,6 +148,7 @@ export function AITab({settings, setSettings}: AITabProps) {
                     className="relative"
                 >
                     <Toggle
+                        testId="ai-enable-toggle"
                         id="ai-toggle"
                         checked={settings.aiEnabled ?? false}
                         onChange={handleToggleAI}

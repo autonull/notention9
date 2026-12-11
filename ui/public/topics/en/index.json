@@ -3,7 +3,7 @@
     "id": "agent-capabilities",
     "title": "Agent Capabilities",
     "category": "advanced",
-    "description": "Understand what AI agents can do and how to configure them",
+    "description": "Configure the shipped AI features: remote Gemini or the local browser model, enablement, and privacy controls",
     "tags": [
       "agents",
       "ai",
@@ -19,7 +19,7 @@
     "id": "automation-basics",
     "title": "Automation Basics",
     "category": "advanced",
-    "description": "Create automated workflows with triggers, conditions, and actions",
+    "description": "Turn automation on in settings and find where if/then rules are actually managed (the Actions view)",
     "tags": [
       "automation",
       "workflows",
@@ -151,9 +151,9 @@
   },
   {
     "id": "metaphor-plugins",
-    "title": "Metaphors and Plugins",
+    "title": "UI Metaphors",
     "category": "plugins-skills",
-    "description": "Extend Notention with UI metaphors and plugins for custom workflows",
+    "description": "How a note gets an automatic metaphor rendering from its details (if/then) in the editor; there is no metaphor settings tab or plugin browser",
     "tags": [
       "metaphor",
       "plugin",
@@ -168,7 +168,7 @@
     "id": "nostr-keys",
     "title": "Nostr Keys",
     "category": "network",
-    "description": "Understand and manage your Nostr identity keys (nsec/npub)",
+    "description": "Understand and manage your Nostr identity keys (nsec/npub) on the Nostr Keys settings page",
     "tags": [
       "nostr",
       "keys",
@@ -199,7 +199,7 @@
     "id": "relay-management",
     "title": "Relay Management",
     "category": "network",
-    "description": "Configure and manage Nostr relays for optimal connectivity",
+    "description": "Add and read relays in the Network Relays section of the Nostr Keys settings page, and understand health, test, and removal",
     "tags": [
       "relays",
       "nostr",
@@ -245,7 +245,7 @@
     "id": "skill-management",
     "title": "Skill Management",
     "category": "advanced",
-    "description": "Install, configure, and create skills to extend agent and automation capabilities",
+    "description": "Browse the registered skills in settings and see the approval dialog a test run raises before external actions",
     "tags": [
       "skills",
       "extensions",
@@ -261,7 +261,7 @@
     "id": "skills-and-ontology",
     "title": "Skills and Ontology",
     "category": "advanced",
-    "description": "Extend Notention with custom schemas and AI skills for specialized workflows",
+    "description": "See the ontology settings page (update, edit mode, graph sections) and the shipped skills page; no schema import or skill registry ships",
     "tags": [
       "skills",
       "ontology",

@@ -41,6 +41,7 @@ export function SkillApprovalDialog({
 
     return (
         <Modal
+            testId="skill-approval-dialog"
             isOpen={isOpen}
             onClose={onClose}
             title="Approval Required"

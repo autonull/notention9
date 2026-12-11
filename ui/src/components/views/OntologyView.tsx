@@ -102,7 +102,7 @@ export function OntologyView() {
     const safeActiveTab = activeTab === 'simulator' ? 'graph' : activeTab;
 
     return (
-        <div className="space-y-5 animate-fade-in">
+        <div data-testid="ontology-view" className="space-y-5 animate-fade-in">
             <div className="flex flex-col gap-4 border-b border-[var(--app-line)] pb-4">
 
                 <div className="flex flex-wrap items-center justify-between gap-3">
@@ -117,7 +117,7 @@ export function OntologyView() {
                         {safeActiveTab === 'graph' && (
                             <div className="flex items-center gap-2 mr-2">
                                 <span className="hidden text-[11px] text-[var(--app-muted)] sm:inline">Edit mode</span>
-                                <Toggle checked={isEditing} onChange={() => setIsEditing(p => !p)}/>
+                                <Toggle testId="ontology-edit-toggle" checked={isEditing} onChange={() => setIsEditing(p => !p)}/>
                             </div>
                         )}
 
@@ -206,6 +206,7 @@ export function OntologyView() {
                         {isEditing && (
                             <div className="mb-4 flex justify-end">
                                 <Button
+                                    data-testid="ontology-add-root-button"
                                     onClick={openAddRootModal}
                                     variant="secondary"
                                     size="sm"

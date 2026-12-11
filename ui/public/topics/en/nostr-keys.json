@@ -2,55 +2,99 @@
   "id": "nostr-keys",
   "title": "Nostr Keys",
   "category": "network",
-  "description": "Understand and manage your Nostr identity keys (nsec/npub)",
+  "description": "Understand and manage your Nostr identity keys (nsec/npub) on the Nostr Keys settings page",
   "difficulty": "beginner",
   "estimatedTimeMinutes": 4,
-  "tags": ["nostr", "keys", "identity", "security", "nsec", "npub"],
+  "tags": [
+    "nostr",
+    "keys",
+    "identity",
+    "security",
+    "nsec",
+    "npub"
+  ],
   "steps": [
     {
       "id": "step-1",
       "type": "explanation",
       "title": "Key Pair Basics",
-      "description": "Nostr uses a private key (nsec) for signing and a public key (npub) for identification. Never share your nsec!"
+      "description": "Nostr uses a private key (nsec) for signing and a public key (npub) for identification. Your keys are stored locally on this device. Never share your nsec: anyone holding it can sign as you."
     },
     {
       "id": "step-2",
       "type": "action",
       "title": "View Your Keys",
-      "description": "Go to Settings → Network → Identity to see your npub and manage keys",
-      "target": { "testId": "settings-network-identity-tab" },
-      "action": { "type": "click" },
+      "description": "Go to Settings, Network & Identity group, then click 'Nostr Keys'",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "testId": "setting-nostr"
+      },
       "autoAdvance": true
     },
     {
       "id": "step-3",
       "type": "explanation",
       "title": "Key Formats",
-      "description": "nsec = bech32 encoded private key (starts with nsec1...) | npub = bech32 encoded public key (starts with npub1...) | hex = raw 64-char hex string"
+      "description": "npub1... is your public identity. nsec1... is the bech32 private key; the import on this page also accepts the raw 64-character hex form."
     },
     {
       "id": "step-4",
-      "type": "explanation",
-      "title": "Backup Your Keys",
-      "description": "Export your nsec to a secure location. Use a password manager. Losing keys = losing your identity."
+      "type": "action",
+      "title": "Generate or View Your Keys",
+      "description": "If no keys exist yet, click 'Generate New Keys'. This tour starts without keys, so generating shows the key fields. If you already imported keys, the fields are shown instead of the button.",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "testId": "nostr-generate-keys"
+      },
+      "autoAdvance": true
     },
     {
       "id": "step-5",
-      "type": "action",
-      "title": "Export Keys",
-      "description": "Click 'Export Keys' and save the JSON file securely",
-      "target": { "testId": "identity-export-button" },
-      "action": { "type": "click" },
-      "autoAdvance": true
+      "type": "validation",
+      "title": "Public Key Shown",
+      "description": "Verify your public key (npub) is now shown on this page",
+      "validation": {
+        "type": "elementVisible",
+        "target": {
+          "testId": "nostr-npub-field"
+        }
+      }
     },
     {
       "id": "step-6",
       "type": "explanation",
+      "title": "Backup Your Keys",
+      "description": "Use the private-key field's Show and copy controls to copy your nsec into a password manager or offline backup. Losing the private key means losing this identity. Correction: this page has copy buttons, not an Export Keys file download."
+    },
+    {
+      "id": "step-7",
+      "type": "validation",
+      "title": "Private Key Field Shown",
+      "description": "Verify the private key (nsec) field is shown below the public key, with its own copy control",
+      "validation": {
+        "type": "elementVisible",
+        "target": {
+          "testId": "nostr-nsec-field"
+        }
+      }
+    },
+    {
+      "id": "step-8",
+      "type": "explanation",
       "title": "Key Rotation",
-      "description": "If compromised, generate new keys and update your profile. Old events remain verifiable but new ones use new keys."
+      "description": "To rotate, use 'Log Out & Clear Private Key' below the fields: it removes the private key from this device, after which you can generate or import a new one. Old events stay verifiable under the old public key, but this device can no longer sign as that identity. The tour does not click that destructive button."
     }
   ],
-  "relatedTopics": ["connect-network", "relay-management", "encrypted-chat", "nostr-basics"],
+  "relatedTopics": [
+    "connect-network",
+    "relay-management",
+    "encrypted-chat",
+    "chat-basics"
+  ],
   "version": 1,
   "locale": "en"
 }

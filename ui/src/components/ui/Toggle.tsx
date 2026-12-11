@@ -7,6 +7,7 @@ export interface ToggleProps {
     id?: string;
     ariaLabel?: string;
     label?: string;
+    testId?: string;
 }
 
 export function Toggle({
@@ -15,7 +16,8 @@ export function Toggle({
     disabled = false,
     id,
     ariaLabel,
-    label
+    label,
+    testId
 }: ToggleProps) {
     const handleClick = () => {
         if (!disabled) {
@@ -27,6 +29,7 @@ export function Toggle({
         <div className="flex items-center gap-3">
             <button
                 id={id}
+                data-testid={testId}
                 onClick={handleClick}
                 disabled={disabled}
                 aria-label={ariaLabel || label}

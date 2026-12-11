@@ -120,7 +120,7 @@ export function NostrTab({
                             safe and do not share it.
                         </p>
                         <CopyableField label="Public Key (npub)" value={npub} testId="nostr-npub-field"/>
-                        <CopyableField label="Private Key (nsec)" value={nsec} isSecret/>
+                        <CopyableField label="Private Key (nsec)" value={nsec} isSecret testId="nostr-nsec-field"/>
                         <Button
                             onClick={() => setShowLogoutConfirm(true)}
                             variant="danger"

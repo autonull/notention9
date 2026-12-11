@@ -155,7 +155,7 @@ export function RelayManagementSection({settings, setSettings}: RelayManagementS
                         const health = relayHealth[relay];
                         const score = health?.score ?? 0.5;
                         return (
-                            <div key={idx}
+                            <div key={idx} data-testid="relay-row" data-relay-url={relay}
                                  className="flex justify-between items-center px-4 py-3 border-b border-[var(--app-line)] last:border-0 hover:bg-[var(--app-hover)]">
                                 <div className="flex items-center gap-3 flex-1 min-w-0">
                                     <span className={`font-mono text-sm truncate ${getHealthColor(score)}`}>{relay}</span>
@@ -203,6 +203,7 @@ export function RelayManagementSection({settings, setSettings}: RelayManagementS
 
                 <div className="flex gap-2">
                     <Input
+                        data-testid="relay-new-input"
                         value={newRelay}
                         onChange={(e) => setNewRelay(e.target.value)}
                         placeholder="wss://relay.example.com"
@@ -210,6 +211,7 @@ export function RelayManagementSection({settings, setSettings}: RelayManagementS
                         onKeyDown={(e) => e.key === 'Enter' && handleAddRelay()}
                     />
                     <Button
+                        data-testid="relay-add-button"
                         onClick={handleAddRelay}
                         disabled={!newRelay}
                         className="bg-[var(--app-accent)] hover:opacity-90 text-[var(--app-text)]"

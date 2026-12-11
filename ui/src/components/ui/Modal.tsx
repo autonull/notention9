@@ -16,6 +16,7 @@ export interface ModalProps {
     showCloseButton?: boolean;
     bodyVariant?: 'default' | 'flush';
     className?: string;
+    testId?: string;
 }
 
 export function Modal({
@@ -31,6 +32,7 @@ export function Modal({
     showCloseButton = true,
     className = '',
     bodyVariant = 'default',
+    testId,
 }: ModalProps) {
     const contentRef = useFocusTrap(isOpen, onClose);
     const tokens = componentTokens.modal;
@@ -50,6 +52,7 @@ export function Modal({
 
     return (
         <div
+            data-testid={testId}
             className={cn(
                 'fixed inset-0 z-[500] flex justify-center p-4',
                 placement === 'top' ? 'items-start pt-[15vh]' : 'items-center',

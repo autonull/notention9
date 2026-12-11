@@ -35,6 +35,7 @@ export function AutomationTab() {
                         </p>
                     </div>
                     <Toggle
+                        testId="automation-enable-toggle"
                         checked={enabled}
                         onChange={handleToggle}
                         ariaLabel="Enable Automation"
@@ -44,7 +45,7 @@ export function AutomationTab() {
 
             {enabled && (
                 <div className="space-y-4">
-                    <div className="p-3 bg-[var(--app-accent-soft)] border border-[var(--app-accent-line)] rounded-lg flex gap-3">
+                    <div data-testid="automation-active-banner" className="p-3 bg-[var(--app-accent-soft)] border border-[var(--app-accent-line)] rounded-lg flex gap-3">
                         <CpuChipIcon tone="accent" className="w-6 h-6 flex-shrink-0 mt-0.5"/>
                         <div className="flex-1">
                             <p className="text-sm text-[var(--app-accent-text)] font-medium">Automation Active</p>
@@ -63,6 +64,7 @@ export function AutomationTab() {
                             </p>
                         </div>
                         <Button
+                            data-testid="automation-advanced-button"
                             variant="ghost"
                             size="sm"
                             onClick={() => setShowAdvanced(!showAdvanced)}
@@ -83,7 +85,7 @@ export function AutomationTab() {
                     </div>
 
                     {showAdvanced && (
-                        <div className="space-y-4 pt-4 border-t border-[var(--app-line)]">
+                        <div data-testid="automation-advanced-section" className="space-y-4 pt-4 border-t border-[var(--app-line)]">
                             <div className="p-3 bg-[var(--app-raised)] rounded-lg border border-[var(--app-line)]">
                                 <h4 className="font-medium text-[var(--app-text)] mb-2 flex items-center gap-2">
                                     <InformationCircleIcon tone="accent" className="w-4 h-4"/>

@@ -362,3 +362,169 @@ test('connect-network: generates an identity in the embedded settings view', asy
     await advanceTo(page, 'Step 6 of 6');
     await advanceTo(page, 'Topic Completed!');
 });
+
+// #37 tests use step-number regexes (not exact totals) and assert shipped
+// effects (testids, aria-checked, field formats) rather than step copy, so
+// topic wording/step insertions fail at the effect assertion, not everywhere.
+const expectStep = async (page: Page, n: number) => {
+    await expect(page.getByText(new RegExp(`^Step ${n} of \\d+$`))).toBeVisible();
+};
+const advanceN = async (page: Page, n: number) => {
+    await page.getByTestId('step-next').click();
+    await expectStep(page, n);
+};
+
+test('agent-capabilities: switches to the local provider and enables AI in embedded settings', async ({page}) => {
+    await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/help'});
+    await page.getByTestId('sidebar-category-advanced').click();
+    await page.getByTestId('sidebar-topic-agent-capabilities').click();
+    await expectStep(page, 1);
+
+    await advanceN(page, 2);
+    await advanceN(page, 3);
+    await expect(page.getByTestId('setting-ai')).toBeVisible();
+    await advanceN(page, 4);
+    await advanceN(page, 5);
+    // Arrival at the fill step sets the provider select to the local model.
+    await expect(page.getByTestId('ai-provider-select')).toHaveValue('webllm');
+    await advanceN(page, 6);
+    await expect(page.getByTestId('ai-local-model-select')).toBeVisible();
+    await advanceN(page, 7);
+    await expect(page.getByTestId('ai-enable-toggle')).toHaveAttribute('aria-checked', 'true');
+    await advanceN(page, 8);
+    await expect(page.getByTestId('ai-local-processing')).toBeVisible();
+    await advanceN(page, 9);
+    await advanceTo(page, 'Topic Completed!');
+});
+
+test('automation-basics: enables automation and opens advanced settings in embedded settings', async ({page}) => {
+    await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/help'});
+    await page.getByTestId('sidebar-category-advanced').click();
+    await page.getByTestId('sidebar-topic-automation-basics').click();
+    await expectStep(page, 1);
+
+    await advanceN(page, 2);
+    await expect(page.getByTestId('setting-automation')).toBeVisible();
+    await advanceN(page, 3);
+    await advanceN(page, 4);
+    await expect(page.getByTestId('automation-active-banner')).toBeVisible();
+    await expect(page.getByTestId('automation-enable-toggle')).toHaveAttribute('aria-checked', 'true');
+    await advanceN(page, 5);
+    await advanceN(page, 6);
+    await expect(page.getByTestId('automation-advanced-section')).toBeVisible();
+    await advanceN(page, 7);
+    await advanceN(page, 8);
+    await advanceTo(page, 'Topic Completed!');
+});
+
+test('nostr-keys: generates keys and shows both key fields in embedded settings', async ({page}) => {
+    await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/help'});
+    await page.getByTestId('sidebar-category-network').click();
+    await page.getByTestId('sidebar-topic-nostr-keys').click();
+    await expectStep(page, 1);
+
+    await advanceN(page, 2);
+    await expect(page.getByTestId('setting-nostr')).toBeVisible();
+    await advanceN(page, 3);
+    await advanceN(page, 4);
+    await expect(page.getByTestId('nostr-npub-field')).toBeVisible();
+    await advanceN(page, 5);
+    await expect(page.getByTestId('nostr-npub-field').locator('input')).toHaveValue(/^npub1/);
+    await advanceN(page, 6);
+    await advanceN(page, 7);
+    await expect(page.getByTestId('nostr-nsec-field').locator('input')).toHaveValue(/^nsec1/);
+    await advanceN(page, 8);
+    await advanceTo(page, 'Topic Completed!');
+});
+
+test('relay-management: adds a relay row in the Network Relays section', async ({page}) => {
+    await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/help'});
+    await page.getByTestId('sidebar-category-network').click();
+    await page.getByTestId('sidebar-topic-relay-management').click();
+    await expectStep(page, 1);
+
+    await advanceN(page, 2);
+    await expect(page.getByTestId('setting-nostr')).toBeVisible();
+    await advanceN(page, 3);
+    await advanceN(page, 4);
+    await expect(page.getByTestId('relay-new-input')).not.toHaveValue('');
+    await advanceN(page, 5);
+    // Arrival at the add step already appended the relay row.
+    await expect(page.getByTestId('relay-row').last()).toBeVisible();
+    await advanceN(page, 6);
+    await advanceN(page, 7);
+    await advanceN(page, 8);
+    await advanceTo(page, 'Topic Completed!');
+});
+
+test('skill-management: test run raises the approval dialog in embedded settings', async ({page}) => {
+    await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/help'});
+    await page.getByTestId('sidebar-category-advanced').click();
+    await page.getByTestId('sidebar-topic-skill-management').click();
+    await expectStep(page, 1);
+
+    await advanceN(page, 2);
+    await expect(page.getByTestId('setting-skills')).toBeVisible();
+    await expect(page.getByTestId('skill-card').first()).toBeVisible();
+    await advanceN(page, 3);
+    await advanceN(page, 4);
+    // Arrival at the test-run step already clicked it: approval comes first.
+    await expect(page.getByTestId('skill-approval-dialog')).toBeVisible();
+    await advanceN(page, 5);
+    // Resolve the pending approval (the help panel sits above the modal, so
+    // the Reject click is forced past the overlay).
+    await page.getByRole('button', {name: 'Reject', exact: true}).click({force: true});
+    await expect(page.getByTestId('skill-approval-dialog')).toBeHidden();
+    await advanceN(page, 6);
+    await advanceTo(page, 'Topic Completed!');
+});
+
+test('skills-and-ontology: edit mode reveals Add Root Node, then skills cards show', async ({page}) => {
+    await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/help'});
+    await page.getByTestId('sidebar-category-advanced').click();
+    await page.getByTestId('sidebar-topic-skills-and-ontology').click();
+    await expectStep(page, 1);
+
+    await advanceN(page, 2);
+    await expect(page.getByTestId('setting-ontology')).toBeVisible();
+    await expect(page.getByTestId('ontology-view')).toBeVisible();
+    await advanceN(page, 3);
+    await advanceN(page, 4);
+    // Arrival at the toggle step already turned edit mode on.
+    await expect(page.getByTestId('ontology-add-root-button')).toBeVisible();
+    await advanceN(page, 5);
+    await advanceN(page, 6);
+    await advanceN(page, 7);
+    await expect(page.getByTestId('skill-card').first()).toBeVisible();
+    await advanceN(page, 8);
+    await advanceTo(page, 'Topic Completed!');
+});
+
+test('metaphor-plugins: if/then details render the Conditional Automation metaphor', async ({page}) => {
+    await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/help'});
+    await page.getByTestId('sidebar-category-plugins-skills').click();
+    await page.getByTestId('sidebar-topic-metaphor-plugins').click();
+    await expectStep(page, 1);
+
+    await advanceN(page, 2);
+    // Arrival at the open-note step opened the first history note.
+    await expect(page.getByTestId('note-title-input')).toBeVisible();
+    await advanceN(page, 3);
+    await expect(page.getByTestId('property-key-input')).toBeVisible();
+    await advanceN(page, 4);
+    await advanceN(page, 5);
+    await advanceN(page, 6);
+    await advanceN(page, 7);
+    await advanceN(page, 8);
+    await expect(page.getByTestId('property-key-input')).toBeVisible();
+    await advanceN(page, 9);
+    await advanceN(page, 10);
+    await advanceN(page, 11);
+    await advanceN(page, 12);
+    await advanceN(page, 13);
+    const renderer = page.getByTestId('metaphor-renderer');
+    await expect(renderer).toBeVisible();
+    await expect(renderer).toContainText('Conditional Automation');
+    await advanceN(page, 14);
+    await advanceTo(page, 'Topic Completed!');
+});

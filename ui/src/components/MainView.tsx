@@ -17,7 +17,6 @@ const SETTINGS_TOPIC_IDS = new Set([
     'agent-capabilities',
     'automation-basics',
     'connect-network',
-    'metaphor-plugins',
     'nostr-keys',
     'relay-management',
     'skill-management',

@@ -1535,6 +1535,116 @@ artifacts (regenerate-or-untrack decision); StrategyResolver revival
 conditions unchanged (§2p). Performable guided topics now 15/22.
 §3.10 gated items unchanged; §3.9 unchanged.
 
+## 2t. Continuation #37 — remaining 7 settings topics remodelled to shipped spines (performable 22/22), metaphor remapped to the editor, testid contracts added (2026-12-10)
+- [x] **agent-capabilities remodelled to the shipped AI tab.**
+      Fictional premises removed (Settings, AI, Agent tab with
+      model/temperature/tools; palette `Agent: Chat`). Shipped spine:
+      `setting-ai` → fill `ai-provider-select` = `webllm` (executor
+      fill on `<select>` probe-proven) → `ai-local-model-select`
+      validation → click `ai-enable-toggle` (aria-checked asserted)
+      → `ai-local-processing` validation. Privacy step corrected to
+      the shipped remote controls (consent off default, PII redaction
+      on default, unredacted override); no token budgets/agent chat.
+- [x] **automation-basics remodelled to the master-switch tab.**
+      Fictional trigger/schedule/create-note/Run-Now builder removed.
+      Spine: `setting-automation` → click `automation-enable-toggle`
+      → `automation-active-banner` validation → click
+      `automation-advanced-button` → `automation-advanced-section`
+      validation. Closing step states rules live in the Actions view
+      (the Manage Rules buttons switch views, so they stay prose).
+- [x] **metaphor-plugins REMAPPED (not deleted) to the shipped editor
+      spine and retitled `UI Metaphors`.** No metaphors/plugins
+      settings tabs exist (`SETTINGS_GROUPS` has neither), so the
+      settings-tab premise was dead; metaphor *rendering* ships.
+      Removed from `SETTINGS_TOPIC_IDS` (underlay = NotesView again).
+      Spine: open first history note → add `if` detail → add `then`
+      detail (the #35 property-modal pattern) → `metaphor-renderer`
+      validation (Conditional Automation card, `MetaphorMapper`
+      condition+action match). Closing step corrects the record: no
+      metaphor editor, no plugin browser; registry is code-side.
+- [x] **nostr-keys remodelled (generate → both fields).**
+      Spine: `setting-nostr` → `nostr-generate-keys` →
+      `nostr-npub-field` validation → `nostr-nsec-field` validation
+      (new testId on the secret CopyableField). Backup step corrected:
+      copy buttons exist, no Export Keys file button ships. Rotation
+      stays prose (the destructive Log Out button is never clicked
+      by a tour).
+- [x] **relay-management remodelled to the Network Relays section.**
+      The manual list lives inside NostrTab, not a relays tab. Spine:
+      `setting-nostr` → fill `relay-new-input` →
+      `relay-add-button` → validation by selector
+      `[data-relay-url="wss://relay.example.com"]`. Test-icon probe
+      (live WebSocket) and read/write-list claims corrected to prose
+      (single health-sorted list ships).
+- [x] **skill-management remodelled to the approval gate.**
+      Spine: `setting-skills` → click first `skill-test-run` →
+      `skill-approval-dialog` validation (`elementExists`: the fixed
+      dialog's `offsetParent` is null, so `elementVisible` would
+      false-negative). Journey resolves the pending approval via
+      forced Reject (help panel z-600 sits above the modal).
+      Registry-install/configure/create-custom claims corrected: the
+      shipped page lists built-in registered skills only.
+- [x] **skills-and-ontology remodelled (ontology edit mode + skills).**
+      Spine: `setting-ontology` → click `ontology-edit-toggle` →
+      `ontology-add-root-button` validation → `setting-skills` →
+      `skill-card` validation. Import-schema/example-file and
+      skill-registry claims corrected in-topic; Update Ontology is
+      prose (gardener syncs learned attributes; behavior depends on
+      the configured AI provider).
+- [x] **Machinery (testid contracts, precedents #35/#36):** `Toggle`
+      gained optional `testId` (button `data-testid`);
+      `ai-provider-select`/`ai-local-model-select`/
+      `ai-api-key-input`/`ai-save-key`/`ai-enable-toggle`/
+      `ai-local-processing` (AITab); `automation-enable-toggle`/
+      `automation-active-banner`/`automation-advanced-button`/
+      `automation-advanced-section` (AutomationTab);
+      `nostr-nsec-field` (NostrTab); `relay-row` (+`data-relay-url`)/
+      `relay-new-input`/`relay-add-button` (RelayManagementSection);
+      `ontology-view`/`ontology-edit-toggle`/
+      `ontology-add-root-button` (OntologyView); `metaphor-renderer`
+      (MetaphorRenderer root); `Modal` optional `testId` threaded
+      from `SkillApprovalDialog` (`skill-approval-dialog`). Topic
+      index (`ui/public/topics/en/index.json`) synced for the 7
+      (title/description). Dangling `relatedTopics` in the rewritten
+      topics fixed to existing ids (6 untouched topics still dangle,
+      see Remaining).
+- [x] **Brittleness mitigation for the new tests (per review concern):**
+      the 7 new journey tests assert step *numbers* by regex
+      (`Step N of \d+`, no exact totals) and shipped effects via
+      testids/aria-checked/field formats (`^npub1`/`^nsec1`,
+      `aria-checked=true`, last `relay-row`), not step copy. A topic
+      wording edit or inserted explanation step fails at the nearest
+      effect assertion instead of cascading through every step label.
+      Pre-existing #34–#36 tests keep their exact-string style.
+- [x] **Verified:** `uisg check` OK (0 findings, sync 0, seeded 9/9) +
+      `analyze --strict` 0; optimize 313 passed (+4 skipped); core
+      1201 passed (95 files); UI tsc 0; UI batched suites pass;
+      help-guided-actions 20/20 direct (7 new shipped-effect tests:
+      webllm switch + enable toggle, automation banner + advanced
+      section, npub/nsec formats, relay row appended, approval
+      dialog raised+rejected, Add Root Node + skill cards, metaphor
+      renderer); help-system-completion direct PASS + matrix 1/1
+      (`matrix_00MXICNYGMTZLXKWJ927`); `typecheck:test` unchanged at
+      45 errors / 18 files, none in #37-touched files.
+
+Remaining after #37: performable guided topics 22/22 — the §2s
+settings-remodel debt is closed. Owed now: typecheck:test hygiene
+(45 errors/18 files, fix-or-delete per file: support/bundleReporter 6,
+optimize/replay.journey 5, optimize/support/journeyTest 5, uisg/
+template.spec 5, help/captions 5, playwright.config 4, showcase/
+gallery.scene 3, support/seed 2, and 10 files with 1 each —
+several are dead specs importing removed exports); dangling
+`relatedTopics` stripped or retargeted in 6 untouched topics
+(keyboard-shortcuts-reference → command-palette/help-system-overview,
+property-types-reference → ontology-basics, search-basics/templates →
+command-palette, use-map ×4, use-timeline ×4); templates
+slash-insertion and chat identified-user paths remain prose-only
+(executor TipTap typing / identity seed path are the blockers);
+mobile tours uncovered (unchanged); storybook-static topic copies
+are stale generated artifacts (regenerate-or-untrack decision);
+StrategyResolver revival conditions unchanged (§2p). §3.10 gated
+items unchanged; §3.9 unchanged.
+
 ## 3. Remaining work (in dependency order; size + exit gate per item)
 
 ### 3.1 Dimension-scoped defaults — pilot on notesview (M, ~1 d)
@@ -1754,6 +1864,13 @@ Gate 3 (Unified) blocked (TODO41). Carried, not forgotten:
   remodels owed; typecheck:test parse blocker (stateMatrix.spec.ts)
   deleted, 45 pre-existing errors in 18 untouched files enumerated
   as hygiene debt]**
+  **[#37 (§2t): remaining 7 settings topics remodelled to shipped
+  spines under the embedded-settings architecture (agent-capabilities,
+  automation-basics, nostr-keys, relay-management, skill-management,
+  skills-and-ontology); metaphor-plugins remapped off settings to
+  the editor if/then metaphor spine and retitled UI Metaphors.
+  All 22 topics performable (guided spec 20/20); typecheck:test count
+  re-verified unchanged (45/18, none in touched files)]**
 - Accelerants 1/2/3/6/10 (TODO41 waiver required): one-spec compiler,
   `uisg impact`, journey recorder, testId codemod, explain (explain pulled
   forward to §3.8 — read-only, no new harness) **[landed #24]**. Accelerant 5 (watch-mode
@@ -1926,7 +2043,7 @@ gitignored local artifacts (U4) — never commit them; bundles live in
 export of the graph variant store: regenerate it via any variants mutation
 (check fails when stale, U2).
 
-## 6. Acceptance criteria (this plan; numbers current at #36)
+## 6. Acceptance criteria (this plan; numbers current at #37)
 
 - **Promotion integrity:** every `promoted` variant has a rendering
   difference, a journey assertion, a matrix cell, and a
@@ -2025,6 +2142,17 @@ export of the graph variant store: regenerate it via any variants mutation
   (probe-proven tour races); stateMatrix.spec.ts deleted —
   typecheck:test parse blocker paid, 45 pre-existing errors in 18
   untouched files now enumerated]**
+  **[#37: all 7 remaining settings topics remodelled to shipped
+  spines (22/22 topics performable; guided spec 20/20 direct) —
+  agent-capabilities via webllm provider switch + enable toggle,
+  automation-basics via master toggle + advanced section,
+  nostr-keys via generate + npub/nsec fields, relay-management via
+  added relay row, skill-management via test-run approval dialog,
+  skills-and-ontology via edit-mode Add Root Node + skill cards;
+  metaphor-plugins remapped to the editor (if/then details →
+  Conditional Automation renderer), settings underlay dropped for
+  it. New tests use step-number regexes + effect assertions to
+  limit brittleness (§2t)]**
 - **Metrics:** zero planned metric nodes (§3.7) **[met #24: 13 planned
   deleted with revival costs recorded; 13 implemented+wired]**; axe
   critical/serious 0; typecheck 0; time-to-first-match ≤ golden-path
