@@ -261,6 +261,42 @@ test('match-explanations: opens a match card explanation breakdown', async ({pag
     const explained = await waitForFrictionEvent(page, 'match_explained');
     const events = await readFrictionJournal(page);
     expect(events.some(e => e.kind === 'need_expressed' && e.sessionId === explained.sessionId)).toBe(true);
+
+    // §1.6 instrument join (#50): the paired session also survives the
+    // shipped DataTab export — the downloaded artifact carries both
+    // anchors with timestamps (a computable sample), and the node CLI
+    // accepts the real browser-export bytes in a dry import. Real-user
+    // sessions are still what a baseline distribution needs; this
+    // journey is instrument proof, not a baseline claim.
+    await page.evaluate(() => {
+        window.location.hash = '#/settings/data';
+        window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+    await expect(page.getByRole('tabpanel', {name: 'Data Management'})).toBeVisible();
+    const downloadPromise = page.waitForEvent('download');
+    await page.getByRole('button', {name: 'Export Friction Journal (JSONL)'}).click();
+    const download = await downloadPromise;
+    const file = await download.path();
+    expect(file).toBeTruthy();
+
+    const fs = await import('fs/promises');
+    const raw = await fs.readFile(file!, 'utf8');
+    const exported = raw.trimEnd().split('\n').map(line => JSON.parse(line));
+    const sessionNeeds = exported.filter(e => e.kind === 'need_expressed' && e.sessionId === explained.sessionId);
+    const sessionExplanations = exported.filter(e => e.kind === 'match_explained' && e.sessionId === explained.sessionId);
+    expect(sessionNeeds.length).toBeGreaterThan(0);
+    expect(sessionExplanations.length).toBeGreaterThan(0);
+    const expressedAt = Math.min(...sessionNeeds.map(e => Date.parse(e.timestamp)));
+    const understoodAt = Math.min(...sessionExplanations.map(e => Date.parse(e.timestamp)));
+    expect(Number.isFinite(expressedAt)).toBe(true);
+    expect(understoodAt).toBeGreaterThanOrEqual(expressedAt);
+
+    const {execFileSync} = await import('node:child_process');
+    const {fileURLToPath} = await import('node:url');
+    const repoRoot = fileURLToPath(new URL('../../../', import.meta.url));
+    const out = execFileSync('pnpm', ['loop', 'import-journal', file!, '--dry'], {cwd: repoRoot, encoding: 'utf8', timeout: 180_000});
+    expect(out).toContain('Malformed lines: 0');
+    expect(out).toMatch(/Pending \(dry run\): [1-9]\d*/);
 });
 
 test('keyboard-shortcuts-reference: lists the shipped bindings', async ({page}) => {
