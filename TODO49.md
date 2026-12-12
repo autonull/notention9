@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#67, 2026-12-12):** §1.1–§1.5 executed (#49,
+**Status (#49–#68, 2026-12-12):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -52,7 +52,10 @@ executed the matcher half of the live-typed-request defect
 typed plain-English need scores 0.714 against the seeded React
 offer (was 0.143, below the 0.6 rail filter); core 1227 tests.
 No video created — the tour scene retrim remains gated on the
-next video request.
+next video request. #68 adds the shipped-UI proof: a typed
+plain-English need in the editor (offer-only seed) surfaces the
+React offer in Matches and Responds to matched — journey 1/1.
+No video created.
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -123,7 +126,11 @@ disk (`03-` 35.0s, `04-` 52.0s). #67 re-verified (2026-12-12,
 code fix, no video): core 1227 tests (3 new contains-direction
 tests); simulator 82 passed; UI `tsc --noEmit` + `typecheck:test`
 0; `pnpm uisg check` CHECK OK; typed-vs-offerReact 0.714 (was
-0.143), seeded pair unchanged 0.933.
+0.143), seeded pair unchanged 0.933. #68 re-verified
+(2026-12-12, journey only, no video): `typed-need-match` journey
+1/1 (typed React/Berlin need → offer card → Respond →
+matched/respond); UI `typecheck:test` 0; `pnpm uisg check`
+CHECK OK.
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -733,6 +740,9 @@ stopgap until T4.
   typed #64 sentence vs the seeded React offer 0.143 → 0.714
   (>0.6 rail filter; seeded pair unchanged 0.933). Scene/video
   retrim still awaits the next video request; none created here.
+  **#68:** shipped-UI proof executed — the typed need surfaces
+  the offer and Responds to matched in a journey (offer-only
+  seed); the tour-scene retrim itself still awaits a video request.
 
 ## Verification commands (current at #66; counts in gate baseline)
 
@@ -868,6 +878,16 @@ Met in #67 (contains-direction matcher fix; no video created):
   segment remains gated on a video request (blocked-on table
   row unchanged).
 
+Met in #68 (typed-need shipped-UI journey; no video created):
+- `ui/test/journeys/typed-need-match.spec.ts`: seeds only the
+  React offer, types the #64 plain-English sentence into a new
+  note in the shipped editor, and asserts the offer card in
+  Matches + Respond → matched/respond timeline. Journey 1/1,
+  `typecheck:test` 0, uisg CHECK OK. This discharges the #64
+  re-attempt as an engineering proof; the tour scene/video
+  retrim remains gated on a video request (blocked-on row
+  amended).
+
 Remaining:
 
 Blocked-on summary (#66 — owner matters; no row below is an
@@ -878,7 +898,7 @@ engineering task that can be started now):
 | §1.6 latency baseline | human real-user sessions (probe path unblocked #60) | §1.6 checklist per user (run → export → `import-journal` → `loop latency`) | n>1 distribution before any baseline claim |
 | §1.7 Gate-3 items | Gate-3 decision (none recorded at #66) | record the decision here first | decided scope, then scoped work |
 | §1.8 T5 re-verdict | user watching the #63 cuts | record dated verdict + pacing/caption notes in T5 | verdict recorded before motion polish |
-| §1.8 live second-party / live-typed segments | T5 verdict + next video request (#64/#65: no video created) | re-attempt live-typed path only on a video request | segment in a cut with shipped-effect assertions |
+| §1.8 live second-party / live-typed segments | T5 verdict + next video request (#64/#65: no video created) | scene live-typed retrim only on a video request (UI proof #68) | segment in a cut with shipped-effect assertions |
 | Decision-5 layout-fixed residual | a layout change (accepted #52/#55) | revisit only with layout work | control reachable in a 390px journey |
 | Decision-1 resolver keep | a funded shipped consumer | grep obligation at context/profile continuations | named consumer + journey, or expiry decision |
 
