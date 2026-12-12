@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#68, 2026-12-12):** §1.1–§1.5 executed (#49,
+**Status (#49–#69, 2026-12-12):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -55,7 +55,9 @@ No video created — the tour scene retrim remains gated on the
 next video request. #68 adds the shipped-UI proof: a typed
 plain-English need in the editor (offer-only seed) surfaces the
 React offer in Matches and Responds to matched — journey 1/1.
-No video created.
+No video created. #69 excludes same-explicit-intent pairs from
+match listings (request/request no longer outranks the offer
+for a typed need); core 1231 tests. No video created.
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -130,7 +132,12 @@ tests); simulator 82 passed; UI `tsc --noEmit` + `typecheck:test`
 (2026-12-12, journey only, no video): `typed-need-match` journey
 1/1 (typed React/Berlin need → offer card → Respond →
 matched/respond); UI `typecheck:test` 0; `pnpm uisg check`
-CHECK OK.
+CHECK OK. #69 re-verified (2026-12-12, code fix, no video):
+core 1231 tests (4 new same-intent tests); simulator 82 passed;
+`pnpm uisg check` CHECK OK; typed-need journey 1/1 retries=0 +
+golden-path suite 17 passed (typed-need retry-pass under
+parallel load, clean on solo re-run); typed listing tops at
+demo-offer-react 0.71 with demo-request-react absent.
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -750,7 +757,7 @@ stopgap until T4.
 pnpm uisg check                                # the gate (0 findings)
 pnpm uisg analyze --strict                     # must agree with check
 pnpm --filter @notention/optimize test         # 315 tests (+4 skipped)
-pnpm --filter @notention/core test             # 1227 tests
+pnpm --filter @notention/core test             # 1231 tests
 pnpm --filter @notention/ui test               # batched UI suites
 pnpm --filter @notention/ui exec tsc --noEmit  # UI typecheck 0
 pnpm --filter @notention/ui typecheck:test     # exit 0
@@ -887,6 +894,17 @@ Met in #68 (typed-need shipped-UI journey; no video created):
   re-attempt as an engineering proof; the tour scene/video
   retrim remains gated on a video request (blocked-on row
   amended).
+
+Met in #69 (same-intent exclusion in match listing; no video):
+- `matchBidirectionalThresholded` returns null when both notes
+  carry the same explicit `intent` value; raw scoring unchanged.
+  Effect: a typed request's Matches no longer rank a seeded
+  request (0.857 pre-fix) above the offer — listing tops at
+  demo-offer-react 0.71, demo-request-react absent; seeded
+  request's own listing unchanged. Tests: request/request +
+  offer/offer excluded, request/offer + no-intent kept (core
+  1231; simulator 82; journeys green). Live-typed tour retrim
+  still gated on a video request.
 
 Remaining:
 

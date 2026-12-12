@@ -26,9 +26,16 @@ export function matchBidirectional(
     return { result: reverse, direction: 'incoming' };
 }
 
+/** Explicit intent marker value, when a note carries one. */
+function explicitIntent(note: Note): string | undefined {
+    return note.properties.find(p => p.key === 'intent')?.values[0];
+}
+
 /**
  * Performs bidirectional matching and returns a ScoredMatch if score exceeds threshold.
- * Returns null if neither direction meets threshold.
+ * Returns null if neither direction meets threshold, or if both notes carry
+ * the same explicit intent (request/request, offer/offer): same-intent pairs
+ * are not match candidates (Respond targets a counterpart).
  */
 export function matchBidirectionalThresholded(
     engine: MatchEngine,
@@ -36,6 +43,8 @@ export function matchBidirectionalThresholded(
     noteB: Note,
     threshold: number
 ): ScoredMatch | null {
+    const intentA = explicitIntent(noteA);
+    if (intentA !== undefined && intentA === explicitIntent(noteB)) return null;
     const { result, direction } = matchBidirectional(engine, noteA, noteB);
     if (result.score > threshold) {
         return { note: noteB, result, direction };

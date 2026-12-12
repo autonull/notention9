@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { MatchEngine } from './MatchEngine';
+import { findLocalMatches } from './bidirectional';
 import { Note, OntologyNode, Property } from '../types/index.js';
 
 const ontology: OntologyNode[] = [
@@ -212,5 +213,42 @@ describe('contains operator direction (#67)', () => {
             skillNote('is', ['Python']),
         );
         expect(res.score).toBe(0);
+    });
+});
+
+describe('same-intent exclusion in match listing (#69)', () => {
+    const engine69 = new MatchEngine(ontology);
+    let seq = 0;
+    const noted = (intent: string | undefined, values: string[], operator = 'is'): Note => ({
+        ...createNote([
+            ...(intent ? [{ key: 'intent', operator: 'is', values: [intent], role: 'marker' as const }] : []),
+            { key: 'skill', operator, values },
+        ]),
+        id: `noted-${++seq}`,
+    });
+    const ids = (note: Note, others: Note[]) => findLocalMatches(engine69, note, others, 0.3).map(m => m.note.id);
+
+    it('excludes request/request pairs', () => {
+        const req = noted('request', ['React developer'], 'contains');
+        const other = noted('request', ['React']);
+        expect(ids(req, [other])).toEqual([]);
+    });
+
+    it('excludes offer/offer pairs', () => {
+        const off = noted('offer', ['React']);
+        const other = noted('offer', ['React']);
+        expect(ids(off, [other])).toEqual([]);
+    });
+
+    it('keeps request/offer pairs', () => {
+        const req = noted('request', ['React developer'], 'contains');
+        const off = noted('offer', ['React']);
+        expect(ids(req, [off]).length).toBe(1);
+    });
+
+    it('keeps pairs where either side has no explicit intent', () => {
+        const req = noted('request', ['React developer'], 'contains');
+        const plain = noted(undefined, ['React']);
+        expect(ids(req, [plain]).length).toBe(1);
     });
 });
