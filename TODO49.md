@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#58, 2026-12-11/12):** §1.1–§1.5 executed (#49,
+**Status (#49–#61, 2026-12-11/12):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -30,10 +30,14 @@ engineering exits: simulator movie mode completes golden-path and
 forms a match (hang + alignment + encode root causes below);
 production boot crash root-caused (stale core dist, not I6) and
 fixed at the build script; loop capture repaired, frames
-untracked, permanent system-tour scene added (T1–T3). Still open:
-§1.6 (external sessions — probe path unblocked by the prod fix,
-human data still owed), §1.7 (Gate 3), and §1.8 T4/T5 (sim-segment
-stitch after user pacing notes; user viewing verdicts).
+untracked, permanent system-tour scene added (T1–T3). #61
+executed T4 as an additive extended cut (`04-system-tour-with-sim.mp4`,
+59.0s; the standalone `03-` primary cut is unchanged, so T5 notes can
+still revise it): the `@stitch` scene now re-encodes system tour +
+title card + simulator movie to 1440×900/30fps. Still open: §1.6
+(external sessions — probe path unblocked by the prod fix, human data
+still owed; re-checked #61), §1.7 (Gate 3; re-audited #61), and §1.8
+T5 (user viewing verdicts on the #60/#61 cuts).
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -78,7 +82,10 @@ stitch passes (46.1s); simulator movie golden-path completes,
 Requester matched Score 1.00, `simulation.mp4` 14.0s; clean-tree
 (`rm -rf core/dist ui/dist`) UI build + preview boots with
 `[data-ready]` and 0 console errors, and a CI=1 parity journey
-passes against the production preview server.
+passes against the production preview server. #61 re-verified
+(2026-12-12): `pnpm uisg check` CHECK OK; UI `typecheck:test` 0;
+demo-video stitch 1/1 (produces `04-system-tour-with-sim.mp4` 59.0s,
+1440×900, 0.65MB); latency unchanged (14 events / 1 sample / p50 0.7s).
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -352,8 +359,10 @@ green within core 1217.
 
 Pairing proven #39, guarded by guided assertion; seeded n=1
 p50 0.7s is instrument proof, not a baseline (re-checked #47,
-#50, #53: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
-on 2026-12-12 — no real-user journal has been merged since).
+#50, #53, #61: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
+on 2026-12-12 — no real-user journal has been merged since; #61
+confirmed the probe stays a human-session tool (verbatim participant
+questions over the production preview), so no session was manufactured).
 **#50 instrument join executed:** the match-explanations journey
 now continues past the in-browser pairing assertion — it exports
 via the shipped DataTab button, parses the downloaded artifact,
@@ -376,7 +385,7 @@ baseline is claimed; synthetic runs must never be reported as one.
 Repeat per user/session until a distribution exists; only then
 may a ≤ golden-path-baseline claim be made, from those numbers.
 
-### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53)
+### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61)
 
 Unchanged from TODO47 §1.8 / TODO46 §3.10–§3.11: P2.3
 skeleton-fallback production import, TODO41 waiver accelerants,
@@ -390,7 +399,9 @@ Gate-3 decisions, and modelling nodes without a consumer would
 recreate the dead-path problem archived in §1.3. **#53 re-audit:**
 no Gate-3 decision is recorded in TODO46/TODO47/TODO49 (grep) —
 disposition unchanged. Nothing started; revisit only when Gate 3
-is decided.
+is decided. **#61 re-audit:** grep re-run over TODO46/TODO47/TODO49 —
+still no Gate-3 decision recorded; disposition unchanged, nothing
+started.
 
 ### 1.8 Demo-video readiness: guided tour + community simulation (added #56)
 
@@ -418,6 +429,8 @@ during golden-path, official movie mode hangs — item 1).
 #60 latest cuts (local only): `doc/evidence/demo-2026-12-12/clips/03-system-tour.mp4`
 (42s, permanent scene below) and `simulator/movies/simulation.mp4`
 (14s captioned movie-mode golden-path, match formed — item 1).
+#61 latest cut (local only): `doc/evidence/demo-2026-12-12/clips/04-system-tour-with-sim.mp4`
+(59.0s extended tour — T4 below).
 
 Gaps, priority order (size + exit gate per item):
 
@@ -596,19 +609,31 @@ stopgap until T4.
   exit is met (a formed match visible), append a sim segment to
   the system tour and retire the dashboard-only draft. Exit:
   stitched tour shows a match forming in the community sim.
-  **#60 status: unblocked, not yet stitched.** Item 1's exit is
-  met (`simulator/movies/simulation.mp4` shows the formed match
-  via the dashboard feed), so T4 may start — but per the track
-  order it waits for T5 pacing/caption notes on the new tour cut
-  before appending a 2fps dashboard segment to it.
+  **#61 DONE — exit met (additive cut).** On user direction to
+  continue implementing, T4 was executed ahead of T5 verdicts by
+  making the sim-stitched tour a separate output
+  (`04-system-tour-with-sim.mp4`), leaving the standalone
+  `03-system-tour.mp4` primary cut untouched — T5 pacing/caption
+  notes can still revise or retire the extended cut without loss.
+  The `@stitch` scene re-encodes tour + 3s title card
+  (`Community simulation - a match forms`) + simulator movie
+  normalized to 1440×900/30fps (concat-copy cannot join the 2fps
+  1920×1080 sim), skipping only when the gitignored sim movie is
+  absent. Evidence (2026-12-12): stitch 1/1; output 59.0s/0.65MB;
+  frame at 51s shows the sim `Match Explained` modal (score 1)
+  and the relay `(Match)` entry. Honest scope: the sim segment
+  stays 2fps dashboard content (black left pane is the recorded
+  #60 cosmetic); the dashboard-only `community-sim.mp4` draft is
+  superseded by this cut (local file left on disk, uncommitted).
 - **T5 Review loop (S):** user watches each draft; pacing/caption
   notes recorded here with date + verdict before any polish.
   Deprioritize pixel polish until T1/T2 land.
-  **#60 status: owed.** Awaiting user verdicts on
-  `doc/evidence/demo-2026-12-12/clips/03-system-tour.mp4` (new
-  primary cut) and `simulator/movies/simulation.mp4`. Record
-  pacing/caption notes here with date before T4 stitching or any
-  motion polish.
+  **#61 status: still owed, now on three cuts.** Awaiting user
+  verdicts on `doc/evidence/demo-2026-12-12/clips/03-system-tour.mp4`
+  (primary cut), `04-system-tour-with-sim.mp4` (#61 extended cut),
+  and `simulator/movies/simulation.mp4`. Record pacing/caption
+  notes here with date before revising/retiring either tour cut
+  or any motion polish.
 
 ## Verification commands (current at #49; counts in gate baseline)
 
@@ -692,15 +717,23 @@ Met in #60 (§1.8 engineering exits; records in §1.8 above):
   force-added; current movie/tour cuts replace the stale drafts
   on disk (§1.8 items 5–6).
 
+Met in #61 (§1.8 T4):
+- Sim segment stitched into an extended system tour as an additive
+  cut (`04-system-tour-with-sim.mp4`, 59.0s; standalone `03-`
+  primary unchanged): `@stitch` re-encodes tour + title card +
+  simulator movie to 1440×900/30fps, frame-verified match (Match
+  Explained modal + relay `(Match)` entry); dashboard-only draft
+  superseded. T5 verdicts still owed.
+
 Remaining:
 - Latency baseline claimed only with a real distribution (§1.6;
   instrument join proven #50, external sessions still owed —
   the §1.6 probe path is unblocked by the #60 prod-boot fix).
-- Gate-3 items stay unstarted (§1.7, re-audited #50, #53).
-- Demo-video review loop (§1.8 T4/T5): user pacing/caption
-  verdicts on the #60 cuts owed here with date; sim-segment
-  stitch into the system tour follows those notes. Draft viewing
-  files exist on disk, uncommitted, per #56 direction.
+- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61).
+- Demo-video review loop (§1.8 T5): user pacing/caption verdicts
+  on the #60/#61 cuts owed here with date (`03-` tour, `04-`
+  extended tour, `simulation.mp4`). Draft viewing files exist on
+  disk, uncommitted, per #56 direction.
 - `pnpm uisg check` green on a fresh tree after every batch.
 
 Met criteria are not reopened (TODO47 §4: typecheck:test,

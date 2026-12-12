@@ -1,7 +1,7 @@
 import {test, expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {execFileSync} from 'node:child_process';
-import {mkdirSync, readdirSync, rmSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdirSync, readdirSync, rmSync, writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {generateSecretKey} from 'nostr-tools';
 import {seed} from '../support/seed';
@@ -294,4 +294,37 @@ test('demo video: stitch', {tag: '@stitch'}, async () => {
     ]);
     rmSync(list);
     console.log('CLIP', resolve(EVIDENCE, `demo-${DEMO_DATE}.mp4`));
+
+    // Extended tour (TODO49 §1.8 T4): system tour + title card +
+    // simulator movie, normalized to the tour's geometry/fps by
+    // re-encode (concat-copy cannot join 30fps 1440x900 to the sim's
+    // 2fps 1920x1080). The sim movie is gitignored/local, so its
+    // absence skips this output rather than failing the stitch;
+    // regenerate it with simulator movie mode (see TODO49 §1.8.1).
+    const tour = resolve(CLIPS, '03-system-tour.mp4');
+    const sim = resolve('../simulator/movies/simulation.mp4');
+    if (!existsSync(tour) || !existsSync(sim)) {
+        console.log('SKIP extended tour: 03-system-tour.mp4 or simulator/movies/simulation.mp4 missing');
+        return;
+    }
+    const font = [
+        '/usr/share/fonts/TTF/DejaVuSans-Bold.ttf',
+        '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',
+        '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf',
+    ].find(path => existsSync(path));
+    const card = font
+        ? `drawtext=fontfile='${font}':text='Community simulation - a match forms':fontcolor=white:fontsize=44:x=(w-text_w)/2:y=(h-text_h)/2,`
+        : '';
+    const fit = (input: string, output: string) =>
+        `[${input}:v]scale=1440:900:force_original_aspect_ratio=decrease,pad=1440:900:(ow-iw)/2:(oh-ih)/2,fps=30,setsar=1[${output}]`;
+    const output = resolve(CLIPS, '04-system-tour-with-sim.mp4');
+    execFileSync('ffmpeg', [
+        '-y', '-loglevel', 'error', '-i', tour,
+        '-f', 'lavfi', '-i', 'color=c=0x0b0d10:s=1440x900:d=3',
+        '-i', sim,
+        '-filter_complex', `${fit('0', 't0')};[1:v]${card}fps=30,setsar=1[t1];${fit('2', 't2')};[t0][t1][t2]concat=n=3:v=1:a=0`,
+        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-pix_fmt', 'yuv420p', '-r', '30',
+        output,
+    ]);
+    console.log('CLIP', output);
 });
