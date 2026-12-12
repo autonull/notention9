@@ -526,6 +526,19 @@ test('fr connect-network: unsupported help locale falls back to English help', a
     await advanceConnectNetwork(page, 'Your Identity Is a Nostr Keypair');
 });
 
+// Topic system off by default (#57): with helpEnabled false (the
+// shipped DEFAULT_APP_SETTINGS value), #/help shows only the enable
+// notice — no topic sidebar, no tours. Enabling restores the system.
+test('help topics disabled by default: notice only, enable restores topics', async ({page}) => {
+    await seed(page, {notes: demoNotes(), settings: defaultSettings({helpEnabled: false}), hash: '#/help'});
+    await expect(page.getByTestId('help-disabled-notice')).toBeVisible();
+    await expect(page.getByTestId('help-overlay')).toHaveCount(0);
+    await expect(page.getByTestId('sidebar-topic-connect-network')).toHaveCount(0);
+
+    await page.getByTestId('help-enable-button').click();
+    await expect(page.getByTestId('sidebar-category-network')).toBeVisible();
+});
+
 // #37 tests use step-number regexes (not exact totals) and assert shipped
 // effects (testids, aria-checked, field formats) rather than step copy, so
 // topic wording/step insertions fail at the effect assertion, not everywhere.

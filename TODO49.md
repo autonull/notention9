@@ -18,10 +18,14 @@ below); #54 added the §1.6 operator checklist and closed the
 storybook-dev / vite-preview static-topics checks (full CI-mode
 journeys remain blocked by the pre-existing I6 production boot
 failure, TODO.17 — not a #52 regression). #56 added §1.8
-demo-video readiness (draft guided-tour + community-sim videos
-produced for viewing, not committed; six gaps incl. simulator
-movie-mode hang and the loop-clip failure). Only §1.6 (external
-sessions), §1.7 (Gate 3), and §1.8 (demo video) remain open.
+demo-video readiness (draft videos produced for viewing, not
+committed; gaps incl. simulator movie-mode hang and the
+loop-clip failure). #57: Topic system disabled by default per
+user direction (UI must be intuitive without help; topics may
+return AI-guided later), system-itself tour draft produced, and
+the loop-clip/simulator-match root causes recorded in §1.8.
+Only §1.6 (external sessions), §1.7 (Gate 3), and §1.8 (demo
+video) remain open.
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -54,7 +58,10 @@ production-build error (TODO.17, present at #51) before any topic
 fetch, so dev-mode runs remain the journey gate. #55 re-verified:
 core 1220 tests (proportional-scroll unit test), UI tsc 0,
 guided+completion 41/41 retries=0 with the Auto-advance checkbox
-removed and proportional arrival scrolling.
+removed and proportional arrival scrolling. #57 re-verified:
+core 1220, UI tsc/`typecheck:test` 0, guided+completion 42/42
+retries=0 (41 prior + help-default-off notice/enable journey)
+with the Topic system off by default.
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -373,13 +380,22 @@ is decided.
 User (#56): wants to *see* a guided-tour video of the system and
 the community simulation before running it; refuses to run it
 until convincingly working; draft quality acceptable; videos are
-for viewing only — **do not commit videos**. Drafts produced
-#56 (local, gitignored, on disk only):
-`doc/evidence/demo-draft/guided-tour.mp4` (27s, 1440×900,
-connect-network tour end-to-end via a temporary capture scene,
-since deleted) and `doc/evidence/demo-draft/community-sim.mp4`
-(37s, simulator dashboard during a golden-path scenario run,
-captured externally — official movie mode hangs, item 1 below).
+for viewing only — **do not commit videos**. User (#57) clarified:
+the tour must be of the *system itself*, not the Topic sidebar;
+the Topic system "totally sucks" and is **disabled by default**
+until it works better — the UI should be intuitive enough to need
+no help system, and Topic guidance may return later only if
+AI-guided. #57 executed the disable: new `helpEnabled` setting
+(shipped default false in core schema/defaults), MainView renders
+an enable notice instead of the overlay/topics, Header help menu
+collapses to Enable, journeys opt in via the test fixture. Drafts
+(local, gitignored, on disk only): `system-tour.mp4` (29s,
+1440×900, captioned system walkthrough: notes → request → match
+→ explanation → respond → response note → network/data settings;
+temporary capture scene, since deleted) is the tour draft;
+`guided-tour.mp4` (27s Topic-sidebar tour, #56) is superseded by
+user direction; `community-sim.mp4` (37s simulator dashboard
+during golden-path, official movie mode hangs — item 1).
 
 Gaps, priority order (size + exit gate per item):
 
@@ -394,6 +410,12 @@ Gaps, priority order (size + exit gate per item):
    **Exit:** movie mode completes golden-path and writes a
    `simulation.mp4` of at least scenario duration; the evaluate
    gains a timeout regardless so a stall fails fast, never hangs.
+   **#57 user-observed defect:** the golden-path dashboard draft
+   is uneventful and its request/offer agents never match — the
+   simulation does not demonstrate a formed match at all. Add to
+   exit: diagnose scenario request/offer property alignment vs
+   match threshold/scoring; a recorded run must visibly form a
+   match (requester timeline/status), not just exchange messages.
 2. **Production boot crash blocks prod-mode capture and the
    real-user probe (I6 / TODO.17).** The production build crashes
    at boot behind the root error boundary (`[data-ready]` never
@@ -408,9 +430,13 @@ Gaps, priority order (size + exit gate per item):
    and partly broken.** `demo-video.scene.ts` clips date from
    2026-12-02 (before the #49/#52/#55 help rework); on the current
    tree (2026-12-12 capture run) the check clip passes but the
-   loop clip fails — `match-explanation-toggle` click times out
-   (240s) even though the testid exists (`MatchItem.tsx:200`);
-   scene flow no longer reaches it actionably. Evidence dir is
+   loop clip fails. **Root cause found #57:** the rail now renders
+   the generated `MatchCard` variant, whose testids are
+   `match-card-explanation-toggle/-details` and
+   `match-card-respond-button`; the scene still uses the stale
+   `MatchItem` testids (`match-explanation-toggle`, which exists
+   only in the non-generated card). The #57 system-tour draft
+   confirms the generated-card locators work end-to-end. Evidence dir is
    hard-coded `demo-2026-12-02`, and stale `.frames-loop` PNGs are
    tracked in git. Size S. **Exit:** permanent capture scenes for
    (a) a full guided tour and (b) the repaired loop, both passing
@@ -487,6 +513,12 @@ Met in #52 (grilling decisions executed; record above):
   `nostrService` folded to explicit-arg (7); `autoAdvance` marked
   reserved at schema + guard (8); mid-tour language switch reloads
   at the same step without crashing (9). Decision 1 kept as-is.
+
+Met in #57:
+- Topic/help system disabled by default (`helpEnabled` shipped
+  default false; enable notice + Header opt-in; journey-proven).
+  System-itself captioned tour draft produced for viewing
+  (`system-tour.mp4`, uncommitted per direction).
 
 Remaining:
 - Latency baseline claimed only with a real distribution (§1.6;

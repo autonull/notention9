@@ -10,6 +10,11 @@ export const demoNotes = (): Note[] => buildDemoWorkspace(FIXED_NOW);
 
 export const defaultSettings = (overrides: Partial<AppSettings> = {}): AppSettings => ({
     aiEnabled: false,
+    // Test opt-in (#57): shipped default is helpEnabled:false; help
+    // journeys/showcase scenes exercise the Topics system, so test
+    // workspaces enable it explicitly. Override with false to test
+    // the shipped default-off path.
+    helpEnabled: true,
     developerMode: false,
     theme: 'dark',
     density: 'comfortable',

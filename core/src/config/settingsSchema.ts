@@ -20,6 +20,7 @@ export const AppSettingsSchema = z.object({
     aiRemoteConsent: z.boolean().default(false),
     aiPiiRedactionEnabled: z.boolean().default(true),
     aiPiiOverrideEnabled: z.boolean().default(false),
+    helpEnabled: z.boolean().default(false),
     capabilities: z.object({
         browser: z.boolean().optional(),
         files: z.boolean().optional(),
@@ -102,6 +103,7 @@ export const DEFAULT_APP_SETTINGS: AppSettings = {
     aiRemoteConsent: false,
     aiPiiRedactionEnabled: true,
     aiPiiOverrideEnabled: false,
+    helpEnabled: false,
     nostr: {
         privkey: null,
         relays: [],

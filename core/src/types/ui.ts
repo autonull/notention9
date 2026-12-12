@@ -65,6 +65,10 @@ export interface AppSettings {
   aiRemoteConsent?: boolean;
   aiPiiRedactionEnabled?: boolean;
   aiPiiOverrideEnabled?: boolean;
+  /** Guided help Topics opt-in (#57): shipped default false — the UI
+   *  must be intuitive without them; topics return only when working
+   *  better (possibly AI-guided). Absent = off (validate fills). */
+  helpEnabled?: boolean;
   capabilities?: {
     browser?: boolean;
     files?: boolean;

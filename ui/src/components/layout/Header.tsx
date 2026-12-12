@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {useView} from '../../hooks/useViewContext';
 import {useNotes} from '../../hooks/useNotes';
+import {useSettings} from '../../hooks/useSettingsContext';
 import {Button, IconButton} from '../ui/Button';
 import {BrandMark} from './BrandMark';
 import {PlusIcon, SearchIcon, SettingsIcon, HelpCircleIcon} from '../ui/icons';
@@ -17,6 +18,7 @@ export function Header() {
         notesMode,
     } = useView();
     const {notes, addNote} = useNotes();
+    const {settings, setSettings} = useSettings();
 
     const openNotes = () => {
         setActiveView('notes');
@@ -54,7 +56,13 @@ export function Header() {
         setHelpMenuOpen(false);
     };
 
-    const helpMenuItems = [
+    // Topic system off by default (#57): the help menu collapses to a
+    // single enable item until the user opts in.
+    const enableHelp = () => {
+        setSettings(s => ({...s, helpEnabled: true}));
+        openHelp();
+    };
+    const helpMenuItems = settings.helpEnabled ? [
         { id: 'help.open', label: 'Help Center', action: openHelp, shortcut: '⌘H' },
         { id: 'help.topic.create-first-note', label: 'Create Your First Note', action: () => openHelpTopic('create-first-note') },
         { id: 'help.topic.tags-and-filters', label: 'Tags & Filters', action: () => openHelpTopic('tags-and-filters') },
@@ -65,6 +73,9 @@ export function Header() {
         { id: 'help.topic.chat-basics', label: 'Chat Basics', action: () => openHelpTopic('chat-basics') },
         { id: 'help.topic.skills-and-ontology', label: 'Skills & Ontology', action: () => openHelpTopic('skills-and-ontology') },
         { id: 'help.topic.describe-it-basics', label: 'Describe It', action: () => openHelpTopic('describe-it-basics') },
+        { id: 'help.shortcuts', label: 'Keyboard Shortcuts', action: () => window.dispatchEvent(new CustomEvent('action:openShortcutsHelp')), shortcut: '?' },
+    ] : [
+        { id: 'help.enable', label: 'Enable Help Topics', action: enableHelp },
         { id: 'help.shortcuts', label: 'Keyboard Shortcuts', action: () => window.dispatchEvent(new CustomEvent('action:openShortcutsHelp')), shortcut: '?' },
     ];
 

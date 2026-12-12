@@ -8,7 +8,7 @@ import {useMetaprogramming} from '../hooks/useMetaprogramming';
 import {LoadingSpinner} from './ui/icons';
 import {NotesView} from './views/NotesView';
 import {SettingsView} from './views/SettingsView';
-import {HelpView} from './views/HelpView';
+import {HelpView, HelpDisabledNotice} from './views/HelpView';
 import {useHelp} from '../hooks/useHelp';
 
 // Topics whose steps act on the settings view (TODO46 #36): the help
@@ -34,7 +34,7 @@ interface MainViewProps {
 
 export function MainView({loading = false}: MainViewProps) {
     const {activeView, uisgMode} = useView();
-    const {settingsLoading} = useSettings();
+    const {settings, settingsLoading} = useSettings();
     const {currentTopicId} = useHelp();
 
     useBackgroundMatcher();
@@ -54,6 +54,11 @@ export function MainView({loading = false}: MainViewProps) {
     }
 
     if (activeView === 'help') {
+        // Topic system off by default (#57): no overlay, no topics —
+        // just the enable notice. Opt-in flips helpEnabled.
+        if (!settings.helpEnabled) {
+            return <HelpDisabledNotice/>;
+        }
         // Overlay mount (TODO46 #33, settings #36): guided topic steps
         // act on shipped views, so the topic's view stays mounted
         // underneath the help panel and executor targets remain in the
