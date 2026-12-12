@@ -183,3 +183,34 @@ describe('MatchEngine', () => {
         });
     });
 });
+
+describe('contains operator direction (#67)', () => {
+    const engine67 = new MatchEngine(ontology);
+    const skillNote = (operator: string, values: string[]) =>
+        createNote([{ key: 'skill', operator, values }]);
+
+    it('forward: offer term contains the request phrase', () => {
+        const res = engine67.calculateMatchScore(
+            skillNote('contains', ['React']),
+            skillNote('is', ['React']),
+        );
+        expect(res.score).toBe(1);
+    });
+
+    it('reverse: request fan-out phrase contains the offer term', () => {
+        const res = engine67.calculateMatchScore(
+            skillNote('contains', ['React developer']),
+            skillNote('is', ['React']),
+        );
+        expect(res.score).toBe(1);
+        expect(res.matches.map(m => m.requestProp.key)).toContain('skill');
+    });
+
+    it('unrelated offer term does not match', () => {
+        const res = engine67.calculateMatchScore(
+            skillNote('contains', ['React developer']),
+            skillNote('is', ['Python']),
+        );
+        expect(res.score).toBe(0);
+    });
+});

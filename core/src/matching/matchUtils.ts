@@ -72,9 +72,11 @@ export function matchStrings(
         return { matched: true, score: 1, type: 'exact', reason: `Does not have tag '${requestValue}' - satisfies 'not has'` };
     }
 
-    // Handle "contains" operator - check each part of comma-separated offer value
+    // Handle "contains" operator - check each part of comma-separated offer value.
+    // Bidirectional: extraction fan-out phrases ("React developer") must credit
+    // the shorter offer term ("React"), mirroring the 'is not' branch above.
     if (operator === 'contains') {
-        const contains = normalizedOfferParts.some(part => containsMatch(part, normalizedRequest, caseSensitive));
+        const contains = normalizedOfferParts.some(part => containsMatch(part, normalizedRequest, caseSensitive) || containsMatch(normalizedRequest, part, caseSensitive));
         if (contains) return { matched: true, score: 1, type: 'partial', reason: `Contains '${requestValue}'` };
         return { matched: false, score: 0, type: 'none', reason: `Does not contain '${requestValue}'` };
     }

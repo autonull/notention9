@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#66, 2026-12-12):** §1.1–§1.5 executed (#49,
+**Status (#49–#67, 2026-12-12):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -46,7 +46,13 @@ seeded n=1) and §1.7 Gate 3 (still undecided), confirmed the #63
 cuts on disk, and consolidated the remaining items into the
 blocked-on summary under Acceptance criteria — no engineering item
 remains completable except on a human verdict/session, a Gate-3
-decision, or the next video request (none created here).
+decision, or the next video request (none created here). #67
+executed the matcher half of the live-typed-request defect
+(observed #63): `contains` matching is now bidirectional, so a
+typed plain-English need scores 0.714 against the seeded React
+offer (was 0.143, below the 0.6 rail filter); core 1227 tests.
+No video created — the tour scene retrim remains gated on the
+next video request.
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -113,7 +119,11 @@ LM/editor tests pass; `pnpm uisg check` CHECK OK. #66 re-verified
 (2026-12-12): `pnpm uisg check` CHECK OK; core 1224 tests; optimize
 315 tests (+4 skipped); UI `tsc --noEmit` + `typecheck:test` 0;
 latency unchanged (14 events / 1 sample / p50 0.7s); #63 cuts on
-disk (`03-` 35.0s, `04-` 52.0s).
+disk (`03-` 35.0s, `04-` 52.0s). #67 re-verified (2026-12-12,
+code fix, no video): core 1227 tests (3 new contains-direction
+tests); simulator 82 passed; UI `tsc --noEmit` + `typecheck:test`
+0; `pnpm uisg check` CHECK OK; typed-vs-offerReact 0.714 (was
+0.143), seeded pair unchanged 0.933.
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -718,7 +728,11 @@ stopgap until T4.
   only) with no user re-verdict recorded since #63 — T5 remains
   the gate for motion polish, a live second-party segment, and
   any live-typed-request retrim (re-attempt only when video is
-  next requested, per #64).
+  next requested, per #64). **#67:** the matcher prerequisite for
+  that retrim is executed — bidirectional `contains` lifts the
+  typed #64 sentence vs the seeded React offer 0.143 → 0.714
+  (>0.6 rail filter; seeded pair unchanged 0.933). Scene/video
+  retrim still awaits the next video request; none created here.
 
 ## Verification commands (current at #66; counts in gate baseline)
 
@@ -726,7 +740,7 @@ stopgap until T4.
 pnpm uisg check                                # the gate (0 findings)
 pnpm uisg analyze --strict                     # must agree with check
 pnpm --filter @notention/optimize test         # 315 tests (+4 skipped)
-pnpm --filter @notention/core test             # 1224 tests
+pnpm --filter @notention/core test             # 1227 tests
 pnpm --filter @notention/ui test               # batched UI suites
 pnpm --filter @notention/ui exec tsc --noEmit  # UI typecheck 0
 pnpm --filter @notention/ui typecheck:test     # exit 0
@@ -842,6 +856,17 @@ no video created):
   fallback). Editor: fuzzy guesses proposal-only on autosave;
   Magic suggestions reviewable in-editor (accept preserves
   operator, dismiss drops) via new `PropertySuggestions` strip.
+
+Met in #67 (contains-direction matcher fix; no video created):
+- `matchStrings` `contains` branch is bidirectional (offer term
+  inside the request phrase now credits, mirroring the `is not`
+  branch): the typed plain-English React/Berlin need (#64
+  sentence) now scores 0.714 vs the seeded React offer (was
+  0.143; rail filter >0.6), seeded pair unchanged 0.933.
+  Regression tests: forward/reverse `contains` + unrelated-term
+  guard (core 1227; simulator 82 passed). The live-typed tour
+  segment remains gated on a video request (blocked-on table
+  row unchanged).
 
 Remaining:
 
