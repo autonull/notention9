@@ -126,8 +126,8 @@ export class OntologyService {
     /**
      * Fuzzy match attribute keys
      */
-    getFuzzyMatches(input: string, limit: number = 5): string[] {
-        return this.fuzzyMatcher.match(input, this.attributeIndex, limit);
+    getFuzzyMatches(input: string, limit: number = 5, minScore: number = 0): string[] {
+        return this.fuzzyMatcher.match(input, this.attributeIndex, limit, minScore);
     }
 
     /**

@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#63, 2026-12-11/12):** §1.1–§1.5 executed (#49,
+**Status (#49–#64, 2026-12-12):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -38,7 +38,8 @@ title card + simulator movie to 1440×900/30fps. Still open: §1.6
 (external sessions — probe path unblocked by the prod fix, human data
 still owed; re-checked #61), §1.7 (Gate 3; re-audited #61), and §1.8
 T5 (verdicts #62/#63 recorded; #63 rebuild executed, user
-re-verdict on the #63 cuts still owed).
+re-verdict on the #63 cuts still owed; free-text extraction
+defect fixed #64).
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -96,7 +97,10 @@ re-verified (2026-12-12): `pnpm uisg check` CHECK OK; UI
 `typecheck:test` 0; rebuilt system-tour capture 1/1 (35.0s,
 climax-first, ends on matched receipt, pointer parked on
 Respond/matched) and stitch 1/1 (`04-` 52.0s); latency unchanged
-(14 events / 1 sample / p50 0.7s).
+(14 events / 1 sample / p50 0.7s). #64 (no video created, per
+user direction): `pnpm uisg check` CHECK OK; core build OK; core
+1223 tests (3 new extraction regression tests); UI LocalProvider
+align tests 5/5.
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -802,7 +806,12 @@ been better' + rebuild; record in §1.8 T5):
   extraction chips recorded as a defect). User re-verdict on
   the #63 cuts still owed.
 
-Remaining:
+Met in #64 (extraction defect fixed; no video created):
+- Fuzzy extraction no longer manufactures properties from
+  ontology descriptions, sub-threshold matches, exact key words
+  in prose, or punctuated tokens; plain-English need regression
+  extracts intent/location/price with no `batteryLife`/`remote`
+  spurious properties (core 1223 tests, build OK).
 - Latency baseline claimed only with a real distribution (§1.6;
   instrument join proven #50, external sessions still owed —
   the §1.6 probe path is unblocked by the #60 prod-boot fix).
@@ -813,12 +822,20 @@ Remaining:
   A live second-party publish remains undemonstrated (seeded
   offer). Draft viewing files exist on disk, uncommitted, per
   #56 direction.
-- Free-text extraction defect (observed #63): typing a plain
-  React/Berlin/budget need extracted spurious properties
-  (`batteryLife=Bud`, `budget=bet`, `location=Be`, `remote=wel`,
-  `role=a`) and ranked a request-to-request match first. Needs
-  a parser decision/fix before any live-typed-request demo path;
-  do not stage around it in the tour.
+- Free-text extraction defect (observed #63, FIXED #64): the
+  fuzzy stage matched ontology *descriptions* (`batteryLife`
+  contains `Budget` via a description mentioning budget/hours),
+  computed its confidence threshold but never applied it, and
+  turned exact key words in prose (`remote welcome`) into
+  properties. Fixed in core (#64): description-substring scoring
+  removed from `FuzzyMatcher`, `minScore` threaded through
+  `OntologyService.getFuzzyMatches`, fuzzy stages now apply the
+  0.8 threshold, strip punctuation, and fire only on variant
+  spellings (exact keys belong to the ontology-key stage);
+  regression tests added (core 1223). Deterministic multi-key
+  role extraction (`role`/`service`/`skill` contains the same
+  phrase) is by design and unchanged. A live-typed-request demo
+  path may be re-attempted when video is next requested.
 - `pnpm uisg check` green on a fresh tree after every batch.
 
 Met criteria are not reopened (TODO47 §4: typecheck:test,

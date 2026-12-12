@@ -9,6 +9,9 @@ import {
     explainAlignment,
 } from './ExtractionPipeline.js';
 import type { OntologyNode, Property } from '../types/index.js';
+import { FuzzyStage } from './stages/fuzzy.js';
+import { PropertyExtractor } from '../notes/propertyExtractor/PropertyExtractor.js';
+import { DEFAULT_ONTOLOGY } from '../ontology/ontology.default.js';
 
 const MOCK_ONTOLOGY: OntologyNode[] = [
     {
@@ -144,5 +147,41 @@ describe('ExtractionPipeline', () => {
             const explanations = explainAlignment('', properties);
             expect(explanations).toHaveLength(1);
         });
+    });
+});
+
+describe('fuzzy extraction hygiene (#64)', () => {
+    const ontology: OntologyNode[] = [{
+        id: 'test',
+        label: 'Test',
+        attributes: {
+            location: { type: 'geo', description: 'Where it happens', operators: { real: ['is'], imaginary: [] } },
+            remote: { type: 'boolean', description: 'Remote or on-site', operators: { real: ['is'], imaginary: [] } },
+            batteryLife: { type: 'number', description: 'Budget of hours', operators: { real: ['is'], imaginary: [] } },
+        },
+    }];
+
+    it('variant spelling yields a contains property; exact key word does not', () => {
+        const properties = new FuzzyStage().extract('remote welcome loca Berlin', ontology);
+        expect(properties).toEqual([
+            expect.objectContaining({ key: 'location', operator: 'contains', values: ['Berlin'] }),
+        ]);
+    });
+
+    it('description-only words yield no properties', () => {
+        const properties = new FuzzyStage().extract('Budget hours flexible', ontology);
+        expect(properties.some(p => p.key === 'batteryLife')).toBe(false);
+    });
+
+    it('plain-English need extracts no spurious fuzzy properties', async () => {
+        const properties = await new PropertyExtractor(DEFAULT_ONTOLOGY).extract(
+            'Looking for a React developer in Berlin. Two weeks of work, flexible hours. Budget between 900 and 1200 USD, remote welcome.',
+        );
+        expect(properties.some(p => p.key === 'batteryLife')).toBe(false);
+        expect(properties.some(p => p.key === 'remote')).toBe(false);
+        expect(properties).toEqual(expect.arrayContaining([
+            expect.objectContaining({ key: 'intent', values: ['request'] }),
+            expect.objectContaining({ key: 'price', operator: 'between', values: ['900', '1200'] }),
+        ]));
     });
 });

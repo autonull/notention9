@@ -111,14 +111,20 @@ export const extractDate = (text: string): Property[] => {
 export const extractFuzzy = (text: string, ontologyService: OntologyService): Property[] => {
   const words = text.split(/\s+/);
   const existingKeys = new Set<string>();
+  // Mirrors FuzzyStage (#64): variant spellings only (>=80: exact keys
+  // belong to the ontology-key stage), punctuation stripped, so prose
+  // like "remote welcome" or description-only matches stay clean.
+  const clean = (w: string): string => w.replace(/^[^\w]+|[^\w]+$/g, '');
 
-  return words.slice(0, -1).flatMap((word, i) => {
+  return words.slice(0, -1).flatMap((rawWord, i) => {
+    const word = clean(rawWord);
     if (word.length <= 3) return [];
-    const [match] = ontologyService.getFuzzyMatches(word, 1);
+    const [match] = ontologyService.getFuzzyMatches(word, 1, 80);
     if (!match || existingKeys.has(match)) return [];
+    if (word.toLowerCase() === match.toLowerCase()) return [];
 
-    const nextWord = words[i + 1];
-    if (nextWord && nextWord.length > 2 && !STOP_WORDS.has(nextWord.toLowerCase())) {
+    const nextWord = words[i + 1] ? clean(words[i + 1]!) : '';
+    if (nextWord.length > 2 && !STOP_WORDS.has(nextWord.toLowerCase())) {
       existingKeys.add(match);
       return [{ key: match, operator: 'contains', values: [nextWord] }];
     }

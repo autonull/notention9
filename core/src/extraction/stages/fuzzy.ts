@@ -27,14 +27,21 @@ export class FuzzyStage implements ExtractionStage {
         if (options.fuzzy !== false) {
             const words = text.split(/\s+/);
             const threshold = options.fuzzyThreshold ?? DEFAULT_FUZZY_THRESHOLD;
+            // Variant spellings only (key starts with the word, score >=
+            // threshold): an exact key word in prose ("remote welcome")
+            // is an adjective, not a statement — explicit "key is value"
+            // forms are OntologyKeyStage's job. Punctuation is stripped
+            // so values never carry trailing sentence marks (#64).
+            const clean = (w: string): string => w.replace(/^[^\w]+|[^\w]+$/g, '');
 
             for (let i = 0; i < words.length - 1; i++) {
-                const word = words[i]!;
+                const word = clean(words[i]!);
                 if (word.length <= 3) continue;
-                const [match] = ontologyService.getFuzzyMatches(word, 1);
+                const [match] = ontologyService.getFuzzyMatches(word, 1, threshold * 100);
                 if (!match || existingKeys.has(match)) continue;
+                if (word.toLowerCase() === match.toLowerCase()) continue;
 
-                const nextWord = words[i + 1]!;
+                const nextWord = clean(words[i + 1]!);
                 if (nextWord.length > 2 && !STOP_WORDS.has(nextWord.toLowerCase())) {
                     existingKeys.add(match);
                     addProperty(properties, match, 'contains', nextWord, DEFAULT_FUZZY_CONFIDENCE, 'fuzzy');
