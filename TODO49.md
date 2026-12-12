@@ -6,11 +6,12 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#50, 2026-12-11):** §1.1–§1.5 executed (#49, records
+**Status (#49–#51, 2026-12-11):** §1.1–§1.5 executed (#49, records
 below). §1.6 instrument join executed (#50); its exit still needs
 real-user sessions, which no engineering here can manufacture.
 §1.7 re-audited (#50): still Gate-3-blocked, nothing started.
-Nothing else is open.
+#51 recorded nine grilling design decisions (below); implementation
+deferred by decision. Nothing else is open.
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -25,6 +26,59 @@ unchanged (seeded n=1 —
 instrument proof, not a baseline; §1.6 below). #50 re-verified:
 guided+completion 40/40 retries=0 with the §1.6 export-join
 assertions, `typecheck:test` 0, latency unchanged.
+
+## Design decisions from grilling (recorded #51; implementation deferred)
+
+Interactive design review after #50. Decisions below are recorded
+only — no code changed in #51. Implementation caveats noted
+per item; each item lands with its own gate when implemented.
+
+1. **Core resolution machinery (§1.3): kept, no expiry.** The
+   resolver subsystem (`ProfileRegistry.resolve*`,
+   `resolutionStrategy`, `StrategySystem`) stays despite zero
+   shipped consumers (only self-imports, observability types,
+   barrel exports, schema re-exports, its own tests). Accepted
+   inconsistency with the #49 UI-path archive; revisit only if a
+   consumer is funded. Consequence accepted: grep obligation at
+   continuations touching contexts/profiles remains.
+2. **ProfileSettings overrides labelled inert.** The shipped
+   form writes overrides nothing reads (registry holds one
+   strategy per slot, so wiring a consumer today would resolve
+   identity→identity). Label/disable the override controls until
+   a real consumer exists; do not build a variant component
+   merely to justify the registry.
+3. **Language: i18n-only source.** `settings.language` has no
+   shipped writer (voice/TTS locale in `LiveContextContext`, a
+   different concept). Remove the #49 `SettingsContext`
+   `syncHelpLocale` call so the shipped selector (localStorage
+   `notention-language`) is the sole UI-language source; ES
+   journeys must seed that shipped path (localStorage set before
+   app load — `seed()` does not do this yet).
+4. **Topics unified at build.** Core stays the single source;
+   a Vite plugin copies core topics into `ui/public/topics` on
+   dev (with watch) and emits on build; ui copies gitignored.
+   Open checks for the implementer: CI preview path (build
+   output) and storybook's separate Vite pipeline.
+5. **Mobile tours scroll targets into view.** Executor scrolls
+   the acted-on control above the sheet edge on step arrival so
+   deep controls' effects are visible during their step
+   (completes §1.2 beyond the top-of-page select).
+6. **Modal sheet shrinks in place.** Bottom-anchored cap 30dvh
+   while a modal is open (no bottom→top teleport); keep only if
+   a 390px journey hit-tests dialog action + tour Continue
+   simultaneously reachable, else revert to the #47 top bar.
+7. **`nostrService` folded.** Replace the stateful singleton
+   with an explicit-arg function (hooks already derive
+   privkey/pubkey); delete the `SettingsContext` sync effect.
+8. **`autoAdvance` marked reserved.** Schema field + executor
+   guard stay (consistent with decision 1) with a
+   reserved-with-reason comment at the code site.
+9. **Mid-tour language switch reloads the topic.** On catalogue
+   change, reload the open topic in the new language (EN
+   fallback where untranslated) and continue at the same step;
+   today the steps-less index entry crashes the renderer
+   (`HelpStepRenderer` reads `currentTopic.steps.length`
+   unguarded).
 
 ## Usability assessment (#48 audit — are we progressing towards it?)
 
