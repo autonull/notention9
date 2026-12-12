@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#56, 2026-12-11/12):** §1.1–§1.5 executed (#49,
+**Status (#49–#58, 2026-12-11/12):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -24,7 +24,8 @@ loop-clip failure). #57: Topic system disabled by default per
 user direction (UI must be intuitive without help; topics may
 return AI-guided later), system-itself tour draft produced, and
 the loop-clip/simulator-match root causes recorded in §1.8.
-Only §1.6 (external sessions), §1.7 (Gate 3), and §1.8 (demo
+User (#58): `system-tour.mp4` is better — keep working on it;
+its iteration track is in §1.8 (T1–T5). Only §1.6 (external sessions), §1.7 (Gate 3), and §1.8 (demo
 video) remain open.
 
 **Gate baseline (verified 2026-12-11, #49):**
@@ -392,7 +393,9 @@ collapses to Enable, journeys opt in via the test fixture. Drafts
 (local, gitignored, on disk only): `system-tour.mp4` (29s,
 1440×900, captioned system walkthrough: notes → request → match
 → explanation → respond → response note → network/data settings;
-temporary capture scene, since deleted) is the tour draft;
+temporary capture scene, since deleted) is the tour draft
+(user verdict #58: "better" — kept and iterated per the track
+below);
 `guided-tour.mp4` (27s Topic-sidebar tour, #56) is superseded by
 user direction; `community-sim.mp4` (37s simulator dashboard
 during golden-path, official movie mode hangs — item 1).
@@ -439,7 +442,8 @@ Gaps, priority order (size + exit gate per item):
    confirms the generated-card locators work end-to-end. Evidence dir is
    hard-coded `demo-2026-12-02`, and stale `.frames-loop` PNGs are
    tracked in git. Size S. **Exit:** permanent capture scenes for
-   (a) a full guided tour and (b) the repaired loop, both passing
+   (a) the system tour (track T1 below; the Topic-sidebar tour is
+   superseded per #57) and (b) the repaired loop, both passing
    capture on the current tree into a date-stamped evidence dir;
    frame PNGs untracked + ignored.
 4. **Capture quality is slideshow-grade.** Both pipelines use 3fps
@@ -456,6 +460,32 @@ Gaps, priority order (size + exit gate per item):
    `movies/Golden Path-2026-10-30*` are 14s + 1.75s + 1.75s and
    predate the current system. **Exit:** at least one current
    movie-mode recording replaces them.
+
+**System-tour iteration track (primary video track, user-approved
+#58):** `system-tour.mp4` is the draft to keep improving;
+`guided-tour.mp4` is superseded and `community-sim.mp4` stays a
+stopgap until T4.
+
+- **T1 Permanent scene (S):** reinstate the deleted draft scene
+  as a permanent `@capture` scene in the demo-video/showcase
+  project (code committed, video not). Exit: scene passes capture
+  on the current tree and regenerates an equivalent system-tour
+  clip into a date-stamped evidence dir (item 3).
+- **T2 Coverage (M):** current cut skips create-from-scratch,
+  network feed/chat, and map/timeline. Add segments only where
+  the shipped flow works via real clicks, asserting shipped
+  effects in the scene (status/timeline/title, as the loop scene
+  does). Exit: at least create-from-scratch plus one of
+  chat/feed or map/timeline in the cut, total still ≤~60s.
+- **T3 Motion (M, = item 4 scoped here first):** smooth motion +
+  visible pointer. Exit per item 4.
+- **T4 Community-sim segment (S after item 1):** once item 1's
+  exit is met (a formed match visible), append a sim segment to
+  the system tour and retire the dashboard-only draft. Exit:
+  stitched tour shows a match forming in the community sim.
+- **T5 Review loop (S):** user watches each draft; pacing/caption
+  notes recorded here with date + verdict before any polish.
+  Deprioritize pixel polish until T1/T2 land.
 
 ## Verification commands (current at #49; counts in gate baseline)
 
@@ -528,6 +558,7 @@ Remaining:
   hang, production boot crash (I6/TODO.17), permanent tour/loop
   capture scenes, capture quality, video delivery path. Draft
   viewing files exist on disk, uncommitted, per #56 direction.
+  System tour is the primary iteration track (T1–T5, #58).
 - `pnpm uisg check` green on a fresh tree after every batch.
 
 Met criteria are not reopened (TODO47 §4: typecheck:test,
