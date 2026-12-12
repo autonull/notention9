@@ -63,13 +63,14 @@ export function HelpStepRenderer({ className }: HelpStepRendererProps) {
   const progress = currentTopicId ? getProgress(currentTopicId) : undefined;
   const executorRef = useRef<StepExecutor | null>(null);
   const startedTopicRef = useRef<string | null>(null);
+  const executorLocaleRef = useRef<string | null>(null);
   // The executor owns step navigation; progress.currentStepIndex only
   // seeds it (resume) and persists advances. Reading the executor here
   // keeps the displayed step in sync with next/previous/skip.
   const currentStepIndex = executor
     ? executor.getContext().currentStepIndex
     : progress?.currentStepIndex ?? 0;
-  const currentStep = currentTopic?.steps[currentStepIndex];
+  const currentStep = currentTopic?.steps?.[currentStepIndex];
   const isTopicComplete = progress?.completedAt;
   
   const previousStepIndexRef = useRef(currentStepIndex);
@@ -106,10 +107,13 @@ export function HelpStepRenderer({ className }: HelpStepRendererProps) {
       setExecutor(exec);
     }
     if (startedTopicRef.current !== currentTopicId) {
-      startedTopicRef.current = currentTopicId;
-      const exec = executorRef.current;
       const topic = currentTopic;
-      if (!topic) return;
+      // Steps-less index entry (catalogue just switched; reload in
+      // flight): wait for the full topic before starting (#52).
+      if (!topic?.steps?.length) return;
+      startedTopicRef.current = currentTopicId;
+      executorLocaleRef.current = topic.locale ?? null;
+      const exec = executorRef.current;
       startTopic(currentTopicId);
       setIsExecuting(true);
       void (async () => {
@@ -125,10 +129,23 @@ export function HelpStepRenderer({ className }: HelpStepRendererProps) {
     }
   }, [currentTopicId, currentTopic, executor, startTopic, getProgress, recordEvent]);
 
+  // Mid-tour locale switch (#52, TODO49 decision 9): when the loaded
+  // topic's locale changes under an open tour, swap the executor's copy
+  // to the new-language topic at the same step without re-executing it.
+  useEffect(() => {
+    const exec = executorRef.current;
+    if (!exec || !currentTopicId || startedTopicRef.current !== currentTopicId) return;
+    if (!currentTopic?.steps?.length) return;
+    const locale = currentTopic.locale ?? null;
+    if (executorLocaleRef.current && executorLocaleRef.current !== locale) {
+      if (exec.reloadTopic(currentTopicId)) executorLocaleRef.current = locale;
+    }
+  }, [currentTopic, currentTopicId, executor]);
+
   useEffect(() => {
     // Announce step change for screen readers
     if (currentStep && currentStepIndex !== previousStepIndexRef.current) {
-      setAnnouncement(`Step ${currentStepIndex + 1} of ${currentTopic?.steps.length}: ${currentStep.title}. ${currentStep.description}`);
+      setAnnouncement(`Step ${currentStepIndex + 1} of ${currentTopic?.steps?.length}: ${currentStep.title}. ${currentStep.description}`);
       previousStepIndexRef.current = currentStepIndex;
     }
   }, [currentStepIndex, currentStep, currentTopic]);
@@ -189,6 +206,7 @@ export function HelpStepRenderer({ className }: HelpStepRendererProps) {
     executorRef.current?.abort();
     executorRef.current = null;
     startedTopicRef.current = null;
+    executorLocaleRef.current = null;
     setExecutor(null);
   }, [currentTopicId, resetTopic]);
 
@@ -202,6 +220,24 @@ export function HelpStepRenderer({ className }: HelpStepRendererProps) {
         <div className="text-center py-8 text-[var(--app-muted)]">
           <InfoIcon className="w-12 h-12 mx-auto mb-4 text-[var(--app-muted)]" aria-hidden="true" />
           <p className="text-lg">Select a topic to see step-by-step guidance</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Catalogue switched and the full topic is still reloading: show a
+  // loading state instead of dereferencing the index entry's missing
+  // steps (#52, TODO49 decision 9).
+  if (!currentTopic.steps?.length) {
+    return (
+      <div
+        className={cn('help-step-renderer', className, highContrast && 'high-contrast', reducedMotion && 'reduced-motion')}
+        role="region"
+        aria-label="Help step renderer - loading topic"
+        data-testid="help-step-loading"
+      >
+        <div className="text-center py-8 text-[var(--app-muted)]">
+          <p className="text-lg">Loading topic…</p>
         </div>
       </div>
     );

@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { nostrService } from './NostrService';
+import { addContact } from '../../services/NostrService';
 import { queryEvents } from '@notention/core';
 
 vi.mock('@notention/core', async (importOriginal) => {
@@ -20,27 +20,26 @@ vi.mock('@notention/core', async (importOriginal) => {
 
 const PRIVKEY = 'a'.repeat(64);
 const CONTACT = 'b'.repeat(64);
+const RELAYS = ['ws://localhost:7000'];
 
-describe('NostrService', () => {
+describe('addContact', () => {
     beforeEach(() => {
         vi.clearAllMocks();
-        nostrService.setIdentity(null);
-        nostrService.setRelays(['ws://localhost:7000']);
     });
 
-    it('rejects addContact without an identity', async () => {
-        await expect(nostrService.addContact(CONTACT)).rejects.toThrow('No identity configured');
+    it('rejects without an identity', async () => {
+        await expect(addContact({ privkey: null, pubkey: null, relays: RELAYS }, CONTACT))
+            .rejects.toThrow('No identity configured');
     });
 
-    it('rejects addContact after an invalid privkey (pubkey never derived)', async () => {
-        nostrService.setIdentity('zz'.repeat(32));
-        await expect(nostrService.addContact(CONTACT)).rejects.toThrow('No identity configured');
+    it('rejects when the caller could not derive a pubkey from the privkey', async () => {
+        await expect(addContact({ privkey: 'zz'.repeat(32), pubkey: null, relays: RELAYS }, CONTACT))
+            .rejects.toThrow('No identity configured');
     });
 
-    it('addContact is a no-op when the contact is already in the kind-3 event', async () => {
-        nostrService.setIdentity(PRIVKEY);
+    it('is a no-op when the contact is already in the kind-3 event', async () => {
         vi.mocked(queryEvents).mockResolvedValue([{ tags: [['p', CONTACT]], content: '' }] as any);
-        await nostrService.addContact(CONTACT);
+        await addContact({ privkey: PRIVKEY, pubkey: 'c'.repeat(64), relays: RELAYS }, CONTACT);
         expect(queryEvents).toHaveBeenCalledTimes(1);
     });
 });

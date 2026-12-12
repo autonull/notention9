@@ -2,7 +2,7 @@ import { useMemo, useState, useEffect, useCallback } from 'react';
 import { getPublicKey } from 'nostr-tools';
 import { Contact, hexToBytes, pool, queryEventsWithTimeout, resolveRelays } from '@notention/core';
 import { useSettings } from './useSettingsContext';
-import { nostrService } from '../services/NostrService';
+import { addContact as addContactToNostr } from '../services/NostrService';
 
 export function useContacts() {
     const { settings, settingsLoading } = useSettings();
@@ -82,7 +82,7 @@ export function useContacts() {
     }, [pubkey, relays, settingsLoading]);
 
     const addContact = useCallback(async (newPubkey: string) => {
-        await nostrService.addContact(newPubkey);
+        await addContactToNostr({ privkey: privkey ?? null, pubkey, relays }, newPubkey);
         // Optimistic update or refetch could happen here
         // For now, the subscription should pick up the new event if published to same relays
         // But pool.publish doesn't always trigger local subscribe immediately unless relayed back.
@@ -91,7 +91,7 @@ export function useContacts() {
             if (prev.some(c => c.pubkey === newPubkey)) return prev;
             return [...prev, { pubkey: newPubkey }];
         });
-    }, []);
+    }, [privkey, pubkey, relays]);
 
     return {
         contacts,

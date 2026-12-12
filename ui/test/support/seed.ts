@@ -9,6 +9,10 @@ import {clearRelay, sleep} from './relay';
 export interface SeedOptions {
     notes?: Note[];
     settings?: AppSettings;
+    /** UI language via the shipped i18n path: set localStorage
+     *  `notention-language` before app load (#52, TODO49 decision 3).
+     *  This is the sole help-locale source — settings.language is not. */
+    language?: string;
     /** Generate a fresh keypair in-page and inject its privkey into the seeded settings (never committed, never logged; the app derives the pubkey). */
     identity?: boolean;
     sortOrder?: SortOrder;
@@ -136,6 +140,10 @@ export async function seed(page: Page, options: SeedOptions) {
     const queryString = variantParams.toString();
     const joiner = hash.includes('?') ? '&' : '?';
     const url = hash ? `${baseURL}/${hash}${queryString ? `${joiner}${queryString}` : ''}` : (queryString ? `${baseURL}?${queryString}` : baseURL);
+    if (options.language) {
+        // Before first load: helpConfig reads this key at boot.
+        await page.addInitScript((lang) => localStorage.setItem('notention-language', lang), options.language);
+    }
     await page.goto(url);
     await page.waitForSelector('[data-ready]');
     await page.evaluate(() => document.fonts.ready);

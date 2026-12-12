@@ -23,9 +23,13 @@ const VIDEO_BASE_URL = '/videos';
 // Use TopicLoader in browser (fetches via HTTP), HelpEngine in Node (loads from FS)
 const isBrowser = typeof window !== 'undefined';
 
-// Help locales with shipped topics (pnpm help:topics generates both
-// catalogues). Only 'es' localizes; every other UI language falls back
-// to English help (per-topic EN fallback inside the loader).
+// Help locales with shipped topics (the Vite help-topics plugin
+// generates both catalogues from core at dev/build). Only 'es'
+// localizes; every other UI language falls back to English help
+// (per-topic EN fallback inside the loader). The UI language source is
+// the shipped i18n selector only (#52, TODO49 decision 3): boot reads
+// localStorage `notention-language`, useI18n.handleSetLanguage syncs
+// switches — settings.language never drives the help locale.
 export const HELP_LOCALES = ['en', 'es'] as const;
 export type HelpLocale = (typeof HELP_LOCALES)[number];
 
@@ -77,7 +81,8 @@ export async function initializeHelp(): Promise<void> {
   if (topicLoader) await topicLoader.whenReady();
 }
 
-/** Point the browser loader at the catalogue for a UI/settings language. */
+/** Point the browser loader at the catalogue for a shipped-selector
+ *  UI language (useI18n.handleSetLanguage; boot uses storedLanguage). */
 export function syncHelpLocale(language: string | null | undefined): void {
   if (!topicLoader) return;
   const locale = helpLocaleFor(language);

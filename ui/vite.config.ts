@@ -1,6 +1,8 @@
 /// <reference types="vitest" />
 import path from 'path';
-import {defineConfig, loadEnv} from 'vite';
+import {rmSync} from 'fs';
+import {defineConfig, loadEnv, type Plugin} from 'vite';
+import {helpTopicAssets, writeHelpTopics} from '../scripts/help-topics.mjs';
 import {configDefaults} from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import nodePolyfills from 'rollup-plugin-node-polyfills';
@@ -47,6 +49,41 @@ const coreBrowserVariantPlugin = {
         return CORE_BROWSER_TWINS.some(twin => base.endsWith(`/${twin}`))
             ? `${base}.browser.ts`
             : null;
+    },
+};
+
+// Topics unified at build (#52, TODO49 decision 4): core topics are
+// the single source. Dev writes them into public/topics (gitignored)
+// and regenerates on change; build emits them as bundle assets (so
+// `vite build` + `vite preview` and storybook — which merges this
+// config — ship them from a clean tree with no manual step).
+const CORE_TOPICS_ROOT = path.resolve(__dirname, '../core/src/help/topics');
+let isBuildCommand = false;
+const helpTopicsPlugin: Plugin = {
+    name: 'help-topics',
+    config(_config, {command}) {
+        isBuildCommand = command === 'build';
+    },
+    configureServer(server) {
+        const destRoot = path.resolve(__dirname, 'public/topics');
+        writeHelpTopics(CORE_TOPICS_ROOT, destRoot);
+        server.watcher.add(CORE_TOPICS_ROOT);
+        server.watcher.on('change', (file) => {
+            if (file.startsWith(CORE_TOPICS_ROOT)) writeHelpTopics(CORE_TOPICS_ROOT, destRoot);
+        });
+    },
+    buildStart() {
+        // Build only (dev also fires buildStart): drop stale dev
+        // copies so Vite's public-dir copy cannot duplicate the
+        // emitted assets in dist.
+        if (isBuildCommand) {
+            rmSync(path.resolve(__dirname, 'public/topics'), {recursive: true, force: true});
+        }
+    },
+    generateBundle() {
+        for (const asset of helpTopicAssets(CORE_TOPICS_ROOT)) {
+            this.emitFile({type: 'asset', fileName: asset.path, source: asset.content});
+        }
     },
 };
 
@@ -287,6 +324,7 @@ export default defineConfig(({mode}) => {
         publicDir: 'public',
         plugins: [
             react(),
+            helpTopicsPlugin,
             coreBrowserVariantPlugin,
             createExcludeTestsPlugin(isDev),
             // Disable name polyfill for Storybook builds (STORYBOOK env var)

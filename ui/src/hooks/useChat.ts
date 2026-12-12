@@ -4,7 +4,7 @@ import type {Contact, NostrEvent} from '@notention/core';
 import {hexToBytes, pool, queryEventsWithTimeout, resolveRelays} from '@notention/core';
 import {useNostrProfile} from './useNostrProfile';
 import {useSettings} from './useSettingsContext';
-import {nostrService} from '../services/NostrService';
+import {addContact as addContactToNostr} from '../services/NostrService';
 
 interface UseChatProps {
     privkey: string | null;
@@ -88,12 +88,12 @@ export function useChat({privkey, pubkey, selectedContact}: UseChatProps) {
     }, [pubkey, relays, settingsLoading]);
 
     const addContact = useCallback(async (newPubkey: string) => {
-        await nostrService.addContact(newPubkey);
+        await addContactToNostr({privkey, pubkey, relays}, newPubkey);
         setContacts(prev => {
             if (prev.some(c => c.pubkey === newPubkey)) return prev;
             return [...prev, {pubkey: newPubkey}];
         });
-    }, []);
+    }, [privkey, pubkey, relays]);
 
     // Fetch profiles for contacts - uses shared cache in useNostrProfile
     const contactPubkeys = useMemo(() => contacts.map(c => c.pubkey), [contacts]);

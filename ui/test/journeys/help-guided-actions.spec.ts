@@ -490,9 +490,11 @@ test('connect-network: generates an identity in the embedded settings view', asy
     await advanceTo(page, 'Topic Completed!');
 });
 
-// ES guided help (TODO49 §1.1): settings.language='es' loads the ES
-// catalogue (per-topic EN fallback for topics without an ES copy) and
-// the ES connect-network walk performs the same shipped effects as EN.
+// ES guided help (TODO49 §1.1; #52 decision 3): the shipped-selector
+// language (seeded localStorage `notention-language` before load)
+// loads the ES catalogue (per-topic EN fallback for topics without an
+// ES copy) and the ES connect-network walk performs the same shipped
+// effects as EN. settings.language no longer drives the help locale.
 const advanceConnectNetwork = async (page: Page, step1Title: string) => {
     await expect(page.getByText('Step 1 of 6', {exact: true})).toBeVisible();
     await expect(page.getByTestId('topic-step-step-1').getByText(step1Title)).toBeVisible();
@@ -506,8 +508,8 @@ const advanceConnectNetwork = async (page: Page, step1Title: string) => {
     await advanceTo(page, 'Topic Completed!');
 };
 
-test('es connect-network: settings.language=es loads ES catalogue and completes the walk', async ({page}) => {
-    await seed(page, {notes: demoNotes(), settings: defaultSettings({language: 'es'}), hash: '#/help'});
+test('es connect-network: shipped language=es loads ES catalogue and completes the walk', async ({page}) => {
+    await seed(page, {notes: demoNotes(), settings: defaultSettings(), language: 'es', hash: '#/help'});
     await page.getByTestId('sidebar-category-network').click();
     await expect(page.getByTestId('sidebar-topic-connect-network')).toContainText('Conectar a la red');
     // A topic without an ES copy falls back to its EN catalogue entry.
@@ -517,7 +519,7 @@ test('es connect-network: settings.language=es loads ES catalogue and completes 
 });
 
 test('fr connect-network: unsupported help locale falls back to English help', async ({page}) => {
-    await seed(page, {notes: demoNotes(), settings: defaultSettings({language: 'fr'}), hash: '#/help'});
+    await seed(page, {notes: demoNotes(), settings: defaultSettings(), language: 'fr', hash: '#/help'});
     await page.getByTestId('sidebar-category-network').click();
     await expect(page.getByTestId('sidebar-topic-connect-network')).toContainText('Connect to Network');
     await page.getByTestId('sidebar-topic-connect-network').click();
@@ -547,7 +549,20 @@ const expectOutsidePanel = async (page: Page, testId: string) => {
     expect(overlaps, `${testId} must be visible outside the help panel`).toBe(false);
     const hit = await page.evaluate(({x, y}) => {
         const el = document.elementFromPoint(x, y);
-        return el?.getAttribute('data-testid') ?? null;
+        return el?.closest?.('[data-testid]')?.getAttribute('data-testid') ?? null;
+    }, {x: box!.x + box!.width / 2, y: box!.y + box!.height / 2});
+    expect(hit, `${testId} hit-test`).toBe(testId);
+};
+
+// Hit-test at the control's centre without requiring it to sit outside
+// the panel (modal-open case, #52 decision 6): the centre element (or
+// its nearest testid ancestor) must be the control itself.
+const expectHitTest = async (page: Page, testId: string) => {
+    const box = await page.getByTestId(testId).boundingBox();
+    expect(box, `${testId} bounding box`).toBeTruthy();
+    const hit = await page.evaluate(({x, y}) => {
+        const el = document.elementFromPoint(x, y);
+        return el?.closest?.('[data-testid]')?.getAttribute('data-testid') ?? null;
     }, {x: box!.x + box!.width / 2, y: box!.y + box!.height / 2});
     expect(hit, `${testId} hit-test`).toBe(testId);
 };
@@ -783,6 +798,10 @@ test.describe('mobile 390px', () => {
         await expect(page.getByTestId('nostr-npub-field')).toBeVisible();
         await advanceN(page, 5);
         await expect(page.getByTestId('nostr-npub-field').locator('input')).toHaveValue(/^npub1/);
+        // #52 decision 5: step-4 arrival scrolled the deep identity
+        // section above the sheet edge (nostr tab is scrollable), so
+        // the generated npub effect is visible during its step.
+        await expectOutsidePanel(page, 'nostr-npub-field');
         await advanceN(page, 6);
         await advanceN(page, 7);
         await expect(page.getByTestId('nostr-nsec-field').locator('input')).toHaveValue(/^nsec1/);
@@ -817,13 +836,17 @@ test.describe('mobile 390px', () => {
         await expect(page.getByTestId('nostr-npub-field')).toBeVisible();
         await advanceN(page, 5);
         await expect(page.getByTestId('nostr-npub-field').locator('input')).toHaveValue(/^npub1/);
+        // #52 decision 5: step-4 arrival scrolled the deep identity
+        // section above the sheet edge (nostr tab is scrollable), so
+        // the generated npub effect is visible during its step.
+        await expectOutsidePanel(page, 'nostr-npub-field');
         await advanceN(page, 6);
         await page.getByTestId('step-next').click();
         await expect(page.getByText('Topic Completed!')).toBeVisible();
     });
 
     test('es mobile connect-network: ES catalogue walk at 390px', async ({page}) => {
-        await seed(page, {notes: demoNotes(), settings: defaultSettings({language: 'es'}), hash: '#/help'});
+        await seed(page, {notes: demoNotes(), settings: defaultSettings(), language: 'es', hash: '#/help'});
         await page.getByTestId('sidebar-category-network').click();
         await expect(page.getByTestId('sidebar-topic-connect-network')).toContainText('Conectar a la red');
         await page.getByTestId('sidebar-topic-connect-network').click();
@@ -838,6 +861,44 @@ test.describe('mobile 390px', () => {
         await expect(page.getByTestId('nostr-npub-field')).toBeVisible();
         await advanceN(page, 5);
         await expect(page.getByTestId('nostr-npub-field').locator('input')).toHaveValue(/^npub1/);
+        // #52 decision 5: step-4 arrival scrolled the deep identity
+        // section above the sheet edge (nostr tab is scrollable), so
+        // the generated npub effect is visible during its step.
+        await expectOutsidePanel(page, 'nostr-npub-field');
+        await advanceN(page, 6);
+        await page.getByTestId('step-next').click();
+        await expect(page.getByText('Topic Completed!')).toBeVisible();
+    });
+
+    // Mid-tour language switch (#52, TODO49 decision 9): switching via
+    // the shipped selector reloads the open topic in the new language
+    // at the same step instead of crashing on the steps-less index
+    // entry, and the walk then completes with shipped effects.
+    test('mobile mid-tour language switch: ES reloads open topic at same step', async ({page}) => {
+        await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/help'});
+        await page.getByTestId('sidebar-category-network').click();
+        await page.getByTestId('sidebar-topic-connect-network').click();
+        await expectStep(page, 1);
+        await advanceN(page, 2);
+        await expect(page.getByTestId('topic-step-step-2').getByText('Open Nostr Keys Settings')).toBeVisible();
+
+        await page.getByTestId('settings-section-select').selectOption('language');
+        await page.locator('#language-selector-trigger').click();
+        await page.getByRole('option', {name: /Español/}).click();
+
+        await expect(page.getByTestId('topic-step-step-2').getByText('Abrir los ajustes de claves Nostr')).toBeVisible();
+        await expect(page.getByText('Step 2 of 6', {exact: true})).toBeVisible();
+
+        await page.getByTestId('settings-section-select').selectOption('nostr');
+        await advanceN(page, 3);
+        await advanceN(page, 4);
+        await expect(page.getByTestId('nostr-npub-field')).toBeVisible();
+        await advanceN(page, 5);
+        await expect(page.getByTestId('nostr-npub-field').locator('input')).toHaveValue(/^npub1/);
+        // #52 decision 5: step-4 arrival scrolled the deep identity
+        // section above the sheet edge (nostr tab is scrollable), so
+        // the generated npub effect is visible during its step.
+        await expectOutsidePanel(page, 'nostr-npub-field');
         await advanceN(page, 6);
         await page.getByTestId('step-next').click();
         await expect(page.getByText('Topic Completed!')).toBeVisible();
@@ -857,10 +918,16 @@ test.describe('mobile 390px', () => {
         await advanceN(page, 4);
         await advanceN(page, 5);
         await expect(page.getByTestId('ai-provider-select')).toHaveValue('webllm');
+        // §1.2/#52 decision 5: the deep acted-on controls are scrolled
+        // above the sheet edge on arrival, visible during their step.
+        await expectOutsidePanel(page, 'ai-provider-select');
         await advanceN(page, 6);
         await expect(page.getByTestId('ai-local-model-select')).toBeVisible();
         await advanceN(page, 7);
         await expect(page.getByTestId('ai-enable-toggle')).toHaveAttribute('aria-checked', 'true');
+        // No outside-panel assertion here (#52): at 390px the AI tab
+        // content exactly fits its panel (no scroll room), so the
+        // toggle is layout-fixed below the sheet edge — probed.
         await advanceN(page, 8);
         await expect(page.getByTestId('ai-local-processing')).toBeVisible();
         await advanceN(page, 9);
@@ -928,9 +995,13 @@ test.describe('mobile 390px', () => {
         await advanceN(page, 4);
         await expect(page.getByTestId('skill-approval-dialog')).toBeVisible();
         await advanceN(page, 5);
-        // At 390px the help overlay compacts to a top bar while a modal
-        // dialog is open (index.css :has() rule, #47), so Reject is
-        // reachable by a real pointer tap — no DOM-click workaround.
+        // At 390px the help sheet compacts to a 30dvh top bar while a
+        // modal dialog is open (#47 rule; #52 decision 6's bottom-
+        // anchored shrink-in-place failed this hit-test and reverted):
+        // dialog action and tour Continue are simultaneously
+        // hit-testable, and Reject takes a real pointer tap.
+        await expectHitTest(page, 'skill-approval-reject');
+        await expectHitTest(page, 'step-next');
         await page.getByTestId('skill-approval-reject').click();
         await expect(page.getByTestId('skill-approval-dialog')).toBeHidden();
         await advanceN(page, 6);

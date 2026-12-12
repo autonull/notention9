@@ -5,8 +5,6 @@ import type {AppSettings} from '@notention/core';
 import {validateSettings, DEFAULT_APP_SETTINGS} from '@notention/core/config';
 import {DEFAULT_ONTOLOGY, DEFAULT_RELAYS} from '@notention/core';
 import {STORAGE_KEYS} from '../../config/storageKeys';
-import {nostrService} from '../../services/NostrService';
-import {syncHelpLocale} from '../../lib/helpConfig';
 
 interface SettingsContextType {
     settings: AppSettings;
@@ -33,22 +31,10 @@ export function SettingsProvider({
         }
     }, [settingsLoading, setSettings]);
 
-    // Keep the Nostr service singleton in sync with the stored identity:
-    // ChatPanel reads settings directly, but addContact goes through the
-    // service, which otherwise never learns the privkey (#38).
-    useEffect(() => {
-        if (settingsLoading) return;
-        nostrService.setIdentity(settings.nostr.privkey ?? null);
-        nostrService.setRelays(settings.nostr.relays ?? []);
-    }, [settingsLoading, settings.nostr.privkey, settings.nostr.relays]);
-
-    // Help catalogue locale follows the stored language when one is set;
-    // the i18n selector path (useI18n) covers the unset case.
-    useEffect(() => {
-        if (!settingsLoading && settings.language) {
-            syncHelpLocale(settings.language);
-        }
-    }, [settingsLoading, settings.language]);
+    // No settings-driven syncs here (#52): help locale derives solely
+    // from the shipped i18n selector (useI18n + boot localStorage —
+    // TODO49 decision 3), and addContact takes its identity explicitly
+    // from the calling hook (decision 7).
 
     // Populate with default ontology on first run
     useEffect(() => {

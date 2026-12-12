@@ -26,6 +26,10 @@ export interface HelpStep {
   action?: HelpAction;
   validation?: HelpValidation;
   choices?: HelpChoice[];
+  /** Reserved (#52, TODO49 decision 8): retained with the StepExecutor
+   *  guard for a possible future wired auto-advance. No shipped topic
+   *  sets it (#49 stripped all flags) and the shipped renderer advances
+   *  manually — do not add topic flags until a consumer is wired. */
   autoAdvance?: boolean;
   spotlight?: SpotlightConfig;
 }

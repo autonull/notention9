@@ -6,12 +6,14 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#51, 2026-12-11):** §1.1–§1.5 executed (#49, records
+**Status (#49–#52, 2026-12-11):** §1.1–§1.5 executed (#49, records
 below). §1.6 instrument join executed (#50); its exit still needs
 real-user sessions, which no engineering here can manufacture.
 §1.7 re-audited (#50): still Gate-3-blocked, nothing started.
-#51 recorded nine grilling design decisions (below); implementation
-deferred by decision. Nothing else is open.
+#51 recorded nine grilling design decisions (below); #52 executed
+decisions 2–9 (decision 1 is a keep/no-op by its own text) —
+execution record after the decisions. Only §1.6 (external sessions)
+and §1.7 (Gate 3) remain open.
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -25,13 +27,21 @@ journeys+mobile single invocation 125 tests: 124 pass / 1 skipped
 unchanged (seeded n=1 —
 instrument proof, not a baseline; §1.6 below). #50 re-verified:
 guided+completion 40/40 retries=0 with the §1.6 export-join
-assertions, `typecheck:test` 0, latency unchanged.
+assertions, `typecheck:test` 0, latency unchanged. #52 re-verified:
+`pnpm uisg check` CHECK OK, `analyze --strict` 0, core 1219,
+optimize 315 (+4 skipped), UI tsc 0, `typecheck:test` 0, UI batched
+suites pass, guided+completion 41/41 retries=0 (40 prior + mid-tour
+language switch), completion matrix 1/1
+(`matrix_00MXJTEJLO7H4QYMQ8KF`), latency unchanged (seeded n=1),
+all from a tree with no committed ui topic copies (dev plugin
+regenerates; build/storybook emit verified).
 
-## Design decisions from grilling (recorded #51; implementation deferred)
+## Design decisions from grilling (recorded #51; executed #52)
 
-Interactive design review after #50. Decisions below are recorded
-only — no code changed in #51. Implementation caveats noted
-per item; each item lands with its own gate when implemented.
+Interactive design review after #50. Decisions below were recorded
+in #51 (no code changed then); #52 executed them — per-decision
+outcomes are in the execution record at the end of this section,
+including decision 6, whose own keep-condition failed and reverted.
 
 1. **Core resolution machinery (§1.3): kept, no expiry.** The
    resolver subsystem (`ProfileRegistry.resolve*`,
@@ -79,6 +89,70 @@ per item; each item lands with its own gate when implemented.
    today the steps-less index entry crashes the renderer
    (`HelpStepRenderer` reads `currentTopic.steps.length`
    unguarded).
+
+### #52 execution record (decisions 1–9)
+
+1. **Kept, no code change** (by decision text). Grep obligation at
+   continuations touching contexts/profiles stands.
+2. **Done.** `ProfileSettings` override controls are disabled with
+   an inert note (`strategy-overrides-inert-note`): no shipped
+   surface reads overrides, so the form no longer pretends to apply
+   them. Unit test asserts the note + a disabled control.
+3. **Done.** `SettingsContext` `syncHelpLocale` effect deleted;
+   help locale now derives solely from boot localStorage
+   `notention-language` + `useI18n.handleSetLanguage`. Journeys seed
+   the shipped path via `seed({language})` (`addInitScript` before
+   load); ES desktop/mobile + fr-fallback journeys migrated off
+   `settings.language`.
+4. **Done.** `scripts/help-topics.mjs` is the shared generator
+   (core = single source); `ui/vite.config.ts` `helpTopicsPlugin`
+   writes `ui/public/topics` on dev (+watch) and emits `topics/*`
+   assets on build. Tracked ui copies removed, `ui/public/topics/`
+   gitignored; `pnpm help:topics` remains as a manual CLI over the
+   same module. Open checks closed: clean-tree `vite build` emits
+   `dist/topics/**` (preview serves it, curl-verified) and the
+   storybook pipeline (merged vite config) builds
+   `storybook-static/topics/**`. Build-time cleanup of stale dev
+   copies is build-command-gated (`buildStart` also fires in dev).
+5. **Done, one layout-fixed residual.** `StepExecutor` scrolls the
+   acted-on control to its scroll container's top on arrival
+   (explicit ancestor delta, `scrollIntoView` fallback; unit-tested).
+   Journey proof: mobile connect-network flows assert the generated
+   npub field sits outside the panel after the step-4 arrival scroll.
+   Residual: controls in a container with no scroll room cannot be
+   lifted by any scrolling — probed case: mobile agent-capabilities
+   `ai-enable-toggle` (AI tab content exactly fits its panel at
+   390px, toggle layout-fixed at y≈628 under the sheet). Recorded
+   here rather than forced; revisit only with a layout change.
+6. **Attempted, reverted per its own condition.** Bottom-anchored
+   30dvh shrink-in-place failed the 390px hit-test (dialog Reject
+   centre landed under the sheet, hitting `step-prev`); the #47
+   30dvh top bar is restored. The journey now hit-tests dialog
+   action + tour Continue simultaneously reachable under the top
+   bar, so the condition stays guarded either way.
+7. **Done.** `nostrService` singleton deleted;
+   `services/NostrService.ts` exports explicit-arg
+   `addContact({privkey, pubkey, relays}, newPubkey)` over the core
+   pool; `useChat`/`useContacts` pass the identity they already
+   derive; `SettingsContext` sync effect deleted. The unit test
+   moved to `ui/src/tests/services/` — its old location sat outside
+   the vitest include and never ran in the batched gate.
+8. **Done.** Reserved-with-reason comments at the schema field
+   (`core/src/types/help.ts`) and the executor guard. Note: the
+   renderer's unwired "Auto-advance" checkbox remains an inert
+   reserved surface of the same kind — left untouched here (no
+   decision covers it); do not wire either without a decision.
+9. **Done.** Three-part fix: `TopicLoader` normalizes steps-less
+   index entries to `steps: []` (root cause — every consumer then
+   sees the `HelpTopic` shape); `useHelp` reloads the open topic on
+   catalogue change; `HelpStepRenderer` guards the missing-steps
+   window with a loading state and `StepExecutor.reloadTopic` swaps
+   the executor's copy at the same step without re-executing.
+   Journey proof: mobile mid-tour switch via the shipped selector
+   reloads connect-network step 2 in ES and completes the walk.
+   (`HelpTopicCard`'s unguarded `steps.map` was the actual crash
+   site the boundary caught first in testing; the loader
+   normalization covers it.)
 
 ## Usability assessment (#48 audit — are we progressing towards it?)
 
@@ -297,6 +371,17 @@ Met in #49:
 - Profile-resolver path archived (§1.3, UI path; grep = 0).
 - `nostrService` methods dispositioned (§1.4), executed.
 - `autoAdvance` flags dispositioned (§1.5), executed.
+
+Met in #52 (grilling decisions executed; record above):
+- Overrides labelled inert/disabled (decision 2); language i18n-only
+  with journeys on the shipped path (3); topics unified at build,
+  ui copies gitignored, clean-tree build + storybook emit (4);
+  executor arrival scroll with journey proof + one probed
+  layout-fixed residual (5); decision 6 condition tested and
+  reverted to the #47 top bar, simultaneity hit-tested (6);
+  `nostrService` folded to explicit-arg (7); `autoAdvance` marked
+  reserved at schema + guard (8); mid-tour language switch reloads
+  at the same step without crashing (9). Decision 1 kept as-is.
 
 Remaining:
 - Latency baseline claimed only with a real distribution (§1.6;

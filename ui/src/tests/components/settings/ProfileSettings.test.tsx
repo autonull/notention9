@@ -74,6 +74,22 @@ describe('ProfileSettings', () => {
         expect(screen.getByText('Strategy overrides')).toBeInTheDocument();
     });
 
+    it('labels strategy overrides inert and disables their controls (#52)', () => {
+        render(
+            <TestWrapper>
+                <ProfileSettings />
+            </TestWrapper>
+        );
+
+        expect(screen.getByTestId('strategy-overrides-inert-note')).toHaveTextContent('no shipped surface reads');
+        fireEvent.click(screen.getByText('Strategy overrides'));
+        const seamSelect = screen.getAllByRole('combobox').find(
+            (el) => el.querySelector('option[value="capture"]') !== null,
+        );
+        expect(seamSelect, 'add-override seam select').toBeTruthy();
+        expect(seamSelect).toBeDisabled();
+    });
+
     it('shows available profiles in details', () => {
         render(
             <TestWrapper>

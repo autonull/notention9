@@ -94,6 +94,10 @@ export function ProfileSettings() {
                     <span>Strategy overrides</span>
                     {showOverrides ? <ChevronUpIcon className="w-4 h-4"/> : <ChevronDownIcon className="w-4 h-4"/>}
                 </button>
+                <p data-testid="strategy-overrides-inert-note" className="pl-4 text-[12px] text-[var(--app-muted)]">
+                    Inert: no shipped surface reads strategy overrides yet, so these controls are
+                    disabled until a resolver consumer exists (#52, TODO49 decision 2).
+                </p>
 
                 {showOverrides && (
                     <div className="space-y-3 pl-4 border-l-2 border-[var(--app-line)]">
@@ -108,11 +112,12 @@ export function ProfileSettings() {
                                     <div key={seamId} className="flex items-center gap-3">
                                         <span className="text-sm font-mono text-[var(--app-muted)] min-w-[150px]">{seamRole ?? seamId}</span>
                                         <Select
+                                            disabled
                                             value={strategyId}
                                             onChange={(e) => handleOverrideChange(seamRole!, e.target.value)}
                                             options={getAvailableStrategies(seamRole!).map(s => ({ value: s.id, label: s.name }))}
                                         />
-                                        <Button variant="ghost" size="sm" onClick={() => handleOverrideChange(seamRole!, '')}>
+                                        <Button disabled variant="ghost" size="sm" onClick={() => handleOverrideChange(seamRole!, '')}>
                                             Clear
                                         </Button>
                                     </div>
@@ -132,13 +137,14 @@ export function ProfileSettings() {
                             </div>
 
                             {!addingOverrideSeam ? (
-                                <Select options={seamOptions} onChange={handleAddOverrideSeamChange} />
+                                <Select disabled options={seamOptions} onChange={handleAddOverrideSeamChange} />
                             ) : (
                                 <div className="flex gap-2">
                                     <span className="text-sm font-mono text-[var(--app-muted)] min-w-[150px] flex items-center">
                                         {seamOptions.find(o => o.value === addingOverrideSeam)?.label} ({addingOverrideSeam})
                                     </span>
                                     <Select
+                                        disabled
                                         options={getAvailableStrategies(addingOverrideSeam).map(s => ({ value: s.id, label: s.name }))}
                                         onChange={(e) => handleAddOverrideStrategyChange(addingOverrideSeam, e.target.value)}
                                     />

@@ -82,8 +82,11 @@ export class TopicLoader {
       const base = await this.fetchIndex('en').catch(() => null);
       const localized = this.locale === 'en' ? null : await this.fetchIndex(this.locale).catch(() => null);
       const byId = new Map<string, (typeof this.topicIndex)[number]>();
-      for (const topic of base ?? []) byId.set(topic.id, topic);
-      for (const topic of localized ?? []) byId.set(topic.id, topic);
+      // Index entries carry no steps (metadata only), but readers treat
+      // them as HelpTopic fallbacks — normalize to an empty array so no
+      // consumer dereferences undefined on a catalogue switch (#52).
+      for (const topic of base ?? []) byId.set(topic.id, {...topic, steps: topic.steps ?? []});
+      for (const topic of localized ?? []) byId.set(topic.id, {...topic, steps: topic.steps ?? []});
       this.topicIndex = [...byId.values()];
 
       const categoryMap = new Map<string, { id: string; name: string; description: string; icon: string; order: number; topicIds: string[] }>();

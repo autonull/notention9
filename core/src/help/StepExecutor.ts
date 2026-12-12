@@ -29,6 +29,28 @@ export function isElementVisible(element: HTMLElement): boolean {
   return element.offsetParent !== null || (element.getClientRects?.().length ?? 0) > 0;
 }
 
+/** Scroll the acted-on control to the top of its scroll container on
+ *  step arrival, so its effect sits above the mobile help sheet (bottom
+ *  45dvh) during the step instead of behind/under it (#52, TODO49
+ *  decision 5). Instant, not smooth, so arrival geometry is final
+ *  immediately. The explicit ancestor delta covers containers where
+ *  scrollIntoView considers the element already visible low in the
+ *  window; where no ancestor can scroll (content fits its container)
+ *  the control is layout-fixed and neither mechanism can lift it.
+ *  Stub elements in unit tests need not provide these APIs. */
+function scrollActedIntoView(element: HTMLElement): void {
+  let ancestor = element.parentElement;
+  while (ancestor) {
+    if (ancestor.scrollHeight > ancestor.clientHeight) {
+      const delta = element.getBoundingClientRect().top - ancestor.getBoundingClientRect().top;
+      ancestor.scrollBy({top: delta, behavior: 'auto'});
+      return;
+    }
+    ancestor = ancestor.parentElement;
+  }
+  element.scrollIntoView?.({behavior: 'auto', block: 'start'});
+}
+
 /** Native prototype setter bypasses React's value tracker, so the
  * dispatched events register as real changes (#33). */
 function setNativeValue(element: HTMLElement, value: string): void {
@@ -97,6 +119,18 @@ export class StepExecutor {
     return { success: true };
   }
 
+  /** Swap in a freshly loaded copy of the open topic (mid-tour locale
+   *  switch, #52) at the same step index, clamped to its length, without
+   *  re-executing the step — re-acting could double-apply effects such as
+   *  toggles. Returns false while no steps-bearing copy is loaded. */
+  reloadTopic(topicId: string): boolean {
+    const topic = this.engine.getTopic(topicId);
+    if (!topic?.steps?.length) return false;
+    this.currentTopic = topic;
+    this.context.currentStepIndex = Math.min(this.context.currentStepIndex, topic.steps.length - 1);
+    return true;
+  }
+
   async executeCurrentStep(): Promise<StepResult> {
     if (!this.currentTopic) {
       return { success: false, error: 'No topic started', shouldAutoAdvance: false };
@@ -136,6 +170,11 @@ export class StepExecutor {
         this.context.completedSteps.add(step.id);
         this.context.onStepComplete?.(step.id, true);
         
+        // autoAdvance is reserved (#52, TODO49 decision 8): no shipped
+        // topic sets it (stripped #49) and the shipped renderer wires no
+        // onAutoAdvance (manual advance by design). The schema field and
+        // this guard stay for a future wired behaviour change; do not
+        // add topic flags until a consumer is wired.
         if (step.autoAdvance || result.shouldAutoAdvance) {
           this.context.onAutoAdvance?.();
         }
@@ -235,6 +274,7 @@ export class StepExecutor {
         if (!acted) {
           return { success: false, error: 'Element not found', shouldAutoAdvance: false };
         }
+        scrollActedIntoView(acted);
         if (acted === fallback && acted.tagName === 'SELECT') {
           setNativeValue(acted, value ?? '');
           acted.dispatchEvent(new Event('input', { bubbles: true }));
@@ -247,6 +287,7 @@ export class StepExecutor {
       case 'fill': {
         const element = this.context.findElement?.(step.target!) as (HTMLInputElement | HTMLTextAreaElement | HTMLElement) | null;
         if (element) {
+          scrollActedIntoView(element);
           if (element.isContentEditable) {
             return fillContentEditable(element, value ?? '')
               ? { success: true, shouldAutoAdvance: true }
@@ -263,6 +304,7 @@ export class StepExecutor {
         const element = this.context.findElement?.(step.target!);
         const key = value ?? (options?.key as string | undefined);
         if (!element || !key) return { success: false, error: !element ? 'Element not found' : 'No key defined', shouldAutoAdvance: false };
+        scrollActedIntoView(element);
         for (const type of ['keydown', 'keyup'] as const) {
           const KeyboardCtor = globalThis.KeyboardEvent;
           element.dispatchEvent(KeyboardCtor
@@ -274,6 +316,7 @@ export class StepExecutor {
       case 'hover': {
         const element = this.context.findElement?.(step.target!);
         if (element) {
+          scrollActedIntoView(element);
           element.dispatchEvent(new Event('mouseenter', { bubbles: true }));
           return { success: true, shouldAutoAdvance: true };
         }

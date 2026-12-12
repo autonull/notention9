@@ -22,8 +22,8 @@ export function HelpProgressBar({
   const topicProgress = topic ? getProgress(topic.id) : undefined;
   const allProgress = getAllProgress();
   
-  const topicPercent = topicProgress && topic 
-    ? (topicProgress.currentStepIndex / topic.steps.length) * 100 
+  const topicPercent = topicProgress && topic?.steps?.length
+    ? (topicProgress.currentStepIndex / topic.steps.length) * 100
     : 0;
   
   const overallPercent = completionRate * 100;
@@ -89,7 +89,7 @@ export function HelpProgressBar({
             />
           </div>
           <div className="flex items-center justify-between mt-2 text-xs text-[var(--app-muted)]">
-            <span>Step {(topicProgress?.currentStepIndex ?? 0) + 1} of {topic.steps.length}</span>
+            <span>Step {(topicProgress?.currentStepIndex ?? 0) + 1} of {topic.steps?.length ?? 0}</span>
             {topicProgress?.timeSpentMs && (
               <span><ClockIcon className="w-3 h-3 inline mr-1" /> {formatTime(topicProgress.timeSpentMs)}</span>
             )}

@@ -315,7 +315,11 @@ html.high-contrast :focus-visible { outline-width: 3px; outline-color: #fff; }
    panel. While a modal dialog is open the sheet compacts to a top bar
    at 30dvh instead, preserving the #47 property: dialog actions and
    the tour's Continue stay reachable at once (tours advance manually).
-   The panel scrolls internally as before. */
+   The panel scrolls internally as before.
+   #52 (TODO49 decision 6) tried a bottom-anchored 30dvh shrink-in-place
+   instead of the top bar; the mobile skill-management journey's
+   hit-test failed (dialog Reject centre landed under the sheet), so
+   per the decision's own condition this top bar stays. */
 @media (max-width: 639.98px) {
     [data-testid="help-overlay"] {
         top: auto;

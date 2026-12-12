@@ -68,8 +68,20 @@ export function useHelp(): UseHelpReturn {
   const [categories, setCategories] = useState(() => helpEngine.getCategories());
   // Refresh when the loader (re)loads a catalogue (init, locale switch).
   useEffect(() => topicLoader?.onIndexChange(() => {
-    setTopics(helpEngine.getAllTopics());
-    setCategories(helpEngine.getCategories());
+    const refresh = () => {
+      setTopics(helpEngine.getAllTopics());
+      setCategories(helpEngine.getCategories());
+    };
+    refresh();
+    // Mid-tour locale switch (#52, TODO49 decision 9): the catalogue
+    // change clears the loader cache, so the open topic must be reloaded
+    // (new locale, EN fallback inside the loader) and topics refreshed
+    // again once its steps land — otherwise the renderer only ever sees
+    // the steps-less index entry. Same step continues in the renderer.
+    const openTopicId = currentTopicIdState;
+    if (openTopicId && topicLoader) {
+      void topicLoader.loadTopic(openTopicId).then(refresh).catch(refresh);
+    }
   }), []);
   const currentTopicId = useSyncExternalStore(subscribeToCurrentTopic, () => currentTopicIdState);
   const [progressMap, setProgressMap] = useState<Map<string, HelpProgress>>(new Map());

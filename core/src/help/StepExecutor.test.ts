@@ -245,3 +245,65 @@ describe('StepExecutor click fallbackTarget', () => {
         expect(await executor.executeCurrentStep()).toMatchObject({success: false, error: 'Element not found'});
     });
 });
+
+describe('StepExecutor arrival scroll + reloadTopic (#52)', () => {
+    it('scrolls the acted-on element into view before clicking it', async () => {
+        const scrolled = vi.fn();
+        const acted = {
+            click: vi.fn(),
+            tagName: 'BUTTON',
+            offsetParent: {},
+            getClientRects: () => [{}],
+            scrollIntoView: scrolled,
+        };
+        const executor = new StepExecutor(
+            {getTopic: () => ({
+                ...topic,
+                steps: [{
+                    id: 'step-1',
+                    type: 'action',
+                    title: 'Click it',
+                    description: 'Click it',
+                    target: {testId: 'setting-nostr'},
+                    action: {type: 'click'},
+                }],
+            })} as never,
+            {findElement: () => acted as never},
+        );
+        await executor.startTopic('test-topic');
+        expect((await executor.executeCurrentStep()).success).toBe(true);
+        expect(scrolled).toHaveBeenCalledWith({behavior: 'auto', block: 'start'});
+        expect(acted.click).toHaveBeenCalledTimes(1);
+    });
+
+    const explanationTopic = (titles: string[]) => ({
+        ...topic,
+        steps: titles.map((title, i) => ({
+            id: `step-${i + 1}`,
+            type: 'explanation',
+            title,
+            description: title,
+        })),
+    } as unknown as HelpTopic);
+
+    it('reloadTopic swaps the loaded copy at the same step, clamped, without executing', async () => {
+        let current: HelpTopic = explanationTopic(['One', 'Two', 'Three']);
+        const executor = new StepExecutor({getTopic: () => current} as never, {});
+        await executor.startTopic('test-topic');
+        await executor.nextStep();
+        await executor.nextStep();
+        expect(executor.getContext().currentStepIndex).toBe(2);
+
+        // Mid-tour locale switch: a shorter localized copy replaces the
+        // open topic; the index clamps and no step re-executes.
+        current = explanationTopic(['Uno', 'Dos']);
+        expect(executor.reloadTopic('test-topic')).toBe(true);
+        expect(executor.getContext().currentStepIndex).toBe(1);
+        expect(executor.getCurrentStep()?.title).toBe('Dos');
+
+        // A steps-less index entry is not a reloadable copy.
+        current = {...explanationTopic(['Uno']), steps: undefined} as unknown as HelpTopic;
+        expect(executor.reloadTopic('test-topic')).toBe(false);
+        expect(executor.getCurrentStep()?.title).toBe('Dos');
+    });
+});
