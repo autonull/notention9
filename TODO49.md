@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#65, 2026-12-12):** §1.1–§1.5 executed (#49,
+**Status (#49–#66, 2026-12-12):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -40,7 +40,13 @@ still owed; re-checked #61), §1.7 (Gate 3; re-audited #61), and §1.8
 T5 (verdicts #62/#63 recorded; #63 rebuild executed, user
 re-verdict on the #63 cuts still owed; free-text extraction
 defect fixed #64; LM + Editor extraction methods improved #65,
-no video created per user direction).
+no video created per user direction). #66 re-audit
+(2026-12-12) re-verified the gate, re-checked §1.6 latency (still
+seeded n=1) and §1.7 Gate 3 (still undecided), confirmed the #63
+cuts on disk, and consolidated the remaining items into the
+blocked-on summary under Acceptance criteria — no engineering item
+remains completable except on a human verdict/session, a Gate-3
+decision, or the next video request (none created here).
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -103,7 +109,11 @@ user direction): `pnpm uisg check` CHECK OK; core build OK; core
 1223 tests (3 new extraction regression tests); UI LocalProvider
 align tests 5/5. #65 re-verified (2026-12-12, no video created):
 core 1224 tests; UI `tsc --noEmit` + `typecheck:test` 0; targeted
-LM/editor tests pass; `pnpm uisg check` CHECK OK.
+LM/editor tests pass; `pnpm uisg check` CHECK OK. #66 re-verified
+(2026-12-12): `pnpm uisg check` CHECK OK; core 1224 tests; optimize
+315 tests (+4 skipped); UI `tsc --noEmit` + `typecheck:test` 0;
+latency unchanged (14 events / 1 sample / p50 0.7s); #63 cuts on
+disk (`03-` 35.0s, `04-` 52.0s).
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -377,7 +387,7 @@ green within core 1217.
 
 Pairing proven #39, guarded by guided assertion; seeded n=1
 p50 0.7s is instrument proof, not a baseline (re-checked #47,
-#50, #53, #61, #62, #63: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
+#50, #53, #61, #62, #63, #66: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
 on 2026-12-12 — no real-user journal has been merged since; #61
 confirmed the probe stays a human-session tool (verbatim participant
 questions over the production preview), so no session was manufactured).
@@ -403,7 +413,7 @@ baseline is claimed; synthetic runs must never be reported as one.
 Repeat per user/session until a distribution exists; only then
 may a ≤ golden-path-baseline claim be made, from those numbers.
 
-### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61)
+### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66)
 
 Unchanged from TODO47 §1.8 / TODO46 §3.10–§3.11: P2.3
 skeleton-fallback production import, TODO41 waiver accelerants,
@@ -418,6 +428,8 @@ recreate the dead-path problem archived in §1.3. **#53 re-audit:**
 no Gate-3 decision is recorded in TODO46/TODO47/TODO49 (grep) —
 disposition unchanged. Nothing started; revisit only when Gate 3
 is decided. **#61 re-audit:** grep re-run over TODO46/TODO47/TODO49 —
+still no Gate-3 decision recorded; disposition unchanged, nothing
+started. **#66 re-audit:** grep re-run over TODO46/TODO47/TODO49 —
 still no Gate-3 decision recorded; disposition unchanged, nothing
 started.
 
@@ -700,15 +712,21 @@ stopgap until T4.
   usability defect users typing plain needs would hit, recorded
   here rather than papered over in the demo. **Still owed:**
   user re-verdict on the #63 cuts; live second-party publish;
-  a decision on the extraction defect.
+  a decision on the extraction defect. **#66:** the extraction
+  decision is closed (#64 fix + #65 LM/Editor methods); #63 cuts
+  verified on disk (`03-` 35.0s/708KB, `04-` 52.0s/644KB, local
+  only) with no user re-verdict recorded since #63 — T5 remains
+  the gate for motion polish, a live second-party segment, and
+  any live-typed-request retrim (re-attempt only when video is
+  next requested, per #64).
 
-## Verification commands (current at #49; counts in gate baseline)
+## Verification commands (current at #66; counts in gate baseline)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
 pnpm uisg analyze --strict                     # must agree with check
 pnpm --filter @notention/optimize test         # 315 tests (+4 skipped)
-pnpm --filter @notention/core test             # 1217 tests
+pnpm --filter @notention/core test             # 1224 tests
 pnpm --filter @notention/ui test               # batched UI suites
 pnpm --filter @notention/ui exec tsc --noEmit  # UI typecheck 0
 pnpm --filter @notention/ui typecheck:test     # exit 0
@@ -826,10 +844,23 @@ no video created):
   operator, dismiss drops) via new `PropertySuggestions` strip.
 
 Remaining:
+
+Blocked-on summary (#66 — owner matters; no row below is an
+engineering task that can be started now):
+
+| Item | Blocked on | Next action | Exit |
+|---|---|---|---|
+| §1.6 latency baseline | human real-user sessions (probe path unblocked #60) | §1.6 checklist per user (run → export → `import-journal` → `loop latency`) | n>1 distribution before any baseline claim |
+| §1.7 Gate-3 items | Gate-3 decision (none recorded at #66) | record the decision here first | decided scope, then scoped work |
+| §1.8 T5 re-verdict | user watching the #63 cuts | record dated verdict + pacing/caption notes in T5 | verdict recorded before motion polish |
+| §1.8 live second-party / live-typed segments | T5 verdict + next video request (#64/#65: no video created) | re-attempt live-typed path only on a video request | segment in a cut with shipped-effect assertions |
+| Decision-5 layout-fixed residual | a layout change (accepted #52/#55) | revisit only with layout work | control reachable in a 390px journey |
+| Decision-1 resolver keep | a funded shipped consumer | grep obligation at context/profile continuations | named consumer + journey, or expiry decision |
+
 - Latency baseline claimed only with a real distribution (§1.6;
   instrument join proven #50, external sessions still owed —
   the §1.6 probe path is unblocked by the #60 prod-boot fix).
-- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61).
+- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66).
 - Demo-video review loop (§1.8 T5): #63 verdict recorded and
   rebuild executed; user re-verdict (pacing/caption notes with
   date) on the #63 cuts still owed here before motion polish.
