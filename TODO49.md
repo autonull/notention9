@@ -523,6 +523,10 @@ journeys/commands, no new harness before Gate 3 without waiver,
 assert shipped effects (testids/aria/formats) by regex step
 numbers not exact totals, `pnpm uisg check` green after every
 batch, an item is done only at its gate command/artifact.
+Playwright gotcha (#56): the config sets `reuseExistingServer` —
+an orphaned vite grandchild on :4199 serves stale/missing topics
+forever (mass sidebar timeouts). Check/kill :4199 listeners
+before a run whenever results look like a dead server.
 
 ## Acceptance criteria
 
