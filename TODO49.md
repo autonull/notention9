@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#53, 2026-12-11/12):** §1.1–§1.5 executed (#49,
+**Status (#49–#54, 2026-12-11/12):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -14,7 +14,11 @@ still Gate-3-blocked, nothing started. #51 recorded nine grilling
 design decisions (below); #52 executed decisions 2–9 (decision 1
 is a keep/no-op by its own text) — execution record after the
 decisions. #53 closed the #52 verification gaps (gate baseline
-below). Only §1.6 (external sessions) and §1.7 (Gate 3) remain open.
+below); #54 added the §1.6 operator checklist and closed the
+storybook-dev / vite-preview static-topics checks (full CI-mode
+journeys remain blocked by the pre-existing I6 production boot
+failure, TODO.17 — not a #52 regression). Only §1.6 (external
+sessions) and §1.7 (Gate 3) remain open.
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -39,7 +43,12 @@ regenerates; build/storybook emit verified). #53 re-verified
 (2026-12-12): `pnpm uisg check` CHECK OK on a topic-less tree
 (ui topic copies absent); combined journeys+mobile single
 invocation 126 tests: 125 pass / 1 skipped (keyboard conditional)
- / 0 fail retries=0; latency re-checked unchanged (§1.6).
+ / 0 fail retries=0; latency re-checked unchanged (§1.6). #54:
+`vite preview` serves `dist/topics/**` (curl 200) and storybook
+dev serves topics (200) — D4 open checks closed statically;
+CI-mode (`CI=1`) journey boot still fails on the pre-existing I6
+production-build error (TODO.17, present at #51) before any topic
+fetch, so dev-mode runs remain the journey gate.
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -314,9 +323,15 @@ the node-side import/pairing math retains its core + optimize
 unit coverage. **Exit still open:** real-user sessions forming a
 distribution before any ≤ golden-path-baseline claim. No
 baseline is claimed; synthetic runs must never be reported as one.
-**Next action (human/external):** a real user runs shipped flows,
-exports via DataTab, merges with `pnpm loop import-journal`, and
-`pnpm loop latency` reports n > 1 across sessions.
+**Next action (human/external), operator checklist (#54):**
+1. Real user runs shipped flows in the UI (express a need, open a
+   match explanation — the `match-explanations` guided topic walk
+   is the shortest scripted version, in the shipped app).
+2. Settings → Data tab → export journal (downloaded artifact).
+3. Merge: `pnpm loop import-journal <artifact>` (drop `--dry`).
+4. Verify: `pnpm loop latency` reports n > 1 across sessions.
+Repeat per user/session until a distribution exists; only then
+may a ≤ golden-path-baseline claim be made, from those numbers.
 
 ### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53)
 
