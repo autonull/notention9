@@ -6,14 +6,15 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#52, 2026-12-11):** §1.1–§1.5 executed (#49, records
-below). §1.6 instrument join executed (#50); its exit still needs
-real-user sessions, which no engineering here can manufacture.
-§1.7 re-audited (#50): still Gate-3-blocked, nothing started.
-#51 recorded nine grilling design decisions (below); #52 executed
-decisions 2–9 (decision 1 is a keep/no-op by its own text) —
-execution record after the decisions. Only §1.6 (external sessions)
-and §1.7 (Gate 3) remain open.
+**Status (#49–#53, 2026-12-11/12):** §1.1–§1.5 executed (#49,
+records below). §1.6 instrument join executed (#50); its exit still
+needs real-user sessions, which no engineering here can manufacture
+(re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
+still Gate-3-blocked, nothing started. #51 recorded nine grilling
+design decisions (below); #52 executed decisions 2–9 (decision 1
+is a keep/no-op by its own text) — execution record after the
+decisions. #53 closed the #52 verification gaps (gate baseline
+below). Only §1.6 (external sessions) and §1.7 (Gate 3) remain open.
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -34,7 +35,11 @@ suites pass, guided+completion 41/41 retries=0 (40 prior + mid-tour
 language switch), completion matrix 1/1
 (`matrix_00MXJTEJLO7H4QYMQ8KF`), latency unchanged (seeded n=1),
 all from a tree with no committed ui topic copies (dev plugin
-regenerates; build/storybook emit verified).
+regenerates; build/storybook emit verified). #53 re-verified
+(2026-12-12): `pnpm uisg check` CHECK OK on a topic-less tree
+(ui topic copies absent); combined journeys+mobile single
+invocation 126 tests: 125 pass / 1 skipped (keyboard conditional)
+ / 0 fail retries=0; latency re-checked unchanged (§1.6).
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -295,7 +300,8 @@ green within core 1217.
 
 Pairing proven #39, guarded by guided assertion; seeded n=1
 p50 0.7s is instrument proof, not a baseline (re-checked #47,
-#50: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s).
+#50, #53: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
+on 2026-12-12 — no real-user journal has been merged since).
 **#50 instrument join executed:** the match-explanations journey
 now continues past the in-browser pairing assertion — it exports
 via the shipped DataTab button, parses the downloaded artifact,
@@ -312,7 +318,7 @@ baseline is claimed; synthetic runs must never be reported as one.
 exports via DataTab, merges with `pnpm loop import-journal`, and
 `pnpm loop latency` reports n > 1 across sessions.
 
-### 1.7 Gate-3-blocked carried items — do not start (re-audited #50)
+### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53)
 
 Unchanged from TODO47 §1.8 / TODO46 §3.10–§3.11: P2.3
 skeleton-fallback production import, TODO41 waiver accelerants,
@@ -323,8 +329,10 @@ every gap with an owner section and deliberately did not fill
 graph nodes blind — re-checked, that disposition still holds:
 P2.3 waits on Gate-3 input (§3.1), waivers/corpus are human
 Gate-3 decisions, and modelling nodes without a consumer would
-recreate the dead-path problem archived in §1.3. Nothing started;
-revisit only when Gate 3 is decided.
+recreate the dead-path problem archived in §1.3. **#53 re-audit:**
+no Gate-3 decision is recorded in TODO46/TODO47/TODO49 (grep) —
+disposition unchanged. Nothing started; revisit only when Gate 3
+is decided.
 
 ## Verification commands (current at #49; counts in gate baseline)
 
