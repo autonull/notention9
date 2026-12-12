@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#55, 2026-12-11/12):** §1.1–§1.5 executed (#49,
+**Status (#49–#56, 2026-12-11/12):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -17,8 +17,11 @@ decisions. #53 closed the #52 verification gaps (gate baseline
 below); #54 added the §1.6 operator checklist and closed the
 storybook-dev / vite-preview static-topics checks (full CI-mode
 journeys remain blocked by the pre-existing I6 production boot
-failure, TODO.17 — not a #52 regression). Only §1.6 (external
-sessions) and §1.7 (Gate 3) remain open.
+failure, TODO.17 — not a #52 regression). #56 added §1.8
+demo-video readiness (draft guided-tour + community-sim videos
+produced for viewing, not committed; six gaps incl. simulator
+movie-mode hang and the loop-clip failure). Only §1.6 (external
+sessions), §1.7 (Gate 3), and §1.8 (demo video) remain open.
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -365,6 +368,69 @@ no Gate-3 decision is recorded in TODO46/TODO47/TODO49 (grep) —
 disposition unchanged. Nothing started; revisit only when Gate 3
 is decided.
 
+### 1.8 Demo-video readiness: guided tour + community simulation (added #56)
+
+User (#56): wants to *see* a guided-tour video of the system and
+the community simulation before running it; refuses to run it
+until convincingly working; draft quality acceptable; videos are
+for viewing only — **do not commit videos**. Drafts produced
+#56 (local, gitignored, on disk only):
+`doc/evidence/demo-draft/guided-tour.mp4` (27s, 1440×900,
+connect-network tour end-to-end via a temporary capture scene,
+since deleted) and `doc/evidence/demo-draft/community-sim.mp4`
+(37s, simulator dashboard during a golden-path scenario run,
+captured externally — official movie mode hangs, item 1 below).
+
+Gaps, priority order (size + exit gate per item):
+
+1. **Simulator movie mode hangs.** `--movie --scenario=golden-path`
+   stalls >10m at `[BrowserManager] Configuring 2 agent sessions`
+   (2026-12-12): `page.goto(localhost:5173)` succeeds, then the
+   `page.evaluate` indexedDB put in `configureAgents`
+   (`simulator/src/browser_manager.ts`) never resolves — no
+   timeout on that evaluate (likely a blocked DB open against the
+   app's own localforage connection). The scenario itself runs
+   (agents spawn, `captions.vtt/.srt` written today). Size S/M.
+   **Exit:** movie mode completes golden-path and writes a
+   `simulation.mp4` of at least scenario duration; the evaluate
+   gains a timeout regardless so a stall fails fast, never hangs.
+2. **Production boot crash blocks prod-mode capture and the
+   real-user probe (I6 / TODO.17).** The production build crashes
+   at boot behind the root error boundary (`[data-ready]` never
+   set; #54 CI-mode evidence). `pnpm probe` serves production
+   preview (`scripts/comprehension-probe.ts:174`), so §1.6
+   real-user sessions cannot complete today either; dev-mode
+   capture is unaffected. Size L (already tracked in TODO.17 —
+   cross-reference, do not duplicate). **Exit:** prod build boots
+   under `vite preview`; a probe session completes; CI-mode
+   journey seed passes.
+3. **No permanent guided-tour capture scene; existing demo stale
+   and partly broken.** `demo-video.scene.ts` clips date from
+   2026-12-02 (before the #49/#52/#55 help rework); on the current
+   tree (2026-12-12 capture run) the check clip passes but the
+   loop clip fails — `match-explanation-toggle` click times out
+   (240s) even though the testid exists (`MatchItem.tsx:200`);
+   scene flow no longer reaches it actionably. Evidence dir is
+   hard-coded `demo-2026-12-02`, and stale `.frames-loop` PNGs are
+   tracked in git. Size S. **Exit:** permanent capture scenes for
+   (a) a full guided tour and (b) the repaired loop, both passing
+   capture on the current tree into a date-stamped evidence dir;
+   frame PNGs untracked + ignored.
+4. **Capture quality is slideshow-grade.** Both pipelines use 3fps
+   screenshot loops: no cursor, no smooth motion. Size M.
+   **Exit:** tour re-rendered with smooth motion and a visible
+   pointer (native recording or equivalent), ≥20s, ≤~5MB.
+5. **Videos are not deliverable from the repo.** `**/*.mp4` is
+   gitignored and #56 directs not committing videos; drafts exist
+   only on this disk (current accepted state for viewing). Size S.
+   **Exit:** delivery path explicitly agreed and recorded (local
+   files, or a tracked-mp4 exception with size budget) — never
+   force-added silently.
+6. **Simulator movies stale/truncated** (folded into item 1 exit):
+   `movies/Golden Path-2026-10-30*` are 14s + 1.75s + 1.75s and
+   predate the current system. **Exit:** at least one current
+   movie-mode recording replaces them.
+
 ## Verification commands (current at #49; counts in gate baseline)
 
 ```sh
@@ -425,7 +491,11 @@ Met in #52 (grilling decisions executed; record above):
 Remaining:
 - Latency baseline claimed only with a real distribution (§1.6;
   instrument join proven #50, external sessions still owed).
-- Gate-3 items stay unstarted (§1.7, re-audited #50).
+- Gate-3 items stay unstarted (§1.7, re-audited #50, #53).
+- Demo-video readiness (§1.8, added #56): simulator movie-mode
+  hang, production boot crash (I6/TODO.17), permanent tour/loop
+  capture scenes, capture quality, video delivery path. Draft
+  viewing files exist on disk, uncommitted, per #56 direction.
 - `pnpm uisg check` green on a fresh tree after every batch.
 
 Met criteria are not reopened (TODO47 §4: typecheck:test,
