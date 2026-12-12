@@ -57,7 +57,6 @@ export function HelpStepRenderer({ className }: HelpStepRendererProps) {
   const [currentStepResult, setCurrentStepResult] = useState<StepResult | null>(null);
   const [isExecuting, setIsExecuting] = useState(false);
   const [showSpotlight, setShowSpotlight] = useState<{ target: HelpTarget; style?: string } | null>(null);
-  const [autoAdvanceEnabled, setAutoAdvanceEnabled] = useState(true);
   const [announcement, setAnnouncement] = useState<string>('');
   
   const progress = currentTopicId ? getProgress(currentTopicId) : undefined;
@@ -90,6 +89,15 @@ export function HelpStepRenderer({ className }: HelpStepRendererProps) {
           recordEvent({ type: success ? 'step_complete' : 'step_fail', topicId, stepId, metadata: { stepId } });
         },
         getState: () => undefined,
+        // Proportional visible bottom for arrival scrolling (#55): only
+        // a bottom-anchored sheet (mobile) obscures the lower viewport;
+        // the desktop side panel and the modal-open top bar do not.
+        getVisibleBottom: () => {
+          const rect = document.querySelector('[data-testid="help-overlay"]')?.getBoundingClientRect();
+          return rect && rect.bottom >= window.innerHeight - 1 && rect.height < window.innerHeight
+            ? rect.top
+            : window.innerHeight;
+        },
         findElement: (target) => {
           if (target.testId) {
             return document.querySelector(`[data-testid="${target.testId}"]`);
@@ -501,16 +509,6 @@ export function HelpStepRenderer({ className }: HelpStepRendererProps) {
             />
           </div>
         </div>
-        
-        <label className="flex items-center gap-2 text-sm">
-          <input
-            type="checkbox"
-            checked={autoAdvanceEnabled}
-            onChange={e => setAutoAdvanceEnabled(e.target.checked)}
-            className="rounded border-[var(--app-line)]"
-          />
-          Auto-advance
-        </label>
       </div>
 
       {showSpotlight && (

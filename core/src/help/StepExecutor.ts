@@ -12,6 +12,11 @@ export interface StepExecutionContext {
   onStepComplete?: (stepId: string, success: boolean) => void;
   getState?: (path: string) => unknown;
   findElement?: (target: HelpTarget) => HTMLElement | null;
+  /** Viewport Y below which content is obscured (the mobile help
+   *  sheet's top edge, supplied by the UI layer). Proportional by
+   *  construction — a fraction of viewport height, never a measured
+   *  pixel constant. Omit for the full viewport height. */
+  getVisibleBottom?: () => number;
 }
 
 export interface StepResult {
@@ -29,26 +34,42 @@ export function isElementVisible(element: HTMLElement): boolean {
   return element.offsetParent !== null || (element.getClientRects?.().length ?? 0) > 0;
 }
 
-/** Scroll the acted-on control to the top of its scroll container on
- *  step arrival, so its effect sits above the mobile help sheet (bottom
- *  45dvh) during the step instead of behind/under it (#52, TODO49
- *  decision 5). Instant, not smooth, so arrival geometry is final
- *  immediately. The explicit ancestor delta covers containers where
- *  scrollIntoView considers the element already visible low in the
- *  window; where no ancestor can scroll (content fits its container)
- *  the control is layout-fixed and neither mechanism can lift it.
- *  Stub elements in unit tests need not provide these APIs. */
-function scrollActedIntoView(element: HTMLElement): void {
+/** Scroll the acted-on control above the visible-bottom line (the
+ *  mobile help sheet's top edge, a proportional fraction of viewport
+ *  height) on step arrival, so its effect is visible during the step
+ *  instead of behind/under the sheet (#52 decision 5, proportional
+ *  rework #55). Scrolls each scrollable ancestor by the clamped
+ *  excess, accumulating up the chain until the control fits or no
+ *  ancestor can scroll further — where no ancestor can scroll
+ *  (content fits its container at this viewport size) the control's
+ *  position is layout-determined and this cannot lift it. Instant,
+ *  not smooth, so arrival geometry is final immediately. Stub
+ *  elements in unit tests need not provide these APIs. */
+function scrollActedIntoView(element: HTMLElement, visibleBottom: number): void {
+  if (!element.getBoundingClientRect?.()) {
+    element.scrollIntoView?.({behavior: 'auto', block: 'start'});
+    return;
+  }
   let ancestor = element.parentElement;
   while (ancestor) {
+    const rect = element.getBoundingClientRect();
+    const delta = rect.bottom > visibleBottom ? rect.bottom - visibleBottom
+      : rect.top < 0 ? rect.top : 0;
+    if (delta === 0) return;
     if (ancestor.scrollHeight > ancestor.clientHeight) {
-      const delta = element.getBoundingClientRect().top - ancestor.getBoundingClientRect().top;
-      ancestor.scrollBy({top: delta, behavior: 'auto'});
-      return;
+      const maxTop = ancestor.scrollHeight - ancestor.clientHeight;
+      ancestor.scrollTo({top: Math.min(Math.max(ancestor.scrollTop + delta, 0), maxTop), behavior: 'auto'});
     }
     ancestor = ancestor.parentElement;
   }
-  element.scrollIntoView?.({behavior: 'auto', block: 'start'});
+  const rect = element.getBoundingClientRect();
+  if (rect.bottom > visibleBottom || rect.top < 0) {
+    element.scrollIntoView?.({behavior: 'auto', block: 'start'});
+  }
+}
+
+function viewportBottom(): number {
+  return typeof window !== 'undefined' ? window.innerHeight : Number.POSITIVE_INFINITY;
 }
 
 /** Native prototype setter bypasses React's value tracker, so the
@@ -274,7 +295,7 @@ export class StepExecutor {
         if (!acted) {
           return { success: false, error: 'Element not found', shouldAutoAdvance: false };
         }
-        scrollActedIntoView(acted);
+        scrollActedIntoView(acted, this.context.getVisibleBottom?.() ?? viewportBottom());
         if (acted === fallback && acted.tagName === 'SELECT') {
           setNativeValue(acted, value ?? '');
           acted.dispatchEvent(new Event('input', { bubbles: true }));
@@ -287,7 +308,7 @@ export class StepExecutor {
       case 'fill': {
         const element = this.context.findElement?.(step.target!) as (HTMLInputElement | HTMLTextAreaElement | HTMLElement) | null;
         if (element) {
-          scrollActedIntoView(element);
+          scrollActedIntoView(element, this.context.getVisibleBottom?.() ?? viewportBottom());
           if (element.isContentEditable) {
             return fillContentEditable(element, value ?? '')
               ? { success: true, shouldAutoAdvance: true }
@@ -304,7 +325,7 @@ export class StepExecutor {
         const element = this.context.findElement?.(step.target!);
         const key = value ?? (options?.key as string | undefined);
         if (!element || !key) return { success: false, error: !element ? 'Element not found' : 'No key defined', shouldAutoAdvance: false };
-        scrollActedIntoView(element);
+        scrollActedIntoView(element, this.context.getVisibleBottom?.() ?? viewportBottom());
         for (const type of ['keydown', 'keyup'] as const) {
           const KeyboardCtor = globalThis.KeyboardEvent;
           element.dispatchEvent(KeyboardCtor
@@ -316,7 +337,7 @@ export class StepExecutor {
       case 'hover': {
         const element = this.context.findElement?.(step.target!);
         if (element) {
-          scrollActedIntoView(element);
+          scrollActedIntoView(element, this.context.getVisibleBottom?.() ?? viewportBottom());
           element.dispatchEvent(new Event('mouseenter', { bubbles: true }));
           return { success: true, shouldAutoAdvance: true };
         }

@@ -276,6 +276,61 @@ describe('StepExecutor arrival scroll + reloadTopic (#52)', () => {
         expect(acted.click).toHaveBeenCalledTimes(1);
     });
 
+    it('scrolls ancestors by the clamped proportional excess below the visible bottom (#55)', async () => {
+        // Element rect is driven by the stubs below: scrolling an
+        // ancestor shifts it up by the applied delta, like layout.
+        const rect = {top: 600, bottom: 640};
+        const scroller = (scrollHeight: number, clientHeight: number) => {
+            const el = {
+                scrollHeight,
+                clientHeight,
+                scrollTop: 0,
+                parentElement: null as unknown,
+                scrollTo: vi.fn(({top}: {top: number}) => {
+                    rect.top -= top - el.scrollTop;
+                    rect.bottom -= top - el.scrollTop;
+                    el.scrollTop = top;
+                }),
+            };
+            return el;
+        };
+        const outer = scroller(2000, 500);
+        const inner = scroller(600, 500); // only 100 of scroll room
+        inner.parentElement = outer;
+        const acted = {
+            click: vi.fn(),
+            tagName: 'BUTTON',
+            offsetParent: {},
+            getClientRects: () => [{}],
+            getBoundingClientRect: () => ({...rect}),
+            parentElement: inner,
+            scrollIntoView: vi.fn(),
+        };
+        const executor = new StepExecutor(
+            {getTopic: () => ({
+                ...topic,
+                steps: [{
+                    id: 'step-1',
+                    type: 'action',
+                    title: 'Click it',
+                    description: 'Click it',
+                    target: {testId: 'setting-nostr'},
+                    action: {type: 'click'},
+                }],
+            })} as never,
+            {findElement: () => acted as never, getVisibleBottom: () => 400},
+        );
+        await executor.startTopic('test-topic');
+        expect((await executor.executeCurrentStep()).success).toBe(true);
+        // Excess is 240 (640-400): inner clamps at its 100 max, outer
+        // accumulates the remaining 140; no scrollIntoView fallback.
+        expect(inner.scrollTop).toBe(100);
+        expect(outer.scrollTop).toBe(140);
+        expect(rect.bottom).toBeLessThanOrEqual(400);
+        expect(acted.scrollIntoView).not.toHaveBeenCalled();
+        expect(acted.click).toHaveBeenCalledTimes(1);
+    });
+
     const explanationTopic = (titles: string[]) => ({
         ...topic,
         steps: titles.map((title, i) => ({

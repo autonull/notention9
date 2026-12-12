@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#54, 2026-12-11/12):** §1.1–§1.5 executed (#49,
+**Status (#49–#55, 2026-12-11/12):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -48,7 +48,10 @@ invocation 126 tests: 125 pass / 1 skipped (keyboard conditional)
 dev serves topics (200) — D4 open checks closed statically;
 CI-mode (`CI=1`) journey boot still fails on the pre-existing I6
 production-build error (TODO.17, present at #51) before any topic
-fetch, so dev-mode runs remain the journey gate.
+fetch, so dev-mode runs remain the journey gate. #55 re-verified:
+core 1220 tests (proportional-scroll unit test), UI tsc 0,
+guided+completion 41/41 retries=0 with the Auto-advance checkbox
+removed and proportional arrival scrolling.
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -138,6 +141,16 @@ including decision 6, whose own keep-condition failed and reverted.
    `ai-enable-toggle` (AI tab content exactly fits its panel at
    390px, toggle layout-fixed at y≈628 under the sheet). Recorded
    here rather than forced; revisit only with a layout change.
+   **#55 proportional rework:** arrival scrolling is now sheet-edge
+   proportional, not pixel-aligned — the renderer supplies a
+   visible-bottom limit (bottom-anchored sheet's top edge as a
+   viewport fraction; full height otherwise) via
+   `StepExecutionContext.getVisibleBottom`, and the executor scrolls
+   ancestors by the clamped excess, accumulating up the chain
+   (unit-tested chain clamp). Residual restated proportionally:
+   where no ancestor can scroll at a given viewport size, control
+   position is layout-determined; accepted per user direction
+   (no pixel-measurement-driven layout forcing).
 6. **Attempted, reverted per its own condition.** Bottom-anchored
    30dvh shrink-in-place failed the 390px hit-test (dialog Reject
    centre landed under the sheet, hitting `step-prev`); the #47
@@ -152,10 +165,13 @@ including decision 6, whose own keep-condition failed and reverted.
    moved to `ui/src/tests/services/` — its old location sat outside
    the vitest include and never ran in the batched gate.
 8. **Done.** Reserved-with-reason comments at the schema field
-   (`core/src/types/help.ts`) and the executor guard. Note: the
-   renderer's unwired "Auto-advance" checkbox remains an inert
-   reserved surface of the same kind — left untouched here (no
-   decision covers it); do not wire either without a decision.
+   (`core/src/types/help.ts`) and the executor guard. **#55:** the
+   renderer's unwired "Auto-advance" checkbox (noted here at #52 as
+   an inert reserved surface) was removed outright per user
+   direction (no-preference; stop spending time on help chrome) —
+   a dead control deleted rather than labelled. Schema field +
+   executor guard remain reserved; do not wire either without a
+   decision.
 9. **Done.** Three-part fix: `TopicLoader` normalizes steps-less
    index entries to `steps: []` (root cause — every consumer then
    sees the `HelpTopic` shape); `useHelp` reloads the open topic on
