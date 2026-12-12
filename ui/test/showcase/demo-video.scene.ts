@@ -73,6 +73,14 @@ const glideClick = async (page: Page, locator: Locator) => {
     await locator.click();
 };
 
+// Hover without clicking: parks the visible pointer on the shipped
+// receipt (Respond, matched status) while its hold frames record.
+const glideTo = async (page: Page, locator: Locator) => {
+    await locator.scrollIntoViewIfNeeded();
+    const box = await locator.boundingBox();
+    if (box) await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, {steps: 14});
+};
+
 const caption = (page: Page, text: string) => page.evaluate((t) => {
     let el = document.getElementById('demo-caption');
     if (!el) {
@@ -180,15 +188,18 @@ test('demo video: the loop from need to response', {tag: '@capture'}, async ({pa
     console.log('CLIP', encode(dir, '01-loop.mp4'));
 });
 
-// Permanent system-tour scene (TODO49 §1.8 T1/T2, reordered #62 per
-// T5 verdict): one continuous click-driven journey — notes -> map ->
-// create -> network/data settings -> request -> explanation ->
-// respond -> response note -> matched receipt. No goto cuts between
-// segments (navigation is by shipped controls: arrange menu, header
-// buttons, settings tabs, note lists), settings sit before the climax,
-// and the cut ends on the matched receipt, not on settings. Seeded
-// request/offer notes remain (a live second-party publish is not
-// demonstrated); video stays local/gitignored.
+// Permanent system-tour scene (TODO49 §1.8 T1/T2; narrative rebuilt
+// #63 per user verdict: #62 front-loaded map/settings and read dull,
+// the #61 climax-first spine was stronger). One click-driven journey
+// with tight holds and pointer parked on each receipt: notes ->
+// map glimpse -> create from scratch (typed) -> request -> matches
+// -> explanation -> Respond -> response note -> matched receipt.
+// Settings segments are dropped from the tour (admin surface, still
+// covered by journeys/gallery). A live-typed React request was
+// attempted first (#63): free-text extraction produced spurious
+// properties (e.g. batteryLife) and a request-to-request top match,
+// so the seeded request/offer pair carries the match segment —
+// see TODO49 T5. Video stays local/gitignored.
 test('demo video: the system tour', {tag: '@capture'}, async ({page}) => {
     const consoleErrors: string[] = [];
     page.on('console', message => {
@@ -201,44 +212,26 @@ test('demo video: the system tour', {tag: '@capture'}, async ({page}) => {
 
     await seedDemo(page);
 
-    // notes list, then map via the shipped arrange menu (both ways)
+    // the community workspace, and its map, in a breath
     await caption(page, 'Notes — everything starts as a note');
     await expect(page.getByText('Looking for a React developer').first()).toBeVisible({timeout: 15_000});
     await hold(3000);
 
+    await expect(page.getByTestId('arrange-trigger').first()).toBeVisible({timeout: 15_000});
     await glideClick(page, page.getByTestId('arrange-trigger').first());
     await expect(page.getByTestId('arrange-layout-map')).toBeVisible({timeout: 15_000});
     await glideClick(page, page.getByTestId('arrange-layout-map'));
     await caption(page, 'Map — notes with places, plotted');
     await expect(page.getByRole('button', {name: 'Drop a pin to capture a location'})
         .or(page.getByText('No Location Notes'))).toBeVisible({timeout: 15_000});
-    await hold(4000);
+    await hold(3000);
 
     await glideClick(page, page.getByTestId('arrange-trigger').first());
     await expect(page.getByTestId('arrange-layout-list')).toBeVisible({timeout: 15_000});
     await glideClick(page, page.getByTestId('arrange-layout-list'));
     await expect(page.getByText('Looking for a React developer').first()).toBeVisible({timeout: 15_000});
 
-    // network/data settings via the header gear + settings tabs, before the climax
-    await expect(page.getByRole('button', {name: 'Settings'})).toBeVisible({timeout: 15_000});
-    await glideClick(page, page.getByRole('button', {name: 'Settings'}));
-    await expect(page.getByRole('button', {name: 'Skip'})).toBeVisible({timeout: 15_000});
-    await glideClick(page, page.getByRole('button', {name: 'Skip'}));
-    await glideClick(page, page.getByTestId('setting-nostr'));
-    await caption(page, 'Network — relays and identity');
-    await expect(page.getByPlaceholder('wss://relay.example.com')).toBeVisible({timeout: 15_000});
-    await hold(3000);
-
-    await glideClick(page, page.getByTestId('setting-data'));
-    await caption(page, 'Data — export and backup');
-    await expect(page.getByRole('tabpanel', {name: 'Data Management'})).toBeVisible({timeout: 15_000});
-    await expect(page.getByRole('button', {name: 'Export JSON'})).toBeVisible();
-    await hold(3000);
-
-    // back via the brand mark, then open the request note from the list
-    await expect(page.getByRole('button', {name: /back to notes/})).toBeVisible({timeout: 15_000});
-    await glideClick(page, page.getByRole('button', {name: /back to notes/}));
-    // create-from-scratch through the shipped New note path (title + body)
+    // create-from-scratch through the shipped New note path (title + typed body)
     const newNote = page.getByRole('button', {name: 'New note'}).first();
     await expect(newNote).toBeVisible();
     await glideClick(page, newNote);
@@ -250,47 +243,52 @@ test('demo video: the system tour', {tag: '@capture'}, async ({page}) => {
     await caption(page, 'Create a note from scratch');
     await hold(4000);
 
-    await expect(page.getByText('Looking for a React developer').first()).toBeVisible({timeout: 15_000});
-    await glideClick(page, page.getByText('Looking for a React developer').first());
+    // open the request note from the rail, then its Matches tab
+    await expect(page.getByRole('button', {name: /Looking for a React developer/}).first()).toBeVisible({timeout: 15_000});
+    await glideClick(page, page.getByRole('button', {name: /Looking for a React developer/}).first());
     const rail = page.getByRole('complementary', {name: 'Note context'});
     await expect(rail.getByRole('tab', {name: 'Matches'})).toBeVisible({timeout: 15_000});
     await glideClick(page, rail.getByRole('tab', {name: 'Matches'}));
-    await caption(page, 'A request note finds an offer');
     await expect(page.getByTestId('note-matches')).toBeVisible({timeout: 15_000});
     await expect(rail.getByText('React developer')).toBeVisible();
+    await caption(page, 'A request note finds an offer');
+    await glideTo(page, rail.getByRole('button', {name: /Respond/}).first());
     await hold(4000);
 
+    // why this match, requirement by requirement
     const toggle = rail.getByTestId('match-card-explanation-toggle').first();
     await expect(toggle).toBeVisible();
     await glideClick(page, toggle);
     const details = rail.getByTestId('match-card-explanation-details').first();
     await expect(details).toBeVisible();
     await expect(details).toContainText('How this match works');
-    await caption(page, 'Why this match — every requirement explained');
+    await caption(page, 'Why this match?');
     await hold(6000);
 
+    // respond: matched status + timeline receipt
     const respond = rail.getByRole('button', {name: /Respond/}).first();
     await expect(respond).toBeVisible();
     await glideClick(page, respond);
     await expect(page.getByTestId('note-status')).toContainText('matched', {timeout: 10_000});
     await expect(page.getByTestId('note-timeline')).toContainText('respond');
-    await caption(page, 'Respond — the match becomes a conversation');
+    await caption(page, 'Respond — it becomes a conversation');
+    await glideTo(page, page.getByTestId('note-status'));
     await hold(5000);
 
-    // The toast receipt expires during the hold; open the response
-    // note from the sidebar, where its title is the shipped effect.
+    // the response is a note of its own
     const viewResponse = page.getByRole('button', {name: /Re: Looking for a React developer/});
-    await expect(viewResponse).toBeVisible();
+    await expect(viewResponse).toBeVisible({timeout: 15_000});
     await glideClick(page, viewResponse);
     await expect(page.locator('#note-title-input')).toHaveValue(/^Re: /);
     await caption(page, 'The response is a note of its own');
     await hold(4000);
 
-    // end on the payoff: back to the request, matched status + timeline
-    await glideClick(page, page.getByRole('button', {name: /Looking for a React developer/}).first());
+    // end on the payoff, pointer parked on the matched receipt
+    await glideClick(page, page.getByRole('button', {name: /^Looking for a React developer/}).first());
     await expect(page.getByTestId('note-status')).toContainText('matched', {timeout: 15_000});
     await expect(page.getByTestId('note-timeline')).toContainText('respond');
     await caption(page, 'Matched — and the response is a note of its own');
+    await glideTo(page, page.getByTestId('note-status'));
     await hold(6000);
 
     expect(consoleErrors).toEqual([]);

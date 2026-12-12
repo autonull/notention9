@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#62, 2026-12-11/12):** §1.1–§1.5 executed (#49,
+**Status (#49–#63, 2026-12-11/12):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -37,8 +37,8 @@ still revise it): the `@stitch` scene now re-encodes system tour +
 title card + simulator movie to 1440×900/30fps. Still open: §1.6
 (external sessions — probe path unblocked by the prod fix, human data
 still owed; re-checked #61), §1.7 (Gate 3; re-audited #61), and §1.8
-T5 (verdict recorded #62, fixes executed; user re-verdict on the
-#62 cuts still owed).
+T5 (verdicts #62/#63 recorded; #63 rebuild executed, user
+re-verdict on the #63 cuts still owed).
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -91,7 +91,12 @@ demo-video stitch 1/1 (produces `04-system-tour-with-sim.mp4` 59.0s,
 `typecheck:test` 0; restructured system-tour capture 1/1 (42.0s,
 click-only navigation, ends on matched receipt) and stitch 1/1
 (`04-` reissued 59.0s/0.75MB with cropped/frozen sim segment);
-latency unchanged (14 events / 1 sample / p50 0.7s).
+latency unchanged (14 events / 1 sample / p50 0.7s). #63
+re-verified (2026-12-12): `pnpm uisg check` CHECK OK; UI
+`typecheck:test` 0; rebuilt system-tour capture 1/1 (35.0s,
+climax-first, ends on matched receipt, pointer parked on
+Respond/matched) and stitch 1/1 (`04-` 52.0s); latency unchanged
+(14 events / 1 sample / p50 0.7s).
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -365,7 +370,7 @@ green within core 1217.
 
 Pairing proven #39, guarded by guided assertion; seeded n=1
 p50 0.7s is instrument proof, not a baseline (re-checked #47,
-#50, #53, #61, #62: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
+#50, #53, #61, #62, #63: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
 on 2026-12-12 — no real-user journal has been merged since; #61
 confirmed the probe stays a human-session tool (verbatim participant
 questions over the production preview), so no session was manufactured).
@@ -439,7 +444,9 @@ during golden-path, official movie mode hangs — item 1).
 (59.0s extended tour — T4 below).
 #62 reissued both tour cuts after the T5 verdict (below): `03-`
 restructured (42s, click-only, ends on the matched receipt) and
-`04-` with the cropped sim segment (59s).
+`04-` with the cropped sim segment (59s). #63 reissued both
+after the next user verdict (below): `03-` rebuilt climax-first
+(35s) and `04-` 52s.
 
 Gaps, priority order (size + exit gate per item):
 
@@ -666,10 +673,27 @@ stopgap until T4.
   the sidebar — frame-verified); imperfect matches are visible
   in the rail (93% fully matched; 90% with `Missing (1)`); the
   sim segment is cropped/trimmed/frozen per T4 #62 above.
-  **Still owed:** user re-verdict on the #62 cuts (pacing/caption
-  notes with date) before any motion/native-screencast polish;
-  a live second-party publish remains undemonstrated (the offer
-  note is seeded) — recorded honestly rather than staged.
+  **#63 user verdict (2026-12-12): 'Not very exciting, and the
+  previous one may have been better.'** The #62 rebuild
+  front-loaded map/settings and diluted the climax. **#63 fixes
+  executed:** restored the climax-first spine (create -> request
+  -> explanation -> Respond -> response -> matched receipt) with
+  the #62 gains kept (click-only navigation, typed body, hovered
+  receipts, cropped sim segment), tighter holds (tour 42s -> 35s,
+  extended 59s -> 52s), pointer parked on Respond/`matched`
+  during receipt holds (the 'Response saved. Request marked
+  matched.' toast is captured in-frame), settings segments
+  dropped from the tour (admin surface; journeys/gallery still
+  cover it; the short map glimpse satisfies T2's one-of). A
+  live-typed React request was attempted first and rejected on
+  evidence: free-text extraction produced spurious chips
+  (`role=a`, `service=a`, `need=Re`, `location=Be`,
+  `batteryLife=Bud`, `budget=bet`, `remote=wel`) and a
+  request-to-request top match (57%) — a real extraction
+  usability defect users typing plain needs would hit, recorded
+  here rather than papered over in the demo. **Still owed:**
+  user re-verdict on the #63 cuts; live second-party publish;
+  a decision on the extraction defect.
 
 ## Verification commands (current at #49; counts in gate baseline)
 
@@ -769,17 +793,32 @@ Met in #62 (T5 verdict recorded + fixes executed; record in §1.8):
   presentation fixed (crop/trim/freeze). User re-verdict on the
   #62 cuts still owed.
 
+Met in #63 (user verdict 'not very exciting... previous may have
+been better' + rebuild; record in §1.8 T5):
+- Climax-first spine restored (35s tour / 52s extended) with
+  click-only navigation, typed body, pointer-parked receipts
+  (Respond toast captured), settings dropped from the tour.
+  Live-typed-request attempt rejected on evidence (spurious
+  extraction chips recorded as a defect). User re-verdict on
+  the #63 cuts still owed.
+
 Remaining:
 - Latency baseline claimed only with a real distribution (§1.6;
   instrument join proven #50, external sessions still owed —
   the §1.6 probe path is unblocked by the #60 prod-boot fix).
 - Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61).
-- Demo-video review loop (§1.8 T5): #62 verdict recorded and its
-  fixes executed; user re-verdict (pacing/caption notes with
-  date) on the #62 cuts still owed here before motion polish.
+- Demo-video review loop (§1.8 T5): #63 verdict recorded and
+  rebuild executed; user re-verdict (pacing/caption notes with
+  date) on the #63 cuts still owed here before motion polish.
   A live second-party publish remains undemonstrated (seeded
   offer). Draft viewing files exist on disk, uncommitted, per
   #56 direction.
+- Free-text extraction defect (observed #63): typing a plain
+  React/Berlin/budget need extracted spurious properties
+  (`batteryLife=Bud`, `budget=bet`, `location=Be`, `remote=wel`,
+  `role=a`) and ranked a request-to-request match first. Needs
+  a parser decision/fix before any live-typed-request demo path;
+  do not stage around it in the tour.
 - `pnpm uisg check` green on a fresh tree after every batch.
 
 Met criteria are not reopened (TODO47 §4: typecheck:test,
