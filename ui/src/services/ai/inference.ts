@@ -126,7 +126,7 @@ export class InferenceRouter {
                         kind: 'zod', 
                         schema: z.array(z.object({
                             key: z.string().min(1),
-                            operator: z.enum(['is', 'is not', 'contains', 'greater than', 'less than']),
+                            operator: z.enum(['is', 'is not', 'contains', 'between', 'greater than', 'less than']),
                             values: z.array(z.string().min(1)).min(1),
                         }))
                     },

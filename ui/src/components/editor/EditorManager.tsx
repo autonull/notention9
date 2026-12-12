@@ -16,6 +16,8 @@ import {TiptapEditorRef} from './TiptapEditor';
 import {EditorContent} from './EditorContent';
 import {EditorModals} from './EditorModals';
 import {PublishErrorBanner} from './PublishErrorBanner';
+import {PropertySuggestions} from './PropertySuggestions';
+import {useSuggestions} from '../contexts/SuggestionContext';
 import {PropertyEditor} from './PropertyEditor';
 import {PaneResizer} from '../ui/ResizablePane';
 import {NextStepsDrawer} from '../next-steps';
@@ -186,6 +188,13 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
         }
     }, [dirtyNote.properties, handleUpdateProperty]);
 
+    const {suggestions, removeSuggestion} = useSuggestions();
+    const handleAcceptSuggestion = useCallback((property: Property) => {
+        const existing = dirtyNote.properties.find(p => p.key === property.key && p.operator === property.operator);
+        void handleUpdateTextFromInspector(existing ?? null, property);
+        removeSuggestion(dirtyNote.id, property);
+    }, [dirtyNote.properties, dirtyNote.id, handleUpdateTextFromInspector, removeSuggestion]);
+
     const handleRemoveProperty = useCallback((key: string) => {
         // Remove the property by setting empty value
         const property = dirtyNote.properties.find(p => p.key === key);
@@ -267,6 +276,12 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
             {publishError && (
                 <PublishErrorBanner error={publishError} onRetry={handlePublish}/>
             )}
+
+            <PropertySuggestions
+                suggestions={suggestions[dirtyNote.id] ?? []}
+                onAccept={handleAcceptSuggestion}
+                onDismiss={(property) => removeSuggestion(dirtyNote.id, property)}
+            />
 
             <div className="relative flex min-h-0 flex-1 flex-col lg:flex-row">
                 <div className="flex min-h-0 min-w-0 flex-1 flex-col">

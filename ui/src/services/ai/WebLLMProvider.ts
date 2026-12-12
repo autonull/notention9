@@ -117,7 +117,8 @@ export class WebLLMProvider extends BaseAIProvider {
       Reuse these ontology keys when relevant: ${[...keys].join(', ') || 'none'}.
       Return ONLY a JSON array of objects shaped like:
       [{"key": "skill", "operator": "is", "values": ["React"]}]
-      Valid operators: is, is not, contains, greater than, less than.
+      Valid operators: is, is not, contains, between, greater than, less than.
+      Values must appear verbatim in the text; never invent values.
 
       Text: "${text}"
     `;

@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#64, 2026-12-12):** §1.1–§1.5 executed (#49,
+**Status (#49–#65, 2026-12-12):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -39,7 +39,8 @@ title card + simulator movie to 1440×900/30fps. Still open: §1.6
 still owed; re-checked #61), §1.7 (Gate 3; re-audited #61), and §1.8
 T5 (verdicts #62/#63 recorded; #63 rebuild executed, user
 re-verdict on the #63 cuts still owed; free-text extraction
-defect fixed #64).
+defect fixed #64; LM + Editor extraction methods improved #65,
+no video created per user direction).
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -100,7 +101,9 @@ Respond/matched) and stitch 1/1 (`04-` 52.0s); latency unchanged
 (14 events / 1 sample / p50 0.7s). #64 (no video created, per
 user direction): `pnpm uisg check` CHECK OK; core build OK; core
 1223 tests (3 new extraction regression tests); UI LocalProvider
-align tests 5/5.
+align tests 5/5. #65 re-verified (2026-12-12, no video created):
+core 1224 tests; UI `tsc --noEmit` + `typecheck:test` 0; targeted
+LM/editor tests pass; `pnpm uisg check` CHECK OK.
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -812,6 +815,17 @@ Met in #64 (extraction defect fixed; no video created):
   in prose, or punctuated tokens; plain-English need regression
   extracts intent/location/price with no `batteryLife`/`remote`
   spurious properties (core 1223 tests, build OK).
+
+Met in #65 (LM method + Editor method, user-directed priority;
+no video created):
+- LM: `between` preserved end-to-end through router validation
+  (regression test via InferenceRouter + LocalProvider), prompts
+  grounded, source spans honest (case-insensitive, no key
+  fallback). Editor: fuzzy guesses proposal-only on autosave;
+  Magic suggestions reviewable in-editor (accept preserves
+  operator, dismiss drops) via new `PropertySuggestions` strip.
+
+Remaining:
 - Latency baseline claimed only with a real distribution (§1.6;
   instrument join proven #50, external sessions still owed —
   the §1.6 probe path is unblocked by the #60 prod-boot fix).
@@ -836,6 +850,15 @@ Met in #64 (extraction defect fixed; no video created):
   role extraction (`role`/`service`/`skill` contains the same
   phrase) is by design and unchanged. A live-typed-request demo
   path may be re-attempted when video is next requested.
+  **#65 follow-up (user direction: the LM and Editor methods are
+  the priority, ahead of the fuzzy heuristic):** LM — router align
+  schema now accepts `between` (previously repaired to `is`,
+  destroying ranges), both provider prompts carry the operator +
+  verbatim-grounding lines, proposal source spans are
+  case-insensitive with no key fallback; Editor — autosave no
+  longer auto-applies fuzzy guesses (proposal-only now), and
+  Magic-queued suggestions render a real review strip in the
+  editor (they were queued into a context nothing read).
 - `pnpm uisg check` green on a fresh tree after every batch.
 
 Met criteria are not reopened (TODO47 §4: typecheck:test,

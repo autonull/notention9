@@ -22,10 +22,16 @@ export const roleFor = (text: string, property: Property): PropertyRole => {
 };
 
 export const sourceSpanFor = (text: string, property: Property): PropertySourceSpan | undefined => {
-    const needle = property.values.find(value => value && text.includes(value)) ?? property.key;
-    const start = text.indexOf(needle);
-    if (start < 0) return undefined;
-    return { start, end: start + needle.length, text: needle };
+    // Case-insensitive grounding in the source text. No value match means
+    // no span: falling back to the key word would point the user at text
+    // that does not support the proposal (#65).
+    const lowerText = text.toLowerCase();
+    for (const value of property.values) {
+        if (!value) continue;
+        const start = lowerText.indexOf(value.toLowerCase());
+        if (start >= 0) return { start, end: start + value.length, text: value };
+    }
+    return undefined;
 };
 
 /**

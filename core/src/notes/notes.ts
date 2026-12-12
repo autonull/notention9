@@ -57,7 +57,11 @@ export const NotePipeline = {
     const explicitProperties = getCachedProperties(content, ontology);
     const plainText = getTextFromHtml(content);
     const extractor = getExtractor(ontology);
-    const implicitProperties = await extractor.extractFromText(plainText);
+    // Autosave applies implicit properties with no review, so fuzzy
+    // adjacency guesses (provenance 'fuzzy', confidence 0.6) stay
+    // proposal-only for the Describe-it/Magic review paths (#65).
+    const implicitProperties = (await extractor.extractFromText(plainText))
+      .filter(p => p.provenance !== 'fuzzy');
 
     // Content states what it states; the note keeps the properties it already had.
     const properties = mergeProperties(note.properties, explicitProperties, implicitProperties);

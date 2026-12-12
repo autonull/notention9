@@ -142,9 +142,11 @@ Guidelines:
    - For 'number', use plain numbers (e.g., 100, not "100 USD").
    - For 'geo', use "lat,lng".
 2. If a new key is needed, create one that is concise and descriptive.
-3. Valid operators: "is", "is not", "contains", "greater than", "less than".
+3. Valid operators: "is", "is not", "contains", "between", "greater than", "less than".
    - Use "greater than" / "less than" for numbers/dates.
+   - Use "between" for numeric ranges, with two values (min, max).
    - Use "contains" for text search or lists.
+4. Values must appear verbatim in the text; never invent values.
 
 Return ONLY a valid JSON array of objects with this shape:
 [{"key": "skill", "operator": "is", "values": ["React"]}]

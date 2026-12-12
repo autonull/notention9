@@ -26,6 +26,24 @@ describe('property merge', () => {
         expect(updated.properties.find(p => p.key === 'status')?.values).toEqual(['done']);
     });
 
+    it('does not auto-apply fuzzy-guess properties on autosave', async () => {
+        const [note] = buildDemoWorkspace(0);
+        const fresh = {...note, properties: []};
+        const ontology = [{
+            id: 'test', label: 'Test',
+            attributes: {location: {type: 'geo' as const, description: 'Where', operators: {real: ['is'], imaginary: []}}},
+        }];
+
+        // 'loca' is a fuzzy variant spelling of the location key: the
+        // pipeline proposes it, autosave must not silently apply it.
+        const fuzzyOnly = await NotePipeline.updateContent(fresh, '<p>loca Berlin</p>', ontology);
+        expect(fuzzyOnly.properties.some(p => p.key === 'location')).toBe(false);
+
+        // Deterministic extraction still applies on autosave.
+        const deterministic = await NotePipeline.updateContent(fresh, '<p>Looking for a developer in Berlin</p>', ontology);
+        expect(deterministic.properties.some(p => p.key === 'intent')).toBe(true);
+    });
+
     it('removes a property from the note and its content', async () => {
         const [note] = buildDemoWorkspace(0);
         const withProperty = {...note, content: `<p>Prose.</p><p>${SPAN('status', 'open')}</p>`};

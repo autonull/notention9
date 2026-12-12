@@ -40,6 +40,14 @@ describe('proposeProperties', () => {
         });
     });
 
+    it('finds spans case-insensitively and never falls back to the key', () => {
+        const property: Property = {key: 'skill', operator: 'contains', values: ['react developer']};
+        expect(sourceSpanFor('I need a React Developer', property)).toEqual({
+            start: 9, end: 24, text: 'react developer',
+        });
+        expect(sourceSpanFor('I need a React Developer', {key: 'skill', operator: 'is', values: ['Python']})).toBeUndefined();
+    });
+
     it('rates a known ontology key above an unknown key', () => {
         expect(confidenceFor('rate', ontology)).toBeGreaterThan(confidenceFor('made-up-key', ontology));
     });
