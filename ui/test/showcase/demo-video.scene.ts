@@ -10,11 +10,15 @@ import {isolateNetwork} from '../fixtures/routes';
 import {demoNotes, defaultSettings} from '../fixtures/workspace';
 import {STORAGE_KEYS} from '../../src/config/storageKeys';
 
-const CLIPS = resolve('../doc/evidence/demo-2026-12-02/clips');
-// Reduced FPS from 6 to 3 to cut screenshot/encoding time in half
-const FPS = 3;
+const DEMO_DATE = new Date().toISOString().slice(0, 10);
+const EVIDENCE = resolve('../doc/evidence', `demo-${DEMO_DATE}`);
+const CLIPS = resolve(EVIDENCE, 'clips');
+// 8fps frames + a gliding visible pointer (below) replace the 3fps
+// slideshow: smooth enough to follow, still frame-pipeline cheap.
+const FPS = 8;
 
 type Page = import('@playwright/test').Page;
+type Locator = import('@playwright/test').Locator;
 
 const capture = (page: Page, dir: string) => {
     mkdirSync(dir, {recursive: true});
@@ -43,6 +47,53 @@ const encode = (dir: string, name: string) => {
     return output;
 };
 
+// Red-dot pointer that follows the real mouse (init script, so it
+// survives the seed reload); glideClick moves along steps so the
+// pointer visibly travels to each control before acting.
+const installCursor = async (page: Page) => {
+    await page.addInitScript(() => {
+        document.addEventListener('mousemove', (e) => {
+            let el = document.getElementById('demo-cursor');
+            if (!el) {
+                el = document.createElement('div');
+                el.id = 'demo-cursor';
+                el.style.cssText = 'position:fixed;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border:2px solid #fff;border-radius:50%;background:rgba(255,60,60,.9);z-index:2147483647;pointer-events:none;';
+                document.documentElement.appendChild(el);
+            }
+            el.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+        });
+    });
+};
+
+const glideClick = async (page: Page, locator: Locator) => {
+    await locator.scrollIntoViewIfNeeded();
+    const box = await locator.boundingBox();
+    if (box) await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, {steps: 14});
+    await page.waitForTimeout(200);
+    await locator.click();
+};
+
+const caption = (page: Page, text: string) => page.evaluate((t) => {
+    let el = document.getElementById('demo-caption');
+    if (!el) {
+        el = document.createElement('div');
+        el.id = 'demo-caption';
+        el.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(0,0,0,.82);color:#fff;font:500 20px system-ui,sans-serif;padding:10px 22px;border-radius:999px;z-index:2147483646;pointer-events:none;max-width:80%;text-align:center;';
+        document.documentElement.appendChild(el);
+    }
+    el.textContent = t;
+}, text);
+
+const seedDemo = async (page: Page, hash?: string) => {
+    await installCursor(page);
+    await seed(page, {
+        notes: demoNotes(),
+        settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: [RELAY_URL]}}),
+        ...(hash ? {hash} : {}),
+        storage: {[STORAGE_KEYS.contextOpen]: true},
+    });
+};
+
 test.describe.configure({timeout: 240_000});
 
 test.beforeEach(async ({page}) => {
@@ -59,16 +110,12 @@ test('demo video: the loop from need to response', {tag: '@capture'}, async ({pa
     rmSync(dir, {recursive: true, force: true});
     const {shot, hold} = capture(page, dir);
 
-    await seed(page, {
-        notes: demoNotes(),
-        settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: [RELAY_URL]}}),
-        hash: '#/notes/demo-request-react?tab=matches',
-        storage: {[STORAGE_KEYS.contextOpen]: true},
-    });
+    await seedDemo(page, '#/notes/demo-request-react?tab=matches');
 
     const rail = page.getByRole('complementary', {name: 'Note context'});
 
-    // 0:00-0:10 — the need is on screen with the offer match
+    // the need is on screen with the offer match
+    await caption(page, 'A request: a React developer in Berlin');
     await expect(page.getByTestId('note-matches')).toBeVisible({timeout: 15_000});
     await expect(rail.getByText('React developer')).toBeVisible();
     const railAxe = await new AxeBuilder({page})
@@ -77,33 +124,43 @@ test('demo video: the loop from need to response', {tag: '@capture'}, async ({pa
         .analyze();
     expect(railAxe.violations.filter(v => v.impact === 'critical' || v.impact === 'serious')).toEqual([]);
     await shot();
-    await hold(8000);
+    await hold(6000);
 
-    // 0:10-0:25 — explain the match: badges, unmet property, details
-    await rail.getByTestId('match-explanation-toggle').first().click();
-    await expect(rail.getByTestId('match-explanation-details').first()).toBeVisible();
-    await expect(rail.locator('[data-testid^="match-correct-"]').first()).toContainText('Missing');
-    await hold(14_000);
+    // explain the match: the rail renders the generated MatchCard, whose
+    // details list MISSING requirements as text (no match-correct-* rows)
+    await caption(page, 'The match, explained');
+    const toggle = rail.getByTestId('match-card-explanation-toggle').first();
+    await expect(toggle).toBeVisible();
+    await glideClick(page, toggle);
+    const details = rail.getByTestId('match-card-explanation-details').first();
+    await expect(details).toBeVisible();
+    await expect(details).toContainText('How this match works');
+    await hold(9000);
 
-    // 0:25-0:40 — review and send a response
-    await rail.getByRole('button', {name: /Respond/}).first().click();
+    // review and send a response
+    await caption(page, 'Respond');
+    const respond = rail.getByRole('button', {name: /Respond/}).first();
+    await expect(respond).toBeVisible();
+    await glideClick(page, respond);
     await expect(page.getByTestId('note-status')).toContainText('matched', {timeout: 10_000});
     await expect(page.getByTestId('note-timeline')).toContainText('respond');
     await expect(page.getByRole('button', {name: 'View response'})).toBeVisible();
-    await hold(4000);
+    await hold(3000);
 
-    // 0:40-0:55 — the receipt stays reversible from the toast
-    await page.getByRole('button', {name: 'View response'}).click();
+    // the receipt stays reversible from the toast
+    await caption(page, 'The response is a note of its own');
+    await glideClick(page, page.getByRole('button', {name: 'View response'}));
     await expect(page.locator('#note-title-input')).toHaveValue(/^Re: /);
-    await hold(10_000);
+    await hold(7000);
 
     await page.goto('#/notes/demo-request-react?tab=matches');
     await expect(page.getByTestId('note-status')).toContainText('matched', {timeout: 15_000});
     await expect(page.getByTestId('note-timeline')).toContainText('respond');
-    await hold(4000);
+    await hold(3000);
 
-    // 0:55-0:70 — generated and hand-built cards compare at ?uisg=1&parity=1
+    // generated and hand-built cards compare at ?uisg=1&parity=1
     await page.goto('/?uisg=1&parity=1');
+    await caption(page, 'Generated vs hand-built card — same match');
     await expect(page.getByTestId('match-card-parity')).toBeVisible({timeout: 15_000});
     const generated = page.getByTestId('parity-generated');
     const handBuilt = page.getByTestId('parity-hand-built');
@@ -117,10 +174,93 @@ test('demo video: the loop from need to response', {tag: '@capture'}, async ({pa
         .withTags(['wcag2aa', 'wcag21aa'])
         .analyze();
     expect(results.violations.filter(v => v.impact === 'critical' || v.impact === 'serious')).toEqual([]);
-    await hold(15_000);
+    await hold(9000);
 
     expect(consoleErrors).toEqual([]);
     console.log('CLIP', encode(dir, '01-loop.mp4'));
+});
+
+// Permanent system-tour scene (TODO49 §1.8 T1/T2): the shipped system
+// itself — notes → create → request → match → explanation → respond →
+// response note → network/data settings. Video stays local/gitignored.
+test('demo video: the system tour', {tag: '@capture'}, async ({page}) => {
+    const consoleErrors: string[] = [];
+    page.on('console', message => {
+        if (message.type() === 'error') consoleErrors.push(message.text());
+    });
+
+    const dir = resolve(CLIPS, '.frames-tour');
+    rmSync(dir, {recursive: true, force: true});
+    const {hold} = capture(page, dir);
+
+    await seedDemo(page);
+
+    await caption(page, 'Notes — everything starts as a note');
+    await expect(page.getByText('Looking for a React developer').first()).toBeVisible({timeout: 15_000});
+    await hold(4000);
+
+    // create-from-scratch through the shipped New note path
+    const newNote = page.getByRole('button', {name: 'New note'}).first();
+    await expect(newNote).toBeVisible();
+    await glideClick(page, newNote);
+    await page.locator('#note-title-input').fill('Ask the community: weekend help');
+    await expect(page.locator('[contenteditable="true"]')).toBeVisible();
+    await caption(page, 'Create a note from scratch');
+    await hold(5000);
+
+    // the request note and its offer match
+    const rail = page.getByRole('complementary', {name: 'Note context'});
+    await page.goto('#/notes/demo-request-react?tab=matches');
+    await caption(page, 'A request note finds an offer');
+    await expect(page.getByTestId('note-matches')).toBeVisible({timeout: 15_000});
+    await expect(rail.getByText('React developer')).toBeVisible();
+    await hold(5000);
+
+    const toggle = rail.getByTestId('match-card-explanation-toggle').first();
+    await expect(toggle).toBeVisible();
+    await glideClick(page, toggle);
+    const details = rail.getByTestId('match-card-explanation-details').first();
+    await expect(details).toBeVisible();
+    await expect(details).toContainText('How this match works');
+    await caption(page, 'Why this match?');
+    await hold(6000);
+
+    const respond = rail.getByRole('button', {name: /Respond/}).first();
+    await expect(respond).toBeVisible();
+    await glideClick(page, respond);
+    await expect(page.getByTestId('note-status')).toContainText('matched', {timeout: 10_000});
+    await expect(page.getByTestId('note-timeline')).toContainText('respond');
+    await caption(page, 'Respond — the match becomes a conversation');
+    await hold(3000);
+
+    // The toast receipt expires during the hold; open the response
+    // note from the sidebar, where its title is the shipped effect.
+    const viewResponse = page.getByRole('button', {name: /Re: Looking for a React developer/});
+    await expect(viewResponse).toBeVisible();
+    await glideClick(page, viewResponse);
+    await expect(page.locator('#note-title-input')).toHaveValue(/^Re: /);
+    await caption(page, 'The response is a note of its own');
+    await hold(5000);
+
+    await page.goto('#/notes?mode=map');
+    await caption(page, 'Map — notes with places, plotted');
+    await expect(page.getByRole('button', {name: 'Drop a pin to capture a location'})
+        .or(page.getByText('No Location Notes'))).toBeVisible({timeout: 15_000});
+    await hold(4000);
+
+    await page.goto('#/settings/nostr');
+    await caption(page, 'Network — relays and identity');
+    await expect(page.getByPlaceholder('wss://relay.example.com')).toBeVisible({timeout: 15_000});
+    await hold(5000);
+
+    await page.goto('#/settings/data');
+    await caption(page, 'Data — export and backup');
+    await expect(page.getByRole('tabpanel', {name: 'Data Management'})).toBeVisible({timeout: 15_000});
+    await expect(page.getByRole('button', {name: 'Export JSON'})).toBeVisible();
+    await hold(5000);
+
+    expect(consoleErrors).toEqual([]);
+    console.log('CLIP', encode(dir, '03-system-tour.mp4'));
 });
 
 test('demo video: graph counts and check', {tag: '@capture'}, async ({page}) => {
@@ -143,13 +283,15 @@ test('demo video: graph counts and check', {tag: '@capture'}, async ({page}) => 
 });
 
 test('demo video: stitch', {tag: '@stitch'}, async () => {
-    const clips = readdirSync(CLIPS).filter(name => name.endsWith('.mp4')).sort();
+    // The stitched demo is loop + check; the system tour (03-) is the
+    // standalone primary track and is not stitched in.
+    const clips = readdirSync(CLIPS).filter(name => /^0[12]-.*\.mp4$/.test(name)).sort();
     const list = resolve(CLIPS, '.concat.txt');
     writeFileSync(list, clips.map(name => `file '${resolve(CLIPS, name)}'`).join('\n'));
     execFileSync('ffmpeg', [
         '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list,
-        '-c', 'copy', resolve(CLIPS, '..', 'demo-2026-12-02.mp4'),
+        '-c', 'copy', resolve(EVIDENCE, `demo-${DEMO_DATE}.mp4`),
     ]);
     rmSync(list);
-    console.log('CLIP', resolve(CLIPS, '..', 'demo-2026-12-02.mp4'));
+    console.log('CLIP', resolve(EVIDENCE, `demo-${DEMO_DATE}.mp4`));
 });

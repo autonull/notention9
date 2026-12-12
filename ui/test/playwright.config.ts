@@ -11,11 +11,15 @@ const RELAY_PORTS_COUNT = 8;
 const IS_CI = !!process.env.CI;
 
 // In CI, use pre-built artifacts to avoid 240s build on every run.
-// The build artifact should be prepared in a prior CI step.
+// The build artifact should be prepared in a prior CI step
+// (`pnpm --filter @notention/ui build`, which builds @notention/core
+// first: the production Vite aliases consume core/dist, so a UI-only
+// build against a stale dist boots but crashes at runtime — TODO49
+// #60, formerly mislabelled I6).
 // VITE_DEV_HOOKS is NOT set for build - DevBridge causes hydration error #525 in production build.
 // The optimize project uses its own config if needed.
-// Local: use dev server (avoids React 19 production build error #525)
-// CI: use preview (production build) - known issue I6, tracked in TODO.17
+// Local: use dev server (faster than a production build per run)
+// CI: use preview (production build)
 const uiCommand = IS_CI
     ? `pnpm --filter @notention/ui preview --port ${UI_PORT} --strictPort`
     : `VITE_ENABLE_AGENT=false VITE_LLM_SOURCE=none VITE_NEXT_STEPS_UI=true pnpm --filter @notention/ui dev --port ${UI_PORT} --strictPort`;
@@ -108,10 +112,10 @@ export default defineConfig({
             name: 'demo-video-capture',
             testMatch: 'showcase/demo-video.scene.ts',
             grep: /@capture/,
-            // Run capture tests (loop, check) in parallel
-            // Tests use different frame directories (.frames-loop, .frames-check) so they can run in parallel
-            fullyParallel: true,
-            workers: 2,
+            // Serial: loop and system-tour scenes both seed the shared
+            // test relay (seed clears it), so parallel capture races.
+            fullyParallel: false,
+            workers: 1,
             use: {
                 viewport: {width: 1440, height: 900},
             },

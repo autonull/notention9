@@ -242,23 +242,27 @@ function generateScenarioFromFlow(graph: Graph, flow: GraphNode): Scenario | nul
             break;
         }
         case 'flow.golden-path': {
+            // Aligned like flow.match-and-respond: a job note carries the
+            // requester's interests and an offer note the offerer's
+            // properties (Agent PUBLISH_CONFIGS), so the requester's
+            // interests must score against the offerer's properties.
             agents = [
                 agent('Requester', {
                     count: 1,
-                    properties: [prop('job', 'is', 'developer'), prop('budget', 'is', '5000')],
-                    interests: [prop('developer', 'is', 'available')],
+                    properties: [prop('role', 'is', 'developer'), prop('skills', 'contains', 'react', 'typescript'), prop('location', 'is', 'Berlin')],
+                    interests: [prop('job', 'is', 'developer'), prop('budget', 'greater than', '50'), prop('remote', 'is', 'true')],
                     traits: ['seeking-work'],
                 }),
                 agent('Offerer', {
                     count: 1,
-                    properties: [prop('role', 'is', 'developer'), prop('rate', 'is', '120')],
-                    interests: [prop('job', 'is', 'developer')],
+                    properties: [prop('job', 'is', 'developer'), prop('budget', 'is', '500'), prop('remote', 'is', 'true'), prop('skills', 'contains', 'react', 'typescript'), prop('location', 'is', 'Berlin')],
+                    interests: [prop('role', 'is', 'developer'), prop('skills', 'contains', 'react')],
                     traits: ['hiring'],
                 }),
             ];
             baseEvents = [
                 { at: 2, action: 'publish_job', actorRole: 'Requester', cameraFocus: 'Requester 1' },
-                { at: 4, action: 'publish_offer', actorRole: 'Offerer', cameraFocus: 'Offerer 1' },
+                { at: 5, action: 'publish_offer', actorRole: 'Offerer', cameraFocus: 'Offerer 1' },
             ];
             break;
         }

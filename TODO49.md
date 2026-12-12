@@ -25,8 +25,15 @@ user direction (UI must be intuitive without help; topics may
 return AI-guided later), system-itself tour draft produced, and
 the loop-clip/simulator-match root causes recorded in §1.8.
 User (#58): `system-tour.mp4` is better — keep working on it;
-its iteration track is in §1.8 (T1–T5). Only §1.6 (external sessions), §1.7 (Gate 3), and §1.8 (demo
-video) remain open.
+its iteration track is in §1.8 (T1–T5). #60 executed the §1.8
+engineering exits: simulator movie mode completes golden-path and
+forms a match (hang + alignment + encode root causes below);
+production boot crash root-caused (stale core dist, not I6) and
+fixed at the build script; loop capture repaired, frames
+untracked, permanent system-tour scene added (T1–T3). Still open:
+§1.6 (external sessions — probe path unblocked by the prod fix,
+human data still owed), §1.7 (Gate 3), and §1.8 T4/T5 (sim-segment
+stitch after user pacing notes; user viewing verdicts).
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -62,7 +69,16 @@ guided+completion 41/41 retries=0 with the Auto-advance checkbox
 removed and proportional arrival scrolling. #57 re-verified:
 core 1220, UI tsc/`typecheck:test` 0, guided+completion 42/42
 retries=0 (41 prior + help-default-off notice/enable journey)
-with the Topic system off by default.
+with the Topic system off by default. #60 re-verified
+(2026-12-12): `pnpm uisg check` CHECK OK; UI `typecheck:test` 0;
+simulator tests 82 passed / 38 skipped (incl. new golden-path
+alignment 3/3); demo-video capture loop+tour+check pass
+retries=0 (01-loop 37.1s, 03-system-tour 42.0s, 02-check 9s) and
+stitch passes (46.1s); simulator movie golden-path completes,
+Requester matched Score 1.00, `simulation.mp4` 14.0s; clean-tree
+(`rm -rf core/dist ui/dist`) UI build + preview boots with
+`[data-ready]` and 0 console errors, and a CI=1 parity journey
+passes against the production preview server.
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -399,6 +415,9 @@ below);
 `guided-tour.mp4` (27s Topic-sidebar tour, #56) is superseded by
 user direction; `community-sim.mp4` (37s simulator dashboard
 during golden-path, official movie mode hangs — item 1).
+#60 latest cuts (local only): `doc/evidence/demo-2026-12-12/clips/03-system-tour.mp4`
+(42s, permanent scene below) and `simulator/movies/simulation.mp4`
+(14s captioned movie-mode golden-path, match formed — item 1).
 
 Gaps, priority order (size + exit gate per item):
 
@@ -419,6 +438,41 @@ Gaps, priority order (size + exit gate per item):
    exit: diagnose scenario request/offer property alignment vs
    match threshold/scoring; a recorded run must visibly form a
    match (requester timeline/status), not just exchange messages.
+   **#60 DONE — exit met.** Three root causes, all reproduced:
+   (a) Hang: `configureAgents` issued its IndexedDB put immediately
+   after `domcontentloaded`, while the app was still creating/
+   upgrading its localforage database — the put queued behind the
+   upgrade transaction and never resolved (reproduced standalone:
+   20s timeout pre-boot vs instant success post-boot). It also
+   never reloaded, so even a successful put was never read by the
+   app. Fix mirrors the shipped `ui/test/support/seed.ts`: wait for
+   `[data-ready]`, put-verify loop (re-put until read-back matches,
+   tx.oncomplete + `db.close()`), reload, wait again; every
+   evaluate is raced against a 20s timeout that names the agent —
+   a stall now fails fast. (b) No match: `SCENARIOS` key collision —
+   the graph-generated "Golden Path" slugifies to `golden-path`
+   and overwrote the authored scenario whose agents score 1.00;
+   the generated agents scored 0 both ways (job notes carry the
+   requester's *interests*, offer notes the offerer's *properties*;
+   generated interests `[developer:is:available]` never align).
+   Fix: authored scenario pinned after the graph spread in
+   `simulator/src/scenarios/index.ts`, and the graph
+   `flow.golden-path` agents aligned to the same interest/property
+   sets. Guarded by new `simulator/src/scenarios/goldenPath.test.ts`
+   (pin identity + MatchEngine score > threshold for authored and
+   generated scenarios, 3/3). (c) Encode: `ffmpeg-static`'s binary
+   never landed (postinstall ENOENT) and the code trusted the
+   truthy-but-missing path; both encode sites now fall back to
+   `/usr/bin/ffmpeg` via `existsSync`, and frame dedup is off in
+   movie mode so runtime is not shrunk below scenario duration.
+   **Evidence (2026-12-12):** `--movie --scenario=golden-path`
+   completes; `[Requester 1]: Matched event ... (Score: 1.00)` on
+   job/budget/remote; `simulator/movies/simulation.mp4` 14.0s
+   (≥12s scenario) with captions burned and `metadata.json`
+   written. The dashboard feed shows the kind-35001 explanation
+   (caption + modal) — the visible match surface; per-agent
+   dashboard iframes still share one storage context and remain
+   cosmetic (recorded, not in this exit).
 2. **Production boot crash blocks prod-mode capture and the
    real-user probe (I6 / TODO.17).** The production build crashes
    at boot behind the root error boundary (`[data-ready]` never
@@ -429,6 +483,23 @@ Gaps, priority order (size + exit gate per item):
    cross-reference, do not duplicate). **Exit:** prod build boots
    under `vite preview`; a probe session completes; CI-mode
    journey seed passes.
+   **#60 DONE — exit met (except the probe session itself, which
+   is the §1.6 human data). Root cause corrected: not I6/React
+   #525.** Reproduced crash text: `topicLoader?.onIndexChange is
+   not a function` (+ `whenReady is not a function`) behind the
+   error boundary. UI production Vite aliases consume
+   `core/dist/browser/*`; `core/dist` is gitignored build output
+   and predated the #49 `TopicLoader.onIndexChange`/`whenReady`
+   source additions, so UI-only builds silently bundled the stale
+   core. Fix: `ui` `build` and `build-storybook` scripts now run
+   `pnpm --filter @notention/core build` first — a UI production
+   build cannot consume a stale/absent core dist; the
+   playwright.config CI comment is corrected accordingly.
+   **Evidence:** `rm -rf core/dist ui/dist` →
+   `pnpm --filter @notention/ui build` alone → `vite preview`
+   boots, `app-shell[data-ready]` present, 0 console errors; a
+   CI=1 parity journey passes against the production preview.
+   `pnpm probe`'s "build first" hint is now sufficient.
 3. **No permanent guided-tour capture scene; existing demo stale
    and partly broken.** `demo-video.scene.ts` clips date from
    2026-12-02 (before the #49/#52/#55 help rework); on the current
@@ -446,20 +517,49 @@ Gaps, priority order (size + exit gate per item):
    superseded per #57) and (b) the repaired loop, both passing
    capture on the current tree into a date-stamped evidence dir;
    frame PNGs untracked + ignored.
+   **#60 DONE — exit met.** Loop scene selectors moved to the
+   generated card (`match-card-explanation-toggle/-details`;
+   details asserted on `How this match works` — this match is
+   fully matched, so no MISSING row renders; the parity segment
+   keeps its `Missing (1)` assertions). Evidence dir is now
+   dynamic `doc/evidence/demo-<ISO date>/` (no hard-coded
+   2026-12-02); the 26 tracked `.frames-loop` PNGs were untracked
+   (`git rm --cached`, files stay on disk) and `**/.frames-*/`
+   gitignored. Permanent system-tour scene added (T1 below).
+   Capture project is serial now (loop/tour both seed the shared
+   test relay). Evidence (2026-12-12): loop 37.1s + check 9.0s +
+   tour 42.0s pass retries=0, stitch 46.1s passes.
 4. **Capture quality is slideshow-grade.** Both pipelines use 3fps
    screenshot loops: no cursor, no smooth motion. Size M.
    **Exit:** tour re-rendered with smooth motion and a visible
    pointer (native recording or equivalent), ≥20s, ≤~5MB.
+   **#60 implemented (exit numbers met; polish verdict owed at
+   T5).** Frame pipeline kept but upgraded: 3fps → 8fps,
+   injected red-dot pointer following the real mouse (init
+   script, survives the seed reload), glide-to-target before
+   clicks, per-segment captions. Honest scope: still an
+   8fps-content frame pipeline in a 30fps container, not native
+   screencast; pointer is a DOM cursor, not the OS cursor.
+   Re-rendered tour: 42.0s, 0.72MB, 1440×900.
 5. **Videos are not deliverable from the repo.** `**/*.mp4` is
    gitignored and #56 directs not committing videos; drafts exist
    only on this disk (current accepted state for viewing). Size S.
    **Exit:** delivery path explicitly agreed and recorded (local
    files, or a tracked-mp4 exception with size budget) — never
    force-added silently.
+   **#60 DONE by recorded agreement:** delivery path is **local
+   files only** (per #56 direction, no tracked-mp4 exception
+   adopted). All clips live under gitignored paths
+   (`doc/evidence/demo-<date>/`, `simulator/movies/`); scenes
+   commit code only. Never force-add videos.
 6. **Simulator movies stale/truncated** (folded into item 1 exit):
    `movies/Golden Path-2026-10-30*` are 14s + 1.75s + 1.75s and
    predate the current system. **Exit:** at least one current
    movie-mode recording replaces them.
+   **#60 DONE:** `simulator/movies/simulation.mp4` (14.0s,
+   captioned, match formed, 2026-12-12) is the current movie-mode
+   recording. The 2026-10-30 trio remains on disk untouched
+   (gitignored local files; no deletion performed).
 
 **System-tour iteration track (primary video track, user-approved
 #58):** `system-tour.mp4` is the draft to keep improving;
@@ -471,21 +571,44 @@ stopgap until T4.
   project (code committed, video not). Exit: scene passes capture
   on the current tree and regenerates an equivalent system-tour
   clip into a date-stamped evidence dir (item 3).
+  **#60 DONE:** `demo video: the system tour` `@capture` scene in
+  `ui/test/showcase/demo-video.scene.ts` passes on the current
+  tree and regenerates `03-system-tour.mp4` into
+  `doc/evidence/demo-2026-12-12/clips/` (42.0s).
 - **T2 Coverage (M):** current cut skips create-from-scratch,
   network feed/chat, and map/timeline. Add segments only where
   the shipped flow works via real clicks, asserting shipped
   effects in the scene (status/timeline/title, as the loop scene
   does). Exit: at least create-from-scratch plus one of
   chat/feed or map/timeline in the cut, total still ≤~60s.
+  **#60 DONE:** tour now opens on notes, creates a note from
+  scratch via the shipped New note path (title + editor asserted),
+  then request → explanation → respond → response note → map
+  (`#/notes?mode=map`, Drop-pin/No-Location shipped effect) →
+  network settings → data settings. 42.0s total. Chat/feed
+  segment not added (map satisfies the exit's one-of).
 - **T3 Motion (M, = item 4 scoped here first):** smooth motion +
   visible pointer. Exit per item 4.
+  **#60 DONE as scoped in item 4** (8fps + pointer + captions;
+  42.0s/0.72MB). Native-screencast upgrade remains possible
+  polish, gated on T5 notes.
 - **T4 Community-sim segment (S after item 1):** once item 1's
   exit is met (a formed match visible), append a sim segment to
   the system tour and retire the dashboard-only draft. Exit:
   stitched tour shows a match forming in the community sim.
+  **#60 status: unblocked, not yet stitched.** Item 1's exit is
+  met (`simulator/movies/simulation.mp4` shows the formed match
+  via the dashboard feed), so T4 may start — but per the track
+  order it waits for T5 pacing/caption notes on the new tour cut
+  before appending a 2fps dashboard segment to it.
 - **T5 Review loop (S):** user watches each draft; pacing/caption
   notes recorded here with date + verdict before any polish.
   Deprioritize pixel polish until T1/T2 land.
+  **#60 status: owed.** Awaiting user verdicts on
+  `doc/evidence/demo-2026-12-12/clips/03-system-tour.mp4` (new
+  primary cut) and `simulator/movies/simulation.mp4`. Record
+  pacing/caption notes here with date before T4 stitching or any
+  motion polish.
 
 ## Verification commands (current at #49; counts in gate baseline)
 
@@ -554,15 +677,30 @@ Met in #57:
   System-itself captioned tour draft produced for viewing
   (`system-tour.mp4`, uncommitted per direction).
 
+Met in #60 (§1.8 engineering exits; records in §1.8 above):
+- Simulator movie mode completes golden-path with a formed match
+  (hang, scenario alignment, and encode root causes fixed;
+  `simulation.mp4` 14.0s ≥ scenario duration; fail-fast timeouts).
+- Production boot crash fixed at the root (stale core dist, not
+  I6; UI build builds core first; clean-tree preview boots and a
+  CI-mode journey passes).
+- Permanent loop + system-tour capture scenes pass into a
+  date-stamped evidence dir; frames untracked + ignored (T1–T3).
+- Capture quality upgraded within the frame pipeline (8fps,
+  visible pointer, captions; tour 42.0s/0.72MB).
+- Video delivery path recorded: local files only, never
+  force-added; current movie/tour cuts replace the stale drafts
+  on disk (§1.8 items 5–6).
+
 Remaining:
 - Latency baseline claimed only with a real distribution (§1.6;
-  instrument join proven #50, external sessions still owed).
+  instrument join proven #50, external sessions still owed —
+  the §1.6 probe path is unblocked by the #60 prod-boot fix).
 - Gate-3 items stay unstarted (§1.7, re-audited #50, #53).
-- Demo-video readiness (§1.8, added #56): simulator movie-mode
-  hang, production boot crash (I6/TODO.17), permanent tour/loop
-  capture scenes, capture quality, video delivery path. Draft
-  viewing files exist on disk, uncommitted, per #56 direction.
-  System tour is the primary iteration track (T1–T5, #58).
+- Demo-video review loop (§1.8 T4/T5): user pacing/caption
+  verdicts on the #60 cuts owed here with date; sim-segment
+  stitch into the system tour follows those notes. Draft viewing
+  files exist on disk, uncommitted, per #56 direction.
 - `pnpm uisg check` green on a fresh tree after every batch.
 
 Met criteria are not reopened (TODO47 §4: typecheck:test,

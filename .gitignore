@@ -43,6 +43,7 @@ ui/src/**/*.map
 movies/
 
 # Media artifacts (generated, not committed)
+**/.frames-*/
 media/
 **/*.webm
 **/*.mp4

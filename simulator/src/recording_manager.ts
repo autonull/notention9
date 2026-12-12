@@ -6,8 +6,12 @@ import ffmpegPath from 'ffmpeg-static';
 import { default as chalk } from 'chalk';
 import { FILE_PATTERNS, SIMULATION_CONFIG } from './constants.js';
 
-// Use ffmpeg-static binary
-const ffmpegBinary: string = (ffmpegPath as unknown as string) || '/usr/bin/ffmpeg';
+// Use the ffmpeg-static binary when its postinstall download landed;
+// otherwise fall back to the system ffmpeg (same binary the demo
+// capture scenes shell out to). A truthy-but-missing static path
+// previously spawned ENOENT at encode time (TODO49 #60).
+const staticPath = ffmpegPath as unknown as string;
+const ffmpegBinary: string = staticPath && fs.existsSync(staticPath) ? staticPath : '/usr/bin/ffmpeg';
 ffmpeg.setFfmpegPath(ffmpegBinary);
 
 export interface RecordingManagerOptions {

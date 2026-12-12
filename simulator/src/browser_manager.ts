@@ -17,6 +17,23 @@ interface AgentContext {
     page: Page;
 }
 
+const CONFIGURE_READY_TIMEOUT_MS = 30_000;
+const CONFIGURE_EVALUATE_TIMEOUT_MS = 20_000;
+
+// A stalled page.evaluate must fail fast with the agent named, never
+// hang the movie run (TODO49 #60).
+async function withTimeout<T>(label: string, run: Promise<T>, timeoutMs: number): Promise<T> {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const timeout = new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error(`${label} timed out after ${timeoutMs}ms`)), timeoutMs);
+    });
+    try {
+        return await Promise.race([run, timeout]);
+    } finally {
+        if (timer) clearTimeout(timer);
+    }
+}
+
 export class BrowserManager {
     private browser: Browser | null = null;
     private agentContexts: AgentContext[] = [];
@@ -34,7 +51,7 @@ export class BrowserManager {
 
     async configureAgents(agents: Agent[]): Promise<void> {
         if (!this.browser) throw new Error('Browser not started');
-        
+
         this.log(`Configuring ${agents.length} agent sessions...`);
 
         for (const agent of agents) {
@@ -44,35 +61,22 @@ export class BrowserManager {
                 bypassCSP: true,
                 ignoreHTTPSErrors: true
             });
-            
+
             const page = await context.newPage();
             const url = `http://localhost:${this.options.uiPort}`;
-            
+
             try {
                 await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 });
-                await page.evaluate(async (data: { key: string; relayUrl: string; ontology: OntologyNode[] }) => {
-                    const settings = {
-                        aiEnabled: false,
-                        developerMode: false,
-                        theme: 'dark',
-                        nostr: { privkey: data.key, relays: [data.relayUrl] },
-                        ontology: data.ontology
-                    };
-                    return new Promise<void>((resolve, reject) => {
-                        const request = indexedDB.open('localforage');
-                        request.onerror = () => reject(request.error);
-                        request.onupgradeneeded = (e: any) => {
-                            e.target.result.createObjectStore('keyvaluepairs');
-                        };
-                        request.onsuccess = (e: any) => {
-                            const store = e.target.result.transaction(['keyvaluepairs'], 'readwrite').objectStore('keyvaluepairs');
-                            const putReq = store.put(settings, 'notention-settings-v2');
-                            putReq.onsuccess = () => resolve();
-                            putReq.onerror = () => reject(putReq.error);
-                        };
-                    });
-                }, { key: agent.secretKey, relayUrl: this.options.relayUrl, ontology: this.ontology });
-                
+                // Boot must settle before touching localforage: an open
+                // issued while the app creates/upgrades its database
+                // queues behind the upgrade transaction and never
+                // resolves (TODO49 #60 movie-mode hang). Same settle
+                // gate and put-verify loop as ui/test/support/seed.ts.
+                await page.waitForSelector('[data-ready]', { timeout: CONFIGURE_READY_TIMEOUT_MS });
+                await this.putSettingsVerified(page, agent);
+                await page.reload({ waitUntil: 'domcontentloaded' });
+                await page.waitForSelector('[data-ready]', { timeout: CONFIGURE_READY_TIMEOUT_MS });
+
                 this.agentContexts.push({ agent, context, page });
             } catch (e) {
                 const message = e instanceof Error ? e.message : String(e);
@@ -80,6 +84,63 @@ export class BrowserManager {
                 await context.close();
             }
         }
+    }
+
+    // First-load writes can overwrite a just-put value when they commit
+    // after it; re-put until a read-back matches (seed.ts putVerified).
+    private async putSettingsVerified(page: Page, agent: Agent): Promise<void> {
+        const settings = {
+            aiEnabled: false,
+            developerMode: false,
+            theme: 'dark',
+            nostr: { privkey: agent.secretKey, relays: [this.options.relayUrl] },
+            ontology: this.ontology,
+        };
+        const label = `configure agent ${agent.profile.name}`;
+        for (let attempt = 0; attempt < 20; attempt++) {
+            await withTimeout(`${label} (settings put)`, page.evaluate(async (value: unknown) => {
+                const db = await new Promise<IDBDatabase>((resolve, reject) => {
+                    const request = indexedDB.open('localforage');
+                    request.onsuccess = () => resolve(request.result);
+                    request.onerror = () => reject(request.error);
+                    request.onblocked = () => reject(new Error('localforage open blocked'));
+                });
+                try {
+                    const tx = db.transaction('keyvaluepairs', 'readwrite');
+                    tx.objectStore('keyvaluepairs').put(value, 'notention-settings-v2');
+                    await new Promise<void>((resolve, reject) => {
+                        tx.oncomplete = () => resolve();
+                        tx.onerror = () => reject(tx.error);
+                        tx.onabort = () => reject(tx.error);
+                    });
+                } finally {
+                    db.close();
+                }
+            }, settings), CONFIGURE_EVALUATE_TIMEOUT_MS);
+
+            const read = await withTimeout(`${label} (settings read-back)`, page.evaluate(async () => {
+                const db = await new Promise<IDBDatabase>((resolve, reject) => {
+                    const request = indexedDB.open('localforage');
+                    request.onsuccess = () => resolve(request.result);
+                    request.onerror = () => reject(request.error);
+                    request.onblocked = () => reject(new Error('localforage open blocked'));
+                });
+                try {
+                    const tx = db.transaction('keyvaluepairs', 'readonly');
+                    const get = tx.objectStore('keyvaluepairs').get('notention-settings-v2');
+                    return await new Promise<unknown>((resolve) => {
+                        get.onsuccess = () => resolve(get.result ?? null);
+                        get.onerror = () => resolve(null);
+                    });
+                } finally {
+                    db.close();
+                }
+            }), CONFIGURE_EVALUATE_TIMEOUT_MS);
+
+            if (JSON.stringify(read) === JSON.stringify(settings)) return;
+            await new Promise(resolve => setTimeout(resolve, 250));
+        }
+        throw new Error(`${label}: seeded settings did not survive first-load writes`);
     }
 
     async createPage(owner?: string): Promise<Page> {

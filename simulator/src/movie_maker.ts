@@ -304,6 +304,9 @@ export class MovieMaker {
             outputDir: this.options.outputDir,
             framerate: this.options.framerate,
             resolution: this.options.resolution,
+            // Keep every frame: deduping identical frames shrinks the
+            // encoded runtime below the scenario duration (TODO49 #60).
+            deduplicateFrames: false,
             onProgress: this.options.onProgress,
             onError: this.options.onError
         });
@@ -369,7 +372,8 @@ export class MovieMaker {
             import('ffmpeg-static'),
         ]);
         const ffmpeg = ffmpegModule.default;
-        const ffmpegPath = (ffmpegPathModule.default as unknown as string) || '/usr/bin/ffmpeg';
+        const staticPath = ffmpegPathModule.default as unknown as string;
+        const ffmpegPath = staticPath && existsSync(staticPath) ? staticPath : '/usr/bin/ffmpeg';
         
         ffmpeg.setFfmpegPath(ffmpegPath);
         

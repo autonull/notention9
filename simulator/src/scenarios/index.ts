@@ -12,11 +12,14 @@ const GRAPH_SCENARIOS = Object.fromEntries(
 
 export const SCENARIOS: Record<string, Scenario> = {
     'gig-economy': GigEconomyScenario,
-    'golden-path': GoldenPathScenario,
     'regression': RegressionScenario,
     ...DOMAIN_SCENARIOS,
     ...COMPREHENSIVE_SCENARIOS,
     ...GRAPH_SCENARIOS,
+    // Authored scenarios win key collisions with generated ones: the
+    // graph-generated "Golden Path" slugifies to the same 'golden-path'
+    // key and previously overwrote the authored scenario (TODO49 #60).
+    'golden-path': GoldenPathScenario,
 };
 
 export { generateScenario } from './generator.js';
