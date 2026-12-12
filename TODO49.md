@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#61, 2026-12-11/12):** §1.1–§1.5 executed (#49,
+**Status (#49–#62, 2026-12-11/12):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -37,7 +37,8 @@ still revise it): the `@stitch` scene now re-encodes system tour +
 title card + simulator movie to 1440×900/30fps. Still open: §1.6
 (external sessions — probe path unblocked by the prod fix, human data
 still owed; re-checked #61), §1.7 (Gate 3; re-audited #61), and §1.8
-T5 (user viewing verdicts on the #60/#61 cuts).
+T5 (verdict recorded #62, fixes executed; user re-verdict on the
+#62 cuts still owed).
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -86,6 +87,11 @@ passes against the production preview server. #61 re-verified
 (2026-12-12): `pnpm uisg check` CHECK OK; UI `typecheck:test` 0;
 demo-video stitch 1/1 (produces `04-system-tour-with-sim.mp4` 59.0s,
 1440×900, 0.65MB); latency unchanged (14 events / 1 sample / p50 0.7s).
+#62 re-verified (2026-12-12): `pnpm uisg check` CHECK OK; UI
+`typecheck:test` 0; restructured system-tour capture 1/1 (42.0s,
+click-only navigation, ends on matched receipt) and stitch 1/1
+(`04-` reissued 59.0s/0.75MB with cropped/frozen sim segment);
+latency unchanged (14 events / 1 sample / p50 0.7s).
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -359,7 +365,7 @@ green within core 1217.
 
 Pairing proven #39, guarded by guided assertion; seeded n=1
 p50 0.7s is instrument proof, not a baseline (re-checked #47,
-#50, #53, #61: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
+#50, #53, #61, #62: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
 on 2026-12-12 — no real-user journal has been merged since; #61
 confirmed the probe stays a human-session tool (verbatim participant
 questions over the production preview), so no session was manufactured).
@@ -431,6 +437,9 @@ during golden-path, official movie mode hangs — item 1).
 (14s captioned movie-mode golden-path, match formed — item 1).
 #61 latest cut (local only): `doc/evidence/demo-2026-12-12/clips/04-system-tour-with-sim.mp4`
 (59.0s extended tour — T4 below).
+#62 reissued both tour cuts after the T5 verdict (below): `03-`
+restructured (42s, click-only, ends on the matched receipt) and
+`04-` with the cropped sim segment (59s).
 
 Gaps, priority order (size + exit gate per item):
 
@@ -625,15 +634,42 @@ stopgap until T4.
   stays 2fps dashboard content (black left pane is the recorded
   #60 cosmetic); the dashboard-only `community-sim.mp4` draft is
   superseded by this cut (local file left on disk, uncommitted).
+  **#62 presentation revision:** per the T5 verdict (below), the
+  sim segment is now trimmed of its 3s idle preamble, cropped to
+  the dashboard centre modal + relay feed (removing the empty
+  agent pane and the `Agents: 0` header), and its final match
+  frame is frozen as a receipt hold; frame-verified readable.
+  Exit unchanged.
 - **T5 Review loop (S):** user watches each draft; pacing/caption
   notes recorded here with date + verdict before any polish.
   Deprioritize pixel polish until T1/T2 land.
-  **#61 status: still owed, now on three cuts.** Awaiting user
-  verdicts on `doc/evidence/demo-2026-12-12/clips/03-system-tour.mp4`
-  (primary cut), `04-system-tour-with-sim.mp4` (#61 extended cut),
-  and `simulator/movies/simulation.mp4`. Record pacing/caption
-  notes here with date before revising/retiring either tour cut
-  or any motion polish.
+  **#62 T5 verdict recorded (2026-12-12, prompted by user query
+  'Is the video content convincing...?'): partly — mechanism yes,
+  real-world efficacy no.** The tour proves the loop once on
+  seeded data (create -> request -> explanation -> Respond ->
+  `Re:` note, shipped status/timeline effects); it does not prove
+  discovery from scratch, a live second party, noisy notes, or
+  match quality at scale (perfect seeded alignment). Usability
+  was only moderately demonstrated: `goto` cuts hid navigation,
+  the settings tail ended on export buttons instead of the
+  payoff, receipt holds were short, and the sim segment looked
+  broken (black dashboard, `Agents: 0`, tiny relay text, brief
+  raw-JSON modal). Scores recorded: ~6/10 efficacy as a mechanism
+  demo, ~3/10 as real-world proof, ~5/10 usability demonstration;
+  the `03-` tour alone was stronger than the `04-` extended cut.
+  **#62 fixes executed from this verdict:** click-only navigation
+  (arrange-menu map/list, header gear + Skip wizard, settings
+  tabs, brand-mark return, list/rail note clicks, Matches tab),
+  typed note body, map/settings before the climax, longer receipt
+  holds, and the cut ends on the matched receipt (status
+  `matched`, `respond` timeline, receipt recorded, `Re:` note in
+  the sidebar — frame-verified); imperfect matches are visible
+  in the rail (93% fully matched; 90% with `Missing (1)`); the
+  sim segment is cropped/trimmed/frozen per T4 #62 above.
+  **Still owed:** user re-verdict on the #62 cuts (pacing/caption
+  notes with date) before any motion/native-screencast polish;
+  a live second-party publish remains undemonstrated (the offer
+  note is seeded) — recorded honestly rather than staged.
 
 ## Verification commands (current at #49; counts in gate baseline)
 
@@ -725,15 +761,25 @@ Met in #61 (§1.8 T4):
   Explained modal + relay `(Match)` entry); dashboard-only draft
   superseded. T5 verdicts still owed.
 
+Met in #62 (T5 verdict recorded + fixes executed; record in §1.8):
+- Assessment recorded with scores/residuals (mechanism proven on
+  seeded data; real-world efficacy and navigation usability not
+  yet demonstrated by video). Tour restructured to click-only
+  navigation ending on the matched receipt; sim segment
+  presentation fixed (crop/trim/freeze). User re-verdict on the
+  #62 cuts still owed.
+
 Remaining:
 - Latency baseline claimed only with a real distribution (§1.6;
   instrument join proven #50, external sessions still owed —
   the §1.6 probe path is unblocked by the #60 prod-boot fix).
 - Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61).
-- Demo-video review loop (§1.8 T5): user pacing/caption verdicts
-  on the #60/#61 cuts owed here with date (`03-` tour, `04-`
-  extended tour, `simulation.mp4`). Draft viewing files exist on
-  disk, uncommitted, per #56 direction.
+- Demo-video review loop (§1.8 T5): #62 verdict recorded and its
+  fixes executed; user re-verdict (pacing/caption notes with
+  date) on the #62 cuts still owed here before motion polish.
+  A live second-party publish remains undemonstrated (seeded
+  offer). Draft viewing files exist on disk, uncommitted, per
+  #56 direction.
 - `pnpm uisg check` green on a fresh tree after every batch.
 
 Met criteria are not reopened (TODO47 §4: typecheck:test,

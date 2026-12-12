@@ -180,9 +180,15 @@ test('demo video: the loop from need to response', {tag: '@capture'}, async ({pa
     console.log('CLIP', encode(dir, '01-loop.mp4'));
 });
 
-// Permanent system-tour scene (TODO49 §1.8 T1/T2): the shipped system
-// itself — notes → create → request → match → explanation → respond →
-// response note → network/data settings. Video stays local/gitignored.
+// Permanent system-tour scene (TODO49 §1.8 T1/T2, reordered #62 per
+// T5 verdict): one continuous click-driven journey — notes -> map ->
+// create -> network/data settings -> request -> explanation ->
+// respond -> response note -> matched receipt. No goto cuts between
+// segments (navigation is by shipped controls: arrange menu, header
+// buttons, settings tabs, note lists), settings sit before the climax,
+// and the cut ends on the matched receipt, not on settings. Seeded
+// request/offer notes remain (a live second-party publish is not
+// demonstrated); video stays local/gitignored.
 test('demo video: the system tour', {tag: '@capture'}, async ({page}) => {
     const consoleErrors: string[] = [];
     page.on('console', message => {
@@ -195,26 +201,64 @@ test('demo video: the system tour', {tag: '@capture'}, async ({page}) => {
 
     await seedDemo(page);
 
+    // notes list, then map via the shipped arrange menu (both ways)
     await caption(page, 'Notes — everything starts as a note');
     await expect(page.getByText('Looking for a React developer').first()).toBeVisible({timeout: 15_000});
+    await hold(3000);
+
+    await glideClick(page, page.getByTestId('arrange-trigger').first());
+    await expect(page.getByTestId('arrange-layout-map')).toBeVisible({timeout: 15_000});
+    await glideClick(page, page.getByTestId('arrange-layout-map'));
+    await caption(page, 'Map — notes with places, plotted');
+    await expect(page.getByRole('button', {name: 'Drop a pin to capture a location'})
+        .or(page.getByText('No Location Notes'))).toBeVisible({timeout: 15_000});
     await hold(4000);
 
-    // create-from-scratch through the shipped New note path
+    await glideClick(page, page.getByTestId('arrange-trigger').first());
+    await expect(page.getByTestId('arrange-layout-list')).toBeVisible({timeout: 15_000});
+    await glideClick(page, page.getByTestId('arrange-layout-list'));
+    await expect(page.getByText('Looking for a React developer').first()).toBeVisible({timeout: 15_000});
+
+    // network/data settings via the header gear + settings tabs, before the climax
+    await expect(page.getByRole('button', {name: 'Settings'})).toBeVisible({timeout: 15_000});
+    await glideClick(page, page.getByRole('button', {name: 'Settings'}));
+    await expect(page.getByRole('button', {name: 'Skip'})).toBeVisible({timeout: 15_000});
+    await glideClick(page, page.getByRole('button', {name: 'Skip'}));
+    await glideClick(page, page.getByTestId('setting-nostr'));
+    await caption(page, 'Network — relays and identity');
+    await expect(page.getByPlaceholder('wss://relay.example.com')).toBeVisible({timeout: 15_000});
+    await hold(3000);
+
+    await glideClick(page, page.getByTestId('setting-data'));
+    await caption(page, 'Data — export and backup');
+    await expect(page.getByRole('tabpanel', {name: 'Data Management'})).toBeVisible({timeout: 15_000});
+    await expect(page.getByRole('button', {name: 'Export JSON'})).toBeVisible();
+    await hold(3000);
+
+    // back via the brand mark, then open the request note from the list
+    await expect(page.getByRole('button', {name: /back to notes/})).toBeVisible({timeout: 15_000});
+    await glideClick(page, page.getByRole('button', {name: /back to notes/}));
+    // create-from-scratch through the shipped New note path (title + body)
     const newNote = page.getByRole('button', {name: 'New note'}).first();
     await expect(newNote).toBeVisible();
     await glideClick(page, newNote);
     await page.locator('#note-title-input').fill('Ask the community: weekend help');
-    await expect(page.locator('[contenteditable="true"]')).toBeVisible();
+    const body = page.locator('[contenteditable="true"]').first();
+    await expect(body).toBeVisible();
+    await glideClick(page, body);
+    await page.keyboard.type('Weekend help needed - a filter, a ladder, and a hand.', {delay: 20});
     await caption(page, 'Create a note from scratch');
-    await hold(5000);
+    await hold(4000);
 
-    // the request note and its offer match
+    await expect(page.getByText('Looking for a React developer').first()).toBeVisible({timeout: 15_000});
+    await glideClick(page, page.getByText('Looking for a React developer').first());
     const rail = page.getByRole('complementary', {name: 'Note context'});
-    await page.goto('#/notes/demo-request-react?tab=matches');
+    await expect(rail.getByRole('tab', {name: 'Matches'})).toBeVisible({timeout: 15_000});
+    await glideClick(page, rail.getByRole('tab', {name: 'Matches'}));
     await caption(page, 'A request note finds an offer');
     await expect(page.getByTestId('note-matches')).toBeVisible({timeout: 15_000});
     await expect(rail.getByText('React developer')).toBeVisible();
-    await hold(5000);
+    await hold(4000);
 
     const toggle = rail.getByTestId('match-card-explanation-toggle').first();
     await expect(toggle).toBeVisible();
@@ -222,7 +266,7 @@ test('demo video: the system tour', {tag: '@capture'}, async ({page}) => {
     const details = rail.getByTestId('match-card-explanation-details').first();
     await expect(details).toBeVisible();
     await expect(details).toContainText('How this match works');
-    await caption(page, 'Why this match?');
+    await caption(page, 'Why this match — every requirement explained');
     await hold(6000);
 
     const respond = rail.getByRole('button', {name: /Respond/}).first();
@@ -231,7 +275,7 @@ test('demo video: the system tour', {tag: '@capture'}, async ({page}) => {
     await expect(page.getByTestId('note-status')).toContainText('matched', {timeout: 10_000});
     await expect(page.getByTestId('note-timeline')).toContainText('respond');
     await caption(page, 'Respond — the match becomes a conversation');
-    await hold(3000);
+    await hold(5000);
 
     // The toast receipt expires during the hold; open the response
     // note from the sidebar, where its title is the shipped effect.
@@ -240,24 +284,14 @@ test('demo video: the system tour', {tag: '@capture'}, async ({page}) => {
     await glideClick(page, viewResponse);
     await expect(page.locator('#note-title-input')).toHaveValue(/^Re: /);
     await caption(page, 'The response is a note of its own');
-    await hold(5000);
-
-    await page.goto('#/notes?mode=map');
-    await caption(page, 'Map — notes with places, plotted');
-    await expect(page.getByRole('button', {name: 'Drop a pin to capture a location'})
-        .or(page.getByText('No Location Notes'))).toBeVisible({timeout: 15_000});
     await hold(4000);
 
-    await page.goto('#/settings/nostr');
-    await caption(page, 'Network — relays and identity');
-    await expect(page.getByPlaceholder('wss://relay.example.com')).toBeVisible({timeout: 15_000});
-    await hold(5000);
-
-    await page.goto('#/settings/data');
-    await caption(page, 'Data — export and backup');
-    await expect(page.getByRole('tabpanel', {name: 'Data Management'})).toBeVisible({timeout: 15_000});
-    await expect(page.getByRole('button', {name: 'Export JSON'})).toBeVisible();
-    await hold(5000);
+    // end on the payoff: back to the request, matched status + timeline
+    await glideClick(page, page.getByRole('button', {name: /Looking for a React developer/}).first());
+    await expect(page.getByTestId('note-status')).toContainText('matched', {timeout: 15_000});
+    await expect(page.getByTestId('note-timeline')).toContainText('respond');
+    await caption(page, 'Matched — and the response is a note of its own');
+    await hold(6000);
 
     expect(consoleErrors).toEqual([]);
     console.log('CLIP', encode(dir, '03-system-tour.mp4'));
@@ -295,10 +329,15 @@ test('demo video: stitch', {tag: '@stitch'}, async () => {
     rmSync(list);
     console.log('CLIP', resolve(EVIDENCE, `demo-${DEMO_DATE}.mp4`));
 
-    // Extended tour (TODO49 §1.8 T4): system tour + title card +
-    // simulator movie, normalized to the tour's geometry/fps by
-    // re-encode (concat-copy cannot join 30fps 1440x900 to the sim's
-    // 2fps 1920x1080). The sim movie is gitignored/local, so its
+    // Extended tour (TODO49 §1.8 T4, presentation fixed #62 per T5
+    // verdict): system tour + title card + simulator movie,
+    // normalized to the tour's geometry/fps by re-encode
+    // (concat-copy cannot join 30fps 1440x900 to the sim's 2fps
+    // 1920x1080). The sim segment skips its 3s idle preamble, crops
+    // to the dashboard's centre modal + relay feed (removing the
+    // empty agent pane and the Agents: 0 header; tied to the
+    // current dashboard layout), and freezes its final match frame
+    // as a receipt hold. The sim movie is gitignored/local, so its
     // absence skips this output rather than failing the stitch;
     // regenerate it with simulator movie mode (see TODO49 §1.8.1).
     const tour = resolve(CLIPS, '03-system-tour.mp4');
@@ -322,7 +361,7 @@ test('demo video: stitch', {tag: '@stitch'}, async () => {
         '-y', '-loglevel', 'error', '-i', tour,
         '-f', 'lavfi', '-i', 'color=c=0x0b0d10:s=1440x900:d=3',
         '-i', sim,
-        '-filter_complex', `${fit('0', 't0')};[1:v]${card}fps=30,setsar=1[t1];${fit('2', 't2')};[t0][t1][t2]concat=n=3:v=1:a=0`,
+        '-filter_complex', `${fit('0', 't0')};[1:v]${card}fps=30,setsar=1[t1];[2:v]trim=start=3,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=3,crop=1320:1038:600:42,scale=1440:900:force_original_aspect_ratio=decrease,pad=1440:900:(ow-iw)/2:(oh-ih)/2,fps=30,setsar=1[t2];[t0][t1][t2]concat=n=3:v=1:a=0`,
         '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-pix_fmt', 'yuv420p', '-r', '30',
         output,
     ]);
