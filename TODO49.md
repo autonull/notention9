@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#71, 2026-12-12):** §1.1–§1.5 executed (#49,
+**Status (#49–#72, 2026-12-12):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -63,7 +63,10 @@ the system tour now types the plain-English need and matches
 the seeded offer (capture + stitch pass; new local cuts). #71
 re-verified the full journeys+mobile gate post-#67/#69 (127
 passed retries=0, batched by spec group after harness SIGTERM
-on single-invocation runs); latency unchanged.
+on single-invocation runs); latency unchanged. #72 makes
+budget-range extraction range-aware ('Budget between/to X–Y'
+now emits budget between, was is-upper-bound shown Missing);
+typed-vs-offer 0.714 → 0.857; core 1234 tests.
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -152,6 +155,13 @@ CHECK OK; cuts `03-` 35.0s/729KB, `04-` 52.0s/663KB (local).
 journeys+mobile 127 passed / 0 failed retries=0 in spec-group
 batches (single-invocation runs SIGTERMed by harness limits;
 orphan test relays cleaned); latency unchanged (14/1/0.7s).
+#72 re-verified (2026-12-12, code fix): core 1234 tests (3 new
+budget-range tests; first full run 2 timing flakes in
+progressiveExtraction/FaultInjection — both pass standalone,
+full suite green on re-run); simulator 82 passed; typed-need
+journey 1/1 retries=0; `pnpm uisg check` CHECK OK;
+typed-vs-offerReact 0.857 (budget satisfied, location only
+missing).
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -779,7 +789,7 @@ stopgap until T4.
 pnpm uisg check                                # the gate (0 findings)
 pnpm uisg analyze --strict                     # must agree with check
 pnpm --filter @notention/optimize test         # 315 tests (+4 skipped)
-pnpm --filter @notention/core test             # 1231 tests
+pnpm --filter @notention/core test             # 1234 tests
 pnpm --filter @notention/ui test               # batched UI suites
 pnpm --filter @notention/ui exec tsc --noEmit  # UI typecheck 0
 pnpm --filter @notention/ui typecheck:test     # exit 0
@@ -944,6 +954,16 @@ Met in #71 (full-gate re-verification; no code changed):
   SIGTERMed by harness limits (orphan test relays from the kills
   cleaned before batches); every batch itself exited 0. Latency
   re-checked unchanged (§1.6); §1.7 Gate-3 re-audited (#71).
+
+Met in #72 (budget-range extraction; no video created):
+- `extractPrices` budget block + `requestSlots` budget block
+  emit `budget between [X,Y]` for governed ranges ('between X
+  and Y'; 'X to Y USD' now also recognised as a price range);
+  generic amount emission suppressed when a range was already
+  captured. Single amounts unchanged (`budget is`). Effect:
+  typed-vs-offerReact 0.714 → 0.857 with budget matched (only
+  location missing); regression tests cover between/to/single
+  forms (core 1234; simulator 82; typed-need journey 1/1).
 
 Remaining:
 

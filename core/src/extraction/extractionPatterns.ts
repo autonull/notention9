@@ -84,9 +84,10 @@ export function extractPrices(
     if (options.ranges !== false) {
         const currencyRange = text.match(/(?:\$|€|£)\s*\d+(?:,\d{3})*(?:\.\d+)?\s*(?:and|to|-)\s*(?:\$|€|£)?\s*\d+(?:,\d{3})*(?:\.\d+)?/);
         const wordRange = text.match(/\bbetween\s+(\d+(?:,\d{3})*(?:\.\d+)?)\s+and\s+(\d+(?:,\d{3})*(?:\.\d+)?)/i);
+        const toRange = text.match(/(\d+(?:,\d{3})*(?:\.\d+)?)\s+to\s+(\d+(?:,\d{3})*(?:\.\d+)?)\s*(?:USD|EUR|GBP)/i);
         const [min, max] = currencyRange
             ? [currencyRange[0].match(/\d+(?:,\d{3})*(?:\.\d+)?/)?.[0], currencyRange[0].match(/\d+(?:,\d{3})*(?:\.\d+)?$/)?.[0]]
-            : [wordRange?.[1], wordRange?.[2]];
+            : wordRange ? [wordRange[1], wordRange[2]] : [toRange?.[1], toRange?.[2]];
         if (min && max && Number(max.replace(/,/g, '')) > Number(min.replace(/,/g, ''))) {
             addProperty(properties, 'price', 'between', `${min},${max}`, confidence, provenance);
             hasRange = true;
@@ -125,11 +126,18 @@ export function extractPrices(
         }
     }
 
-    // Budget regex (from DeterministicStage)
-    const budgetMatch = text.match(REGEX.BUDGET);
-    if (budgetMatch) {
-        const amount = (budgetMatch[1] || budgetMatch[2])!.replace(/,/g, '');
-        addProperty(properties, 'budget', 'is', amount, confidence, provenance);
+    // Budget: a governed range stays a range; a lone amount stays exact.
+    // (Previously a range collapsed to budget-is-upper-bound, which then
+    // showed as missing in match explanations.)
+    const budgetRange = text.match(/\bbudget(?:\s+of)?\s*[:=]?\s*(?:between\s+)?[$€£]?\s*(\d+(?:,\d{3})*(?:\.\d+)?)\s+(?:and|to)\s+[$€£]?\s*(\d+(?:,\d{3})*(?:\.\d+)?)/i);
+    if (budgetRange) {
+        addProperty(properties, 'budget', 'between', `${budgetRange[1]!.replace(/,/g, '')},${budgetRange[2]!.replace(/,/g, '')}`, confidence, provenance);
+    } else if (!hasRange) {
+        const budgetMatch = text.match(REGEX.BUDGET);
+        if (budgetMatch) {
+            const amount = (budgetMatch[1] || budgetMatch[2])!.replace(/,/g, '');
+            addProperty(properties, 'budget', 'is', amount, confidence, provenance);
+        }
     }
 }
 

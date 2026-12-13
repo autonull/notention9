@@ -44,6 +44,7 @@ const SCHEDULE_PATTERN = new RegExp(
 const FREQUENCY_PATTERN = /\b(?:biweekly|twice\s+(?:a|per)\s+week|nightly|weekly|daily|monthly|yearly|annually|every\s+(?:day|week|month|year|weekday|weekend))\b/i;
 
 const BUDGET_PATTERN = /\bbudget(?:\s+of)?\s*[:=]?\s*([$€£]?\s*\d+(?:,\d{3})*(?:\.\d+)?)/i;
+const BUDGET_RANGE_PATTERN = /\bbudget(?:\s+of)?\s*[:=]?\s*(?:between\s+)?[$€£]?\s*(\d+(?:,\d{3})*(?:\.\d+)?)\s+(?:and|to)\s+[$€£]?\s*(\d+(?:,\d{3})*(?:\.\d+)?)/i;
 const PAYING_PATTERN = /\b(?:paying|pay|rate\s+of|charging)\s*([$€£]?\s*\d+(?:,\d{3})*(?:\.\d+)?)/i;
 const FREE_PATTERN = /\b(?:free|at\s+no\s+cost|no\s+charge)\b/i;
 
@@ -150,10 +151,15 @@ export function extractRequestSlots(
         addProperty(properties, 'frequency', 'is', frequencyMatch[0].trim().toLowerCase(), confidence, provenance);
     }
 
-    const budgetMatch = text.match(BUDGET_PATTERN) ?? text.match(PAYING_PATTERN);
-    if (budgetMatch) {
-        const amount = budgetMatch[1]!.replace(/[^\d.,]/g, '');
-        if (amount) addProperty(properties, 'budget', 'is', amount, confidence, provenance);
+    const budgetRangeMatch = text.match(BUDGET_RANGE_PATTERN);
+    if (budgetRangeMatch) {
+        addProperty(properties, 'budget', 'between', `${budgetRangeMatch[1]!.replace(/,/g, '')},${budgetRangeMatch[2]!.replace(/,/g, '')}`, confidence, provenance);
+    } else {
+        const budgetMatch = text.match(BUDGET_PATTERN) ?? text.match(PAYING_PATTERN);
+        if (budgetMatch) {
+            const amount = budgetMatch[1]!.replace(/[^\d.,]/g, '');
+            if (amount) addProperty(properties, 'budget', 'is', amount, confidence, provenance);
+        }
     }
 
     if (FREE_PATTERN.test(text)) {

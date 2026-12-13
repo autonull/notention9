@@ -185,3 +185,35 @@ describe('fuzzy extraction hygiene (#64)', () => {
         ]));
     });
 });
+
+describe('budget range extraction (#72)', () => {
+    it('budget between X and Y emits budget between, not is upper bound', async () => {
+        const properties = await new PropertyExtractor(DEFAULT_ONTOLOGY).extract(
+            'Looking for a React developer in Berlin. Budget between 900 and 1200 USD, remote welcome.',
+        );
+        expect(properties).toEqual(expect.arrayContaining([
+            expect.objectContaining({ key: 'budget', operator: 'between', values: ['900', '1200'] }),
+            expect.objectContaining({ key: 'price', operator: 'between', values: ['900', '1200'] }),
+        ]));
+        expect(properties.some(p => p.key === 'budget' && p.operator === 'is')).toBe(false);
+    });
+
+    it('budget X to Y USD emits budget and price between', async () => {
+        const properties = await new PropertyExtractor(DEFAULT_ONTOLOGY).extract(
+            'Budget 900 to 1200 USD for two weeks of React work.',
+        );
+        expect(properties).toEqual(expect.arrayContaining([
+            expect.objectContaining({ key: 'budget', operator: 'between', values: ['900', '1200'] }),
+            expect.objectContaining({ key: 'price', operator: 'between', values: ['900', '1200'] }),
+        ]));
+    });
+
+    it('single budget amount stays exact', async () => {
+        const properties = await new PropertyExtractor(DEFAULT_ONTOLOGY).extract(
+            'Budget: 1200 USD for a React developer.',
+        );
+        expect(properties).toEqual(expect.arrayContaining([
+            expect.objectContaining({ key: 'budget', operator: 'is', values: ['1200'] }),
+        ]));
+    });
+});
