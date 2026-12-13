@@ -4,9 +4,8 @@
  * Scans optimize/ and ui/test/optimize/ for violations.
  */
 
-import { glob } from 'glob';
-import { readFileSync } from 'fs';
-import { join } from 'path';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 
 const ROOT = process.cwd();
 const TARGET_DIRS = [
@@ -19,8 +18,18 @@ const FORBIDDEN_PATTERNS = [
     { regex: /page\.accessibility\.snapshot\(/, desc: 'page.accessibility.snapshot() usage' },
 ];
 
+function collectTsFiles(dir) {
+    if (!existsSync(dir)) return [];
+    return readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
+        if (entry.name === 'node_modules') return [];
+        const full = join(dir, entry.name);
+        return entry.isDirectory() ? collectTsFiles(full)
+            : entry.isFile() && entry.name.endsWith('.ts') ? [full] : [];
+    });
+}
+
 function scanDir(dir) {
-    const files = glob.sync('**/*.ts', { cwd: dir, absolute: true });
+    const files = collectTsFiles(dir);
     let violations = 0;
 
     for (const file of files) {

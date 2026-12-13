@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#84, 2026-12-13):** §1.1–§1.5 executed (#49,
+**Status (#49–#85, 2026-12-13):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -161,6 +161,12 @@ in Met in #84 (`optimize:check` glob import crash,
 `lint:tone` generated `text-white`, param-visibility stale
 vs the decision-1 archival). §1.6/§1.7 remain blocked and
 the T5 re-verdict is still owed.
+**#85** fixes the `pnpm optimize:check` crash recorded at
+#84: its `glob` import was undeclared at the root (resolved
+only via `$HOME/node_modules`) and CJS-incompatible as a
+named ESM import — replaced by a `node:fs` recursive walk
+(positive-controlled). Script-only; §1.6/§1.7 blocked and
+T5 re-verdict still owed.
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -351,7 +357,15 @@ re-verified (2026-12-13, lint:schemas restoration):
 never match); core 1249 tests (2 new seam-role tests);
 `pnpm uisg check` CHECK OK; latency unchanged (14/1/0.7s).
 Optimize/UI suites not re-run (no code in those packages
-changed; the #83 counts stand).
+changed; the #83 counts stand). #85 re-verified
+(2026-12-13, optimize:check import fix; script only):
+`pnpm optimize:check` exit 0 (was crashing at import);
+positive controls pass (planted CSS-class locator and
+`page.accessibility.snapshot()` each fail the check,
+removed after); `pnpm uisg check` CHECK OK;
+`lint:schemas` + `lint:fabricated` exit 0 re-run; latency
+unchanged (14/1/0.7s). Package suites not re-run (script
+only; #84 counts stand).
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -626,7 +640,7 @@ green within core 1217.
 Pairing proven #39, guarded by guided assertion; seeded n=1
 p50 0.7s is instrument proof, not a baseline (re-checked #47,
 #50, #53, #61, #62, #63, #66, #71, #77, #78, #79, #80, #81,
-#82, #83, #84: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
+#82, #83, #84, #85: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
 on 2026-12-13 — no real-user journal has been merged since; #61
 confirmed the probe stays a human-session tool (verbatim participant
 questions over the production preview), so no session was manufactured).
@@ -652,7 +666,7 @@ baseline is claimed; synthetic runs must never be reported as one.
 Repeat per user/session until a distribution exists; only then
 may a ≤ golden-path-baseline claim be made, from those numbers.
 
-### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84)
+### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85)
 
 Unchanged from TODO47 §1.8 / TODO46 §3.10–§3.11: P2.3
 skeleton-fallback production import, TODO41 waiver accelerants,
@@ -686,6 +700,8 @@ recorded; disposition unchanged, nothing started.
 **#83 re-audit:** grep re-run — still no Gate-3 decision
 recorded; disposition unchanged, nothing started.
 **#84 re-audit:** grep re-run — still no Gate-3 decision
+recorded; disposition unchanged, nothing started.
+**#85 re-audit:** grep re-run — still no Gate-3 decision
 recorded; disposition unchanged, nothing started.
 
 ### 1.8 Demo-video readiness: guided tour + community simulation (added #56)
@@ -1032,7 +1048,7 @@ stopgap until T4.
   current cuts still owed, now including
   keep/revise/retire for this coda.
 
-## Verification commands (current at #84; counts in gate baseline)
+## Verification commands (current at #85; counts in gate baseline)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
@@ -1044,6 +1060,7 @@ pnpm --filter @notention/ui exec tsc --noEmit  # UI typecheck 0
 pnpm --filter @notention/ui typecheck:test     # exit 0
 pnpm lint:fabricated                           # exit 0 (#83)
 pnpm lint:schemas                              # exit 0 (#84)
+pnpm optimize:check                            # exit 0 (#85)
 
 # Guided help topics (shipped-effect assertions):
 pnpm --filter @notention/ui exec playwright test \
@@ -1607,7 +1624,8 @@ Met in #84 (lint:schemas restored; core schema enum + lint delegation):
   audit):** `pnpm optimize:check` crashes at import —
   `scripts/check-optimize-locators.mjs:7` named-imports
   `glob` from CJS glob v13 (default-import interop exits 0,
-  "No forbidden locator patterns"; S-sized).
+  "No forbidden locator patterns"; S-sized). **#85 executed
+  this candidate** — see Met in #85.
   `pnpm lint:tone` red — generated `Toast`/`UnifiedSelector`
   use `text-white` ×1 vs baseline 0 (`check:ui` /
   `optimize:ci` lanes; template-vs-baseline decision owed).
@@ -1625,6 +1643,41 @@ Met in #84 (lint:schemas restored; core schema enum + lint delegation):
   re-verdict on the current cuts still owed; no video
   created.
 
+Met in #85 (`optimize:check` glob crash; script-only fix):
+- **Root cause was deeper than CJS interop:**
+  `scripts/check-optimize-locators.mjs` imported `glob`,
+  which the root package does not declare (only
+  `optimize/package.json` ^13.0.6 does); resolution
+  succeeded locally only via `$HOME/node_modules/glob`
+  (parent home), so a fresh CI checkout would fail
+  `ERR_MODULE_NOT_FOUND` and Node 26 fails the CJS named
+  import with `SyntaxError` before any scan. Fix: drop the
+  `glob` import entirely — `collectTsFiles` walks with
+  `node:fs` (`node:` specifiers), skipping `node_modules`
+  directories. Coverage vs the proven glob run: `optimize/`
+  glob covered 806 `.ts` (incl. 79 vendored `node_modules`
+  files now skipped, 360 `dist` declarations retained);
+  `ui/test/optimize/` 49 `.ts` unchanged. Vendored-code
+  scanning was the only coverage dropped.
+- Positive controls (planted, removed after): a CSS-class
+  `locator('.foo')` in `optimize/src/` fails exit 1; a
+  planted `page.accessibility.snapshot()` in
+  `ui/test/optimize/` fails exit 1; clean tree exits 0.
+- Verification: `pnpm optimize:check` exit 0; `pnpm uisg
+  check` CHECK OK; `lint:schemas` + `lint:fabricated`
+  exit 0 re-run. Package suites not re-run (script only;
+  #84 counts stand: core 1249, optimize 315, UI tsc 0).
+- Remaining candidates from #84 unchanged: `shortSha256`
+  misnomer (audit-sized), `lint:tone` generated
+  `text-white`, param-visibility stale check (CI-lane).
+- §1.6 latency re-checked unchanged (14/1/0.7s); §1.7
+  Gate-3 re-audited, still undecided, nothing started.
+  Decision-1 grep re-run: seam-strategy names only in
+  `useStrategyResolver`'s archived-path header; zero
+  shipped UI consumers; keep/no-op unchanged. T5
+  re-verdict on the current cuts still owed; no video
+  created.
+
 Remaining:
 
 Blocked-on summary (#66 — owner matters; no row below is an
@@ -1633,7 +1686,7 @@ engineering task that can be started now):
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked #60) | §1.6 checklist per user (run → export → `import-journal` → `loop latency`) | n>1 distribution before any baseline claim |
-| §1.7 Gate-3 items | Gate-3 decision (none recorded at #84) | record the decision here first | decided scope, then scoped work |
+| §1.7 Gate-3 items | Gate-3 decision (none recorded at #85) | record the decision here first | decided scope, then scoped work |
 | §1.8 T5 re-verdict | user watching the current demo-2026-12-13 cuts | record dated verdict + pacing/caption notes in T5 | verdict recorded before motion polish |
 | §1.8 live second-party segment | T5 verdict on the #81 second-browser coda (executed ahead of verdict, additive after the climax like T4 #61/#79) | record dated verdict in T5: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted #52/#55) | revisit only with layout work | control reachable in a 390px journey |
@@ -1642,7 +1695,7 @@ engineering task that can be started now):
 - Latency baseline claimed only with a real distribution (§1.6;
   instrument join proven #50, external sessions still owed —
   the §1.6 probe path is unblocked by the #60 prod-boot fix).
-- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84).
+- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85).
 - Demo-video review loop (§1.8 T5): #63 verdict recorded and
   rebuild executed; #77 recaptured the full set into
   demo-2026-12-13 (fragment chips fixed at the core); #78
