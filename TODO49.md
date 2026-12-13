@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#85, 2026-12-13):** §1.1–§1.5 executed (#49,
+**Status (#49–#86, 2026-12-13):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -167,6 +167,14 @@ only via `$HOME/node_modules`) and CJS-incompatible as a
 named ESM import — replaced by a `node:fs` recursive walk
 (positive-controlled). Script-only; §1.6/§1.7 blocked and
 T5 re-verdict still owed.
+**#86** aligns `scripts/verify-param-visibility.ts` check 3
+with the shipped reality recorded at #84: it asserted the
+archived `resolveStrategyWithMeta` in the UI hook (decision-1
+archival, #49 §1.3) and passed its first sub-check vacuously
+via a header comment. Check 3 now asserts the shipped
+`useSurfaceVariant` export, core `resolveStrategyWithMeta`,
+and `resolvedParams` construction; check 4 adds the shipped
+UI param-flow tests. §1.6/§1.7 blocked, T5 still owed.
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -365,7 +373,16 @@ positive controls pass (planted CSS-class locator and
 removed after); `pnpm uisg check` CHECK OK;
 `lint:schemas` + `lint:fabricated` exit 0 re-run; latency
 unchanged (14/1/0.7s). Package suites not re-run (script
-only; #84 counts stand).
+only; #84 counts stand). #86 re-verified (2026-12-13,
+param-visibility alignment; script only):
+`pnpm exec tsx scripts/verify-param-visibility.ts` exit 0
+all 4 checks (was red at check 3 vs the decision-1
+archival); positive control: renaming the shipped
+`useSurfaceVariant` export fails check 3 exit 1 (restored);
+core precedence + UI param-flow (7 tests) pass inside
+check 4; `pnpm uisg check` CHECK OK; lint trio
+(`lint:fabricated`, `lint:schemas`, `optimize:check`) exit
+0 re-run; latency unchanged (14/1/0.7s).
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -640,7 +657,7 @@ green within core 1217.
 Pairing proven #39, guarded by guided assertion; seeded n=1
 p50 0.7s is instrument proof, not a baseline (re-checked #47,
 #50, #53, #61, #62, #63, #66, #71, #77, #78, #79, #80, #81,
-#82, #83, #84, #85: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
+#82, #83, #84, #85, #86: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
 on 2026-12-13 — no real-user journal has been merged since; #61
 confirmed the probe stays a human-session tool (verbatim participant
 questions over the production preview), so no session was manufactured).
@@ -666,7 +683,7 @@ baseline is claimed; synthetic runs must never be reported as one.
 Repeat per user/session until a distribution exists; only then
 may a ≤ golden-path-baseline claim be made, from those numbers.
 
-### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85)
+### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86)
 
 Unchanged from TODO47 §1.8 / TODO46 §3.10–§3.11: P2.3
 skeleton-fallback production import, TODO41 waiver accelerants,
@@ -702,6 +719,8 @@ recorded; disposition unchanged, nothing started.
 **#84 re-audit:** grep re-run — still no Gate-3 decision
 recorded; disposition unchanged, nothing started.
 **#85 re-audit:** grep re-run — still no Gate-3 decision
+recorded; disposition unchanged, nothing started.
+**#86 re-audit:** grep re-run — still no Gate-3 decision
 recorded; disposition unchanged, nothing started.
 
 ### 1.8 Demo-video readiness: guided tour + community simulation (added #56)
@@ -1048,7 +1067,7 @@ stopgap until T4.
   current cuts still owed, now including
   keep/revise/retire for this coda.
 
-## Verification commands (current at #85; counts in gate baseline)
+## Verification commands (current at #86; counts in gate baseline)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
@@ -1061,6 +1080,7 @@ pnpm --filter @notention/ui typecheck:test     # exit 0
 pnpm lint:fabricated                           # exit 0 (#83)
 pnpm lint:schemas                              # exit 0 (#84)
 pnpm optimize:check                            # exit 0 (#85)
+pnpm exec tsx scripts/verify-param-visibility.ts  # exit 0 (#86)
 
 # Guided help topics (shipped-effect assertions):
 pnpm --filter @notention/ui exec playwright test \
@@ -1635,6 +1655,7 @@ Met in #84 (lint:schemas restored; core schema enum + lint delegation):
   `useSurfaceVariant` per the hook header); it is a
   `verify.ts` L1 step, so aligning its check to the
   shipped path is the CI-lane fix (decision-1-adjacent).
+  **#86 executed this candidate** — see Met in #86.
 - §1.6 latency re-checked unchanged (14/1/0.7s); §1.7
   Gate-3 re-audited, still undecided, nothing started.
   Decision-1 grep re-run: seam-strategy names only in
@@ -1678,6 +1699,53 @@ Met in #85 (`optimize:check` glob crash; script-only fix):
   re-verdict on the current cuts still owed; no video
   created.
 
+Met in #86 (param-visibility aligned to shipped paths; script-only):
+- `scripts/verify-param-visibility.ts` check 3 asserted
+  the archived seam-strategy API inside the shipped UI
+  hook: `resolveStrategyWithMeta` (absent since the #49
+  §1.3 / decision-1 archival — `useSeamStrategy`/
+  `useResolvedStrategy` archived, zero shipped consumers,
+  hook header records `useSurfaceVariant` as the shipped
+  variant path). Its first sub-check passed vacuously:
+  `ResolvedStrategy` matched the header comment's
+  `useResolvedStrategy` mention, not a return type. As a
+  `scripts/verify.ts` L1 step this kept the CI verify
+  lane red after the #83/#84/#85 gate fixes.
+- Fix: check 3 now asserts the shipped reality — UI hook
+  exports `useSurfaceVariant`; core `ProfileRegistry.base`
+  exposes `resolveStrategyWithMeta`; core
+  `resolutionStrategy` builds `resolvedParams` from
+  `getDefaultProps`. Check 4 adds the shipped UI
+  param-flow suite (`paramFlow.test.tsx`, 7 tests: core
+  resolution → `isAdding` reaches `PropertyEditor`, whose
+  shipped prop flow is `TiptapEditor`/`EditorManager`
+  direct props) beside the core precedence tests
+  (`resolvedParams` from `getDefaultProps`, precedence
+  test :316). Aligning the script to the archival is not
+  a consumer resurrection: decision-1 disposition
+  (keep/no-op; named consumer or expiry still owed at a
+  context/profile turn) is unchanged.
+- Positive control: renaming the `useSurfaceVariant`
+  export fails check 3 exit 1 (hook restored via
+  `git checkout`, untouched in this commit). Script exit
+  0 with all 4 checks green on the clean tree.
+- Verification: script exit 0; `pnpm uisg check` CHECK
+  OK; `lint:fabricated` + `lint:schemas` +
+  `optimize:check` exit 0 re-run; latency unchanged
+  (14/1/0.7s). Script-only change; package suites stand
+  at #84 counts (core precedence + UI param-flow re-run
+  inside check 4).
+- Remaining candidates from #84 unchanged: `shortSha256`
+  misnomer (audit-sized) and `lint:tone` generated
+  `text-white` (now the last recorded red lane).
+- §1.6 latency re-checked unchanged (14/1/0.7s); §1.7
+  Gate-3 re-audited, still undecided, nothing started.
+  Decision-1 grep re-run: seam-strategy names only in
+  `useStrategyResolver`'s archived-path header; zero
+  shipped UI consumers; keep/no-op unchanged. T5
+  re-verdict on the current cuts still owed; no video
+  created.
+
 Remaining:
 
 Blocked-on summary (#66 — owner matters; no row below is an
@@ -1686,7 +1754,7 @@ engineering task that can be started now):
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked #60) | §1.6 checklist per user (run → export → `import-journal` → `loop latency`) | n>1 distribution before any baseline claim |
-| §1.7 Gate-3 items | Gate-3 decision (none recorded at #85) | record the decision here first | decided scope, then scoped work |
+| §1.7 Gate-3 items | Gate-3 decision (none recorded at #86) | record the decision here first | decided scope, then scoped work |
 | §1.8 T5 re-verdict | user watching the current demo-2026-12-13 cuts | record dated verdict + pacing/caption notes in T5 | verdict recorded before motion polish |
 | §1.8 live second-party segment | T5 verdict on the #81 second-browser coda (executed ahead of verdict, additive after the climax like T4 #61/#79) | record dated verdict in T5: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted #52/#55) | revisit only with layout work | control reachable in a 390px journey |
@@ -1695,7 +1763,7 @@ engineering task that can be started now):
 - Latency baseline claimed only with a real distribution (§1.6;
   instrument join proven #50, external sessions still owed —
   the §1.6 probe path is unblocked by the #60 prod-boot fix).
-- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85).
+- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86).
 - Demo-video review loop (§1.8 T5): #63 verdict recorded and
   rebuild executed; #77 recaptured the full set into
   demo-2026-12-13 (fragment chips fixed at the core); #78

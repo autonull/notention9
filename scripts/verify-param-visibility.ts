@@ -52,39 +52,52 @@ function main(): void {
         process.exit(1);
     }
     
-    // 3. Verify resolver passes params through
-    console.log('\n3. Checking resolver passes resolvedParams...');
+    // 3. Verify params flow through the resolution layer.
+    // The UI seam-strategy hooks (useSeamStrategy/useResolvedStrategy) were
+    // archived (TODO49 decision 1 / §1.3); the shipped UI variant path is
+    // useSurfaceVariant, and resolvedParams are produced core-side by
+    // ProfileRegistry.resolveStrategyWithMeta + ResolutionStrategy.
+    console.log('\n3. Checking resolution layer passes resolvedParams...');
     const resolverOutput = run('cat ui/src/hooks/useStrategyResolver.tsx');
     const resolutionOutput = run('cat core/src/ui/resolutionStrategy.ts');
-    
-    if (resolverOutput.includes('ResolvedStrategy')) {
-        console.log('   ✅ Resolver returns ResolvedStrategy (includes resolvedParams)');
+    const registryOutput = run('cat core/src/ui/ProfileRegistry.base.ts');
+
+    if (resolverOutput.includes('export function useSurfaceVariant')) {
+        console.log('   ✅ Shipped UI variant path present (useSurfaceVariant)');
     } else {
-        console.error('   ❌ Resolver does not return ResolvedStrategy');
+        console.error('   ❌ Shipped UI variant path missing (useSurfaceVariant)');
+        process.exit(1);
+    }
+
+    if (registryOutput.includes('resolveStrategyWithMeta')) {
+        console.log('   ✅ ProfileRegistry exposes resolveStrategyWithMeta');
+    } else {
+        console.error('   ❌ ProfileRegistry does not expose resolveStrategyWithMeta');
+        process.exit(1);
+    }
+
+    if (resolutionOutput.includes('getDefaultProps') && resolutionOutput.includes('resolvedParams')) {
+        console.log('   ✅ ResolutionStrategy builds resolvedParams from getDefaultProps');
+    } else {
+        console.error('   ❌ ResolutionStrategy does not build resolvedParams from getDefaultProps');
         process.exit(1);
     }
     
-    if (resolverOutput.includes('resolveStrategyWithMeta')) {
-        console.log('   ✅ Resolver uses resolveStrategyWithMeta for params');
-    } else {
-        console.error('   ❌ Resolver does not use resolveStrategyWithMeta');
-        process.exit(1);
-    }
-    
-    if (resolutionOutput.includes('getDefaultProps')) {
-        console.log('   ✅ ResolutionStrategy uses getDefaultProps for params');
-    } else {
-        console.error('   ❌ ResolutionStrategy does not use getDefaultProps');
-        process.exit(1);
-    }
-    
-    // 4. Run a quick test to verify the param system works
+    // 4. Run tests to verify the param system works (core resolution + shipped UI flow)
     console.log('\n4. Running unit tests to verify param system...');
     try {
         run('pnpm --filter @notention/core test --run src/ui/ProfileRegistry.precedence.test.ts 2>&1 | tail -20');
         console.log('   ✅ Precedence tests pass (params included in ResolvedStrategy)');
     } catch {
         console.error('   ❌ Precedence tests failed');
+        process.exit(1);
+    }
+
+    try {
+        run('pnpm --filter @notention/ui exec vitest run src/tests/integration/paramFlow.test.tsx 2>&1 | tail -20');
+        console.log('   ✅ UI param-flow tests pass (isAdding reaches PropertyEditor)');
+    } catch {
+        console.error('   ❌ UI param-flow tests failed');
         process.exit(1);
     }
     
@@ -96,8 +109,8 @@ function main(): void {
     console.log('  - Component renders "New Property" when isAdding=true');
     console.log('  - Component renders "Edit Property" when isAdding=false');
     console.log('  - Magic button only shown when isAdding=true');
-    console.log('  - Resolver returns resolvedParams including isAdding');
-    console.log('  - User overrides can change isAdding to alter render');
+    console.log('  - Core resolution builds resolvedParams (incl. isAdding) via getDefaultProps');
+    console.log('  - Shipped UI passes isAdding to PropertyEditor (param-flow tests)');
 }
 
 main();
