@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#72, 2026-12-12):** §1.1–§1.5 executed (#49,
+**Status (#49–#73, 2026-12-12):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -66,7 +66,9 @@ passed retries=0, batched by spec group after harness SIGTERM
 on single-invocation runs); latency unchanged. #72 makes
 budget-range extraction range-aware ('Budget between/to X–Y'
 now emits budget between, was is-upper-bound shown Missing);
-typed-vs-offer 0.714 → 0.857; core 1234 tests.
+typed-vs-offer 0.714 → 0.857; core 1234 tests. #73 completes
+the budget family: comparative phrasings now emit budget
+less/greater than (was budget is amount); core 1236 tests.
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -161,7 +163,10 @@ progressiveExtraction/FaultInjection — both pass standalone,
 full suite green on re-run); simulator 82 passed; typed-need
 journey 1/1 retries=0; `pnpm uisg check` CHECK OK;
 typed-vs-offerReact 0.857 (budget satisfied, location only
-missing).
+missing). #73 re-verified (2026-12-12, code fix): core 1236
+tests (2 new budget-comparative tests); simulator 82 passed;
+`pnpm uisg check` CHECK OK; 'budget under 1000' typed variant
+vs offer 0.857 (budget less-than satisfied).
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -789,7 +794,7 @@ stopgap until T4.
 pnpm uisg check                                # the gate (0 findings)
 pnpm uisg analyze --strict                     # must agree with check
 pnpm --filter @notention/optimize test         # 315 tests (+4 skipped)
-pnpm --filter @notention/core test             # 1234 tests
+pnpm --filter @notention/core test             # 1236 tests
 pnpm --filter @notention/ui test               # batched UI suites
 pnpm --filter @notention/ui exec tsc --noEmit  # UI typecheck 0
 pnpm --filter @notention/ui typecheck:test     # exit 0
@@ -964,6 +969,16 @@ Met in #72 (budget-range extraction; no video created):
   typed-vs-offerReact 0.714 → 0.857 with budget matched (only
   location missing); regression tests cover between/to/single
   forms (core 1234; simulator 82; typed-need journey 1/1).
+
+Met in #73 (budget-comparative extraction; no video created):
+- `extractPrices` budget emission mirrors the governing
+  comparative: 'budget under X' → `budget less than X`,
+  'budget over X' → `budget greater than X` (was `budget is X`
+  for every comparative phrasing, via the generic money regex).
+  Range (#72) and single-amount (`budget is`) paths unchanged.
+  Effect: 'budget under 1000 USD' typed variant vs seeded
+  React offer 0.857 (was diluted by exact-budget mismatch).
+  Tests: under/over forms (core 1236; simulator 82; uisg OK).
 
 Remaining:
 

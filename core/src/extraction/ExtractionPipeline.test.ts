@@ -217,3 +217,25 @@ describe('budget range extraction (#72)', () => {
         ]));
     });
 });
+
+describe('budget comparative extraction (#73)', () => {
+    it('budget under X emits budget less than, not is', async () => {
+        const properties = await new PropertyExtractor(DEFAULT_ONTOLOGY).extract(
+            'Budget under 900 USD, React developer needed in Berlin.',
+        );
+        expect(properties).toEqual(expect.arrayContaining([
+            expect.objectContaining({ key: 'budget', operator: 'less than', values: ['900'] }),
+        ]));
+        expect(properties.some(p => p.key === 'budget' && p.operator === 'is')).toBe(false);
+    });
+
+    it('budget over X emits budget greater than, not is', async () => {
+        const properties = await new PropertyExtractor(DEFAULT_ONTOLOGY).extract(
+            'Budget over 900 USD, React developer needed.',
+        );
+        expect(properties).toEqual(expect.arrayContaining([
+            expect.objectContaining({ key: 'budget', operator: 'greater than', values: ['900'] }),
+        ]));
+        expect(properties.some(p => p.key === 'budget' && p.operator === 'is')).toBe(false);
+    });
+});

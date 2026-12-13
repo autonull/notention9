@@ -133,10 +133,18 @@ export function extractPrices(
     if (budgetRange) {
         addProperty(properties, 'budget', 'between', `${budgetRange[1]!.replace(/,/g, '')},${budgetRange[2]!.replace(/,/g, '')}`, confidence, provenance);
     } else if (!hasRange) {
-        const budgetMatch = text.match(REGEX.BUDGET);
-        if (budgetMatch) {
-            const amount = (budgetMatch[1] || budgetMatch[2])!.replace(/,/g, '');
-            addProperty(properties, 'budget', 'is', amount, confidence, provenance);
+        // Comparative amounts keep their operator for budget too
+        // (was: budget is <amount> for under/over phrasings).
+        if (lessThanMatch) {
+            addProperty(properties, 'budget', 'less than', lessThanMatch[2]!.replace(/,/g, ''), confidence, provenance);
+        } else if (greaterThanMatch) {
+            addProperty(properties, 'budget', 'greater than', greaterThanMatch[2]!.replace(/,/g, ''), confidence, provenance);
+        } else {
+            const budgetMatch = text.match(REGEX.BUDGET);
+            if (budgetMatch) {
+                const amount = (budgetMatch[1] || budgetMatch[2])!.replace(/,/g, '');
+                addProperty(properties, 'budget', 'is', amount, confidence, provenance);
+            }
         }
     }
 }
