@@ -3,6 +3,7 @@ import {
     sha256,
     sha256Sync,
     shortSha256,
+    shortContentHash,
     canonicalize,
     computeContentHash,
     verifyContentHash,
@@ -39,23 +40,23 @@ import { rmSync, existsSync } from 'node:fs';
 
 describe('common utilities', () => {
     describe('hashing', () => {
-        it('sha256Sync produces consistent output', () => {
+        it('shortContentHash produces consistent 8-char output', () => {
             const input = 'hello world';
-            const hash1 = sha256Sync(input);
-            const hash2 = sha256Sync(input);
+            const hash1 = shortContentHash(input);
+            const hash2 = shortContentHash(input);
             expect(hash1).toBe(hash2);
-            expect(hash1.length).toBeGreaterThan(0);
+            expect(hash1.length).toBe(8);
+            expect(hash1).toBe(hashString(input).toString(16).padStart(8, '0'));
         });
 
-        it('sha256Sync produces different output for different inputs', () => {
-            expect(sha256Sync('a')).not.toBe(sha256Sync('b'));
+        it('shortContentHash produces different output for different inputs', () => {
+            expect(shortContentHash('a')).not.toBe(shortContentHash('b'));
         });
 
-        it('shortSha256 returns first 16 chars', () => {
+        it('deprecated sha256Sync/shortSha256 aliases match shortContentHash', () => {
             const input = 'test';
-            const short = shortSha256(input);
-            const full = sha256Sync(input);
-            expect(short).toBe(full.slice(0, 16));
+            expect(sha256Sync(input)).toBe(shortContentHash(input));
+            expect(shortSha256(input)).toBe(shortContentHash(input));
         });
 
         it('sha256 (async) produces valid hex', async () => {
@@ -87,7 +88,7 @@ describe('common utilities', () => {
             const obj = { value: 'test', hash: 'old' };
             const hash = computeContentHash(obj);
             expect(hash).not.toBe('old');
-            expect(hash.length).toBe(8); // shortSha256 returns 8 chars
+            expect(hash.length).toBe(8); // shortContentHash returns 8 chars
         });
 
         it('verifyContentHash returns true for matching hash', () => {

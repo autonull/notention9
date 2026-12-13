@@ -1,6 +1,6 @@
 import type { Note, Property, OntologyNode, OntologyAttribute } from '../../types/index.js';
 import type { SuggestionRule, RuleCondition, RuleAction, SuggestionEvidence, NoteSuggestion } from './types.js';
-import { shortSha256 } from '../../utils/common.js';
+import { shortContentHash } from '../../utils/common.js';
 
 export function evaluateCondition(note: Note, condition: RuleCondition): boolean {
   switch (condition.type) {
@@ -183,7 +183,7 @@ function findAttribute(ontology: OntologyNode[], key: string): OntologyAttribute
 
 function generateSuggestionId(noteId: string, ruleId: string, action: RuleAction): string {
   const content = `${noteId}|${ruleId}|${JSON.stringify(action)}`;
-  return `sugg-${shortSha256(content)}`;
+  return `sugg-${shortContentHash(content)}`;
 }
 
 export function getDefaultRules(): SuggestionRule[] {

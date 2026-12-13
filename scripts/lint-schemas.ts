@@ -8,7 +8,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { 
     canonicalize, 
-    shortSha256, 
+    shortContentHash, 
     getSeamDefinitionsPath,
     getCaseManifestPath,
     readJsonFile,
@@ -67,7 +67,7 @@ function lintSeamDefinitions(): LintResult {
         }
         
         // Verify hash
-        const computedHash = shortSha256(canonicalize({ 
+        const computedHash = shortContentHash(canonicalize({ 
             version: data.version, 
             generatedAt: data.generatedAt, 
             strategies: data.strategies, 
@@ -104,7 +104,7 @@ function lintCaseManifest(): LintResult {
         }
         
         // Verify hash via core's canonical verification (real SHA256 over
-        // id-sorted cases, as generated — shortSha256 is a 32-bit Java hash
+        // id-sorted cases, as generated — shortContentHash is a 32-bit Java hash
         // and can never match the manifest hash)
         const verification = verifyManifest();
         if (!verification.valid) {

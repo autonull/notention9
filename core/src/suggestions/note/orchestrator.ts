@@ -14,7 +14,7 @@ import { RelatedSource, createRelatedSource } from './sources/related.js';
 import { LlmSource, createLlmSource, type LlmSourceConfig } from './sources/llm.js';
 import { reshapeSuggestions, createDefaultReshapeOps } from './reshape.js';
 import { verifyAllSuggestions, filterValidSuggestions, type VerificationContext } from './verify.js';
-import { shortSha256, generateId } from '../../utils/common.js';
+import { shortContentHash, generateId } from '../../utils/common.js';
 import type {
   SuggestionState,
   SuggestionStateStore,
@@ -213,7 +213,7 @@ export class SuggestionOrchestrator extends EventEmitter {
         };
       }
 
-      const generationId = `gen-${shortSha256(`${note.id}|${trigger}|${Date.now()}`)}`;
+      const generationId = `gen-${shortContentHash(`${note.id}|${trigger}|${Date.now()}`)}`;
       const result = await this.runGeneration(note, trigger, generationId, controller.signal);
       this.lastGenerationHash.set(note.id, contentHash);
       this.lastGenerationId.set(note.id, generationId);
@@ -244,7 +244,7 @@ export class SuggestionOrchestrator extends EventEmitter {
   }
 
   private contentHash(note: Note): string {
-    return shortSha256(`${note.content}|${note.properties.map(p => `${p.key}:${p.operator}:${p.values.join(',')}`).sort().join(';')}|${note.tags.sort().join(',')}`);
+    return shortContentHash(`${note.content}|${note.properties.map(p => `${p.key}:${p.operator}:${p.values.join(',')}`).sort().join(';')}|${note.tags.sort().join(',')}`);
   }
 
   /** Build sources from the current environment snapshot. Stateless sources only. */

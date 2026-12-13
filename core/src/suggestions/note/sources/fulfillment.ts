@@ -3,7 +3,7 @@ import type { SuggestionGenerationContext, NoteSuggestion, SourcePlugin } from '
 import { SkillPatternMatcher, type SkillDefinition } from '../../../skills/skillPatternMatcher.js';
 import { MatchEngine } from '../../../matching/MatchEngine.js';
 import { generateCounterfactualSuggestions } from '../counterfactual.js';
-import { shortSha256 } from '../../../utils/common.js';
+import { shortContentHash } from '../../../utils/common.js';
 import { findMatchingNotes, isRequestNote, isOfferNote, createSuggestionMatchEngine } from '../suggestionMatching.js';
 
 export class FulfillmentSource implements SourcePlugin {
@@ -102,7 +102,7 @@ export class FulfillmentSource implements SourcePlugin {
 }
 
 function generateSuggestionId(noteId: string, skillId: string, suffix: string): string {
-  return `sugg-${shortSha256(`${noteId}|${skillId}|${suffix}`)}`;
+  return `sugg-${shortContentHash(`${noteId}|${skillId}|${suffix}`)}`;
 }
 
 export function createFulfillmentSource(ontology: OntologyNode[], skills: SkillDefinition[] = [], notes: Note[] = []): FulfillmentSource {

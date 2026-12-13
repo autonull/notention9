@@ -1,7 +1,7 @@
 import type { Note, OntologyNode } from '../../../types/index.js';
 import type { SuggestionGenerationContext, NoteSuggestion, SourcePlugin } from '../types.js';
 import { MatchEngine } from '../../../matching/MatchEngine.js';
-import { shortSha256 } from '../../../utils/common.js';
+import { shortContentHash } from '../../../utils/common.js';
 import { findMatchingNotes, isRequestNote, isOfferNote, createSuggestionMatchEngine, type MatchableNote } from '../suggestionMatching.js';
 
 export interface SuggestionRelatedNote {
@@ -89,7 +89,7 @@ export class RelatedSource implements SourcePlugin {
 }
 
 function generateSuggestionId(noteId: string, relatedNoteId: string, matchType: string): string {
-  return `sugg-${shortSha256(`${noteId}|${relatedNoteId}|${matchType}`)}`;
+  return `sugg-${shortContentHash(`${noteId}|${relatedNoteId}|${matchType}`)}`;
 }
 
 export function createRelatedSource(ontology: OntologyNode[], allNotes: Note[]): RelatedSource {

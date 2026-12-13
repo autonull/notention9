@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#87, 2026-12-13):** §1.1–§1.5 executed (#49,
+**Status (#49–#88, 2026-12-13):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -181,6 +181,16 @@ in 31 files (29 generated + hand MatchItem/MatchCard);
 it now uses the shipped `--app-text-on-accent` token at
 template + copies, and the tone baseline shrinks by the
 one hand-file line. §1.6/§1.7 blocked, T5 still owed.
+**#88** executes the `shortSha256` misnomer candidate from
+#84 in rename-only form: the 32-bit fingerprint loop (a
+duplicate of `hashString`) is now honestly named
+`shortContentHash`, all internal consumers migrated, old
+names kept as deprecated aliases — every hash value is
+byte-identical (golden-checked; seam-definitions hash
+still validates in situ). No recorded engineering
+candidates remain beyond the blocked table.
+
+**Gate baseline (verified 2026-12-11, #49):**
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -397,6 +407,14 @@ layers lints + UI tsc + typecheck:test + journeys subset
 optimize 315 (+4 skipped); generated+hand
 MatchCard/MatchItem suites 25 passed; latency unchanged
 (14/1/0.7s). Core not re-run (no core change; 1249 stands).
+#88 re-verified (2026-12-13, shortContentHash rename;
+behavior-preserving): core 1249 passed (hashing tests
+renamed 1:1 + alias-equivalence); golden values identical
+pre/post (`''`→`00000000`, `test`→`00364492`, unicode and
+5000-char samples match); `lint:schemas` exit 0 (seam
+hash `21539e64` still validates under the new name); core
+build exit 0; UI tsc 0 against rebuilt dist; `pnpm uisg
+check` CHECK OK; latency unchanged (14/1/0.7s).
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -671,7 +689,7 @@ green within core 1217.
 Pairing proven #39, guarded by guided assertion; seeded n=1
 p50 0.7s is instrument proof, not a baseline (re-checked #47,
 #50, #53, #61, #62, #63, #66, #71, #77, #78, #79, #80, #81,
-#82, #83, #84, #85, #86, #87: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
+#82, #83, #84, #85, #86, #87, #88: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
 on 2026-12-13 — no real-user journal has been merged since; #61
 confirmed the probe stays a human-session tool (verbatim participant
 questions over the production preview), so no session was manufactured).
@@ -697,7 +715,7 @@ baseline is claimed; synthetic runs must never be reported as one.
 Repeat per user/session until a distribution exists; only then
 may a ≤ golden-path-baseline claim be made, from those numbers.
 
-### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87)
+### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88)
 
 Unchanged from TODO47 §1.8 / TODO46 §3.10–§3.11: P2.3
 skeleton-fallback production import, TODO41 waiver accelerants,
@@ -737,6 +755,8 @@ recorded; disposition unchanged, nothing started.
 **#86 re-audit:** grep re-run — still no Gate-3 decision
 recorded; disposition unchanged, nothing started.
 **#87 re-audit:** grep re-run — still no Gate-3 decision
+recorded; disposition unchanged, nothing started.
+**#88 re-audit:** grep re-run — still no Gate-3 decision
 recorded; disposition unchanged, nothing started.
 
 ### 1.8 Demo-video readiness: guided tour + community simulation (added #56)
@@ -1083,7 +1103,7 @@ stopgap until T4.
   current cuts still owed, now including
   keep/revise/retire for this coda.
 
-## Verification commands (current at #87; counts in gate baseline)
+## Verification commands (current at #88; counts in gate baseline)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
@@ -1656,7 +1676,8 @@ Met in #84 (lint:schemas restored; core schema enum + lint delegation):
   semantics = real SHA256 + regenerate seam-definitions +
   update pinned tests + audit any persisted `sugg-` IDs.
   #84 takes the surgical alternative only: stop using it
-  where real SHA256 is required.
+  where real SHA256 is required. **#88 executed this
+  candidate** in rename-only form — see Met in #88.
 - **Observed candidates, not taken (red lanes from the #84
   audit):** `pnpm optimize:check` crashes at import —
   `scripts/check-optimize-locators.mjs:7` named-imports
@@ -1811,6 +1832,59 @@ Met in #87 (tone avatar tokenized at template; uisg template + copies):
   re-verdict on the current cuts still owed; no video
   created.
 
+Met in #88 (`shortContentHash` rename; behavior-preserving):
+- **Audit:** `sha256Sync` was a duplicate of `hashString`
+  (identical multiply-by-31 loop; `sha256Sync(s)` ==
+  `hashString(s)` hex on every sample incl. empty/unicode/
+  5000-char) mislabelled as SHA256, and `shortSha256` was
+  its `.slice(0,16)` — always 8 chars. Consumers are all
+  internal: `computeContentHash` (`canonicalize.ts`,
+  test-only consumers), suggestion IDs (`sugg-`/`gen-` in
+  `suggestions/note/{orchestrator,rules,counterfactual,
+  sources/{fulfillment,llm,related}}`), seam-definitions
+  hash (`scripts/generate-definitions.ts` + the
+  `lint:schemas` seam section; `strategyLoader` freshness
+  is structural only and does not recompute). The
+  integrity-grade need already has a real home: async
+  `sha256()` and the manifest's own SHA256 (`caseManifest`,
+  delegated since #84). No persisted `sugg-` references
+  exist in `ui/src`.
+- **Fix (rename-only, zero value change):**
+  `shortContentHash` added on the single `hashString`
+  loop with honest JSDoc (32-bit fingerprint, not
+  cryptographic; persisted-contract values);
+  `sha256Sync`/`shortSha256` kept as `@deprecated`
+  aliases delegating to it (public via `./utils/common`
+  barrel in both node/browser entries — no API break).
+  All internal consumers migrated (canonicalize,
+  6 suggestion files, generate-definitions, lint-schemas
+  seam check). Tests renamed 1:1 in `common.test.ts`
+  (length-8 assertion kept, now against `hashString` hex)
+  plus alias-equivalence.
+- **Golden proof:** pre/post values identical (`''` →
+  `00000000`, `test` → `00364492`, `hello world` →
+  `6aefe2c4`, unicode, 5000-char); aliases equal the new
+  name on all samples; `lint:schemas` exit 0 proves the
+  committed seam hash `21539e64` still validates in situ
+  under the new name (no regeneration, no `.json` churn).
+- Verification: core 1249 passed; core build exit 0; UI
+  tsc 0 against rebuilt dist; `pnpm uisg check` CHECK OK;
+  latency unchanged (14/1/0.7s). Optimize suite not
+  re-run (no optimize code changed; 315 stands).
+- No recorded engineering candidates remain open beyond
+  the blocked-on table (the #84 candidate list is now
+  fully executed: #84 schemas except this item, #85
+  optimize:check, #86 param-visibility, #87 lint:tone,
+  #88 this rename). Alias removal is a recorded future
+  API-cleanup candidate, not taken here (public barrel).
+- §1.6 latency re-checked unchanged (14/1/0.7s); §1.7
+  Gate-3 re-audited, still undecided, nothing started.
+  Decision-1 grep re-run: seam-strategy names only in
+  `useStrategyResolver`'s archived-path header; zero
+  shipped UI consumers; keep/no-op unchanged. T5
+  re-verdict on the current cuts still owed; no video
+  created.
+
 Remaining:
 
 Blocked-on summary (#66 — owner matters; no row below is an
@@ -1819,7 +1893,7 @@ engineering task that can be started now):
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked #60) | §1.6 checklist per user (run → export → `import-journal` → `loop latency`) | n>1 distribution before any baseline claim |
-| §1.7 Gate-3 items | Gate-3 decision (none recorded at #87) | record the decision here first | decided scope, then scoped work |
+| §1.7 Gate-3 items | Gate-3 decision (none recorded at #88) | record the decision here first | decided scope, then scoped work |
 | §1.8 T5 re-verdict | user watching the current demo-2026-12-13 cuts | record dated verdict + pacing/caption notes in T5 | verdict recorded before motion polish |
 | §1.8 live second-party segment | T5 verdict on the #81 second-browser coda (executed ahead of verdict, additive after the climax like T4 #61/#79) | record dated verdict in T5: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted #52/#55) | revisit only with layout work | control reachable in a 390px journey |
@@ -1828,7 +1902,7 @@ engineering task that can be started now):
 - Latency baseline claimed only with a real distribution (§1.6;
   instrument join proven #50, external sessions still owed —
   the §1.6 probe path is unblocked by the #60 prod-boot fix).
-- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87).
+- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88).
 - Demo-video review loop (§1.8 T5): #63 verdict recorded and
   rebuild executed; #77 recaptured the full set into
   demo-2026-12-13 (fragment chips fixed at the core); #78

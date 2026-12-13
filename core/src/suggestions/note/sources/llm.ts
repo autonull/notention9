@@ -3,7 +3,7 @@ import type { SuggestionGenerationContext, NoteSuggestion, SourcePlugin } from '
 import { PropertyExtractor } from '../../../notes/propertyExtractor/PropertyExtractor.js';
 import { redactPIIForTransport } from '../../../utils/piiRedaction.js';
 import { CapabilityManager, type CapabilityType } from '../../../security/CapabilityManager.js';
-import { shortSha256 } from '../../../utils/common.js';
+import { shortContentHash } from '../../../utils/common.js';
 
 export interface LlmClient {
   complete(prompt: string, options?: { temperature?: number; maxTokens?: number }): Promise<string>;
@@ -170,7 +170,7 @@ Only suggest for properties where you have reasonable confidence.`;
 }
 
 function generateSuggestionId(noteId: string, key: string, source: string): string {
-  return `sugg-${shortSha256(`${noteId}|${key}|${source}`)}`;
+  return `sugg-${shortContentHash(`${noteId}|${key}|${source}`)}`;
 }
 
 export function createLlmSource(config: LlmSourceConfig): LlmSource {

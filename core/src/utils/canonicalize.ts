@@ -3,7 +3,7 @@
  * Object canonicalization and content hashing
  */
 
-import { shortSha256 } from './hashing.js';
+import { shortContentHash } from './hashing.js';
 
 // ============================================================================
 // Canonicalization
@@ -22,7 +22,7 @@ export function canonicalize(obj: unknown): string {
 /** Compute content hash for an object (excludes 'hash' field) */
 export function computeContentHash<T extends { hash?: string }>(obj: T): string {
     const { hash, ...rest } = obj;
-    return shortSha256(canonicalize(rest));
+    return shortContentHash(canonicalize(rest));
 }
 
 /** Verify content hash matches */

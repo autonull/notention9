@@ -9,7 +9,7 @@
 import { 
     getProjectRoot, 
     canonicalize, 
-    shortSha256, 
+    shortContentHash, 
     getGeneratedDir, 
     getSeamDefinitionsPath,
     writeJsonFile 
@@ -143,7 +143,7 @@ async function main() {
     };
 
     // Compute content hash
-    output.hash = shortSha256(canonicalize({ version: 1, generatedAt: output.generatedAt, strategies, seams }));
+    output.hash = shortContentHash(canonicalize({ version: 1, generatedAt: output.generatedAt, strategies, seams }));
 
     // Write JSON output
     writeJsonFile(OUTPUT_FILE, output);

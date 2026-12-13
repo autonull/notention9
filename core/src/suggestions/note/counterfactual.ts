@@ -1,7 +1,7 @@
 import type { Note, Property, OntologyNode } from '../../types/index.js';
 import { MatchEngine } from '../../matching/MatchEngine.js';
 import type { NoteSuggestion, SuggestionEvidence } from './types.js';
-import { shortSha256 } from '../../utils/common.js';
+import { shortContentHash } from '../../utils/common.js';
 
 export interface WidenCandidate {
   property: Property;
@@ -230,5 +230,5 @@ export function generateCounterfactualSuggestions(
 }
 
 function generateSuggestionId(noteId: string, propertyKey: string, suffix: string): string {
-  return `sugg-${shortSha256(`${noteId}|${propertyKey}|${suffix}`)}`;
+  return `sugg-${shortContentHash(`${noteId}|${propertyKey}|${suffix}`)}`;
 }
