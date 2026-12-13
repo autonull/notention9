@@ -44,6 +44,72 @@ describe('property merge', () => {
         expect(deterministic.properties.some(p => p.key === 'intent')).toBe(true);
     });
 
+    it('re-derives properties as typed text grows instead of freezing mid-typing fragments (#77)', async () => {
+        const [seed] = buildDemoWorkspace(0);
+        const fresh = {...seed, properties: [], content: ''};
+        const text = 'Looking for a React developer in Berlin. Two weeks of work, flexible hours. Budget between 900 and 1200 USD, remote welcome.';
+
+        // Autosave runs per keystroke, so every prefix is extracted in turn;
+        // the final state must equal extracting the finished text at once.
+        let typed = fresh;
+        for (let i = 1; i <= text.length; i++) {
+            typed = await NotePipeline.updateContent(typed, `<p>${text.slice(0, i)}</p>`);
+        }
+        const single = await NotePipeline.updateContent(fresh, `<p>${text}</p>`);
+
+        expect(typed.properties).toHaveLength(single.properties.length);
+        for (const property of single.properties) {
+            const derived = typed.properties.find(p => p.key === property.key);
+            expect(derived?.operator).toBe(property.operator);
+            expect(derived?.values).toEqual(property.values);
+        }
+        expect(typed.properties.find(p => p.key === 'role')?.values).toEqual(['React developer']);
+        expect(typed.properties.find(p => p.key === 'need')?.values).toEqual(['React developer']);
+        expect(typed.properties.find(p => p.key === 'location')?.values).toEqual(['Berlin']);
+        expect(typed.properties.find(p => p.key === 'budget')?.values).toEqual(['900', '1200']);
+    });
+
+    it('drops derived properties the edited text no longer states (#77)', async () => {
+        const [seed] = buildDemoWorkspace(0);
+        const derived = await NotePipeline.updateContent(
+            {...seed, properties: [], content: ''},
+            '<p>Looking for a React developer in Berlin. Budget between 900 and 1200 USD.</p>'
+        );
+        expect(derived.properties.some(p => p.key === 'location')).toBe(true);
+
+        const edited = await NotePipeline.updateContent(derived, '<p>Looking for a React developer.</p>');
+
+        expect(edited.properties.some(p => p.key === 'location')).toBe(false);
+        expect(edited.properties.some(p => p.key === 'budget')).toBe(false);
+        expect(edited.properties.find(p => p.key === 'role')?.values).toEqual(['React developer']);
+    });
+
+    it('does not let implicit extraction displace carried properties (#77)', async () => {
+        const [note] = buildDemoWorkspace(0);
+
+        const updated = await NotePipeline.updateContent(note, '<p>Looking for a developer in Berlin</p>');
+
+        expect(updated.properties.find(p => p.key === 'skill')?.values).toEqual(['React']);
+    });
+
+    it('lets a stated property win over implicit extraction, on later saves too (#77)', async () => {
+        const [seed] = buildDemoWorkspace(0);
+        const fresh = {...seed, properties: [], content: ''};
+
+        // A derived value, then stated explicitly by the user.
+        const derived = await NotePipeline.updateContent(fresh, '<p>Looking for a developer</p>');
+        const stated = await NotePipeline.updateContent(derived, `<p>Looking for a developer</p><p>${SPAN('role', 'wizard')}</p>`);
+        expect(stated.properties.find(p => p.key === 'role')?.values).toEqual(['wizard']);
+
+        // The stated value is no longer derived, so re-extraction from
+        // changed prose cannot silently replace or drop it.
+        const edited = await NotePipeline.updateContent(stated, '<p>Looking for a React developer in Berlin</p>');
+        expect(edited.properties.find(p => p.key === 'role')?.values).toEqual(['wizard']);
+
+        const withSpan = await NotePipeline.updateContent(fresh, `<p>Budget between 900 and 1200 USD</p><p>${SPAN('budget', '500')}</p>`);
+        expect(withSpan.properties.find(p => p.key === 'budget')?.values).toEqual(['500']);
+    });
+
     it('removes a property from the note and its content', async () => {
         const [note] = buildDemoWorkspace(0);
         const withProperty = {...note, content: `<p>Prose.</p><p>${SPAN('status', 'open')}</p>`};

@@ -36,13 +36,25 @@ export const isTemporalKey = (key: string): boolean =>
 export const isSpatialKey = (key: string): boolean =>
   isKeyInSet(key, SPATIAL_KEYS, SPATIAL_SUFFIXES, SPATIAL_SNAKE_SUFFIXES);
 
+/** Provenances produced by deriving properties from note text on every save. */
+const DERIVED_PROVENANCES = new Set(['deterministic', 'pattern', 'ontology-key', 'ai', 'fuzzy']);
+const isDerived = (property: Property): boolean =>
+  property.provenance !== undefined && DERIVED_PROVENANCES.has(property.provenance);
+
 /**
  * Merges the properties a note carries with the ones its content states.
- * Content wins for the keys it names; the note keeps everything else.
+ * Explicit (content-stated) properties win for their keys. Implicit
+ * (text-derived) properties replace previously derived ones — so a value
+ * extracted from an earlier, shorter text (mid-typing fragments like
+ * `role=a`) cannot freeze — but never displace stated or carried
+ * properties. Derived properties the current text no longer yields are
+ * dropped instead of lingering.
  */
 export const mergeProperties = (existing: Property[], explicit: Property[], implicit: Property[]): Property[] => {
   const merged: Property[] = [];
   const positions = new Map<string, number>();
+  const carriedDerived = new Set(existing.filter(isDerived).map(property => property.key));
+  const derivedWritten = new Set<string>();
 
   const put = (property: Property, overwrite: boolean) => {
     const at = positions.get(property.key);
@@ -51,15 +63,23 @@ export const mergeProperties = (existing: Property[], explicit: Property[], impl
       merged.push(property);
       return;
     }
-    const existing = merged[at];
-    if (overwrite && existing) merged[at] = { ...existing, operator: property.operator, values: property.values };
+    const current = merged[at];
+    if (overwrite && current) {
+      merged[at] = {...current, operator: property.operator, values: property.values, provenance: property.provenance, confidence: property.confidence};
+    }
   };
 
   existing.forEach(property => put(property, false));
   explicit.forEach(property => put(property, true));
-  implicit.forEach(property => put(property, false));
+  implicit.forEach(property => {
+    const at = positions.get(property.key);
+    const replacesCarried = at !== undefined && carriedDerived.has(property.key) && !derivedWritten.has(property.key)
+      && merged[at] !== undefined && isDerived(merged[at]!);
+    if (at === undefined || replacesCarried) derivedWritten.add(property.key);
+    put(property, replacesCarried);
+  });
 
-  return merged;
+  return merged.filter(property => !carriedDerived.has(property.key) || derivedWritten.has(property.key) || !isDerived(property));
 };
 
 export const arePropertiesEqual = (p1: Property | null, p2: Property | null): boolean => {

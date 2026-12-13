@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#76, 2026-12-13):** §1.1–§1.5 executed (#49,
+**Status (#49–#77, 2026-12-13):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -79,8 +79,16 @@ raw-HTML match-card excerpt found by frame verification (uisg
 template strip + regeneration-salvaged copies; tour/loop
 recaptured, strip frame-verified); journeys re-verified
 post-#72/#73 (38 passed). Fragment property chips from
-mid-typing extraction recorded as a deferred defect (user
-direction: no extraction focus; T5 review later).
+mid-typing extraction recorded as a deferred defect there.
+#77 executes that deferred defect: `mergeProperties` now
+replaces previously derived (provenance-tagged) properties
+with fresh extraction instead of freezing first-seen
+fragments — sequential per-keystroke typing of the tour
+sentence (`role=a`, `need=Re`, `location=Be`, `budget=900,1`
+reproduced) now ends identical to single-shot extraction,
+while stated/carried properties still win over implicit;
+core 1240 tests. Loop+tour+check recaptured + stitch into
+demo-2026-12-13, chips/explanation frames verified clean.
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -192,6 +200,15 @@ retries=0 (golden/typed/capture trio; ontology/labels/
 next-steps/match-respond-mobile); optimize 315 passed; UI
 MatchCard/MatchItem generated tests 20 passed; `uisg check`
 CHECK OK; tour+loop recaptured 1/1 into demo-2026-12-13.
+#77 re-verified (2026-12-13, code fix + capture): core 1240
+tests (4 new merge tests; sequential/stale tests fail
+pre-fix); simulator 82 passed; optimize 315 passed; UI
+`tsc --noEmit` + `typecheck:test` 0; `pnpm uisg check`
+CHECK OK; typed-need journey 1/1 retries=0; demo-video
+capture loop+tour+check 3/3 + stitch 1/1 into
+demo-2026-12-13 (`01-` 41.1s, `02-` 9.0s, `03-` 35.0s,
+`04-` 52.0s, demo 50.1s; local), fragment-free chips and
+explanation frame-verified; latency unchanged (14/1/0.7s).
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -465,8 +482,8 @@ green within core 1217.
 
 Pairing proven #39, guarded by guided assertion; seeded n=1
 p50 0.7s is instrument proof, not a baseline (re-checked #47,
-#50, #53, #61, #62, #63, #66, #71: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
-on 2026-12-12 — no real-user journal has been merged since; #61
+#50, #53, #61, #62, #63, #66, #71, #77: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
+on 2026-12-13 — no real-user journal has been merged since; #61
 confirmed the probe stays a human-session tool (verbatim participant
 questions over the production preview), so no session was manufactured).
 **#50 instrument join executed:** the match-explanations journey
@@ -491,7 +508,7 @@ baseline is claimed; synthetic runs must never be reported as one.
 Repeat per user/session until a distribution exists; only then
 may a ≤ golden-path-baseline claim be made, from those numbers.
 
-### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71)
+### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77)
 
 Unchanged from TODO47 §1.8 / TODO46 §3.10–§3.11: P2.3
 skeleton-fallback production import, TODO41 waiver accelerants,
@@ -510,7 +527,9 @@ still no Gate-3 decision recorded; disposition unchanged, nothing
 started. **#66 re-audit:** grep re-run over TODO46/TODO47/TODO49 —
 still no Gate-3 decision recorded; disposition unchanged, nothing
 started. **#71 re-audit:** grep re-run — still no Gate-3 decision
-recorded; disposition unchanged, nothing started.
+recorded; disposition unchanged, nothing started. **#77
+re-audit:** grep re-run — still no Gate-3 decision recorded;
+disposition unchanged, nothing started.
 
 ### 1.8 Demo-video readiness: guided tour + community simulation (added #56)
 
@@ -812,6 +831,12 @@ stopgap until T4.
   stitch pass, new cuts local only. User re-verdict on the new
   cuts still owed; a live second-party segment remains
   undemonstrated beyond the sim segment in `04-`.
+  **#77:** the #76 deferred fragment-chips defect is fixed
+  in core (replace-not-merge for derived properties, see
+  acceptance below) and both capture spines recaptured into
+  demo-2026-12-13 frame-verified clean (full-value chips and
+  explanation). User re-verdict on the current cuts still
+  owed; no motion polish or live second-party segment before it.
 
 ## Verification commands (current at #66; counts in gate baseline)
 
@@ -819,7 +844,7 @@ stopgap until T4.
 pnpm uisg check                                # the gate (0 findings)
 pnpm uisg analyze --strict                     # must agree with check
 pnpm --filter @notention/optimize test         # 315 tests (+4 skipped)
-pnpm --filter @notention/core test             # 1236 tests
+pnpm --filter @notention/core test             # 1240 tests
 pnpm --filter @notention/ui test               # batched UI suites
 pnpm --filter @notention/ui exec tsc --noEmit  # UI typecheck 0
 pnpm --filter @notention/ui typecheck:test     # exit 0
@@ -1041,6 +1066,32 @@ Met in #76 (HTML excerpt strip + frame verification):
   the narrow popover (layout artifact, values correct).
 - Post-#72/#73 journey re-verification: 38 passed retries=0.
 
+Met in #77 (fragment chips replaced, not frozen; core fix + recapture):
+- `mergeProperties` tiers by provenance: explicit (content-stated)
+  properties win for their keys; implicit (text-derived) properties
+  replace previously derived ones (`deterministic`/`pattern`/
+  `ontology-key`/`ai`/`fuzzy`) and derived keys the current text no
+  longer yields are dropped; carried/user properties are never
+  displaced by implicit extraction, and a stated property keeps its
+  stated provenance so later re-extraction cannot replace it.
+  Reproduced pre-fix by sequential per-keystroke autosave of the
+  tour sentence ending `role=a`, `need=Re`, `location=Be`,
+  `budget=900,1` (implicit never overwrote existing, so the first
+  fragment won); post-fix the same sequence ends identical to
+  single-shot extraction of the finished text. Regression tests:
+  sequential-equals-single-shot, stale-derived drop, carried-wins,
+  stated-wins-and-stays (core 1240; first two fail pre-fix).
+- Loop+tour+check recaptured + stitch into demo-2026-12-13
+  (`01-` 41.1s, `02-` 9.0s, `03-` 35.0s, `04-` 52.0s, demo 50.1s;
+  local only), frame-verified: chips `role/service/need/skill =
+  React developer`, `location = Berlin`, `budget/price = 900, 1200`;
+  explanation quotes the full values. (Budget lines still wrap in
+  the narrow popover — the #76 layout artifact, values correct.)
+- §1.6 latency re-checked unchanged (14/1/0.7s, seeded n=1);
+  §1.7 Gate-3 re-audited, still undecided, nothing started.
+  T5 re-verdict on the current cuts remains the gate for motion
+  polish and any live second-party segment.
+
 Remaining:
 
 Blocked-on summary (#66 — owner matters; no row below is an
@@ -1050,7 +1101,7 @@ engineering task that can be started now):
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked #60) | §1.6 checklist per user (run → export → `import-journal` → `loop latency`) | n>1 distribution before any baseline claim |
 | §1.7 Gate-3 items | Gate-3 decision (none recorded at #66) | record the decision here first | decided scope, then scoped work |
-| §1.8 T5 re-verdict | user watching the #63 cuts | record dated verdict + pacing/caption notes in T5 | verdict recorded before motion polish |
+| §1.8 T5 re-verdict | user watching the current demo-2026-12-13 cuts | record dated verdict + pacing/caption notes in T5 | verdict recorded before motion polish |
 | §1.8 live second-party / live-typed segments | T5 verdict + next video request (#64/#65: no video created) | tour live-typed segment in scene (#70); second-party segment only on a video request | segment in a cut with shipped-effect assertions |
 | Decision-5 layout-fixed residual | a layout change (accepted #52/#55) | revisit only with layout work | control reachable in a 390px journey |
 | Decision-1 resolver keep | a funded shipped consumer | grep obligation at context/profile continuations | named consumer + journey, or expiry decision |
@@ -1058,10 +1109,12 @@ engineering task that can be started now):
 - Latency baseline claimed only with a real distribution (§1.6;
   instrument join proven #50, external sessions still owed —
   the §1.6 probe path is unblocked by the #60 prod-boot fix).
-- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66).
+- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77).
 - Demo-video review loop (§1.8 T5): #63 verdict recorded and
-  rebuild executed; user re-verdict (pacing/caption notes with
-  date) on the #63 cuts still owed here before motion polish.
+  rebuild executed; #77 recaptured the full set into
+  demo-2026-12-13 (fragment chips fixed at the core). User
+  re-verdict (pacing/caption notes with date) on the current
+  cuts still owed here before motion polish.
   A live second-party publish remains undemonstrated (seeded
   offer). Draft viewing files exist on disk, uncommitted, per
   #56 direction.
