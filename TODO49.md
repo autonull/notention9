@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#78, 2026-12-13):** §1.1–§1.5 executed (#49,
+**Status (#49–#79, 2026-12-13):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -100,6 +100,16 @@ Frames verified: full explanation readable in-card, budget
 lines wrap with correct values (the #76 clip artifact is
 gone). Decision-1 grep obligation re-run: archived
 seam-strategy resolution still has zero shipped consumers.
+#79 adds the live second-party coda to the tour scene
+(after the matched-receipt climax, spine unchanged before
+it): publish the typed request through the shipped
+disclosure flow, a second party's offer arrives in the live
+network feed, Save forks it locally, and it matches the
+request in Matches (86% frame-verified). Tour 35s → 53s,
+extended cut 70s; first capture attempt failed on the
+network sheet staying open over notes (Esc-close added).
+Fork title wart observed: kind-1 forks are "Fork of
+Untitled" (`convertEventToNote` carries no title).
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -229,6 +239,13 @@ help-guided-actions) 54 passed + mobile match-and-respond
 5 passed retries=0; demo-video capture loop+tour+check 3/3
 + stitch 1/1 into demo-2026-12-13 (same durations; local),
 explanation frames verified full-width in-card;
+latency unchanged (14/1/0.7s). #79 re-verified
+(2026-12-13, scene + capture): UI `typecheck:test` 0;
+publish-gate + network-discover + two-client-relay
+journeys 4 passed retries=0; system-tour capture 1/1
+(53.0s, second-party coda with in-scene shipped-effect
+assertions, console errors []) + stitch 1/1 (`04-` 70.0s;
+local); publish/feed/fork-match frames verified;
 latency unchanged (14/1/0.7s).
 
 ## Design decisions from grilling (recorded #51; executed #52)
@@ -503,7 +520,7 @@ green within core 1217.
 
 Pairing proven #39, guarded by guided assertion; seeded n=1
 p50 0.7s is instrument proof, not a baseline (re-checked #47,
-#50, #53, #61, #62, #63, #66, #71, #77, #78: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
+#50, #53, #61, #62, #63, #66, #71, #77, #78, #79: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
 on 2026-12-13 — no real-user journal has been merged since; #61
 confirmed the probe stays a human-session tool (verbatim participant
 questions over the production preview), so no session was manufactured).
@@ -529,7 +546,7 @@ baseline is claimed; synthetic runs must never be reported as one.
 Repeat per user/session until a distribution exists; only then
 may a ≤ golden-path-baseline claim be made, from those numbers.
 
-### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78)
+### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79)
 
 Unchanged from TODO47 §1.8 / TODO46 §3.10–§3.11: P2.3
 skeleton-fallback production import, TODO41 waiver accelerants,
@@ -552,7 +569,9 @@ recorded; disposition unchanged, nothing started. **#77
 re-audit:** grep re-run — still no Gate-3 decision recorded;
 disposition unchanged, nothing started. **#78 re-audit:**
 grep re-run — still no Gate-3 decision recorded; disposition
-unchanged, nothing started.
+unchanged, nothing started. **#79 re-audit:** grep re-run —
+still no Gate-3 decision recorded; disposition unchanged,
+nothing started.
 
 ### 1.8 Demo-video readiness: guided tour + community simulation (added #56)
 
@@ -588,6 +607,9 @@ restructured (42s, click-only, ends on the matched receipt) and
 after the next user verdict (below): `03-` rebuilt climax-first
 (35s) and `04-` 52s. #70 reissued both after the live-typed
 retrim: `03-` typed-need spine (35.0s) and `04-` 52.0s.
+#79 extended the tour with a second-party coda (publish →
+network feed → fork → local match): `03-` 53.0s, `04-` 70.0s,
+stitched demo unchanged (loop+check only, 50.1s; local).
 
 Gaps, priority order (size + exit gate per item):
 
@@ -866,6 +888,24 @@ stopgap until T4.
   hold, and the recaptured loop/tour frames show the full
   `How this match works` panel readable in-card. User
   re-verdict on the current cuts still owed.
+  **#79:** a live second-party coda now closes the tour
+  (after the matched receipt; the #63 climax-first spine is
+  unchanged before it): the typed request is published
+  through the shipped disclosure flow, a second party's
+  offer arrives in the live network feed, Save forks it,
+  and the fork matches the request in Matches — all asserted
+  in-scene, frames verified. Honest scope: the second party
+  publishes relay-side (the `network-discover` journey's
+  mechanism), not from a second browser UI in the cut; the
+  feed/fork/match surfaces are shipped UI. First capture
+  attempt failed honestly: the fork lands in notes but the
+  network sheet stays open over it, blocking navigation
+  until test timeout — the scene now Esc-closes it (its
+  advertised close) and passes. Wart observed: kind-1 forks
+  are titled "Fork of Untitled" (`convertEventToNote`
+  carries no title) — recorded under acceptance, not staged
+  around. User re-verdict on the current cuts still owed,
+  now including keep/revise/retire for this coda.
 
 ## Verification commands (current at #66; counts in gate baseline)
 
@@ -1153,6 +1193,40 @@ Met in #78 (explanation panel spans the card; layout fix + recapture):
   unchanged; a named consumer for the archived path, or an
   expiry decision, is still owed at a context/profile turn.
 
+Met in #79 (live second-party coda in the tour; scene + capture):
+- Tour scene coda after the matched receipt (spine unchanged
+  before it): Publish → `Review this share` → Share with the
+  Nostr network → successful (header button becomes
+  `Published`); network feed shows a second party's offer
+  event (relay-side publish, property tags intent/skill/
+  role/location/budget/price); Save forks it (`Note forked
+  successfully!`, title `/Fork of/` asserted); back on the
+  typed request, Matches lists the fork card (86% in frame).
+  All shipped-effect assertions in-scene; console errors [].
+  First attempt failed on a real shipped behavior — the
+  network sheet stays open over notes after fork, blocking
+  navigation (click hung to the 240s test timeout); the
+  scene now Esc-closes the sheet (its advertised close,
+  asserted hidden) before navigating back.
+- Honest scope: the second party publishes relay-side (the
+  `network-discover` journey mechanism via
+  `ui/test/support/relay.ts`), not from a second browser UI
+  in the cut; publish dialog, live feed, fork, and matching
+  are shipped UI. A second full browser client remains
+  undemonstrated. Cuts: `03-` 53.0s (≤60s T2), `04-` 70.0s;
+  loop/check/stitch-demo unchanged (local only).
+- Wart observed and recorded, not staged around: kind-1
+  forks are titled "Fork of Untitled" in list and editor
+  (`convertEventToNote` sets no title; forkNote template
+  falls back to Untitled). Candidate fix (not taken here):
+  derive the fork/remote title from the event content's
+  first line in `convertEventToNote`. T5 verdict may
+  prioritize it.
+- §1.6 latency re-checked unchanged (14/1/0.7s); §1.7
+  Gate-3 re-audited, still undecided. T5 re-verdict on the
+  current cuts still owed, now including keep/revise/retire
+  for the second-party coda.
+
 Remaining:
 
 Blocked-on summary (#66 — owner matters; no row below is an
@@ -1163,23 +1237,28 @@ engineering task that can be started now):
 | §1.6 latency baseline | human real-user sessions (probe path unblocked #60) | §1.6 checklist per user (run → export → `import-journal` → `loop latency`) | n>1 distribution before any baseline claim |
 | §1.7 Gate-3 items | Gate-3 decision (none recorded at #66) | record the decision here first | decided scope, then scoped work |
 | §1.8 T5 re-verdict | user watching the current demo-2026-12-13 cuts | record dated verdict + pacing/caption notes in T5 | verdict recorded before motion polish |
-| §1.8 live second-party / live-typed segments | T5 verdict + next video request (#64/#65: no video created) | tour live-typed segment in scene (#70); second-party segment only on a video request | segment in a cut with shipped-effect assertions |
+| §1.8 live second-party segment | T5 verdict on the #79 coda (executed ahead of verdict, additive after the climax like T4 #61) | record dated verdict in T5: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted #52/#55) | revisit only with layout work | control reachable in a 390px journey |
 | Decision-1 resolver keep | a funded shipped consumer | grep obligation at context/profile continuations | named consumer + journey, or expiry decision |
 
 - Latency baseline claimed only with a real distribution (§1.6;
   instrument join proven #50, external sessions still owed —
   the §1.6 probe path is unblocked by the #60 prod-boot fix).
-- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78).
+- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79).
 - Demo-video review loop (§1.8 T5): #63 verdict recorded and
   rebuild executed; #77 recaptured the full set into
   demo-2026-12-13 (fragment chips fixed at the core); #78
   recaptured again after the explanation-panel layout fix
-  (panel now full-width in-card, frame-verified). User
+  (panel now full-width in-card, frame-verified); #79
+  extended the tour with the second-party coda (53s) and
+  re-stitched (`04-` 70s). User
   re-verdict (pacing/caption notes with date) on the current
   cuts still owed here before motion polish.
-  A live second-party publish remains undemonstrated (seeded
-  offer). Draft viewing files exist on disk, uncommitted, per
+  A live second-party publish is now demonstrated in the
+  tour coda (#79: UI publish → relay-side second-party offer
+  in the live feed → fork → local match, frame-verified);
+  a second full browser client UI remains undemonstrated.
+  Draft viewing files exist on disk, uncommitted, per
   #56 direction.
 - Free-text extraction defect (observed #63, FIXED #64): the
   fuzzy stage matched ontology *descriptions* (`batteryLife`

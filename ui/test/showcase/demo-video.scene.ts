@@ -5,7 +5,7 @@ import {existsSync, mkdirSync, readdirSync, rmSync, writeFileSync} from 'node:fs
 import {resolve} from 'node:path';
 import {generateSecretKey} from 'nostr-tools';
 import {seed} from '../support/seed';
-import {RELAY_URL} from '../support/relay';
+import {RELAY_URL, event as relayEvent, identity, publish as publishToRelay} from '../support/relay';
 import {isolateNetwork} from '../fixtures/routes';
 import {demoNotes, defaultSettings} from '../fixtures/workspace';
 import {STORAGE_KEYS} from '../../src/config/storageKeys';
@@ -313,6 +313,61 @@ test('demo video: the system tour', {tag: '@capture'}, async ({page}) => {
     await caption(page, 'Matched — and the response is a note of its own');
     await glideTo(page, page.getByTestId('note-status'));
     await hold(6000);
+
+    // second party (#79): publish the request, an offer arrives from
+    // the network, save it locally, and it matches — the loop crosses
+    // clients instead of stopping at the seeded workspace (T5 #62:
+    // a live second party was undemonstrated beyond the sim segment)
+    await caption(page, 'Publish it — the network is listening');
+    await glideClick(page, page.getByRole('button', {name: 'Publish', exact: true}));
+    await expect(page.getByRole('heading', {name: 'Review this share'})).toBeVisible({timeout: 15_000});
+    await hold(3000);
+    await glideClick(page, page.getByRole('button', {name: /Share with the Nostr network/}));
+    await expect(page.getByText(/successful/i)).toBeVisible({timeout: 15_000});
+    await hold(3000);
+
+    await page.evaluate(() => { window.location.hash = '#/network'; window.dispatchEvent(new PopStateEvent('popstate')); });
+    await caption(page, 'An offer arrives from another client');
+    // the other party publishes from their own client (relay-side)
+    await publishToRelay([relayEvent(identity(), {
+        kind: 1,
+        created_at: Math.floor(Date.now() / 1000),
+        tags: [
+            ['t', 'work'],
+            ['property', 'intent', 'is', 'offer'],
+            ['property', 'skill', 'is', 'React'],
+            ['property', 'role', 'is', 'React developer'],
+            ['property', 'location', 'is near', 'Berlin'],
+            ['property', 'budget', 'between', '900'],
+            ['property', 'budget', 'between', '1200'],
+            ['property', 'price', 'between', '900'],
+            ['property', 'price', 'between', '1200'],
+        ],
+        content: 'React developer available in Berlin. Two weeks of work, flexible hours. Budget 900 to 1200 USD.',
+    })]);
+    const feedItem = page.getByTestId('network-feed-item').filter({hasText: 'React developer available'}).first();
+    await expect(feedItem).toBeVisible({timeout: 20_000});
+    await glideTo(page, feedItem);
+    await hold(4000);
+
+    await caption(page, 'Save it as a note of your own');
+    await glideClick(page, feedItem.getByRole('button', {name: 'Save'}));
+    await expect(page.getByText('Note forked successfully!')).toBeVisible({timeout: 15_000});
+    await expect(page.locator('#note-title-input')).toHaveValue(/Fork of/);
+    await hold(3000);
+
+    // the fork lands in notes, but the network sheet stays open over
+    // it (Esc close, per its footer); close it before navigating back
+    await page.keyboard.press('Escape');
+    await expect(page.getByTestId('network-feed-item').first()).toBeHidden({timeout: 15_000});
+
+    await glideClick(page, page.getByRole('button', {name: /^Looking for a React developer in Berlin/}).first());
+    await glideClick(page, rail.getByRole('tab', {name: 'Matches'}));
+    const forkCard = page.getByTestId('match-card').filter({hasText: 'Fork of'}).first();
+    await expect(forkCard).toBeVisible({timeout: 15_000});
+    await caption(page, 'Discovered on the network, matched locally');
+    await glideTo(page, forkCard);
+    await hold(5000);
 
     expect(consoleErrors).toEqual([]);
     console.log('CLIP', encode(dir, '03-system-tour.mp4'));
