@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#74, 2026-12-12):** §1.1–§1.5 executed (#49,
+**Status (#49–#75, 2026-12-13):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -71,7 +71,10 @@ the budget family: comparative phrasings now emit budget
 less/greater than (was budget is amount); core 1236 tests. #74
 retrims the loop capture scene live-typed (tour parity from
 #70): typed need → explanation → Respond → response, parity
-segment unchanged; capture 1/1, new local 01-loop cut 41.1s.
+segment unchanged; capture 1/1, new local 01-loop cut 41.1s. #75
+completes one coherent dated evidence set for T5 viewing:
+check + tour recaptured into demo-2026-12-13 and stitched
+(01/02/03/04 + demo-2026-12-13.mp4, all local).
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -174,7 +177,10 @@ vs offer 0.857 (budget less-than satisfied). #74 re-verified
 rail axe clean, parity segment unchanged); new `01-loop.mp4`
 41.1s/628KB under demo-2026-12-13 (local); `03-`/`04-` tour
 cuts remain the #70 files under demo-2026-12-12. `pnpm uisg
-check` CHECK OK; UI `typecheck:test` 0.
+check` CHECK OK; UI `typecheck:test` 0. #75 re-verified
+(2026-12-13, capture only): check capture 1/1 + tour capture
+1/1 + stitch 1/1 into demo-2026-12-13 (`01-` 41.1s, `02-` 9.0s,
+`03-` 35.0s, `04-` 52.0s, stitched demo 50.1s; all local).
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -996,6 +1002,14 @@ Met in #74 (loop scene live-typed retrim; local cut only):
   (hardcoded fixture) unchanged. Capture 1/1; `01-loop.mp4`
   41.1s/628KB in demo-2026-12-13 (local, uncommitted). Both
   capture spines are now live-typed; user T5 re-verdict owed.
+
+Met in #75 (coherent dated evidence set; capture only):
+- Check + tour scenes recaptured into demo-2026-12-13 alongside
+  the #74 loop cut; stitch regenerated `04-` and the dated
+  `demo-2026-12-13.mp4`. One directory now holds the full
+  current set for the outstanding T5 re-verdict (`01-` 41.1s,
+  `02-` 9.0s, `03-` 35.0s, `04-` 52.0s, demo 50.1s; local only).
+  The demo-2026-12-12 set remains on disk untouched.
 
 Remaining:
 
