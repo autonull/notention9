@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#86, 2026-12-13):** §1.1–§1.5 executed (#49,
+**Status (#49–#87, 2026-12-13):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -175,6 +175,12 @@ via a header comment. Check 3 now asserts the shipped
 `useSurfaceVariant` export, core `resolveStrategyWithMeta`,
 and `resolvedParams` construction; check 4 adds the shipped
 UI param-flow tests. §1.6/§1.7 blocked, T5 still owed.
+**#87** fixes the `lint:tone` red lane recorded at #84:
+the item-template avatar chip used literal `text-white`
+in 31 files (29 generated + hand MatchItem/MatchCard);
+it now uses the shipped `--app-text-on-accent` token at
+template + copies, and the tone baseline shrinks by the
+one hand-file line. §1.6/§1.7 blocked, T5 still owed.
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -382,7 +388,15 @@ archival); positive control: renaming the shipped
 core precedence + UI param-flow (7 tests) pass inside
 check 4; `pnpm uisg check` CHECK OK; lint trio
 (`lint:fabricated`, `lint:schemas`, `optimize:check`) exit
-0 re-run; latency unchanged (14/1/0.7s).
+0 re-run; latency unchanged (14/1/0.7s). #87 re-verified
+(2026-12-13, tone token fix): `pnpm lint:tone` exit 0
+(151→120 literals; baseline refreshed, diff = hand
+MatchCard line only); `pnpm check:ui` exit 0 (type/tone/
+layers lints + UI tsc + typecheck:test + journeys subset
+27 passed); `pnpm uisg check` CHECK OK + `analyze` 0;
+optimize 315 (+4 skipped); generated+hand
+MatchCard/MatchItem suites 25 passed; latency unchanged
+(14/1/0.7s). Core not re-run (no core change; 1249 stands).
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -657,7 +671,7 @@ green within core 1217.
 Pairing proven #39, guarded by guided assertion; seeded n=1
 p50 0.7s is instrument proof, not a baseline (re-checked #47,
 #50, #53, #61, #62, #63, #66, #71, #77, #78, #79, #80, #81,
-#82, #83, #84, #85, #86: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
+#82, #83, #84, #85, #86, #87: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
 on 2026-12-13 — no real-user journal has been merged since; #61
 confirmed the probe stays a human-session tool (verbatim participant
 questions over the production preview), so no session was manufactured).
@@ -683,7 +697,7 @@ baseline is claimed; synthetic runs must never be reported as one.
 Repeat per user/session until a distribution exists; only then
 may a ≤ golden-path-baseline claim be made, from those numbers.
 
-### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86)
+### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87)
 
 Unchanged from TODO47 §1.8 / TODO46 §3.10–§3.11: P2.3
 skeleton-fallback production import, TODO41 waiver accelerants,
@@ -721,6 +735,8 @@ recorded; disposition unchanged, nothing started.
 **#85 re-audit:** grep re-run — still no Gate-3 decision
 recorded; disposition unchanged, nothing started.
 **#86 re-audit:** grep re-run — still no Gate-3 decision
+recorded; disposition unchanged, nothing started.
+**#87 re-audit:** grep re-run — still no Gate-3 decision
 recorded; disposition unchanged, nothing started.
 
 ### 1.8 Demo-video readiness: guided tour + community simulation (added #56)
@@ -1067,7 +1083,7 @@ stopgap until T4.
   current cuts still owed, now including
   keep/revise/retire for this coda.
 
-## Verification commands (current at #86; counts in gate baseline)
+## Verification commands (current at #87; counts in gate baseline)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
@@ -1081,6 +1097,7 @@ pnpm lint:fabricated                           # exit 0 (#83)
 pnpm lint:schemas                              # exit 0 (#84)
 pnpm optimize:check                            # exit 0 (#85)
 pnpm exec tsx scripts/verify-param-visibility.ts  # exit 0 (#86)
+pnpm lint:tone                                 # exit 0 (#87)
 
 # Guided help topics (shipped-effect assertions):
 pnpm --filter @notention/ui exec playwright test \
@@ -1649,6 +1666,8 @@ Met in #84 (lint:schemas restored; core schema enum + lint delegation):
   `pnpm lint:tone` red — generated `Toast`/`UnifiedSelector`
   use `text-white` ×1 vs baseline 0 (`check:ui` /
   `optimize:ci` lanes; template-vs-baseline decision owed).
+  **#87 executed this candidate** — token fix at the
+  template, not a baseline blessing; see Met in #87.
   `verify-param-visibility` red at check 3 — asserts
   `resolveStrategyWithMeta` in `useStrategyResolver.tsx`,
   stale vs the decision-1 archival (shipped path is
@@ -1746,6 +1765,52 @@ Met in #86 (param-visibility aligned to shipped paths; script-only):
   re-verdict on the current cuts still owed; no video
   created.
 
+Met in #87 (tone avatar tokenized at template; uisg template + copies):
+- **Root cause:** the item avatar chip used literal
+  `text-white` (`justify-center text-white text-xs
+  font-medium` + theme `t.surface`) in 31 files — 29
+  generated items from `optimize/src/uisg/templates/item.ts`
+  plus the hand-built `MatchItem`/`MatchCard` — against a
+  shrink-only per-file baseline (121 literals). The
+  alternatives were blessing +30 via `lint:tone --update`
+  (drift, not a deliberate design change) or using the
+  existing app token: `--app-text-on-accent: #fff`
+  (`ui/src/styles/theme.css`) is already the canonical
+  shipped pairing with `bg-[var(--app-accent)]` in hand
+  components (SkipLink, Toggle, BaseModal, …). Token fix
+  taken.
+- **Change:** `text-white` →
+  `text-[var(--app-text-on-accent)]` in the item template,
+  the `compose.ts` Avatar renderer (same accent-avatar
+  pattern; its output would reintroduce the literal),
+  hand `MatchItem`/`MatchCard`, and all 29 generated items
+  (identical literal, asserted exactly once per file
+  before replacing). Tone baseline refreshed via
+  `--update`: diff is exactly one removed line (hand
+  `MatchCard` 1→0); literals 151→120. Other baselined
+  literal sites (Avatar, blue buttons, neutral scales)
+  untouched — the 120 baseline remains recorded debt,
+  shrink-only.
+- Verification: `pnpm lint:tone` exit 0;
+  `pnpm check:ui` exit 0 (type/tone/layers lints, UI tsc
+  + `typecheck:test`, its journeys subset 27 passed);
+  `pnpm uisg check` CHECK OK + `analyze --strict` 0
+  (template/copy consistency preserved); optimize 315
+  (+4 skipped); generated+hand MatchCard/MatchItem suites
+  25 passed (3 files); UI tsc 0. Core not re-run (no core
+  change; 1249 stands); full journeys+mobile gate not
+  re-run (class-only change; check:ui subset passed).
+- Remaining candidate from #84 unchanged: `shortSha256`
+  misnomer (audit-sized) — now the only recorded open
+  candidate besides the blocked table.
+- §1.6 latency re-checked unchanged (14/1/0.7s); §1.7
+  Gate-3 re-audited, still undecided, nothing started.
+  Decision-1 grep re-run: seam-strategy names only in
+  `useStrategyResolver`'s archived-path header; zero
+  shipped UI consumers; keep/no-op unchanged. T5
+  re-verdict on the current cuts still owed; no video
+  created.
+
 Remaining:
 
 Blocked-on summary (#66 — owner matters; no row below is an
@@ -1754,7 +1819,7 @@ engineering task that can be started now):
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked #60) | §1.6 checklist per user (run → export → `import-journal` → `loop latency`) | n>1 distribution before any baseline claim |
-| §1.7 Gate-3 items | Gate-3 decision (none recorded at #86) | record the decision here first | decided scope, then scoped work |
+| §1.7 Gate-3 items | Gate-3 decision (none recorded at #87) | record the decision here first | decided scope, then scoped work |
 | §1.8 T5 re-verdict | user watching the current demo-2026-12-13 cuts | record dated verdict + pacing/caption notes in T5 | verdict recorded before motion polish |
 | §1.8 live second-party segment | T5 verdict on the #81 second-browser coda (executed ahead of verdict, additive after the climax like T4 #61/#79) | record dated verdict in T5: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted #52/#55) | revisit only with layout work | control reachable in a 390px journey |
@@ -1763,7 +1828,7 @@ engineering task that can be started now):
 - Latency baseline claimed only with a real distribution (§1.6;
   instrument join proven #50, external sessions still owed —
   the §1.6 probe path is unblocked by the #60 prod-boot fix).
-- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86).
+- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87).
 - Demo-video review loop (§1.8 T5): #63 verdict recorded and
   rebuild executed; #77 recaptured the full set into
   demo-2026-12-13 (fragment chips fixed at the core); #78

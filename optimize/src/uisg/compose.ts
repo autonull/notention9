@@ -151,7 +151,7 @@ const PRIMITIVE_REGISTRY: Record<PrimitiveName, PrimitiveDefinition> = {
     },
     Avatar: {
         render: (props: Record<string, unknown>, children: Composition[], target: TemplateTarget): { open: string; close: string; children: string } => {
-            return { open: `<div className="w-8 h-8 rounded-full bg-[var(--app-accent)] flex items-center justify-center text-white text-xs font-semibold">{author?.charAt(0)}</div>`, close: '', children: '' };
+            return { open: `<div className="w-8 h-8 rounded-full bg-[var(--app-accent)] flex items-center justify-center text-[var(--app-text-on-accent)] text-xs font-semibold">{author?.charAt(0)}</div>`, close: '', children: '' };
         },
         propsSchema: {},
     },

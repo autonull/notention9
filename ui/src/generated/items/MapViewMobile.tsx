@@ -86,7 +86,7 @@ export function MapViewMobile({
             onKeyDown={onClick ? e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(); }} : undefined}
         >
             <div className="flex items-start gap-3">
-                <div className={cn('flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-medium', t.surface)}>
+                <div className={cn('flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-[var(--app-text-on-accent)] text-xs font-medium', t.surface)}>
                     {note.title?.[0]?.toUpperCase() ?? '?'}
                 </div>
 
