@@ -1,7 +1,7 @@
 import {useCallback, useMemo, useState} from 'react';
 import {getPublicKey} from 'nostr-tools';
 import type {NostrEvent, Note} from '@notention/core';
-import {hexToBytes, NotePipeline, extractPropertiesFromTags, formatPropertyTag, convertEventToNote} from '@notention/core';
+import {hexToBytes, NotePipeline, extractPropertiesFromTags, formatPropertyTag, convertEventToNote, SEMANTIC_NOTE_KIND} from '@notention/core';
 import {useNostrProfile} from './useNostrProfile';
 import {useSettings} from './useSettingsContext';
 import {useGardener} from './useGardener';
@@ -51,7 +51,7 @@ export function useNetwork({relays, matchAgainst}: UseNetworkProps = {}) {
         addEvent,
     } = useNostrEvents({
         relays: effectiveRelays,
-        kinds: [1, 31990],
+        kinds: [1, SEMANTIC_NOTE_KIND],
         limit: 50,
         batchMs: 500,
         loadingTimeoutMs: 10000,

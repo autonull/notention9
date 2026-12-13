@@ -5,9 +5,10 @@ import {existsSync, mkdirSync, readdirSync, rmSync, writeFileSync} from 'node:fs
 import {resolve} from 'node:path';
 import {generateSecretKey} from 'nostr-tools';
 import {seed} from '../support/seed';
-import {RELAY_URL, event as relayEvent, identity, publish as publishToRelay} from '../support/relay';
+import {RELAY_URL} from '../support/relay';
 import {isolateNetwork} from '../fixtures/routes';
-import {demoNotes, defaultSettings} from '../fixtures/workspace';
+import {demoNotes, defaultSettings, property} from '../fixtures/workspace';
+import type {Note} from '../fixtures/workspace';
 import {STORAGE_KEYS} from '../../src/config/storageKeys';
 
 const DEMO_DATE = new Date().toISOString().slice(0, 10);
@@ -23,14 +24,18 @@ type Locator = import('@playwright/test').Locator;
 const capture = (page: Page, dir: string) => {
     mkdirSync(dir, {recursive: true});
     let index = 0;
+    // Mutable target: the tour coda (#81) films a second browser client
+    // publishing through the shipped UI, then cuts back to page 1.
+    let target = page;
     return {
-        shot: () => page.screenshot({path: resolve(dir, `f${String(index++).padStart(4, '0')}.png`)}),
+        shot: () => target.screenshot({path: resolve(dir, `f${String(index++).padStart(4, '0')}.png`)}),
         hold: async (ms: number) => {
             for (let elapsed = 0; elapsed < ms; elapsed += 1000 / FPS) {
-                await page.screenshot({path: resolve(dir, `f${String(index++).padStart(4, '0')}.png`)});
-                await page.waitForTimeout(1000 / FPS);
+                await target.screenshot({path: resolve(dir, `f${String(index++).padStart(4, '0')}.png`)});
+                await target.waitForTimeout(1000 / FPS);
             }
         },
+        setPage: (next: Page) => { target = next; },
     };
 };
 
@@ -217,15 +222,16 @@ test('demo video: the loop from need to response', {tag: '@capture'}, async ({pa
 // (#69) made a typed plain-English need find the seeded offer
 // (the #63 attempt failed on spurious chips + request-to-request
 // top match). Video stays local/gitignored.
-test('demo video: the system tour', {tag: '@capture'}, async ({page}) => {
+test('demo video: the system tour', {tag: '@capture'}, async ({page, browser}) => {
     const consoleErrors: string[] = [];
-    page.on('console', message => {
+    const watchConsole = (p: Page) => p.on('console', message => {
         if (message.type() === 'error') consoleErrors.push(message.text());
     });
+    watchConsole(page);
 
     const dir = resolve(CLIPS, '.frames-tour');
     rmSync(dir, {recursive: true, force: true});
-    const {hold} = capture(page, dir);
+    const {hold, setPage} = capture(page, dir);
 
     await seedDemo(page);
 
@@ -312,7 +318,7 @@ test('demo video: the system tour', {tag: '@capture'}, async ({page}) => {
     await expect(page.getByTestId('note-timeline')).toContainText('respond');
     await caption(page, 'Matched — and the response is a note of its own');
     await glideTo(page, page.getByTestId('note-status'));
-    await hold(6000);
+    await hold(5000);
 
     // second party (#79): publish the request, an offer arrives from
     // the network, save it locally, and it matches — the loop crosses
@@ -327,24 +333,55 @@ test('demo video: the system tour', {tag: '@capture'}, async ({page}) => {
     await hold(3000);
 
     await page.evaluate(() => { window.location.hash = '#/network'; window.dispatchEvent(new PopStateEvent('popstate')); });
-    await caption(page, 'An offer arrives from another client');
-    // the other party publishes from their own client (relay-side)
-    await publishToRelay([relayEvent(identity(), {
-        kind: 1,
-        created_at: Math.floor(Date.now() / 1000),
-        tags: [
-            ['t', 'work'],
-            ['property', 'intent', 'is', 'offer'],
-            ['property', 'skill', 'is', 'React'],
-            ['property', 'role', 'is', 'React developer'],
-            ['property', 'location', 'is near', 'Berlin'],
-            ['property', 'budget', 'between', '900'],
-            ['property', 'budget', 'between', '1200'],
-            ['property', 'price', 'between', '900'],
-            ['property', 'price', 'between', '1200'],
+
+    // #81: the offer is published by a genuine second browser client
+    // (own context + identity) through the shipped Publish flow, not
+    // relay-side injection as in #79. Page 1's feed subscription is
+    // already open (above), mirroring the network-discover journey.
+    const offerNote: Note = {
+        id: 'tour-second-client-offer',
+        title: 'React developer available in Berlin',
+        content: '<p>React developer available in Berlin. Two weeks of work, flexible hours. Budget 900 to 1200 USD.</p>',
+        tags: ['work'],
+        properties: [
+            property('intent', ['offer']),
+            property('skill', ['React']),
+            property('role', ['React developer']),
+            property('location', ['Berlin'], 'is near'),
+            property('budget', ['900', '1200'], 'between'),
+            property('price', ['900', '1200'], 'between'),
         ],
-        content: 'React developer available in Berlin. Two weeks of work, flexible hours. Budget 900 to 1200 USD.',
-    })]);
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+        source: {type: 'user', identifier: 'tour-second-client', timestamp: Date.now()},
+        privacy: 'public',
+        priority: 0.8,
+    };
+    const second = await browser.newContext({viewport: {width: 1440, height: 900}});
+    const client2 = await second.newPage();
+    watchConsole(client2);
+    await isolateNetwork(client2);
+    await installCursor(client2);
+    await seed(client2, {
+        notes: [offerNote],
+        settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: [RELAY_URL]}}),
+        storage: {[STORAGE_KEYS.contextOpen]: true},
+    });
+    setPage(client2);
+    await caption(client2, 'Another client publishes its offer');
+    await glideClick(client2, client2.getByRole('button', {name: /^React developer available in Berlin/}).first());
+    await expect(client2.locator('#note-title-input')).toHaveValue(/^React developer available in Berlin$/);
+    await hold(2500);
+    await glideClick(client2, client2.getByRole('button', {name: 'Publish', exact: true}));
+    await expect(client2.getByRole('heading', {name: 'Review this share'})).toBeVisible({timeout: 15_000});
+    await hold(2500);
+    await glideClick(client2, client2.getByRole('button', {name: /Share with the Nostr network/}));
+    await expect(client2.getByText(/successful/i)).toBeVisible({timeout: 15_000});
+    await hold(2000);
+    setPage(page);
+    await second.close();
+
+    await caption(page, 'An offer arrives from another client');
     const feedItem = page.getByTestId('network-feed-item').filter({hasText: 'React developer available'}).first();
     await expect(feedItem).toBeVisible({timeout: 20_000});
     await glideTo(page, feedItem);
@@ -353,7 +390,7 @@ test('demo video: the system tour', {tag: '@capture'}, async ({page}) => {
     await caption(page, 'Save it as a note of your own');
     await glideClick(page, feedItem.getByRole('button', {name: 'Save'}));
     await expect(page.getByText('Note forked successfully!')).toBeVisible({timeout: 15_000});
-    await expect(page.locator('#note-title-input')).toHaveValue(/^Fork of React developer available in Berlin\.$/);
+    await expect(page.locator('#note-title-input')).toHaveValue(/^Fork of React developer available in Berlin$/);
     await hold(3000);
 
     // the fork lands in notes, but the network sheet stays open over
@@ -367,7 +404,7 @@ test('demo video: the system tour', {tag: '@capture'}, async ({page}) => {
     await expect(forkCard).toBeVisible({timeout: 15_000});
     await caption(page, 'Discovered on the network, matched locally');
     await glideTo(page, forkCard);
-    await hold(5000);
+    await hold(4000);
 
     expect(consoleErrors).toEqual([]);
     console.log('CLIP', encode(dir, '03-system-tour.mp4'));

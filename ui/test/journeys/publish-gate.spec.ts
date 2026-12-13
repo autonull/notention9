@@ -34,6 +34,7 @@ test('publish against the local relay with a disclosure preview', async ({page})
     await page.getByRole('button', {name: 'Publish', exact: true}).click();
     await expect(page.getByRole('heading', {name: 'Review this share'})).toBeVisible();
     await expect(page.getByRole('dialog').getByText(/Published to a relay running on this machine/)).toBeVisible();
+    await expect(page.getByRole('dialog')).not.toContainText('<p>');
 
     await page.getByRole('button', {name: /Share with the Nostr network/}).click();
     await expect(page.getByText(/successful/i)).toBeVisible({timeout: 15_000});

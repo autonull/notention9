@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#80, 2026-12-13):** §1.1–§1.5 executed (#49,
+**Status (#49–#81, 2026-12-13):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -114,7 +114,19 @@ Untitled" (`convertEventToNote` carries no title).
 the content's first readable line, so forks read `Fork of
 React developer available in Berlin.` instead (core 1246
 tests; tour recaptured + stitched, frames verified — see
-Met in #80). All other status items are unchanged:
+Met in #80). **#81** found and fixed the cross-client defect
+that the #79 relay-side coda had masked: shipped publishes
+of property-bearing notes emit kind 35000, but the UI feed
+subscribed to `[1, 31990]` and the background matcher to
+`[1]`, so two genuine clients could never discover each
+other's offers. The feed/matcher now subscribe to
+`[1, SEMANTIC_NOTE_KIND]` (new `two-browser-clients`
+journey proves publish → feed → fork → derived title
+across two browser contexts, failing pre-fix at the feed),
+the tour coda now publishes from a real second browser
+client through the shipped UI (58.0s; frame-verified), and
+the share-review preview strips HTML like the wire does.
+All other status items are unchanged:
 §1.6/§1.7 remain blocked as tabled below and the T5
 re-verdict on the current cuts is still owed.
 
@@ -264,6 +276,18 @@ journeys 3/3 retries=0 (fork titles asserted derived, not
 scene asserts `Fork of React developer available in
 Berlin.`) + stitch 1/1 (`04-` 70.0s; local), fork-title
 frames verified in editor, sidebar, and match card;
+latency unchanged (14/1/0.7s). #81 re-verified
+(2026-12-13, feed-kind fix + scene): UI `tsc --noEmit` +
+`typecheck:test` 0; `pnpm uisg check` CHECK OK; new
+`two-browser-clients` journey fails pre-fix at the feed
+assert (kind-35000 event invisible under `[1, 31990]`),
+passes post-fix; publish-gate 1/1 (dialog preview now
+asserted tag-free); journey batches post-#80/#81:
+desktop network/match group 22 passed + mobile/publish
+group 7 passed retries=0 (batched by spec group);
+system-tour capture 1/1 (58.0s ≤60s, second-browser coda,
+console errors []) + stitch 1/1 (`04-` 75.0s; local),
+second-client publish/fork/match frames verified;
 latency unchanged (14/1/0.7s).
 
 ## Design decisions from grilling (recorded #51; executed #52)
@@ -564,7 +588,7 @@ baseline is claimed; synthetic runs must never be reported as one.
 Repeat per user/session until a distribution exists; only then
 may a ≤ golden-path-baseline claim be made, from those numbers.
 
-### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80)
+### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81)
 
 Unchanged from TODO47 §1.8 / TODO46 §3.10–§3.11: P2.3
 skeleton-fallback production import, TODO41 waiver accelerants,
@@ -591,7 +615,8 @@ unchanged, nothing started. **#79 re-audit:** grep re-run —
 still no Gate-3 decision recorded; disposition unchanged,
 nothing started. **#80 re-audit:** grep re-run — still no
 Gate-3 decision recorded; disposition unchanged, nothing
-started.
+started. **#81 re-audit:** grep re-run — still no Gate-3
+decision recorded; disposition unchanged, nothing started.
 
 ### 1.8 Demo-video readiness: guided tour + community simulation (added #56)
 
@@ -630,6 +655,10 @@ retrim: `03-` typed-need spine (35.0s) and `04-` 52.0s.
 #79 extended the tour with a second-party coda (publish →
 network feed → fork → local match): `03-` 53.0s, `04-` 70.0s,
 stitched demo unchanged (loop+check only, 50.1s; local).
+#81 reissued the coda from a genuine second browser client
+(shipped Publish flow both sides): `03-` 58.0s, `04-` 75.0s
+(local; see Met in #81 — the attempt exposed the feed
+kind-filter defect below).
 
 Gaps, priority order (size + exit gate per item):
 
@@ -917,7 +946,9 @@ stopgap until T4.
   in-scene, frames verified. Honest scope: the second party
   publishes relay-side (the `network-discover` journey's
   mechanism), not from a second browser UI in the cut; the
-  feed/fork/match surfaces are shipped UI. First capture
+  feed/fork/match surfaces are shipped UI. **#81 supersedes
+  this limit:** the coda now publishes from a second browser
+  context through the shipped UI (see Met in #81). First capture
   attempt failed honestly: the fork lands in notes but the
   network sheet stays open over it, blocking navigation
   until test timeout — the scene now Esc-closes it (its
@@ -1238,6 +1269,8 @@ Met in #79 (live second-party coda in the tour; scene + capture):
   in the cut; publish dialog, live feed, fork, and matching
   are shipped UI. A second full browser client remains
   undemonstrated. Cuts: `03-` 53.0s (≤60s T2), `04-` 70.0s;
+  **#81 demonstrated it** (second context, shipped Publish
+  both sides; `03-` 58.0s, `04-` 75.0s — Met in #81).
   loop/check/stitch-demo unchanged (local only).
 - Wart observed and recorded, not staged around: kind-1
   forks are titled "Fork of Untitled" in list and editor
@@ -1293,6 +1326,66 @@ Met in #80 (fork-title wart from #79; core fix + capture):
   re-verdict on the current cuts still owed, now including
   keep/revise/retire for the second-party coda.
 
+Met in #81 (feed kind-filter defect + second-browser coda; UI fix + scene):
+- **Defect found by attempting the planned second-client coda:**
+  shipped publishes of property-bearing notes emit
+  `KIND_SEMANTIC_NOTE` 35000 (`core/network/nostr/nostr.ts`:
+  kind by `properties.length`), and core discovery/sync/
+  simulator all subscribe 35000 — but the shipped UI feed
+  subscribed `kinds: [1, 31990]` (`useNetwork.ts`, legacy
+  `useNetworkData.ts` whose comment even claims 31990 is
+  `SEMANTIC_NOTE_KIND`; 31990 appears nowhere else) and
+  `useBackgroundMatcher` subscribed `[1]` only. Two genuine
+  clients therefore could never discover each other's
+  offers/forks in the feed or background matcher; kind-1
+  property-less notes (the journey fixtures) masked it, as
+  did #79's relay-side injection. New regression journey
+  `two-browser-clients.spec.ts` (two browser contexts,
+  shipped Publish on client 2 → live feed on client 1 →
+  fork → #80 derived title) fails pre-fix at the feed
+  assert (`No network notes found`, screenshot-verified)
+  and passes post-fix. Fix: all three hooks subscribe
+  `[1, SEMANTIC_NOTE_KIND]` (constant imported from core;
+  legacy literal site updated identically).
+- **Share-review preview wart (frame-found):** the dialog
+  rendered `disclosure.body` raw, so editor HTML showed as
+  literal `<p>…` tags while the wire sends stripped text
+  (`usePublish` `getTextFromHtml` + title line). The modal
+  now renders `getTextFromHtml(disclosure.body)`; the
+  publish-gate journey asserts the dialog is tag-free.
+  Shipped publish already prepends `${title}\n\n`, which
+  is why the #80 first-line derivation recovers the
+  original fork title exactly (`Fork of React developer
+  available in Berlin`, no trailing period — the #80
+  period came from the relay-injected plain content).
+- **Tour coda upgraded (#81, ahead of T5 verdict like
+  #79):** the relay-side injection is replaced by a second
+  browser context (own identity/storage, `isolateNetwork`,
+  cursor installed) publishing its offer through the
+  shipped Publish → Review → Share flow; capture retargets
+  (`setPage`) for the segment and cuts back to page 1's
+  already-open feed. First attempt failed honestly at the
+  feed assert — the defect above — not staged around.
+  Holds trimmed 2s to stay in budget: `03-` 58.0s (≤60s
+  T2), `04-` 75.0s; console errors [] asserted in-scene
+  across both pages. Frames verified: client-2 share
+  dialog (tag-free preview), `Publish successful!`, page-1
+  feed showing both clients' semantic events, fork title
+  in editor/sidebar, 86% match card.
+- Verification: UI `tsc`/`typecheck:test` 0; `uisg check`
+  CHECK OK; `two-browser-clients` + `publish-gate` pass;
+  post-#80/#81 journey batches 22 (desktop network/match
+  group incl. golden-path) + 7 (mobile/publish group)
+  passed retries=0. No core change (1246 stands); videos
+  local only.
+- §1.6 latency re-checked unchanged (14/1/0.7s); §1.7
+  Gate-3 re-audited, still undecided, nothing started.
+  Decision-1 grep re-run: seam-strategy names appear only
+  in `useStrategyResolver`'s header (archived-path note);
+  zero shipped consumers; keep/no-op unchanged. T5
+  re-verdict on the current cuts still owed, now including
+  keep/revise/retire for the second-browser coda.
+
 Remaining:
 
 Blocked-on summary (#66 — owner matters; no row below is an
@@ -1301,29 +1394,33 @@ engineering task that can be started now):
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked #60) | §1.6 checklist per user (run → export → `import-journal` → `loop latency`) | n>1 distribution before any baseline claim |
-| §1.7 Gate-3 items | Gate-3 decision (none recorded at #80) | record the decision here first | decided scope, then scoped work |
+| §1.7 Gate-3 items | Gate-3 decision (none recorded at #81) | record the decision here first | decided scope, then scoped work |
 | §1.8 T5 re-verdict | user watching the current demo-2026-12-13 cuts | record dated verdict + pacing/caption notes in T5 | verdict recorded before motion polish |
-| §1.8 live second-party segment | T5 verdict on the #79 coda (executed ahead of verdict, additive after the climax like T4 #61) | record dated verdict in T5: keep / revise / retire the coda | verdict recorded before motion polish |
+| §1.8 live second-party segment | T5 verdict on the #81 second-browser coda (executed ahead of verdict, additive after the climax like T4 #61/#79) | record dated verdict in T5: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted #52/#55) | revisit only with layout work | control reachable in a 390px journey |
 | Decision-1 resolver keep | a funded shipped consumer | grep obligation at context/profile continuations | named consumer + journey, or expiry decision |
 
 - Latency baseline claimed only with a real distribution (§1.6;
   instrument join proven #50, external sessions still owed —
   the §1.6 probe path is unblocked by the #60 prod-boot fix).
-- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80).
+- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81).
 - Demo-video review loop (§1.8 T5): #63 verdict recorded and
   rebuild executed; #77 recaptured the full set into
   demo-2026-12-13 (fragment chips fixed at the core); #78
   recaptured again after the explanation-panel layout fix
   (panel now full-width in-card, frame-verified); #79
   extended the tour with the second-party coda (53s) and
-  re-stitched (`04-` 70s). User
+  re-stitched (`04-` 70s); #81 upgraded the coda to a
+  genuine second browser client (58s/75s). User
   re-verdict (pacing/caption notes with date) on the current
   cuts still owed here before motion polish.
   A live second-party publish is now demonstrated in the
   tour coda (#79: UI publish → relay-side second-party offer
   in the live feed → fork → local match, frame-verified);
-  a second full browser client UI remains undemonstrated.
+  **#81 upgraded the coda to a genuine second browser client**
+  publishing through the shipped UI (own context/identity;
+  feed → fork → match frame-verified), closing the
+  second-full-browser-client gap.
   Draft viewing files exist on disk, uncommitted, per
   #56 direction.
 - Free-text extraction defect (observed #63, FIXED #64): the

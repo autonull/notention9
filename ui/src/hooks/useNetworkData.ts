@@ -1,6 +1,6 @@
 import {useMemo} from 'react';
 import {getPublicKey} from 'nostr-tools';
-import {hexToBytes} from '@notention/core';
+import {hexToBytes, SEMANTIC_NOTE_KIND} from '@notention/core';
 import {useNostrProfile} from './useNostrProfile';
 import {useSettings} from './useSettingsContext';
 import {useGardener} from './useGardener';
@@ -27,7 +27,7 @@ export function useNetworkData({relays}: UseNetworkDataProps = {}) {
         addEvent,
     } = useNostrEvents({
         relays: effectiveRelays,
-        kinds: [1, 31990], // SEMANTIC_NOTE_KIND
+        kinds: [1, SEMANTIC_NOTE_KIND],
         limit: 50,
         batchMs: 500,
         loadingTimeoutMs: 10000, // Increased for test environment

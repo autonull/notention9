@@ -2,6 +2,7 @@ import React from 'react';
 import {Modal} from '../ui/Modal';
 import {Button} from '../ui/Button';
 import type {ShareDisclosure} from '@notention/core';
+import {getTextFromHtml} from '../../utils/html';
 
 export interface ShareReviewModalProps {
     isOpen: boolean;
@@ -57,7 +58,7 @@ export function ShareReviewModal({
                             </p>
                         ) : (
                             <p className="max-h-40 overflow-y-auto whitespace-pre-wrap text-sm text-[var(--app-text-secondary)] custom-scrollbar">
-                                {disclosure.body || 'No content'}
+                                {getTextFromHtml(disclosure.body) || 'No content'}
                             </p>
                         )}
 

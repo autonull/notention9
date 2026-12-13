@@ -4,7 +4,7 @@ import {useNotes} from './useNotes';
 import {useView} from './useViewContext';
 import {useToast} from './useToast';
 import {useMatching} from '../components/contexts/MatchingContext';
-import {convertEventToNote, DEFAULT_RELAYS, pool} from '@notention/core';
+import {convertEventToNote, DEFAULT_RELAYS, pool, SEMANTIC_NOTE_KIND} from '@notention/core';
 import {capabilities} from '../config/Capabilities';
 
 export function useBackgroundMatcher() {
@@ -27,7 +27,7 @@ export function useBackgroundMatcher() {
 
         const sub = pool.subscribeMany(
             relays,
-            {kinds: [1], limit: 0, since: Math.floor(Date.now() / 1000)}, // Only new events
+            {kinds: [1, SEMANTIC_NOTE_KIND], limit: 0, since: Math.floor(Date.now() / 1000)}, // Only new events
             {
                 onevent: (event) => {
                     if (seenEvents.current.has(event.id)) return;
