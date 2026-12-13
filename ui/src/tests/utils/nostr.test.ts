@@ -55,6 +55,7 @@ describe('utils/nostr', () => {
 
             expect(note.id).toBe('123');
             expect(note.content).toBe('Hello World');
+            expect(note.title).toBe('Hello World');
             expect(note.tags).toEqual(['tag1']);
             expect(note.properties).toHaveLength(1);
             expect(note.properties[0]?.key).toBe('prop1');

@@ -353,7 +353,7 @@ test('demo video: the system tour', {tag: '@capture'}, async ({page}) => {
     await caption(page, 'Save it as a note of your own');
     await glideClick(page, feedItem.getByRole('button', {name: 'Save'}));
     await expect(page.getByText('Note forked successfully!')).toBeVisible({timeout: 15_000});
-    await expect(page.locator('#note-title-input')).toHaveValue(/Fork of/);
+    await expect(page.locator('#note-title-input')).toHaveValue(/^Fork of React developer available in Berlin\.$/);
     await hold(3000);
 
     // the fork lands in notes, but the network sheet stays open over

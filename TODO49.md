@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#79, 2026-12-13):** §1.1–§1.5 executed (#49,
+**Status (#49–#80, 2026-12-13):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -110,6 +110,13 @@ extended cut 70s; first capture attempt failed on the
 network sheet staying open over notes (Esc-close added).
 Fork title wart observed: kind-1 forks are "Fork of
 Untitled" (`convertEventToNote` carries no title).
+**#80 FIXED:** `convertEventToNote` derives the title from
+the content's first readable line, so forks read `Fork of
+React developer available in Berlin.` instead (core 1246
+tests; tour recaptured + stitched, frames verified — see
+Met in #80). All other status items are unchanged:
+§1.6/§1.7 remain blocked as tabled below and the T5
+re-verdict on the current cuts is still owed.
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -246,6 +253,17 @@ journeys 4 passed retries=0; system-tour capture 1/1
 (53.0s, second-party coda with in-scene shipped-effect
 assertions, console errors []) + stitch 1/1 (`04-` 70.0s;
 local); publish/feed/fork-match frames verified;
+latency unchanged (14/1/0.7s). #80 re-verified
+(2026-12-13, core fix + capture): core 1246 tests (6 new
+`convertEventToNote` title tests, 5 failing pre-fix);
+simulator 82 passed; optimize 315 passed; UI
+`tsc --noEmit` + `typecheck:test` 0; `pnpm uisg check`
+CHECK OK; network-discover desktop+mobile + typed-need
+journeys 3/3 retries=0 (fork titles asserted derived, not
+`Fork of Untitled`); system-tour capture 1/1 (53.0s; the
+scene asserts `Fork of React developer available in
+Berlin.`) + stitch 1/1 (`04-` 70.0s; local), fork-title
+frames verified in editor, sidebar, and match card;
 latency unchanged (14/1/0.7s).
 
 ## Design decisions from grilling (recorded #51; executed #52)
@@ -546,7 +564,7 @@ baseline is claimed; synthetic runs must never be reported as one.
 Repeat per user/session until a distribution exists; only then
 may a ≤ golden-path-baseline claim be made, from those numbers.
 
-### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79)
+### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80)
 
 Unchanged from TODO47 §1.8 / TODO46 §3.10–§3.11: P2.3
 skeleton-fallback production import, TODO41 waiver accelerants,
@@ -571,7 +589,9 @@ disposition unchanged, nothing started. **#78 re-audit:**
 grep re-run — still no Gate-3 decision recorded; disposition
 unchanged, nothing started. **#79 re-audit:** grep re-run —
 still no Gate-3 decision recorded; disposition unchanged,
-nothing started.
+nothing started. **#80 re-audit:** grep re-run — still no
+Gate-3 decision recorded; disposition unchanged, nothing
+started.
 
 ### 1.8 Demo-video readiness: guided tour + community simulation (added #56)
 
@@ -904,16 +924,20 @@ stopgap until T4.
   advertised close) and passes. Wart observed: kind-1 forks
   are titled "Fork of Untitled" (`convertEventToNote`
   carries no title) — recorded under acceptance, not staged
-  around. User re-verdict on the current cuts still owed,
-  now including keep/revise/retire for this coda.
+  around. **#80:** that wart is fixed in core — the title
+  derives from the content's first readable line (see Met
+  in #80) — and the tour was recaptured with the derived
+  fork title frame-verified. User re-verdict on the
+  current cuts still owed, now including
+  keep/revise/retire for this coda.
 
-## Verification commands (current at #66; counts in gate baseline)
+## Verification commands (current at #80; counts in gate baseline)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
 pnpm uisg analyze --strict                     # must agree with check
 pnpm --filter @notention/optimize test         # 315 tests (+4 skipped)
-pnpm --filter @notention/core test             # 1240 tests
+pnpm --filter @notention/core test             # 1246 tests
 pnpm --filter @notention/ui test               # batched UI suites
 pnpm --filter @notention/ui exec tsc --noEmit  # UI typecheck 0
 pnpm --filter @notention/ui typecheck:test     # exit 0
@@ -1221,11 +1245,53 @@ Met in #79 (live second-party coda in the tour; scene + capture):
   falls back to Untitled). Candidate fix (not taken here):
   derive the fork/remote title from the event content's
   first line in `convertEventToNote`. T5 verdict may
-  prioritize it.
+  prioritize it. **#80 executed this candidate fix** — see
+  Met in #80 below.
 - §1.6 latency re-checked unchanged (14/1/0.7s); §1.7
   Gate-3 re-audited, still undecided. T5 re-verdict on the
   current cuts still owed, now including keep/revise/retire
   for the second-party coda.
+
+Met in #80 (fork-title wart from #79; core fix + capture):
+- `convertEventToNote` (core `network/nostr/nostr.ts`)
+  now derives `title` from the event content's first
+  readable line instead of `''`. Titles are not carried on
+  the wire (public shares are content-only, sealed shares
+  omit the title), so the derivation strips HTML tags
+  (editor content is HTML), decodes named entities,
+  collapses whitespace, and reduces over-long lines to
+  their first sentence (≥20 chars) or a word-boundary
+  ellipsis at 80 chars; sealed `share:v1:` envelopes stay
+  untitled, as do empty bodies. Short lines stay whole,
+  abbreviations included. This single core site fixes all
+  three UI fork sites (`useNetwork` ×2, `useNetworkActions`:
+  `Fork of ${title || 'Untitled'}` now names the content),
+  the simulator agent's `Re: ${note.title}`,
+  `NostrNetworkProvider` sync imports, discovery, and
+  background matching — matcher scoring reads properties,
+  not titles, so match results are unaffected.
+- Tests: 6 new core title tests in
+  `network/nostr/nostr.test.ts` (5 fail pre-fix; sealed/
+  empty pass trivially), core 1246 passed. UI assertions
+  strengthened to the derived titles: network-discover
+  journeys assert `/^Fork of Garden tools available…/`
+  (desktop) and the exact mobile-width title; the tour
+  scene asserts `/^Fork of React developer available in
+  Berlin\.$/`; UI nostr unit test asserts the derived
+  title. Journeys 3/3 retries=0 (network-discover ×2 +
+  typed-need).
+- Capture: system-tour recaptured 1/1 (53.0s) + stitch
+  1/1 (`04-` 70.0s; local only). Frames verified: editor
+  header, sidebar entry, and match card now read `Fork of
+  React developer available in Berlin.` — no `Fork of
+  Untitled` anywhere in the cut.
+- §1.6 latency re-checked unchanged (14/1/0.7s); §1.7
+  Gate-3 re-audited, still undecided, nothing started.
+  Decision-1 grep re-run: `resolveStrategy*` still has
+  zero shipped UI consumers (core self-definitions and
+  observability types only); keep/no-op unchanged. T5
+  re-verdict on the current cuts still owed, now including
+  keep/revise/retire for the second-party coda.
 
 Remaining:
 
@@ -1235,7 +1301,7 @@ engineering task that can be started now):
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked #60) | §1.6 checklist per user (run → export → `import-journal` → `loop latency`) | n>1 distribution before any baseline claim |
-| §1.7 Gate-3 items | Gate-3 decision (none recorded at #66) | record the decision here first | decided scope, then scoped work |
+| §1.7 Gate-3 items | Gate-3 decision (none recorded at #80) | record the decision here first | decided scope, then scoped work |
 | §1.8 T5 re-verdict | user watching the current demo-2026-12-13 cuts | record dated verdict + pacing/caption notes in T5 | verdict recorded before motion polish |
 | §1.8 live second-party segment | T5 verdict on the #79 coda (executed ahead of verdict, additive after the climax like T4 #61) | record dated verdict in T5: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted #52/#55) | revisit only with layout work | control reachable in a 390px journey |
@@ -1244,7 +1310,7 @@ engineering task that can be started now):
 - Latency baseline claimed only with a real distribution (§1.6;
   instrument join proven #50, external sessions still owed —
   the §1.6 probe path is unblocked by the #60 prod-boot fix).
-- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79).
+- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80).
 - Demo-video review loop (§1.8 T5): #63 verdict recorded and
   rebuild executed; #77 recaptured the full set into
   demo-2026-12-13 (fragment chips fixed at the core); #78

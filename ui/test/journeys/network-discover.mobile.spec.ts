@@ -30,5 +30,5 @@ test('discover and save a public note at mobile width', async ({page}) => {
     await item.getByRole('button', {name: 'Save'}).click();
 
     await expect(page.getByText('Note forked successfully!')).toBeVisible();
-    await expect(page.locator('#note-title-input')).toHaveValue(/Fork of/);
+    await expect(page.locator('#note-title-input')).toHaveValue(/^Fork of Garden tools available at mobile width\.$/);
 });

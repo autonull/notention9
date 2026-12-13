@@ -33,6 +33,6 @@ test('discover a public note in the network feed and save a fork locally', async
     await item.getByRole('button', {name: 'Save'}).click();
 
     await expect(page.getByText('Note forked successfully!')).toBeVisible();
-    await expect(page.locator('#note-title-input')).toHaveValue(/Fork of/);
+    await expect(page.locator('#note-title-input')).toHaveValue(/^Fork of Garden tools available/);
     await expect(page.locator('.ProseMirror').first()).toContainText('Garden tools available');
 });

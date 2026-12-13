@@ -2,7 +2,7 @@ import { SimplePool, finalizeEvent } from 'nostr-tools';
 import type { NostrEvent, Note, Property, PrivacyLevel } from '../../types/index.js';
 import { NetworkGate, PrivacyError } from '../networkGate.js';
 import { createShareRequest, type ShareAudience } from '../share.js';
-import { sealShare } from '../shareSeal.js';
+import { sealShare, SHARE_SEAL_PREFIX } from '../shareSeal.js';
 import { getPrivacyTags } from './privacy.js';
 import { hexToBytes } from '../../utils/encoding.js';
 import { Logger } from '../../utils/logging.js';
@@ -83,11 +83,39 @@ export const extractPropertiesFromTags = (tags: string[][]): Property[] => {
 // Deprecated alias for backward compatibility (if needed internally), but prefer extractPropertiesFromTags
 export const parsePropertiesFromTags = extractPropertiesFromTags;
 
+const TITLE_MAX_LENGTH = 80;
+
+/**
+ * Titles are not carried on the wire (public shares are content-only, sealed
+ * shares omit the title), so derive one from the first readable content line:
+ * tags stripped, entities decoded, over-long lines reduced to their first
+ * sentence or a word-boundary ellipsis. Sealed envelopes stay untitled.
+ */
+const deriveEventTitle = (content: string): string => {
+  if (content.startsWith(SHARE_SEAL_PREFIX)) return '';
+  const line = content.split('\n').find(l => l.trim()) ?? '';
+  const text = line
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (text.length <= TITLE_MAX_LENGTH) return text;
+  const sentence = text.match(/^[^.!?]+[.!?](?=\s|$)/)?.[0]?.trim();
+  if (sentence && sentence.length >= 20) return sentence;
+  const cut = text.slice(0, TITLE_MAX_LENGTH);
+  return `${cut.slice(0, cut.lastIndexOf(' ') || TITLE_MAX_LENGTH).trimEnd()}…`;
+};
+
 export const convertEventToNote = (event: NostrEvent): Note => {
   const timestamp = new Date(event.created_at * 1000).toISOString();
   return {
     id: event.id,
-    title: '',
+    title: deriveEventTitle(event.content),
     content: event.content,
     tags: event.tags.flatMap(t => t[0] === 't' && t[1] !== undefined ? [t[1]] : []),
     publishedAt: timestamp,

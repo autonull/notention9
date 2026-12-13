@@ -24,7 +24,12 @@ vi.mock('nostr-tools', () => {
   };
 });
 
-import { queryEvents } from './nostr';
+import { convertEventToNote, queryEvents } from './nostr';
+import type { NostrEvent } from '../../types/index.js';
+
+const titleOf = (content: string) => convertEventToNote({
+  id: '1', pubkey: 'abc', created_at: 1672531200, kind: 1, tags: [], content, sig: 'sig',
+} satisfies NostrEvent).title;
 
 describe('queryEvents', () => {
   it('should use subscribeMap to query events with multiple filters', async () => {
@@ -82,5 +87,42 @@ describe('queryEvents', () => {
         { id: '1', kind: 1 },
         { id: '2', kind: 1 }
     ]);
+  });
+});
+
+describe('convertEventToNote title', () => {
+  it('derives the title from the first non-empty content line', () => {
+    expect(titleOf('React developer available in Berlin.\nTwo weeks of work.'))
+      .toBe('React developer available in Berlin.');
+    expect(titleOf('\n\n  Garden tools available  \nborrow the ladder'))
+      .toBe('Garden tools available');
+  });
+
+  it('strips HTML tags and decodes entities from editor-shaped content', () => {
+    expect(titleOf('<p>React &amp; Node help</p><p>Second paragraph.</p>'))
+      .toBe('React & Node help Second paragraph.');
+    expect(titleOf('<h2>Offer:</h2>\n<p>Body text.</p>')).toBe('Offer:');
+  });
+
+  it('keeps a short line whole, abbreviations included', () => {
+    expect(titleOf('Dr. Smith offers React help.')).toBe('Dr. Smith offers React help.');
+  });
+
+  it('uses the first sentence of an over-long line', () => {
+    expect(titleOf('React developer available in Berlin. Two weeks of work, flexible hours. Budget 900 to 1200 USD.'))
+      .toBe('React developer available in Berlin.');
+  });
+
+  it('truncates an over-long line with no usable sentence at a word boundary', () => {
+    const title = titleOf('word '.repeat(30).trim());
+    expect(title.length).toBeLessThanOrEqual(81);
+    expect(title.endsWith('…')).toBe(true);
+    expect(title.endsWith('word…')).toBe(true);
+  });
+
+  it('leaves sealed and empty content untitled', () => {
+    expect(titleOf('share:v1:{"v":1,"envelope":"discovery"}')).toBe('');
+    expect(titleOf('')).toBe('');
+    expect(titleOf('  \n ')).toBe('');
   });
 });
