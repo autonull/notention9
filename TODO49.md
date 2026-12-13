@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#83, 2026-12-13):** §1.1–§1.5 executed (#49,
+**Status (#49–#84, 2026-12-13):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -151,6 +151,16 @@ Script-only change: no shipped code touched, journeys not
 re-run (the #82 129-passed gate stands), no video created.
 §1.6/§1.7 remain blocked as tabled below and the T5
 re-verdict on the current cuts is still owed.
+**#84** restores the red `pnpm lint:schemas` gate: the seam
+role enum in core lagged its sources (`render` added), and
+the lint's manifest hash check used the misnamed 32-bit
+`shortSha256` where the generator uses real SHA256 — it now
+delegates to core `verifyManifest()`. Three further red
+lanes found by the same audit are recorded as candidates
+in Met in #84 (`optimize:check` glob import crash,
+`lint:tone` generated `text-white`, param-visibility stale
+vs the decision-1 archival). §1.6/§1.7 remain blocked and
+the T5 re-verdict is still owed.
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -333,7 +343,15 @@ the guard, bare live `runCompare` name passes); `pnpm uisg check`
 CHECK OK; `analyze --strict` 0; core 1247; optimize 315
 (+4 skipped); UI tsc + `typecheck:test` 0; latency unchanged
 (14/1/0.7s). No shipped code changed, so the #82
-journeys+mobile 129-passed gate stands unre-run.
+journeys+mobile 129-passed gate stands unre-run. #84
+re-verified (2026-12-13, lint:schemas restoration):
+`pnpm lint:schemas` exit 0 (was red: seam role enum missing
+`render`; manifest hash recomputed with the 32-bit Java
+`shortSha256` against a real-SHA256 generator hash, could
+never match); core 1249 tests (2 new seam-role tests);
+`pnpm uisg check` CHECK OK; latency unchanged (14/1/0.7s).
+Optimize/UI suites not re-run (no code in those packages
+changed; the #83 counts stand).
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -608,7 +626,7 @@ green within core 1217.
 Pairing proven #39, guarded by guided assertion; seeded n=1
 p50 0.7s is instrument proof, not a baseline (re-checked #47,
 #50, #53, #61, #62, #63, #66, #71, #77, #78, #79, #80, #81,
-#82, #83: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
+#82, #83, #84: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
 on 2026-12-13 — no real-user journal has been merged since; #61
 confirmed the probe stays a human-session tool (verbatim participant
 questions over the production preview), so no session was manufactured).
@@ -634,7 +652,7 @@ baseline is claimed; synthetic runs must never be reported as one.
 Repeat per user/session until a distribution exists; only then
 may a ≤ golden-path-baseline claim be made, from those numbers.
 
-### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83)
+### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84)
 
 Unchanged from TODO47 §1.8 / TODO46 §3.10–§3.11: P2.3
 skeleton-fallback production import, TODO41 waiver accelerants,
@@ -666,6 +684,8 @@ decision recorded; disposition unchanged, nothing started.
 **#82 re-audit:** grep re-run — still no Gate-3 decision
 recorded; disposition unchanged, nothing started.
 **#83 re-audit:** grep re-run — still no Gate-3 decision
+recorded; disposition unchanged, nothing started.
+**#84 re-audit:** grep re-run — still no Gate-3 decision
 recorded; disposition unchanged, nothing started.
 
 ### 1.8 Demo-video readiness: guided tour + community simulation (added #56)
@@ -1012,17 +1032,18 @@ stopgap until T4.
   current cuts still owed, now including
   keep/revise/retire for this coda.
 
-## Verification commands (current at #83; counts in gate baseline)
+## Verification commands (current at #84; counts in gate baseline)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
 pnpm uisg analyze --strict                     # must agree with check
 pnpm --filter @notention/optimize test         # 315 tests (+4 skipped)
-pnpm --filter @notention/core test             # 1247 tests
+pnpm --filter @notention/core test             # 1249 tests
 pnpm --filter @notention/ui test               # batched UI suites
 pnpm --filter @notention/ui exec tsc --noEmit  # UI typecheck 0
 pnpm --filter @notention/ui typecheck:test     # exit 0
 pnpm lint:fabricated                           # exit 0 (#83)
+pnpm lint:schemas                              # exit 0 (#84)
 
 # Guided help topics (shipped-effect assertions):
 pnpm --filter @notention/ui exec playwright test \
@@ -1538,6 +1559,72 @@ Met in #83 (fabricated-path guard narrowed; script-only fix):
   UI consumers; keep/no-op unchanged. T5 re-verdict on the
   current cuts still owed; no video created.
 
+Met in #84 (lint:schemas restored; core schema enum + lint delegation):
+- **`pnpm lint:schemas` was permanently red** (found by
+  auditing the verify-adjacent lanes beyond the gate
+  baseline coda). Two root causes, both schema-vs-source
+  drift: (1) `seamDefinitionSchema`'s role enum
+  (`core/src/schemas/seamDefinition.ts`) listed 8 roles and
+  rejected `render` — the role of the shipped `render-0`
+  seam — while every other source includes it: the same
+  file's `SeamDefinition.role: SeamRole` (via
+  `core/src/ui/strategy.ts`), the seam data
+  (`core/src/constants/seams.ts` `render-0`), and
+  `optimize/src/uisg/constants.ts`. Fix: `render` added to
+  the enum; regression tests in new
+  `core/src/schemas/seamDefinition.test.ts` (render-0
+  fixture accepted, unknown role rejected; both fail
+  pre-fix by the recorded lint output). (2) The lint
+  recomputed the case-manifest hash with `shortSha256`,
+  which is a 32-bit Java hash (`sha256Sync`,
+  `core/src/utils/hashing.ts` — not SHA256, 8 hex chars),
+  while the generator (`core/src/eval/caseManifest.ts`)
+  hashes with real SHA256 (16 chars): the check could
+  never match (lint computed `67f0014f`-style java hash vs
+  stored `5c04630b7ba636f6`; core `verifyManifest()` and an
+  independent recompute both validate the on-disk manifest,
+  so no manifest change was needed). Fix: the lint now
+  delegates to core `verifyManifest()` (single source of
+  truth) instead of recomputing with the wrong hash.
+- Verification: `pnpm lint:schemas` exit 0 (all three
+  sections valid; event-payload warnings remain); core
+  1249 (2 new); `pnpm uisg check` CHECK OK. Optimize/UI
+  suites not re-run (no code in those packages changed).
+- **Observed candidate, not taken (#85-sized):**
+  `shortSha256` itself is misnamed — a 32-bit Java hash
+  exported as SHA256 (`hashing.ts:15-40`), pinned at 8
+  chars by `common.test.ts` (`expect(hash.length).toBe(8)`).
+  Live consumers: seam-definitions hash
+  (`scripts/generate-definitions.ts:146`, stored `21539e64`
+  — generator and lint agree there, both java), suggestion
+  IDs (`sugg-`/`gen-` in `core/src/suggestions/note/*`),
+  `computeContentHash` (`canonicalize.ts`). Fixing its
+  semantics = real SHA256 + regenerate seam-definitions +
+  update pinned tests + audit any persisted `sugg-` IDs.
+  #84 takes the surgical alternative only: stop using it
+  where real SHA256 is required.
+- **Observed candidates, not taken (red lanes from the #84
+  audit):** `pnpm optimize:check` crashes at import —
+  `scripts/check-optimize-locators.mjs:7` named-imports
+  `glob` from CJS glob v13 (default-import interop exits 0,
+  "No forbidden locator patterns"; S-sized).
+  `pnpm lint:tone` red — generated `Toast`/`UnifiedSelector`
+  use `text-white` ×1 vs baseline 0 (`check:ui` /
+  `optimize:ci` lanes; template-vs-baseline decision owed).
+  `verify-param-visibility` red at check 3 — asserts
+  `resolveStrategyWithMeta` in `useStrategyResolver.tsx`,
+  stale vs the decision-1 archival (shipped path is
+  `useSurfaceVariant` per the hook header); it is a
+  `verify.ts` L1 step, so aligning its check to the
+  shipped path is the CI-lane fix (decision-1-adjacent).
+- §1.6 latency re-checked unchanged (14/1/0.7s); §1.7
+  Gate-3 re-audited, still undecided, nothing started.
+  Decision-1 grep re-run: seam-strategy names only in
+  `useStrategyResolver`'s archived-path header; zero
+  shipped UI consumers; keep/no-op unchanged. T5
+  re-verdict on the current cuts still owed; no video
+  created.
+
 Remaining:
 
 Blocked-on summary (#66 — owner matters; no row below is an
@@ -1546,7 +1633,7 @@ engineering task that can be started now):
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked #60) | §1.6 checklist per user (run → export → `import-journal` → `loop latency`) | n>1 distribution before any baseline claim |
-| §1.7 Gate-3 items | Gate-3 decision (none recorded at #83) | record the decision here first | decided scope, then scoped work |
+| §1.7 Gate-3 items | Gate-3 decision (none recorded at #84) | record the decision here first | decided scope, then scoped work |
 | §1.8 T5 re-verdict | user watching the current demo-2026-12-13 cuts | record dated verdict + pacing/caption notes in T5 | verdict recorded before motion polish |
 | §1.8 live second-party segment | T5 verdict on the #81 second-browser coda (executed ahead of verdict, additive after the climax like T4 #61/#79) | record dated verdict in T5: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted #52/#55) | revisit only with layout work | control reachable in a 390px journey |
@@ -1555,7 +1642,7 @@ engineering task that can be started now):
 - Latency baseline claimed only with a real distribution (§1.6;
   instrument join proven #50, external sessions still owed —
   the §1.6 probe path is unblocked by the #60 prod-boot fix).
-- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83).
+- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84).
 - Demo-video review loop (§1.8 T5): #63 verdict recorded and
   rebuild executed; #77 recaptured the full set into
   demo-2026-12-13 (fragment chips fixed at the core); #78

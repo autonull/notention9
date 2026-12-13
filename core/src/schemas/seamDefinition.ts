@@ -91,7 +91,7 @@ export const seamDefinitionSchema = z.object({
     id: z.string(),
     name: z.string(),
     description: z.string(),
-    role: z.enum(['capture', 'elicit', 'match', 'display', 'layout', 'explain', 'ontology', 'intent']),
+    role: z.enum(['capture', 'elicit', 'match', 'display', 'layout', 'explain', 'ontology', 'intent', 'render']),
     propsShape: z.record(z.string()),
     components: z.array(z.string()),
     paramSpec: z.record(z.object({

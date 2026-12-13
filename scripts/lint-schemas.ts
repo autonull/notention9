@@ -19,12 +19,13 @@ const PROJECT_ROOT = getProjectRoot(import.meta.url);
 const SEAM_DEFINITIONS_FILE = getSeamDefinitionsPath(import.meta.url);
 const CASE_MANIFEST_FILE = getCaseManifestPath(import.meta.url);
 
-import { 
+import {
     seamDefinitionSchema,
     caseManifestSchema,
     EVENT_SCHEMAS,
     type CaseManifest,
 } from '../core/src/schemas/index.js';
+import { verifyManifest } from '../core/src/eval/caseManifest.js';
 
 interface LintResult {
     valid: boolean;
@@ -102,14 +103,12 @@ function lintCaseManifest(): LintResult {
             }
         }
         
-        // Verify hash - use same canonicalization as manifest generation (sort cases by id, 2-space indent)
-        const { hash, ...rest } = data;
-        const sorted = { ...rest, cases: [...rest.cases].sort((a: any, b: any) => a.id.localeCompare(b.id)) };
-        const canonical = JSON.stringify(sorted, null, 2);
-        const computedHash = shortSha256(canonical);
-        
-        if (hash !== computedHash) {
-            errors.push(`Hash mismatch: expected ${hash}, computed ${computedHash}`);
+        // Verify hash via core's canonical verification (real SHA256 over
+        // id-sorted cases, as generated — shortSha256 is a 32-bit Java hash
+        // and can never match the manifest hash)
+        const verification = verifyManifest();
+        if (!verification.valid) {
+            errors.push(verification.error ?? 'Manifest hash verification failed');
         }
         
     } catch (e) {
