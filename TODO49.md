@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#75, 2026-12-13):** §1.1–§1.5 executed (#49,
+**Status (#49–#76, 2026-12-13):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -74,7 +74,13 @@ retrims the loop capture scene live-typed (tour parity from
 segment unchanged; capture 1/1, new local 01-loop cut 41.1s. #75
 completes one coherent dated evidence set for T5 viewing:
 check + tour recaptured into demo-2026-12-13 and stitched
-(01/02/03/04 + demo-2026-12-13.mp4, all local).
+(01/02/03/04 + demo-2026-12-13.mp4, all local). #76 fixes the
+raw-HTML match-card excerpt found by frame verification (uisg
+template strip + regeneration-salvaged copies; tour/loop
+recaptured, strip frame-verified); journeys re-verified
+post-#72/#73 (38 passed). Fragment property chips from
+mid-typing extraction recorded as a deferred defect (user
+direction: no extraction focus; T5 review later).
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -181,6 +187,11 @@ check` CHECK OK; UI `typecheck:test` 0. #75 re-verified
 (2026-12-13, capture only): check capture 1/1 + tour capture
 1/1 + stitch 1/1 into demo-2026-12-13 (`01-` 41.1s, `02-` 9.0s,
 `03-` 35.0s, `04-` 52.0s, stitched demo 50.1s; all local).
+#76 re-verified (2026-12-13): journeys batches 21 + 17 passed
+retries=0 (golden/typed/capture trio; ontology/labels/
+next-steps/match-respond-mobile); optimize 315 passed; UI
+MatchCard/MatchItem generated tests 20 passed; `uisg check`
+CHECK OK; tour+loop recaptured 1/1 into demo-2026-12-13.
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -1010,6 +1021,25 @@ Met in #75 (coherent dated evidence set; capture only):
   current set for the outstanding T5 re-verdict (`01-` 41.1s,
   `02-` 9.0s, `03-` 35.0s, `04-` 52.0s, demo 50.1s; local only).
   The demo-2026-12-12 set remains on disk untouched.
+
+Met in #76 (HTML excerpt strip + frame verification):
+- Match-card note excerpts strip HTML tags (uisg item template
+  + regenerated components/generated copies salvaged from a
+  full `generate --all` churn — other surfaces' hand-adapted
+  generated files restored untouched; hand-built `MatchItem`
+  heading fallback strips too). Regression tests in generated
+  MatchCard/MatchItem suites (20 passed; optimize 315; uisg
+  CHECK OK). Tour+loop recaptured; strip frame-verified
+  (`<p>Frontend…` → `Frontend…`).
+- Frame-verification findings recorded for T5: fragment
+  property values from mid-typing incremental extraction
+  (`role=a`, `need=Re`, `location=Be` chips; explanations quote
+  fragments on secondary cards) — scores unaffected (best-value
+  matching, 86% in cuts); fix deferred per user direction (no
+  extraction focus; candidate: extract on pause/blur or
+  replace-not-merge values). Budget explanation lines clip in
+  the narrow popover (layout artifact, values correct).
+- Post-#72/#73 journey re-verification: 38 passed retries=0.
 
 Remaining:
 

@@ -139,7 +139,7 @@ export function ${componentName}({
                     </div>
 
                     {note.content && (
-                        <p className="mt-2 line-clamp-2 text-sm text-[var(--app-text-secondary)]">{note.content}</p>
+                        <p className="mt-2 line-clamp-2 text-sm text-[var(--app-text-secondary)]">{note.content.replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim()}</p>
                     )}
 
                     <div className="mt-3 space-y-2">
@@ -363,6 +363,12 @@ describe('${componentName} (generated)', () => {
         expect(screen.queryByTestId('${testId}-explanation-details')).not.toBeInTheDocument();
         fireEvent.click(toggleButton);
         expect(screen.getByTestId('${testId}-explanation-details')).toBeInTheDocument();
+    });
+
+    it('strips HTML tags from note content excerpt', () => {
+        render(<${componentName} match={{...mockMatch, note: {...mockMatch.note, content: '<p>Frontend developer available</p>'}}} isLocal={false} />);
+        expect(screen.getByText('Frontend developer available')).toBeInTheDocument();
+        expect(screen.queryByText(/<p>/)).not.toBeInTheDocument();
     });
 
     it('has proper accessibility attributes', () => {

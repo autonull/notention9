@@ -108,7 +108,7 @@ export function MatchCard({
                     </div>
 
                     {note.content && (
-                        <p className="mt-2 line-clamp-2 text-sm text-[var(--app-text-secondary)]">{note.content}</p>
+                        <p className="mt-2 line-clamp-2 text-sm text-[var(--app-text-secondary)]">{note.content.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()}</p>
                     )}
 
                     <div className="mt-3 space-y-2">

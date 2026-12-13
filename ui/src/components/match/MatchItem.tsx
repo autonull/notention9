@@ -65,6 +65,7 @@ export function MatchItem({
     onCorrect,
 }: MatchItemProps) {
     const { note, result, direction } = match;
+    const heading = note.title || note.content?.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
     // Variant expanded-reason (P1.4): badge/conflict reasons render in full
     // instead of trunc-switching to the title attribute.
     const uisgVariant = getSelectedVariant('surface.match-card');
@@ -126,11 +127,11 @@ export function MatchItem({
                         className="line-clamp-2 text-left text-[12px] font-medium leading-4 text-[var(--app-text-secondary)] hover:text-[var(--app-text)]"
                         data-testid="match-open"
                     >
-                        {note.title || note.content}
+                        {heading}
                     </button>
                 ) : (
                     <p className="line-clamp-2 text-[12px] font-medium leading-4 text-[var(--app-text-secondary)]">
-                        {note.title || note.content}
+                        {heading}
                     </p>
                 )}
                 {result.summary && (

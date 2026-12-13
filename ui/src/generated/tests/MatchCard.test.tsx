@@ -74,6 +74,12 @@ describe('MatchCard (generated)', () => {
         expect(screen.getByTestId('match-card-explanation-details')).toBeInTheDocument();
     });
 
+    it('strips HTML tags from note content excerpt', () => {
+        render(<MatchCard match={{...mockMatch, note: {...mockMatch.note, content: '<p>Frontend developer available</p>'}}} isLocal={false} />);
+        expect(screen.getByText('Frontend developer available')).toBeInTheDocument();
+        expect(screen.queryByText(/<p>/)).not.toBeInTheDocument();
+    });
+
     it('has proper accessibility attributes', () => {
         render(<MatchCard match={mockMatch} isLocal={false} />);
         const toggleButton = screen.getByTestId('match-card-explanation-toggle');
