@@ -129,7 +129,7 @@ export const convertEventToNote = (event: NostrEvent): Note => {
       timestamp: Date.now()
     },
     privacy: 'public',
-    priority: 0.5,
+    priority: 1,
     author: event.pubkey,
   };
 };

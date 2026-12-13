@@ -120,6 +120,16 @@ describe('convertEventToNote title', () => {
     expect(title.endsWith('word…')).toBe(true);
   });
 
+  it('uses neutral priority so matching does not halve event offers', () => {
+    // MatchingService multiplies by offer priority; authored notes
+    // default to 1, so converted events must too or cross-client
+    // scores (and the background matcher's >0.6 gate) never fire.
+    const note = convertEventToNote({
+      id: '1', pubkey: 'abc', created_at: 1672531200, kind: 35000, tags: [], content: 'Offer', sig: 'sig',
+    } satisfies NostrEvent);
+    expect(note.priority).toBe(1);
+  });
+
   it('leaves sealed and empty content untitled', () => {
     expect(titleOf('share:v1:{"v":1,"envelope":"discovery"}')).toBe('');
     expect(titleOf('')).toBe('');

@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#81, 2026-12-13):** §1.1–§1.5 executed (#49,
+**Status (#49–#82, 2026-12-13):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -129,6 +129,17 @@ the share-review preview strips HTML like the wire does.
 All other status items are unchanged:
 §1.6/§1.7 remain blocked as tabled below and the T5
 re-verdict on the current cuts is still owed.
+**#82** enabled the background matcher in dev journeys
+(`VITE_ENABLE_NETWORK=true`; it was env-gated off in every
+dev test while prod defaults it on) and fixed the second
+defect its new journey exposed: converted event notes
+carried `priority: 0.5`, and `MatchingService` multiplies
+scores by offer priority, so cross-client scores capped
+at 0.5 — below the matcher's own 0.6 gate, meaning it
+could never fire for any relay event. Converted notes now
+carry neutral priority 1 (core 1247 tests); the full
+journeys+mobile gate re-verified at 129 passed
+retries=0 in batches, closing the #71 full-run debt.
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -288,7 +299,21 @@ group 7 passed retries=0 (batched by spec group);
 system-tour capture 1/1 (58.0s ≤60s, second-browser coda,
 console errors []) + stitch 1/1 (`04-` 75.0s; local),
 second-client publish/fork/match frames verified;
-latency unchanged (14/1/0.7s).
+latency unchanged (14/1/0.7s). #82 re-verified
+(2026-12-13, matcher enablement + priority fix + full
+gate): core 1247 tests (1 new neutral-priority test);
+simulator 82 passed; UI `tsc --noEmit` +
+`typecheck:test` 0; `pnpm uisg check` CHECK OK;
+`background-semantic-match` journey fails with kinds
+`[1]` (recorded pre-fix), passes post-fix (10.4s);
+full journeys+mobile gate 129 passed / 0 failed
+retries=0 in spec-group batches (25 desktop
+network/match + 19 edit/org + 27 next/settings/skill/
+axe + 42 help + 16 mobile), closing the #71 full-run
+debt post-#77..#82; system-tour recaptured 1/1 (58.0s,
+matcher live — feed frames show the Suggested matches
+86% strip) + stitch 1/1 (`04-` 75.0s; local); latency
+unchanged (14/1/0.7s).
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -588,7 +613,7 @@ baseline is claimed; synthetic runs must never be reported as one.
 Repeat per user/session until a distribution exists; only then
 may a ≤ golden-path-baseline claim be made, from those numbers.
 
-### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81)
+### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82)
 
 Unchanged from TODO47 §1.8 / TODO46 §3.10–§3.11: P2.3
 skeleton-fallback production import, TODO41 waiver accelerants,
@@ -617,6 +642,8 @@ nothing started. **#80 re-audit:** grep re-run — still no
 Gate-3 decision recorded; disposition unchanged, nothing
 started. **#81 re-audit:** grep re-run — still no Gate-3
 decision recorded; disposition unchanged, nothing started.
+**#82 re-audit:** grep re-run — still no Gate-3 decision
+recorded; disposition unchanged, nothing started.
 
 ### 1.8 Demo-video readiness: guided tour + community simulation (added #56)
 
@@ -962,13 +989,13 @@ stopgap until T4.
   current cuts still owed, now including
   keep/revise/retire for this coda.
 
-## Verification commands (current at #80; counts in gate baseline)
+## Verification commands (current at #82; counts in gate baseline)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
 pnpm uisg analyze --strict                     # must agree with check
 pnpm --filter @notention/optimize test         # 315 tests (+4 skipped)
-pnpm --filter @notention/core test             # 1246 tests
+pnpm --filter @notention/core test             # 1247 tests
 pnpm --filter @notention/ui test               # batched UI suites
 pnpm --filter @notention/ui exec tsc --noEmit  # UI typecheck 0
 pnpm --filter @notention/ui typecheck:test     # exit 0
@@ -1386,6 +1413,67 @@ Met in #81 (feed kind-filter defect + second-browser coda; UI fix + scene):
   re-verdict on the current cuts still owed, now including
   keep/revise/retire for the second-browser coda.
 
+Met in #82 (background matcher enablement + event priority; UI/config + core fix):
+- **Enablement:** `capabilities.network` defaults on only
+  in PROD, and its sole consumer is `useBackgroundMatcher`
+  — so the matcher was inert in every dev journey while
+  shipped prod runs it. The playwright dev-server command
+  now sets `VITE_ENABLE_NETWORK=true` (CI preview was
+  already PROD-on). Kind-sweep audit completed alongside:
+  `useNostrEvents` default, contacts/profiles/chat kinds
+  (3/4/0) are correct by protocol; `useMapView` has no own
+  subscription (view-context matches); `useNetworkDiscovery`
+  delegates to core providers (35000). No other blind spot.
+- **Second defect, found by the new journey:** even with
+  kinds fixed (#81), the matcher could never fire —
+  `convertEventToNote` set `priority: 0.5` and
+  `MatchingService.buildResult` multiplies score by offer
+  priority, capping every cross-client score at 0.5,
+  below the matcher's 0.6 add gate (offline: tour replica
+  pair 0.4375 at 0.5 vs 0.875 at neutral 1.0). Authored
+  notes default to priority 1 (`notes.ts` createNote), so
+  converted notes now carry neutral `priority: 1` (core
+  test added; feed relevance scores for event offers
+  double to their true values, ordering unchanged).
+  Journey `background-semantic-match.spec.ts` (tour-pair
+  fixture, distinct kind-35000 offers published until the
+  `New match found` toast) fails recorded pre-fix
+  (kinds `[1]`; and at priority 0.5 by the score proof),
+  passes post-fix. Twin observed, not taken: meshtastic
+  provider conversions also use 0.5, but its discovery
+  path is engine-only (request-side priority), so no
+  consumer halves today — revisit if a MatchingService
+  consumer appears there.
+- **Full gate re-verified:** journeys+mobile 129 passed /
+  0 failed retries=0 in spec-group batches (25+19+27+42+16),
+  closing the #71 full-run debt across #77–#82 (extraction
+  merge, explanation layout, fork titles, feed kinds,
+  dialog strip, matcher enablement). Core 1247, simulator
+  82, optimize unchanged (315 at #81), UI tsc +
+  typecheck:test 0, `uisg check` CHECK OK.
+- **Capture:** tour recaptured 1/1 (58.0s) + stitch 1/1
+  (`04-` 75.0s; local) with the matcher live — feed frames
+  now show the Suggested matches 86% strip; no toast
+  clutter in held frames, console errors [] in-scene.
+  This is prod-true behavior (network on in PROD).
+- §1.6 latency re-checked unchanged (14/1/0.7s); §1.7
+  Gate-3 re-audited, still undecided, nothing started.
+  Decision-1 grep re-run: seam-strategy names only in
+  `useStrategyResolver`'s archived-path header; zero
+  shipped consumers; keep/no-op unchanged. T5 re-verdict
+  on the current cuts still owed.
+- **Observed candidate, not taken (#83-sized):**
+  `pnpm lint:fabricated` is permanently red at HEAD —
+  `scripts/grep-fabricated-paths.ts` still forbids
+  `runCompare`/`compare\.ts` from the era the compare
+  command was deleted (0f687347), but it was legitimately
+  re-created as registry commands (57fb7204:
+  `optimize/src/{uisg,prompts}/commands/compare.ts`), so
+  the guard false-positives on live code (6 hits, all in
+  optimize). Fix when taken: drop the two stale patterns
+  or exclude the live compare homes, keeping the guard
+  for the rest of the tree.
+
 Remaining:
 
 Blocked-on summary (#66 — owner matters; no row below is an
@@ -1394,7 +1482,7 @@ engineering task that can be started now):
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked #60) | §1.6 checklist per user (run → export → `import-journal` → `loop latency`) | n>1 distribution before any baseline claim |
-| §1.7 Gate-3 items | Gate-3 decision (none recorded at #81) | record the decision here first | decided scope, then scoped work |
+| §1.7 Gate-3 items | Gate-3 decision (none recorded at #82) | record the decision here first | decided scope, then scoped work |
 | §1.8 T5 re-verdict | user watching the current demo-2026-12-13 cuts | record dated verdict + pacing/caption notes in T5 | verdict recorded before motion polish |
 | §1.8 live second-party segment | T5 verdict on the #81 second-browser coda (executed ahead of verdict, additive after the climax like T4 #61/#79) | record dated verdict in T5: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted #52/#55) | revisit only with layout work | control reachable in a 390px journey |
@@ -1403,7 +1491,7 @@ engineering task that can be started now):
 - Latency baseline claimed only with a real distribution (§1.6;
   instrument join proven #50, external sessions still owed —
   the §1.6 probe path is unblocked by the #60 prod-boot fix).
-- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81).
+- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82).
 - Demo-video review loop (§1.8 T5): #63 verdict recorded and
   rebuild executed; #77 recaptured the full set into
   demo-2026-12-13 (fragment chips fixed at the core); #78

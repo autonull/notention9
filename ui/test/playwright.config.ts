@@ -22,7 +22,7 @@ const IS_CI = !!process.env.CI;
 // CI: use preview (production build)
 const uiCommand = IS_CI
     ? `pnpm --filter @notention/ui preview --port ${UI_PORT} --strictPort`
-    : `VITE_ENABLE_AGENT=false VITE_LLM_SOURCE=none VITE_NEXT_STEPS_UI=true pnpm --filter @notention/ui dev --port ${UI_PORT} --strictPort`;
+    : `VITE_ENABLE_AGENT=false VITE_LLM_SOURCE=none VITE_NEXT_STEPS_UI=true VITE_ENABLE_NETWORK=true pnpm --filter @notention/ui dev --port ${UI_PORT} --strictPort`;
 
 // Generate relay ports per worker + extra for retries
 const relayPorts = Array.from({length: RELAY_PORTS_COUNT}, (_, i) => RELAY_BASE_PORT + i);
