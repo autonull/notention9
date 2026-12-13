@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#70, 2026-12-12):** §1.1–§1.5 executed (#49,
+**Status (#49–#71, 2026-12-12):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -60,7 +60,10 @@ match listings (request/request no longer outranks the offer
 for a typed need); core 1231 tests. No video created. #70
 executed the tour-scene live-typed retrim enabled by #67–#69:
 the system tour now types the plain-English need and matches
-the seeded offer (capture + stitch pass; new local cuts).
+the seeded offer (capture + stitch pass; new local cuts). #71
+re-verified the full journeys+mobile gate post-#67/#69 (127
+passed retries=0, batched by spec group after harness SIGTERM
+on single-invocation runs); latency unchanged.
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -145,6 +148,10 @@ re-verified (2026-12-12): system-tour capture 1/1 (live-typed
 segment, in-scene shipped-effect assertions, console errors
 []), stitch 1/1; UI `typecheck:test` 0; `pnpm uisg check`
 CHECK OK; cuts `03-` 35.0s/729KB, `04-` 52.0s/663KB (local).
+#71 re-verified (2026-12-12, verification only): combined
+journeys+mobile 127 passed / 0 failed retries=0 in spec-group
+batches (single-invocation runs SIGTERMed by harness limits;
+orphan test relays cleaned); latency unchanged (14/1/0.7s).
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -418,7 +425,7 @@ green within core 1217.
 
 Pairing proven #39, guarded by guided assertion; seeded n=1
 p50 0.7s is instrument proof, not a baseline (re-checked #47,
-#50, #53, #61, #62, #63, #66: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
+#50, #53, #61, #62, #63, #66, #71: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
 on 2026-12-12 — no real-user journal has been merged since; #61
 confirmed the probe stays a human-session tool (verbatim participant
 questions over the production preview), so no session was manufactured).
@@ -444,7 +451,7 @@ baseline is claimed; synthetic runs must never be reported as one.
 Repeat per user/session until a distribution exists; only then
 may a ≤ golden-path-baseline claim be made, from those numbers.
 
-### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66)
+### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71)
 
 Unchanged from TODO47 §1.8 / TODO46 §3.10–§3.11: P2.3
 skeleton-fallback production import, TODO41 waiver accelerants,
@@ -462,7 +469,8 @@ is decided. **#61 re-audit:** grep re-run over TODO46/TODO47/TODO49 —
 still no Gate-3 decision recorded; disposition unchanged, nothing
 started. **#66 re-audit:** grep re-run over TODO46/TODO47/TODO49 —
 still no Gate-3 decision recorded; disposition unchanged, nothing
-started.
+started. **#71 re-audit:** grep re-run — still no Gate-3 decision
+recorded; disposition unchanged, nothing started.
 
 ### 1.8 Demo-video readiness: guided tour + community simulation (added #56)
 
@@ -928,6 +936,14 @@ Met in #70 (tour scene live-typed retrim; local cuts only):
   in-scene, console errors []. Capture 1/1 + stitch 1/1;
   `03-` 35.0s/729KB, `04-` 52.0s/663KB (local, uncommitted).
   User re-verdict on the new cuts still owed (T5).
+
+Met in #71 (full-gate re-verification; no code changed):
+- Combined journeys+mobile gate re-run post-#67/#69/#70:
+  127 passed / 0 failed at --retries=0 across spec-group batches
+  (desktop 111 + mobile 16). Two single-invocation attempts were
+  SIGTERMed by harness limits (orphan test relays from the kills
+  cleaned before batches); every batch itself exited 0. Latency
+  re-checked unchanged (§1.6); §1.7 Gate-3 re-audited (#71).
 
 Remaining:
 
