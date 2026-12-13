@@ -9,8 +9,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(__dirname, '..');
 
 const FORBIDDEN_PATTERNS = [
-    {pattern: 'runCompare', description: 'Reference to deleted runCompare function'},
-    {pattern: 'compare\.ts', description: 'Reference to deleted compare.ts (excluding docs)'},
+    {pattern: 'subcommands/compare', description: 'Reference to deleted loop subcommands/compare.ts'},
     {pattern: 'FAKE_', description: 'FAKE_ constant in production code'},
     {pattern: 'MOCK_', description: 'MOCK_ constant in production code'},
     {pattern: 'TEST_DATA', description: 'TEST_DATA constant in production code'},

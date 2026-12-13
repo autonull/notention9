@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#82, 2026-12-13):** §1.1–§1.5 executed (#49,
+**Status (#49–#83, 2026-12-13):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -140,6 +140,17 @@ could never fire for any relay event. Converted notes now
 carry neutral priority 1 (core 1247 tests); the full
 journeys+mobile gate re-verified at 129 passed
 retries=0 in batches, closing the #71 full-run debt.
+**#83** fixes the permanently-red `pnpm lint:fabricated`
+guard recorded at #82: its generic `runCompare`/`compare.ts`
+patterns false-positived on the live registry compare
+commands (`optimize/src/{uisg,prompts}/commands/`, recreated
+57fb7204); they are replaced by one path-specific pattern
+for the actually-deleted home (`subcommands/compare`,
+deleted c747d2e3), positive-controlled (see Met in #83).
+Script-only change: no shipped code touched, journeys not
+re-run (the #82 129-passed gate stands), no video created.
+§1.6/§1.7 remain blocked as tabled below and the T5
+re-verdict on the current cuts is still owed.
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -313,7 +324,16 @@ axe + 42 help + 16 mobile), closing the #71 full-run
 debt post-#77..#82; system-tour recaptured 1/1 (58.0s,
 matcher live — feed frames show the Suggested matches
 86% strip) + stitch 1/1 (`04-` 75.0s; local); latency
-unchanged (14/1/0.7s).
+unchanged (14/1/0.7s). #83 re-verified (2026-12-13,
+fabricated-path guard fix; script only): `pnpm lint:fabricated`
+exit 0 (was permanently red at HEAD, 6 false-positive
+`runCompare` hits in live registry commands); positive
+controls pass (deleted-path reference and `FAKE_` still fail
+the guard, bare live `runCompare` name passes); `pnpm uisg check`
+CHECK OK; `analyze --strict` 0; core 1247; optimize 315
+(+4 skipped); UI tsc + `typecheck:test` 0; latency unchanged
+(14/1/0.7s). No shipped code changed, so the #82
+journeys+mobile 129-passed gate stands unre-run.
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -587,7 +607,8 @@ green within core 1217.
 
 Pairing proven #39, guarded by guided assertion; seeded n=1
 p50 0.7s is instrument proof, not a baseline (re-checked #47,
-#50, #53, #61, #62, #63, #66, #71, #77, #78, #79: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
+#50, #53, #61, #62, #63, #66, #71, #77, #78, #79, #80, #81,
+#82, #83: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
 on 2026-12-13 — no real-user journal has been merged since; #61
 confirmed the probe stays a human-session tool (verbatim participant
 questions over the production preview), so no session was manufactured).
@@ -613,7 +634,7 @@ baseline is claimed; synthetic runs must never be reported as one.
 Repeat per user/session until a distribution exists; only then
 may a ≤ golden-path-baseline claim be made, from those numbers.
 
-### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82)
+### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83)
 
 Unchanged from TODO47 §1.8 / TODO46 §3.10–§3.11: P2.3
 skeleton-fallback production import, TODO41 waiver accelerants,
@@ -643,6 +664,8 @@ Gate-3 decision recorded; disposition unchanged, nothing
 started. **#81 re-audit:** grep re-run — still no Gate-3
 decision recorded; disposition unchanged, nothing started.
 **#82 re-audit:** grep re-run — still no Gate-3 decision
+recorded; disposition unchanged, nothing started.
+**#83 re-audit:** grep re-run — still no Gate-3 decision
 recorded; disposition unchanged, nothing started.
 
 ### 1.8 Demo-video readiness: guided tour + community simulation (added #56)
@@ -989,7 +1012,7 @@ stopgap until T4.
   current cuts still owed, now including
   keep/revise/retire for this coda.
 
-## Verification commands (current at #82; counts in gate baseline)
+## Verification commands (current at #83; counts in gate baseline)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
@@ -999,6 +1022,7 @@ pnpm --filter @notention/core test             # 1247 tests
 pnpm --filter @notention/ui test               # batched UI suites
 pnpm --filter @notention/ui exec tsc --noEmit  # UI typecheck 0
 pnpm --filter @notention/ui typecheck:test     # exit 0
+pnpm lint:fabricated                           # exit 0 (#83)
 
 # Guided help topics (shipped-effect assertions):
 pnpm --filter @notention/ui exec playwright test \
@@ -1462,7 +1486,7 @@ Met in #82 (background matcher enablement + event priority; UI/config + core fix
   `useStrategyResolver`'s archived-path header; zero
   shipped consumers; keep/no-op unchanged. T5 re-verdict
   on the current cuts still owed.
-- **Observed candidate, not taken (#83-sized):**
+- **Observed candidate, not taken at #82 (#83-sized):**
   `pnpm lint:fabricated` is permanently red at HEAD —
   `scripts/grep-fabricated-paths.ts` still forbids
   `runCompare`/`compare\.ts` from the era the compare
@@ -1472,7 +1496,47 @@ Met in #82 (background matcher enablement + event priority; UI/config + core fix
   the guard false-positives on live code (6 hits, all in
   optimize). Fix when taken: drop the two stale patterns
   or exclude the live compare homes, keeping the guard
-  for the rest of the tree.
+  for the rest of the tree. **#83 executed this candidate** —
+  the two generic patterns are replaced by the path-specific
+  deleted-home pattern (`subcommands/compare`); see Met in #83.
+
+Met in #83 (fabricated-path guard narrowed; script-only fix):
+- `scripts/grep-fabricated-paths.ts`: the two stale generic
+  patterns (`runCompare`, `compare\.ts`, added with the guard
+  in 0f687347 against the loop compare subcommand deleted in
+  c747d2e3) are replaced by one path-specific pattern,
+  `subcommands/compare`. The generic names are live again:
+  `runCompare` is the exported registry command in
+  `optimize/src/{uisg,prompts}/commands/compare.ts` (recreated
+  57fb7204) and both registries import it — 6 false-positive
+  hits kept the L0 guard in `scripts/verify.ts` permanently
+  red at HEAD. The narrowed pattern still catches any
+  resurrection of the deleted home in relative or absolute
+  form (`./subcommands/compare.js`, `loop/subcommands/compare.ts`).
+- Positive controls (temp file, removed after): a
+  `subcommands/compare` import fails the guard (exit 1, named
+  pattern); `FAKE_` still fails; a bare live `runCompare`
+  export passes; clean tree passes exit 0. No shipped src
+  changed (script only), so journeys were not re-run — the
+  #82 journeys+mobile 129-passed gate stands.
+- Verification: `pnpm lint:fabricated` exit 0; `pnpm uisg check`
+  CHECK OK; `analyze --strict` 0; core 1247; optimize 315
+  (+4 skipped); UI tsc + `typecheck:test` 0; latency
+  unchanged (14/1/0.7s).
+- #82 meshtastic twin re-audited, disposition unchanged:
+  `priority: 0.5` in `mapToNote` is deliberate weighting
+  (node notes 0.1; `DEFAULT_MESHTASTIC_PRIORITY` 0.1), its
+  discovery path is engine-only/request-side, and every
+  shipped `MatchingService` offer consumer derives offers via
+  `convertEventToNote` (neutral priority 1 post-#82) — no
+  consumer halves a meshtastic offer today; revisit only if
+  a MatchingService consumer appears there.
+- §1.6 latency re-checked unchanged (14/1/0.7s); §1.7 Gate-3
+  re-audited, still undecided, nothing started. Decision-1
+  grep re-run: seam-strategy names only in
+  `useStrategyResolver`'s archived-path header; zero shipped
+  UI consumers; keep/no-op unchanged. T5 re-verdict on the
+  current cuts still owed; no video created.
 
 Remaining:
 
@@ -1482,7 +1546,7 @@ engineering task that can be started now):
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked #60) | §1.6 checklist per user (run → export → `import-journal` → `loop latency`) | n>1 distribution before any baseline claim |
-| §1.7 Gate-3 items | Gate-3 decision (none recorded at #82) | record the decision here first | decided scope, then scoped work |
+| §1.7 Gate-3 items | Gate-3 decision (none recorded at #83) | record the decision here first | decided scope, then scoped work |
 | §1.8 T5 re-verdict | user watching the current demo-2026-12-13 cuts | record dated verdict + pacing/caption notes in T5 | verdict recorded before motion polish |
 | §1.8 live second-party segment | T5 verdict on the #81 second-browser coda (executed ahead of verdict, additive after the climax like T4 #61/#79) | record dated verdict in T5: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted #52/#55) | revisit only with layout work | control reachable in a 390px journey |
@@ -1491,7 +1555,7 @@ engineering task that can be started now):
 - Latency baseline claimed only with a real distribution (§1.6;
   instrument join proven #50, external sessions still owed —
   the §1.6 probe path is unblocked by the #60 prod-boot fix).
-- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82).
+- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83).
 - Demo-video review loop (§1.8 T5): #63 verdict recorded and
   rebuild executed; #77 recaptured the full set into
   demo-2026-12-13 (fragment chips fixed at the core); #78
