@@ -72,6 +72,9 @@ describe('MatchItem (generated)', () => {
         expect(screen.queryByTestId('match-item-explanation-details')).not.toBeInTheDocument();
         fireEvent.click(toggleButton);
         expect(screen.getByTestId('match-item-explanation-details')).toBeInTheDocument();
+        // #78: details span the card width below the header row; inside
+        // the toggle column they shrink-wrapped and clipped at the rail edge.
+        expect(screen.getByTestId('match-item-explanation-details').parentElement?.tagName).toBe('ARTICLE');
     });
 
     it('strips HTML tags from note content excerpt', () => {

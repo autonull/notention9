@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#77, 2026-12-13):** §1.1–§1.5 executed (#49,
+**Status (#49–#78, 2026-12-13):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -89,6 +89,17 @@ reproduced) now ends identical to single-shot extraction,
 while stated/carried properties still win over implicit;
 core 1240 tests. Loop+tour+check recaptured + stitch into
 demo-2026-12-13, chips/explanation frames verified clean.
+#78 fixes the explanation popover clipping found in those
+frames: the generated MatchCard/MatchItem details panel
+lived inside the narrow toggle column and shrink-wrapped
+past the card edge (mid-word clipping at the rail); it now
+spans the card width below the header row (uisg template +
+salvaged copies, regression assertion in generated suites),
+and both capture scenes scroll it into view before holding.
+Frames verified: full explanation readable in-card, budget
+lines wrap with correct values (the #76 clip artifact is
+gone). Decision-1 grep obligation re-run: archived
+seam-strategy resolution still has zero shipped consumers.
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -209,6 +220,16 @@ capture loop+tour+check 3/3 + stitch 1/1 into
 demo-2026-12-13 (`01-` 41.1s, `02-` 9.0s, `03-` 35.0s,
 `04-` 52.0s, demo 50.1s; local), fragment-free chips and
 explanation frame-verified; latency unchanged (14/1/0.7s).
+#78 re-verified (2026-12-13, layout fix + capture): optimize
+315 passed; UI `tsc --noEmit` + `typecheck:test` 0; `pnpm
+uisg check` CHECK OK; generated MatchCard/MatchItem suites
+20 passed (new ARTICLE-parent assertion fails pre-fix);
+journeys desktop batch (typed-need + golden-path +
+help-guided-actions) 54 passed + mobile match-and-respond
+5 passed retries=0; demo-video capture loop+tour+check 3/3
++ stitch 1/1 into demo-2026-12-13 (same durations; local),
+explanation frames verified full-width in-card;
+latency unchanged (14/1/0.7s).
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -482,7 +503,7 @@ green within core 1217.
 
 Pairing proven #39, guarded by guided assertion; seeded n=1
 p50 0.7s is instrument proof, not a baseline (re-checked #47,
-#50, #53, #61, #62, #63, #66, #71, #77: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
+#50, #53, #61, #62, #63, #66, #71, #77, #78: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
 on 2026-12-13 — no real-user journal has been merged since; #61
 confirmed the probe stays a human-session tool (verbatim participant
 questions over the production preview), so no session was manufactured).
@@ -508,7 +529,7 @@ baseline is claimed; synthetic runs must never be reported as one.
 Repeat per user/session until a distribution exists; only then
 may a ≤ golden-path-baseline claim be made, from those numbers.
 
-### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77)
+### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78)
 
 Unchanged from TODO47 §1.8 / TODO46 §3.10–§3.11: P2.3
 skeleton-fallback production import, TODO41 waiver accelerants,
@@ -529,7 +550,9 @@ still no Gate-3 decision recorded; disposition unchanged, nothing
 started. **#71 re-audit:** grep re-run — still no Gate-3 decision
 recorded; disposition unchanged, nothing started. **#77
 re-audit:** grep re-run — still no Gate-3 decision recorded;
-disposition unchanged, nothing started.
+disposition unchanged, nothing started. **#78 re-audit:**
+grep re-run — still no Gate-3 decision recorded; disposition
+unchanged, nothing started.
 
 ### 1.8 Demo-video readiness: guided tour + community simulation (added #56)
 
@@ -837,6 +860,12 @@ stopgap until T4.
   demo-2026-12-13 frame-verified clean (full-value chips and
   explanation). User re-verdict on the current cuts still
   owed; no motion polish or live second-party segment before it.
+  **#78:** the explanation panel that clipped at the rail edge
+  in the #75–#77 cuts now spans the card width (core layout fix
+  below); both capture scenes scroll it into view before the
+  hold, and the recaptured loop/tour frames show the full
+  `How this match works` panel readable in-card. User
+  re-verdict on the current cuts still owed.
 
 ## Verification commands (current at #66; counts in gate baseline)
 
@@ -1092,6 +1121,38 @@ Met in #77 (fragment chips replaced, not frozen; core fix + recapture):
   T5 re-verdict on the current cuts remains the gate for motion
   polish and any live second-party segment.
 
+Met in #78 (explanation panel spans the card; layout fix + recapture):
+- Generated MatchCard/MatchItem explanation details moved out of
+  the toggle column (where `w-full` shrink-wrapped to the longest
+  line and overflowed the card, clipping mid-word at the rail in
+  every cut since #60) to a full-width block below the header row,
+  above the footer — mirroring the hand-built `match/MatchItem`,
+  which already placed details this way. Applied at the uisg item
+  template plus regeneration-salvaged copies (template + components
+  + generated MatchCard/MatchItem; per-copy value rendering —
+  `displayValues` vs raw join — preserved); `uisg check` OK on the
+  salvaged set. Regression assertion in the generated suites:
+  details' parent is the card `ARTICLE` (fails pre-fix).
+- Both demo-video capture spines scroll the details into view
+  before the explanation hold (the panel now sits below the inline
+  matches list, as a rail-scrolling user sees it). Recaptured
+  loop+tour+check + stitch into demo-2026-12-13 (local; same
+  durations 41.1/9.0/35.0/52.0/50.1s); frames verified: the full
+  `How this match works` panel (matches with reasons, budget/
+  price between, MISSING location) readable inside the card —
+  supersedes the #76 "budget lines clip in the narrow popover"
+  artifact, now wrapped with correct values.
+- §1.6 latency re-checked unchanged (14/1/0.7s); §1.7 Gate-3
+  re-audited, still undecided. Decision-1 grep obligation
+  re-run (#78): archived seam-strategy resolution
+  (`useSeamStrategy`/`useResolvedStrategy`, `resolveStrategy*`)
+  still has zero shipped consumers — only its own tests; the
+  shipped paths are the distinct `useSurfaceVariant` variant
+  selection and ProfileSettings profile config (per the
+  `useStrategyResolver` header). Keep/no-op disposition
+  unchanged; a named consumer for the archived path, or an
+  expiry decision, is still owed at a context/profile turn.
+
 Remaining:
 
 Blocked-on summary (#66 — owner matters; no row below is an
@@ -1109,10 +1170,12 @@ engineering task that can be started now):
 - Latency baseline claimed only with a real distribution (§1.6;
   instrument join proven #50, external sessions still owed —
   the §1.6 probe path is unblocked by the #60 prod-boot fix).
-- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77).
+- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78).
 - Demo-video review loop (§1.8 T5): #63 verdict recorded and
   rebuild executed; #77 recaptured the full set into
-  demo-2026-12-13 (fragment chips fixed at the core). User
+  demo-2026-12-13 (fragment chips fixed at the core); #78
+  recaptured again after the explanation-panel layout fix
+  (panel now full-width in-card, frame-verified). User
   re-verdict (pacing/caption notes with date) on the current
   cuts still owed here before motion polish.
   A live second-party publish remains undemonstrated (seeded

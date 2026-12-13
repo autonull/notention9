@@ -155,6 +155,10 @@ test('demo video: the loop from need to response', {tag: '@capture'}, async ({pa
     const details = rail.getByTestId('match-card-explanation-details').first();
     await expect(details).toBeVisible();
     await expect(details).toContainText('How this match works');
+    // #78: details span the card below the inline list; scroll the rail
+    // as a user would so the hold frames the full explanation.
+    await details.scrollIntoViewIfNeeded();
+    await glideTo(page, details);
     await hold(9000);
 
     // review and send a response
@@ -278,6 +282,10 @@ test('demo video: the system tour', {tag: '@capture'}, async ({page}) => {
     await expect(details).toBeVisible();
     await expect(details).toContainText('How this match works');
     await caption(page, 'Why this match?');
+    // #78: details span the card below the inline list; scroll the rail
+    // as a user would so the hold frames the full explanation.
+    await details.scrollIntoViewIfNeeded();
+    await glideTo(page, details);
     await hold(6000);
 
     // respond: matched status + timeline receipt

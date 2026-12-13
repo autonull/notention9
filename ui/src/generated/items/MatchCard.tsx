@@ -196,35 +196,36 @@ export function MatchCard({
                         <ChevronDownIcon className={cn('w-4 h-4 text-[var(--app-muted)] transition-transform', showExplanation && 'rotate-180')} />
                     </button>
 
-                    {showExplanation && (
-                        <div id="match-card-explanation-details" data-testid="match-card-explanation-details" className="w-full mt-2 p-3 rounded bg-[var(--app-raised)] border border-[var(--app-line)] text-[11px] text-[var(--app-text-secondary)]">
-                            <div className="font-medium text-[var(--app-text)] mb-1">How this match works</div>
-                            <div className="space-y-1">
-                                {result.matches.map((m, i) => (
-                                    <div key={i}>
-                                        <span className="font-mono">{m.requestProp.key}</span>
-                                        <span className="mx-1">{m.requestProp.operator}</span>
-                                        <span>{m.requestProp.values.join(', ')}</span>
-                                        {' → '}
-                                        <span className="font-medium">{m.offerProp.values.join(', ')}</span>
-                                        {m.reason && <span className="ml-2 text-[var(--app-muted)]">({formatExplanationReason(m.reason)})</span>}
-                                    </div>
-                                ))}
-                                {result.conflicts?.map((c, i) => (
-                                    <div key={i} className="text-[var(--color-danger)]">
-                                        CONFLICT: <span className="font-mono">{c.requestProp.key}</span> expected {c.requestProp.values.join(', ')} but got {c.offerProp.values.join(', ')}
-                                    </div>
-                                ))}
-                                {result.missing?.map((m, i) => (
-                                    <div key={i} className="text-[var(--color-warning)]">
-                                        MISSING: <span className="font-mono">{m.key}</span> {m.operator} {m.values.join(', ')}
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    )}
                 </div>
             </div>
+
+            {showExplanation && (
+                <div id="match-card-explanation-details" data-testid="match-card-explanation-details" className="mt-3 w-full p-3 rounded bg-[var(--app-raised)] border border-[var(--app-line)] text-[11px] text-[var(--app-text-secondary)]">
+                    <div className="font-medium text-[var(--app-text)] mb-1">How this match works</div>
+                    <div className="space-y-1">
+                        {result.matches.map((m, i) => (
+                            <div key={i}>
+                                <span className="font-mono">{m.requestProp.key}</span>
+                                <span className="mx-1">{m.requestProp.operator}</span>
+                                <span>{m.requestProp.values.join(', ')}</span>
+                                {' → '}
+                                <span className="font-medium">{m.offerProp.values.join(', ')}</span>
+                                {m.reason && <span className="ml-2 text-[var(--app-muted)]">({formatExplanationReason(m.reason)})</span>}
+                            </div>
+                        ))}
+                        {result.conflicts?.map((c, i) => (
+                            <div key={i} className="text-[var(--color-danger)]">
+                                CONFLICT: <span className="font-mono">{c.requestProp.key}</span> expected {c.requestProp.values.join(', ')} but got {c.offerProp.values.join(', ')}
+                            </div>
+                        ))}
+                        {result.missing?.map((m, i) => (
+                            <div key={i} className="text-[var(--color-warning)]">
+                                MISSING: <span className="font-mono">{m.key}</span> {m.operator} {m.values.join(', ')}
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            )}
 
             <div className="mt-4 flex items-center gap-2 pt-3 border-t border-[var(--app-line)]">
                 {!isLocal && !isContact && onConnect && (

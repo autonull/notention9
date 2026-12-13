@@ -227,35 +227,36 @@ export function ${componentName}({
                         <ChevronDownIcon className={cn('w-4 h-4 text-[var(--app-muted)] transition-transform', showExplanation && 'rotate-180')} />
                     </button>
 
-                    {showExplanation && (
-                        <div id="${testId}-explanation-details" data-testid="${testId}-explanation-details" className="w-full mt-2 p-3 rounded bg-[var(--app-raised)] border border-[var(--app-line)] text-[11px] text-[var(--app-text-secondary)]">
-                            <div className="font-medium text-[var(--app-text)] mb-1">How this match works</div>
-                            <div className="space-y-1">
-                                {result.matches.map((m, i) => (
-                                    <div key={i}>
-                                        <span className="font-mono">{m.requestProp.key}</span>
-                                        <span className="mx-1">{m.requestProp.operator}</span>
-                                        <span>{displayValues(m.requestProp.values)}</span>
-                                        {' → '}
-                                        <span className="font-medium">{displayValues(m.offerProp.values)}</span>
-                                        {m.reason && <span className="ml-2 text-[var(--app-muted)]">({formatExplanationReason(m.reason)})</span>}
-                                    </div>
-                                ))}
-                                {result.conflicts?.map((c, i) => (
-                                    <div key={i} className="text-[var(--color-danger)]">
-                                        CONFLICT: <span className="font-mono">{c.requestProp.key}</span> expected {displayValues(c.requestProp.values)} but got {displayValues(c.offerProp.values)}
-                                    </div>
-                                ))}
-                                {result.missing?.map((m, i) => (
-                                    <div key={i} className="text-[var(--color-warning)]">
-                                        MISSING: <span className="font-mono">{m.key}</span> {m.operator} {displayValues(m.values)}
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    )}
                 </div>
             </div>
+
+            {showExplanation && (
+                <div id="${testId}-explanation-details" data-testid="${testId}-explanation-details" className="mt-3 w-full p-3 rounded bg-[var(--app-raised)] border border-[var(--app-line)] text-[11px] text-[var(--app-text-secondary)]">
+                    <div className="font-medium text-[var(--app-text)] mb-1">How this match works</div>
+                    <div className="space-y-1">
+                        {result.matches.map((m, i) => (
+                            <div key={i}>
+                                <span className="font-mono">{m.requestProp.key}</span>
+                                <span className="mx-1">{m.requestProp.operator}</span>
+                                <span>{displayValues(m.requestProp.values)}</span>
+                                {' → '}
+                                <span className="font-medium">{displayValues(m.offerProp.values)}</span>
+                                {m.reason && <span className="ml-2 text-[var(--app-muted)]">({formatExplanationReason(m.reason)})</span>}
+                            </div>
+                        ))}
+                        {result.conflicts?.map((c, i) => (
+                            <div key={i} className="text-[var(--color-danger)]">
+                                CONFLICT: <span className="font-mono">{c.requestProp.key}</span> expected {displayValues(c.requestProp.values)} but got {displayValues(c.offerProp.values)}
+                            </div>
+                        ))}
+                        {result.missing?.map((m, i) => (
+                            <div key={i} className="text-[var(--color-warning)]">
+                                MISSING: <span className="font-mono">{m.key}</span> {m.operator} {displayValues(m.values)}
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            )}
 
             <div className="mt-4 flex items-center gap-2 pt-3 border-t border-[var(--app-line)]">
                 {!isLocal && !isContact && onConnect && (
@@ -363,6 +364,9 @@ describe('${componentName} (generated)', () => {
         expect(screen.queryByTestId('${testId}-explanation-details')).not.toBeInTheDocument();
         fireEvent.click(toggleButton);
         expect(screen.getByTestId('${testId}-explanation-details')).toBeInTheDocument();
+        // #78: details span the card width below the header row; inside
+        // the toggle column they shrink-wrapped and clipped at the rail edge.
+        expect(screen.getByTestId('${testId}-explanation-details').parentElement?.tagName).toBe('ARTICLE');
     });
 
     it('strips HTML tags from note content excerpt', () => {
