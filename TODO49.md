@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#88, 2026-12-13):** §1.1–§1.5 executed (#49,
+**Status (#49–#89, 2026-12-13):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -189,6 +189,15 @@ names kept as deprecated aliases — every hash value is
 byte-identical (golden-checked; seam-definitions hash
 still validates in situ). No recorded engineering
 candidates remain beyond the blocked table.
+**#89** makes eval-manifest regeneration idempotent:
+the manifest hash included `generatedAt`, so every
+`pnpm verify` L1 (`eval:match`) rewrote
+`data/eval/cases/manifest.json` with a fresh hash. Hash
+input now excludes `generatedAt` and `writeManifest`
+skips no-op rewrites (regenerated once to the stable
+hash; both update paths byte-identical on rerun,
+positive-controlled). One further candidate recorded
+(perf:budget vacuous browser pass). Blocked table stands.
 
 **Gate baseline (verified 2026-12-11, #49):**
 
@@ -414,7 +423,16 @@ pre/post (`''`→`00000000`, `test`→`00364492`, unicode and
 5000-char samples match); `lint:schemas` exit 0 (seam
 hash `21539e64` still validates under the new name); core
 build exit 0; UI tsc 0 against rebuilt dist; `pnpm uisg
-check` CHECK OK; latency unchanged (14/1/0.7s).
+check` CHECK OK; latency unchanged (14/1/0.7s). #89
+re-verified (2026-12-13, manifest hash stability): core
+1251 tests (2 new manifest-hash tests); optimize 315
+(+4 skipped); committed manifest regenerated once (hash
+`4844d8b53ad262c4`, cases unchanged) — second
+`eval:update-manifest` and `eval:match` runs
+byte-identical (idempotent); tampered-case control fails
+verification, `generatedAt`-only change passes;
+`eval:verify-manifest` + `lint:schemas` exit 0; `pnpm
+uisg check` CHECK OK; latency unchanged (14/1/0.7s).
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -689,7 +707,7 @@ green within core 1217.
 Pairing proven #39, guarded by guided assertion; seeded n=1
 p50 0.7s is instrument proof, not a baseline (re-checked #47,
 #50, #53, #61, #62, #63, #66, #71, #77, #78, #79, #80, #81,
-#82, #83, #84, #85, #86, #87, #88: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
+#82, #83, #84, #85, #86, #87, #88, #89: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
 on 2026-12-13 — no real-user journal has been merged since; #61
 confirmed the probe stays a human-session tool (verbatim participant
 questions over the production preview), so no session was manufactured).
@@ -715,7 +733,7 @@ baseline is claimed; synthetic runs must never be reported as one.
 Repeat per user/session until a distribution exists; only then
 may a ≤ golden-path-baseline claim be made, from those numbers.
 
-### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88)
+### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89)
 
 Unchanged from TODO47 §1.8 / TODO46 §3.10–§3.11: P2.3
 skeleton-fallback production import, TODO41 waiver accelerants,
@@ -757,6 +775,8 @@ recorded; disposition unchanged, nothing started.
 **#87 re-audit:** grep re-run — still no Gate-3 decision
 recorded; disposition unchanged, nothing started.
 **#88 re-audit:** grep re-run — still no Gate-3 decision
+recorded; disposition unchanged, nothing started.
+**#89 re-audit:** grep re-run — still no Gate-3 decision
 recorded; disposition unchanged, nothing started.
 
 ### 1.8 Demo-video readiness: guided tour + community simulation (added #56)
@@ -1103,13 +1123,13 @@ stopgap until T4.
   current cuts still owed, now including
   keep/revise/retire for this coda.
 
-## Verification commands (current at #88; counts in gate baseline)
+## Verification commands (current at #89; counts in gate baseline)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
 pnpm uisg analyze --strict                     # must agree with check
 pnpm --filter @notention/optimize test         # 315 tests (+4 skipped)
-pnpm --filter @notention/core test             # 1249 tests
+pnpm --filter @notention/core test             # 1251 tests
 pnpm --filter @notention/ui test               # batched UI suites
 pnpm --filter @notention/ui exec tsc --noEmit  # UI typecheck 0
 pnpm --filter @notention/ui typecheck:test     # exit 0
@@ -1885,6 +1905,59 @@ Met in #88 (`shortContentHash` rename; behavior-preserving):
   re-verdict on the current cuts still owed; no video
   created.
 
+Met in #89 (manifest hash stable + idempotent writes; core fix):
+- **Defect found by auditing the remaining verify lanes**
+  (`uisg check --compile`, `optimize:validate`,
+  `eval:verify-manifest`, `taxonomy:coverage`,
+  `perf:budget` all exit 0): the case-manifest hash in
+  `core/src/eval/caseManifest.ts` covered `generatedAt`,
+  so regeneration always produced a new hash — and
+  `pnpm verify` L1 runs `eval:match` (= manifest
+  generate + write), dirtying `data/eval/cases/manifest.json`
+  on every run with only `generatedAt`+`hash` churn. The
+  committed manifest was self-consistent, never stable.
+- **Fix:** hash input (`manifestHashInput`: version +
+  counts + id-sorted cases) excludes `generatedAt` at
+  generation and verification; `writeManifest` skips the
+  rewrite when content and stored hash are both current
+  (the hash-equality clause matters for the algorithm
+  transition itself — first attempt preserved the stale
+  old-algorithm file and failed its own verify, caught
+  and corrected). Committed manifest regenerated once:
+  `generatedAt` + hash `5c04630b…` → `4844d8b53ad262c4`,
+  cases byte-identical (164 cases). Note the two write
+  paths read different code copies (`scripts/update-case-manifest`
+  via src, optimize eval via core dist) — core rebuilt so
+  both run the new logic.
+- **Positive/negative controls:** second
+  `eval:update-manifest` and `eval:match` runs are
+  byte-identical (idempotent); tampered case id fails
+  `verifyManifest`; `generatedAt`-only change passes.
+  Regression tests in new `core/src/eval/caseManifest.test.ts`:
+  hash stable across regenerations, generated hash equals
+  committed manifest (drift guard).
+- Verification: core 1251 (2 new); optimize 315
+  (+4 skipped, dist rebuilt); `eval:verify-manifest` +
+  `lint:schemas` exit 0; `pnpm uisg check` CHECK OK;
+  latency unchanged (14/1/0.7s). UI untouched.
+- **Observed candidate, not taken (#90-sized):**
+  `perf:budget` vacuous browser pass —
+  `optimize/src/cli/commands/perfBudget.ts:139-148` sets
+  `pass: tti > 0 ? tti <= budget : true` (same for INP),
+  so a failed/skipped browser measurement reports
+  `Actual: 0 ms ✅` and `overallPass` true; `verify.ts`
+  L3 runs it without a preview server, so CI TTI/INP
+  budgets never actually gate. Fix when taken: report
+  skipped distinctly from passed (null actual, SKIPPED
+  row) instead of a fabricated 0 ms pass.
+- §1.6 latency re-checked unchanged (14/1/0.7s); §1.7
+  Gate-3 re-audited, still undecided, nothing started.
+  Decision-1 grep re-run: seam-strategy names only in
+  `useStrategyResolver`'s archived-path header; zero
+  shipped UI consumers; keep/no-op unchanged. T5
+  re-verdict on the current cuts still owed; no video
+  created.
+
 Remaining:
 
 Blocked-on summary (#66 — owner matters; no row below is an
@@ -1893,7 +1966,7 @@ engineering task that can be started now):
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked #60) | §1.6 checklist per user (run → export → `import-journal` → `loop latency`) | n>1 distribution before any baseline claim |
-| §1.7 Gate-3 items | Gate-3 decision (none recorded at #88) | record the decision here first | decided scope, then scoped work |
+| §1.7 Gate-3 items | Gate-3 decision (none recorded at #89) | record the decision here first | decided scope, then scoped work |
 | §1.8 T5 re-verdict | user watching the current demo-2026-12-13 cuts | record dated verdict + pacing/caption notes in T5 | verdict recorded before motion polish |
 | §1.8 live second-party segment | T5 verdict on the #81 second-browser coda (executed ahead of verdict, additive after the climax like T4 #61/#79) | record dated verdict in T5: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted #52/#55) | revisit only with layout work | control reachable in a 390px journey |
@@ -1902,7 +1975,7 @@ engineering task that can be started now):
 - Latency baseline claimed only with a real distribution (§1.6;
   instrument join proven #50, external sessions still owed —
   the §1.6 probe path is unblocked by the #60 prod-boot fix).
-- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88).
+- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89).
 - Demo-video review loop (§1.8 T5): #63 verdict recorded and
   rebuild executed; #77 recaptured the full set into
   demo-2026-12-13 (fragment chips fixed at the core); #78

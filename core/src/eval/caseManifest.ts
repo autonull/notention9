@@ -64,6 +64,12 @@ function canonicalizeManifest(manifest: Omit<CaseManifest, 'hash'>): string {
     return JSON.stringify(sorted, null, 2);
 }
 
+/** Hash input excludes generatedAt so regeneration is stable when cases are unchanged. */
+function manifestHashInput(manifest: CaseManifest): string {
+    const { version, counts, cases } = manifest;
+    return canonicalizeManifest({ version, counts, cases } as Omit<CaseManifest, 'hash'>);
+}
+
 function collectCaseFiles(dir: string, baseDir: string): Array<{ path: string; content: string }> {
     const results: Array<{ path: string; content: string }> = [];
     
@@ -152,8 +158,7 @@ export function generateManifest(): CaseManifest {
         cases: allCases,
     };
     
-    const canonical = canonicalizeManifest(manifestWithoutHash);
-    const manifestHash = sha256(canonical).slice(0, 16);
+    const manifestHash = sha256(manifestHashInput(manifestWithoutHash as CaseManifest)).slice(0, 16);
     
     return {
         ...manifestWithoutHash,
@@ -163,6 +168,10 @@ export function generateManifest(): CaseManifest {
 
 export function writeManifest(manifest: CaseManifest): void {
     const manifestPath = join(CASES_DIR, 'manifest.json');
+    try {
+        const existing = JSON.parse(readFileSync(manifestPath, 'utf-8')) as CaseManifest;
+        if (existing.hash === manifest.hash && manifestHashInput(existing) === manifestHashInput(manifest)) return;
+    } catch { /* missing or unreadable: rewrite below */ }
     const canonical = canonicalizeManifest(manifest);
     writeFileSync(manifestPath, canonical, 'utf-8');
 }
@@ -172,10 +181,9 @@ export function readManifest(): CaseManifest {
     const content = readFileSync(manifestPath, 'utf-8');
     const manifest = JSON.parse(content) as CaseManifest;
     
-    // Verify hash
-    const { hash, ...rest } = manifest;
-    const canonical = canonicalizeManifest(rest as Omit<CaseManifest, 'hash'>);
-    const computedHash = sha256(canonical).slice(0, 16);
+    // Verify hash (generatedAt excluded, as at generation)
+    const { hash } = manifest;
+    const computedHash = sha256(manifestHashInput(manifest)).slice(0, 16);
     
     if (computedHash !== hash) {
         throw new Error(`Manifest hash mismatch! Expected ${hash}, got ${computedHash}. Run 'pnpm eval:update-manifest' to regenerate.`);
