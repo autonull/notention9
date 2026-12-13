@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#69, 2026-12-12):** §1.1–§1.5 executed (#49,
+**Status (#49–#70, 2026-12-12):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -57,7 +57,10 @@ plain-English need in the editor (offer-only seed) surfaces the
 React offer in Matches and Responds to matched — journey 1/1.
 No video created. #69 excludes same-explicit-intent pairs from
 match listings (request/request no longer outranks the offer
-for a typed need); core 1231 tests. No video created.
+for a typed need); core 1231 tests. No video created. #70
+executed the tour-scene live-typed retrim enabled by #67–#69:
+the system tour now types the plain-English need and matches
+the seeded offer (capture + stitch pass; new local cuts).
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -137,7 +140,11 @@ core 1231 tests (4 new same-intent tests); simulator 82 passed;
 `pnpm uisg check` CHECK OK; typed-need journey 1/1 retries=0 +
 golden-path suite 17 passed (typed-need retry-pass under
 parallel load, clean on solo re-run); typed listing tops at
-demo-offer-react 0.71 with demo-request-react absent.
+demo-offer-react 0.71 with demo-request-react absent. #70
+re-verified (2026-12-12): system-tour capture 1/1 (live-typed
+segment, in-scene shipped-effect assertions, console errors
+[]), stitch 1/1; UI `typecheck:test` 0; `pnpm uisg check`
+CHECK OK; cuts `03-` 35.0s/729KB, `04-` 52.0s/663KB (local).
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -489,7 +496,8 @@ during golden-path, official movie mode hangs — item 1).
 restructured (42s, click-only, ends on the matched receipt) and
 `04-` with the cropped sim segment (59s). #63 reissued both
 after the next user verdict (below): `03-` rebuilt climax-first
-(35s) and `04-` 52s.
+(35s) and `04-` 52s. #70 reissued both after the live-typed
+retrim: `03-` typed-need spine (35.0s) and `04-` 52.0s.
 
 Gaps, priority order (size + exit gate per item):
 
@@ -750,6 +758,12 @@ stopgap until T4.
   **#68:** shipped-UI proof executed — the typed need surfaces
   the offer and Responds to matched in a journey (offer-only
   seed); the tour-scene retrim itself still awaits a video request.
+  **#70:** retrim executed in the scene — the tour types the #64
+  sentence (title '...in Berlin'), Matches tops at the seeded
+  offer, Respond → matched/`Re:` asserted in-scene; capture +
+  stitch pass, new cuts local only. User re-verdict on the new
+  cuts still owed; a live second-party segment remains
+  undemonstrated beyond the sim segment in `04-`.
 
 ## Verification commands (current at #66; counts in gate baseline)
 
@@ -906,6 +920,15 @@ Met in #69 (same-intent exclusion in match listing; no video):
   1231; simulator 82; journeys green). Live-typed tour retrim
   still gated on a video request.
 
+Met in #70 (tour scene live-typed retrim; local cuts only):
+- System-tour scene creates the request by typing the #64
+  plain-English sentence into a new note; Matches lists the
+  seeded offer first (seeded request same-intent-excluded,
+  #69); Respond → matched/respond + `Re:` note asserted
+  in-scene, console errors []. Capture 1/1 + stitch 1/1;
+  `03-` 35.0s/729KB, `04-` 52.0s/663KB (local, uncommitted).
+  User re-verdict on the new cuts still owed (T5).
+
 Remaining:
 
 Blocked-on summary (#66 — owner matters; no row below is an
@@ -916,7 +939,7 @@ engineering task that can be started now):
 | §1.6 latency baseline | human real-user sessions (probe path unblocked #60) | §1.6 checklist per user (run → export → `import-journal` → `loop latency`) | n>1 distribution before any baseline claim |
 | §1.7 Gate-3 items | Gate-3 decision (none recorded at #66) | record the decision here first | decided scope, then scoped work |
 | §1.8 T5 re-verdict | user watching the #63 cuts | record dated verdict + pacing/caption notes in T5 | verdict recorded before motion polish |
-| §1.8 live second-party / live-typed segments | T5 verdict + next video request (#64/#65: no video created) | scene live-typed retrim only on a video request (UI proof #68) | segment in a cut with shipped-effect assertions |
+| §1.8 live second-party / live-typed segments | T5 verdict + next video request (#64/#65: no video created) | tour live-typed segment in scene (#70); second-party segment only on a video request | segment in a cut with shipped-effect assertions |
 | Decision-5 layout-fixed residual | a layout change (accepted #52/#55) | revisit only with layout work | control reachable in a 390px journey |
 | Decision-1 resolver keep | a funded shipped consumer | grep obligation at context/profile continuations | named consumer + journey, or expiry decision |
 

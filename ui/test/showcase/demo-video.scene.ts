@@ -195,11 +195,12 @@ test('demo video: the loop from need to response', {tag: '@capture'}, async ({pa
 // map glimpse -> create from scratch (typed) -> request -> matches
 // -> explanation -> Respond -> response note -> matched receipt.
 // Settings segments are dropped from the tour (admin surface, still
-// covered by journeys/gallery). A live-typed React request was
-// attempted first (#63): free-text extraction produced spurious
-// properties (e.g. batteryLife) and a request-to-request top match,
-// so the seeded request/offer pair carries the match segment —
-// see TODO49 T5. Video stays local/gitignored.
+// covered by journeys/gallery). The match segment is live-typed
+// since #70: extraction hygiene (#64), bidirectional contains
+// (#67), shipped-UI journey proof (#68) and same-intent exclusion
+// (#69) made a typed plain-English need find the seeded offer
+// (the #63 attempt failed on spurious chips + request-to-request
+// top match). Video stays local/gitignored.
 test('demo video: the system tour', {tag: '@capture'}, async ({page}) => {
     const consoleErrors: string[] = [];
     page.on('console', message => {
@@ -231,27 +232,29 @@ test('demo video: the system tour', {tag: '@capture'}, async ({page}) => {
     await glideClick(page, page.getByTestId('arrange-layout-list'));
     await expect(page.getByText('Looking for a React developer').first()).toBeVisible({timeout: 15_000});
 
-    // create-from-scratch through the shipped New note path (title + typed body)
+    // create-from-scratch through the shipped New note path: a typed
+    // plain-English need, extracted and matched by the shipped
+    // behaviour (#70; seeded request note remains in the workspace
+    // but same-intent pairs are not candidates, #69)
     const newNote = page.getByRole('button', {name: 'New note'}).first();
     await expect(newNote).toBeVisible();
     await glideClick(page, newNote);
-    await page.locator('#note-title-input').fill('Ask the community: weekend help');
+    await page.locator('#note-title-input').fill('Looking for a React developer in Berlin');
     const body = page.locator('[contenteditable="true"]').first();
     await expect(body).toBeVisible();
     await glideClick(page, body);
-    await page.keyboard.type('Weekend help needed - a filter, a ladder, and a hand.', {delay: 20});
-    await caption(page, 'Create a note from scratch');
+    await page.keyboard.type('Looking for a React developer in Berlin. Two weeks of work, flexible hours. Budget between 900 and 1200 USD, remote welcome.', {delay: 20});
+    await caption(page, 'Type a need — details are extracted for you');
     await hold(4000);
 
-    // open the request note from the rail, then its Matches tab
-    await expect(page.getByRole('button', {name: /Looking for a React developer/}).first()).toBeVisible({timeout: 15_000});
-    await glideClick(page, page.getByRole('button', {name: /Looking for a React developer/}).first());
+    // the typed note is the open note: its Matches tab finds the offer
     const rail = page.getByRole('complementary', {name: 'Note context'});
     await expect(rail.getByRole('tab', {name: 'Matches'})).toBeVisible({timeout: 15_000});
     await glideClick(page, rail.getByRole('tab', {name: 'Matches'}));
     await expect(page.getByTestId('note-matches')).toBeVisible({timeout: 15_000});
-    await expect(rail.getByText('React developer')).toBeVisible();
-    await caption(page, 'A request note finds an offer');
+    await expect(page.getByTestId('match-card').filter({hasText: 'React developer available'})).toBeVisible({timeout: 15_000});
+    await expect(rail.getByRole('button', {name: /Respond/}).first()).toBeVisible({timeout: 15_000});
+    await caption(page, 'A typed request finds an offer');
     await glideTo(page, rail.getByRole('button', {name: /Respond/}).first());
     await hold(4000);
 
@@ -284,7 +287,7 @@ test('demo video: the system tour', {tag: '@capture'}, async ({page}) => {
     await hold(4000);
 
     // end on the payoff, pointer parked on the matched receipt
-    await glideClick(page, page.getByRole('button', {name: /^Looking for a React developer/}).first());
+    await glideClick(page, page.getByRole('button', {name: /^Looking for a React developer in Berlin/}).first());
     await expect(page.getByTestId('note-status')).toContainText('matched', {timeout: 15_000});
     await expect(page.getByTestId('note-timeline')).toContainText('respond');
     await caption(page, 'Matched — and the response is a note of its own');
