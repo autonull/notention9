@@ -118,14 +118,26 @@ test('demo video: the loop from need to response', {tag: '@capture'}, async ({pa
     rmSync(dir, {recursive: true, force: true});
     const {shot, hold} = capture(page, dir);
 
-    await seedDemo(page, '#/notes/demo-request-react?tab=matches');
+    await seedDemo(page);
+
+    // type the need live (extracted + matched by shipped behaviour,
+    // as in the tour since #70; the seeded offer is the counterpart)
+    const newNote = page.getByRole('button', {name: 'New note'}).first();
+    await expect(newNote).toBeVisible();
+    await glideClick(page, newNote);
+    await page.locator('#note-title-input').fill('Looking for a React developer in Berlin');
+    const body = page.locator('[contenteditable="true"]').first();
+    await expect(body).toBeVisible();
+    await glideClick(page, body);
+    await page.keyboard.type('Looking for a React developer in Berlin. Two weeks of work, flexible hours. Budget between 900 and 1200 USD, remote welcome.', {delay: 20});
+    await caption(page, 'A request: a React developer in Berlin');
+    await hold(4000);
 
     const rail = page.getByRole('complementary', {name: 'Note context'});
-
-    // the need is on screen with the offer match
-    await caption(page, 'A request: a React developer in Berlin');
+    await expect(rail.getByRole('tab', {name: 'Matches'})).toBeVisible({timeout: 15_000});
+    await glideClick(page, rail.getByRole('tab', {name: 'Matches'}));
     await expect(page.getByTestId('note-matches')).toBeVisible({timeout: 15_000});
-    await expect(rail.getByText('React developer')).toBeVisible();
+    await expect(page.getByTestId('match-card').filter({hasText: 'React developer available'})).toBeVisible({timeout: 15_000});
     const railAxe = await new AxeBuilder({page})
         .include('[data-testid="note-context-pane"]')
         .withTags(['wcag2aa', 'wcag21aa'])
@@ -161,7 +173,7 @@ test('demo video: the loop from need to response', {tag: '@capture'}, async ({pa
     await expect(page.locator('#note-title-input')).toHaveValue(/^Re: /);
     await hold(7000);
 
-    await page.goto('#/notes/demo-request-react?tab=matches');
+    await glideClick(page, page.getByRole('button', {name: /^Looking for a React developer in Berlin/}).first());
     await expect(page.getByTestId('note-status')).toContainText('matched', {timeout: 15_000});
     await expect(page.getByTestId('note-timeline')).toContainText('respond');
     await hold(3000);

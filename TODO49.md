@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#73, 2026-12-12):** §1.1–§1.5 executed (#49,
+**Status (#49–#74, 2026-12-12):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -68,7 +68,10 @@ budget-range extraction range-aware ('Budget between/to X–Y'
 now emits budget between, was is-upper-bound shown Missing);
 typed-vs-offer 0.714 → 0.857; core 1234 tests. #73 completes
 the budget family: comparative phrasings now emit budget
-less/greater than (was budget is amount); core 1236 tests.
+less/greater than (was budget is amount); core 1236 tests. #74
+retrims the loop capture scene live-typed (tour parity from
+#70): typed need → explanation → Respond → response, parity
+segment unchanged; capture 1/1, new local 01-loop cut 41.1s.
 
 **Gate baseline (verified 2026-12-11, #49):**
 `pnpm uisg check` CHECK OK (0 findings); `analyze --strict` 0;
@@ -166,7 +169,12 @@ typed-vs-offerReact 0.857 (budget satisfied, location only
 missing). #73 re-verified (2026-12-12, code fix): core 1236
 tests (2 new budget-comparative tests); simulator 82 passed;
 `pnpm uisg check` CHECK OK; 'budget under 1000' typed variant
-vs offer 0.857 (budget less-than satisfied).
+vs offer 0.857 (budget less-than satisfied). #74 re-verified
+(2026-12-13, scene only): loop capture 1/1 (live-typed spine,
+rail axe clean, parity segment unchanged); new `01-loop.mp4`
+41.1s/628KB under demo-2026-12-13 (local); `03-`/`04-` tour
+cuts remain the #70 files under demo-2026-12-12. `pnpm uisg
+check` CHECK OK; UI `typecheck:test` 0.
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -979,6 +987,15 @@ Met in #73 (budget-comparative extraction; no video created):
   Effect: 'budget under 1000 USD' typed variant vs seeded
   React offer 0.857 (was diluted by exact-budget mismatch).
   Tests: under/over forms (core 1236; simulator 82; uisg OK).
+
+Met in #74 (loop scene live-typed retrim; local cut only):
+- Loop scene creates its request by typing the plain-English
+  sentence (was: seed hash straight to demo-request-react);
+  Matches top = seeded offer, explanation/Respond/response
+  asserted in-scene as before, rail axe clean, parity segment
+  (hardcoded fixture) unchanged. Capture 1/1; `01-loop.mp4`
+  41.1s/628KB in demo-2026-12-13 (local, uncommitted). Both
+  capture spines are now live-typed; user T5 re-verdict owed.
 
 Remaining:
 
