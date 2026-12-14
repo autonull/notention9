@@ -404,12 +404,14 @@ export default defineConfig(({mode}) => {
                     nodePolyfills({
                         include: ['os', 'path', 'url', 'util', 'buffer', 'process', 'events', 'stream', 'crypto', 'assert', 'constants', 'querystring', 'string_decoder', 'punycode', 'sys', 'tty', 'vm', 'zlib', 'fs'],
                     }),
-                    visualizer({
+                    // Opt-in only (ANALYZE_BUNDLE=1 pnpm build): the report is
+                    // a generated artifact, gitignored, regenerated on demand.
+                    process.env.ANALYZE_BUNDLE ? visualizer({
                         filename: 'bundle-analysis.html',
                         open: false,
                         gzipSize: true,
                         brotliSize: true,
-                    }),
+                    }) : null,
                 ],
             },
             // Exclude test files from production build
