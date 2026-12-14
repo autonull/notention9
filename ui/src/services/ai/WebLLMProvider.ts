@@ -4,6 +4,8 @@ import type {InferredAttribute} from './types';
 import {BaseAIProvider} from './BaseProvider.js';
 import {Logger, collectOntologyKeysInTree, parsePropertiesJson, pruneUngroundedWithSpans} from '@notention/core';
 
+import {DEFAULT_WEBLLM_MODEL_ID} from "./models";
+
 export {AVAILABLE_MODELS} from "./models";
 
 export class WebLLMProvider extends BaseAIProvider {
@@ -14,7 +16,7 @@ export class WebLLMProvider extends BaseAIProvider {
     private readonly modelId: string;
     private initPromise: Promise<void> | null = null;
 
-    constructor(modelId: string = "Llama-3.2-3B-Instruct-q4f16_1-MLC") {
+    constructor(modelId: string = DEFAULT_WEBLLM_MODEL_ID) {
         super();
         this.modelId = modelId;
     }

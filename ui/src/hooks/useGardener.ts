@@ -5,6 +5,7 @@ import {useToast} from './useToast';
 import {Gardener} from '../services/gardener';
 import {routerAdapter, RouterAdapter} from '../services/ai/RouterAdapter';
 import {initializeAI, getInferenceRouter} from '../services/ai/init';
+import {resolveAIProvider} from '../services/ai/models';
 import {EMERGENT_NODE_ID, EMERGENT_NODE_LABEL} from '@notention/core';
 import type {Note, OntologyAttribute, OntologyNode, Property} from '@notention/core';
 import type {InferenceOptions} from '../services/ai/inference';
@@ -58,11 +59,12 @@ export function useGardener() {
 
     // Initialize AI providers when settings change
     useEffect(() => {
+        const providerSelection = resolveAIProvider(settings.aiProvider);
         const init = initializeAI({
             remoteApiKey: settings.googleGeminiApiKey,
             webllmModelId: settings.aiModel,
-            enableRemote: settings.aiEnabled && settings.aiProvider !== 'webllm' && capabilities.llm !== 'none',
-            enableWebLLM: settings.aiEnabled && settings.aiProvider === 'webllm' && capabilities.llm === 'browser',
+            enableRemote: settings.aiEnabled && providerSelection === 'remote' && capabilities.llm !== 'none',
+            enableWebLLM: settings.aiEnabled && providerSelection === 'webllm' && capabilities.llm === 'browser',
             enableHeuristic: true,
             piiRedactionEnabled: settings.aiPiiRedactionEnabled ?? true,
             piiOverrideEnabled: settings.aiPiiOverrideEnabled ?? false,

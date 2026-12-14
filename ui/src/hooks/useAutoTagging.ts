@@ -1,6 +1,7 @@
 import {useCallback, useMemo, useState} from 'react';
 import {isGeminiApiKeyAvailable, RemoteAIProvider} from '../services/ai/RemoteProvider';
 import {LocalAIProvider} from '../services/ai/LocalProvider';
+import {resolveAIProvider} from '../services/ai/models';
 import {getTextFromHtml} from '../utils/html';
 import {useSettings} from './useSettingsContext';
 import {useToast} from './useToast';
@@ -18,11 +19,11 @@ export function useAutoTagging({content, tags, onTagsChange}: UseAutoTaggingProp
     const [isAutoTagging, setIsAutoTagging] = useState(false);
 
     const provider: AIProvider = useMemo(() => {
-        if (settings.aiEnabled && isGeminiApiKeyAvailable(settings.googleGeminiApiKey)) {
+        if (settings.aiEnabled && resolveAIProvider(settings.aiProvider) === 'remote' && isGeminiApiKeyAvailable(settings.googleGeminiApiKey)) {
             return new RemoteAIProvider(settings.googleGeminiApiKey, settings.aiPiiRedactionEnabled ?? true, settings.aiPiiOverrideEnabled ?? false);
         }
         return new LocalAIProvider();
-    }, [settings.aiEnabled, settings.googleGeminiApiKey, settings.aiPiiRedactionEnabled, settings.aiPiiOverrideEnabled]);
+    }, [settings.aiEnabled, settings.aiProvider, settings.googleGeminiApiKey, settings.aiPiiRedactionEnabled, settings.aiPiiOverrideEnabled]);
 
     const handleAutoTag = useCallback(async () => {
         if (!content) return;

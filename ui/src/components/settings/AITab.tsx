@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import {CheckIcon, CpuChipIcon, SparklesIcon} from '../ui/icons';
 import {isGeminiApiKeyAvailable} from '@/services/ai/RemoteProvider';
-import {AVAILABLE_MODELS} from '@/services/ai/models';
+import {AVAILABLE_MODELS, DEFAULT_WEBLLM_MODEL_ID, resolveAIProvider} from '@/services/ai/models';
 import type {AppSettings} from '@notention/core';
 import {useToast} from '../../hooks/useToast';
 import {Toggle} from '../ui/Primitives';
@@ -20,7 +20,8 @@ export function AITab({settings, setSettings}: AITabProps) {
     const [keyInput, setKeyInput] = useState(settings.googleGeminiApiKey || '');
 
     const apiKeyAvailable = isGeminiApiKeyAvailable(settings.googleGeminiApiKey);
-    const isWebLLM = settings.aiProvider === 'webllm';
+    const providerSelection = resolveAIProvider(settings.aiProvider);
+    const isWebLLM = providerSelection === 'webllm';
     const isEnabled = settings.aiEnabled;
 
     const handleToggleAI = () => {
@@ -71,7 +72,7 @@ export function AITab({settings, setSettings}: AITabProps) {
                 <Select
                     data-testid="ai-provider-select"
                     label="AI Provider"
-                    value={settings.aiProvider || 'remote'}
+                    value={providerSelection}
                     onChange={handleProviderChange}
                     options={[
                         {value: 'remote', label: 'Google Gemini (Remote API)'},
@@ -80,12 +81,12 @@ export function AITab({settings, setSettings}: AITabProps) {
                     className="mb-4"
                 />
 
-                {settings.aiProvider === 'webllm' ? (
+                {isWebLLM ? (
                     <>
                         <Select
                             data-testid="ai-local-model-select"
                             label="Local Model"
-                            value={settings.aiModel || AVAILABLE_MODELS[0]?.id || ''}
+                            value={settings.aiModel || DEFAULT_WEBLLM_MODEL_ID}
                             onChange={(e) => setSettings(prev => ({...prev, aiModel: e.target.value}))}
                             options={AVAILABLE_MODELS.map(m => ({value: m.id, label: m.label}))}
                             className="mb-4"
@@ -100,7 +101,7 @@ export function AITab({settings, setSettings}: AITabProps) {
                                 <p>Uses WebGPU to run the selected model directly in your browser. No data leaves your
                                     device. Requires a modern GPU.</p>
                                 <p className="mt-2 text-xs opacity-70">Note: First load requires downloading model
-                                    weights (~2GB).</p>
+                                    weights.</p>
                             </div>
                         </div>
                     </>

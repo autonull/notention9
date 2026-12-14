@@ -25,6 +25,7 @@ import {NoteContextRail} from '../note/NoteContextRail';
 import {SkillApprovalDialog} from '../skills/SkillApprovalDialog';
 import {useMatches} from '../../hooks/useMatches';
 import {cn} from '../../utils/ui';
+import {resolveAIProvider} from '../../services/ai/models';
 import {applyFormat, type FormatAction} from './formatCommands';
 
 interface EditorManagerProps {
@@ -229,7 +230,7 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
     const autoOpenedFor = useRef<string | null>(null);
 
     const requestMagic = useCallback(() => {
-        if (settings.aiProvider === 'webllm' && settings.aiEnabled) {
+        if (resolveAIProvider(settings.aiProvider) === 'webllm' && settings.aiEnabled) {
             addToast('Loading local model... this may take a while.', 'info');
         }
         handleMagic();

@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#100, 2026-12-14):** §1.1–§1.5 executed (#49,
+**Status (#49–#101, 2026-12-14):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -296,8 +296,15 @@ split into its own static module and `HelpView` is
 lazy-loaded in `MainView`. Initial JS 4.33 → 4.23 MB raw.
 Guided+completion gate passes 42/42 serially (the parallel
 run collapsed under box load from other tenants; solo and
-serial proofs recorded below). §1.6/§1.7 blocked, T5 still
-owed.
+serial proofs recorded below). **#101** (user direction):
+the smallest model that works wins — the WebLLM catalogue
+is smallest-first (1B default, was 3B), the local model
+ranks first (priority 0), Gemini ranks below it
+(priority 1) and registers only on explicit remote
+selection, heuristic stays last resort. `resolveAIProvider`
+gates every shipped path (gardener init, auto-tagging,
+settings display; legacy wizard values mapped). §1.6/§1.7
+blocked, T5 still owed.
 
 **Gate baseline (verified 2026-12-11, #49):**
 
@@ -686,7 +693,20 @@ pageerrors; direct `perf:budget` passes measured (bundle
 uisg check` CHECK OK; lint trio + tone + param-visibility
 exit 0; latency unchanged (14/1/0.7s). Core/optimize/agent
 suites not re-run (ui only; counts stand). Full
-`pnpm verify` still not run since #91 (owed).
+`pnpm verify` still not run since #91 (owed). #101
+re-verified (2026-12-14, smallest-model preference; Gemini
+opt-in only): UI `tsc --noEmit` 0; `typecheck:test` 0;
+targeted vitest files — models (new), init (new), AITab (+1
+unset-default test), RemoteProvider, useGardener — 13 passed
+(EditorManager file skipped as before); capture-and-edit
+journey 1 passed exit 0 (boot `initializeAI` path); plain
+prod build clean (initial raw JS 4,234,706 B, +326 B vs #100
+for the selection helper; bundle leg 301.7 KB gz; TTI
+302 ms / INP 30.2 ms directional — box load had fallen to
+~1.2). `pnpm uisg check` CHECK OK; lint trio + tone +
+param-visibility exit 0; latency unchanged (14/1/0.7s).
+Core/optimize/agent suites not re-run (ui only; counts
+stand). Full `pnpm verify` still not run since #91 (owed).
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -961,7 +981,7 @@ green within core 1217.
 Pairing proven #39, guarded by guided assertion; seeded n=1
 p50 0.7s is instrument proof, not a baseline (re-checked #47,
 #50, #53, #61, #62, #63, #66, #71, #77, #78, #79, #80, #81,
-#82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94, #95, #96, #97, #98, #99, #100: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
+#82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94, #95, #96, #97, #98, #99, #100, #101: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
 on 2026-12-13 — no real-user journal has been merged since; #61
 confirmed the probe stays a human-session tool (verbatim participant
 questions over the production preview), so no session was manufactured).
@@ -987,7 +1007,7 @@ baseline is claimed; synthetic runs must never be reported as one.
 Repeat per user/session until a distribution exists; only then
 may a ≤ golden-path-baseline claim be made, from those numbers.
 
-### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94, #95, #96, #97, #98, #99, #100)
+### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94, #95, #96, #97, #98, #99, #100, #101)
 
 Unchanged from TODO47 §1.8 / TODO46 §3.10–§3.11: P2.3
 skeleton-fallback production import, TODO41 waiver accelerants,
@@ -1053,6 +1073,8 @@ recorded; disposition unchanged, nothing started.
 **#99 re-audit:** grep re-run — still no Gate-3 decision
 recorded; disposition unchanged, nothing started.
 **#100 re-audit:** grep re-run — still no Gate-3 decision
+recorded; disposition unchanged, nothing started.
+**#101 re-audit:** grep re-run — still no Gate-3 decision
 recorded; disposition unchanged, nothing started.
 
 ### 1.8 Demo-video readiness: guided tour + community simulation (added #56)
@@ -1399,7 +1421,7 @@ stopgap until T4.
   current cuts still owed, now including
   keep/revise/retire for this coda.
 
-## Verification commands (current at #100; counts in gate baseline)
+## Verification commands (current at #101; counts in gate baseline)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
@@ -2881,6 +2903,70 @@ Met in #100 (HelpView lazy; notice split static; ui fix):
   Decision-1 keep/no-op unchanged. T5 re-verdict on the
   current cuts still owed; no video created.
 
+Met in #101 (smallest-model preference; Gemini opt-in only; ui):
+- **Direction (user):** whenever possible use a smaller
+  model if it will work (older equipment); do not use
+  Gemini except as a user option, and give it no preference
+  above other models in the multi-provider router.
+- **Defects found by audit:** priorities were Gemini 0 /
+  WebLLM 1 / heuristic 3 (`init.ts`); `useGardener` enabled
+  remote whenever the provider was not `'webllm'` (so unset
+  and wizard-'local' users with a saved key got Gemini
+  first); `useAutoTagging` constructed `RemoteAIProvider`
+  directly on any available key, bypassing selection; the
+  WebLLM default was the 3B catalogue entry in four places
+  (catalogue order, init signature + default, provider
+  constructor, settings fallback), and AITab displayed
+  `'remote'` when unset while its JSX branch keyed off the
+  raw setting.
+- **Fix:** catalogue reordered smallest-first with
+  `DEFAULT_WEBLLM_MODEL_ID` (Llama-3.2-1B) as the single
+  default source; priorities now WebLLM 0 / Gemini 1 /
+  heuristic 2 (heuristic stays last resort, preserving the
+  #65 LM-over-heuristic path; router empty-result semantics
+  unchanged and recorded here, not redesigned). New
+  `resolveAIProvider` in `models.ts` maps stored settings
+  to `'remote'` only for explicit remote selection (legacy
+  wizard values `'gemini'`/`'openai'` count as remote);
+  `useGardener` (remote enablement), `useAutoTagging`
+  (direct construction), `AITab` (selection display, JSX
+  branch, model fallback; stale ~2GB weights copy dropped)
+  and the EditorManager magic toast all resolve through it.
+  Honest scope: selection still gates registration sets —
+  explicit remote selection registers Gemini without
+  WebLLM (the user's chosen service), unset/local registers
+  the local path with no Gemini even if a key is saved; the
+  priority reorder governs both-registered calls
+  (`initializeAI` defaults/other callers). WebLLM still
+  requires `capabilities.llm === 'browser'` (unchanged).
+- Verification: UI `tsc --noEmit` 0; `typecheck:test` 0;
+  targeted vitest — new `models.test` (catalogue order +
+  resolution mapping), new `init.test` (Gemini priority 1
+  below local-model rank, heuristic 2; no Gemini when
+  remote disabled; fetch stubbed, no network), AITab (+1
+  unset-default test: local branch + 1B default + no key
+  input), RemoteProvider, useGardener — 13 passed
+  (EditorManager file skipped as before); capture-and-edit
+  journey 1 passed (boot init path); prod build clean
+  (initial raw 4,234,706 B; bundle 301.7 KB gz; TTI 302 ms
+  / INP 30.2 ms directional); `pnpm uisg check` CHECK OK;
+  lint trio + tone + param-visibility exit 0; latency
+  unchanged (14/1/0.7s). Core/optimize/agent suites not
+  re-run (ui only). Full `pnpm verify` still not run
+  since #91 (owed).
+- **Observed candidate, not taken (#102-sized):** a
+  localhost llama.cpp provider in the shipped UI (0.8B GGUF
+  on disk; optimize tooling already defaults to it via
+  `llamaCppProvider`) — measure first with the existing
+  canary/perf lane (`LLAMA_MODEL_PATH`, zero code change)
+  for real p50/p95 + extraction accuracy, then add the
+  provider as an opt-in if viable. (Full `pnpm verify`
+  also still owed since #91.)
+- §1.6 latency re-checked unchanged (14/1/0.7s); §1.7
+  Gate-3 re-audited, still undecided, nothing started.
+  Decision-1 keep/no-op unchanged. T5 re-verdict on the
+  current cuts still owed; no video created.
+
 Remaining:
 
 Blocked-on summary (#66 — owner matters; no row below is an
@@ -2889,7 +2975,7 @@ engineering task that can be started now):
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked #60) | §1.6 checklist per user (run → export → `import-journal` → `loop latency`) | n>1 distribution before any baseline claim |
-| §1.7 Gate-3 items | Gate-3 decision (none recorded at #100) | record the decision here first | decided scope, then scoped work |
+| §1.7 Gate-3 items | Gate-3 decision (none recorded at #101) | record the decision here first | decided scope, then scoped work |
 | §1.8 T5 re-verdict | user watching the current demo-2026-12-13 cuts | record dated verdict + pacing/caption notes in T5 | verdict recorded before motion polish |
 | §1.8 live second-party segment | T5 verdict on the #81 second-browser coda (executed ahead of verdict, additive after the climax like T4 #61/#79) | record dated verdict in T5: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted #52/#55) | revisit only with layout work | control reachable in a 390px journey |
@@ -2898,7 +2984,7 @@ engineering task that can be started now):
 - Latency baseline claimed only with a real distribution (§1.6;
   instrument join proven #50, external sessions still owed —
   the §1.6 probe path is unblocked by the #60 prod-boot fix).
-- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94, #95, #96, #97, #98, #99, #100).
+- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94, #95, #96, #97, #98, #99, #100, #101).
 - Demo-video review loop (§1.8 T5): #63 verdict recorded and
   rebuild executed; #77 recaptured the full set into
   demo-2026-12-13 (fragment chips fixed at the core); #78

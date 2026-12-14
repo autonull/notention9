@@ -1,6 +1,6 @@
 import {LocalAIProvider} from './LocalProvider';
 import {RemoteAIProvider, isGeminiApiKeyAvailable} from './RemoteProvider';
-import {AVAILABLE_MODELS} from './models';
+import {DEFAULT_WEBLLM_MODEL_ID} from './models';
 import {inferenceRouter, type ProviderConfig, type ModelCapabilities} from './inference';
 
 const HEURISTIC_CAPABILITIES: ModelCapabilities = {
@@ -41,7 +41,7 @@ export interface AIInitOptions {
 function configSignature(options: AIInitOptions): string {
     return JSON.stringify([
         options.remoteApiKey ?? '',
-        options.webllmModelId ?? AVAILABLE_MODELS[0]?.id ?? '',
+        options.webllmModelId ?? DEFAULT_WEBLLM_MODEL_ID,
         options.enableRemote ?? true,
         options.enableWebLLM ?? true,
         options.enableHeuristic ?? true,
@@ -74,7 +74,7 @@ export function initializeAI(options: AIInitOptions = {}): Promise<void> {
 async function applyProviders(options: AIInitOptions): Promise<void> {
     const {
         remoteApiKey,
-        webllmModelId = AVAILABLE_MODELS[0]?.id ?? '',
+        webllmModelId = DEFAULT_WEBLLM_MODEL_ID,
         enableRemote = true,
         enableWebLLM = true,
         enableHeuristic = true,
@@ -91,12 +91,12 @@ async function applyProviders(options: AIInitOptions): Promise<void> {
             name: 'heuristic',
             kind: 'heuristic',
             capabilities: HEURISTIC_CAPABILITIES,
-            priority: 3, // Lowest priority = last resort
+            priority: 2, // Lowest priority = last resort
         });
         enabled.add('heuristic');
     }
 
-    // 2. WebLLM (in-browser local model) - medium priority
+    // 2. WebLLM (in-browser local model) - smallest model, tried first (#101)
     // Loaded dynamically: the LLM is optional and must not cost startup bandwidth.
     if (enableWebLLM) {
         try {
@@ -108,7 +108,7 @@ async function applyProviders(options: AIInitOptions): Promise<void> {
                     name: 'webllm',
                     kind: 'local-model',
                     capabilities: LOCAL_MODEL_CAPABILITIES,
-                    priority: 1, // High priority - preferred for privacy
+                    priority: 0, // First: smallest local model (#101)
                 });
                 enabled.add('webllm');
             } else {
@@ -119,14 +119,14 @@ async function applyProviders(options: AIInitOptions): Promise<void> {
         }
     }
 
-    // 3. Remote (Gemini) - highest priority when available
+    // 3. Remote (Gemini) - user-selected option, ranked below the local model (#101)
     if (enableRemote && isGeminiApiKeyAvailable(remoteApiKey)) {
         const remoteProvider = new RemoteAIProvider(remoteApiKey, piiRedactionEnabled, piiOverrideEnabled);
         inferenceRouter.registerProvider(remoteProvider, {
             name: 'gemini',
             kind: 'remote',
             capabilities: REMOTE_CAPABILITIES,
-            priority: 0, // Highest priority - best quality
+            priority: 1, // Below WebLLM: no preference over other models (#101)
         });
         enabled.add('gemini');
     } else if (enableRemote) {
