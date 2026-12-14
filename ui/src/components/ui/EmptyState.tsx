@@ -14,6 +14,7 @@ export interface EmptyStateProps {
     variant?: 'default' | 'card' | 'minimal' | 'illustrated' | 'actionable';
     illustration?: React.ReactNode;
     secondaryAction?: React.ReactNode;
+    children?: React.ReactNode;
     showSearchSuggestion?: boolean;
     searchTerm?: string;
     hint?: string;
@@ -83,6 +84,7 @@ export function EmptyState({
     variant = 'default',
     illustration,
     secondaryAction,
+    children,
     showSearchSuggestion = false,
     searchTerm,
     hint,
@@ -108,6 +110,7 @@ export function EmptyState({
                     {description}
                 </div>
             )}
+            {children}
             {hint && (
                 <div className="mb-6 hidden md:block p-3 bg-[var(--app-raised)] rounded-lg border border-[var(--app-line)] max-w-xs text-left animate-fade-in-up">
                     <p className="text-xs text-[var(--app-text-secondary)] mb-1">{hint}</p>
@@ -223,19 +226,21 @@ export interface EmptyStatePresetProps {
     query?: string;
     onCreateNote?: () => void;
     onLoadSample?: () => void;
+    capture?: React.ReactNode;
     onClearSearch?: () => void;
     onConfigureRelays?: () => void;
 }
 
 type PresetProps = Omit<EmptyStatePresetProps, 'type'>;
 
-function createFirstNotePreset({onCreateNote, onLoadSample}: PresetProps) {
+function createFirstNotePreset({onCreateNote, onLoadSample, capture}: PresetProps) {
     return (
         <EmptyState
             variant="actionable"
             illustration={<NotesEmptyIllustration/>}
-            title="Start your knowledge graph"
-            description="Create your first note to begin building connections. Notes can be tasks, ideas, journal entries, or anything you want to remember."
+            title="Your notebook is empty"
+            description="Type below to start your first note, or create a blank one. Everything else appears when you need it."
+            children={capture}
             action={onCreateNote && (
                 <Button
                     variant="primary"

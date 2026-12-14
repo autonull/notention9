@@ -4,6 +4,7 @@ import {NoteFilter, type Note, type NotesSection} from '@notention/core';
 import {useView} from '../../hooks/useViewContext';
 import {useNotesView} from '../../hooks/useNotesView';
 import {useNotes} from '../../hooks/useNotes';
+import {useDemoWorkspace} from '../../hooks/useDemoWorkspace';
 import {useSettings} from '../../hooks/useSettingsContext';
 import {useToast} from '../../hooks/useToast';
 import {useOptimisticUpdate} from '../../hooks/useOptimisticUpdate';
@@ -54,6 +55,7 @@ const SIDEBAR_TABS: Array<{id: NotesSection; label: string}> = [
 
 export function NotesView() {
     const {selectedNote, updateNote} = useNotesView();
+    const demo = useDemoWorkspace();
     const {
         selectedNoteId,
         setSelectedNoteId,
@@ -124,6 +126,18 @@ export function NotesView() {
 
     const createNote = () => {
         const note = addNote({title: '', content: ''});
+        setSelectedNoteId(note.id);
+    };
+
+    // Empty-notebook capture (TODO50 §2.0): typing here creates the
+    // first note directly — notebook parity for a new user.
+    const [captureText, setCaptureText] = useState('');
+    const submitCapture = () => {
+        const text = captureText.trim();
+        if (!text) return;
+        const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const note = addNote({title: text, content: `<p>${escapeHtml(text)}</p>`});
+        setCaptureText('');
         setSelectedNoteId(note.id);
     };
 
@@ -231,14 +245,24 @@ export function NotesView() {
                 <EmptyStatePreset
                     type="firstNote"
                     onCreateNote={createNote}
-                    onLoadSample={() => {
-                        // Load sample notes
-                        addToast('Sample workspace loaded', 'success');
-                    }}
+                    onLoadSample={demo.load}
+                    capture={(
+                        <form
+                            className="mb-6 w-full max-w-md"
+                            onSubmit={(e) => { e.preventDefault(); submitCapture(); }}
+                        >
+                            <input
+                                autoFocus
+                                data-testid="first-note-capture"
+                                value={captureText}
+                                onChange={(e) => setCaptureText(e.target.value)}
+                                placeholder="Type here — it becomes your first note"
+                                aria-label="Type here — it becomes your first note"
+                                className="w-full rounded-lg border border-[var(--app-line)] bg-[var(--app-surface)] px-4 py-3 text-[15px] text-[var(--app-text)] placeholder:text-[var(--app-faint)] focus:border-[var(--app-accent)] focus:outline-none"
+                            />
+                        </form>
+                    )}
                 />
-                <div className="mt-8" data-testid="first-note-shortcuts">
-                    <HelpShortcutCard view="notes" />
-                </div>
                 <div aria-hidden="true" className="flex-1"/>
             </div>
         );

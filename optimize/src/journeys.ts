@@ -340,7 +340,7 @@ register(
         .navigate('#/network')
         .assertVisible(makeTarget('testId', 'network-empty-shortcuts'))
         .act(makeTarget('role', 'button', { name: 'Create a note to publish' }), 'click')
-        .assertVisible(makeTarget('testId', 'first-note-shortcuts'))
+        .assertVisible(makeTarget('testId', 'first-note-capture'))
         .capture('empty-state-network-cta-clicked')
         .status('ready')
         .build()

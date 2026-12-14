@@ -25,7 +25,7 @@ from its outcomes.
 
 | Date | Concern | Decision | Affects |
 |---|---|---|---|
-| | | | |
+| 2026-12-14 | System must feel like a regular free-form notebook/notepad/TODO app: at minimum just typing/speaking into it; everything else via careful progressive disclosure. User doubts current UI meets this (screenshots show complexity/noise beyond a simple notebook). | **Confirmed 2026-12-14: UI paradigm is priority 1.** Target: nearly notebook-app parity, especially new-user/empty notebook; just type (and speak, where supported) into it; all other functionality preserved and reorganized behind progressive disclosure — nothing removed. Assessment basis: skeleton already notebook-like (list+editor, empty state, keyboard capture); chrome density (dual search, arrange control, filter tabs/counts, status line, row metadata, permanent context rail) and missing voice input are the gaps. | New §2.0 candidate ahead of §2.1 (llama.cpp provider demoted); §3 rows unchanged; slice 1 executed as TODO50 #1 |
 
 Standing context the discussion inherits (from TODO49, not
 prejudged): no real-user latency distribution exists yet (§3,
@@ -35,6 +35,46 @@ first, Gemini opt-in only); the 0.8B local-model candidate is
 §2.1 below.
 
 ## 2. Engineering candidates (priority order)
+
+### 2.0 Notebook-parity default surface (priority 1, from §1)
+
+Target: nearly notebook-app parity, especially new-user/empty
+notebook — just type (and speak, §2.0 slice 3) into it; every
+other capability preserved behind progressive disclosure.
+Nothing is removed; presentation is reorganized.
+
+- **Slice 1 (done, TODO50 #1): empty-notebook parity.** The
+  first-note screen (already rail-free) is now capture-first:
+  an autofocus field ("Type here — it becomes your first note")
+  creates the first note from typed text and opens it in the
+  editor; preset copy reframed from knowledge-graph to
+  notebook; "Load sample workspace" wired to the real
+  `useDemoWorkspace` loader (was a toast-only stub that loaded
+  nothing); keyboard-shortcuts card removed from the first
+  screen. Optimize journey `empty-state-network` retargeted
+  from the removed shortcuts card to `first-note-capture`
+  (uisg journey-target-drift finding cleared). Perf harness
+  INP setup now clicks the shipped CTA testid instead of blind
+  coordinates (the capture field moved into its old spot).
+  Proof: `empty-notebook` journey 2/2, `two-client-relay`
+  (empty-state CTA consumer) 2/2, optimize journey 1/1,
+  `uisg check` CHECK OK after sync.
+- **Slice 2 (next): slim default chrome for a non-empty
+  notebook.** Behind one disclosure (e.g. a View menu in the
+  sidebar header): Arrange control, filter tabs with counts,
+  status line. Row metadata (type chip, relative date, trash
+  action) de-emphasized / hover-revealed. One search affordance
+  in the sidebar (header omni-search stays). Context rail
+  hidden until invoked (toggle, with an attention badge when a
+  match/response is waiting); rail/settings testids stay
+  reachable for journeys and help topics (executor waits,
+  TODO49 #99). **Exit:** default surface = list + search + new
+  + editor; guided (incl. chat/settings topics), completion,
+  capture-and-edit and golden-path journeys pass.
+- **Slice 3 (candidate): voice capture.** SpeechRecognition
+  dictation into the capture field/editor where supported
+  (Chromium), control hidden where unsupported. A
+  `MicrophoneIcon` asset exists; no implementation today.
 
 ### 2.1 Localhost llama.cpp provider — measure first (S, then S/M)
 
@@ -111,7 +151,12 @@ SDK (#98), SettingsView + executor target wait (#99), HelpView
 (#100); smallest-model preference (#101). Earlier met criteria
 remain in TODO47 §4 / TODO49.
 
-Continuation log (this file): none yet.
+Continuation log (this file):
+- #1 (2026-12-14): §1 concern recorded + confirmed; §2.0 slice 1
+  empty-notebook parity executed (capture field, real sample
+  loader, shortcuts card off first screen, journey retarget,
+  perf-harness testid click). Preceded by TODO49 #100/#101 and
+  the TODO50 draft (`bab76d07`).
 
 ## 6. Verification commands (current at #101; counts in TODO49 gate baseline)
 

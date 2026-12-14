@@ -372,7 +372,9 @@ export class PerfBudgetCommand extends Command {
             // creates a note and mounts the lazy editor chunk; measuring it
             // would gate INP on first-use mount cost, not steady-state
             // responsiveness. Measured interactions run on the mounted editor.
-            await page.mouse.click(640, 360);
+            // Click by shipped testid, not coordinates: the empty-notebook
+            // capture field (TODO50 #1) sits where the CTA used to be.
+            await page.getByTestId('empty-state-primary-cta').click();
             await page.waitForSelector('.ProseMirror', { timeout: 30000 });
             const inp = Math.max(
                 await measureInteraction(() => page.mouse.click(320, 240)),
