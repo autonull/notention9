@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#95, 2026-12-13):** §1.1–§1.5 executed (#49,
+**Status (#49–#96, 2026-12-13):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -251,6 +251,13 @@ perf INP leg's first click is now unmeasured setup, so it
 gates steady-state responsiveness, not first-use mount.
 Timing values on this busy system are directional only;
 the byte counts are exact. §1.6/§1.7 blocked, T5 owed.
+**#96** splits the remaining feature deps out of the
+initial preload: Map/Timeline views lazy-load like the
+editor (shared hook in NotesView), the Gemini SDK loads
+on first provider use, and the feature manual chunks are
+gone (Rollup kept parking shared CJS helpers in them,
+dragging them into preloads). Initial JS now ~5.05 MB
+raw (from 7.78 MB pre-#95, −35%). §1.6/§1.7 blocked.
 
 **Gate baseline (verified 2026-12-11, #49):**
 
@@ -562,6 +569,16 @@ no pageerror under the manual lazy load. `pnpm uisg check`
 CHECK OK; lint trio + param-visibility exit 0; latency
 unchanged (14/1/0.7s). /tmp tmpfs filled mid-verification
 (ENOSPC poisoned one lane run); caches freed, rerun clean.
+#96 re-verified (2026-12-13, feature chunk splits): UI
+`tsc --noEmit` 0; capture-and-edit + mobile-map journeys
+2 passed exit 0; prod chunk probe imports TimelineView/
+leaflet/genai/EditorManager chunks clean, no pageerror;
+useGardener test (RemoteProvider-adjacent) 2 passed;
+optimize 319 stands; prod lane passes measured (TTI
+570 ms, INP 30.3 ms, bundle 371.9 KB gz) with preloads
+exactly vendor-utils/core/router/nostr/mesh + main.
+`pnpm uisg check` CHECK OK; lint trio + param-visibility
+exit 0; latency unchanged (14/1/0.7s).
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -836,7 +853,7 @@ green within core 1217.
 Pairing proven #39, guarded by guided assertion; seeded n=1
 p50 0.7s is instrument proof, not a baseline (re-checked #47,
 #50, #53, #61, #62, #63, #66, #71, #77, #78, #79, #80, #81,
-#82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94, #95: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
+#82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94, #95, #96: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
 on 2026-12-13 — no real-user journal has been merged since; #61
 confirmed the probe stays a human-session tool (verbatim participant
 questions over the production preview), so no session was manufactured).
@@ -862,7 +879,7 @@ baseline is claimed; synthetic runs must never be reported as one.
 Repeat per user/session until a distribution exists; only then
 may a ≤ golden-path-baseline claim be made, from those numbers.
 
-### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94, #95)
+### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94, #95, #96)
 
 Unchanged from TODO47 §1.8 / TODO46 §3.10–§3.11: P2.3
 skeleton-fallback production import, TODO41 waiver accelerants,
@@ -918,6 +935,8 @@ recorded; disposition unchanged, nothing started.
 **#94 re-audit:** grep re-run — still no Gate-3 decision
 recorded; disposition unchanged, nothing started.
 **#95 re-audit:** grep re-run — still no Gate-3 decision
+recorded; disposition unchanged, nothing started.
+**#96 re-audit:** grep re-run — still no Gate-3 decision
 recorded; disposition unchanged, nothing started.
 
 ### 1.8 Demo-video readiness: guided tour + community simulation (added #56)
@@ -1264,7 +1283,7 @@ stopgap until T4.
   current cuts still owed, now including
   keep/revise/retire for this coda.
 
-## Verification commands (current at #95; counts in gate baseline)
+## Verification commands (current at #96; counts in gate baseline)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
@@ -2438,6 +2457,75 @@ Met in #95 (lazy editor bundle split; steady-state INP; ui + optimize):
   Decision-1 keep/no-op unchanged. T5 re-verdict on the
   current cuts still owed; no video created.
 
+Met in #96 (feature deps out of initial preload; ui fix):
+- **Defect executed from the #95 candidate:** the lumped
+  `vendor-other` manual chunk (1.52 MB: leaflet,
+  react-big-calendar, @google/genai, tippy.js,
+  localforage, dompurify, iconv-lite, xmlchars) sat in
+  `index.html` modulepreloads even though leaflet/
+  calendar/genai/tippy are reached only from lazy
+  surfaces — localforage (initial, via workspaceStorage)
+  held the chunk open and everything else rode along.
+  Reachability audit: leaflet ← MapView/MapPickerModal/
+  useMapView (+ CSS in index.tsx); calendar ←
+  TimelineView only; genai ← RemoteProvider only
+  (constructed in its constructor, reached at boot via
+  index.tsx → ai/init); tippy ← editor subtree (+ CSS
+  in index.tsx); dompurify/iconv-lite/xmlchars ← no
+  ui/core source at all (dead manual-chunk listings).
+- **Fix:** MapView/TimelineView lazy-load in NotesView
+  via a shared `useLazyComponent` hook (the #95 manual
+  pattern, now also used for EditorManager; fallback
+  testids map-loading/timeline-loading); RemoteProvider
+  defers the genai SDK to first use (`ensureClient()`
+  dynamic import, type-only class import, guards moved
+  from `client` null-checks to `isAvailable` with the
+  same 'AI Provider not configured' error); vite
+  manualChunks loses vendor-leaflet/calendar/genai/
+  tippy/other/tiptap entirely. The manual-chunk route
+  was tried first and failed twice: Rollup parked
+  shared CJS helpers (main imports only
+  `requireReactDom` from vendor-tiptap) in feature
+  chunks, dragging each back into preloads — unlisted,
+  feature code chunks with its lazy graph and shared
+  helpers stay in initial chunks where they belong.
+- **Byte proof:** preloads are now exactly vendor-utils
+  (60 KB) + vendor-core (2.48 MB) + vendor-router
+  (80 KB) + vendor-nostr (88 KB) + vendor-mesh (386 KB)
+  + main (1.96 MB) ≈ 5.05 MB raw initial JS, from
+  7.78 MB pre-#95 (−35%; −1.46 MB this item). Lazy now:
+  EditorManager 1.31 MB, genai (`web-*`) 692 KB,
+  leaflet 387 KB, TimelineView+calendar 369 KB.
+  `vendor-other` collapsed to a 234-byte facade before
+  removal (localforage landed in main/vendor-core).
+  Lane bundle leg 371.9 KB gz (was 375.7 at #95).
+  Timings directional only on this busy system
+  (TTI 570 ms within the #94 noisy range; INP 30.3 ms
+  steady-state as at #95) — no speed claims from them.
+- Verification: UI `tsc --noEmit` 0; capture-and-edit +
+  mobile-map journeys 2 passed exit 0; prod chunk probe
+  dynamically imports TimelineView/leaflet/genai/
+  EditorManager chunks clean with no pageerror (no
+  timeline journey exists — probe covers that path);
+  useGardener test 2 passed; optimize 319 stands;
+  `pnpm uisg check` CHECK OK; lint trio +
+  param-visibility exit 0; latency unchanged (14/1/0.7s).
+  Full `pnpm verify` still not run since #91 (owed, per
+  #94/#95 notes).
+- **Observed candidate, not taken (#97-sized):**
+  `vendor-mesh` (386 KB) is still preloaded although its
+  sole importer is a settings section
+  (NetworkManagementSection) — same shared-helper chunk
+  poisoning, now inside a kept manual chunk. Fix when
+  taken: drop the `vendor-mesh` manual chunk so meshtastic
+  chunks with the settings graph, and re-audit preloads
+  (vendor-nostr is legitimately initial: publish/chat/
+  network hooks are boot-path functionality).
+- §1.6 latency re-checked unchanged (14/1/0.7s); §1.7
+  Gate-3 re-audited, still undecided, nothing started.
+  Decision-1 keep/no-op unchanged. T5 re-verdict on the
+  current cuts still owed; no video created.
+
 Remaining:
 
 Blocked-on summary (#66 — owner matters; no row below is an
@@ -2446,7 +2534,7 @@ engineering task that can be started now):
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked #60) | §1.6 checklist per user (run → export → `import-journal` → `loop latency`) | n>1 distribution before any baseline claim |
-| §1.7 Gate-3 items | Gate-3 decision (none recorded at #95) | record the decision here first | decided scope, then scoped work |
+| §1.7 Gate-3 items | Gate-3 decision (none recorded at #96) | record the decision here first | decided scope, then scoped work |
 | §1.8 T5 re-verdict | user watching the current demo-2026-12-13 cuts | record dated verdict + pacing/caption notes in T5 | verdict recorded before motion polish |
 | §1.8 live second-party segment | T5 verdict on the #81 second-browser coda (executed ahead of verdict, additive after the climax like T4 #61/#79) | record dated verdict in T5: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted #52/#55) | revisit only with layout work | control reachable in a 390px journey |
@@ -2455,7 +2543,7 @@ engineering task that can be started now):
 - Latency baseline claimed only with a real distribution (§1.6;
   instrument join proven #50, external sessions still owed —
   the §1.6 probe path is unblocked by the #60 prod-boot fix).
-- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94, #95).
+- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94, #95, #96).
 - Demo-video review loop (§1.8 T5): #63 verdict recorded and
   rebuild executed; #77 recaptured the full set into
   demo-2026-12-13 (fragment chips fixed at the core); #78

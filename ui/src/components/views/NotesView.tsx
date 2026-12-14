@@ -11,8 +11,6 @@ import {NoteListItem} from '../sidebar/NoteListItem';
 import {NoteGridItem} from '../sidebar/NoteGridItem';
 import {NoteHistoryRail} from '../sidebar/NoteHistoryRail';
 import {noteRowTabIndex} from '../sidebar/useNoteDisplay';
-import {MapView} from './MapView';
-import {TimelineView} from './TimelineView';
 import {EmptyState, EmptyStatePreset, NotesEmptyIllustration, ConfirmationModal} from '../ui/Primitives';
 import {Button} from '../ui/Button';
 import {ArrowLeftIcon, PlusIcon, RefreshIcon} from '../ui/icons';
@@ -24,9 +22,25 @@ import {getSelectedVariant} from '../../dev/generatedMatchCard';
 
 type Section = NotesSection;
 
-// Editor (tiptap) loads on first note open (state-based lazy in NotesView
-// below), keeping it out of the initial bundle. Type-only query: no runtime edge.
-type EditorManagerComponent = React.ComponentType<React.ComponentProps<typeof import('../editor/EditorManager').EditorManager>>;
+// Editor (tiptap), Map (leaflet) and Timeline (calendar) load on first use
+// via the hook below, keeping them out of the initial bundle (#95/#96).
+const loadEditorManager = () => import('../editor/EditorManager').then(m => ({default: m.EditorManager}));
+const loadMapView = () => import('./MapView').then(m => ({default: m.MapView}));
+const loadTimelineView = () => import('./TimelineView').then(m => ({default: m.TimelineView}));
+
+function useLazyComponent<P extends object>(
+    needed: boolean,
+    load: () => Promise<{default: React.ComponentType<P>}>,
+): React.ComponentType<P> | null {
+    const [component, setComponent] = useState<React.ComponentType<P> | null>(null);
+    useEffect(() => {
+        if (!needed || component) return;
+        let live = true;
+        void load().then(m => { if (live) setComponent(() => m.default); });
+        return () => { live = false; };
+    }, [needed, component, load]);
+    return component;
+}
 
 const SCROLL_KEY = 'notention-notes-scroll';
 
@@ -64,15 +78,7 @@ export function NotesView() {
     const scrollRef = useRef<HTMLDivElement>(null);
     const [noteToDelete, setNoteToDelete] = useState<Note | null>(null);
     const [undoStack, setUndoStack] = useState<Array<{action: 'delete' | 'restore'; note: Note; timestamp: number}>>([]);
-    const [EditorManager, setEditorManager] = useState<EditorManagerComponent | null>(null);
-    useEffect(() => {
-        if (!selectedNote || EditorManager) return;
-        let live = true;
-        void import('../editor/EditorManager').then(m => {
-            if (live) setEditorManager(() => m.EditorManager);
-        });
-        return () => { live = false; };
-    }, [selectedNote, EditorManager]);
+    const EditorManager = useLazyComponent(!!selectedNote, loadEditorManager);
 
     const section: Section = notesSection;
     const activeMode = section === 'trash' ? 'list' : notesMode;
@@ -87,6 +93,8 @@ export function NotesView() {
     const collapseRail = sidebarVariant === 'sidebar-collapsed' && modeSurface;
     // sidebar-tabs (ADR 021): section tab bar replaces the rail in canvas modes.
     const tabsRail = sidebarVariant === 'sidebar-tabs' && modeSurface;
+    const MapView = useLazyComponent(activeMode === 'map', loadMapView);
+    const TimelineView = useLazyComponent(activeMode === 'timeline', loadTimelineView);
 
     useEffect(() => {
         const saved = Number(sessionStorage.getItem(SCROLL_KEY) ?? '0');
@@ -353,9 +361,17 @@ export function NotesView() {
                                 ) : activeMode === 'board' ? (
                                     <Board groups={index.groups} renderNote={renderNote} fit={boardVariant === 'board-fit-columns'}/>
                                 ) : activeMode === 'map' ? (
-                                    <MapView/>
+                                    MapView ? <MapView/> : (
+                                        <div data-testid="map-loading" className="flex h-full min-h-0 w-full items-center justify-center text-sm text-[var(--app-faint)]">
+                                            Loading map…
+                                        </div>
+                                    )
                                 ) : activeMode === 'timeline' ? (
-                                    <TimelineView/>
+                                    TimelineView ? <TimelineView/> : (
+                                        <div data-testid="timeline-loading" className="flex h-full min-h-0 w-full items-center justify-center text-sm text-[var(--app-faint)]">
+                                            Loading timeline…
+                                        </div>
+                                    )
                                 ) : activeMode === 'list' ? (
                                     <div className="space-y-0.5" role="list" aria-label="Notes" data-testid="notes-list-items">
                                         {filteredNotes.map(note => (

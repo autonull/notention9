@@ -2,7 +2,7 @@ import type {Note, OntologyNode, Property} from '@notention/core';
 import type {InferredAttribute} from './types';
 import {BaseAIProvider} from './BaseProvider.js';
 import {buildAttributeIndex, collectOntologyKeys, Logger, parsePropertiesJson, pruneUngroundedWithSpans, redactPII} from '@notention/core';
-import {GoogleGenAI} from '@google/genai';
+import type {GoogleGenAI} from '@google/genai';
 
 export const isGeminiApiKeyAvailable = (userKey?: string): boolean => {
     const key = userKey || process.env.API_KEY;
@@ -19,6 +19,8 @@ export class RemoteAIProvider extends BaseAIProvider {
     readonly kind = 'remote' as const;
     readonly isAvailable: boolean;
     private client: GoogleGenAI | null = null;
+    private clientPromise: Promise<GoogleGenAI> | null = null;
+    private readonly apiKey: string;
     private readonly modelName = 'gemini-1.5-flash';
     private lastRedactionInfo: RedactionInfo = { hasRedactions: false, matches: [] };
     private readonly piiRedactionEnabled: boolean;
@@ -30,9 +32,18 @@ export class RemoteAIProvider extends BaseAIProvider {
         this.isAvailable = !!(key && key !== 'YOUR_GEMINI_API_KEY');
         this.piiRedactionEnabled = piiRedactionEnabled;
         this.piiOverrideEnabled = piiOverrideEnabled;
-        if (this.isAvailable) {
-            this.client = new GoogleGenAI({apiKey: key || ''});
-        }
+        this.apiKey = key || '';
+    }
+
+    // The genai SDK loads on first use, keeping it out of the initial bundle.
+    private async ensureClient(): Promise<GoogleGenAI> {
+        if (!this.isAvailable) throw new Error('AI Provider not configured');
+        if (this.client) return this.client;
+        this.clientPromise ??= import('@google/genai').then(m => {
+            this.client = new m.GoogleGenAI({apiKey: this.apiKey});
+            return this.client;
+        });
+        return this.clientPromise;
     }
 
     getLastRedactionInfo(): RedactionInfo {
@@ -53,13 +64,13 @@ export class RemoteAIProvider extends BaseAIProvider {
     }
 
     async generateCompletion(prompt: string): Promise<string> {
-        if (!this.client) throw new Error('AI Provider not configured');
+        const client = await this.ensureClient();
 
         // Redact PII before sending to remote API
         const redactedPrompt = this.redactPrompt(prompt);
 
         try {
-            const response = await this.client.models.generateContent({
+            const response = await client.models.generateContent({
                 model: this.modelName,
                 contents: redactedPrompt,
             });
@@ -71,7 +82,7 @@ export class RemoteAIProvider extends BaseAIProvider {
     }
 
     protected async doSuggestTags(text: string): Promise<string[]> {
-        if (!this.client) throw new Error('AI Provider not configured');
+        if (!this.isAvailable) throw new Error('AI Provider not configured');
 
         const prompt = `Analyze the following note content and suggest up to 5 relevant tags.
 Return ONLY a valid JSON array of strings (e.g., ["tag1", "tag2"]).
@@ -90,7 +101,7 @@ ${text}`;
     }
 
     protected async doAnalyzeOntology(notes: Note[]): Promise<InferredAttribute[]> {
-        if (!this.client) throw new Error('AI Provider not configured');
+        if (!this.isAvailable) throw new Error('AI Provider not configured');
 
         // To avoid hitting context limits, we might only send a sample of notes or just their properties.
         const propertySummary = notes.map(n => {
@@ -124,7 +135,7 @@ ${propertySummary}`;
     }
 
     protected async doAlignToOntology(text: string, ontology: OntologyNode[]): Promise<Property[]> {
-        if (!this.client) throw new Error('AI Provider not configured');
+        if (!this.isAvailable) throw new Error('AI Provider not configured');
 
         // Build definitions list with types
         const definitions = Array.from(buildAttributeIndex(ontology).entries())
@@ -168,7 +179,7 @@ ${text}`;
         merged: { source: string, target: string }[],
         pruned: string[]
     }> {
-        if (!this.client) throw new Error('AI Provider not configured');
+        if (!this.isAvailable) throw new Error('AI Provider not configured');
 
         const knownKeys = collectOntologyKeys(ontology);
         const keys = Array.from(knownKeys);
