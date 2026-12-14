@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#89, 2026-12-13):** §1.1–§1.5 executed (#49,
+**Status (#49–#90, 2026-12-13):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -198,6 +198,17 @@ skips no-op rewrites (regenerated once to the stable
 hash; both update paths byte-identical on rerun,
 positive-controlled). One further candidate recorded
 (perf:budget vacuous browser pass). Blocked table stands.
+**#90** executes that candidate: `perf:budget` browser metrics
+are now reported as skipped (null actual, SKIPPED row, JSON
+`status`/`skipped` list) instead of a fabricated `0 ms ✅` pass
+when `--skip-browser` is given or the browser run fails. The
+`--skip-browser` flag itself never worked (the command read
+`skipbrowser`; the CLI parser exposes `skipBrowser`) — fixed.
+A missing UI build likewise reports bundle size as skipped,
+not `0 KB`. Measured results keep gating (exit 1 on any
+measured failure); the verify L3 lane now shows TTI/INP
+SKIPPED honestly rather than passing them vacuously. §1.6/
+§1.7 blocked, T5 still owed.
 
 **Gate baseline (verified 2026-12-11, #49):**
 
@@ -432,7 +443,21 @@ re-verified (2026-12-13, manifest hash stability): core
 byte-identical (idempotent); tampered-case control fails
 verification, `generatedAt`-only change passes;
 `eval:verify-manifest` + `lint:schemas` exit 0; `pnpm
-uisg check` CHECK OK; latency unchanged (14/1/0.7s).
+uisg check` CHECK OK; latency unchanged (14/1/0.7s). #90
+re-verified (2026-12-13, perf:budget skipped reporting):
+optimize 319 tests (4 new perfBudget result tests; 315 prior
++4 skipped); optimize build (tsc) exit 0; `--skip-browser`
+now actually skips (was read as `skipbrowser`, never matched
+the parser's `skipBrowser`) and reports TTI/INP SKIPPED with
+null actuals in text + JSON; default run with no preview on
+:4173 likewise SKIPPED (was `0 ms ✅`); measured-failure
+control (`--bundle-budget 1`) fails exit 1; genuine measured
+path against a local vite preview reports numeric TTI/INP
+with `skipped: []`; `pnpm uisg check` CHECK OK;
+`lint:schemas` + `lint:fabricated` + `optimize:check` +
+param-visibility exit 0; latency unchanged (14/1/0.7s).
+Core/UI suites not re-run (no code in those packages changed;
+the #89 counts stand).
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -707,7 +732,7 @@ green within core 1217.
 Pairing proven #39, guarded by guided assertion; seeded n=1
 p50 0.7s is instrument proof, not a baseline (re-checked #47,
 #50, #53, #61, #62, #63, #66, #71, #77, #78, #79, #80, #81,
-#82, #83, #84, #85, #86, #87, #88, #89: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
+#82, #83, #84, #85, #86, #87, #88, #89, #90: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
 on 2026-12-13 — no real-user journal has been merged since; #61
 confirmed the probe stays a human-session tool (verbatim participant
 questions over the production preview), so no session was manufactured).
@@ -733,7 +758,7 @@ baseline is claimed; synthetic runs must never be reported as one.
 Repeat per user/session until a distribution exists; only then
 may a ≤ golden-path-baseline claim be made, from those numbers.
 
-### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89)
+### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90)
 
 Unchanged from TODO47 §1.8 / TODO46 §3.10–§3.11: P2.3
 skeleton-fallback production import, TODO41 waiver accelerants,
@@ -777,6 +802,8 @@ recorded; disposition unchanged, nothing started.
 **#88 re-audit:** grep re-run — still no Gate-3 decision
 recorded; disposition unchanged, nothing started.
 **#89 re-audit:** grep re-run — still no Gate-3 decision
+recorded; disposition unchanged, nothing started.
+**#90 re-audit:** grep re-run — still no Gate-3 decision
 recorded; disposition unchanged, nothing started.
 
 ### 1.8 Demo-video readiness: guided tour + community simulation (added #56)
@@ -1123,12 +1150,12 @@ stopgap until T4.
   current cuts still owed, now including
   keep/revise/retire for this coda.
 
-## Verification commands (current at #89; counts in gate baseline)
+## Verification commands (current at #90; counts in gate baseline)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
 pnpm uisg analyze --strict                     # must agree with check
-pnpm --filter @notention/optimize test         # 315 tests (+4 skipped)
+pnpm --filter @notention/optimize test         # 319 tests (+4 skipped)
 pnpm --filter @notention/core test             # 1251 tests
 pnpm --filter @notention/ui test               # batched UI suites
 pnpm --filter @notention/ui exec tsc --noEmit  # UI typecheck 0
@@ -1958,6 +1985,65 @@ Met in #89 (manifest hash stable + idempotent writes; core fix):
   re-verdict on the current cuts still owed; no video
   created.
 
+Met in #90 (perf:budget reports skipped distinctly; optimize fix):
+- **Defect executed from the #89 candidate:** in
+  `optimize/src/cli/commands/perfBudget.ts` the browser leg
+  defaulted `tti`/`inp` to 0 and reported
+  `pass: tti > 0 ? tti <= budget : true`, so an explicit skip
+  or a failed browser run printed `Actual: 0 ms ✅` and
+  `overallPass` true. Reproduced pre-fix: default run with no
+  preview on :4173 failed the browser leg (connection
+  refused) yet exited 0 with fabricated 0 ms passes.
+- **Fix:** results are now
+  `{ budget, actual, status: 'pass' | 'fail' | 'skipped' }`
+  (the boolean `pass` field is replaced); skipped legs carry
+  `actual: null` and render a `⏭️ … Actual: SKIPPED` row.
+  Browser metrics are `null` both on `--skip-browser` and on
+  a failed measurement; JSON additionally lists
+  `skipped: string[]` and `overallPass` is true iff no
+  *measured* result failed, so the exit code still gates on
+  measured failures only (an explicitly requested skip must
+  not make the command unusable). Two same-pattern defects
+  fixed with it: the execute signature read
+  `args.skipbrowser`, which never matches the CLI parser's
+  camelCase `skipBrowser`, so `--skip-browser` silently still
+  attempted the browser; and `measureBundleSize` returned 0
+  when the build/assets/main chunk were missing, reporting a
+  vacuous `0 KB` pass — it now returns `null` (skipped).
+- **Positive/negative controls:** `--skip-browser` (text +
+  JSON) reports TTI/INP SKIPPED/null with `skipped: [tti,
+  inp]`, attempts no browser, exit 0; default run without a
+  preview likewise SKIPPED/null (was `0 ms ✅` exit 0);
+  `--bundle-budget 1` measured-failure control fails exit 1;
+  against a real local vite preview on :4173 the measured
+  path reports numeric TTI/INP, `status: pass`,
+  `skipped: []`. Regression tests in new
+  `optimize/src/cli/commands/perfBudget.test.ts` (measured
+  pass/fail thresholds, skipped null actual, overall pass
+  excluding skipped, failures still failing overall).
+- Verification: optimize 319 (4 new; +4 skipped), optimize
+  build exit 0; `pnpm uisg check` CHECK OK;
+  `lint:schemas` + `lint:fabricated` + `optimize:check` +
+  param-visibility exit 0; latency unchanged (14/1/0.7s).
+  Core/UI untouched, #89 counts stand.
+- **Observed candidate, not taken (#91-sized):** TTI/INP
+  still never *gate* in `pnpm verify` — `scripts/verify.ts`
+  L3 runs `pnpm optimize perf:budget` with no preview
+  server, so both legs now honestly report SKIPPED there
+  instead of passing vacuously. Worse, the INP leg observes
+  PerformanceEventTiming for 5s while simulating no input
+  (the "Simulate some interactions" comment does nothing),
+  so even measured INP is always 0 — confirmed in the #90
+  preview control (`inp: 0, status: pass`). Fix when taken:
+  give the verify perf lane a preview lifecycle on :4173 and
+  dispatch real interactions (click/focus/key) inside the
+  INP window before reading it.
+- §1.6 latency re-checked unchanged (14/1/0.7s); §1.7
+  Gate-3 re-audited, still undecided, nothing started.
+  Decision-1 keep/no-op unchanged (no shipped consumer).
+  T5 re-verdict on the current cuts still owed; no video
+  created.
+
 Remaining:
 
 Blocked-on summary (#66 — owner matters; no row below is an
@@ -1966,7 +2052,7 @@ engineering task that can be started now):
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked #60) | §1.6 checklist per user (run → export → `import-journal` → `loop latency`) | n>1 distribution before any baseline claim |
-| §1.7 Gate-3 items | Gate-3 decision (none recorded at #89) | record the decision here first | decided scope, then scoped work |
+| §1.7 Gate-3 items | Gate-3 decision (none recorded at #90) | record the decision here first | decided scope, then scoped work |
 | §1.8 T5 re-verdict | user watching the current demo-2026-12-13 cuts | record dated verdict + pacing/caption notes in T5 | verdict recorded before motion polish |
 | §1.8 live second-party segment | T5 verdict on the #81 second-browser coda (executed ahead of verdict, additive after the climax like T4 #61/#79) | record dated verdict in T5: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted #52/#55) | revisit only with layout work | control reachable in a 390px journey |
@@ -1975,7 +2061,7 @@ engineering task that can be started now):
 - Latency baseline claimed only with a real distribution (§1.6;
   instrument join proven #50, external sessions still owed —
   the §1.6 probe path is unblocked by the #60 prod-boot fix).
-- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89).
+- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90).
 - Demo-video review loop (§1.8 T5): #63 verdict recorded and
   rebuild executed; #77 recaptured the full set into
   demo-2026-12-13 (fragment chips fixed at the core); #78

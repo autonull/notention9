@@ -24,6 +24,26 @@ interface PerfBudgetConfig {
     bundleBudget: number;
 }
 
+export type PerfBudgetStatus = 'pass' | 'fail' | 'skipped';
+
+export interface PerfBudgetResult {
+    budget: number;
+    actual: number | null;
+    status: PerfBudgetStatus;
+}
+
+export const measuredResult = (budget: number, actual: number): PerfBudgetResult =>
+    ({ budget, actual, status: actual <= budget ? 'pass' : 'fail' });
+
+export const skippedResult = (budget: number): PerfBudgetResult =>
+    ({ budget, actual: null, status: 'skipped' });
+
+export const allMeasuredPass = (results: Record<string, PerfBudgetResult>): boolean =>
+    Object.values(results).every(r => r.status !== 'fail');
+
+export const skippedMetrics = (results: Record<string, PerfBudgetResult>): string[] =>
+    Object.entries(results).filter(([, r]) => r.status === 'skipped').map(([metric]) => metric);
+
 const DEFAULT_CONFIG: PerfBudgetConfig = {
     ttiBudget: 2500,       // 2.5s
     inpBudget: 200,        // 200ms
@@ -70,7 +90,7 @@ export class PerfBudgetCommand extends Command {
         llmP95Budget?: number | undefined;
         bundleBudget?: number | undefined;
         runs?: number | undefined;
-        skipbrowser?: boolean | undefined;
+        skipBrowser?: boolean | undefined;
         positionals: string[];
     }): Promise<number> {
         const config: PerfBudgetConfig = {
@@ -83,51 +103,36 @@ export class PerfBudgetCommand extends Command {
         };
 
         const runs = args.runs ?? 100;
-        const skipBrowser = args.skipbrowser ?? false;
+        const skipBrowser = args.skipBrowser ?? false;
 
-        const results: Record<string, { budget: number; actual: number; pass: boolean }> = {};
+        const results: Record<string, PerfBudgetResult> = {};
 
         // 1. Measure heuristic extraction (first properties)
         this.printInfo(`Measuring heuristic extraction latency (${runs} runs)...`);
         const heuristicP95 = await this.measureHeuristicExtractionP95(runs);
-        results.heuristicExtraction = {
-            budget: config.heuristicExtractionBudget,
-            actual: heuristicP95,
-            pass: heuristicP95 <= config.heuristicExtractionBudget,
-        };
+        results.heuristicExtraction = measuredResult(config.heuristicExtractionBudget, heuristicP95);
 
         // 2. Measure LLM extraction (progressive refinement)
         this.printInfo(`Measuring LLM extraction latency (${runs} runs)...`);
         const { p50: llmP50, p95: llmP95 } = await this.measureLLMExtractionPercentiles(runs);
-        results.llmExtractionP50 = {
-            budget: config.llmExtractionP50Budget,
-            actual: llmP50,
-            pass: llmP50 <= config.llmExtractionP50Budget,
-        };
-        results.llmExtractionP95 = {
-            budget: config.llmExtractionP95Budget,
-            actual: llmP95,
-            pass: llmP95 <= config.llmExtractionP95Budget,
-        };
+        results.llmExtractionP50 = measuredResult(config.llmExtractionP50Budget, llmP50);
+        results.llmExtractionP95 = measuredResult(config.llmExtractionP95Budget, llmP95);
 
         // 2. Measure bundle size
         this.printInfo('Measuring bundle size...');
         const bundleSize = await this.measureBundleSize();
-        results.bundleSize = {
-            budget: config.bundleBudget,
-            actual: bundleSize,
-            pass: bundleSize <= config.bundleBudget,
-        };
+        results.bundleSize = bundleSize === null
+            ? skippedResult(config.bundleBudget)
+            : measuredResult(config.bundleBudget, bundleSize);
 
-        // 3. Measure TTI and INP (browser-based)
-        let tti = 0;
-        let inp = 0;
+        // 3. Measure TTI and INP (browser-based). No measurement (explicit
+        // --skip-browser or a failed browser run) is reported as skipped with
+        // a null actual, never as a fabricated 0 ms pass.
+        let browserMetrics: { tti: number; inp: number } | null = null;
         if (!skipBrowser) {
             this.printInfo('Measuring TTI and INP (browser)...');
             try {
-                const browserMetrics = await this.measureBrowserMetrics();
-                tti = browserMetrics.tti;
-                inp = browserMetrics.inp;
+                browserMetrics = await this.measureBrowserMetrics();
             } catch (error) {
                 this.printWarning(`Browser metrics failed: ${error instanceof Error ? error.message : String(error)}`);
                 this.printInfo('Use --skip-browser to skip TTI/INP measurements');
@@ -136,16 +141,12 @@ export class PerfBudgetCommand extends Command {
             this.printInfo('Skipping browser metrics (--skip-browser)');
         }
 
-        results.tti = {
-            budget: config.ttiBudget,
-            actual: tti,
-            pass: tti > 0 ? tti <= config.ttiBudget : true,
-        };
-        results.inp = {
-            budget: config.inpBudget,
-            actual: inp,
-            pass: inp > 0 ? inp <= config.inpBudget : true,
-        };
+        results.tti = browserMetrics
+            ? measuredResult(config.ttiBudget, browserMetrics.tti)
+            : skippedResult(config.ttiBudget);
+        results.inp = browserMetrics
+            ? measuredResult(config.inpBudget, browserMetrics.inp)
+            : skippedResult(config.inpBudget);
 
         // Output results
         if (args.json) {
@@ -153,14 +154,14 @@ export class PerfBudgetCommand extends Command {
                 timestamp: new Date().toISOString(),
                 config,
                 results,
-                overallPass: Object.values(results).every(r => r.pass),
+                overallPass: allMeasuredPass(results),
+                skipped: skippedMetrics(results),
             }, null, 2));
         } else {
             this.printResults(config, results);
         }
 
-        const overallPass = Object.values(results).every(r => r.pass);
-        return overallPass ? 0 : 1;
+        return allMeasuredPass(results) ? 0 : 1;
     }
 
     private async measureHeuristicExtractionP95(runs: number): Promise<number> {
@@ -239,7 +240,7 @@ export class PerfBudgetCommand extends Command {
         return { p50: Math.round(latencies[p50Index] ?? 0), p95: Math.round(latencies[p95Index] ?? 0) };
     }
 
-    private async measureBundleSize(): Promise<number> {
+    private async measureBundleSize(): Promise<number | null> {
         // Check for built UI bundle - try multiple locations
         const possibleDirs = [
             resolve(__dirname, '../../../../ui/dist'),
@@ -257,14 +258,14 @@ export class PerfBudgetCommand extends Command {
         
         if (!buildDir) {
             this.printWarning('UI build not found. Run "pnpm build" first.');
-            return 0;
+            return null;
         }
 
         // Measure gzipped size of main JS bundle
         const assetsDir = resolve(buildDir, 'assets');
         if (!existsSync(assetsDir)) {
             this.printWarning('Assets directory not found.');
-            return 0;
+            return null;
         }
 
         // Find the main chunk (largest JS file that's not a vendor chunk)
@@ -289,7 +290,7 @@ export class PerfBudgetCommand extends Command {
 
         if (!mainChunkPath) {
             this.printWarning('Main JS chunk not found.');
-            return 0;
+            return null;
         }
 
         // Calculate gzipped size
@@ -364,35 +365,39 @@ export class PerfBudgetCommand extends Command {
         }
     }
 
-    private printResults(config: PerfBudgetConfig, results: Record<string, { budget: number; actual: number; pass: boolean }>): void {
+    private printResults(config: PerfBudgetConfig, results: Record<string, PerfBudgetResult>): void {
         console.log('\n📊 Performance Budget Report');
         console.log('═'.repeat(50));
-        
+
+        const metricName = (metric: string): string =>
+            metric.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
+
         for (const [metric, result] of Object.entries(results)) {
-            const status = result.pass ? '✅' : '❌';
-            const metricName = metric.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
-            const actualStr = metric.includes('bundle') 
-                ? `${(result.actual / 1024).toFixed(1)} KB`
-                : `${result.actual} ms`;
+            const status = result.status === 'pass' ? '✅' : result.status === 'fail' ? '❌' : '⏭️';
+            const actualStr = result.actual === null
+                ? 'SKIPPED'
+                : metric.includes('bundle')
+                    ? `${(result.actual / 1024).toFixed(1)} KB`
+                    : `${result.actual} ms`;
             const budgetStr = metric.includes('bundle')
                 ? `${(result.budget / 1024).toFixed(1)} KB`
                 : `${result.budget} ms`;
-            
-            console.log(`${status} ${metricName.padEnd(20)} Budget: ${budgetStr.padStart(12)} | Actual: ${actualStr.padStart(12)}`);
+
+            console.log(`${status} ${metricName(metric).padEnd(20)} Budget: ${budgetStr.padStart(12)} | Actual: ${actualStr.padStart(12)}`);
         }
-        
+
         console.log('═'.repeat(50));
-        
-        const overallPass = Object.values(results).every(r => r.pass);
-        if (overallPass) {
-            this.printSuccess('All performance budgets met!');
-        } else {
+
+        const skipped = skippedMetrics(results);
+        if (!allMeasuredPass(results)) {
             this.printError('Performance budget exceeded!');
-            const failed = Object.entries(results).filter(([_, r]) => !r.pass);
-            for (const [metric, result] of failed) {
-                const metricName = metric.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
-                console.log(`  • ${metricName}: ${result.actual} > ${result.budget}`);
+            for (const [metric, result] of Object.entries(results).filter(([, r]) => r.status === 'fail')) {
+                console.log(`  • ${metricName(metric)}: ${result.actual} > ${result.budget}`);
             }
+        } else if (skipped.length > 0) {
+            this.printWarning(`All measured performance budgets met! Skipped (not measured): ${skipped.map(metricName).join(', ')}`);
+        } else {
+            this.printSuccess('All performance budgets met!');
         }
     }
 }
