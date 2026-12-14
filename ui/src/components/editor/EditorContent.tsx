@@ -11,6 +11,7 @@ import {metaphorMapper} from '@notention/core';
 import type {TiptapEditorRef} from './TiptapEditor';
 import {DetailChips, PageHeader, PageSurface} from '../patterns/PageSurface';
 import {LightBulbIcon} from '../ui/icons';
+import {DictateButton} from '../ui/DictateButton';
 
 interface EditorContentProps {
     editorRef: React.RefObject<TiptapEditorRef | null>;
@@ -64,6 +65,12 @@ export function EditorContent({
     readOnly = false,
 }: EditorContentProps) {
     const activeMetaphor = metaphorMapper.mapToMetaphor(dirtyNote);
+    // Voice capture (TODO50 §2.0 slice 3): dictated phrases insert at
+    // the editor cursor; the button hides where unsupported.
+    const insertDictation = (text: string) => {
+        const editor = editorRef.current?.editor;
+        if (editor && !editor.isDestroyed) editor.chain().focus().insertContent(`${text} `).run();
+    };
 
     return (
         <PageSurface>
@@ -96,6 +103,13 @@ export function EditorContent({
                                         readOnly={readOnly}
                                         className="mt-0"
                                     />
+                                    {!readOnly && (
+                                        <DictateButton
+                                            onText={insertDictation}
+                                            testId="editor-dictation-toggle"
+                                            className="h-6 w-6"
+                                        />
+                                    )}
                                     {!readOnly && (
                                         <button
                                             type="button"

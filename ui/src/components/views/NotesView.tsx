@@ -14,6 +14,7 @@ import {NoteHistoryRail} from '../sidebar/NoteHistoryRail';
 import {noteRowTabIndex} from '../sidebar/useNoteDisplay';
 import {EmptyState, EmptyStatePreset, NotesEmptyIllustration, ConfirmationModal} from '../ui/Primitives';
 import {Button} from '../ui/Button';
+import {DictateButton} from '../ui/DictateButton';
 import {ArrowLeftIcon, PlusIcon, RefreshIcon} from '../ui/icons';
 import {browseModeLabel} from '../../config/uiSurfaces';
 import {selectIndex, type NoteIndexGroup} from '../../utils/noteIndex';
@@ -140,6 +141,10 @@ export function NotesView() {
         setCaptureText('');
         setSelectedNoteId(note.id);
     };
+    // Voice capture (TODO50 §2.0 slice 3): dictated phrases append to
+    // the typed capture text; the button hides where unsupported.
+    const appendCapture = (text: string) =>
+        setCaptureText(prev => (prev.trim() ? `${prev.trimEnd()} ${text}` : text));
 
     // Map capture (TODO46 #30): MapView dispatches `drop-pin` with the
     // clicked/center coordinates; create a located note and open it so
@@ -248,7 +253,7 @@ export function NotesView() {
                     onLoadSample={demo.load}
                     capture={(
                         <form
-                            className="mb-6 w-full max-w-md"
+                            className="relative mb-6 w-full max-w-md"
                             onSubmit={(e) => { e.preventDefault(); submitCapture(); }}
                         >
                             <input
@@ -258,7 +263,11 @@ export function NotesView() {
                                 onChange={(e) => setCaptureText(e.target.value)}
                                 placeholder="Type here — it becomes your first note"
                                 aria-label="Type here — it becomes your first note"
-                                className="w-full rounded-lg border border-[var(--app-line)] bg-[var(--app-surface)] px-4 py-3 text-[15px] text-[var(--app-text)] placeholder:text-[var(--app-faint)] focus:border-[var(--app-accent)] focus:outline-none"
+                                className="w-full rounded-lg border border-[var(--app-line)] bg-[var(--app-surface)] px-4 py-3 pr-12 text-[15px] text-[var(--app-text)] placeholder:text-[var(--app-faint)] focus:border-[var(--app-accent)] focus:outline-none"
+                            />
+                            <DictateButton
+                                onText={appendCapture}
+                                className="absolute right-1.5 top-1/2 h-9 w-9 -translate-y-1/2"
                             />
                         </form>
                     )}
