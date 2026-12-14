@@ -182,7 +182,12 @@ export const NoteListItem = React.memo(({
                 <p className="truncate text-[12px] leading-5 text-[var(--app-muted)]">
                     {highlightedPreview}
                 </p>
-                <div className="mt-0.5 flex min-w-0 items-center gap-1.5">
+                <div className={cn(
+                    'mt-0.5 flex min-w-0 items-center gap-1.5 transition-opacity',
+                    // Row metadata is hover/focus-revealed on desktop (TODO50 #3);
+                    // touch rows and Trash rows keep it visible but quiet.
+                    !isMobile && !isTrash && 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100',
+                )}>
                     {metaChips.slice(0, 1).map((label, i) => (
                         <span key={`${label}-${i}`} className={getPropertyBadgeClasses(isSelected)}>
                             {label}

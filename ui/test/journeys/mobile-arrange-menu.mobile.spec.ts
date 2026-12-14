@@ -1,5 +1,6 @@
 import {test, expect} from '@playwright/test';
 import {seed} from '../support/seed';
+import {openSidebarView} from '../support/selectors';
 import {isolateNetwork} from '../fixtures/routes';
 import {defaultSettings, property} from '../fixtures/workspace';
 import type {Note} from '../../../core/src/index';
@@ -42,6 +43,7 @@ test('user arranges notes through the mobile arrange menu', async ({page}) => {
     const before = await history.innerText();
     expect(before.indexOf('Banana stand plan')).toBeLessThan(before.indexOf('Apple orchard plan'));
 
+    await openSidebarView(page);
     const trigger = page.getByTestId('arrange-trigger');
     await expect(trigger).toBeVisible();
     await expect(trigger).toContainText('List · Updated');

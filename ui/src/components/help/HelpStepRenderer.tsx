@@ -35,6 +35,15 @@ function useHighContrast(): boolean {
   return highContrast;
 }
 
+/** Sidebar chrome sits behind the View disclosure (TODO50 #3): a guided
+ *  step targeting it opens the disclosure, so the executor's polling
+ *  lookup finds the control on the next pass. */
+function revealSidebarControls(testId: string): void {
+  if (!testId.startsWith('arrange-')) return;
+  const toggle = document.querySelector<HTMLElement>('[data-testid="sidebar-view-toggle"]');
+  if (toggle && toggle.getAttribute('aria-expanded') !== 'true') toggle.click();
+}
+
 export interface HelpStepRendererProps {
   className?: string;
 }
@@ -100,7 +109,9 @@ export function HelpStepRenderer({ className }: HelpStepRendererProps) {
         },
         findElement: (target) => {
           if (target.testId) {
-            return document.querySelector(`[data-testid="${target.testId}"]`);
+            const element = document.querySelector<HTMLElement>(`[data-testid="${target.testId}"]`);
+            if (!element) revealSidebarControls(target.testId);
+            return element;
           }
           if (target.selector) {
             return document.querySelector(target.selector);

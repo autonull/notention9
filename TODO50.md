@@ -8,14 +8,16 @@ append to it. TODO48 remains the preserved Development Opportunity
 Catalog (untouched). TODO47/TODO46/TODO45 remain frozen earlier
 history.
 
-**Status (#1, 2026-12-14):** all TODO49 engineering items are
+**Status (#3, 2026-12-14):** all TODO49 engineering items are
 executed or tabled as blocked below. The completable queue is
-§2.0 notebook parity (slice 1 done; slices 2a/2b/3 next), then
+§2.0 notebook parity (slices 1/2a done; 2b next, then 3), then
 full `pnpm verify` (§2.2), then the llama.cpp provider (§2.1,
 measurement anytime); everything else waits on a human verdict,
 real-user sessions, or a Gate-3 decision (§3). The usability
 discussion (§1) is open: concerns are recorded as raised and
-reprioritize §2 before further engineering beyond §2.0.
+reprioritize §2 before further engineering beyond §2.0. Known
+pre-existing red carried into slice 2b: the six golden-path
+context-rail tests fail identically on a clean tree (see #3).
 
 ## 1. Usability concerns (queued discussion)
 
@@ -40,7 +42,7 @@ first, Gemini opt-in only); the 0.8B local-model candidate is
 
 ## 2. Engineering candidates (priority order)
 
-§2.0 slice 2a → slice 2b → §2.2 full verify → §2.0 slice 3
+§2.0 slice 2b → §2.2 full verify → §2.0 slice 3
 voice / §2.1 provider (the §2.1 measurement step may run
 anytime; its provider implementation stays last).
 
@@ -67,23 +69,46 @@ Nothing is removed; presentation is reorganized.
   Proof: `empty-notebook` journey 2/2, `two-client-relay`
   (empty-state CTA consumer) 2/2, optimize journey 1/1,
   `uisg check` CHECK OK after sync.
-- **Slice 2a (next): slim sidebar chrome.** Behind one
-  disclosure (e.g. a View menu in the sidebar header; session
-  UI only, no new settings keys): Arrange control, filter tabs
-  with counts, status line. Row metadata (type chip, relative
-  date, trash action) de-emphasized / hover-revealed. Sidebar
-  keeps the single list-filter search (header omni-search
-  stays). Apply to list mode first; board/map/timeline keep
-  their bars until proven noisy. **Exit:** default non-empty
-  surface shows list + search + new only; disclosure reveals
-  the same controls/testids as today; journeys pass at desktop
-  and 390px (guided incl. chat topics, completion,
-  capture-and-edit, golden-path, axe-audit).
-- **Slice 2b: context rail on invocation.** Rail hidden by
+- **Slice 2a (done, TODO50 #3): slim sidebar chrome.** One View
+  disclosure (`sidebar-view-toggle`, session state, no settings
+  key) in the history-rail header now carries the Arrange
+  control and the filter tabs with counts; the default
+  non-empty surface shows search + list only (header
+  omni-search and New note unchanged). The counts status line
+  is sr-only (`role="status"` live region) and deliberately
+  stays mounted outside the disclosure so screen readers keep
+  result counts while collapsed. A non-All section starts
+  expanded (toggle reads `View · <section>`) so the active
+  filter is never hidden. Row metadata de-emphasized: type
+  chip is quiet faint text (no box), and chip + relative date
+  are hover/focus-revealed on desktop rows (always quiet-
+  visible on touch and in Trash); the trash action was already
+  hover-revealed on desktop. Board/map/timeline bars
+  (`notesview-collapsed-bar` / `notesview-tabs-bar`) unchanged.
+  Guided tours keep working: the help executor's `findElement`
+  opens the disclosure when a step targets a missing
+  `arrange-*` control (poll finds it next pass, #99 pattern).
+  Journeys use the idempotent `openSidebarView` support helper
+  where the rail is mounted. Proof: organize + mobile-arrange
+  4/4 desktop/390px (baseline 4/4 pre-change), new rail unit
+  tests 2/2 (+ row tests 4/4), guided file incl. chat topics +
+  completion + capture-and-edit + axe-audit all pass in the
+  exit batch (65 passed); the 6 golden-path context-rail
+  failures in that batch are pre-existing — identical on a
+  clean tree (stash baseline) — and move to slice 2b below.
+  `uisg check` CHECK OK; tsc/typecheck:test and lint lanes
+  clean.
+- **Slice 2b (next): context rail on invocation.** Rail hidden by
   default when a note opens; invoked via a labelled toggle
   with an attention badge when a match/response is waiting.
   Rail/settings testids stay reachable for journeys and help
-  topics (executor waits for late mounts, TODO49 #99).
+  topics (executor waits for late mounts, TODO49 #99), reusing
+  the 2a executor-reveal pattern. Carried defect (found #3,
+  pre-existing on a clean tree): the six golden-path
+  context-rail tests cannot open the rail — clicking the
+  `Context` toggle does not reveal the `Note context`
+  complementary within 10 s — so 2b must fix invocation and
+  the journey opener together, not just hide the rail.
   **Exit:** editor opens rail-free; one invocation reveals
   Next/Chat/Matches unchanged; guided + golden-path journeys
   pass. Demo/showcase cuts are recaptured after 2b (they must
@@ -191,6 +216,22 @@ Continuation log (this file):
   hidden, no stub actions), full verify sequenced after slice
   2, T5 recapture-before-verdict sequencing, perf/optimize
   journey commands added to §6, §1 discussion marked open.
+- #3 (2026-12-14): §2.0 slice 2a slim sidebar chrome executed
+  (View disclosure over Arrange + filter tabs; sr-only status
+  line stays mounted; non-All section starts expanded; quiet
+  hover-revealed row metadata; executor auto-reveal for
+  `arrange-*` steps; `openSidebarView` journey helper; demo
+  scene clicks the toggle). Proof: unit 6/6 (2 new rail
+  tests), tsc + typecheck:test clean, organize/mobile-arrange
+  4/4, guided use-map/use-timeline 2/2, exit batch (guided
+  incl. chat, completion, capture-and-edit desktop+mobile,
+  axe-audit, golden-path) 65 passed / 6 failed — all 6 are
+  golden-path context-rail openers, reproduced identically on
+  a clean tree via stash baseline (pre-existing, not 2a);
+  carried into slice 2b next. `uisg check` CHECK OK; lint
+  lanes (tone, fabricated, schemas, optimize:check,
+  param-visibility, ui-layers) clean. §2.2 full verify still
+  sequenced after 2b.
 
 ## 6. Verification commands (current at #101; counts in TODO49 gate baseline)
 

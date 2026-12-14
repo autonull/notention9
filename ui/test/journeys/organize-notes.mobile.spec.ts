@@ -1,5 +1,6 @@
 import {test, expect} from '@playwright/test';
 import {seed} from '../support/seed';
+import {openSidebarView} from '../support/selectors';
 import {isolateNetwork} from '../fixtures/routes';
 import {demoNotes, defaultSettings} from '../fixtures/workspace';
 
@@ -20,6 +21,7 @@ test('organize notes across modes and sections at mobile width', async ({page}) 
     } else {
         // U9/M1: with no URL params, the mobile context default activates
         // board-fit-columns in the shipped UI path (Board via arrange dialog).
+        await openSidebarView(page);
         const trigger = page.getByTestId('arrange-trigger');
         await expect(trigger).toBeVisible();
         await trigger.click();
@@ -34,6 +36,7 @@ test('organize notes across modes and sections at mobile width', async ({page}) 
         await page.getByRole('button', {name: 'Notes', exact: true}).click();
     }
 
+    await openSidebarView(page);
     const trigger = page.getByTestId('arrange-trigger');
     await expect(trigger).toBeVisible();
     await trigger.click();
@@ -43,6 +46,7 @@ test('organize notes across modes and sections at mobile width', async ({page}) 
 
     // Timeline is full-screen on mobile; return to the list for sections.
     await page.getByRole('button', {name: 'Notes', exact: true}).click();
+    await openSidebarView(page);
     await expect(page.getByRole('tab', {name: /Trash/})).toBeVisible();
 
     await page.getByRole('tab', {name: /Trash/}).click();

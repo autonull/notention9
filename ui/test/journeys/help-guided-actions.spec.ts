@@ -1,5 +1,6 @@
 import {test, expect, type Page} from '@playwright/test';
 import {seed} from '../support/seed';
+import {openSidebarView} from '../support/selectors';
 import {isolateNetwork} from '../fixtures/routes';
 import {defaultSettings, demoNotes} from '../fixtures/workspace';
 import {readFrictionJournal, waitForFrictionEvent} from '../support/journal';
@@ -131,6 +132,7 @@ test('use-map: adds a location detail and sees its marker on the map', async ({p
     // Baseline: markers the demo workspace already renders (parseable
     // lat,lng locations only), so the tour must add exactly one more.
     const trigger = page.getByTestId('arrange-trigger');
+    await openSidebarView(page);
     await trigger.click();
     await page.getByRole('button', {name: 'Map', exact: true}).click();
     await expect(page.locator('.leaflet-container')).toBeVisible();

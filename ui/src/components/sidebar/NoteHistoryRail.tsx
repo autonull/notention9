@@ -1,11 +1,11 @@
-import React from 'react';
+import React, {useState} from 'react';
 import type {Note, NoteMode, NotesGroup, NotesSection, SortOrder} from '@notention/core';
 import {NoteListItem} from './NoteListItem';
 import {noteRowTabIndex} from './useNoteDisplay';
 import {ArrangeMenu} from '../patterns/ArrangeMenu';
 import {PaneResizer} from '../ui/ResizablePane';
 import {Input} from '../ui/Input';
-import {SearchIcon} from '../ui/icons';
+import {ChevronDownIcon, SearchIcon} from '../ui/icons';
 import {cn} from '../../utils/ui';
 
 interface NoteHistoryRailProps {
@@ -59,6 +59,11 @@ export function NoteHistoryRail({
     onDelete,
     className,
 }: NoteHistoryRailProps) {
+    // Notebook parity (TODO50 #3): arrange + section tabs sit behind one
+    // View disclosure — session state only, no settings key. A non-All
+    // section starts expanded so the active filter stays visible.
+    const [viewOpen, setViewOpen] = useState(() => section !== 'all');
+    const sectionLabel = SECTIONS.find(tab => tab.id === section)?.label;
     return (
         <div
             className={cn('flex h-full min-h-0 w-full shrink-0 lg:w-[var(--history-share)]', className)}
@@ -78,6 +83,21 @@ export function NoteHistoryRail({
                                 className="h-8 w-full pl-7 text-[12px]"
                             />
                         </div>
+                        <button
+                            type="button"
+                            onClick={() => setViewOpen(open => !open)}
+                            aria-expanded={viewOpen}
+                            aria-controls="sidebar-view-controls"
+                            data-testid="sidebar-view-toggle"
+                            className="inline-flex h-8 shrink-0 items-center gap-1 rounded-md border border-[var(--app-line)] bg-[var(--app-surface)] px-2 text-[12px] font-medium text-[var(--app-text-secondary)] transition-colors hover:border-[var(--app-line-strong)] hover:text-[var(--app-text)]"
+                        >
+                            <span className="truncate">{sectionLabel && section !== 'all' ? `View · ${sectionLabel}` : 'View'}</span>
+                            <ChevronDownIcon className={cn('h-3.5 w-3.5 shrink-0 text-[var(--app-faint)] transition-transform', viewOpen && 'rotate-180')}/>
+                        </button>
+                    </div>
+
+                    {viewOpen && (
+                    <div id="sidebar-view-controls" className="space-y-2">
                         <ArrangeMenu
                             mode={mode}
                             onModeChange={onModeChange}
@@ -87,7 +107,6 @@ export function NoteHistoryRail({
                             onGroupChange={onGroupChange}
                             className="shrink-0"
                         />
-                    </div>
 
                     <div className="flex items-center gap-0.5" role="tablist" aria-label="Note filters">
                         {SECTIONS.map(tab => (
@@ -109,6 +128,8 @@ export function NoteHistoryRail({
                             </button>
                         ))}
                     </div>
+                    </div>
+                    )}
                 </div>
 
                 <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">

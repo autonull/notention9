@@ -1,5 +1,6 @@
 import {test, expect} from '@playwright/test';
 import {seed} from '../support/seed';
+import {openSidebarView} from '../support/selectors';
 import {isolateNetwork} from '../fixtures/routes';
 import {demoNotes, defaultSettings, taskNotes} from '../fixtures/workspace';
 
@@ -21,6 +22,8 @@ test('organize notes across modes and sections', async ({page}) => {
     if (isReducedMotionContext) await page.emulateMedia({reducedMotion: 'reduce'});
     if (isRtlContext) await page.addInitScript(() => localStorage.setItem('notention-language', 'ar'));
     await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/notes'});
+    // Rail chrome is behind the View disclosure (TODO50 #3).
+    await openSidebarView(page);
 
     // §3.5 RTL cell: ar locale sets dir=rtl at startup; flex row reverses so
     // the history rail (first DOM child) renders right of the notes list.
@@ -115,10 +118,12 @@ test('organize notes across modes and sections', async ({page}) => {
         await page.getByTestId('notesview-tabs-bar').getByRole('tab', {name: /Trash/}).click();
         await expect(page.getByTestId('note-history-rail')).toBeVisible();
         // Return to List mode for the shared tail (notesMode is still Timeline).
+        await openSidebarView(page);
         await trigger.click();
         await page.getByRole('button', {name: 'List', exact: true}).click();
     }
 
+    await openSidebarView(page);
     await page.getByRole('tab', {name: 'Trash'}).click();
     await expect(page.getByText('Trash is empty.')).toBeVisible();
 
@@ -133,6 +138,7 @@ test('map empty-state precedes map controls when no location notes exist', async
     await seed(page, {notes: taskNotes(), settings: defaultSettings(), hash: '#/notes'});
 
     const trigger = page.getByTestId('arrange-trigger');
+    await openSidebarView(page);
     await trigger.click();
     await page.getByRole('button', {name: 'Map', exact: true}).click();
 

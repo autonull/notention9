@@ -172,11 +172,13 @@ export function getNoteItemClasses(
 }
 
 export function getPropertyBadgeClasses(isSelected: boolean): string {
+    // Quiet text, not a boxed chip (TODO50 #3): metadata reads as a faint
+    // suffix to the preview line, brightening only on row hover/selection.
     return `
-        inline-block max-w-[150px] truncate whitespace-nowrap rounded border px-1.5 py-0.5 text-[11px] font-medium transition-colors
+        inline-block max-w-[150px] truncate whitespace-nowrap text-[11px] font-medium transition-colors
         ${isSelected
-            ? "border-[var(--app-line-strong)] bg-[var(--app-raised)] text-[var(--app-text-secondary)]"
-            : "border-[var(--app-line)] bg-[var(--app-raised)] text-[var(--app-muted)] group-hover:text-[var(--app-text-secondary)]"
+            ? "text-[var(--app-muted)]"
+            : "text-[var(--app-faint)] group-hover:text-[var(--app-muted)]"
         }
     `.trim();
 }

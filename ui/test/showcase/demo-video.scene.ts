@@ -240,6 +240,8 @@ test('demo video: the system tour', {tag: '@capture'}, async ({page, browser}) =
     await expect(page.getByText('Looking for a React developer').first()).toBeVisible({timeout: 15_000});
     await hold(3000);
 
+    const viewToggle = page.getByTestId('sidebar-view-toggle');
+    if (await viewToggle.isVisible()) await glideClick(page, viewToggle);
     await expect(page.getByTestId('arrange-trigger').first()).toBeVisible({timeout: 15_000});
     await glideClick(page, page.getByTestId('arrange-trigger').first());
     await expect(page.getByTestId('arrange-layout-map')).toBeVisible({timeout: 15_000});
@@ -249,6 +251,7 @@ test('demo video: the system tour', {tag: '@capture'}, async ({page, browser}) =
         .or(page.getByText('No Location Notes'))).toBeVisible({timeout: 15_000});
     await hold(3000);
 
+    if (await viewToggle.isVisible()) await glideClick(page, viewToggle);
     await glideClick(page, page.getByTestId('arrange-trigger').first());
     await expect(page.getByTestId('arrange-layout-list')).toBeVisible({timeout: 15_000});
     await glideClick(page, page.getByTestId('arrange-layout-list'));
