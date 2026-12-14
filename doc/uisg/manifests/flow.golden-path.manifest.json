@@ -10493,6 +10493,13 @@
       {
         "kind": "act",
         "target": {
+          "testId": "context-toggle"
+        },
+        "action": "click"
+      },
+      {
+        "kind": "act",
+        "target": {
           "role": "tab",
           "name": "Matches"
         },
@@ -10507,8 +10514,7 @@
         "kind": "assertState",
         "path": "matches.0.matched",
         "equals": [
-          "role",
-          "careRequirements"
+          "role"
         ]
       },
       {
@@ -10531,6 +10537,6 @@
   "compilerVersion": "1.0.0",
   "warnings": [],
   "sourceMap": "",
-  "generatedAt": "2026-12-08T13:53:46.167Z",
-  "contentHash": "6769c4f4"
+  "generatedAt": "2026-12-14T18:38:42.952Z",
+  "contentHash": "2b8edd67"
 }

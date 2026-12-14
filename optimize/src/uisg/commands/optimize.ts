@@ -8,6 +8,7 @@ import { ROOT } from '../paths.js';
 import { loadGraph, type UisgGraph } from '../cliUtils.js';
 import { writeSeamProps } from '../seamProps.js';
 import { writeComponentMap } from '../componentMap.js';
+import { writeSelectionData } from '../selectionData.js';
 import { scanAll } from '../scan.js';
 import { generateSurface, checkAllParity } from '../codegen.js';
 import type { Flags } from './sharedTypes.js';
@@ -121,14 +122,16 @@ export async function runOptimize(
     }
     
     // Stage 3: Types
-    console.log('\n[3/4] Generating types (seamProps + componentMap)...');
+    console.log('\n[3/4] Generating types (seamProps + componentMap + selectionData)...');
     const typesStart = Date.now();
     try {
         writeSeamProps();
         writeComponentMap();
+        writeSelectionData();
         results.stages.types = { status: 'ok', durationMs: Date.now() - typesStart };
         console.log('  ✓ seamProps.ts');
         console.log('  ✓ componentMap.ts');
+        console.log('  ✓ selectionData.ts');
     } catch (e) {
         results.stages.types = { status: 'error', error: String(e), durationMs: Date.now() - typesStart };
         console.error('  ✗ Types generation failed:', e);

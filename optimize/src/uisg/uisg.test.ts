@@ -738,7 +738,7 @@ describe('graph truth', () => {
         });
         const graph = realGraph();
         expect(graph.edges).toContainEqual({
-            from: 'step.golden-path.17', type: 'effects', to: 'effect.send-response',
+            from: 'step.golden-path.18', type: 'effects', to: 'effect.send-response',
         });
     });
 

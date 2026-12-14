@@ -111,14 +111,17 @@ function extractExports(source: string): string[] {
 
 function scanStrategies(): ScannedStrategy[] {
     // Check cache validity based on strategy directories mtime
+    // Real component dirs first, items/ last: the generator writes
+    // shadow copies into items/ (untracked exhaust), and emit picks
+    // the first match — shadows must never win over the real files.
     const strategyDirs = [
         resolve(ROOT, 'ui/src/strategies'),
         resolve(ROOT, 'ui/src/components/editor'),
         resolve(ROOT, 'ui/src/components/dashboard'),
         resolve(ROOT, 'ui/src/components/assistant'),
-        resolve(ROOT, 'ui/src/components/items'),
         resolve(ROOT, 'ui/src/components/views'),
         resolve(ROOT, 'ui/src/components/next-steps'),
+        resolve(ROOT, 'ui/src/components/items'),
     ];
 
     let cacheValid = _cachedScannedStrategies.length > 0;

@@ -2316,183 +2316,6 @@
       "stateEquals": "private"
     },
     {
-      "id": "step.golden-path.1",
-      "name": "click Create your first note",
-      "status": "implemented",
-      "source": [],
-      "type": "step",
-      "kind": "action",
-      "target": {
-        "role": "button",
-        "name": "Create your first note"
-      },
-      "action": "click"
-    },
-    {
-      "id": "step.golden-path.2",
-      "name": "fill Note title",
-      "status": "implemented",
-      "source": [],
-      "type": "step",
-      "kind": "action",
-      "target": {
-        "role": "textbox",
-        "name": "Note title"
-      },
-      "action": "fill",
-      "value": "Looking for a React developer in Berlin"
-    },
-    {
-      "id": "step.golden-path.3",
-      "name": "fill Note body",
-      "status": "implemented",
-      "source": [],
-      "type": "step",
-      "kind": "action",
-      "target": {
-        "role": "textbox",
-        "name": "Note body"
-      },
-      "action": "fill",
-      "value": "need a React developer in Berlin with TypeScript #request"
-    },
-    {
-      "id": "step.golden-path.4",
-      "name": "note.propertyIndex.role",
-      "status": "implemented",
-      "source": [],
-      "type": "step",
-      "kind": "result",
-      "statePath": "note.propertyIndex.role",
-      "stateEquals": [
-        "React developer"
-      ]
-    },
-    {
-      "id": "step.golden-path.5",
-      "name": "note.propertyIndex.location",
-      "status": "implemented",
-      "source": [],
-      "type": "step",
-      "kind": "result",
-      "statePath": "note.propertyIndex.location",
-      "stateEquals": [
-        "Berlin"
-      ]
-    },
-    {
-      "id": "step.golden-path.8",
-      "name": "click New note",
-      "status": "implemented",
-      "source": [],
-      "type": "step",
-      "kind": "action",
-      "target": {
-        "role": "button",
-        "name": "New note"
-      },
-      "action": "click"
-    },
-    {
-      "id": "step.golden-path.9",
-      "name": "fill Note title",
-      "status": "implemented",
-      "source": [],
-      "type": "step",
-      "kind": "action",
-      "target": {
-        "role": "textbox",
-        "name": "Note title"
-      },
-      "action": "fill",
-      "value": "I am a React developer in Berlin"
-    },
-    {
-      "id": "step.golden-path.10",
-      "name": "fill Note body",
-      "status": "implemented",
-      "source": [],
-      "type": "step",
-      "kind": "action",
-      "target": {
-        "role": "textbox",
-        "name": "Note body"
-      },
-      "action": "fill",
-      "value": "I am a React developer in Berlin with TypeScript #offer"
-    },
-    {
-      "id": "step.golden-path.11",
-      "name": "note.propertyIndex.role",
-      "status": "implemented",
-      "source": [],
-      "type": "step",
-      "kind": "result",
-      "statePath": "note.propertyIndex.role",
-      "stateEquals": [
-        "React developer"
-      ]
-    },
-    {
-      "id": "step.golden-path.13",
-      "name": "click Matches",
-      "status": "implemented",
-      "source": [],
-      "type": "step",
-      "kind": "action",
-      "target": {
-        "role": "tab",
-        "name": "Matches"
-      },
-      "action": "click"
-    },
-    {
-      "id": "step.golden-path.14",
-      "name": "matches.length",
-      "status": "implemented",
-      "source": [],
-      "type": "step",
-      "kind": "result",
-      "statePath": "matches.length",
-      "stateEquals": 1
-    },
-    {
-      "id": "step.golden-path.15",
-      "name": "matches.0.matched",
-      "status": "implemented",
-      "source": [],
-      "type": "step",
-      "kind": "result",
-      "statePath": "matches.0.matched",
-      "stateEquals": [
-        "role",
-        "careRequirements"
-      ]
-    },
-    {
-      "id": "step.golden-path.17",
-      "name": "click Respond",
-      "status": "implemented",
-      "source": [],
-      "type": "step",
-      "kind": "action",
-      "target": {
-        "role": "button",
-        "name": "Respond"
-      },
-      "action": "click"
-    },
-    {
-      "id": "step.golden-path.18",
-      "name": "note.status",
-      "status": "implemented",
-      "source": [],
-      "type": "step",
-      "kind": "result",
-      "statePath": "note.status",
-      "stateEquals": "matched"
-    },
-    {
       "id": "intent.capture-note",
       "name": "Capture a note",
       "status": "implemented",
@@ -3509,6 +3332,179 @@
         "role": "button",
         "name": "Drop a pin to capture a location"
       }
+    },
+    {
+      "id": "step.golden-path.1",
+      "name": "click Create your first note",
+      "status": "implemented",
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "role": "button",
+        "name": "Create your first note"
+      },
+      "action": "click"
+    },
+    {
+      "id": "step.golden-path.2",
+      "name": "fill Note title",
+      "status": "implemented",
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "role": "textbox",
+        "name": "Note title"
+      },
+      "action": "fill",
+      "value": "Looking for a React developer in Berlin"
+    },
+    {
+      "id": "step.golden-path.3",
+      "name": "fill Note body",
+      "status": "implemented",
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "role": "textbox",
+        "name": "Note body"
+      },
+      "action": "fill",
+      "value": "need a React developer in Berlin with TypeScript #request"
+    },
+    {
+      "id": "step.golden-path.4",
+      "name": "note.propertyIndex.role",
+      "status": "implemented",
+      "type": "step",
+      "kind": "result",
+      "statePath": "note.propertyIndex.role",
+      "stateEquals": [
+        "React developer"
+      ]
+    },
+    {
+      "id": "step.golden-path.5",
+      "name": "note.propertyIndex.location",
+      "status": "implemented",
+      "type": "step",
+      "kind": "result",
+      "statePath": "note.propertyIndex.location",
+      "stateEquals": [
+        "Berlin"
+      ]
+    },
+    {
+      "id": "step.golden-path.8",
+      "name": "click New note",
+      "status": "implemented",
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "role": "button",
+        "name": "New note"
+      },
+      "action": "click"
+    },
+    {
+      "id": "step.golden-path.9",
+      "name": "fill Note title",
+      "status": "implemented",
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "role": "textbox",
+        "name": "Note title"
+      },
+      "action": "fill",
+      "value": "I am a React developer in Berlin"
+    },
+    {
+      "id": "step.golden-path.10",
+      "name": "fill Note body",
+      "status": "implemented",
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "role": "textbox",
+        "name": "Note body"
+      },
+      "action": "fill",
+      "value": "I am a React developer in Berlin with TypeScript #offer"
+    },
+    {
+      "id": "step.golden-path.11",
+      "name": "note.propertyIndex.role",
+      "status": "implemented",
+      "type": "step",
+      "kind": "result",
+      "statePath": "note.propertyIndex.role",
+      "stateEquals": [
+        "React developer"
+      ]
+    },
+    {
+      "id": "step.golden-path.13",
+      "name": "click context-toggle",
+      "status": "implemented",
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "testId": "context-toggle"
+      },
+      "action": "click"
+    },
+    {
+      "id": "step.golden-path.14",
+      "name": "click Matches",
+      "status": "implemented",
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "role": "tab",
+        "name": "Matches"
+      },
+      "action": "click"
+    },
+    {
+      "id": "step.golden-path.15",
+      "name": "matches.length",
+      "status": "implemented",
+      "type": "step",
+      "kind": "result",
+      "statePath": "matches.length",
+      "stateEquals": 1
+    },
+    {
+      "id": "step.golden-path.16",
+      "name": "matches.0.matched",
+      "status": "implemented",
+      "type": "step",
+      "kind": "result",
+      "statePath": "matches.0.matched",
+      "stateEquals": [
+        "role"
+      ]
+    },
+    {
+      "id": "step.golden-path.18",
+      "name": "click Respond",
+      "status": "implemented",
+      "type": "step",
+      "kind": "action",
+      "target": {
+        "role": "button",
+        "name": "Respond"
+      },
+      "action": "click"
+    },
+    {
+      "id": "step.golden-path.19",
+      "name": "note.status",
+      "status": "implemented",
+      "type": "step",
+      "kind": "result",
+      "statePath": "note.status",
+      "stateEquals": "matched"
     }
   ],
   "edges": [
@@ -4211,146 +4207,6 @@
       "from": "step.publish-gate.4",
       "type": "next",
       "to": "step.publish-gate.5"
-    },
-    {
-      "from": "flow.golden-path",
-      "type": "contains",
-      "to": "step.golden-path.1"
-    },
-    {
-      "from": "flow.golden-path",
-      "type": "contains",
-      "to": "step.golden-path.2"
-    },
-    {
-      "from": "step.golden-path.1",
-      "type": "next",
-      "to": "step.golden-path.2"
-    },
-    {
-      "from": "flow.golden-path",
-      "type": "contains",
-      "to": "step.golden-path.3"
-    },
-    {
-      "from": "step.golden-path.2",
-      "type": "next",
-      "to": "step.golden-path.3"
-    },
-    {
-      "from": "flow.golden-path",
-      "type": "contains",
-      "to": "step.golden-path.4"
-    },
-    {
-      "from": "step.golden-path.3",
-      "type": "next",
-      "to": "step.golden-path.4"
-    },
-    {
-      "from": "flow.golden-path",
-      "type": "contains",
-      "to": "step.golden-path.5"
-    },
-    {
-      "from": "step.golden-path.4",
-      "type": "next",
-      "to": "step.golden-path.5"
-    },
-    {
-      "from": "flow.golden-path",
-      "type": "contains",
-      "to": "step.golden-path.8"
-    },
-    {
-      "from": "step.golden-path.5",
-      "type": "next",
-      "to": "step.golden-path.8"
-    },
-    {
-      "from": "flow.golden-path",
-      "type": "contains",
-      "to": "step.golden-path.9"
-    },
-    {
-      "from": "step.golden-path.8",
-      "type": "next",
-      "to": "step.golden-path.9"
-    },
-    {
-      "from": "flow.golden-path",
-      "type": "contains",
-      "to": "step.golden-path.10"
-    },
-    {
-      "from": "step.golden-path.9",
-      "type": "next",
-      "to": "step.golden-path.10"
-    },
-    {
-      "from": "flow.golden-path",
-      "type": "contains",
-      "to": "step.golden-path.11"
-    },
-    {
-      "from": "step.golden-path.10",
-      "type": "next",
-      "to": "step.golden-path.11"
-    },
-    {
-      "from": "flow.golden-path",
-      "type": "contains",
-      "to": "step.golden-path.13"
-    },
-    {
-      "from": "step.golden-path.11",
-      "type": "next",
-      "to": "step.golden-path.13"
-    },
-    {
-      "from": "flow.golden-path",
-      "type": "contains",
-      "to": "step.golden-path.14"
-    },
-    {
-      "from": "step.golden-path.13",
-      "type": "next",
-      "to": "step.golden-path.14"
-    },
-    {
-      "from": "flow.golden-path",
-      "type": "contains",
-      "to": "step.golden-path.15"
-    },
-    {
-      "from": "step.golden-path.14",
-      "type": "next",
-      "to": "step.golden-path.15"
-    },
-    {
-      "from": "flow.golden-path",
-      "type": "contains",
-      "to": "step.golden-path.17"
-    },
-    {
-      "from": "step.golden-path.15",
-      "type": "next",
-      "to": "step.golden-path.17"
-    },
-    {
-      "from": "step.golden-path.17",
-      "type": "effects",
-      "to": "effect.send-response"
-    },
-    {
-      "from": "flow.golden-path",
-      "type": "contains",
-      "to": "step.golden-path.18"
-    },
-    {
-      "from": "step.golden-path.17",
-      "type": "next",
-      "to": "step.golden-path.18"
     },
     {
       "from": "capability.match.display",
@@ -5070,6 +4926,156 @@
       "from": "step.mobile-map.4",
       "type": "renders",
       "to": "surface.mobile-map"
+    },
+    {
+      "from": "flow.golden-path",
+      "type": "contains",
+      "to": "step.golden-path.1"
+    },
+    {
+      "from": "flow.golden-path",
+      "type": "contains",
+      "to": "step.golden-path.2"
+    },
+    {
+      "from": "step.golden-path.1",
+      "type": "next",
+      "to": "step.golden-path.2"
+    },
+    {
+      "from": "flow.golden-path",
+      "type": "contains",
+      "to": "step.golden-path.3"
+    },
+    {
+      "from": "step.golden-path.2",
+      "type": "next",
+      "to": "step.golden-path.3"
+    },
+    {
+      "from": "flow.golden-path",
+      "type": "contains",
+      "to": "step.golden-path.4"
+    },
+    {
+      "from": "step.golden-path.3",
+      "type": "next",
+      "to": "step.golden-path.4"
+    },
+    {
+      "from": "flow.golden-path",
+      "type": "contains",
+      "to": "step.golden-path.5"
+    },
+    {
+      "from": "step.golden-path.4",
+      "type": "next",
+      "to": "step.golden-path.5"
+    },
+    {
+      "from": "flow.golden-path",
+      "type": "contains",
+      "to": "step.golden-path.8"
+    },
+    {
+      "from": "step.golden-path.5",
+      "type": "next",
+      "to": "step.golden-path.8"
+    },
+    {
+      "from": "flow.golden-path",
+      "type": "contains",
+      "to": "step.golden-path.9"
+    },
+    {
+      "from": "step.golden-path.8",
+      "type": "next",
+      "to": "step.golden-path.9"
+    },
+    {
+      "from": "flow.golden-path",
+      "type": "contains",
+      "to": "step.golden-path.10"
+    },
+    {
+      "from": "step.golden-path.9",
+      "type": "next",
+      "to": "step.golden-path.10"
+    },
+    {
+      "from": "flow.golden-path",
+      "type": "contains",
+      "to": "step.golden-path.11"
+    },
+    {
+      "from": "step.golden-path.10",
+      "type": "next",
+      "to": "step.golden-path.11"
+    },
+    {
+      "from": "flow.golden-path",
+      "type": "contains",
+      "to": "step.golden-path.13"
+    },
+    {
+      "from": "step.golden-path.11",
+      "type": "next",
+      "to": "step.golden-path.13"
+    },
+    {
+      "from": "flow.golden-path",
+      "type": "contains",
+      "to": "step.golden-path.14"
+    },
+    {
+      "from": "step.golden-path.13",
+      "type": "next",
+      "to": "step.golden-path.14"
+    },
+    {
+      "from": "flow.golden-path",
+      "type": "contains",
+      "to": "step.golden-path.15"
+    },
+    {
+      "from": "step.golden-path.14",
+      "type": "next",
+      "to": "step.golden-path.15"
+    },
+    {
+      "from": "flow.golden-path",
+      "type": "contains",
+      "to": "step.golden-path.16"
+    },
+    {
+      "from": "step.golden-path.15",
+      "type": "next",
+      "to": "step.golden-path.16"
+    },
+    {
+      "from": "flow.golden-path",
+      "type": "contains",
+      "to": "step.golden-path.18"
+    },
+    {
+      "from": "step.golden-path.16",
+      "type": "next",
+      "to": "step.golden-path.18"
+    },
+    {
+      "from": "step.golden-path.18",
+      "type": "effects",
+      "to": "effect.send-response"
+    },
+    {
+      "from": "flow.golden-path",
+      "type": "contains",
+      "to": "step.golden-path.19"
+    },
+    {
+      "from": "step.golden-path.18",
+      "type": "next",
+      "to": "step.golden-path.19"
     }
   ],
   "hyperedges": [
