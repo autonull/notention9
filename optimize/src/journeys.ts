@@ -177,7 +177,7 @@ register(
         .wait('note.propertyIndex.role', ['React developer'], 5000)
         .capture('offer-note-created')
         .act(makeTarget('testId', 'context-toggle'), 'click')
-        .act(makeTarget('role', 'tab', { name: 'Matches' }), 'click')
+        .assertVisible(makeTarget('testId', 'note-matches'))
         .wait('matches.length', 1, 5000)
         .wait('matches.0.matched', ['role'], 5000)
         .capture('match-explained-on-rail')

@@ -3456,15 +3456,13 @@
     },
     {
       "id": "step.golden-path.14",
-      "name": "click Matches",
+      "name": "show note-matches",
       "status": "implemented",
       "type": "step",
-      "kind": "action",
+      "kind": "show",
       "target": {
-        "role": "tab",
-        "name": "Matches"
-      },
-      "action": "click"
+        "testId": "note-matches"
+      }
     },
     {
       "id": "step.golden-path.15",

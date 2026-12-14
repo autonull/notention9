@@ -10498,12 +10498,10 @@
         "action": "click"
       },
       {
-        "kind": "act",
+        "kind": "assertVisible",
         "target": {
-          "role": "tab",
-          "name": "Matches"
-        },
-        "action": "click"
+          "testId": "note-matches"
+        }
       },
       {
         "kind": "assertState",
@@ -10537,6 +10535,6 @@
   "compilerVersion": "1.0.0",
   "warnings": [],
   "sourceMap": "",
-  "generatedAt": "2026-12-14T18:45:17.742Z",
-  "contentHash": "2b8edd67"
+  "generatedAt": "2026-12-14T20:24:16.705Z",
+  "contentHash": "5eb35d71"
 }
