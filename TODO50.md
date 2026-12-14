@@ -8,17 +8,18 @@ append to it. TODO48 remains the preserved Development Opportunity
 Catalog (untouched). TODO47/TODO46/TODO45 remain frozen earlier
 history.
 
-**Status (#5, 2026-12-14):** all TODO49 engineering items are
-executed or tabled as blocked below. The completable queue is
-§2.0 slice 3 voice capture (next, now unblocked by the full
-verify), then the §2.1 llama.cpp measurement step (anytime;
-provider implementation decision follows the numbers);
-everything else waits on a human verdict, real-user sessions,
-or a Gate-3 decision (§3). The usability discussion (§1) is
-open: concerns are recorded as raised and reprioritize §2
-before further engineering beyond §2.0. Full `pnpm verify`
-passed end-to-end at #5 (exit 0, 411 s) after three latent
-lane defects were fixed in-stream (see #5).
+**Status (#6, 2026-12-14):** the completable queue is empty.
+§2.0 slice 3 voice capture shipped (#6) and the §2.1 llama.cpp
+measurement completed with a recorded rejection (#6, numbers
+in §2.1 following step 3); every remaining row waits on a
+human verdict, real-user sessions, or a Gate-3 decision (§3),
+plus the demo recapture owed before asking for the T5 verdict.
+The usability discussion (§1) is open: concerns are recorded
+as raised and reprioritize §2 before further engineering.
+Full `pnpm verify` passed end-to-end at #5 (exit 0, 411 s)
+after three latent lane defects were fixed in-stream (see #5);
+#6 fixed two more latent measurement-lane defects in-stream
+(§2.1 record).
 
 ## 1. Usability concerns (queued discussion)
 
@@ -43,9 +44,9 @@ first, Gemini opt-in only); the 0.8B local-model candidate is
 
 ## 2. Engineering candidates (priority order)
 
-§2.0 slice 3 voice / §2.1 provider measurement (anytime)
-(the §2.1 measurement step may run anytime; its provider
-implementation stays last).
+§2.0 slice 3 voice and the §2.1 measurement both executed
+at #6 (provider decision recorded in §2.1). Nothing in §2 is
+startable until §1 raises a new concern or a §3 row unblocks.
 
 ### 2.0 Notebook-parity default surface (priority 1, from §1)
 
@@ -129,17 +130,31 @@ Nothing is removed; presentation is reorganized.
   `uisg check` CHECK OK, lint lanes clean. Demo/showcase cuts
   are still recaptured after 2b before any T5 verdict is
   requested (§3) — scenes updated here, capture run owed.
-- **Slice 3 (candidate, after full verify): voice capture.**
-  SpeechRecognition dictation into the capture field/editor
-  where supported (Chromium), control hidden where
-  unsupported. A `MicrophoneIcon` asset exists; no
-  implementation today. **Exit:** supported-path unit proof
-  (fake recognizer) + headless journey asserting the control
-  is absent where unsupported; no fake/stub affordances —
-  every visible action on first-run paths must really work
-  (sample-loader stub precedent, slice 1).
+- **Slice 3 (done, TODO50 #6): voice capture.** One shared
+  `useDictation` hook + `DictateButton` (existing
+  `MicrophoneIcon`, `aria-pressed` listening state, final
+  transcripts only — interim results are not inserted;
+  recognizer aborted on unmount, listening cleared on
+  error/end). Wired into the first-note capture field
+  (dictated phrases append to typed text) and the editor
+  (next to Describe it; phrases insert at the cursor via the
+  Tiptap ref). The button renders nothing where
+  `SpeechRecognition`/`webkitSpeechRecognition` is absent —
+  no stub affordance anywhere. **Exit met:** unit proof with
+  a fake recognizer 4/4 (`DictateButton.test.tsx`:
+  unsupported-hidden, final-only dictation + toggle-off,
+  error clears listening, unmount aborts); headless journey
+  `voice-capture.spec.ts` 3/3 (control absent with the APIs
+  deleted, fake-recognizer dictation fills the capture field
+  and creates the note, fake-recognizer dictation inserts
+  into the open editor). Regression: `empty-notebook` 2/2,
+  golden-path 17/17 (headless Chromium exposes a native
+  recognizer, so the editor button now shows there gated by
+  the same support check), tsc/typecheck:test clean,
+  `uisg check` CHECK OK, tone/fabricated lints clean,
+  optimize suite 319/319.
 
-### 2.1 Localhost llama.cpp provider — measure first (S, then S/M)
+### 2.1 Localhost llama.cpp provider — measured, rejected (#6)
 
 Carried from TODO49 #101. The shipped UI offers heuristic
 (`LocalProvider`), in-browser WebLLM (default Llama-3.2-1B since
@@ -159,9 +174,53 @@ OpenAI-compatible `http://localhost:8080/v1`.
    explicit settings opt-in (endpoint field). Rank by measured
    size/latency under the #101 smallest-first principle; Gemini
    remains last and opt-in only.
-3. **Exit:** measured numbers recorded here, then either the
-   provider lands with unit + journey proof, or a recorded
-   rejection with the numbers that decided it.
+3. **Exit (met by recorded rejection, TODO50 #6):** measured
+   numbers recorded here, then either the provider lands
+   with unit + journey proof, or a recorded rejection with
+   the numbers that decided it. **Decision: do not land the
+   localhost llama.cpp provider now.** Reopen only if a
+   remeasure on an unloaded/target machine meets the latency
+   budgets below (p50 ≤ 800 ms, p95 ≤ 1500 ms) — or a smaller/
+   faster model or trimmed prompt changes the numbers.
+
+   **Measurement record (2026-12-14, this box, load avg ~4 —
+   directional per TODO49 #95).** Two latent lane defects
+   found and fixed in-stream before numbers meant anything:
+   (a) the embedded provider defaulted to a 2048-token
+   context, smaller than the ontology system prompt +
+   few-shot, so every canary extraction failed context-shift
+   compression and silently fell back to deterministic
+   extraction (the pre-fix "llamacpp" golden 4/10 was the
+   deterministic score) — provider default is now 8192 and
+   `eval:canary` accepts `--context-size`; (b) `perf:budget`
+   built a bare heuristic pipeline, so with `LLAMA_MODEL_PATH`
+   set it still reported heuristic latencies as LLM
+   latencies — it now wires `LlamaCppProvider` as the AI
+   stage when `LLAMA_MODEL_PATH`/`LLAMA_CPP_SERVER_URL` is
+   set (no-env verify behavior unchanged). Accuracy (embedded
+   node-llama-cpp, GPU layers offloaded 26/26):
+   golden gate llama 9/10 vs deterministic 4/10 (only miss:
+   noisy transcript `need contains milk,eggs`); quality
+   extraction (100 cases) llama 2/100 exact-match, mean F1
+   0.304 vs deterministic 0/100, F1 0.167; 1/100 quality
+   cases hit the bridge disposed-session fallback (embedded
+   session-reuse fragility, golden 0/10). Latency
+   (`perf:budget --runs=20 --skip-browser`, full pipeline
+   incl. AI stage, n=20): heuristic p95 38 ms (pass ≤300);
+   LLM p50 979 ms (**fail** ≤800), p95 2671 ms (**fail**
+   ≤1500); elapsed 38 s incl. model load. The shipped
+   transport would be browser→llama-server HTTP (same
+   inference, plus HTTP overhead), so these numbers are the
+   optimistic side of the latency question. Quality gain
+   over deterministic is real but absolute F1 0.304 is
+   modest, and the size/latency ranking under #101 does not
+   rescue a provider that misses both latency budgets while
+   also requiring a separately-run local server. Commands:
+   `LLAMA_MODEL_PATH=models/Qwen_Qwen3.5-0.8B-Q4_K_M.gguf
+   pnpm exec tsx optimize/src/cli.ts eval:canary
+   --provider=llamacpp --golden-only` (9/10, 28 s, no flag
+   needed after the default fix); same with `--quality-only`
+   (2/100, F1 0.304, 290 s).
 
 ### 2.2 Full `pnpm verify` (done, TODO50 #5)
 
@@ -300,6 +359,25 @@ Continuation log (this file):
   measurement (eval:canary llamacpp + perf:budget with
   LLAMA_MODEL_PATH — commands prep'd, GGUF + llama-server
   present); demo recapture still owed before T5 (§3).
+- #6 (2026-12-14): §2.0 slice 3 voice capture + §2.1
+  measurement executed. Slice 3: shared `useDictation`/
+  `DictateButton` on the capture field and in the editor
+  (cursor insertion), hidden where unsupported; unit fake-
+  recognizer 4/4, journey 3/3 (absent-unsupported,
+  capture-fill, editor-insert), empty-notebook 2/2,
+  golden-path 17/17. Journey fake must install both
+  `SpeechRecognition` and `webkitSpeechRecognition`
+  (Chromium's native unprefixed API wins the lookup).
+  §2.1: two latent lane defects fixed in-stream (embedded
+  provider context default 2048→8192 + canary
+  `--context-size`; perf lane wires the AI provider when
+  env-configured). Numbers: golden 9/10 (det 4/10), quality
+  F1 0.304 exact 2/100 (det 0.167, 0/100), LLM p50 979 ms /
+  p95 2671 ms vs budgets 800/1500 — **recorded rejection**
+  (reopen conditions in §2.1). Optimize suite 319/319, tsc
+  clean, `uisg check` CHECK OK. Queue now empty: demo
+  recapture still owed before asking for the T5 verdict (§3);
+  all other rows blocked on humans/Gate-3 per §3.
 
 ## 6. Verification commands (current at #101; counts in TODO49 gate baseline)
 
@@ -333,6 +411,16 @@ pnpm --filter @notention/ui exec playwright test \
 # Perf lane (preview on :4173 first; TTI/INP report SKIPPED — not
 # failed — when no preview/browser runs, TODO49 #90):
 pnpm perf:budget
+# With LLAMA_MODEL_PATH (or LLAMA_CPP_SERVER_URL) set, the LLM
+# percentiles measure the real provider (#6); unset, they fall
+# back to heuristic latencies with a warning:
+LLAMA_MODEL_PATH=models/Qwen_Qwen3.5-0.8B-Q4_K_M.gguf \
+  pnpm perf:budget --skip-browser --runs=20
+
+# Voice capture (TODO50 §2.0 slice 3; fake recognizer in-page):
+pnpm --filter @notention/ui exec playwright test \
+  --config test/playwright.config.ts \
+  test/journeys/voice-capture.spec.ts --reporter=list
 
 # Combined journeys+mobile in one invocation (--retries=0 for flakes;
 # add --workers=1 serial when the box is loaded — parallel runs
