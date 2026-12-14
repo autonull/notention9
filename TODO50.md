@@ -8,7 +8,7 @@ append to it. TODO48 remains the preserved Development Opportunity
 Catalog (untouched). TODO47/TODO46/TODO45 remain frozen earlier
 history.
 
-**Status (#12, 2026-12-14):** §2.3 slices 1–2 shipped
+**Status (#13, 2026-12-14):** §2.3 slices 1–2 shipped
 (#8, §1 row 2): the context rail is one list of expanding
 sections with chat in a modal, and match cards are quiet
 rows (title, one-line why, one primary action) with all
@@ -31,7 +31,9 @@ in-stream (§2.3 slice 2 record); #11 re-ran full
 `pnpm verify` to exit 0 at HEAD (attempt #3; attempts
 #1–#2 died at L2 on box-load browser crashes — every
 lane also passed individually, counts in the #11 log);
-#12 (§1 row 3) makes sidebar disclosures icon-only (§2.4).
+#12 (§1 row 3) makes sidebar disclosures icon-only (§2.4);
+#13 (§1 row 4) completes the pre-capture UI audit and
+lands its bounded fix set (§2.5).
 
 ## 1. Usability concerns (queued discussion)
 
@@ -48,6 +50,7 @@ starting engineering beyond the current §2.0 slice.
 | 2026-12-14 | System must feel like a regular free-form notebook/notepad/TODO app: at minimum just typing/speaking into it; everything else via careful progressive disclosure. User doubts current UI meets this (screenshots show complexity/noise beyond a simple notebook). | **Confirmed 2026-12-14: UI paradigm is priority 1.** Target: nearly notebook-app parity, especially new-user/empty notebook; just type (and speak, where supported) into it; all other functionality preserved and reorganized behind progressive disclosure — nothing removed. Assessment basis: skeleton already notebook-like (list+editor, empty state, keyboard capture); chrome density (dual search, arrange control, filter tabs/counts, status line, row metadata, permanent context rail) and missing voice input are the gaps. | New §2.0 candidate ahead of §2.1 (llama.cpp provider demoted); §3 rows unchanged; slice 1 executed as TODO50 #1 |
 | 2026-12-14 | The right sidebar (note context rail: matches, actions, etc.) is a total clusterfuck and needs drastic redesign. | **Confirmed 2026-12-14 (user-directed shape): one list with expanding sections.** All top-level items visible at once; selective individual drill-down into sections/items; sections may lead to popups/modals. Chat is summarized as such an item, opening a modal containing the chat. No tabs. Audit basis (#8): 4 permanent tabs with counts hide 3 of 4 surfaces; the Matches tab stacks a status card, receipt timeline, and missing-detail banner above the matches; each match card repeats score/summary/receipt/chips (four styles) with expanded details restating the chips; a full ChatPanel is squeezed into the narrow rail. | New §2.3 rail redesign at priority 1; §3 rows unchanged (T5 cuts predate the redesign — recapture owed again after §2.3 before the verdict) |
 | 2026-12-14 | Sidebar still awkward after §2.3; needs further streamlining. Directives: don't write "Expand this" — use an icon; don't write "Why…" — use an icon for "Explain". | **Confirmed 2026-12-14 (user-directed): disclosure buttons in the sidebar become icon-only.** Scope: hand + generated match-card explanation toggles ("Why this match?" / "Hide details"), NextStepCard "Why this step?", NextStepStrip "Why" — all become a question-mark icon button with accessible name "Explain", testids/aria-expanded preserved. Section headers keep their text labels (navigation, not disclosures). | New §2.4 at priority 1 (ahead of blocked §3 rows) |
+| 2026-12-14 | Complete UI audit before next capture: get the UI looking/feeling good while conserving CPU/battery/screenspace/time. | **Confirmed 2026-12-14: audit-first continuation (§2.5).** Method: static greps (animation/blur/polling/transitions), strobe headless idle recording, fresh showcase captures across surfaces. Fixes bounded to evidence-backed waste; accepted items recorded, not churned. | New §2.5 at priority 1; recapture after audit fixes (still owed, §3) |
 
 Standing context the discussion inherits (from TODO49, not
 prejudged): no real-user latency distribution exists yet (§3,
@@ -407,6 +410,69 @@ PASSED (finds the button by its new name), optimize
 Note: the #10 demo cuts predate this too — recapture owed
 again before the T5 verdict (§3).
 
+### 2.5 Complete UI audit + bounded fixes (priority 1, from §1 row 4)
+
+**Done (#13).** Method: static greps over `ui/src`
+(animation/blur/shadow/polling/transition counts),
+strobe headless idle recording against the dev server
+(`rec_b7d3e7`: main thread 0.03% busy, 0 long tasks,
+0 restyled elements, insights 0 hits — idle is already
+silent; frame metrics refused under SCHED_IDLE/headless),
+and fresh showcase captures reviewed across matching,
+editor, notes grid/map/timeline/empty, chat modal,
+mobile list, settings, help (targeted foreground scenes;
+the full showcase project is load-flaky — chat scene
+120 s timeout then dev-server crash cascade at load
+15–19, pre-existing env fragility, not UI code).
+
+Fixed (evidence-backed waste only):
+- **CPU/battery — full-screen backdrop blur removed**
+  from modal/overlay backdrops (BaseModal + backdrop
+  token, LoadingState, CommandPalette, SettingsWizard,
+  MapView loading overlay, HelpVideoPlayer caption bar):
+  every open/close/animation frame re-blurred the whole
+  viewport; flat `bg-black/50` reads the same in dark.
+  Small-area glass (UnifiedSelector sticky header)
+  kept.
+- **CPU/battery — perpetual pulses stopped**:
+  HelpSidebar recency clock icon, HelpTopicCard
+  "In Progress" dot, mesh connected dot (settings) are
+  now static (transient pulses while syncing/loading
+  kept). Dead code deleted: `ConnectionStatus`,
+  `AgentStatusIndicator`, `useAgentStatus` — zero
+  imports anywhere (settings `AgentStatus` 10 s poller
+  is settings-mounted only, kept).
+- **CPU — idle re-render guard**: global `ErrorHandler`
+  60 s cleanup interval no longer allocates a fresh
+  array (provider re-render) when no errors exist.
+- **Feel/CPU — list-row transition scoped**:
+  `NoteItemSkeleton` row `transition-all` →
+  `transition-colors` (no layout-property animation on
+  row mount; opacity fade kept).
+
+Accepted after audit (no churn): reduced-motion handling
+is thorough (CSS media kill-switch + `html.reduced-motion`
+class + settings toggle + OS preference seeding); no
+webfonts (system stack); heavy surfaces already lazy
+(editor/leaflet/calendar/settings/help, #95–#100);
+pollers are settings-scoped or dead (`useHelpContextual`
+5 s interval is defined but never called — left, noted);
+bundle 302.7 KB / TTI 587 ms / INP 30 ms at #11; grid,
+timeline, mobile list, empty-notebook, chat modal, and
+quiet rail all read calm in captures. Known artifacts,
+not defects: settings capture caught the lazy-chunk
+spinner (bare spinner on slow loads — accepted), map
+grey tiles are the offline test-env tile failure (real
+tiles need network; pins-only fallback is functional).
+
+**Exit met:** tsc/typecheck:test clean, `uisg check`
+CHECK OK (dead deletions graph-safe), axe-audit +
+parity 11/11, guided chat/match topics 3/3,
+SkeletonRenderer unit 2/2. Evidence space captures not
+regenerated (full showcase load-flaky; ride the next
+recapture). Demo recapture still owed before T5 (§3) —
+now first startable item.
+
 ## 3. Blocked-on summary (owner matters; no row is startable now)
 
 | Item | Blocked on | Next action | Exit |
@@ -667,6 +733,29 @@ Continuation log (this file):
   30/30, guided 2/2, axe 10/10, optimize 319/319,
   `uisg check` OK). Demo recapture owed again before
   the T5 verdict (§3); queue otherwise unchanged.
+- #13 (2026-12-14): §1 row 4 raised by the user (complete
+  UI audit before next capture; looking/feeling good
+  while conserving CPU/battery/screenspace/time) and
+  confirmed same-session as §2.5 at priority 1. Audit:
+  static greps (128 animate hits/50 files but infinite
+  animations only pulse/shimmer/spin; 12 backdrop-blur
+  hits; 6 interval sites), strobe idle recording
+  `rec_b7d3e7` (main 0.03% busy, 0 long tasks, 0
+  restyles, insights clean), fresh targeted showcase
+  captures reviewed (matching/editor/grid/map/timeline/
+  empty/chat/mobile/settings — calm overall; settings
+  capture caught lazy spinner, map grey = offline tiles).
+  Full showcase project load-flaky (chat 120 s timeout,
+  server crash cascade) — targeted scenes used.
+  Fixes (`c1b3c0b9`): full-screen backdrop
+  blur removed (7 sites), perpetual pulses made static
+  (3 sites), dead ConnectionStatus/AgentStatusIndicator/
+  useAgentStatus deleted (zero imports), ErrorHandler
+  idle-interval guard, NoteItemSkeleton transition-all→
+  colors. Accepted/no-churn items recorded in §2.5
+  (reduced motion, lazy surfaces, no webfonts, scoped
+  pollers). Proof in §2.5. Next startable: demo
+  recapture (post-#12/#13 surface) before T5 (§3).
 
 ## 6. Verification commands (current at #101; counts in TODO49 gate baseline)
 
