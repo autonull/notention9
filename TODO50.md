@@ -8,16 +8,17 @@ append to it. TODO48 remains the preserved Development Opportunity
 Catalog (untouched). TODO47/TODO46/TODO45 remain frozen earlier
 history.
 
-**Status (#4, 2026-12-14):** all TODO49 engineering items are
+**Status (#5, 2026-12-14):** all TODO49 engineering items are
 executed or tabled as blocked below. The completable queue is
-§2.0 notebook parity (slices 1/2a/2b done; slice 3 after the
-full verify), then full `pnpm verify` (§2.2, next), then the
-llama.cpp provider (§2.1, measurement anytime); everything
-else waits on a human verdict, real-user sessions, or a
-Gate-3 decision (§3). The usability discussion (§1) is open:
-concerns are recorded as raised and reprioritize §2 before
-further engineering beyond §2.0. The pre-existing golden-path
-context-rail red carried into 2b is fixed there (see #4).
+§2.0 slice 3 voice capture (next, now unblocked by the full
+verify), then the §2.1 llama.cpp measurement step (anytime;
+provider implementation decision follows the numbers);
+everything else waits on a human verdict, real-user sessions,
+or a Gate-3 decision (§3). The usability discussion (§1) is
+open: concerns are recorded as raised and reprioritize §2
+before further engineering beyond §2.0. Full `pnpm verify`
+passed end-to-end at #5 (exit 0, 411 s) after three latent
+lane defects were fixed in-stream (see #5).
 
 ## 1. Usability concerns (queued discussion)
 
@@ -42,7 +43,7 @@ first, Gemini opt-in only); the 0.8B local-model candidate is
 
 ## 2. Engineering candidates (priority order)
 
-§2.2 full verify → §2.0 slice 3 voice / §2.1 provider
+§2.0 slice 3 voice / §2.1 provider measurement (anytime)
 (the §2.1 measurement step may run anytime; its provider
 implementation stays last).
 
@@ -162,18 +163,39 @@ OpenAI-compatible `http://localhost:8080/v1`.
    provider lands with unit + journey proof, or a recorded
    rejection with the numbers that decided it.
 
-### 2.2 Full `pnpm verify` (owed since TODO49 #91; after §2.0 slice 2)
+### 2.2 Full `pnpm verify` (done, TODO50 #5)
 
-Sequenced after §2.0 slices 2a/2b: running it before would spend
-hours validating journeys the parity slices are about to
-retarget. No continuation since #91 ran the full verify; only
-targeted lanes. Run it end-to-end and record the outcome here
-(counts, duration, failures dispositioned as fix candidates or
-recorded environmental). Expect hours-scale wall time on this
-box (TODO49 #92) and load-dependent journey flake — use the
-serial (`--workers=1`) strategy proven at TODO49 #100 when the
-box is loaded. **Exit:** verify exit code + counts recorded in
-§5 log.
+**Exit met:** `pnpm verify` exit 0 in 411 s (2026-12-14,
+attempt #4; counts below). Attempts #1–#3 each surfaced one
+latent lane defect, fixed in-stream and committed separately:
+(1) panel/status codegen templates emitted pre-consolidation
+components that clobbered the committed Base wrappers and
+invalidated pipeline types — templates now emit the wrappers
+byte-identically and types emit after generation
+(`d8658622`); (2) the optimize runner defaulted to the
+`journeys` Playwright project, so every `uisg run` lane found
+no tests — defaults to `optimize`, and the golden-path/next-steps
+registry journeys invoke the context toggle explicitly with
+the match-facet wait retargeted to current matcher output
+(`f58d52a9`); (3) `componentMap` scan resolved generator
+shadow files in `items/` over real components, and the
+pipeline types stage omitted `selectionData` — real dirs now
+scan first, types stage writes all three artifacts, and the
+golden-path graph flow/skeleton/manifest were synced
+(`2bdcc054`). Passing counts (attempt #4): core 1253, agent
+29, cli 6, optimize 319 (+4 skipped), UI batched 67 files
+(7 batches), match canary pass, uisg check + optimize pass,
+L2/L3 flows 6/6 (capture-and-edit, golden-path, publish-gate,
+ontology-conflict, capture-and-edit-palette,
+capture-and-edit-keyboard), matrix (affected ≤20 cells,
+report-only) + decide + auto-promote pass (match-card
+`expanded-reason` re-promoted provisional, sampleCount 1;
+artifacts `b4169e0f`), perf budgets pass (heuristic 8 ms;
+LLM p50/p95 4 ms on the heuristic fallback — no LLM
+configured in verify; bundle 302.6 KB; TTI 541 ms; INP
+30.1 ms). Generator exhaust (untracked items/editors/test
+shadows, scan/summary timestamps) is cleaned/restored after
+runs, not committed.
 
 ## 3. Blocked-on summary (owner matters; no row is startable now)
 
@@ -259,6 +281,25 @@ Continuation log (this file):
   CHECK OK, lint lanes clean. Next: §2.2 full `pnpm verify`,
   then slice 3 voice / §2.1 provider measurement; demo
   recapture still owed before T5 verdict (§3).
+- #5 (2026-12-14): §2.2 full `pnpm verify` executed — exit 0,
+  411 s (attempt #4), first end-to-end pass since TODO49 #91.
+  Attempts: #1 (262 s) died at L1 optimize on template drift;
+  #2 (366 s) passed L1, died at L2 on the runner project
+  default; #3 (274 s) died at the L1 gate on componentMap
+  shadow resolution; #4 passed every lane (counts in §2.2).
+  Fixes committed in-stream: `d8658622` (Base-wrapper
+  templates + types-after-generate), `f58d52a9` (runner
+  project default + registry journey retargets), `2bdcc054`
+  (componentMap real-dir resolution + selectionData in
+  pipeline + golden-path graph/skeleton/manifest sync);
+  gate artifacts recorded in `b4169e0f`. Known remaining
+  verify-adjacent defect, not in verify lanes: `uisg run
+  flow.next-steps` fails flow compilation (pre-existing;
+  the registry journey itself passes via the optimize
+  project). Next: §2.0 slice 3 voice capture; §2.1
+  measurement (eval:canary llamacpp + perf:budget with
+  LLAMA_MODEL_PATH — commands prep'd, GGUF + llama-server
+  present); demo recapture still owed before T5 (§3).
 
 ## 6. Verification commands (current at #101; counts in TODO49 gate baseline)
 
