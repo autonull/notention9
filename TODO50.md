@@ -8,14 +8,15 @@ append to it. TODO48 remains the preserved Development Opportunity
 Catalog (untouched). TODO47/TODO46/TODO45 remain frozen earlier
 history.
 
-**Status (#7, 2026-12-14):** the completable queue is empty.
-§2.0 slice 3 voice capture shipped (#6), the §2.1 llama.cpp
-measurement completed with a recorded rejection (#6, numbers
-in §2.1 following step 3), and the demo recapture ran (#7:
-`demo-2026-12-14` cuts of the shipped default surface,
-local-only per #60); every remaining row now waits purely
-on a human verdict, real-user sessions, or a Gate-3
-decision (§3) — the T5 verdict is requestable as-is.
+**Status (#8, 2026-12-14):** §2.3 slice 1 rail redesign
+shipped (#8, §1 row 2): the context rail is one list of
+expanding sections with chat in a modal. §2.0 slices 1–3
+and the §2.1 recorded rejection stand (#6). The
+`demo-2026-12-14` cuts from #7 now predate the rail
+redesign, so a recapture is owed again before the T5
+verdict is requested (§3); everything else waits on a
+human verdict, real-user sessions, or a Gate-3 decision.
+§2.3 slice 2 (match-card internals) is the next candidate.
 The usability discussion (§1) is open: concerns are recorded
 as raised and reprioritize §2 before further engineering.
 Full `pnpm verify` passed end-to-end at #5 (exit 0, 411 s)
@@ -36,6 +37,7 @@ starting engineering beyond the current §2.0 slice.
 | Date | Concern | Decision | Affects |
 |---|---|---|---|
 | 2026-12-14 | System must feel like a regular free-form notebook/notepad/TODO app: at minimum just typing/speaking into it; everything else via careful progressive disclosure. User doubts current UI meets this (screenshots show complexity/noise beyond a simple notebook). | **Confirmed 2026-12-14: UI paradigm is priority 1.** Target: nearly notebook-app parity, especially new-user/empty notebook; just type (and speak, where supported) into it; all other functionality preserved and reorganized behind progressive disclosure — nothing removed. Assessment basis: skeleton already notebook-like (list+editor, empty state, keyboard capture); chrome density (dual search, arrange control, filter tabs/counts, status line, row metadata, permanent context rail) and missing voice input are the gaps. | New §2.0 candidate ahead of §2.1 (llama.cpp provider demoted); §3 rows unchanged; slice 1 executed as TODO50 #1 |
+| 2026-12-14 | The right sidebar (note context rail: matches, actions, etc.) is a total clusterfuck and needs drastic redesign. | **Confirmed 2026-12-14 (user-directed shape): one list with expanding sections.** All top-level items visible at once; selective individual drill-down into sections/items; sections may lead to popups/modals. Chat is summarized as such an item, opening a modal containing the chat. No tabs. Audit basis (#8): 4 permanent tabs with counts hide 3 of 4 surfaces; the Matches tab stacks a status card, receipt timeline, and missing-detail banner above the matches; each match card repeats score/summary/receipt/chips (four styles) with expanded details restating the chips; a full ChatPanel is squeezed into the narrow rail. | New §2.3 rail redesign at priority 1; §3 rows unchanged (T5 cuts predate the redesign — recapture owed again after §2.3 before the verdict) |
 
 Standing context the discussion inherits (from TODO49, not
 prejudged): no real-user latency distribution exists yet (§3,
@@ -47,8 +49,10 @@ first, Gemini opt-in only); the 0.8B local-model candidate is
 ## 2. Engineering candidates (priority order)
 
 §2.0 slice 3 voice and the §2.1 measurement both executed
-at #6 (provider decision recorded in §2.1). Nothing in §2 is
-startable until §1 raises a new concern or a §3 row unblocks.
+at #6 (provider decision recorded in §2.1). §2.3 rail
+redesign is the current priority-1 candidate (§1 row 2,
+#8); everything else waits until §1 raises a new concern
+or a §3 row unblocks.
 
 ### 2.0 Notebook-parity default surface (priority 1, from §1)
 
@@ -258,13 +262,69 @@ configured in verify; bundle 302.6 KB; TTI 541 ms; INP
 shadows, scan/summary timestamps) is cleaned/restored after
 runs, not committed.
 
+### 2.3 Context-rail redesign (priority 1, from §1 #8)
+
+User-directed shape (§1 row 2): the right sidebar becomes
+one list of expanding sections — every top-level item
+visible at once, drill-down selective per section/item,
+detail-heavy surfaces in popups/modals. Nothing removed;
+presentation reorganized (same contract as §2.0).
+
+- **Slice 1 (done, TODO50 #8): sections replace
+  tabs; chat becomes a modal item.** `NoteContextRail`
+  loses the 4-tab bar: Next / Matches / Replies are
+  accordion section headers (`note-section-<id>-toggle`,
+  `aria-expanded`, quiet counts) in one scroll; Chat is a
+  summary row (`note-chat-open`) opening `ChatPanel` in a
+  `Modal` (`note-chat` testid preserved inside). Sections
+  with content open by default per note (next steps
+  exist / matches > 0 / replies > 0); the `?tab=` deep
+  link remains as an initial-open seed (`noteTab`
+  plumbing kept) so existing links/journeys keep working.
+  The Matches tab's stacked status card + timeline +
+  missing-detail banner consolidate into one quiet meta
+  line in the Matches section (`note-status` /
+  `note-timeline` testids preserved). Help executor
+  reveal expands the containing section (or opens the
+  chat modal) for guided steps; help topics retarget
+  `tab-*` steps to section toggles / `note-chat-open`.
+  **Exit met:** rail unit tests 7/7 (headers visible
+  collapsed, live default-open until user toggles, `?tab=`
+  seed, chat modal open/close); golden-path 17/17,
+  next-steps desktop/a11y/mobile + two-client-relay 14/14,
+  axe-audit rail case green, guided rail topics 5/5
+  (semantic-matching, match-explanations, chat-basics ×2,
+  encrypted-chat — executor reveal expands sections/opens
+  the chat modal, topic JSONs retargeted), showcase
+  matching/note-context/note-replies/note-chat 4/4, audit
+  space baseline green (regenerated captures show the new
+  rail), optimize registry golden-path + next-steps
+  journeys green (`uisg sync --apply` + skeleton + manifest
+  re-emitted via `uisg run flow.golden-path`), core
+  1252/1253 (1 timing flake in FaultInjection, 17/17 on
+  rerun), optimize 319/319, tsc/typecheck:test clean,
+  `uisg check` CHECK OK. Live defaults matter: matches and
+  next steps can arrive after the rail mounts while
+  extraction settles, so defaults recompute until the user
+  toggles a section (override sticks; rail keyed by note
+  id). Demo/the T5 cuts predate this redesign — recapture
+  owed again before the verdict (§3).
+- **Slice 2 (candidate, after slice 1): match-card
+  internals.** Each match card still carries score label,
+  summary, receipt line, four chip styles, and expanded
+  details restating the chips as prose. Simplify to a
+  quiet row (title, one-line why, one primary action)
+  with explanation/conflict/missing detail behind the
+  existing disclosure, in both the hand `MatchItem` and
+  the generated `MatchCard` variant. Testids preserved.
+
 ## 3. Blocked-on summary (owner matters; no row is startable now)
 
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked TODO49 #60) | per user/session: run shipped flows → Data tab export → `pnpm loop import-journal <artifact>` → `pnpm loop latency` | n>1 distribution before any baseline claim (currently seeded n=1, p50 0.7s) |
 | §1.7 Gate-3 items | Gate-3 decision (none recorded at #101) | record the decision in §4 first | decided scope, then scoped work |
-| §1.8 T5 re-verdict | user watching the `demo-2026-12-14` cuts of the shipped default surface (recaptured #7, post-2b and post-slice-3; local-only `doc/evidence/demo-2026-12-14/`) | record dated verdict + pacing/caption notes (TODO49 §1.8 T5 track) | verdict recorded before motion polish |
+| §1.8 T5 re-verdict | demo recapture after the §2.3 rail redesign (#8), then user watching the cuts of the shipped default surface (current `demo-2026-12-14` cuts from #7 predate §2.3; local-only `doc/evidence/demo-2026-12-14/`) | recapture, then record dated verdict + pacing/caption notes (TODO49 §1.8 T5 track) | verdict recorded before motion polish |
 | §1.8 live second-party coda | T5 verdict on the #81 second-browser coda | record dated verdict: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted TODO49 #52/#55) | revisit only with layout work | control reachable in a 390px journey |
 | Decision-1 resolver keep | a funded shipped consumer | grep obligation at context/profile continuations | named consumer + journey, or expiry decision |
@@ -396,6 +456,20 @@ Continuation log (this file):
   it. No scene changes needed. §3 T5 row now blocked only on
   the user watching these cuts and recording the verdict;
   nothing else in §2/§3 is startable.
+- #8 (2026-12-14): §1 row 2 raised + confirmed by the user
+  ("right sidebar … total clusterfuck", user-directed shape
+  relayed in chat: one list, expanding sections, chat as a
+  summary item opening a modal; direction question to the
+  user was dismissed in favour of that freeform answer).
+  §2.3 slice 1 executed: tabs → accordion sections (headers
+  always visible, live content-based defaults, `?tab=` seed
+  kept), status/timeline consolidated to one meta line,
+  ChatPanel into a Modal behind a summary row, executor
+  reveal + help topics + journeys/scenes/registry retargeted
+  (proof in §2.3 slice 1). Match-card internals unchanged —
+  slice 2 candidate next. Demo recapture owed again before
+  the T5 verdict (§3 row updated); the #7 cuts predate the
+  redesign.
 
 ## 6. Verification commands (current at #101; counts in TODO49 gate baseline)
 
