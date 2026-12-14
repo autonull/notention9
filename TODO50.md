@@ -8,21 +8,23 @@ append to it. TODO48 remains the preserved Development Opportunity
 Catalog (untouched). TODO47/TODO46/TODO45 remain frozen earlier
 history.
 
-**Status (#8, 2026-12-14):** §2.3 slice 1 rail redesign
-shipped (#8, §1 row 2): the context rail is one list of
-expanding sections with chat in a modal. §2.0 slices 1–3
+**Status (#9, 2026-12-14):** §2.3 slices 1–2 shipped
+(#8, §1 row 2): the context rail is one list of expanding
+sections with chat in a modal, and match cards are quiet
+rows (title, one-line why, one primary action) with all
+detail behind the disclosure (#9). §2.0 slices 1–3
 and the §2.1 recorded rejection stand (#6). The
-`demo-2026-12-14` cuts from #7 now predate the rail
-redesign, so a recapture is owed again before the T5
+`demo-2026-12-14` cuts from #7 now predate both rail
+slices, so a recapture is owed again before the T5
 verdict is requested (§3); everything else waits on a
 human verdict, real-user sessions, or a Gate-3 decision.
-§2.3 slice 2 (match-card internals) is the next candidate.
 The usability discussion (§1) is open: concerns are recorded
 as raised and reprioritize §2 before further engineering.
 Full `pnpm verify` passed end-to-end at #5 (exit 0, 411 s)
 after three latent lane defects were fixed in-stream (see #5);
 #6 fixed two more latent measurement-lane defects in-stream
-(§2.1 record).
+(§2.1 record); #9 fixed one pre-existing guided-tour defect
+in-stream (§2.3 slice 2 record).
 
 ## 1. Usability concerns (queued discussion)
 
@@ -50,9 +52,9 @@ first, Gemini opt-in only); the 0.8B local-model candidate is
 
 §2.0 slice 3 voice and the §2.1 measurement both executed
 at #6 (provider decision recorded in §2.1). §2.3 rail
-redesign is the current priority-1 candidate (§1 row 2,
-#8); everything else waits until §1 raises a new concern
-or a §3 row unblocks.
+redesign slices 1–2 are done (#8/#9); everything else
+waits until §1 raises a new concern or a §3 row unblocks
+(next startable: the demo recapture owed before T5, §3).
 
 ### 2.0 Notebook-parity default surface (priority 1, from §1)
 
@@ -309,14 +311,59 @@ presentation reorganized (same contract as §2.0).
   toggles a section (override sticks; rail keyed by note
   id). Demo/the T5 cuts predate this redesign — recapture
   owed again before the verdict (§3).
-- **Slice 2 (candidate, after slice 1): match-card
-  internals.** Each match card still carries score label,
-  summary, receipt line, four chip styles, and expanded
-  details restating the chips as prose. Simplify to a
-  quiet row (title, one-line why, one primary action)
-  with explanation/conflict/missing detail behind the
-  existing disclosure, in both the hand `MatchItem` and
-  the generated `MatchCard` variant. Testids preserved.
+- **Slice 2 (done, TODO50 #9): match-card internals are
+  quiet rows.** Both the hand `MatchItem`
+  (`components/match/MatchItem.tsx`) and the generated
+  `MatchCard`/`MatchItem` (item template in
+  `optimize/src/uisg/templates/item.ts`, regenerated via
+  `uisg generate --surface surface.match-card|surface.matchitem`)
+  now collapse to title + one-line why (`match-summary`:
+  result summary, else first-match line / stripped content
+  excerpt) + one primary action (Respond/Chat/Connect, or
+  the receipt follow-through set once a chain exists) +
+  the `Why this match?` disclosure. Score/direction/author
+  meta, match details, conflicts, missing detail, and
+  assumptions live only inside the disclosure; the hand
+  card's four collapsed chip styles are gone (`MatchBadge`
+  deleted — its `expanded-reason` marker now sits on
+  `MatchDetail`), and the generated card's inline
+  Matches/Conflicts/Missing lists, avatar, type badge, and
+  View button moved behind its disclosure (View renders
+  inside the details panel; conflict reasons ride the
+  details lines). The hand receipt line stays collapsed
+  when present — it is post-action confirmation, not
+  explanation, and golden-path/mobile assert it directly.
+  Testids preserved throughout (`match-open`, `match-summary`,
+  `match-delivery`, `match-explanations` now wraps the
+  details content, `match-explanation-toggle`/`-details`,
+  `match-correct-<key>` inside details, `match-card`,
+  `match-card-explanation-toggle`/`-details`, action
+  buttons). Two in-stream latent defects fixed: (1) parity
+  axe now audits the opened details and `--app-faint` text
+  inside them fails WCAG AA (4.41:1) — detail text in both
+  cards switched faint→muted; (2) guided topics
+  `match-explanations`/`semantic-matching` failed at the
+  "Open Matches" step (reproduced identically on a clean
+  tree): the executor's click on the section toggle closed
+  the section the slice-1 live defaults had already opened
+  — `StepExecutor` now skips re-clicking an already-open
+  `note-section-*-toggle` (core unit +1). **Exit met:**
+  hand unit 6/6 (new quiet-row test: collapsed has no
+  score/chips/correct buttons, details carry them),
+  generated MatchCard/MatchItem unit 9/9 each, core
+  StepExecutor 18/18 and core full 1254/1254, golden-path
+  17/17 (incl. parity: title+Connect collapsed, 92%/
+  MISSING after opening both disclosures, axe clean),
+  typed-need 1/1, match-and-respond mobile 5/5,
+  two-client-relay + axe-audit 12/12 (constraints journey
+  opens the disclosure before asserting MISSING keys),
+  guided match-explanations + semantic-matching 2/2,
+  optimize 319/319 (+4 skipped), tsc/typecheck:test clean,
+  `uisg check` CHECK OK, lint lanes (tone, fabricated,
+  schemas, optimize:check) clean. Demo scene parity block
+  retargeted the same way (runs at recapture). Demo/the T5
+  cuts predate this slice too — recapture owed before the
+  verdict (§3).
 
 ## 3. Blocked-on summary (owner matters; no row is startable now)
 
@@ -324,7 +371,7 @@ presentation reorganized (same contract as §2.0).
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked TODO49 #60) | per user/session: run shipped flows → Data tab export → `pnpm loop import-journal <artifact>` → `pnpm loop latency` | n>1 distribution before any baseline claim (currently seeded n=1, p50 0.7s) |
 | §1.7 Gate-3 items | Gate-3 decision (none recorded at #101) | record the decision in §4 first | decided scope, then scoped work |
-| §1.8 T5 re-verdict | demo recapture after the §2.3 rail redesign (#8), then user watching the cuts of the shipped default surface (current `demo-2026-12-14` cuts from #7 predate §2.3; local-only `doc/evidence/demo-2026-12-14/`) | recapture, then record dated verdict + pacing/caption notes (TODO49 §1.8 T5 track) | verdict recorded before motion polish |
+| §1.8 T5 re-verdict | demo recapture after the §2.3 rail redesign slices 1–2 (#8/#9), then user watching the cuts of the shipped default surface (current `demo-2026-12-14` cuts from #7 predate §2.3; local-only `doc/evidence/demo-2026-12-14/`) | recapture, then record dated verdict + pacing/caption notes (TODO49 §1.8 T5 track) | verdict recorded before motion polish |
 | §1.8 live second-party coda | T5 verdict on the #81 second-browser coda | record dated verdict: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted TODO49 #52/#55) | revisit only with layout work | control reachable in a 390px journey |
 | Decision-1 resolver keep | a funded shipped consumer | grep obligation at context/profile continuations | named consumer + journey, or expiry decision |
@@ -470,6 +517,29 @@ Continuation log (this file):
   slice 2 candidate next. Demo recapture owed again before
   the T5 verdict (§3 row updated); the #7 cuts predate the
   redesign.
+- #9 (2026-12-14): §2.3 slice 2 executed: hand `MatchItem`
+  and generated `MatchCard`/`MatchItem` (item template +
+  regen of both surfaces) simplified to quiet rows —
+  title, one-line why (`match-summary`), one primary
+  action; score/meta, match/conflict/missing/assumption
+  detail behind the existing disclosures; `MatchBadge`
+  deleted (expanded-reason marker moved to `MatchDetail`);
+  generated View button into its details panel. Testids
+  preserved (`match-explanations` now wraps hand details
+  content; `match-correct-<key>` inside details). In-stream
+  fixes: detail text faint→muted in both cards (parity axe
+  audits opened details; faint is 4.41:1 < AA — golden-path
+  parity axe green after), and `StepExecutor` skips
+  re-clicking an already-open `note-section-*-toggle`
+  (guided match-explanations/semantic-matching were red on
+  a clean tree too: slice-1 live defaults open the section,
+  the topic's toggle click closed it). Proof in §2.3
+  slice 2. Journeys retargeted: golden-path parity,
+  mobile variant evidence, two-client constraints, demo
+  scene parity. Queue now empty except the demo recapture
+  owed before T5 (§3); all other rows blocked on
+  humans/Gate-3 per §3. Next candidate only when §1 raises
+  a new concern or a §3 row unblocks.
 
 ## 6. Verification commands (current at #101; counts in TODO49 gate baseline)
 
@@ -477,7 +547,7 @@ Continuation log (this file):
 pnpm uisg check                                # the gate (0 findings)
 pnpm uisg analyze --strict                     # must agree with check
 pnpm --filter @notention/optimize test         # 319 tests (+4 skipped)
-pnpm --filter @notention/core test             # 1253 tests
+pnpm --filter @notention/core test             # 1254 tests
 pnpm --filter @notention/ui test               # batched UI suites
 pnpm --filter @notention/ui exec tsc --noEmit  # UI typecheck 0
 pnpm --filter @notention/ui typecheck:test     # exit 0
