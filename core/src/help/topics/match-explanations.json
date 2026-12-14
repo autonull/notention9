@@ -20,7 +20,7 @@
       "type": "explanation",
       "title": "What Are Match Explanations?",
       "description": "When Notention finds matches for your notes — whether it's relevant notes, potential connections, or opportunities — it provides explanations showing why each match was made. These explanations help you understand the reasoning and decide whether to act on the match.",
-      "spotlight": { "enabled": true, "target": { "testId": "tab-matches" }, "style": "highlight", "position": "bottom" }
+      "spotlight": { "enabled": true, "target": { "testId": "note-section-matches-toggle" }, "style": "highlight", "position": "bottom" }
     },
     {
       "id": "step-2",
@@ -31,9 +31,9 @@
     {
       "id": "step-3",
       "type": "action",
-      "title": "Open Matches Tab",
-      "description": "Open the Matches tab in the note context pane, which opens beside the note",
-      "target": { "testId": "tab-matches" },
+      "title": "Open Matches",
+      "description": "Open the Matches section in the note context pane, which opens beside the note",
+      "target": { "testId": "note-section-matches-toggle" },
       "action": { "type": "click" }
     },
     {

@@ -2,7 +2,7 @@ import {test, expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {generateSecretKey} from 'nostr-tools';
 import {seed} from '../support/seed';
-import {openContextRail} from '../support/selectors';
+import {openContextRail, openRailSection} from '../support/selectors';
 import {RELAY_URL} from '../support/relay';
 import {isolateNetwork} from '../fixtures/routes';
 import {defaultSettings, demoNotes, noteWithDetails} from '../fixtures/workspace';
@@ -280,6 +280,9 @@ test('a note with no next step offers the action instead of telling', async ({pa
     const rail = page.getByRole('complementary', {name: 'Note context'});
     await openContextRail(page);
     await expect(rail).toBeVisible();
+    // No next step exists, so the Next section starts collapsed
+    // (TODO50 §2.3): drill down to reach its empty-state action.
+    await openRailSection(page, 'next');
 
     const addDetail = rail.getByRole('button', {name: 'Add detail'});
     await expect(addDetail).toBeVisible();

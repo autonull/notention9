@@ -1,6 +1,6 @@
 import {test, expect} from '@playwright/test';
 import {seed} from '../support/seed';
-import {openContextRail} from '../support/selectors';
+import {openContextRail, openRailSection} from '../support/selectors';
 import {isolateNetwork} from '../fixtures/routes';
 import {defaultSettings, property} from '../fixtures/workspace';
 import type {Note} from '../fixtures/workspace';
@@ -43,7 +43,7 @@ test('next steps strip appears on mobile note detail', async ({page}) => {
     await expect(page.getByTestId('note-title-input')).toBeVisible();
     await openContextRail(page);
     await expect(rail).toBeVisible({timeout: 15_000});
-    await rail.getByRole('tab', {name: 'Next'}).click();
+    await openRailSection(page, 'next');
 
     await expect(rail.locator('[data-testid="next-step-strip"]')).toBeVisible({timeout: 15_000});
     await expect(rail.locator('[data-testid^="next-step-card-"]').first()).toBeVisible();

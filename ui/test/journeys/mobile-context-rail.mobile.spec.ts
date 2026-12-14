@@ -1,6 +1,6 @@
 import {test, expect} from '@playwright/test';
 import {seed} from '../support/seed';
-import {openContextRail} from '../support/selectors';
+import {openContextRail, openRailSection} from '../support/selectors';
 import {defaultSettings, demoNotes} from '../fixtures/workspace';
 
 test.beforeEach(async ({page}) => {
@@ -22,13 +22,16 @@ test('mobile note detail is full-screen with a context sheet', async ({page}) =>
     const rail = page.getByRole('complementary', {name: 'Note context'});
     await openContextRail(page);
     await expect(rail).toBeVisible();
-    await expect(rail.getByRole('tab', {name: 'Next'})).toBeVisible();
-    await expect(rail.getByRole('tab', {name: 'Matches'})).toBeVisible();
-    await expect(rail.getByRole('tab', {name: 'Replies'})).toBeVisible();
-    await expect(rail.getByRole('tab', {name: 'Chat'})).toBeVisible();
+    // One list of expanding sections (TODO50 §2.3): every top-level
+    // item is visible as a header without drilling down first.
+    await expect(rail.getByTestId('note-section-next-toggle')).toBeVisible();
+    await expect(rail.getByTestId('note-section-matches-toggle')).toBeVisible();
+    await expect(rail.getByTestId('note-section-replies-toggle')).toBeVisible();
+    await expect(rail.getByTestId('note-chat-open')).toBeVisible();
 
-    await rail.getByRole('tab', {name: 'Matches'}).click();
-    await expect(rail.getByRole('tab', {name: 'Matches'})).toBeVisible();
+    await openRailSection(page, 'matches');
+    await expect(rail.getByTestId('note-section-matches-toggle')).toBeVisible();
+    await expect(rail.getByTestId('note-matches')).toBeVisible();
     await expect(rail.getByRole('button', {name: 'Respond'}).first()).toBeVisible();
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

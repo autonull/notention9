@@ -24,9 +24,9 @@
     {
       "id": "step-3",
       "type": "action",
-      "title": "Open the Chat Tab",
-      "description": "Click the 'Chat' tab in the note context pane",
-      "target": {"testId": "tab-chat"},
+      "title": "Open Chat",
+      "description": "Click 'Chat' in the note context pane to open the chat window",
+      "target": {"testId": "note-chat-open"},
       "action": {"type": "click"}
     },
     {

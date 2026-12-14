@@ -118,14 +118,15 @@ test('note-chat', async ({page}) => {
     await seed(page, {
         notes,
         settings: defaultSettings({nostr: {privkey, relays: [RELAY_URL]}}),
-        hash: '#/notes/demo-request-react?tab=chat',
+        hash: '#/notes/demo-request-react',
     });
     await openContextRail(page);
+    await page.getByTestId('note-chat-open').click();
     await expect(page.getByText('No messages yet.')).toBeVisible({timeout: 15_000});
     await snap(page, {
         area: 'note',
         state: 'chat',
-        description: 'Encrypted chat for a note contact, in the same rail.',
+        description: 'Encrypted chat for a note contact, opened from the rail as a modal.',
     });
 });
 

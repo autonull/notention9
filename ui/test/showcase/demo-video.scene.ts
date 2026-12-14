@@ -138,8 +138,8 @@ test('demo video: the loop from need to response', {tag: '@capture'}, async ({pa
 
     const rail = page.getByRole('complementary', {name: 'Note context'});
     await glideClick(page, page.getByTestId('context-toggle'));
-    await expect(rail.getByRole('tab', {name: 'Matches'})).toBeVisible({timeout: 15_000});
-    await glideClick(page, rail.getByRole('tab', {name: 'Matches'}));
+    await expect(rail.getByTestId('note-section-matches-toggle')).toBeVisible({timeout: 15_000});
+    await glideTo(page, rail.getByTestId('note-section-matches-toggle'));
     await expect(page.getByTestId('note-matches')).toBeVisible({timeout: 15_000});
     await expect(page.getByTestId('match-card').filter({hasText: 'React developer available'})).toBeVisible({timeout: 15_000});
     const railAxe = await new AxeBuilder({page})
@@ -271,11 +271,11 @@ test('demo video: the system tour', {tag: '@capture'}, async ({page, browser}) =
     await caption(page, 'Type a need — details are extracted for you');
     await hold(4000);
 
-    // the typed note is the open note: its Matches tab finds the offer
+    // the typed note is the open note: its Matches section finds the offer
     const rail = page.getByRole('complementary', {name: 'Note context'});
     await glideClick(page, page.getByTestId('context-toggle'));
-    await expect(rail.getByRole('tab', {name: 'Matches'})).toBeVisible({timeout: 15_000});
-    await glideClick(page, rail.getByRole('tab', {name: 'Matches'}));
+    await expect(rail.getByTestId('note-section-matches-toggle')).toBeVisible({timeout: 15_000});
+    await glideTo(page, rail.getByTestId('note-section-matches-toggle'));
     await expect(page.getByTestId('note-matches')).toBeVisible({timeout: 15_000});
     await expect(page.getByTestId('match-card').filter({hasText: 'React developer available'})).toBeVisible({timeout: 15_000});
     await expect(rail.getByRole('button', {name: /Respond/}).first()).toBeVisible({timeout: 15_000});
@@ -401,7 +401,7 @@ test('demo video: the system tour', {tag: '@capture'}, async ({page, browser}) =
     await expect(page.getByTestId('network-feed-item').first()).toBeHidden({timeout: 15_000});
 
     await glideClick(page, page.getByRole('button', {name: /^Looking for a React developer in Berlin/}).first());
-    await glideClick(page, rail.getByRole('tab', {name: 'Matches'}));
+    await glideTo(page, rail.getByTestId('note-section-matches-toggle'));
     const forkCard = page.getByTestId('match-card').filter({hasText: 'Fork of'}).first();
     await expect(forkCard).toBeVisible({timeout: 15_000});
     await caption(page, 'Discovered on the network, matched locally');

@@ -24,9 +24,9 @@
     {
       "id": "step-2",
       "type": "action",
-      "title": "Open Matches Tab",
-      "description": "Open the Matches tab in the note context pane, which opens beside the note",
-      "target": { "testId": "tab-matches" },
+      "title": "Open Matches",
+      "description": "Open the Matches section in the note context pane, which opens beside the note",
+      "target": { "testId": "note-section-matches-toggle" },
       "action": { "type": "click" }
     },
     {

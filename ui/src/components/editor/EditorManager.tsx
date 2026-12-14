@@ -322,6 +322,7 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
                             className="absolute inset-y-0 left-0 order-first border-t-0 lg:border-t"
                         />
                         <NoteContextRail
+                            key={dirtyNote.id}
                             note={dirtyNote}
                             model={nextStepsModel}
                             onOpenDrawer={handleOpenNextStepsDrawer}

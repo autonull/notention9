@@ -1,7 +1,7 @@
 import {test, expect} from '@playwright/test';
 import {generateSecretKey} from 'nostr-tools';
 import {seed} from '../support/seed';
-import {openContextRail} from '../support/selectors';
+import {openContextRail, openRailSection} from '../support/selectors';
 import {RELAY_URL} from '../support/relay';
 import {isolateNetwork} from '../fixtures/routes';
 import {defaultSettings, demoNotes} from '../fixtures/workspace';
@@ -31,7 +31,7 @@ test('respond to a match from the mobile context sheet', async ({page}) => {
     await expect(rail).toBeVisible();
 
     // Navigate to Matches tab in the sheet
-    await rail.getByRole('tab', {name: 'Matches'}).click();
+    await openRailSection(page, 'matches');
     await expect(page.getByTestId('note-matches')).toBeVisible();
 
     // Variant evidence: expanded-reason must render untruncated badges.
@@ -74,7 +74,7 @@ test('accept and complete a response on mobile', async ({page}) => {
 
     const rail = page.getByRole('complementary', {name: 'Note context'});
     await openContextRail(page);
-    await rail.getByRole('tab', {name: 'Matches'}).click();
+    await openRailSection(page, 'matches');
     await rail.getByRole('button', {name: /Respond/}).first().click();
     await expect(page.getByTestId('match-accept-button')).toBeVisible();
     await open(page, '#/notes/demo-request-react?tab=matches');
@@ -105,7 +105,7 @@ test('decline a response on mobile', async ({page}) => {
 
     const rail = page.getByRole('complementary', {name: 'Note context'});
     await openContextRail(page);
-    await rail.getByRole('tab', {name: 'Matches'}).click();
+    await openRailSection(page, 'matches');
     await rail.getByRole('button', {name: /Respond/}).first().click();
     await expect(page.getByTestId('match-decline-button')).toBeVisible();
     await open(page, '#/notes/demo-request-react?tab=matches');
@@ -124,7 +124,7 @@ test('view a response from the toast on mobile', async ({page}) => {
 
     const rail = page.getByRole('complementary', {name: 'Note context'});
     await openContextRail(page);
-    await rail.getByRole('tab', {name: 'Matches'}).click();
+    await openRailSection(page, 'matches');
     await rail.getByRole('button', {name: /Respond/}).first().click();
     await page.getByRole('button', {name: 'View response'}).click();
 

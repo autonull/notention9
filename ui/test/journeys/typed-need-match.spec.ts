@@ -1,7 +1,7 @@
 import {test, expect} from '@playwright/test';
 import {generateSecretKey} from 'nostr-tools';
 import {seed} from '../support/seed';
-import {openContextRail} from '../support/selectors';
+import {openContextRail, openRailSection} from '../support/selectors';
 import {RELAY_URL} from '../support/relay';
 import {isolateNetwork} from '../fixtures/routes';
 import {defaultSettings, demoNotes} from '../fixtures/workspace';
@@ -35,7 +35,7 @@ test('typed plain-English need finds the React offer and responds', async ({page
     const rail = page.getByRole('complementary', {name: 'Note context'});
     await openContextRail(page);
     await expect(rail).toBeVisible();
-    await rail.getByRole('tab', {name: 'Matches'}).click();
+    await openRailSection(page, 'matches');
     await expect(page.getByTestId('note-matches')).toBeVisible();
 
     const card = page.getByTestId('match-card').filter({hasText: 'React developer available'});

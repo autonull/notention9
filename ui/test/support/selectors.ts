@@ -27,6 +27,16 @@ export const openContextRail = async (page: Page) => {
     await page.getByRole('complementary', {name: 'Note context'}).waitFor({state: 'visible'});
 };
 
+/** Expand a context-rail section (TODO50 §2.3; idempotent like
+ *  openContextRail — sections with content start open, so never
+ *  blind-toggle). */
+export const openRailSection = async (page: Page, section: 'next' | 'matches' | 'replies') => {
+    const toggle = page.getByTestId(`note-section-${section}-toggle`);
+    if (await toggle.getAttribute('aria-expanded') === 'true') return;
+    await toggle.click();
+    await toggle.waitFor({state: 'visible'});
+};
+
 export const openSidebarView = async (page: Page) => {
     const toggle = page.getByTestId('sidebar-view-toggle');
     if (await toggle.getAttribute('aria-expanded') === 'true') return;

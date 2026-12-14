@@ -44,25 +44,46 @@ function revealSidebarControls(testId: string): void {
   if (toggle && toggle.getAttribute('aria-expanded') !== 'true') toggle.click();
 }
 
-// Testids rendered only inside the note context rail (TODO50 #4): the
-// rail is invocation-only now, so a guided step targeting one of these
-// opens it via the Context toggle (same polling contract as above).
+// Testids rendered only inside the note context rail (TODO50 #4/#8):
+// the rail is invocation-only and its sections are collapsed by
+// default, so a guided step targeting one of these opens the rail
+// via the Context toggle and expands the containing section (same
+// polling contract as above). Chat lives in a modal behind the
+// rail's chat summary row.
 const RAIL_TESTIDS = new Set([
-  'note-context-pane', 'note-matches', 'note-chat', 'note-replies',
+  'note-context-pane', 'note-matches', 'note-replies',
   'note-status', 'note-timeline', 'missing-detail-prompt',
-  'tab-next', 'tab-matches', 'tab-chat', 'tab-replies',
 ]);
-const RAIL_TABS = new Set(['next', 'matches', 'chat', 'replies']);
+
+function railSectionFor(target: HelpTarget): 'next' | 'matches' | 'replies' | 'chat' | 'rail' | null {
+  const {testId, selector} = target;
+  // Stepping onto a section toggle / the chat summary itself: open
+  // the rail only — the step's own click does the expanding.
+  if (testId === 'note-chat-open' || (testId !== undefined && /^note-section-(next|matches|replies)-toggle$/.test(testId))) return 'rail';
+  if (testId === 'note-chat' || (selector !== undefined && selector.includes('note-chat'))) return 'chat';
+  if (testId !== undefined) {
+    if (testId.startsWith('next-step')) return 'next';
+    if (testId.startsWith('match-') || (RAIL_TESTIDS.has(testId) && testId !== 'note-replies' && testId !== 'note-context-pane')) return 'matches';
+    if (testId === 'note-replies' || testId === 'note-reply-input') return 'replies';
+  }
+  if (selector !== undefined && ['note-matches', 'match-card'].some(hint => selector.includes(hint))) return 'matches';
+  return null;
+}
 
 function revealContextRail(target: HelpTarget): void {
-  const {testId, selector, role, name} = target;
-  const internal =
-    (testId !== undefined && (RAIL_TESTIDS.has(testId) || testId.startsWith('match-') || testId.startsWith('next-step'))) ||
-    (selector !== undefined && ['note-chat', 'note-matches', 'match-card'].some(hint => selector.includes(hint))) ||
-    (role === 'tab' && name !== undefined && RAIL_TABS.has(name.toLowerCase()));
-  if (!internal) return;
+  const section = railSectionFor(target);
+  if (!section && target.testId !== 'note-context-pane') return;
   const toggle = document.querySelector<HTMLElement>('[data-testid="context-toggle"]');
   if (toggle && toggle.getAttribute('aria-pressed') !== 'true') toggle.click();
+  if (!section || section === 'rail') return;
+  if (section === 'chat') {
+    if (!document.querySelector('[data-testid="note-chat"]')) {
+      document.querySelector<HTMLElement>('[data-testid="note-chat-open"]')?.click();
+    }
+    return;
+  }
+  const sectionToggle = document.querySelector<HTMLElement>(`[data-testid="note-section-${section}-toggle"]`);
+  if (sectionToggle && sectionToggle.getAttribute('aria-expanded') !== 'true') sectionToggle.click();
 }
 
 export interface HelpStepRendererProps {
