@@ -16,7 +16,9 @@ export interface RunOptions {
 }
 
 export function runOptimizeTest(options: RunOptions): { status: number | null; runId: string } {
-    const { runId, originalRunId, grep, testFile, env = {}, project = 'journeys' } = options;
+    // Optimize journey tests (`optimize: <id>`) live in the `optimize`
+    // Playwright project; `journeys` holds the hand-built specs.
+    const { runId, originalRunId, grep, testFile, env = {}, project = 'optimize' } = options;
 
     const testEnv = {
         ...process.env,
@@ -44,7 +46,7 @@ export function runOptimizeTest(options: RunOptions): { status: number | null; r
 }
 
 export function runOptimizeTestAsync(options: RunOptions): Promise<{ status: number | null; runId: string }> {
-    const { runId, originalRunId, grep, testFile, env = {}, project = 'journeys' } = options;
+    const { runId, originalRunId, grep, testFile, env = {}, project = 'optimize' } = options;
 
     const testEnv = {
         ...process.env,
