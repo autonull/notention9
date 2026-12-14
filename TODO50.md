@@ -8,20 +8,24 @@ append to it. TODO48 remains the preserved Development Opportunity
 Catalog (untouched). TODO47/TODO46/TODO45 remain frozen earlier
 history.
 
-**Status (#101, 2026-12-14):** all TODO49 engineering items are
-executed or tabled as blocked below. Two engineering candidates
-remain completable (§2); everything else waits on a human verdict,
-real-user sessions, or a Gate-3 decision (§3). A fundamental
-usability discussion is queued (§1) and reprioritizes this file
-before further engineering.
+**Status (#1, 2026-12-14):** all TODO49 engineering items are
+executed or tabled as blocked below. The completable queue is
+§2.0 notebook parity (slice 1 done; slices 2a/2b/3 next), then
+full `pnpm verify` (§2.2), then the llama.cpp provider (§2.1,
+measurement anytime); everything else waits on a human verdict,
+real-user sessions, or a Gate-3 decision (§3). The usability
+discussion (§1) is open: concerns are recorded as raised and
+reprioritize §2 before further engineering beyond §2.0.
 
 ## 1. Usability concerns (queued discussion)
 
-Raised by the user 2026-12-14 ("fundamental usability concerns"),
-deferred until this successor was drafted so decisions land in a
-lean file. No concerns or decisions are recorded yet — the table
-below is filled during the discussion, and §2/§3 are reprioritized
-from its outcomes.
+Raised by the user 2026-12-14 ("fundamental usability
+concerns"), deferred until this successor was drafted so
+decisions land in a lean file. **Discussion open:** the first
+concern is recorded and confirmed below; further concerns are
+expected. Record each as raised (date, concern, decision,
+affected section) and reprioritize §2 from the outcomes before
+starting engineering beyond the current §2.0 slice.
 
 | Date | Concern | Decision | Affects |
 |---|---|---|---|
@@ -35,6 +39,10 @@ first, Gemini opt-in only); the 0.8B local-model candidate is
 §2.1 below.
 
 ## 2. Engineering candidates (priority order)
+
+§2.0 slice 2a → slice 2b → §2.2 full verify → §2.0 slice 3
+voice / §2.1 provider (the §2.1 measurement step may run
+anytime; its provider implementation stays last).
 
 ### 2.0 Notebook-parity default surface (priority 1, from §1)
 
@@ -59,22 +67,37 @@ Nothing is removed; presentation is reorganized.
   Proof: `empty-notebook` journey 2/2, `two-client-relay`
   (empty-state CTA consumer) 2/2, optimize journey 1/1,
   `uisg check` CHECK OK after sync.
-- **Slice 2 (next): slim default chrome for a non-empty
-  notebook.** Behind one disclosure (e.g. a View menu in the
-  sidebar header): Arrange control, filter tabs with counts,
-  status line. Row metadata (type chip, relative date, trash
-  action) de-emphasized / hover-revealed. One search affordance
-  in the sidebar (header omni-search stays). Context rail
-  hidden until invoked (toggle, with an attention badge when a
-  match/response is waiting); rail/settings testids stay
-  reachable for journeys and help topics (executor waits,
-  TODO49 #99). **Exit:** default surface = list + search + new
-  + editor; guided (incl. chat/settings topics), completion,
-  capture-and-edit and golden-path journeys pass.
-- **Slice 3 (candidate): voice capture.** SpeechRecognition
-  dictation into the capture field/editor where supported
-  (Chromium), control hidden where unsupported. A
-  `MicrophoneIcon` asset exists; no implementation today.
+- **Slice 2a (next): slim sidebar chrome.** Behind one
+  disclosure (e.g. a View menu in the sidebar header; session
+  UI only, no new settings keys): Arrange control, filter tabs
+  with counts, status line. Row metadata (type chip, relative
+  date, trash action) de-emphasized / hover-revealed. Sidebar
+  keeps the single list-filter search (header omni-search
+  stays). Apply to list mode first; board/map/timeline keep
+  their bars until proven noisy. **Exit:** default non-empty
+  surface shows list + search + new only; disclosure reveals
+  the same controls/testids as today; journeys pass at desktop
+  and 390px (guided incl. chat topics, completion,
+  capture-and-edit, golden-path, axe-audit).
+- **Slice 2b: context rail on invocation.** Rail hidden by
+  default when a note opens; invoked via a labelled toggle
+  with an attention badge when a match/response is waiting.
+  Rail/settings testids stay reachable for journeys and help
+  topics (executor waits for late mounts, TODO49 #99).
+  **Exit:** editor opens rail-free; one invocation reveals
+  Next/Chat/Matches unchanged; guided + golden-path journeys
+  pass. Demo/showcase cuts are recaptured after 2b (they must
+  show the shipped default surface) before any T5 verdict is
+  requested (§3).
+- **Slice 3 (candidate, after full verify): voice capture.**
+  SpeechRecognition dictation into the capture field/editor
+  where supported (Chromium), control hidden where
+  unsupported. A `MicrophoneIcon` asset exists; no
+  implementation today. **Exit:** supported-path unit proof
+  (fake recognizer) + headless journey asserting the control
+  is absent where unsupported; no fake/stub affordances —
+  every visible action on first-run paths must really work
+  (sample-loader stub precedent, slice 1).
 
 ### 2.1 Localhost llama.cpp provider — measure first (S, then S/M)
 
@@ -100,15 +123,18 @@ OpenAI-compatible `http://localhost:8080/v1`.
    provider lands with unit + journey proof, or a recorded
    rejection with the numbers that decided it.
 
-### 2.2 Full `pnpm verify` (owed since TODO49 #91)
+### 2.2 Full `pnpm verify` (owed since TODO49 #91; after §2.0 slice 2)
 
-No continuation since #91 ran the full verify; only targeted
-lanes. Run it end-to-end and record the outcome here (counts,
-duration, failures dispositioned as fix candidates or recorded
-environmental). Expect hours-scale wall time on this box
-(TODO49 #92) and load-dependent journey flake — use the serial
-(`--workers=1`) strategy proven at TODO49 #100 when the box is
-loaded. **Exit:** verify exit code + counts recorded in §5 log.
+Sequenced after §2.0 slices 2a/2b: running it before would spend
+hours validating journeys the parity slices are about to
+retarget. No continuation since #91 ran the full verify; only
+targeted lanes. Run it end-to-end and record the outcome here
+(counts, duration, failures dispositioned as fix candidates or
+recorded environmental). Expect hours-scale wall time on this
+box (TODO49 #92) and load-dependent journey flake — use the
+serial (`--workers=1`) strategy proven at TODO49 #100 when the
+box is loaded. **Exit:** verify exit code + counts recorded in
+§5 log.
 
 ## 3. Blocked-on summary (owner matters; no row is startable now)
 
@@ -116,7 +142,7 @@ loaded. **Exit:** verify exit code + counts recorded in §5 log.
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked TODO49 #60) | per user/session: run shipped flows → Data tab export → `pnpm loop import-journal <artifact>` → `pnpm loop latency` | n>1 distribution before any baseline claim (currently seeded n=1, p50 0.7s) |
 | §1.7 Gate-3 items | Gate-3 decision (none recorded at #101) | record the decision in §4 first | decided scope, then scoped work |
-| §1.8 T5 re-verdict | user watching the current `demo-2026-12-13` cuts (local only) | record dated verdict + pacing/caption notes (TODO49 §1.8 T5 track) | verdict recorded before motion polish |
+| §1.8 T5 re-verdict | user watching demo cuts of the shipped default surface (recapture after §2.0 slice 2b; current `demo-2026-12-13` cuts predate it) | recapture, then record dated verdict + pacing/caption notes (TODO49 §1.8 T5 track) | verdict recorded before motion polish |
 | §1.8 live second-party coda | T5 verdict on the #81 second-browser coda | record dated verdict: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted TODO49 #52/#55) | revisit only with layout work | control reachable in a 390px journey |
 | Decision-1 resolver keep | a funded shipped consumer | grep obligation at context/profile continuations | named consumer + journey, or expiry decision |
@@ -157,6 +183,14 @@ Continuation log (this file):
   loader, shortcuts card off first screen, journey retarget,
   perf-harness testid click). Preceded by TODO49 #100/#101 and
   the TODO50 draft (`bab76d07`).
+- #2 (2026-12-14, plan audit; no code): completeness audit vs
+  TODO49 remaining items (all carried: §3 rows, §4 Gate-3, §5
+  acceptance, §6 commands); reconsolidated §2 — slice 2 split
+  into 2a (sidebar chrome) / 2b (rail invocation) with separate
+  desktop+390px exits, voice slice 3 sharpened (unsupported =
+  hidden, no stub actions), full verify sequenced after slice
+  2, T5 recapture-before-verdict sequencing, perf/optimize
+  journey commands added to §6, §1 discussion marked open.
 
 ## 6. Verification commands (current at #101; counts in TODO49 gate baseline)
 
@@ -179,6 +213,17 @@ pnpm --filter @notention/ui exec playwright test \
   --config test/playwright.config.ts \
   test/journeys/help-guided-actions.spec.ts \
   test/journeys/help-system-completion.spec.ts --reporter=list
+
+# Optimize journeys (registry-driven; rebuild optimize first when
+# journeys.ts changes — the runner reads dist):
+pnpm --filter @notention/optimize build
+pnpm --filter @notention/ui exec playwright test \
+  --config test/playwright.config.ts \
+  test/optimize/empty-state-network.journey.ts --reporter=list
+
+# Perf lane (preview on :4173 first; TTI/INP report SKIPPED — not
+# failed — when no preview/browser runs, TODO49 #90):
+pnpm perf:budget
 
 # Combined journeys+mobile in one invocation (--retries=0 for flakes;
 # add --workers=1 serial when the box is loaded — parallel runs
