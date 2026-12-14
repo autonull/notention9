@@ -332,6 +332,18 @@ export class StepExecutor {
           return { success: false, error: 'Element not found', shouldAutoAdvance: false };
         }
         scrollActedIntoView(acted, this.context.getVisibleBottom?.() ?? viewportBottom());
+        // Rail section toggles in topics mean "open this section"; the
+        // slice-1 rail defaults content-bearing sections open, so
+        // re-clicking an expanded toggle would close what the step
+        // exists to open (TODO50 §2.3 slice 2 guided fix).
+        const actedTestId = typeof acted.getAttribute === 'function' ? acted.getAttribute('data-testid') : null;
+        const alreadyOpenSection = actedTestId !== null
+            && actedTestId.startsWith('note-section-')
+            && actedTestId.endsWith('-toggle')
+            && acted.getAttribute?.('aria-expanded') === 'true';
+        if (alreadyOpenSection) {
+          return { success: true, shouldAutoAdvance: true };
+        }
         if (acted === fallback && acted.tagName === 'SELECT') {
           setNativeValue(acted, value ?? '');
           acted.dispatchEvent(new Event('input', { bubbles: true }));

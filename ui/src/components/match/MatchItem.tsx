@@ -78,6 +78,16 @@ export function MatchItem({
     const displayValues = (values: string[]): string =>
         humanizedValues ? formatPropertyValues(values) : values.join(', ');
     const score = Math.round(result.score * 100);
+    // Quiet row (TODO50 §2.3 slice 2): collapsed card is title + one-line
+    // why + primary action; score/direction/author, chips, conflicts, and
+    // missing/assumed detail live behind the explanation disclosure.
+    const why = result.summary || result.matches[0]?.reason;
+    const meta = [
+        `${score}% match`,
+        direction,
+        note.author && !isLocal ? `${note.author.slice(0, 8)}…` : undefined,
+    ].filter(Boolean).join(' · ');
+    const correctItems = result.unmet?.length ? result.unmet : result.missing?.map(p => ({key: p.key, reason: `Missing property: ${p.key}`})) ?? [];
     const followThrough = followThroughActions(receiptState);
     const [explanationsOpen, setExplanationsOpen] = React.useState(false);
 
@@ -98,27 +108,6 @@ export function MatchItem({
             data-uisg-variant={uisgVariant ?? undefined}
             data-uisg-value-variant={valueVariant ?? undefined}
         >
-            <div className="flex items-center gap-2">
-                <span className="text-[12px] font-semibold tabular-nums text-[var(--app-text-secondary)]">
-                    {score}%
-                </span>
-                <span className="text-[11px] text-[var(--app-faint)]">match</span>
-                {direction && (
-                    <span
-                        className="text-[11px] text-[var(--app-faint)]"
-                        title={direction === 'outgoing' ? 'Your note matches this one' : 'This note matches yours'}
-                    >
-                        · {direction}
-                    </span>
-                )}
-                {note.author && !isLocal && (
-                    <span className="ml-auto flex max-w-[9rem] items-center gap-1 truncate font-mono text-[11px] text-[var(--app-faint)]">
-                        <NetworkIcon className="h-3 w-3 shrink-0" />
-                        {note.author.slice(0, 8)}…
-                    </span>
-                )}
-            </div>
-
             <div className="min-w-0">
                 {onClick ? (
                     <button
@@ -134,9 +123,9 @@ export function MatchItem({
                         {heading}
                     </p>
                 )}
-                {result.summary && (
-                    <p className="mt-1 text-[11px] leading-4 text-[var(--app-muted)]" data-testid="match-summary">
-                        {result.summary}
+                {why && (
+                    <p className="mt-1 line-clamp-1 text-[11px] leading-4 text-[var(--app-muted)]" data-testid="match-summary">
+                        {why}
                     </p>
                 )}
                 {receiptEventId && (
@@ -144,48 +133,6 @@ export function MatchItem({
                         Receipt recorded · {receiptEventId.slice(0, 8)}
                     </p>
                 )}
-            </div>
-
-            <div className="flex flex-wrap gap-1" data-testid="match-explanations">
-                {result.matches.map((m, i) => (
-                    <MatchBadge key={`match-${i}`} match={m} expanded={expandedReason} />
-                ))}
-
-                {result.conflicts?.map((m, i) => (
-                    <span
-                        key={`conflict-${i}`}
-                        className="inline-flex items-center gap-1 rounded border border-[var(--app-line)] bg-[var(--app-raised)] px-1.5 py-0.5 text-[11px] text-[var(--app-muted)]"
-                        title={m.reason}
-                    >
-                        <XMarkIcon className="h-2.5 w-2.5 text-[var(--color-error-text)]/80" />
-                        {m.reason}
-                    </span>
-                ))}
-
-                {(result.unmet?.length ? result.unmet : result.missing?.map(p => ({key: p.key, reason: `Missing property: ${p.key}`})) ?? []).map((item, i) => (
-                    <button
-                        key={`missing-${i}`}
-                        type="button"
-                        onClick={(e) => { e.stopPropagation(); onCorrect?.(item.key); }}
-                        className="inline-flex items-center gap-1 rounded border border-dashed border-[var(--app-line-strong)] px-1.5 py-0.5 text-[11px] text-[var(--app-faint)] hover:text-[var(--app-text)]"
-                        title={item.reason}
-                        data-testid={`match-correct-${item.key}`}
-                    >
-                        <QuestionMarkCircleIcon className="h-2.5 w-2.5" />
-                        Missing: {item.key}
-                    </button>
-                ))}
-
-                {result.assumptions?.map((assumption, i) => (
-                    <span
-                        key={`assumption-${i}`}
-                        className="inline-flex items-center gap-1 rounded border border-dashed border-[var(--app-line)] px-1.5 py-0.5 text-[11px] text-[var(--app-muted)]"
-                        title={`${assumption.source} assumption (${Math.round(assumption.confidence * 100)}%)`}
-                    >
-                        <SparklesIcon className="h-2.5 w-2.5"/>
-                        Assumed: {assumption.key}
-                    </span>
-                ))}
             </div>
 
             <div className="flex items-center justify-between">
@@ -258,9 +205,14 @@ export function MatchItem({
                     className="animate-slide-in-down space-y-3 border-t border-[var(--app-line)] pt-3"
                     data-testid="match-explanation-details"
                 >
+                    <p className="flex items-center gap-1 text-[11px] text-[var(--app-muted)]">
+                        {note.author && !isLocal && <NetworkIcon className="h-3 w-3 shrink-0" />}
+                        <span title={direction === 'outgoing' ? 'Your note matches this one' : direction ? 'This note matches yours' : undefined}>{meta}</span>
+                    </p>
+                    <div className="space-y-3" data-testid="match-explanations">
                     <div className="space-y-2">
                         {result.matches.map((m, i) => (
-                            <MatchDetail key={`detail-${i}`} match={m} index={i} humanizedValues={humanizedValues} />
+                            <MatchDetail key={`detail-${i}`} match={m} index={i} humanizedValues={humanizedValues} expanded={expandedReason} />
                         ))}
                     </div>
 
@@ -276,10 +228,10 @@ export function MatchItem({
                                         <XMarkIcon className="h-3 w-3" />
                                         <span>{m.reason}</span>
                                     </div>
-                                    <div className="text-xs text-[var(--app-faint)] ml-4">
+                                    <div className="text-xs text-[var(--app-muted)] ml-4">
                                         Request: {m.requestProp.key} {m.requestProp.operator} {displayValues(m.requestProp.values)}
                                     </div>
-                                    <div className="text-xs text-[var(--app-faint)] ml-4">
+                                    <div className="text-xs text-[var(--app-muted)] ml-4">
                                         Offer: {m.offerProp.key} {m.offerProp.operator} {displayValues(m.offerProp.values)}
                                     </div>
                                 </div>
@@ -293,13 +245,13 @@ export function MatchItem({
                             {result.missing.map((p, i) => (
                                 <div
                                     key={`missing-detail-${i}`}
-                                    className="rounded border border-dashed border-[var(--app-line-strong)] bg-[var(--app-surface)] p-2 text-sm text-[var(--app-faint)]"
+                                    className="rounded border border-dashed border-[var(--app-line-strong)] bg-[var(--app-surface)] p-2 text-sm text-[var(--app-muted)]"
                                 >
                                     <div className="flex items-center gap-1">
                                         <QuestionMarkCircleIcon className="h-3 w-3" />
                                         Missing: {p.key}
                                     </div>
-                                    <div className="text-xs text-[var(--app-faint)] ml-4">
+                                    <div className="text-xs text-[var(--app-muted)] ml-4">
                                         Request expected: {p.key} {p.operator} {displayValues(p.values)}
                                     </div>
                                 </div>
@@ -307,69 +259,43 @@ export function MatchItem({
                         </div>
                     )}
 
+                    {correctItems.length > 0 && (
+                        <div className="flex flex-wrap gap-1">
+                            {correctItems.map((item, i) => (
+                                <button
+                                    key={`missing-${i}`}
+                                    type="button"
+                                    onClick={(e) => { e.stopPropagation(); onCorrect?.(item.key); }}
+                                    className="inline-flex items-center gap-1 rounded border border-dashed border-[var(--app-line-strong)] px-1.5 py-0.5 text-[11px] text-[var(--app-muted)] hover:text-[var(--app-text)]"
+                                    title={item.reason}
+                                    data-testid={`match-correct-${item.key}`}
+                                >
+                                    <QuestionMarkCircleIcon className="h-2.5 w-2.5" />
+                                    Missing: {item.key}
+                                </button>
+                            ))}
+                        </div>
+                    )}
+
+                    {result.assumptions && result.assumptions.length > 0 && (
+                        <div className="space-y-1">
+                            {result.assumptions.map((assumption, i) => (
+                                <p key={`assumption-${i}`} className="flex items-center gap-1 text-[11px] text-[var(--app-muted)]" title={`${assumption.source} assumption (${Math.round(assumption.confidence * 100)}%)`}>
+                                    <SparklesIcon className="h-2.5 w-2.5 shrink-0" />
+                                    Assumed: {assumption.key}
+                                </p>
+                            ))}
+                        </div>
+                    )}
+                    </div>
+
                 </div>
             )}
         </div>
     );
 }
 
-const MatchBadge: React.FC<{ match: PropertyMatch; expanded?: boolean }> = ({ match, expanded = false }) => {
-    const type = match.details?.type || 'unknown';
-    const details = match.details;
-    const key = match.requestProp.key;
-    const offerValue = formatPropertyValue(match.offerProp.values[0] ?? '');
-    const requestRange = formatPropertyRange(match.requestProp.values);
-    let icon: React.ReactNode = null;
-    let text = match.reason;
-
-    switch (type) {
-        case 'alias':
-            icon = <TagIcon className="h-2.5 w-2.5" />;
-            text = `${key} ≈ ${offerValue}`;
-            break;
-        case 'fuzzy':
-            icon = <SparklesIcon className="h-2.5 w-2.5" />;
-            text = `${key} ≈ ${offerValue}`;
-            break;
-        case 'range':
-            text = `${key} ${details?.valueMatch === 'out' ? 'outside' : 'within'} ${requestRange}`;
-            break;
-        case 'date':
-            icon = <ClockIcon className="h-2.5 w-2.5" />;
-            text = `${key} ${offerValue}`;
-            break;
-        case 'partial':
-            icon = <ExclamationTriangleIcon className="h-2.5 w-2.5" />;
-            text = match.requestProp.operator === 'contains'
-                ? `${key} contains ${offerValue}`
-                : match.requestProp.operator === 'excludes'
-                    ? `${key} excludes ${offerValue}`
-                    : `${key}: ${offerValue}`;
-            break;
-        case 'substring':
-            icon = <ExclamationTriangleIcon className="h-2.5 w-2.5" />;
-            text = match.requestProp.operator === 'contains'
-                ? `${key} contains ${offerValue}`
-                : `${key}: ${offerValue}`;
-            break;
-        case 'exact':
-            icon = <CheckCircleIcon className="h-2.5 w-2.5" />;
-            text = `${key}: ${offerValue}`;
-            break;
-    }
-
-    return (
-        <span
-            className="inline-flex items-center gap-1 rounded border border-[var(--app-line)] bg-[var(--app-raised)] px-1.5 py-0.5 text-[11px] text-[var(--app-muted)]"
-            title={match.reason}
-        >
-            {icon}
-            <span className={expanded ? 'whitespace-normal break-words' : 'truncate'} data-uisg-expanded={expanded || undefined}>{text}</span>
-        </span>
-    );
-};
-
-const MatchDetail: React.FC<{ match: PropertyMatch; index: number; humanizedValues?: boolean | undefined }> = ({ match, index, humanizedValues }) => {
+const MatchDetail: React.FC<{ match: PropertyMatch; index: number; humanizedValues?: boolean | undefined; expanded?: boolean | undefined }> = ({ match, index, humanizedValues, expanded = false }) => {
     const displayValues = (values: string[]): string =>
         humanizedValues ? formatPropertyValues(values) : values.join(', ');
     const type = match.details?.type || 'unknown';
@@ -422,10 +348,10 @@ const MatchDetail: React.FC<{ match: PropertyMatch; index: number; humanizedValu
             <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-1.5">
                     <span className="text-sm font-medium text-[var(--app-text-secondary)]">{typeLabel}</span>
-                    <span className="text-xs text-[var(--app-faint)] uppercase">{type}</span>
+                    <span className="text-xs text-[var(--app-muted)] uppercase">{type}</span>
                 </div>
-                <div className="text-meta text-[var(--app-muted)] mt-0.5">{detailText}</div>
-                <div className="text-xs text-[var(--app-faint)] mt-1 font-mono">
+                <div className={`text-meta text-[var(--app-muted)] mt-0.5${expanded ? ' whitespace-normal break-words' : ''}`} data-uisg-expanded={expanded || undefined}>{detailText}</div>
+                <div className="text-xs text-[var(--app-muted)] mt-1 font-mono">
                     Request: {match.requestProp.key} {match.requestProp.operator} {displayValues(match.requestProp.values)}
                     {' · '}
                     Offer: {match.offerProp.key} {match.offerProp.operator} {displayValues(match.offerProp.values)}

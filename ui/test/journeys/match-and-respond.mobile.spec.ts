@@ -34,18 +34,22 @@ test('respond to a match from the mobile context sheet', async ({page}) => {
     await openRailSection(page, 'matches');
     await expect(page.getByTestId('note-matches')).toBeVisible();
 
-    // Variant evidence: expanded-reason must render untruncated badges.
+    // Variant evidence: expanded-reason must render untruncated detail
+    // text (TODO50 §2.3 slice 2 moved match detail behind the disclosure).
     if (process.env.NOTENTION_UISG_VARIANT_SURFACE_MATCH_CARD === 'expanded-reason') {
+        const handToggle = page.getByTestId('match-explanation-toggle').first();
+        if (await handToggle.count()) await handToggle.click();
         await expect(page.locator('[data-uisg-variant="expanded-reason"]')).toBeVisible();
         await expect(page.locator('[data-uisg-expanded="true"]')).not.toHaveCount(0);
     }
 
     // Variant evidence: value-humanized formats detail values for reading
-    // (§3.2). The rail renders the generated MatchCard, whose match lines
+    // (§3.2). The rail renders the generated MatchCard, whose detail lines
     // show the demo location prop: humanized drops the raw coordinate dump.
     if (process.env.NOTENTION_UISG_VARIANT_SURFACE_PROPERTYEDITOR === 'value-humanized') {
         const card = page.getByTestId('match-card').first();
         await expect(card).toHaveAttribute('data-uisg-value-variant', 'value-humanized');
+        await card.getByTestId('match-card-explanation-toggle').click();
         await expect(card).toContainText('52.52, 13.405');
         await expect(card).not.toContainText('52.52000');
     }

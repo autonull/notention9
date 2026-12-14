@@ -26,33 +26,40 @@ const mockMatch = {
 };
 
 describe('MatchCard (generated)', () => {
-    it('renders match card with title and score', () => {
+    // Quiet row (TODO50 §2.3 slice 2): collapsed card shows title +
+    // one-line why + primary action; score, type, and the full
+    // match/conflict/missing breakdown sit behind the disclosure.
+    it('renders a quiet row: title and one-line why, score behind details', () => {
         render(<MatchCard match={mockMatch} isLocal={false} />);
         expect(screen.getByTestId('match-card')).toBeInTheDocument();
         expect(screen.getByText('Test Note')).toBeInTheDocument();
+        expect(screen.getByTestId('match-summary')).toHaveTextContent(/Exact Match/);
+        expect(screen.queryByText('Score: 85%')).not.toBeInTheDocument();
+        fireEvent.click(screen.getByTestId('match-card-explanation-toggle'));
         expect(screen.getByText('Score: 85%')).toBeInTheDocument();
-    });
-
-    it('shows match type badge', () => {
-        render(<MatchCard match={mockMatch} isLocal={false} />);
         expect(screen.getByText('Request')).toBeInTheDocument();
     });
 
-    it('shows matches with reasons', () => {
+    it('shows matches with reasons in details', () => {
         render(<MatchCard match={mockMatch} isLocal={false} />);
-        expect(screen.getByText('Exact Match')).toBeInTheDocument();
-        expect(screen.getByText('Cross Key Match')).toBeInTheDocument();
+        fireEvent.click(screen.getByTestId('match-card-explanation-toggle'));
+        expect(screen.getByText('(Exact Match)')).toBeInTheDocument();
+        expect(screen.getByText('(Cross Key Match)')).toBeInTheDocument();
     });
 
-    it('shows conflicts', () => {
+    it('shows conflicts in details', () => {
         render(<MatchCard match={mockMatch} isLocal={false} />);
-        expect(screen.getByText('Value Mismatch')).toBeInTheDocument();
+        expect(screen.queryByText(/expected 50/)).not.toBeInTheDocument();
+        fireEvent.click(screen.getByTestId('match-card-explanation-toggle'));
+        expect(screen.getByText(/Value Mismatch/)).toBeInTheDocument();
         expect(screen.getByText(/expected 50/)).toBeInTheDocument();
     });
 
-    it('shows missing properties', () => {
+    it('shows missing properties in details', () => {
         render(<MatchCard match={mockMatch} isLocal={false} />);
-        expect(screen.getByTestId('match-card')).toHaveTextContent(/Missing/);
+        expect(screen.getByTestId('match-card')).not.toHaveTextContent(/certification/);
+        fireEvent.click(screen.getByTestId('match-card-explanation-toggle'));
+        expect(screen.getByTestId('match-card')).toHaveTextContent(/MISSING/);
         expect(screen.getByTestId('match-card')).toHaveTextContent(/certification/);
     });
 
@@ -77,8 +84,8 @@ describe('MatchCard (generated)', () => {
         expect(screen.getByTestId('match-card-explanation-details').parentElement?.tagName).toBe('ARTICLE');
     });
 
-    it('strips HTML tags from note content excerpt', () => {
-        render(<MatchCard match={{...mockMatch, note: {...mockMatch.note, content: '<p>Frontend developer available</p>'}}} isLocal={false} />);
+    it('strips HTML tags from note content excerpt when no summary or matches', () => {
+        render(<MatchCard match={{...mockMatch, note: {...mockMatch.note, content: '<p>Frontend developer available</p>'}, result: {...mockMatch.result, matches: [], conflicts: [], missing: []}}} isLocal={false} />);
         expect(screen.getByText('Frontend developer available')).toBeInTheDocument();
         expect(screen.queryByText(/<p>/)).not.toBeInTheDocument();
     });

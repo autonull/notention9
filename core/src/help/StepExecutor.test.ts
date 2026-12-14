@@ -261,6 +261,33 @@ describe('StepExecutor click fallbackTarget', () => {
         expect(await executor.executeCurrentStep()).toMatchObject({success: false, error: 'Element not found'});
     });
 
+    it('does not re-click an already-open rail section toggle (TODO50 §2.3 slice 2)', async () => {
+        const toggle = {
+            click: vi.fn(),
+            tagName: 'BUTTON',
+            offsetParent: {},
+            getClientRects: () => [{}],
+            getAttribute: (name: string) => name === 'data-testid' ? 'note-section-matches-toggle' : name === 'aria-expanded' ? 'true' : null,
+        };
+        const executor = new StepExecutor(
+            {getTopic: () => ({
+                ...topic,
+                steps: [{
+                    id: 'step-1',
+                    type: 'action',
+                    title: 'Open Matches',
+                    description: 'Open Matches',
+                    target: {testId: 'note-section-matches-toggle'},
+                    action: {type: 'click'},
+                }],
+            })} as never,
+            {findElement: () => toggle as never},
+        );
+        await executor.startTopic('test-topic');
+        expect((await executor.executeCurrentStep()).success).toBe(true);
+        expect(toggle.click).not.toHaveBeenCalled();
+    });
+
     it('waits for a late-mounted primary instead of failing (#99)', async () => {
         const primary = button(true);
         let lookups = 0;

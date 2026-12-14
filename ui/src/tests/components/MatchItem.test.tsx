@@ -74,6 +74,48 @@ describe('MatchItem ergonomics', () => {
         });
     });
 
+    it('collapses to title + one-line why until details open (TODO50 §2.3 slice 2)', () => {
+        const rich = {
+            note: {id: 'offer-2', title: 'Quiet row note', content: '', tags: [], properties: []},
+            result: {
+                score: 0.93,
+                matches: [{
+                    requestProp: {key: 'skill', operator: 'contains', values: ['react']},
+                    offerProp: {key: 'skill', operator: 'contains', values: ['react']},
+                    reason: 'skill matches',
+                    details: {type: 'exact'},
+                }],
+                conflicts: [{
+                    requestProp: {key: 'rate', operator: 'lte', values: ['50']},
+                    offerProp: {key: 'rate', operator: 'eq', values: ['75']},
+                    reason: 'value mismatch',
+                    details: {type: 'exact'},
+                }],
+                missing: [{key: 'availability', operator: 'is', values: ['weekends']}],
+                assumptions: [{key: 'location', value: 'Berlin', confidence: 0.7, source: 'inferred'}],
+                summary: 'Matched 1 of 2 requirements',
+            },
+            direction: 'outgoing',
+        } as unknown as ScoredMatch;
+        const onCorrect = vi.fn();
+        const {getByTestId, queryByTestId} = render(<MatchItem match={rich} isLocal onClick={vi.fn()} onCorrect={onCorrect}/>);
+
+        expect(getByTestId('match-open')).toHaveTextContent('Quiet row note');
+        expect(getByTestId('match-summary')).toHaveTextContent('Matched 1 of 2 requirements');
+        expect(queryByTestId('match-explanations')).not.toBeInTheDocument();
+        expect(queryByTestId('match-correct-availability')).not.toBeInTheDocument();
+        expect(document.body).not.toHaveTextContent('93% match');
+        expect(document.body).not.toHaveTextContent('value mismatch');
+
+        fireEvent.click(getByTestId('match-explanation-toggle'));
+        expect(getByTestId('match-explanations')).toBeInTheDocument();
+        expect(getByTestId('match-explanation-details')).toHaveTextContent('93% match');
+        expect(getByTestId('match-explanation-details')).toHaveTextContent('value mismatch');
+        expect(getByTestId('match-explanation-details')).toHaveTextContent('Assumed: location');
+        fireEvent.click(getByTestId('match-correct-availability'));
+        expect(onCorrect).toHaveBeenCalledWith('availability');
+    });
+
     it('keeps Respond from opening the note', () => {
         const onClick = vi.fn();
         const onRespond = vi.fn();

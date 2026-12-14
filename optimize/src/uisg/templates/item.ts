@@ -12,8 +12,7 @@ export const itemTemplate = new (class extends BaseTemplate {
         'import React, { useState } from \'react\';',
         'import { cn } from \'../../utils/ui\';',
         'import { Button } from \'../ui/Button\';',
-        'import { tone } from \'../../styles/tone\';',
-        'import { CheckCircleIcon, XCircleIcon, InfoIcon, ChevronDownIcon, ExternalLinkIcon, MessageSquareIcon, UserPlusIcon } from \'../ui/icons\';',
+        'import { ChevronDownIcon, ExternalLinkIcon, MessageSquareIcon, UserPlusIcon } from \'../ui/icons\';',
         'import type { Note, ScoredMatch, PropertyMatch, Property } from \'@notention/core\';',
         'import { formatPropertyValues } from \'../../utils/propertyDisplay\';',
         'import { getSelectedVariant } from \'../../dev/generatedMatchCard\';',
@@ -39,6 +38,7 @@ interface ${componentName}Props {
         note: { id: string; title?: string; content?: string; author?: string };
         result: {
             score: number;
+            summary?: string | undefined;
             matches: PropertyMatch[];
             conflicts?: PropertyMatch[] | undefined;
             missing?: Property[] | undefined;
@@ -62,13 +62,6 @@ const MATCH_TYPE_LABELS: Record<string, string> = {
     note: 'Note',
 };
 
-const MATCH_TYPE_TONES: Record<string, keyof typeof tone> = {
-    request: 'accent',
-    offer: 'success',
-    event: 'warning',
-    note: 'neutral',
-};
-
 function formatExplanationReason(reason: string): string {
     return reason
         .split('_')
@@ -89,8 +82,6 @@ export function ${componentName}({
 }: ${componentName}Props) {
     const { note, result, direction } = match;
     const matchType = direction ?? 'note';
-    const matchTone = MATCH_TYPE_TONES[matchType] ?? 'neutral';
-    const t = tone[matchTone];
 
     const [showExplanation, setShowExplanation] = useState(false);
 
@@ -100,13 +91,20 @@ export function ${componentName}({
     const displayValues = (values: string[]): string =>
         valueVariant === 'value-humanized' ? formatPropertyValues(values) : values.join(', ');
 
+    // Quiet row (TODO50 \u00a72.3 slice 2): collapsed card is title + one-line
+    // why + primary action; score/type and match/conflict/missing detail
+    // live behind the explanation disclosure (View moves there too).
+    const firstMatch = result.matches[0];
+    const why = result.summary
+        || (firstMatch ? firstMatch.requestProp.key + ' ' + firstMatch.requestProp.operator + ' ' + displayValues(firstMatch.requestProp.values) + (firstMatch.reason ? ' \u2014 ' + formatExplanationReason(firstMatch.reason) : '') : undefined)
+        || note.content?.replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim()
+        || undefined;
+
     return (
         <article
             className={cn(
-                'group relative rounded-lg border bg-[var(--app-surface)] p-4 transition-all',
-                'hover:border-[var(--app-line-strong)] hover:shadow-lg',
-                t.border,
-                'data-[selected=true]:border-[var(--app-accent)] data-[selected=true]:ring-1 data-[selected=true]:ring-[var(--app-accent)]',
+                'group relative rounded-lg border border-[var(--app-line)] bg-[var(--app-surface)] p-2.5 transition-colors',
+                'hover:border-[var(--app-line-strong)]',
                 onClick && 'cursor-pointer'
             )}
             data-testid="${testId}"
@@ -116,122 +114,56 @@ export function ${componentName}({
             tabIndex={onClick ? 0 : undefined}
             onKeyDown={onClick ? e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(); }} : undefined}
         >
-            <div className="flex items-start gap-3">
-                <div className={cn('flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-[var(--app-text-on-accent)] text-xs font-medium', t.surface)}>
-                    {note.title?.[0]?.toUpperCase() ?? '?'}
-                </div>
+            <div className="min-w-0">
+                {note.title && (
+                    <h4 className="truncate text-[12px] font-medium leading-4 text-[var(--app-text-secondary)]">{note.title}</h4>
+                )}
+                {why && (
+                    <p className="mt-1 line-clamp-1 text-[11px] leading-4 text-[var(--app-muted)]" data-testid="match-summary">{why}</p>
+                )}
+            </div>
 
-                <div className="flex-1 min-w-0">
-                    <div className="flex items-start justify-between gap-2">
-                        <div className="flex-1 min-w-0">
-                            {note.title && (
-                                <h4 className="font-medium text-[var(--app-text)] truncate">{note.title}</h4>
-                            )}
-                            <div className="mt-1 flex items-center gap-2 text-[11px] text-[var(--app-muted)]">
-                                <span className={cn('px-1.5 py-0.5 rounded text-xs font-medium', t.border, t.surface, t.text)}>
-                                    {MATCH_TYPE_LABELS[matchType] ?? matchType}
-                                </span>
-                                {result.score !== undefined && (
-                                    <span className="font-mono">Score: {Math.round(result.score * 100)}%</span>
-                                )}
-                            </div>
-                        </div>
-                    </div>
+            <div className="mt-2 flex items-center justify-between">
+                <button
+                    type="button"
+                    onClick={() => { setShowExplanation(!showExplanation); onExplanation?.(showExplanation ? 'dismissed' : 'explained'); }}
+                    className="inline-flex items-center gap-1 rounded px-1 py-0.5 text-[11px] text-[var(--app-muted)] transition-colors hover:text-[var(--app-text)]"
+                    data-testid="${testId}-explanation-toggle"
+                    aria-expanded={showExplanation}
+                    aria-controls="${testId}-explanation-details"
+                >
+                    {showExplanation ? 'Hide details' : 'Why this match?'}
+                    <ChevronDownIcon className={cn('w-3 h-3 transition-transform', showExplanation && 'rotate-180')} />
+                </button>
 
-                    {note.content && (
-                        <p className="mt-2 line-clamp-2 text-sm text-[var(--app-text-secondary)]">{note.content.replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim()}</p>
+                <div className="flex gap-1.5">
+                    {!isLocal && !isContact && onConnect && (
+                        <Button size="sm" variant="secondary" onClick={onConnect} data-testid="${testId}-connect-button">
+                            <UserPlusIcon className="w-3 h-3" />
+                            Connect
+                        </Button>
                     )}
-
-                    <div className="mt-3 space-y-2">
-                        {result.matches.length > 0 && (
-                            <div>
-                                <div className="flex items-center gap-1 text-[11px] font-medium text-[var(--app-text-secondary)]">
-                                    <CheckCircleIcon className="w-3 h-3 text-[var(--color-success)]" />
-                                    <span>Matches ({result.matches.length})</span>
-                                </div>
-                                <div className="ml-4 space-y-1">
-                                    {result.matches.map((m, i) => (
-                                        <div key={i} className="text-[12px] text-[var(--app-text-secondary)]">
-                                            <span className="font-mono">{m.requestProp.key}</span>
-                                            <span className="mx-1">{m.requestProp.operator}</span>
-                                            <span>{displayValues(m.requestProp.values)}</span>
-                                            {m.reason && (
-                                                <span className="ml-2 px-1.5 py-0.5 rounded text-xs bg-[var(--app-raised)]">
-                                                    {formatExplanationReason(m.reason)}
-                                                </span>
-                                            )}
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        )}
-
-                        {result.conflicts && result.conflicts.length > 0 && (
-                            <div>
-                                <div className="flex items-center gap-1 text-[11px] font-medium text-[var(--color-danger)]">
-                                    <XCircleIcon className="w-3 h-3" />
-                                    <span>Conflicts ({result.conflicts.length})</span>
-                                </div>
-                                <div className="ml-4 space-y-1">
-                                    {result.conflicts.map((c, i) => (
-                                        <div key={i} className="text-[12px] text-[var(--color-danger)]">
-                                            <span className="font-mono">{c.requestProp.key}</span>
-                                            <span className="mx-1">{c.requestProp.operator}</span>
-                                            <span>expected {displayValues(c.requestProp.values)}</span>
-                                            <span className="ml-1">≠</span>
-                                            <span>{displayValues(c.offerProp.values)}</span>
-                                            {c.reason && (
-                                                <span className="ml-2 px-1.5 py-0.5 rounded text-xs bg-[var(--app-raised)]">
-                                                    {formatExplanationReason(c.reason)}
-                                                </span>
-                                            )}
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        )}
-
-                        {result.missing && result.missing.length > 0 && (
-                            <div>
-                                <div className="flex items-center gap-1 text-[11px] font-medium text-[var(--color-warning)]">
-                                    <InfoIcon className="w-3 h-3" />
-                                    <span>Missing ({result.missing.length})</span>
-                                </div>
-                                <div className="ml-4 space-y-1">
-                                    {result.missing.map((m, i) => (
-                                        <div key={i} className="text-[12px] text-[var(--color-warning)]">
-                                            <span className="font-mono">{m.key}</span>
-                                            <span className="mx-1">{m.operator}</span>
-                                            <span>{displayValues(m.values)}</span>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        )}
-                    </div>
-                </div>
-
-                <div className="flex flex-col items-end gap-1">
-                    <button
-                        type="button"
-                        onClick={() => { setShowExplanation(!showExplanation); onExplanation?.(showExplanation ? 'dismissed' : 'explained'); }}
-                        className={cn(
-                            'p-1 rounded transition-colors hover:bg-[var(--app-raised)]',
-                            showExplanation && 'bg-[var(--app-raised)]'
-                        )}
-                        data-testid="${testId}-explanation-toggle"
-                        aria-expanded={showExplanation}
-                        aria-controls="${testId}-explanation-details"
-                        aria-label={showExplanation ? 'Hide explanation' : 'Show explanation'}
-                    >
-                        <ChevronDownIcon className={cn('w-4 h-4 text-[var(--app-muted)] transition-transform', showExplanation && 'rotate-180')} />
-                    </button>
-
+                    {!isLocal && isContact && onChat && (
+                        <Button size="sm" variant="secondary" onClick={onChat} data-testid="${testId}-chat-button">
+                            <MessageSquareIcon className="w-3 h-3" />
+                            Chat
+                        </Button>
+                    )}
+                    {isLocal && onRespond && (
+                        <Button size="sm" variant="primary" onClick={onRespond} data-testid="${testId}-respond-button">
+                            Respond
+                        </Button>
+                    )}
                 </div>
             </div>
 
             {showExplanation && (
                 <div id="${testId}-explanation-details" data-testid="${testId}-explanation-details" className="mt-3 w-full p-3 rounded bg-[var(--app-raised)] border border-[var(--app-line)] text-[11px] text-[var(--app-text-secondary)]">
+                    <div className="mb-1 flex items-center gap-2 text-[var(--app-muted)]">
+                        <span>Score: {Math.round(result.score * 100)}%</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{MATCH_TYPE_LABELS[matchType] ?? matchType}</span>
+                    </div>
                     <div className="font-medium text-[var(--app-text)] mb-1">How this match works</div>
                     <div className="space-y-1">
                         {result.matches.map((m, i) => (
@@ -246,7 +178,7 @@ export function ${componentName}({
                         ))}
                         {result.conflicts?.map((c, i) => (
                             <div key={i} className="text-[var(--color-danger)]">
-                                CONFLICT: <span className="font-mono">{c.requestProp.key}</span> expected {displayValues(c.requestProp.values)} but got {displayValues(c.offerProp.values)}
+                                CONFLICT: <span className="font-mono">{c.requestProp.key}</span> expected {displayValues(c.requestProp.values)} but got {displayValues(c.offerProp.values)}{c.reason && <span className="ml-2">({formatExplanationReason(c.reason)})</span>}
                             </div>
                         ))}
                         {result.missing?.map((m, i) => (
@@ -255,34 +187,16 @@ export function ${componentName}({
                             </div>
                         ))}
                     </div>
+                    {onView && (
+                        <div className="mt-2">
+                            <Button size="sm" variant="ghost" onClick={onView} data-testid="${testId}-view-button">
+                                <ExternalLinkIcon className="w-3 h-3" />
+                                View
+                            </Button>
+                        </div>
+                    )}
                 </div>
             )}
-
-            <div className="mt-4 flex items-center gap-2 pt-3 border-t border-[var(--app-line)]">
-                {!isLocal && !isContact && onConnect && (
-                    <Button size="sm" variant="secondary" onClick={onConnect} data-testid="${testId}-connect-button">
-                        <UserPlusIcon className="w-3 h-3" />
-                        Connect
-                    </Button>
-                )}
-                {!isLocal && isContact && onChat && (
-                    <Button size="sm" variant="secondary" onClick={onChat} data-testid="${testId}-chat-button">
-                        <MessageSquareIcon className="w-3 h-3" />
-                        Chat
-                    </Button>
-                )}
-                {isLocal && onRespond && (
-                    <Button size="sm" variant="primary" onClick={onRespond} data-testid="${testId}-respond-button">
-                        Respond
-                    </Button>
-                )}
-                {onView && (
-                    <Button size="sm" variant="ghost" onClick={onView} data-testid="${testId}-view-button">
-                        <ExternalLinkIcon className="w-3 h-3" />
-                        View
-                    </Button>
-                )}
-            </div>
         </article>
     );
 }
@@ -318,33 +232,40 @@ const mockMatch = {
 };
 
 describe('${componentName} (generated)', () => {
-    it('renders match card with title and score', () => {
+    // Quiet row (TODO50 \u00a72.3 slice 2): collapsed card shows title +
+    // one-line why + primary action; score, type, and the full
+    // match/conflict/missing breakdown sit behind the disclosure.
+    it('renders a quiet row: title and one-line why, score behind details', () => {
         render(<${componentName} match={mockMatch} isLocal={false} />);
         expect(screen.getByTestId('${testId}')).toBeInTheDocument();
         expect(screen.getByText('Test Note')).toBeInTheDocument();
+        expect(screen.getByTestId('match-summary')).toHaveTextContent(/Exact Match/);
+        expect(screen.queryByText('Score: 85%')).not.toBeInTheDocument();
+        fireEvent.click(screen.getByTestId('${testId}-explanation-toggle'));
         expect(screen.getByText('Score: 85%')).toBeInTheDocument();
-    });
-
-    it('shows match type badge', () => {
-        render(<${componentName} match={mockMatch} isLocal={false} />);
         expect(screen.getByText('Request')).toBeInTheDocument();
     });
 
-    it('shows matches with reasons', () => {
+    it('shows matches with reasons in details', () => {
         render(<${componentName} match={mockMatch} isLocal={false} />);
-        expect(screen.getByText('Exact Match')).toBeInTheDocument();
-        expect(screen.getByText('Cross Key Match')).toBeInTheDocument();
+        fireEvent.click(screen.getByTestId('${testId}-explanation-toggle'));
+        expect(screen.getByText('(Exact Match)')).toBeInTheDocument();
+        expect(screen.getByText('(Cross Key Match)')).toBeInTheDocument();
     });
 
-    it('shows conflicts', () => {
+    it('shows conflicts in details', () => {
         render(<${componentName} match={mockMatch} isLocal={false} />);
-        expect(screen.getByText('Value Mismatch')).toBeInTheDocument();
+        expect(screen.queryByText(/expected 50/)).not.toBeInTheDocument();
+        fireEvent.click(screen.getByTestId('${testId}-explanation-toggle'));
+        expect(screen.getByText(/Value Mismatch/)).toBeInTheDocument();
         expect(screen.getByText(/expected 50/)).toBeInTheDocument();
     });
 
-    it('shows missing properties', () => {
+    it('shows missing properties in details', () => {
         render(<${componentName} match={mockMatch} isLocal={false} />);
-        expect(screen.getByTestId('${testId}')).toHaveTextContent(/Missing/);
+        expect(screen.getByTestId('${testId}')).not.toHaveTextContent(/certification/);
+        fireEvent.click(screen.getByTestId('${testId}-explanation-toggle'));
+        expect(screen.getByTestId('${testId}')).toHaveTextContent(/MISSING/);
         expect(screen.getByTestId('${testId}')).toHaveTextContent(/certification/);
     });
 
@@ -369,8 +290,8 @@ describe('${componentName} (generated)', () => {
         expect(screen.getByTestId('${testId}-explanation-details').parentElement?.tagName).toBe('ARTICLE');
     });
 
-    it('strips HTML tags from note content excerpt', () => {
-        render(<${componentName} match={{...mockMatch, note: {...mockMatch.note, content: '<p>Frontend developer available</p>'}}} isLocal={false} />);
+    it('strips HTML tags from note content excerpt when no summary or matches', () => {
+        render(<${componentName} match={{...mockMatch, note: {...mockMatch.note, content: '<p>Frontend developer available</p>'}, result: {...mockMatch.result, matches: [], conflicts: [], missing: []}}} isLocal={false} />);
         expect(screen.getByText('Frontend developer available')).toBeInTheDocument();
         expect(screen.queryByText(/<p>/)).not.toBeInTheDocument();
     });
@@ -403,6 +324,7 @@ export const ${schemaName}_PropsSchema = z.object({
         }),
         result: z.object({
             score: z.number(),
+            summary: z.string().optional(),
             matches: z.array(z.object({
                 requestProp: z.object({
                     key: z.string(),

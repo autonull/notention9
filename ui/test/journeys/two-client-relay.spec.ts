@@ -121,11 +121,13 @@ test.describe('Local matching journey (two-note matching)', () => {
         const match = page.getByTestId('note-matches').getByTestId('match-card').first();
         await expect(match).toBeVisible({timeout: 20_000});
         await expect(match).toContainText('React developer available');
-        // Generated card lists missing constraints by count + key (the
-        // hand-built card's per-key "Missing: rate" badges render only
-        // after a receipt chain exists): intent (absent on the offer)
-        // and rate (800 vs 500 under `is` evaluates to no-match).
-        await expect(match).toContainText('Missing (2)');
-        await expect(match).toContainText('rate');
+        // Quiet row (TODO50 §2.3 slice 2): missing constraints sit behind
+        // the explanation disclosure — intent (absent on the offer) and
+        // rate (800 vs 500 under `is` evaluates to no-match).
+        await match.getByTestId('match-card-explanation-toggle').click();
+        const details = match.getByTestId('match-card-explanation-details');
+        await expect(details).toContainText('MISSING');
+        await expect(details).toContainText('rate');
+        await expect(details).toContainText('intent');
     });
 });

@@ -192,9 +192,13 @@ test('demo video: the loop from need to response', {tag: '@capture'}, async ({pa
     await expect(page.getByTestId('match-card-parity')).toBeVisible({timeout: 15_000});
     const generated = page.getByTestId('parity-generated');
     const handBuilt = page.getByTestId('parity-hand-built');
+    // Quiet rows (TODO50 §2.3 slice 2): score + missing detail sit behind
+    // each card's explanation disclosure.
+    await generated.getByTestId('match-card-explanation-toggle').click();
+    await handBuilt.getByTestId('match-explanation-toggle').click();
     await expect(generated).toContainText('92%');
     await expect(handBuilt).toContainText('92%');
-    await expect(generated).toContainText('Missing (1)');
+    await expect(generated).toContainText('MISSING');
     await expect(handBuilt).toContainText('availability');
 
     const results = await new AxeBuilder({page})

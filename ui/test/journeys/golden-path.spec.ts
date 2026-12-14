@@ -247,10 +247,16 @@ test('generated match card keeps parity with the hand-built card', async ({page}
 
     for (const card of [generated, handBuilt]) {
         await expect(card.getByText('React developer in Berlin')).toBeVisible();
-        await expect(card).toContainText('92%');
         await expect(card.getByRole('button', {name: 'Connect'})).toBeVisible();
     }
-    await expect(generated).toContainText('Missing (1)');
+    // Quiet rows (TODO50 §2.3 slice 2): score + missing detail sit behind
+    // each card's explanation disclosure.
+    await generated.getByTestId('match-card-explanation-toggle').click();
+    await handBuilt.getByTestId('match-explanation-toggle').click();
+    for (const card of [generated, handBuilt]) {
+        await expect(card).toContainText('92%');
+    }
+    await expect(generated).toContainText('MISSING');
     await expect(handBuilt).toContainText('availability');
 
     const results = await new AxeBuilder({page})

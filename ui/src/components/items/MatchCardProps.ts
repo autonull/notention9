@@ -15,6 +15,7 @@ export const surface_match_card_PropsSchema = z.object({
         }),
         result: z.object({
             score: z.number(),
+            summary: z.string().optional(),
             matches: z.array(z.object({
                 requestProp: z.object({
                     key: z.string(),
