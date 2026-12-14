@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#96, 2026-12-13):** §1.1–§1.5 executed (#49,
+**Status (#49–#97, 2026-12-14):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -258,6 +258,14 @@ on first provider use, and the feature manual chunks are
 gone (Rollup kept parking shared CJS helpers in them,
 dragging them into preloads). Initial JS now ~5.05 MB
 raw (from 7.78 MB pre-#95, −35%). §1.6/§1.7 blocked.
+**#97** (user direction): Gemini no longer needs its
+vendor SDK — `RemoteProvider` now calls Gemini through
+the AI SDK (`generateText` + `@ai-sdk/openai` against
+Gemini's OpenAI-compatible endpoint, the same library
+versions `agent` already uses), still lazy-loaded on
+first use. `@google/genai` is removed from ui deps
+(−24 packages); the lazy chunk shrinks 692 → 382 KB raw.
+§1.6/§1.7 blocked, T5 still owed.
 
 **Gate baseline (verified 2026-12-11, #49):**
 
@@ -578,7 +586,20 @@ optimize 319 stands; prod lane passes measured (TTI
 570 ms, INP 30.3 ms, bundle 371.9 KB gz) with preloads
 exactly vendor-utils/core/router/nostr/mesh + main.
 `pnpm uisg check` CHECK OK; lint trio + param-visibility
-exit 0; latency unchanged (14/1/0.7s).
+exit 0; latency unchanged (14/1/0.7s). #97 re-verified
+(2026-12-14, AI SDK Gemini transport): new
+RemoteProvider transport tests 2 passed (fetch-stub:
+OpenAI chat shape to the Gemini compat endpoint, bearer
+key, trimmed reply; no-key rejects without network);
+useGardener 2 passed; UI `tsc --noEmit` 0;
+capture-and-edit journey 1 passed exit 0; prod build
+clean with AI SDK chunk lazy (382 KB raw / ~92 KB gz,
+not preloaded; `@google/genai` refs 0 in src, manifest,
+and lockfile); lane passes measured (TTI 382 ms, INP
+30.8 ms, bundle 372.1 KB gz). `pnpm uisg check` CHECK OK;
+lint trio + param-visibility exit 0; latency unchanged
+(14/1/0.7s). Optimize/core/agent suites not re-run (ui
+only; counts stand).
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -853,7 +874,7 @@ green within core 1217.
 Pairing proven #39, guarded by guided assertion; seeded n=1
 p50 0.7s is instrument proof, not a baseline (re-checked #47,
 #50, #53, #61, #62, #63, #66, #71, #77, #78, #79, #80, #81,
-#82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94, #95, #96: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
+#82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94, #95, #96, #97: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
 on 2026-12-13 — no real-user journal has been merged since; #61
 confirmed the probe stays a human-session tool (verbatim participant
 questions over the production preview), so no session was manufactured).
@@ -879,7 +900,7 @@ baseline is claimed; synthetic runs must never be reported as one.
 Repeat per user/session until a distribution exists; only then
 may a ≤ golden-path-baseline claim be made, from those numbers.
 
-### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94, #95, #96)
+### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94, #95, #96, #97)
 
 Unchanged from TODO47 §1.8 / TODO46 §3.10–§3.11: P2.3
 skeleton-fallback production import, TODO41 waiver accelerants,
@@ -937,6 +958,8 @@ recorded; disposition unchanged, nothing started.
 **#95 re-audit:** grep re-run — still no Gate-3 decision
 recorded; disposition unchanged, nothing started.
 **#96 re-audit:** grep re-run — still no Gate-3 decision
+recorded; disposition unchanged, nothing started.
+**#97 re-audit:** grep re-run — still no Gate-3 decision
 recorded; disposition unchanged, nothing started.
 
 ### 1.8 Demo-video readiness: guided tour + community simulation (added #56)
@@ -1283,7 +1306,7 @@ stopgap until T4.
   current cuts still owed, now including
   keep/revise/retire for this coda.
 
-## Verification commands (current at #96; counts in gate baseline)
+## Verification commands (current at #97; counts in gate baseline)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
@@ -2526,6 +2549,61 @@ Met in #96 (feature deps out of initial preload; ui fix):
   Decision-1 keep/no-op unchanged. T5 re-verdict on the
   current cuts still owed; no video created.
 
+Met in #97 (Gemini via AI SDK, vendor SDK removed; ui fix):
+- **Direction (user):** no Gemini-specific SDK should be
+  needed given the general multi-provider LM library
+  already in the tree — `agent` depends on Vercel AI SDK
+  (`ai` 4.3.19 + `@ai-sdk/openai` 1.3.24, its
+  `LlmPropertyExtractor` uses `generateObject`/`openai()`).
+- **Fix:** `RemoteProvider` now builds its model with
+  `createOpenAI({apiKey, baseURL}).chat('gemini-1.5-flash')`
+  against Gemini's OpenAI-compatible endpoint
+  (`https://generativelanguage.googleapis.com/v1beta/openai/`)
+  and calls `generateText({model, prompt})` — same
+  redaction, same trimmed-text return, same
+  'AI Provider not configured' rejection when no key is
+  available (guards now on `isAvailable`). The #96
+  first-use deferral is preserved: both SDK modules are
+  dynamically imported in `ensureModel`/`generateCompletion`
+  (type-only `LanguageModel` import), so nothing AI-SDK
+  enters the initial preload. `@google/genai` is removed
+  from `ui/package.json` (pnpm prunes 24 packages; the
+  add was reconciled manually after a server restart
+  interrupted `pnpm add` between lockfile and manifest
+  writes — manifest now pins the same exact versions as
+  the lockfile/agent). Grep: zero `@google/genai`
+  references in src, manifest, and lockfile.
+- **Controls:** new `ui/src/tests/services/ai/RemoteProvider.test.ts`
+  (fetch stub at the platform boundary, no network):
+  asserts POST to `.../v1beta/openai/chat/completions`
+  with `model: 'gemini-1.5-flash'`, the redaction-disabled
+  prompt verbatim, `Authorization: Bearer <key>`, and a
+  trimmed `'hello'` reply; no-key construction rejects
+  'AI Provider not configured' with zero fetch calls.
+  Prod build: AI SDK lands in one lazy 382 KB raw /
+  ~92 KB gz chunk (was the 692 KB genai `web-*` chunk),
+  absent from index.html preloads; capture-and-edit
+  journey (boot `initializeAI` path) passes; lane passes
+  measured (TTI 382 ms / INP 30.8 ms directional, bundle
+  372.1 KB gz). UI settings copy still says Gemini —
+  accurate, the model/endpoint are unchanged; only the
+  transport library changed.
+- Verification: RemoteProvider tests 2 passed +
+  useGardener 2 passed; UI `tsc --noEmit` 0;
+  `pnpm uisg check` CHECK OK; lint trio +
+  param-visibility exit 0; latency unchanged (14/1/0.7s).
+  Optimize/core/agent suites not re-run (ui only).
+- **Observed candidate, not taken (#98-sized, carried
+  from #96):** `vendor-mesh` (386 KB) still preloads
+  although its sole importer is a settings section —
+  drop that manual chunk so meshtastic chunks with the
+  settings graph. (Full `pnpm verify` also still owed
+  since #91.)
+- §1.6 latency re-checked unchanged (14/1/0.7s); §1.7
+  Gate-3 re-audited, still undecided, nothing started.
+  Decision-1 keep/no-op unchanged. T5 re-verdict on the
+  current cuts still owed; no video created.
+
 Remaining:
 
 Blocked-on summary (#66 — owner matters; no row below is an
@@ -2534,7 +2612,7 @@ engineering task that can be started now):
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked #60) | §1.6 checklist per user (run → export → `import-journal` → `loop latency`) | n>1 distribution before any baseline claim |
-| §1.7 Gate-3 items | Gate-3 decision (none recorded at #96) | record the decision here first | decided scope, then scoped work |
+| §1.7 Gate-3 items | Gate-3 decision (none recorded at #97) | record the decision here first | decided scope, then scoped work |
 | §1.8 T5 re-verdict | user watching the current demo-2026-12-13 cuts | record dated verdict + pacing/caption notes in T5 | verdict recorded before motion polish |
 | §1.8 live second-party segment | T5 verdict on the #81 second-browser coda (executed ahead of verdict, additive after the climax like T4 #61/#79) | record dated verdict in T5: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted #52/#55) | revisit only with layout work | control reachable in a 390px journey |
@@ -2543,7 +2621,7 @@ engineering task that can be started now):
 - Latency baseline claimed only with a real distribution (§1.6;
   instrument join proven #50, external sessions still owed —
   the §1.6 probe path is unblocked by the #60 prod-boot fix).
-- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94, #95, #96).
+- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94, #95, #96, #97).
 - Demo-video review loop (§1.8 T5): #63 verdict recorded and
   rebuild executed; #77 recaptured the full set into
   demo-2026-12-13 (fragment chips fixed at the core); #78

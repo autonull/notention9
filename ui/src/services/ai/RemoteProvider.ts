@@ -2,7 +2,11 @@ import type {Note, OntologyNode, Property} from '@notention/core';
 import type {InferredAttribute} from './types';
 import {BaseAIProvider} from './BaseProvider.js';
 import {buildAttributeIndex, collectOntologyKeys, Logger, parsePropertiesJson, pruneUngroundedWithSpans, redactPII} from '@notention/core';
-import type {GoogleGenAI} from '@google/genai';
+import type {LanguageModel} from 'ai';
+
+// Gemini via its OpenAI-compatible endpoint through the AI SDK
+// (@ai-sdk/openai), so no vendor SDK is bundled (#97).
+const GEMINI_OPENAI_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta/openai/';
 
 export const isGeminiApiKeyAvailable = (userKey?: string): boolean => {
     const key = userKey || process.env.API_KEY;
@@ -18,8 +22,8 @@ export class RemoteAIProvider extends BaseAIProvider {
     readonly name = 'Google Gemini';
     readonly kind = 'remote' as const;
     readonly isAvailable: boolean;
-    private client: GoogleGenAI | null = null;
-    private clientPromise: Promise<GoogleGenAI> | null = null;
+    private model: LanguageModel | null = null;
+    private modelPromise: Promise<LanguageModel> | null = null;
     private readonly apiKey: string;
     private readonly modelName = 'gemini-1.5-flash';
     private lastRedactionInfo: RedactionInfo = { hasRedactions: false, matches: [] };
@@ -35,15 +39,19 @@ export class RemoteAIProvider extends BaseAIProvider {
         this.apiKey = key || '';
     }
 
-    // The genai SDK loads on first use, keeping it out of the initial bundle.
-    private async ensureClient(): Promise<GoogleGenAI> {
+    // The AI SDK + OpenAI provider load on first use, keeping them out of
+    // the initial bundle.
+    private async ensureModel(): Promise<LanguageModel> {
         if (!this.isAvailable) throw new Error('AI Provider not configured');
-        if (this.client) return this.client;
-        this.clientPromise ??= import('@google/genai').then(m => {
-            this.client = new m.GoogleGenAI({apiKey: this.apiKey});
-            return this.client;
+        if (this.model) return this.model;
+        this.modelPromise ??= import('@ai-sdk/openai').then(m => {
+            this.model = m.createOpenAI({
+                apiKey: this.apiKey,
+                baseURL: GEMINI_OPENAI_BASE_URL,
+            }).chat(this.modelName);
+            return this.model;
         });
-        return this.clientPromise;
+        return this.modelPromise;
     }
 
     getLastRedactionInfo(): RedactionInfo {
@@ -64,17 +72,14 @@ export class RemoteAIProvider extends BaseAIProvider {
     }
 
     async generateCompletion(prompt: string): Promise<string> {
-        const client = await this.ensureClient();
+        const [{generateText}, model] = await Promise.all([import('ai'), this.ensureModel()]);
 
         // Redact PII before sending to remote API
         const redactedPrompt = this.redactPrompt(prompt);
 
         try {
-            const response = await client.models.generateContent({
-                model: this.modelName,
-                contents: redactedPrompt,
-            });
-            return response.text?.trim() || '';
+            const {text} = await generateText({model, prompt: redactedPrompt});
+            return text?.trim() || '';
         } catch (e) {
             this.logger.error('AI Generation Error:', e as Error);
             throw e;
