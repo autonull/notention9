@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#97, 2026-12-14):** §1.1–§1.5 executed (#49,
+**Status (#49–#98, 2026-12-14):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -265,7 +265,19 @@ Gemini's OpenAI-compatible endpoint, the same library
 versions `agent` already uses), still lazy-loaded on
 first use. `@google/genai` is removed from ui deps
 (−24 packages); the lazy chunk shrinks 692 → 382 KB raw.
-§1.6/§1.7 blocked, T5 still owed.
+**#98** executes the `#98`-sized candidate carried from #96/#97:
+`vendor-mesh` (386 KB) no longer preloads. Dropping the manual
+chunk alone would not have deferred it — `SettingsView` is
+statically imported (`MainView.tsx:10`), so the SDK would have
+ridden the main graph. Its only use was the async WebSerial
+connect handler in `NetworkManagementSection`, which now
+dynamically imports `@meshtastic/core` +
+`transport-web-serial` on first connect (failures surface via
+the existing 'Connection failed' toast); the `vendor-mesh`
+manual chunk is dropped. Initial JS 5.05 → 4.67 MB raw
+(−385,496 B); preloads re-audited to exactly
+vendor-utils/core/router/nostr + main (vendor-nostr
+legitimately initial). §1.6/§1.7 blocked, T5 still owed.
 
 **Gate baseline (verified 2026-12-11, #49):**
 
@@ -599,7 +611,23 @@ and lockfile); lane passes measured (TTI 382 ms, INP
 30.8 ms, bundle 372.1 KB gz). `pnpm uisg check` CHECK OK;
 lint trio + param-visibility exit 0; latency unchanged
 (14/1/0.7s). Optimize/core/agent suites not re-run (ui
-only; counts stand).
+only; counts stand). #98 re-verified (2026-12-14, mesh SDK
+deferred + vendor-mesh chunk dropped): UI `tsc --noEmit` 0;
+`typecheck:test` 0; plain prod build clean (23 s) — preloads
+exactly vendor-utils/core/router/nostr + main, initial raw
+JS 4,669,445 B (was 5,054,941 pre-#98, −385,496 B; main
++206 B dynamic-import glue only); mesh code in lazy chunks
+(380,533 B + 5,658 B) exporting `MeshDevice`/
+`TransportWebSerial`, both importing clean in a prod-preview
+Chromium probe (0 pageerrors, `[data-ready]` reached);
+capture-and-edit journey 1 passed exit 0; direct
+`perf:budget` against a preview passes measured (TTI
+326 ms, INP 29.8 ms steady-state — directional on this
+busy system, bundle 372.2 KB gz). `pnpm uisg check` CHECK
+OK; lint trio (schemas/fabricated/optimize:check) + tone +
+param-visibility exit 0; latency unchanged (14/1/0.7s).
+Optimize/core/agent suites not re-run (ui only; counts
+stand). Full `pnpm verify` still not run since #91 (owed).
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -874,7 +902,7 @@ green within core 1217.
 Pairing proven #39, guarded by guided assertion; seeded n=1
 p50 0.7s is instrument proof, not a baseline (re-checked #47,
 #50, #53, #61, #62, #63, #66, #71, #77, #78, #79, #80, #81,
-#82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94, #95, #96, #97: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
+#82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94, #95, #96, #97, #98: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
 on 2026-12-13 — no real-user journal has been merged since; #61
 confirmed the probe stays a human-session tool (verbatim participant
 questions over the production preview), so no session was manufactured).
@@ -900,7 +928,7 @@ baseline is claimed; synthetic runs must never be reported as one.
 Repeat per user/session until a distribution exists; only then
 may a ≤ golden-path-baseline claim be made, from those numbers.
 
-### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94, #95, #96, #97)
+### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94, #95, #96, #97, #98)
 
 Unchanged from TODO47 §1.8 / TODO46 §3.10–§3.11: P2.3
 skeleton-fallback production import, TODO41 waiver accelerants,
@@ -960,6 +988,8 @@ recorded; disposition unchanged, nothing started.
 **#96 re-audit:** grep re-run — still no Gate-3 decision
 recorded; disposition unchanged, nothing started.
 **#97 re-audit:** grep re-run — still no Gate-3 decision
+recorded; disposition unchanged, nothing started.
+**#98 re-audit:** grep re-run — still no Gate-3 decision
 recorded; disposition unchanged, nothing started.
 
 ### 1.8 Demo-video readiness: guided tour + community simulation (added #56)
@@ -1306,7 +1336,7 @@ stopgap until T4.
   current cuts still owed, now including
   keep/revise/retire for this coda.
 
-## Verification commands (current at #97; counts in gate baseline)
+## Verification commands (current at #98; counts in gate baseline)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
@@ -2604,6 +2634,67 @@ Met in #97 (Gemini via AI SDK, vendor SDK removed; ui fix):
   Decision-1 keep/no-op unchanged. T5 re-verdict on the
   current cuts still owed; no video created.
 
+Met in #98 (mesh SDK deferred to first connect; vendor-mesh
+chunk dropped; ui fix):
+- **Defect executed from the #96/#97 candidate:** `vendor-mesh`
+  (385,702 B) sat in initial preloads although its sole
+  importer is a settings section. Reachability re-audit: the
+  SDK's only use is `MeshDevice`/`TransportWebSerial` in the
+  async WebSerial branch of `handleConnect`
+  (`NetworkManagementSection.tsx`); `SettingsView` is
+  statically imported by `MainView.tsx:10`, so dropping the
+  manual chunk alone would have moved the SDK into the main
+  graph, not out of initial JS — the candidate's fix is only
+  real with a dynamic-import boundary (the #96 lesson).
+- **Fix:** `handleConnect` now dynamically imports
+  `@meshtastic/core` + `@meshtastic/transport-web-serial`
+  (`Promise.all`) in the WebSerial branch; import/connect
+  failures surface via the existing try/catch 'Connection
+  failed' toast. Server-proxy path untouched (no SDK). The
+  `vendor-mesh` manual chunk is removed from
+  `ui/vite.config.ts` (comment updated, #98). No other
+  shipped behaviour changes.
+- **Byte proof:** initial raw JS 5,054,941 → 4,669,445 B
+  (−385,496 B, −7.6%; main grew only +206 B of import glue).
+  Preloads re-audited: exactly vendor-utils (60 KB) +
+  vendor-core (2.49 MB) + vendor-router (80 KB) +
+  vendor-nostr (88 KB) + main (1.96 MB); vendor-nostr is
+  legitimately initial (boot-path publish/chat/network
+  hooks). Mesh code now loads as lazy chunks (380,533 B +
+  5,658 B) on first connect. Honest scope: the SW precache
+  still lists those lazy chunks (88 entries), as it does
+  every lazy chunk (EditorManager etc.) — the gate measured
+  since #95 is the HTML modulepreload set, definition
+  unchanged. Timings directional only (TTI 326 ms / INP
+  29.8 ms steady-state on this busy system); no speed claim.
+- Verification: UI `tsc --noEmit` 0; `typecheck:test` 0;
+  plain prod build clean; prod-preview Chromium probe
+  imports both lazy mesh chunks clean (`MeshDevice`,
+  `TransportWebSerial` exports present, 0 pageerrors,
+  `[data-ready]` reached — probe script throwaway, not
+  committed); capture-and-edit journey 1 passed exit 0;
+  direct `perf:budget` against a preview passes measured
+  (bundle 372.2 KB gz); `pnpm uisg check` CHECK OK; lint
+  trio (schemas/fabricated/optimize:check) + tone +
+  param-visibility exit 0; latency unchanged (14/1/0.7s).
+  Optimize/core/agent suites not re-run (ui only; counts
+  stand). Full `pnpm verify` still not run since #91 (owed).
+- **Observed candidate, not taken (#99-sized):** the
+  `SettingsView` graph (~5.9k lines: network/data/profile/
+  sync/etc. sections + tabs) is still statically imported
+  (`MainView.tsx:10`) and shipped inside main (settings
+  strings verified in the main chunk) although settings is
+  an on-demand view. Fix when taken: `React.lazy` it in
+  `MainView` (Suspense pattern already at `MainView.tsx:82`)
+  and re-prove the embedded help-topic mount
+  (`MainView.tsx:68`, settings topics mount it under the
+  help overlay) plus the settings journeys. Size unmeasured
+  until taken — no byte claim recorded here.
+- §1.6 latency re-checked unchanged (14/1/0.7s); §1.7
+  Gate-3 re-audited, still undecided, nothing started.
+  Decision-1 keep/no-op unchanged. T5 re-verdict on the
+  current cuts still owed; no video created.
+
 Remaining:
 
 Blocked-on summary (#66 — owner matters; no row below is an
@@ -2612,7 +2703,7 @@ engineering task that can be started now):
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked #60) | §1.6 checklist per user (run → export → `import-journal` → `loop latency`) | n>1 distribution before any baseline claim |
-| §1.7 Gate-3 items | Gate-3 decision (none recorded at #97) | record the decision here first | decided scope, then scoped work |
+| §1.7 Gate-3 items | Gate-3 decision (none recorded at #98) | record the decision here first | decided scope, then scoped work |
 | §1.8 T5 re-verdict | user watching the current demo-2026-12-13 cuts | record dated verdict + pacing/caption notes in T5 | verdict recorded before motion polish |
 | §1.8 live second-party segment | T5 verdict on the #81 second-browser coda (executed ahead of verdict, additive after the climax like T4 #61/#79) | record dated verdict in T5: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted #52/#55) | revisit only with layout work | control reachable in a 390px journey |
@@ -2621,7 +2712,7 @@ engineering task that can be started now):
 - Latency baseline claimed only with a real distribution (§1.6;
   instrument join proven #50, external sessions still owed —
   the §1.6 probe path is unblocked by the #60 prod-boot fix).
-- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94, #95, #96, #97).
+- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94, #95, #96, #97, #98).
 - Demo-video review loop (§1.8 T5): #63 verdict recorded and
   rebuild executed; #77 recaptured the full set into
   demo-2026-12-13 (fragment chips fixed at the core); #78

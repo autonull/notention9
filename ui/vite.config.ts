@@ -372,16 +372,15 @@ export default defineConfig(({mode}) => {
                         'vendor-react': ['react', 'react-dom', 'react/jsx-runtime'],
                         'vendor-router': ['react-router-dom'],
                         // No manual chunks for tiptap/leaflet/calendar/genai/
-                        // tippy/other: Rollup parked shared CJS helpers
+                        // tippy/other/mesh: Rollup parked shared CJS helpers
                         // (requireReactDom etc.) in those chunks, dragging them
                         // into initial preloads. Unlisted, feature code chunks
-                        // with its lazy graph; shared helpers stay initial (#96).
+                        // with its lazy graph; shared helpers stay initial (#96, #98).
                         'vendor-utils': ['date-fns'],
                         'vendor-ajv': ['ajv', 'ajv-formats'],
                         'vendor-nostr': ['nostr-tools', '@noble/hashes'],
                         'vendor-mlc': ['@mlc-ai/web-llm'],
                         'vendor-core': ['@notention/core'],
-                        'vendor-mesh': ['@meshtastic/core', '@meshtastic/transport-web-serial'],
 
                     },
                 },

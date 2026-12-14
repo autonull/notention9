@@ -6,8 +6,6 @@ import { GlobeIcon, SignalIcon, LoadingSpinner, LockIcon } from '../ui/icons';
 import {SectionHeader} from '../ui/kit';
 import { agentService } from '../../services/AgentService';
 import { useToast } from '../../hooks/useToast';
-import { MeshDevice } from "@meshtastic/core";
-import { TransportWebSerial } from "@meshtastic/transport-web-serial";
 import { networkRegistry, MeshtasticNetworkProvider } from '@notention/core';
 import { cn } from '../../utils/ui';
 
@@ -64,7 +62,11 @@ export function NetworkManagementSection() {
                 await agentService.meshConnect(meshPort);
                 addToast('Connected to mesh via Agent', 'success');
             } else {
-                // WebSerial Connection
+                // WebSerial Connection (SDK deferred to first use, #98)
+                const [{ MeshDevice }, { TransportWebSerial }] = await Promise.all([
+                    import('@meshtastic/core'),
+                    import('@meshtastic/transport-web-serial'),
+                ]);
                 const transport = await TransportWebSerial.create();
                 const device = new MeshDevice(transport);
 
