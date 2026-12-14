@@ -26,12 +26,12 @@
               ]
             }
           ],
-          "createdAt": "2026-12-03T08:55:38.042Z",
-          "updatedAt": "2026-12-03T08:55:38.042Z",
+          "createdAt": "2026-12-14T18:44:58.057Z",
+          "updatedAt": "2026-12-14T18:44:58.057Z",
           "source": {
             "type": "user",
             "identifier": "user-default",
-            "timestamp": 1796288138042
+            "timestamp": 1797273898057
           },
           "privacy": "private",
           "priority": 1
@@ -74,12 +74,12 @@
                 ]
               }
             ],
-            "createdAt": "2026-12-03T08:55:38.042Z",
-            "updatedAt": "2026-12-03T08:55:38.042Z",
+            "createdAt": "2026-12-14T18:44:58.057Z",
+            "updatedAt": "2026-12-14T18:44:58.057Z",
             "source": {
               "type": "user",
               "identifier": "user-default",
-              "timestamp": 1796288138042
+              "timestamp": 1797273898057
             },
             "privacy": "private",
             "priority": 1
@@ -104,49 +104,52 @@
       {
         "kind": "act",
         "target": {
-          "testId": "page-add-detail"
+          "role": "button",
+          "name": "Create your first note"
         },
         "action": "click"
       },
       {
         "kind": "act",
         "target": {
-          "testId": "fill-key"
+          "role": "textbox",
+          "name": "Note title"
+        },
+        "action": "fill",
+        "value": "Looking for a React developer"
+      },
+      {
+        "kind": "act",
+        "target": {
+          "testId": "describe-it"
         },
         "action": "click"
       },
       {
         "kind": "act",
         "target": {
-          "testId": "select-operator"
+          "testId": "describe-it-input"
+        },
+        "action": "fill",
+        "value": "Looking for a React developer, budget under 900 USD"
+      },
+      {
+        "kind": "act",
+        "target": {
+          "testId": "describe-it-suggest"
         },
         "action": "click"
       },
       {
         "kind": "act",
         "target": {
-          "testId": "fill-value"
-        },
-        "action": "click"
-      },
-      {
-        "kind": "act",
-        "target": {
-          "testId": "add-detail"
-        },
-        "action": "click"
-      },
-      {
-        "kind": "act",
-        "target": {
-          "testId": "save-note"
+          "testId": "describe-it-accept"
         },
         "action": "click"
       },
       {
         "kind": "assertState",
-        "path": "note.verify-property",
-        "equals": true
+        "path": "note.properties"
       }
     ],
     "status": "draft"
@@ -155,6 +158,6 @@
   "compilerVersion": "1.0.0",
   "warnings": [],
   "sourceMap": "",
-  "generatedAt": "2026-12-03T08:55:38.060Z",
-  "contentHash": "375970d9"
+  "generatedAt": "2026-12-14T18:44:58.063Z",
+  "contentHash": "3810bd35"
 }

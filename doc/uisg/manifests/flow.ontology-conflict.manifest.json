@@ -25,12 +25,12 @@
               ]
             }
           ],
-          "createdAt": "2026-12-03T08:56:49.675Z",
-          "updatedAt": "2026-12-03T08:56:49.675Z",
+          "createdAt": "2026-12-14T18:45:53.079Z",
+          "updatedAt": "2026-12-14T18:45:53.079Z",
           "source": {
             "type": "user",
             "identifier": "user-default",
-            "timestamp": 1796288209675
+            "timestamp": 1797273953079
           },
           "privacy": "private",
           "priority": 1
@@ -5258,12 +5258,12 @@
                 ]
               }
             ],
-            "createdAt": "2026-12-03T08:56:49.675Z",
-            "updatedAt": "2026-12-03T08:56:49.675Z",
+            "createdAt": "2026-12-14T18:45:53.079Z",
+            "updatedAt": "2026-12-14T18:45:53.079Z",
             "source": {
               "type": "user",
               "identifier": "user-default",
-              "timestamp": 1796288209675
+              "timestamp": 1797273953079
             },
             "privacy": "private",
             "priority": 1
@@ -10472,9 +10472,17 @@
         }
       },
       {
+        "kind": "act",
+        "target": {
+          "role": "tab",
+          "name": "Conflicts"
+        },
+        "action": "click"
+      },
+      {
         "kind": "assertState",
-        "path": "journey.ontology-conflict",
-        "equals": "registered"
+        "path": "conflicts.length",
+        "equals": 1
       }
     ],
     "status": "draft"
@@ -10483,6 +10491,6 @@
   "compilerVersion": "1.0.0",
   "warnings": [],
   "sourceMap": "",
-  "generatedAt": "2026-12-03T08:56:49.691Z",
-  "contentHash": "63116b47"
+  "generatedAt": "2026-12-14T18:45:53.084Z",
+  "contentHash": "efd5deb"
 }

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-10T22:40:23.985Z",
+  "updatedAt": "2026-12-14T18:46:49.173Z",
   "variants": [
     {
       "surface": "surface.confirmationmodal",
@@ -219,10 +219,10 @@
     {
       "surface": "surface.match-card",
       "id": "expanded-reason",
-      "updatedAt": "2026-12-09T19:57:15.187Z",
+      "updatedAt": "2026-12-14T18:46:49.163Z",
       "description": "Candidate: reason expanded inline.",
       "status": "promoted",
-      "promotedAt": "2026-12-09T19:57:15.187Z",
+      "promotedAt": "2026-12-14T18:46:49.163Z",
       "metrics": {
         "bundleSizeKb": 16155,
         "chunkCount": 64,
