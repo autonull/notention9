@@ -312,7 +312,9 @@ test('demo video: the system tour', {tag: '@capture'}, async ({page, browser}) =
     await hold(5000);
 
     // the response is a note of its own
-    const viewResponse = page.getByRole('button', {name: /Re: Looking for a React developer/});
+    // Scope to the history rail: the rail Replies section (default-open
+    // since #8) carries a second same-named button.
+    const viewResponse = page.getByTestId('note-history-rail').getByRole('button', {name: /Re: Looking for a React developer/});
     await expect(viewResponse).toBeVisible({timeout: 15_000});
     await glideClick(page, viewResponse);
     await expect(page.locator('#note-title-input')).toHaveValue(/^Re: /);

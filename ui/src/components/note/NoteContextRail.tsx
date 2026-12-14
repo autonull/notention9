@@ -70,7 +70,7 @@ function RailSectionHeader({id, label, count, open, onToggle}: {
             <ChevronRightIcon className={cn('h-3.5 w-3.5 shrink-0 text-[var(--app-faint)] transition-transform', open && 'rotate-90')}/>
             <span className="text-[13px] font-medium text-[var(--app-text-secondary)]">{label}</span>
             {count !== undefined && count > 0 && (
-                <span className="text-[11px] tabular-nums text-[var(--app-faint)]">{count}</span>
+                <span className="text-[11px] tabular-nums text-[var(--app-muted)]">{count}</span>
             )}
         </button>
     );
@@ -227,7 +227,7 @@ export function NoteContextRail({
 
                                 {section.id === 'matches' && (
                                     <div className="space-y-2" data-testid="note-matches">
-                                        <p className="px-1 text-[11px] leading-4 text-[var(--app-faint)]">
+                                        <p className="px-1 text-[11px] leading-4 text-[var(--app-muted)]">
                                             <span data-testid="note-status" data-status={note.status ?? 'open'}>
                                                 Status · {note.status ?? 'open'}
                                             </span>
@@ -377,7 +377,7 @@ export function NoteContextRail({
                     className="flex w-full items-center gap-1.5 px-3 py-2.5 text-left transition-colors hover:bg-[var(--app-hover)]"
                 >
                     <span className="text-[13px] font-medium text-[var(--app-text-secondary)]">Chat</span>
-                    <span className="min-w-0 flex-1 truncate text-[11px] text-[var(--app-faint)]">{chatSubtitle}</span>
+                    <span className="min-w-0 flex-1 truncate text-[11px] text-[var(--app-muted)]">{chatSubtitle}</span>
                     <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[var(--app-faint)]"/>
                 </button>
             </div>
