@@ -55,6 +55,7 @@ export class EvalCanaryCommand extends Command {
         { name: 'quality-only', type: 'boolean' as const, description: 'Run only quality extraction' },
         { name: 'match-only', type: 'boolean' as const, description: 'Run only quality match' },
         { name: 'taxonomy-only', type: 'boolean' as const, description: 'Run only taxonomy coverage' },
+        { name: 'context-size', type: 'number' as const, description: 'LLM context size in tokens (llamacpp provider; provider default applies when unset)' },
     ];
 
     async execute(args: {
@@ -64,6 +65,7 @@ export class EvalCanaryCommand extends Command {
         json?: boolean | undefined;
         goldenOnly?: boolean | undefined;
         qualityOnly?: boolean | undefined;
+        contextSize?: number | undefined;
         matchOnly?: boolean | undefined;
         taxonomyOnly?: boolean | undefined;
         positionals: string[];
@@ -92,7 +94,7 @@ export class EvalCanaryCommand extends Command {
             // --- Golden Gate ---
             if (runAll || args.goldenOnly) {
                 this.printInfo('Running golden gate (10 deterministic cases)...');
-                const goldenResult = await this.runGoldenGate(ontologyArray, args.provider, args.model);
+                const goldenResult = await this.runGoldenGate(ontologyArray, args.provider, args.model, args.contextSize);
                 result.golden = goldenResult;
                 this.printInfo(`Golden gate: ${goldenResult.passed}/${goldenResult.total} passed`);
             }
@@ -100,7 +102,7 @@ export class EvalCanaryCommand extends Command {
             // --- Quality Extraction ---
             if (runAll || args.qualityOnly) {
                 this.printInfo('Running quality extraction (60 cases)...');
-                const qualityResult = await this.runQualityExtraction(manifest, ontologyArray, args.provider, args.model);
+                const qualityResult = await this.runQualityExtraction(manifest, ontologyArray, args.provider, args.model, args.contextSize);
                 result.qualityExtraction = qualityResult;
                 this.printInfo(`Quality extraction: ${qualityResult.passed}/${qualityResult.total} passed, mean F1: ${qualityResult.meanF1.toFixed(3)}`);
             }
@@ -148,7 +150,8 @@ export class EvalCanaryCommand extends Command {
     private async runGoldenGate(
         ontology: OntologyNode[],
         providerType: string | undefined,
-        modelPath: string | undefined
+        modelPath: string | undefined,
+        contextSize?: number | undefined
     ): Promise<CanaryResult['golden']> {
         const goldenPath = join(process.cwd(), 'optimize', 'src', 'prompts', 'property-extraction.golden.json');
         const goldenContent = await readFile(goldenPath, 'utf-8');
@@ -156,7 +159,7 @@ export class EvalCanaryCommand extends Command {
 
         let provider: Provider;
         if (providerType === 'llamacpp' || (providerType === undefined && modelPath)) {
-            provider = new LlamaCppProvider({ modelPath: modelPath ?? process.env.LLAMA_MODEL_PATH ?? '' });
+            provider = new LlamaCppProvider({ modelPath: modelPath ?? process.env.LLAMA_MODEL_PATH ?? '', contextSize });
         } else {
             provider = new DeterministicProvider();
         }
@@ -178,13 +181,14 @@ export class EvalCanaryCommand extends Command {
         manifest: any,
         ontology: OntologyNode[],
         providerType: string | undefined,
-        modelPath: string | undefined
+        modelPath: string | undefined,
+        contextSize?: number | undefined
     ): Promise<CanaryResult['qualityExtraction']> {
         const extractionCases = manifest.cases.filter((c: any) => c.qualityFamily === 'extraction');
         let provider: Provider;
 
         if (providerType === 'llamacpp' || (providerType === undefined && modelPath)) {
-            provider = new LlamaCppProvider({ modelPath: modelPath ?? process.env.LLAMA_MODEL_PATH ?? '' });
+            provider = new LlamaCppProvider({ modelPath: modelPath ?? process.env.LLAMA_MODEL_PATH ?? '', contextSize });
         } else {
             provider = new DeterministicProvider();
         }

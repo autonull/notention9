@@ -7,6 +7,7 @@ import { Command, registerCommand } from '../Command.js';
 import { ExtractionPipeline, defaultStages, createExtractionPipeline } from '@notention/core/extraction';
 import { OntologyService } from '@notention/core/ontology/ontologyService';
 import { collectOntologyKeys } from '@notention/core/ontology';
+import { LlamaCppProvider } from '../../prompts/providers/llamaCppProvider.js';
 import { existsSync, readFileSync, readdirSync, statSync } from 'fs';
 import { resolve } from 'path';
 import { fileURLToPath } from 'url';
@@ -198,13 +199,21 @@ export class PerfBudgetCommand extends Command {
     }
 
     private async measureLLMExtractionPercentiles(runs: number): Promise<{ p50: number; p95: number }> {
-        const pipeline = createExtractionPipeline();
         const ontologyService = new OntologyService();
         const ontology = ontologyService.getAllNodes();
         const latencies: number[] = [];
 
         // Check if LLM is available via environment (model path or server URL)
         const hasLLM = !!(process.env.LLAMA_MODEL_PATH || process.env.LLAMA_CPP_SERVER_URL);
+
+        // Wire the configured LLM as the AI stage (TODO50 §2.1): a bare
+        // pipeline reported heuristic latencies as LLM latencies.
+        const pipeline = createExtractionPipeline(hasLLM
+            ? new LlamaCppProvider({
+                modelPath: process.env.LLAMA_MODEL_PATH,
+                serverUrl: process.env.LLAMA_CPP_SERVER_URL,
+            })
+            : undefined);
 
         if (!hasLLM) {
             this.printWarning('No LLM provider configured (LLAMA_MODEL_PATH or LLAMA_CPP_SERVER_URL), using heuristic latencies as fallback');

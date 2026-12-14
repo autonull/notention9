@@ -65,7 +65,10 @@ export class LlamaCppProvider implements Provider {
             if (!this.bridgeProvider) {
                 const bridgeOptions: LlamaCppBridgeOptions = {
                     modelPath: this.options.modelPath ?? process.env.LLAMA_MODEL_PATH ?? '/home/me/notention9/models/Qwen_Qwen3.5-0.8B-Q4_K_M.gguf',
-                    contextSize: this.options.contextSize ?? 2048,
+                    // 8192: the ontology system prompt + few-shot exceed
+                    // 2048 tokens, which failed every extraction on
+                    // context-shift compression (TODO50 §2.1 measurement).
+                    contextSize: this.options.contextSize ?? 8192,
                     gpuLayers: this.options.gpuLayers ?? 'max',
                     temperature: this.options.temperature ?? 0,
                     fewShotCount: this.options.fewShotCount ?? 3,
