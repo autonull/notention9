@@ -320,7 +320,7 @@ export const componentTokens = {
     },
   },
   modal: {
-    backdrop: "fixed inset-0 bg-black/55 backdrop-blur-sm animate-fade-in",
+    backdrop: "fixed inset-0 bg-black/55 animate-fade-in",
     container: "relative z-10 flex w-full max-h-[90vh] flex-col overflow-hidden rounded-2xl border border-[var(--app-line)] bg-[var(--app-panel)] shadow-[var(--app-shadow)] animate-scale-in focus:outline-none focus-visible:outline-none",
     sizes: {
       sm: "max-w-sm",

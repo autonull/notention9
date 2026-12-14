@@ -66,7 +66,7 @@ export function HelpSidebar({ className, onTopicSelect, onSearch }: HelpSidebarP
             <CheckCircleIcon className="w-4 h-4 text-[var(--color-success)] flex-shrink-0" />
           )}
           {isInProgress && !isCompleted && (
-            <ClockIcon className="w-4 h-4 text-[var(--color-warning)] flex-shrink-0 animate-pulse" />
+            <ClockIcon className="w-4 h-4 text-[var(--color-warning)] flex-shrink-0" />
           )}
           <span className="flex-1 truncate text-sm">{topic.title}</span>
           {isCurrent && <ChevronRightIcon className="w-4 h-4 flex-shrink-0" />}

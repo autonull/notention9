@@ -86,7 +86,7 @@ export function HelpTopicCard({ topic, className }: HelpTopicCardProps) {
         )}
         {isInProgress && !isCompleted && (
           <span className="flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium bg-[var(--color-warning)] text-[var(--color-warning-text)]">
-            <span className="w-2 h-2 rounded-full bg-current animate-pulse" /> In Progress
+            <span className="w-2 h-2 rounded-full bg-current" /> In Progress
           </span>
         )}
       </div>

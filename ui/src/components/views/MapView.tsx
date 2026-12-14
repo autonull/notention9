@@ -13,7 +13,7 @@ export function MapView() {
     return (
         <div className="relative flex h-full min-h-0 w-full flex-col gap-3 overflow-hidden rounded-lg border border-[var(--app-line)] bg-[var(--app-surface)] p-2">
             {!hasPoints && (
-                <div className="absolute inset-0 z-10 flex items-center justify-center flex-col bg-[var(--app-bg)]/85 backdrop-blur-sm">
+                <div className="absolute inset-0 z-10 flex items-center justify-center flex-col bg-[var(--app-bg)]/85">
                     <EmptyState
                         icon={MapPinIcon}
                         title="No Location Notes"

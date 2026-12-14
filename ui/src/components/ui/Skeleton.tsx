@@ -64,7 +64,7 @@ export function Skeleton({
 
 export function NoteItemSkeleton() {
     return (
-        <div className="note-list-item group relative flex flex-col p-3 rounded-lg cursor-pointer transition-all duration-200 bg-transparent animate-fade-in">
+        <div className="note-list-item group relative flex flex-col p-3 rounded-lg cursor-pointer transition-colors duration-200 bg-transparent animate-fade-in">
             <div className="flex justify-between items-center mb-1 gap-2 relative z-10 pl-1">
                 <Skeleton variant="text" width="60%" className="font-semibold text-sm leading-tight"/>
                 <Skeleton variant="circular" width={18} height={18}/>

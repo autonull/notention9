@@ -230,7 +230,7 @@ export function NetworkManagementSection() {
                                         </div>
                                         <div className="flex items-center justify-between">
                                             <div className="flex items-center gap-2">
-                                                <div className={`h-2 w-2 rounded-full ${meshStatus.connected ? 'animate-pulse bg-green-500' : 'bg-red-500'}`}></div>
+                                                <div className={`h-2 w-2 rounded-full ${meshStatus.connected ? 'bg-green-500' : 'bg-red-500'}`}></div>
                                                 <span className="text-xs text-[var(--app-muted)]">
                                                     {meshStatus.connected ? 'Connected to Mesh' : 'Disconnected'}
                                                 </span>

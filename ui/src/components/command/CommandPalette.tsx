@@ -266,7 +266,7 @@ export function CommandPalette({ isOpen, onClose, onAction }: CommandPaletteProp
         >
             {/* Backdrop */}
             <div
-                className="absolute inset-0 bg-black/55 backdrop-blur-[2px]"
+                className="absolute inset-0 bg-black/55"
                 onClick={onClose}
                 aria-hidden="true"
             />

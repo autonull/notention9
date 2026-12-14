@@ -274,7 +274,7 @@ export function SettingsWizard({ onComplete, onSkip }: SettingsWizardProps) {
 
   return (
     <div className={cn('settings-wizard animate-slide-in-from-bottom', 'fixed inset-0 z-50 flex items-center justify-center p-4')}>
-      <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={handleSkip} aria-hidden="true" />
+      <div className="absolute inset-0 bg-black/50" onClick={handleSkip} aria-hidden="true" />
       
       <div className="relative w-full max-w-md rounded-xl border border-[var(--app-line)] bg-[var(--app-panel)] shadow-[var(--app-shadow)] overflow-hidden animate-scale-in-bounce">
         <div className="flex items-center justify-between p-4 border-b border-[var(--app-line)]">

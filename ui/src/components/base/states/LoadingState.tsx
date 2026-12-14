@@ -54,7 +54,7 @@ export function SharedLoadingState({
 export function LoadingOverlay({message = 'Loading...'}: {message?: string}) {
     return (
         <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--app-overlay)] backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--app-overlay)]"
             data-testid="loading-overlay"
             role="status"
             aria-live="polite"

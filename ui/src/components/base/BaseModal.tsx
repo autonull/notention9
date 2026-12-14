@@ -185,7 +185,7 @@ export function BaseModal({
         >
             <div
                 className={cn(
-                    'absolute inset-0 bg-black/50 backdrop-blur-sm',
+                    'absolute inset-0 bg-black/50',
                     'transition-opacity duration-200'
                 )}
                 onClick={closeOnOverlayClick ? onClose : undefined}

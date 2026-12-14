@@ -178,7 +178,7 @@ export function HelpVideoPlayer({ className }: HelpVideoPlayerProps) {
             aria-live="polite"
             aria-label="Caption"
           >
-            <div className="mx-auto max-w-3xl px-4 py-2 bg-[var(--app-overlay-strong)] text-[var(--app-overlay-text)] text-center rounded-lg text-base font-medium shadow-lg backdrop-blur-sm">
+            <div className="mx-auto max-w-3xl px-4 py-2 bg-[var(--app-overlay-strong)] text-[var(--app-overlay-text)] text-center rounded-lg text-base font-medium shadow-lg">
               {currentCaption}
             </div>
           </div>

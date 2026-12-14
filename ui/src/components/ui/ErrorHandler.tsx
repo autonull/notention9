@@ -62,7 +62,7 @@ export function ErrorHandlingProvider({children}: { children: ReactNode }) {
     useEffect(() => {
         const interval = setInterval(() => {
             const now = Date.now();
-            setErrors(prev => prev.filter(error => {
+            setErrors(prev => prev.length === 0 ? prev : prev.filter(error => {
                 // Keep errors for at least 5 minutes unless auto-dismissed
                 return (now - error.timestamp) < 5 * 60 * 1000;
             }));
