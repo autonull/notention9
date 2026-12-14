@@ -1,6 +1,7 @@
 // Perf-budget lane with a vite preview lifecycle on :4173, so the
 // browser TTI/INP budgets in `perf:budget` actually measure (and gate)
-// instead of reporting SKIPPED. Mirrors the playwright webServer
+// instead of reporting SKIPPED. The UI is always rebuilt first so the
+// lane never measures a stale dist. Mirrors the playwright webServer
 // convention: reuse a server already listening on the port, otherwise
 // start one and stop it when the lane settles (success or failure).
 import {execSync, spawn, type ChildProcess} from 'node:child_process';
@@ -51,12 +52,10 @@ export async function runPerfBudgetWithPreview(): Promise<void> {
     console.log('\n🔄 L3: Performance budget check...');
     console.log(`   $ pnpm optimize perf:budget (preview on ${previewUrl})`);
 
-    if (!existsSync(resolve(rootDir, 'ui/dist/index.html'))) {
-        console.log('   UI build not found; building it for the perf preview...');
-        execSync('pnpm --filter @notention/ui build', {
-            cwd: rootDir, stdio: 'inherit', encoding: 'utf-8', timeout: 600000,
-        });
-    }
+    console.log('   Building the UI for a fresh perf preview dist...');
+    execSync('pnpm --filter @notention/ui build', {
+        cwd: rootDir, stdio: 'inherit', encoding: 'utf-8', timeout: 600000,
+    });
 
     const viteBin = resolve(rootDir, 'ui/node_modules/vite/bin/vite.js');
     if (!existsSync(viteBin)) {
