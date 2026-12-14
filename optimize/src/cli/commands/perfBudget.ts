@@ -45,7 +45,7 @@ export const skippedMetrics = (results: Record<string, PerfBudgetResult>): strin
     Object.entries(results).filter(([, r]) => r.status === 'skipped').map(([metric]) => metric);
 
 const DEFAULT_CONFIG: PerfBudgetConfig = {
-    ttiBudget: 2500,       // 2.5s
+    ttiBudget: 1500,       // 1.5s to [data-ready] paint (measured ~406-463ms)
     inpBudget: 200,        // 200ms
     heuristicExtractionBudget: 300,    // 300ms for first properties
     llmExtractionP50Budget: 800,       // 800ms p50 for LLM refinement
@@ -71,7 +71,7 @@ export class PerfBudgetCommand extends Command {
     readonly description = 'Measure and validate performance budgets (TTI, INP, extraction p95, bundle size)';
     readonly options = [
         { name: 'json', type: 'boolean' as const, description: 'Output as JSON' },
-        { name: 'tti-budget', type: 'number' as const, description: 'TTI budget in ms (default: 2500)' },
+        { name: 'tti-budget', type: 'number' as const, description: 'TTI budget in ms (default: 1500)' },
         { name: 'inp-budget', type: 'number' as const, description: 'INP budget in ms (default: 200)' },
         { name: 'heuristic-budget', type: 'number' as const, description: 'Heuristic extraction budget in ms (default: 300)' },
         { name: 'llm-p50-budget', type: 'number' as const, description: 'LLM extraction p50 budget in ms (default: 800)' },
@@ -308,6 +308,27 @@ export class PerfBudgetCommand extends Command {
         const page = await browser.newPage();
 
         try {
+            type PaintWindow = Window & { __perfPaintElapsed: number | undefined };
+            type ReadyWindow = Window & { __perfReadyPaintAt: number | undefined };
+
+            // TTI is measured as navigation start -> the shipped app shell
+            // ([data-ready]) painted. An init-script poll records it from
+            // document start (a MutationObserver never fired for the boot
+            // render in probes; polling at 10ms is deterministic). The old
+            // domInteractive-fetchStart proxy read 27-76ms, never near a
+            // meaningful budget; ready-paint reads ~406-463ms here.
+            await page.addInitScript(() => {
+                const w = window as unknown as ReadyWindow;
+                w.__perfReadyPaintAt = undefined;
+                const poll = setInterval(() => {
+                    if (!document.querySelector('[data-ready]')) return;
+                    clearInterval(poll);
+                    requestAnimationFrame(() => requestAnimationFrame(() => {
+                        w.__perfReadyPaintAt = performance.now();
+                    }));
+                }, 10);
+            });
+
             // Navigate to the built app (preview server or static files)
             const previewUrl = 'http://localhost:4173'; // vite preview default
             await page.goto(previewUrl, { waitUntil: 'networkidle', timeout: 30000 });
@@ -315,29 +336,14 @@ export class PerfBudgetCommand extends Command {
             // responses on the ready app, not queued behind boot work.
             await page.waitForSelector('[data-ready]', { timeout: 30000 });
 
-            // Measure TTI using PerformanceObserver
-            const tti = await page.evaluate(() => {
-                return new Promise<number>((resolve) => {
-                    const observer = new PerformanceObserver((list) => {
-                        for (const entry of list.getEntries()) {
-                            if (entry.entryType === 'navigation') {
-                                const navEntry = entry as PerformanceNavigationTiming;
-                                resolve(navEntry.domInteractive - navEntry.fetchStart);
-                                observer.disconnect();
-                                return;
-                            }
-                        }
-                    });
-                    observer.observe({ type: 'navigation', buffered: true });
-                    
-                    // Fallback timeout
-                    setTimeout(() => {
-                        observer.disconnect();
-                        const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming;
-                        resolve(nav ? nav.domInteractive - nav.fetchStart : 0);
-                    }, 10000);
-                });
-            });
+            await page.waitForFunction(
+                () => (window as unknown as ReadyWindow).__perfReadyPaintAt !== undefined,
+                undefined,
+                { timeout: 30000 },
+            );
+            const tti = await page.evaluate(
+                () => (window as unknown as ReadyWindow).__perfReadyPaintAt ?? 0,
+            );
 
             // Measure INP as input-to-next-paint for real trusted
             // interactions, armed before each dispatch. (Previously nothing
@@ -345,7 +351,6 @@ export class PerfBudgetCommand extends Command {
             // over 'event' entries is not usable here — headless Chrome
             // intermittently generates no EventTiming entries at all for
             // CDP-dispatched input, giving bimodal 0/result rounds.)
-            type PaintWindow = Window & { __perfPaintElapsed: number | undefined };
             const measureInteraction = async (dispatch: () => Promise<void>): Promise<number> => {
                 await page.evaluate(() => {
                     const w = window as unknown as PaintWindow;

@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#93, 2026-12-13):** §1.1–§1.5 executed (#49,
+**Status (#49–#94, 2026-12-13):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -235,6 +235,12 @@ generated `ui/bundle-analysis.html` is untracked +
 gitignored (it was a 1.38 MB tracked report rewritten on
 every build; plain builds are also ~20 s faster without
 it). §1.6/§1.7 blocked, T5 still owed.
+**#94** makes the TTI leg measure readiness instead of a
+load proxy: it now reports navigation-start to the shipped
+`[data-ready]` shell painted (init-script poll, 418–652 ms
+across runs) against a 1500 ms budget, replacing
+`domInteractive − fetchStart` (27–76 ms vs a 2500 ms
+budget — ungateable). §1.6/§1.7 blocked, T5 still owed.
 
 **Gate baseline (verified 2026-12-11, #49):**
 
@@ -522,7 +528,17 @@ file — verify no longer dirties the tree via builds. UI
 `lint:schemas` + `lint:fabricated` + `optimize:check` +
 param-visibility exit 0; latency unchanged (14/1/0.7s).
 Package suites not re-run (config/gitignore only; counts
-stand).
+stand). #94 re-verified (2026-12-13, real TTI readiness):
+optimize 319 tests stands (pure-helper tests unchanged;
+browser path controlled live); optimize build exit 0;
+direct `perf:budget` runs x3 against a preview report TTI
+418/467/652 ms vs the new 1500 ms budget with INP
+97–107 ms; `--tti-budget 100` control fails exit 1 at
+434 ms; lane regression run passes (TTI 635 ms post-build
+load) with port freed; `--skip-browser` still SKIPPED
+exit 0. `pnpm uisg check` CHECK OK; `lint:schemas` +
+`lint:fabricated` + `optimize:check` + param-visibility
+exit 0; latency unchanged (14/1/0.7s).
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -797,7 +813,7 @@ green within core 1217.
 Pairing proven #39, guarded by guided assertion; seeded n=1
 p50 0.7s is instrument proof, not a baseline (re-checked #47,
 #50, #53, #61, #62, #63, #66, #71, #77, #78, #79, #80, #81,
-#82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
+#82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
 on 2026-12-13 — no real-user journal has been merged since; #61
 confirmed the probe stays a human-session tool (verbatim participant
 questions over the production preview), so no session was manufactured).
@@ -823,7 +839,7 @@ baseline is claimed; synthetic runs must never be reported as one.
 Repeat per user/session until a distribution exists; only then
 may a ≤ golden-path-baseline claim be made, from those numbers.
 
-### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93)
+### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94)
 
 Unchanged from TODO47 §1.8 / TODO46 §3.10–§3.11: P2.3
 skeleton-fallback production import, TODO41 waiver accelerants,
@@ -875,6 +891,8 @@ recorded; disposition unchanged, nothing started.
 **#92 re-audit:** grep re-run — still no Gate-3 decision
 recorded; disposition unchanged, nothing started.
 **#93 re-audit:** grep re-run — still no Gate-3 decision
+recorded; disposition unchanged, nothing started.
+**#94 re-audit:** grep re-run — still no Gate-3 decision
 recorded; disposition unchanged, nothing started.
 
 ### 1.8 Demo-video readiness: guided tour + community simulation (added #56)
@@ -1221,7 +1239,7 @@ stopgap until T4.
   current cuts still owed, now including
   keep/revise/retire for this coda.
 
-## Verification commands (current at #93; counts in gate baseline)
+## Verification commands (current at #94; counts in gate baseline)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
@@ -2285,6 +2303,50 @@ Met in #93 (bundle visualizer opt-in; report untracked):
   Decision-1 keep/no-op unchanged. T5 re-verdict on the
   current cuts still owed; no video created.
 
+Met in #94 (TTI measures ready-paint readiness; optimize fix):
+- **Defect executed from the #93 candidate:** the `tti`
+  leg reported navigation `domInteractive − fetchStart`
+  against a 2500 ms budget — measured 27–76 ms across the
+  #91–#93 runs, so it could never gate anything.
+- **Fix:** TTI is now navigation-start to the shipped
+  `[data-ready]` app shell painted. An init script polls
+  for the marker at 10 ms from document start and records
+  `performance.now()` after a double-rAF; the leg waits
+  for that stamp. Probing found a MutationObserver (and a
+  DOMContentLoaded listener) never fired for the boot
+  render while polling saw the marker deterministically
+  (probe rounds deleted after use; ready-paint 406–463 ms
+  over 5 fresh launches vs domInteractive 27–45 ms).
+  Default budget tightened 2500 → 1500 ms (option help
+  updated): ~2.3× headroom over the worst integrated run
+  (652 ms; 635 ms on the post-build lane run), so it
+  catches multi-fold readiness regressions without
+  chasing noise. If the marker/recorder never fires, the
+  leg times out and reports SKIPPED — never a fabricated
+  number.
+- **Controls:** direct `perf:budget` x3 vs a preview —
+  TTI 418/467/652 ms pass at 1500, INP 97–107 ms;
+  `--tti-budget 100` fails exit 1 at 434 ms measured;
+  `--skip-browser` still SKIPPED exit 0; lane regression
+  (fresh build + spawned preview) passes at TTI 635 ms
+  with the port freed after.
+- Verification: optimize 319 stands (no new unit tests —
+  browser path controlled live, as at #91); optimize
+  build (tsc) exit 0; `pnpm uisg check` CHECK OK;
+  `lint:schemas` + `lint:fabricated` + `optimize:check` +
+  param-visibility exit 0; latency unchanged (14/1/0.7s).
+- **Observed candidate, not taken (#95-sized):** full
+  `pnpm verify` still has not been run end-to-end since
+  the perf-lane changes (#91–#94 were each controlled at
+  lane level only, the #71-style full-run debt). Next
+  assembly opportunity should run it once so L0–L3 incl.
+  the matrix/decide lanes and the perf lane pass together
+  in one invocation.
+- §1.6 latency re-checked unchanged (14/1/0.7s); §1.7
+  Gate-3 re-audited, still undecided, nothing started.
+  Decision-1 keep/no-op unchanged. T5 re-verdict on the
+  current cuts still owed; no video created.
+
 Remaining:
 
 Blocked-on summary (#66 — owner matters; no row below is an
@@ -2293,7 +2355,7 @@ engineering task that can be started now):
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked #60) | §1.6 checklist per user (run → export → `import-journal` → `loop latency`) | n>1 distribution before any baseline claim |
-| §1.7 Gate-3 items | Gate-3 decision (none recorded at #93) | record the decision here first | decided scope, then scoped work |
+| §1.7 Gate-3 items | Gate-3 decision (none recorded at #94) | record the decision here first | decided scope, then scoped work |
 | §1.8 T5 re-verdict | user watching the current demo-2026-12-13 cuts | record dated verdict + pacing/caption notes in T5 | verdict recorded before motion polish |
 | §1.8 live second-party segment | T5 verdict on the #81 second-browser coda (executed ahead of verdict, additive after the climax like T4 #61/#79) | record dated verdict in T5: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted #52/#55) | revisit only with layout work | control reachable in a 390px journey |
@@ -2302,7 +2364,7 @@ engineering task that can be started now):
 - Latency baseline claimed only with a real distribution (§1.6;
   instrument join proven #50, external sessions still owed —
   the §1.6 probe path is unblocked by the #60 prod-boot fix).
-- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93).
+- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94).
 - Demo-video review loop (§1.8 T5): #63 verdict recorded and
   rebuild executed; #77 recaptured the full set into
   demo-2026-12-13 (fragment chips fixed at the core); #78
