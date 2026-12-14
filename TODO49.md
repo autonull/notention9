@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#90, 2026-12-13):** §1.1–§1.5 executed (#49,
+**Status (#49–#91, 2026-12-13):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -208,6 +208,19 @@ A missing UI build likewise reports bundle size as skipped,
 not `0 KB`. Measured results keep gating (exit 1 on any
 measured failure); the verify L3 lane now shows TTI/INP
 SKIPPED honestly rather than passing them vacuously. §1.6/
+§1.7 blocked, T5 still owed.
+**#91** makes TTI/INP actually gate in `pnpm verify`: the L3
+perf lane (`scripts/perfBudgetLane.ts`, called from
+`scripts/verify.ts`) now owns a vite-preview lifecycle on
+:4173 — reuse if already serving, else spawn, build the UI
+if `ui/dist` is missing, and stop the server in `finally`
+on pass and fail. The INP leg dispatches real trusted
+interactions (two clicks + Tab, armed per interaction on
+the `[data-ready]` app) and times input-to-next-paint;
+headless Chrome intermittently generates no
+PerformanceEventTiming entries for CDP input, so observer
+INP was bimodal 0/~200 ms and unusable as a gate. Measured
+INP is now stable (83–124 ms vs the 200 ms budget). §1.6/
 §1.7 blocked, T5 still owed.
 
 **Gate baseline (verified 2026-12-11, #49):**
@@ -457,7 +470,22 @@ with `skipped: []`; `pnpm uisg check` CHECK OK;
 `lint:schemas` + `lint:fabricated` + `optimize:check` +
 param-visibility exit 0; latency unchanged (14/1/0.7s).
 Core/UI suites not re-run (no code in those packages changed;
-the #89 counts stand).
+the #89 counts stand). #91 re-verified (2026-12-13, verify
+perf lane preview lifecycle + real INP interactions):
+optimize 319 tests stands (no new unit tests — the browser
+measurement path is controlled live, below); optimize build
+(tsc) exit 0; lane controls: clean run spawns vite preview,
+measures numeric TTI/INP, passes, port freed after; reuse
+run against a manually started preview passes and leaves
+that server running; missing-dist control (ui/dist moved
+aside) builds the UI, measured, teardown clean; gating
+control `--inp-budget 1` fails exit 1 at measured INP
+~90 ms; repeated measured INP stable 83–124 ms (budget
+200), TTI 27–76 ms; `pnpm uisg check` CHECK OK;
+`lint:schemas` + `lint:fabricated` + `optimize:check` +
+param-visibility exit 0; latency unchanged (14/1/0.7s).
+Core/UI suites not re-run (no source in those packages
+changed; UI dist rebuilt by the lane control only).
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -732,7 +760,7 @@ green within core 1217.
 Pairing proven #39, guarded by guided assertion; seeded n=1
 p50 0.7s is instrument proof, not a baseline (re-checked #47,
 #50, #53, #61, #62, #63, #66, #71, #77, #78, #79, #80, #81,
-#82, #83, #84, #85, #86, #87, #88, #89, #90: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
+#82, #83, #84, #85, #86, #87, #88, #89, #90, #91: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
 on 2026-12-13 — no real-user journal has been merged since; #61
 confirmed the probe stays a human-session tool (verbatim participant
 questions over the production preview), so no session was manufactured).
@@ -758,7 +786,7 @@ baseline is claimed; synthetic runs must never be reported as one.
 Repeat per user/session until a distribution exists; only then
 may a ≤ golden-path-baseline claim be made, from those numbers.
 
-### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90)
+### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90, #91)
 
 Unchanged from TODO47 §1.8 / TODO46 §3.10–§3.11: P2.3
 skeleton-fallback production import, TODO41 waiver accelerants,
@@ -804,6 +832,8 @@ recorded; disposition unchanged, nothing started.
 **#89 re-audit:** grep re-run — still no Gate-3 decision
 recorded; disposition unchanged, nothing started.
 **#90 re-audit:** grep re-run — still no Gate-3 decision
+recorded; disposition unchanged, nothing started.
+**#91 re-audit:** grep re-run — still no Gate-3 decision
 recorded; disposition unchanged, nothing started.
 
 ### 1.8 Demo-video readiness: guided tour + community simulation (added #56)
@@ -1150,7 +1180,7 @@ stopgap until T4.
   current cuts still owed, now including
   keep/revise/retire for this coda.
 
-## Verification commands (current at #90; counts in gate baseline)
+## Verification commands (current at #91; counts in gate baseline)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
@@ -2044,6 +2074,78 @@ Met in #90 (perf:budget reports skipped distinctly; optimize fix):
   T5 re-verdict on the current cuts still owed; no video
   created.
 
+Met in #91 (verify perf lane gates TTI/INP; optimize + scripts fix):
+- **Defect executed from the #90 candidate:** `pnpm verify`
+  L3 ran `pnpm optimize perf:budget` with no preview server,
+  so TTI/INP reported SKIPPED in the one lane meant to gate
+  them; and the INP leg observed events for 5s while
+  dispatching no input, so measured INP was always 0.
+- **Preview lifecycle:** new `scripts/perfBudgetLane.ts`
+  (`runPerfBudgetWithPreview`, called from
+  `scripts/verify.ts` in place of the bare `run(...)`):
+  probes :4173 and reuses a server already serving there
+  (playwright `reuseExistingServer` convention); otherwise
+  spawns vite preview directly via
+  `ui/node_modules/vite/bin/vite.js`, waits for HTTP 200
+  (30s, failing fast if the child exits early), runs
+  `perf:budget`, and stops the server in `finally` — the
+  lane catches `execSync` failure itself because `run()`
+  exits the process, which would bypass `finally` and leak
+  the server. Missing `ui/dist/index.html` triggers a UI
+  build first; missing vite binary fails with an install
+  hint.
+- **INP measurement:** the leg now waits for `[data-ready]`
+  (boot-queue interference measured 228 ms pre-wait), then
+  arms a double-rAF paint timer per interaction and
+  dispatches real trusted Playwright input (click
+  320,240; Tab; click 640,360), reporting the max
+  input-to-next-paint. The first implementation kept the
+  PerformanceObserver ('event') design with interactions
+  dispatched inside the window; probing showed headless
+  Chrome intermittently (~1 in 4 launches, both observer
+  forms, visible+focused page, both interaction batches)
+  generates no EventTiming entries for CDP input at all,
+  and when entries do appear the legacy
+  `processingStart-start+duration` formula inflated a
+  queued trailing mouseover to ~190-228 ms — bimodal
+  0/~200 ms is unusable as a gate, hence the direct
+  paint-timed measurement of the same interactions.
+  (Throwaway probes deleted after use.)
+- **Controls (lane run directly via a throwaway tsx
+  runner importing the lane module):** clean state —
+  lane spawns preview, TTI/INP numeric, pass, port free
+  after; reuse — lane against a manually started preview
+  logs `Reusing…`, passes, and leaves that server serving;
+  missing dist — `ui/dist` moved aside, lane builds the
+  UI (`building it for the perf preview…`), measured pass
+  (INP 91.9 ms), teardown clean, fresh dist left in place;
+  failure teardown exercised when measured INP exceeded
+  budget during development — lane exited 1 and the port
+  was free; gating — `perf:budget --inp-budget 1` fails
+  exit 1 at measured INP ~90 ms. Measured INP across runs
+  83–124 ms (budget 200), TTI 27–76 ms (budget 2500).
+- Verification: optimize 319 stands (no new unit tests —
+  the change is browser/script behaviour, controlled live
+  above); optimize build (tsc) exit 0; esbuild parse of
+  `scripts/verify.ts` + `scripts/perfBudgetLane.ts` OK;
+  `pnpm uisg check` CHECK OK; `lint:schemas` +
+  `lint:fabricated` + `optimize:check` + param-visibility
+  exit 0; latency unchanged (14/1/0.7s). Full
+  `pnpm verify` not run (hours-long lanes unchanged except
+  the perf lane, which was run directly); the L3 perf lane
+  will exercise this path assembly-side on the next full
+  verify.
+- **Observed candidate, not taken (#92-sized):** the lane
+  builds the UI only when `ui/dist` is missing, so a
+  source-only change followed by `pnpm verify` measures
+  TTI/INP/bundle against a stale dist. Fix when taken:
+  always build in the lane (or when any ui/core source is
+  newer than the dist stamp).
+- §1.6 latency re-checked unchanged (14/1/0.7s); §1.7
+  Gate-3 re-audited, still undecided, nothing started.
+  Decision-1 keep/no-op unchanged. T5 re-verdict on the
+  current cuts still owed; no video created.
+
 Remaining:
 
 Blocked-on summary (#66 — owner matters; no row below is an
@@ -2052,7 +2154,7 @@ engineering task that can be started now):
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked #60) | §1.6 checklist per user (run → export → `import-journal` → `loop latency`) | n>1 distribution before any baseline claim |
-| §1.7 Gate-3 items | Gate-3 decision (none recorded at #90) | record the decision here first | decided scope, then scoped work |
+| §1.7 Gate-3 items | Gate-3 decision (none recorded at #91) | record the decision here first | decided scope, then scoped work |
 | §1.8 T5 re-verdict | user watching the current demo-2026-12-13 cuts | record dated verdict + pacing/caption notes in T5 | verdict recorded before motion polish |
 | §1.8 live second-party segment | T5 verdict on the #81 second-browser coda (executed ahead of verdict, additive after the climax like T4 #61/#79) | record dated verdict in T5: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted #52/#55) | revisit only with layout work | control reachable in a 390px journey |
@@ -2061,7 +2163,7 @@ engineering task that can be started now):
 - Latency baseline claimed only with a real distribution (§1.6;
   instrument join proven #50, external sessions still owed —
   the §1.6 probe path is unblocked by the #60 prod-boot fix).
-- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90).
+- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90, #91).
 - Demo-video review loop (§1.8 T5): #63 verdict recorded and
   rebuild executed; #77 recaptured the full set into
   demo-2026-12-13 (fragment chips fixed at the core); #78

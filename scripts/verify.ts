@@ -3,6 +3,7 @@
 import {execSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {dirname, resolve} from 'node:path';
+import {runPerfBudgetWithPreview} from './perfBudgetLane.js';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(__dirname, '..');
 function run(cmd: string, description: string, timeoutMs = 300000): void {
@@ -76,8 +77,8 @@ async function main(): Promise<void> {
     // Auto-promote PASS variants
     run('pnpm uisg auto-promote', 'L3: UISG auto-promote PASS variants');
 
-    // Performance budget
-    run('pnpm optimize perf:budget', 'L3: Performance budget check');
+    // Performance budget (with preview lifecycle so TTI/INP measure + gate)
+    await runPerfBudgetWithPreview();
 
     console.log('\n✨ All verification steps passed!');
     console.log('==========================================');

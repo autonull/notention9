@@ -311,6 +311,9 @@ export class PerfBudgetCommand extends Command {
             // Navigate to the built app (preview server or static files)
             const previewUrl = 'http://localhost:4173'; // vite preview default
             await page.goto(previewUrl, { waitUntil: 'networkidle', timeout: 30000 });
+            // Interact only once the app shell has booted, so INP measures
+            // responses on the ready app, not queued behind boot work.
+            await page.waitForSelector('[data-ready]', { timeout: 30000 });
 
             // Measure TTI using PerformanceObserver
             const tti = await page.evaluate(() => {
@@ -336,28 +339,35 @@ export class PerfBudgetCommand extends Command {
                 });
             });
 
-            // Measure INP using PerformanceEventTiming
-            const inp = await page.evaluate(() => {
-                return new Promise<number>((resolve) => {
-                    let maxInp = 0;
-                    const observer = new PerformanceObserver((list) => {
-                        for (const entry of list.getEntries()) {
-                            if (entry.entryType === 'event') {
-                                const eventEntry = entry as PerformanceEventTiming;
-                                const inpValue = eventEntry.processingStart - eventEntry.startTime + eventEntry.duration;
-                                maxInp = Math.max(maxInp, inpValue);
-                            }
-                        }
-                    });
-                    observer.observe({ type: 'event', buffered: true });
-                    
-                    // Simulate some interactions
-                    setTimeout(() => {
-                        observer.disconnect();
-                        resolve(maxInp);
-                    }, 5000);
+            // Measure INP as input-to-next-paint for real trusted
+            // interactions, armed before each dispatch. (Previously nothing
+            // interacted, so measured INP was always 0; a PerformanceObserver
+            // over 'event' entries is not usable here — headless Chrome
+            // intermittently generates no EventTiming entries at all for
+            // CDP-dispatched input, giving bimodal 0/result rounds.)
+            type PaintWindow = Window & { __perfPaintElapsed: number | undefined };
+            const measureInteraction = async (dispatch: () => Promise<void>): Promise<number> => {
+                await page.evaluate(() => {
+                    const w = window as unknown as PaintWindow;
+                    w.__perfPaintElapsed = undefined;
+                    const t0 = performance.now();
+                    requestAnimationFrame(() => requestAnimationFrame(() => {
+                        w.__perfPaintElapsed = performance.now() - t0;
+                    }));
                 });
-            });
+                await dispatch();
+                await page.waitForFunction(
+                    () => (window as unknown as PaintWindow).__perfPaintElapsed !== undefined,
+                    undefined,
+                    { timeout: 10000 },
+                );
+                return page.evaluate(() => (window as unknown as PaintWindow).__perfPaintElapsed ?? 0);
+            };
+            const inp = Math.max(
+                await measureInteraction(() => page.mouse.click(320, 240)),
+                await measureInteraction(() => page.keyboard.press('Tab')),
+                await measureInteraction(() => page.mouse.click(640, 360)),
+            );
 
             return { tti, inp };
         } finally {
