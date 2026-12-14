@@ -7,7 +7,6 @@ import {useNotes} from '../../hooks/useNotes';
 import {useSettings} from '../../hooks/useSettingsContext';
 import {useToast} from '../../hooks/useToast';
 import {useOptimisticUpdate} from '../../hooks/useOptimisticUpdate';
-import {EditorManager} from '../editor/EditorManager';
 import {NoteListItem} from '../sidebar/NoteListItem';
 import {NoteGridItem} from '../sidebar/NoteGridItem';
 import {NoteHistoryRail} from '../sidebar/NoteHistoryRail';
@@ -24,6 +23,10 @@ import {ArrangeMenu} from '../patterns/ArrangeMenu';
 import {getSelectedVariant} from '../../dev/generatedMatchCard';
 
 type Section = NotesSection;
+
+// Editor (tiptap) loads on first note open (state-based lazy in NotesView
+// below), keeping it out of the initial bundle. Type-only query: no runtime edge.
+type EditorManagerComponent = React.ComponentType<React.ComponentProps<typeof import('../editor/EditorManager').EditorManager>>;
 
 const SCROLL_KEY = 'notention-notes-scroll';
 
@@ -61,6 +64,15 @@ export function NotesView() {
     const scrollRef = useRef<HTMLDivElement>(null);
     const [noteToDelete, setNoteToDelete] = useState<Note | null>(null);
     const [undoStack, setUndoStack] = useState<Array<{action: 'delete' | 'restore'; note: Note; timestamp: number}>>([]);
+    const [EditorManager, setEditorManager] = useState<EditorManagerComponent | null>(null);
+    useEffect(() => {
+        if (!selectedNote || EditorManager) return;
+        let live = true;
+        void import('../editor/EditorManager').then(m => {
+            if (live) setEditorManager(() => m.EditorManager);
+        });
+        return () => { live = false; };
+    }, [selectedNote, EditorManager]);
 
     const section: Section = notesSection;
     const activeMode = section === 'trash' ? 'list' : notesMode;
@@ -252,12 +264,18 @@ export function NotesView() {
 
             <div className={selectedNote || modeSurface ? 'flex min-w-0 flex-1' : 'hidden min-w-0 flex-1 lg:flex'}>
                 {selectedNote ? (
-                    <EditorManager
-                        key={selectedNote.id}
-                        note={selectedNote}
-                        onSave={updateNote}
-                        sortedNotes={filteredNotes}
-                    />
+                    EditorManager ? (
+                        <EditorManager
+                            key={selectedNote.id}
+                            note={selectedNote}
+                            onSave={updateNote}
+                            sortedNotes={filteredNotes}
+                        />
+                    ) : (
+                        <div data-testid="editor-loading" className="flex h-full min-h-0 w-full items-center justify-center text-sm text-[var(--app-faint)]">
+                            Loading editor…
+                        </div>
+                    )
                 ) : (
                     <div className="flex h-full min-h-0 w-full flex-col">
                         {collapseRail && (

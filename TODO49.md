@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#94, 2026-12-13):** §1.1–§1.5 executed (#49,
+**Status (#49–#95, 2026-12-13):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -241,6 +241,16 @@ load proxy: it now reports navigation-start to the shipped
 across runs) against a 1500 ms budget, replacing
 `domInteractive − fetchStart` (27–76 ms vs a 2500 ms
 budget — ungateable). §1.6/§1.7 blocked, T5 still owed.
+**#95** (user-directed optimization): the tiptap editor
+is now lazy-loaded on first note open (state-based import
+in NotesView; `React.lazy`+Suspense threw a recovered
+concurrent-render error on every first open), taking
+`vendor-tiptap` out of the initial preload — initial JS
+7.78 → 6.51 MB raw, main bundle 424.0 → 375.7 KB gz. The
+perf INP leg's first click is now unmeasured setup, so it
+gates steady-state responsiveness, not first-use mount.
+Timing values on this busy system are directional only;
+the byte counts are exact. §1.6/§1.7 blocked, T5 owed.
 
 **Gate baseline (verified 2026-12-11, #49):**
 
@@ -538,7 +548,20 @@ direct `perf:budget` runs x3 against a preview report TTI
 load) with port freed; `--skip-browser` still SKIPPED
 exit 0. `pnpm uisg check` CHECK OK; `lint:schemas` +
 `lint:fabricated` + `optimize:check` + param-visibility
-exit 0; latency unchanged (14/1/0.7s).
+exit 0; latency unchanged (14/1/0.7s). #95 re-verified
+(2026-12-13, lazy editor + steady-state INP): UI
+`tsc --noEmit` + `typecheck:test` 0; App.test 1 passed;
+capture-and-edit journey solo 1 passed exit 0 (combined
+capture+golden run reported 12 passed but wrapper exit 1,
+unexplained teardown — solo rerun clean); optimize 319
+stands; prod perf lane passes measured (TTI 530 ms, INP
+30.8 ms steady-state, bundle 375.7 KB gz vs 424.0 KB
+pre-change) with vendor-tiptap absent from index.html
+preloads; dev + prod probes show the editor mounting with
+no pageerror under the manual lazy load. `pnpm uisg check`
+CHECK OK; lint trio + param-visibility exit 0; latency
+unchanged (14/1/0.7s). /tmp tmpfs filled mid-verification
+(ENOSPC poisoned one lane run); caches freed, rerun clean.
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -813,7 +836,7 @@ green within core 1217.
 Pairing proven #39, guarded by guided assertion; seeded n=1
 p50 0.7s is instrument proof, not a baseline (re-checked #47,
 #50, #53, #61, #62, #63, #66, #71, #77, #78, #79, #80, #81,
-#82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
+#82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94, #95: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
 on 2026-12-13 — no real-user journal has been merged since; #61
 confirmed the probe stays a human-session tool (verbatim participant
 questions over the production preview), so no session was manufactured).
@@ -839,7 +862,7 @@ baseline is claimed; synthetic runs must never be reported as one.
 Repeat per user/session until a distribution exists; only then
 may a ≤ golden-path-baseline claim be made, from those numbers.
 
-### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94)
+### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94, #95)
 
 Unchanged from TODO47 §1.8 / TODO46 §3.10–§3.11: P2.3
 skeleton-fallback production import, TODO41 waiver accelerants,
@@ -893,6 +916,8 @@ recorded; disposition unchanged, nothing started.
 **#93 re-audit:** grep re-run — still no Gate-3 decision
 recorded; disposition unchanged, nothing started.
 **#94 re-audit:** grep re-run — still no Gate-3 decision
+recorded; disposition unchanged, nothing started.
+**#95 re-audit:** grep re-run — still no Gate-3 decision
 recorded; disposition unchanged, nothing started.
 
 ### 1.8 Demo-video readiness: guided tour + community simulation (added #56)
@@ -1239,7 +1264,7 @@ stopgap until T4.
   current cuts still owed, now including
   keep/revise/retire for this coda.
 
-## Verification commands (current at #94; counts in gate baseline)
+## Verification commands (current at #95; counts in gate baseline)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
@@ -2347,6 +2372,72 @@ Met in #94 (TTI measures ready-paint readiness; optimize fix):
   Decision-1 keep/no-op unchanged. T5 re-verdict on the
   current cuts still owed; no video created.
 
+Met in #95 (lazy editor bundle split; steady-state INP; ui + optimize):
+- **Profiled first, per user direction to optimize rather
+  than only re-measure:** on a fresh prod preview the app
+  boots to the empty state; the perf lane's (640,360)
+  interaction is the `empty-state-primary-cta` button.
+  First click (creates a note, mounts the editor) cost
+  113 ms paint-timed with a 107 ms longtask; repeat clicks
+  cost 7–30 ms. A CDP CPU profile of that first click
+  showed tiptap mount (`createView`/`updateStateInner`,
+  EditorManager) dominating busy time — inherent editor
+  mount cost, reasonable at ~100 ms, not a defect to
+  micro-fix inside tiptap. The structural win is that
+  tiptap (1.02 MB raw) was parsed/executed on *every*
+  boot, including empty-state first paint.
+- **Fix:** `NotesView` now loads `EditorManager` via a
+  state-based dynamic import on first note selection
+  (`editor-loading` fallback meanwhile; type-only
+  `ComponentProps<typeof import(...)>` keeps the props
+  contract without a runtime edge). `React.lazy`+Suspense
+  was tried first and rejected: dev and prod both threw
+  a concurrent-render error on every first open
+  (prod: React #520 pageerror, recovered by sync root
+  re-render; baseline static import: no error — verified
+  by A/B probe). The manual import mounts cleanly with
+  no pageerror in dev and prod probes. Perf lane INP:
+  the CTA click is now unmeasured setup (wait for
+  `.ProseMirror`), so the measured interactions gate
+  steady-state responsiveness; `note-context-pane` was
+  rejected as the wait target (absent on a brand-new
+  empty note in the static baseline too — pre-existing).
+- **Byte proof (exact, unlike timings on this busy
+  system):** `vendor-tiptap` no longer appears in
+  `ui/dist/index.html` modulepreloads; initial JS raw
+  7.78 → 6.51 MB (−16%; tiptap 1.02 MB + EditorManager
+  chunk 245 KB now load on first note open); main chunk
+  2.22 → 1.97 MB raw, perf bundle leg 424.0 → 375.7 KB
+  gz. Timing on this machine is directional only (user
+  caveat): lane TTI 530 ms sits inside the pre-change
+  noisy 418–652 ms range — no TTI speed claim; lane INP
+  30.8 ms reflects steady-state methodology (repeat
+  clicks probed at 7–30 ms), not a 3× app speedup.
+- Verification: UI `tsc --noEmit` + `typecheck:test` 0;
+  App.test 1 passed; capture-and-edit journey solo 1/1
+  exit 0 (combined capture+golden: 12 passed, wrapper
+  exit 1 unexplained — solo rerun clean, recorded not
+  hidden); optimize 319 stands (+4 skipped), build exit
+  0; prod lane measured pass (above) with port freed;
+  `pnpm uisg check` CHECK OK; lint trio +
+  param-visibility exit 0; latency unchanged (14/1/0.7s).
+  Mid-verification the /tmp tmpfs filled (ENOSPC killed
+  one lane run); regenerable caches freed, rerun clean.
+- **Observed candidate, not taken (#96-sized):**
+  `vendor-other` (1.52 MB raw: leaflet, react-big-calendar,
+  @google/genai, dompurify, tippy.js, localforage,
+  iconv-lite) is still in the initial preload via the
+  lumped manualChunks entry. Fix when taken: split the
+  feature-specific deps (map/calendar/genai) behind the
+  lazy surfaces that use them and prove the preload drop
+  in bytes. (The #94 full-`pnpm verify` candidate is
+  displaced by this user-directed optimization and
+  remains owed at the next assembly opportunity.)
+- §1.6 latency re-checked unchanged (14/1/0.7s); §1.7
+  Gate-3 re-audited, still undecided, nothing started.
+  Decision-1 keep/no-op unchanged. T5 re-verdict on the
+  current cuts still owed; no video created.
+
 Remaining:
 
 Blocked-on summary (#66 — owner matters; no row below is an
@@ -2355,7 +2446,7 @@ engineering task that can be started now):
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked #60) | §1.6 checklist per user (run → export → `import-journal` → `loop latency`) | n>1 distribution before any baseline claim |
-| §1.7 Gate-3 items | Gate-3 decision (none recorded at #94) | record the decision here first | decided scope, then scoped work |
+| §1.7 Gate-3 items | Gate-3 decision (none recorded at #95) | record the decision here first | decided scope, then scoped work |
 | §1.8 T5 re-verdict | user watching the current demo-2026-12-13 cuts | record dated verdict + pacing/caption notes in T5 | verdict recorded before motion polish |
 | §1.8 live second-party segment | T5 verdict on the #81 second-browser coda (executed ahead of verdict, additive after the climax like T4 #61/#79) | record dated verdict in T5: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted #52/#55) | revisit only with layout work | control reachable in a 390px journey |
@@ -2364,7 +2455,7 @@ engineering task that can be started now):
 - Latency baseline claimed only with a real distribution (§1.6;
   instrument join proven #50, external sessions still owed —
   the §1.6 probe path is unblocked by the #60 prod-boot fix).
-- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94).
+- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94, #95).
 - Demo-video review loop (§1.8 T5): #63 verdict recorded and
   rebuild executed; #77 recaptured the full set into
   demo-2026-12-13 (fragment chips fixed at the core); #78
