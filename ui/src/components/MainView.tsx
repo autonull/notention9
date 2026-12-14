@@ -7,7 +7,7 @@ import {useChatNotifications} from '../hooks/useChatNotifications';
 import {useMetaprogramming} from '../hooks/useMetaprogramming';
 import {LoadingSpinner} from './ui/icons';
 import {NotesView} from './views/NotesView';
-import {HelpView, HelpDisabledNotice} from './views/HelpView';
+import {HelpDisabledNotice} from './views/HelpDisabledNotice';
 import {useHelp} from '../hooks/useHelp';
 
 // Topics whose steps act on the settings view (TODO46 #36): the help
@@ -24,7 +24,8 @@ const SETTINGS_TOPIC_IDS = new Set([
 
 const loadSettingsView = () => import('./views/SettingsView').then(m => ({ default: m.SettingsView }));
 const SettingsView = React.lazy(loadSettingsView);
-const settingsFallback = (<div className="flex h-full items-center justify-center"><LoadingSpinner className="h-12 w-12"/></div>);
+const HelpView = React.lazy(() => import('./views/HelpView').then(m => ({ default: m.HelpView })));
+const lazyFallback = (<div className="flex h-full items-center justify-center"><LoadingSpinner className="h-12 w-12"/></div>);
 const GraphEditor = React.lazy(() => import('../dev/GraphEditor').then(m => ({ default: m.GraphEditor })));
 const TemplatePlayground = React.lazy(() => import('../dev/TemplatePlayground').then(m => ({ default: m.TemplatePlayground })));
 const TimeTravelDebugger = React.lazy(() => import('../dev/TimeTravelDebugger').then(m => ({ default: m.TimeTravelDebugger })));
@@ -59,7 +60,7 @@ export function MainView({loading = false}: MainViewProps) {
     }
 
     if (activeView === 'settings') {
-        return <React.Suspense fallback={settingsFallback}><SettingsView/></React.Suspense>;
+        return <React.Suspense fallback={lazyFallback}><SettingsView/></React.Suspense>;
     }
 
     if (activeView === 'help') {
@@ -74,13 +75,13 @@ export function MainView({loading = false}: MainViewProps) {
         // document. Settings topics mount the settings view embedded
         // (tab clicks do not switch the main view away from help).
         const underlay = SETTINGS_TOPIC_IDS.has(currentTopicId ?? '')
-            ? <React.Suspense fallback={settingsFallback}><SettingsView embedded/></React.Suspense>
+            ? <React.Suspense fallback={lazyFallback}><SettingsView embedded/></React.Suspense>
             : <NotesView/>;
         return (
             <>
                 {underlay}
                 <div className="fixed inset-y-0 right-0 z-[600] flex w-[min(640px,94vw)] flex-col overflow-y-auto border-l border-[var(--app-border)] bg-[var(--app-bg)] shadow-2xl" data-testid="help-overlay">
-                    <HelpView/>
+                    <React.Suspense fallback={lazyFallback}><HelpView/></React.Suspense>
                 </div>
             </>
         );

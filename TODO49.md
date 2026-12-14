@@ -6,7 +6,7 @@ historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.
 
-**Status (#49–#99, 2026-12-14):** §1.1–§1.5 executed (#49,
+**Status (#49–#100, 2026-12-14):** §1.1–§1.5 executed (#49,
 records below). §1.6 instrument join executed (#50); its exit still
 needs real-user sessions, which no engineering here can manufacture
 (re-checked #53: still seeded n=1). §1.7 re-audited (#50, #53):
@@ -289,8 +289,15 @@ silently no-oped when a lazy surface (editor #95, settings)
 had not mounted yet. `StepExecutor` now polls for action/
 validation targets (existence only, default 10 s budget);
 chat walks pass, settings-topic walks pass (13/13 subset;
-guided+completion+settings 46/46). §1.6/§1.7 blocked, T5
-still owed.
+guided+completion+settings 46/46). **#100** executes the
+`#100`-sized candidate carried from #99: `HelpView` no
+longer ships in main — the disabled-by-default notice is
+split into its own static module and `HelpView` is
+lazy-loaded in `MainView`. Initial JS 4.33 → 4.23 MB raw.
+Guided+completion gate passes 42/42 serially (the parallel
+run collapsed under box load from other tenants; solo and
+serial proofs recorded below). §1.6/§1.7 blocked, T5 still
+owed.
 
 **Gate baseline (verified 2026-12-11, #49):**
 
@@ -660,6 +667,26 @@ directional). `pnpm uisg check` CHECK OK; lint trio + tone +
 param-visibility exit 0; latency unchanged (14/1/0.7s).
 Optimize/agent suites not re-run (core+ui change; counts
 stand). Full `pnpm verify` still not run since #91 (owed).
+#100 re-verified (2026-12-14, HelpView lazy + notice split):
+UI `tsc --noEmit` 0; `typecheck:test` 0; guided+completion
+journeys 42 passed / 0 failed retries=0 serially
+(`--workers=1`, 5.0m) — the preceding default-parallel run
+collapsed to 3 passed under box load ~4.6 from other
+tenants (empty topic sidebar = TopicLoader fetch starved
+past expect timeouts; environmental, see Met in #100; solo
+`chat-basics` passed 9.7s with the lazy split before the
+serial rerun); plain prod build clean — initial raw JS
+4,234,380 B (was 4,327,181 pre-#100, −92,801 B), preloads
+unchanged set, help graph in lazy `HelpView` chunk
+(94,111 B, not preloaded; main retains only the overlay
+div testid + static notice), prod probe imports the chunk
+clean with `#/help` disabled notice visible and 0
+pageerrors; direct `perf:budget` passes measured (bundle
+301.6 KB gz; TTI 355 ms / INP 31.7 ms directional). `pnpm
+uisg check` CHECK OK; lint trio + tone + param-visibility
+exit 0; latency unchanged (14/1/0.7s). Core/optimize/agent
+suites not re-run (ui only; counts stand). Full
+`pnpm verify` still not run since #91 (owed).
 
 ## Design decisions from grilling (recorded #51; executed #52)
 
@@ -934,7 +961,7 @@ green within core 1217.
 Pairing proven #39, guarded by guided assertion; seeded n=1
 p50 0.7s is instrument proof, not a baseline (re-checked #47,
 #50, #53, #61, #62, #63, #66, #71, #77, #78, #79, #80, #81,
-#82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94, #95, #96, #97, #98, #99: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
+#82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94, #95, #96, #97, #98, #99, #100: `pnpm loop latency` still 14 events / 1 sample / p50 0.7s
 on 2026-12-13 — no real-user journal has been merged since; #61
 confirmed the probe stays a human-session tool (verbatim participant
 questions over the production preview), so no session was manufactured).
@@ -960,7 +987,7 @@ baseline is claimed; synthetic runs must never be reported as one.
 Repeat per user/session until a distribution exists; only then
 may a ≤ golden-path-baseline claim be made, from those numbers.
 
-### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94, #95, #96, #97, #98, #99)
+### 1.7 Gate-3-blocked carried items — do not start (re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94, #95, #96, #97, #98, #99, #100)
 
 Unchanged from TODO47 §1.8 / TODO46 §3.10–§3.11: P2.3
 skeleton-fallback production import, TODO41 waiver accelerants,
@@ -1024,6 +1051,8 @@ recorded; disposition unchanged, nothing started.
 **#98 re-audit:** grep re-run — still no Gate-3 decision
 recorded; disposition unchanged, nothing started.
 **#99 re-audit:** grep re-run — still no Gate-3 decision
+recorded; disposition unchanged, nothing started.
+**#100 re-audit:** grep re-run — still no Gate-3 decision
 recorded; disposition unchanged, nothing started.
 
 ### 1.8 Demo-video readiness: guided tour + community simulation (added #56)
@@ -1370,7 +1399,7 @@ stopgap until T4.
   current cuts still owed, now including
   keep/revise/retire for this coda.
 
-## Verification commands (current at #99; counts in gate baseline)
+## Verification commands (current at #100; counts in gate baseline)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
@@ -2796,6 +2825,62 @@ Met in #99 (SettingsView lazy; executor target wait; ui+core):
   Decision-1 keep/no-op unchanged. T5 re-verdict on the
   current cuts still owed; no video created.
 
+Met in #100 (HelpView lazy; notice split static; ui fix):
+- **Defect executed from the #99 candidate:** the `HelpView`
+  graph (`HelpSystemWrapper` + sidebar/executor UI) was
+  statically imported by `MainView` through the module it
+  shared with `HelpDisabledNotice` — so the off-by-default
+  help system shipped in main (help strings verified in
+  main) although it renders only under `#/help` with help
+  enabled.
+- **Fix:** `HelpDisabledNotice` moved to its own static
+  module (`views/HelpDisabledNotice.tsx`, sole importer
+  `MainView`); `HelpView` is `React.lazy` in `MainView`
+  behind the shared `lazyFallback` spinner (renamed from
+  `settingsFallback`, now three sites). `HelpView`'s inner
+  Suspense kept. A static import of the notice from the old
+  shared module would have kept the graph initial — the
+  split is what makes the deferral real (cf. #98).
+- **Byte proof:** initial raw JS 4,327,181 → 4,234,380 B
+  (−92,801 B, exactly the main delta); help graph in a lazy
+  `HelpView` chunk (94,111 B, not preloaded); main retains
+  only the overlay div's `help-overlay` testid and the
+  static notice strings. Bundle leg 315.7 → 301.6 KB gz.
+  SW precache lists lazy chunks as before (#98 scope).
+  Timings directional (TTI 355 ms / INP 31.7 ms).
+- Verification: UI `tsc --noEmit` 0; `typecheck:test` 0;
+  guided+completion journeys 42 passed retries=0 serially
+  (`--workers=1`). Honest gate history: the first
+  default-parallel run collapsed (3 passed in 30.5m) under
+  box load ~4.6 from other tenants — failure snapshots
+  showed the mounted overlay with an empty topic sidebar
+  (TopicLoader fetch starved past expect timeouts), and
+  solo `chat-basics` passed in 9.7s with the lazy split;
+  the serial rerun is the recorded proof, at the cost of
+  wall time (5.0m). Prod probe: `HelpView` chunk imports
+  clean (minified exports), `#/help` disabled notice
+  visible, 0 pageerrors (throwaway script, not committed).
+  `perf:budget` measured pass; `pnpm uisg check` CHECK OK;
+  lint trio + tone + param-visibility exit 0; latency
+  unchanged (14/1/0.7s). Core/optimize/agent suites not
+  re-run (ui only). Full `pnpm verify` still not run
+  since #91 (owed).
+- **User direction received during #100 (executed next as
+  #101):** prefer the smallest model that works (older
+  equipment), and Gemini only as a user-selected option
+  with no preference over other models. Audit found three
+  preference paths: Gemini registers at priority 0
+  (`init.ts`), `useGardener` enables remote unless WebLLM
+  is selected, and `useAutoTagging` constructs
+  `RemoteAIProvider` directly whenever a key exists; the
+  WebLLM default model is also the 3B catalogue entry
+  although a 1B entry exists. (Full `pnpm verify` also
+  still owed since #91.)
+- §1.6 latency re-checked unchanged (14/1/0.7s); §1.7
+  Gate-3 re-audited, still undecided, nothing started.
+  Decision-1 keep/no-op unchanged. T5 re-verdict on the
+  current cuts still owed; no video created.
+
 Remaining:
 
 Blocked-on summary (#66 — owner matters; no row below is an
@@ -2804,7 +2889,7 @@ engineering task that can be started now):
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked #60) | §1.6 checklist per user (run → export → `import-journal` → `loop latency`) | n>1 distribution before any baseline claim |
-| §1.7 Gate-3 items | Gate-3 decision (none recorded at #99) | record the decision here first | decided scope, then scoped work |
+| §1.7 Gate-3 items | Gate-3 decision (none recorded at #100) | record the decision here first | decided scope, then scoped work |
 | §1.8 T5 re-verdict | user watching the current demo-2026-12-13 cuts | record dated verdict + pacing/caption notes in T5 | verdict recorded before motion polish |
 | §1.8 live second-party segment | T5 verdict on the #81 second-browser coda (executed ahead of verdict, additive after the climax like T4 #61/#79) | record dated verdict in T5: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted #52/#55) | revisit only with layout work | control reachable in a 390px journey |
@@ -2813,7 +2898,7 @@ engineering task that can be started now):
 - Latency baseline claimed only with a real distribution (§1.6;
   instrument join proven #50, external sessions still owed —
   the §1.6 probe path is unblocked by the #60 prod-boot fix).
-- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94, #95, #96, #97, #98, #99).
+- Gate-3 items stay unstarted (§1.7, re-audited #50, #53, #61, #66, #71, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #93, #94, #95, #96, #97, #98, #99, #100).
 - Demo-video review loop (§1.8 T5): #63 verdict recorded and
   rebuild executed; #77 recaptured the full set into
   demo-2026-12-13 (fragment chips fixed at the core); #78
