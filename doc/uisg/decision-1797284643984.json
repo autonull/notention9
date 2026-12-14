@@ -1,0 +1,23 @@
+{
+  "runId": "1797284643984",
+  "decisions": [],
+  "promoted": [],
+  "rejected": [],
+  "flagged": [],
+  "candidates": [],
+  "summary": {
+    "matrixRunId": "matrix_00MXNSV3OXY3F7KJKWDS",
+    "contexts": [
+      "desktop",
+      "desktop-expert-light",
+      "desktop-novice-dark",
+      "mobile",
+      "mobile-expert-degraded",
+      "mobile-novice-dark",
+      "tablet"
+    ],
+    "cellCount": 20,
+    "passedCellCount": 20,
+    "surfaces": {}
+  }
+}
