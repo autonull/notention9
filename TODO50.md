@@ -8,7 +8,7 @@ append to it. TODO48 remains the preserved Development Opportunity
 Catalog (untouched). TODO47/TODO46/TODO45 remain frozen earlier
 history.
 
-**Status (#10, 2026-12-14):** §2.3 slices 1–2 shipped
+**Status (#12, 2026-12-14):** §2.3 slices 1–2 shipped
 (#8, §1 row 2): the context rail is one list of expanding
 sections with chat in a modal, and match cards are quiet
 rows (title, one-line why, one primary action) with all
@@ -17,8 +17,10 @@ and the §2.1 recorded rejection stand (#6). The demo
 recapture owed after both rail slices ran at #10: the
 `demo-2026-12-14` cuts now film the shipped section-rail
 + quiet-card surface, so the T5 verdict (§3) is blocked
-only on the user watching them; everything else waits on
-a human verdict, real-user sessions, or a Gate-3 decision.
+only on the user watching them (note: #12 icon disclosures
+postdate the #10 cuts — recapture owed again, §3);
+everything else waits on a human verdict, real-user
+sessions, or a Gate-3 decision.
 The usability discussion (§1) is open: concerns are recorded
 as raised and reprioritize §2 before further engineering.
 Full `pnpm verify` passed end-to-end at #5 (exit 0, 411 s)
@@ -28,7 +30,8 @@ after three latent lane defects were fixed in-stream (see #5);
 in-stream (§2.3 slice 2 record); #11 re-ran full
 `pnpm verify` to exit 0 at HEAD (attempt #3; attempts
 #1–#2 died at L2 on box-load browser crashes — every
-lane also passed individually, counts in the #11 log).
+lane also passed individually, counts in the #11 log);
+#12 (§1 row 3) makes sidebar disclosures icon-only (§2.4).
 
 ## 1. Usability concerns (queued discussion)
 
@@ -44,6 +47,7 @@ starting engineering beyond the current §2.0 slice.
 |---|---|---|---|
 | 2026-12-14 | System must feel like a regular free-form notebook/notepad/TODO app: at minimum just typing/speaking into it; everything else via careful progressive disclosure. User doubts current UI meets this (screenshots show complexity/noise beyond a simple notebook). | **Confirmed 2026-12-14: UI paradigm is priority 1.** Target: nearly notebook-app parity, especially new-user/empty notebook; just type (and speak, where supported) into it; all other functionality preserved and reorganized behind progressive disclosure — nothing removed. Assessment basis: skeleton already notebook-like (list+editor, empty state, keyboard capture); chrome density (dual search, arrange control, filter tabs/counts, status line, row metadata, permanent context rail) and missing voice input are the gaps. | New §2.0 candidate ahead of §2.1 (llama.cpp provider demoted); §3 rows unchanged; slice 1 executed as TODO50 #1 |
 | 2026-12-14 | The right sidebar (note context rail: matches, actions, etc.) is a total clusterfuck and needs drastic redesign. | **Confirmed 2026-12-14 (user-directed shape): one list with expanding sections.** All top-level items visible at once; selective individual drill-down into sections/items; sections may lead to popups/modals. Chat is summarized as such an item, opening a modal containing the chat. No tabs. Audit basis (#8): 4 permanent tabs with counts hide 3 of 4 surfaces; the Matches tab stacks a status card, receipt timeline, and missing-detail banner above the matches; each match card repeats score/summary/receipt/chips (four styles) with expanded details restating the chips; a full ChatPanel is squeezed into the narrow rail. | New §2.3 rail redesign at priority 1; §3 rows unchanged (T5 cuts predate the redesign — recapture owed again after §2.3 before the verdict) |
+| 2026-12-14 | Sidebar still awkward after §2.3; needs further streamlining. Directives: don't write "Expand this" — use an icon; don't write "Why…" — use an icon for "Explain". | **Confirmed 2026-12-14 (user-directed): disclosure buttons in the sidebar become icon-only.** Scope: hand + generated match-card explanation toggles ("Why this match?" / "Hide details"), NextStepCard "Why this step?", NextStepStrip "Why" — all become a question-mark icon button with accessible name "Explain", testids/aria-expanded preserved. Section headers keep their text labels (navigation, not disclosures). | New §2.4 at priority 1 (ahead of blocked §3 rows) |
 
 Standing context the discussion inherits (from TODO49, not
 prejudged): no real-user latency distribution exists yet (§3,
@@ -59,6 +63,8 @@ at #6 (provider decision recorded in §2.1). §2.3 rail
 redesign slices 1–2 are done (#8/#9); everything else
 waits until §1 raises a new concern or a §3 row unblocks
 (queue empty at #10: recapture done; T5 verdict requestable).
+§1 row 3 (#12) reprioritized: §2.4 sidebar icon disclosures
+is the current priority-1 candidate.
 
 ### 2.0 Notebook-parity default surface (priority 1, from §1)
 
@@ -369,6 +375,38 @@ presentation reorganized (same contract as §2.0).
   cuts predate this slice too — recapture owed before the
   verdict (§3).
 
+### 2.4 Sidebar icon disclosures (priority 1, from §1 row 3)
+
+**Done (#12): disclosure buttons are icon-only.** User
+direction: no "Expand this" / "Why…" text — an icon for
+"Explain". All four sidebar Explain disclosures now render
+a question-mark icon button (`aria-label`/`title`
+"Explain", testids + `aria-expanded` preserved, no visible
+text): hand `MatchItem` toggle (was ArrowRight/ChevronDown
++ "Why this match?"/"Hide details"), generated
+`MatchCard`/`MatchItem` toggle via the item template
+(regenerated both surfaces), `NextStepCard` ("Why this
+step?"), and `NextStepStrip` ("Why") — the latter two with
+CSS module tweaks (inline-flex icon buttons). Section
+header labels stay (navigation text, not disclosures);
+the strip's "{n} more" drawer count also stays (count +
+chevron, already icon-led). Skeleton flow step
+`step.match-and-respond.open-why` retargeted by role name
+"Why this match?" → "Explain" in `graph.json` +
+`uisg skeleton --write` regen. Demo caption retargeted
+to "Explain". **Exit met:** unit 32/32 across hand
+MatchItem (new icon-only assertions), generated
+MatchCard/MatchItem 9/9 each (a11y test asserts
+`aria-label="Explain"`), new NextStepCard test (icon-only,
+click expands why text), NoteContextRail 7/7; golden-path
++ next-steps desktop/a11y 29/29, next-steps mobile 1/1,
+guided match-explanations + semantic-matching 2/2,
+axe-audit 10/10, skeleton `flow.match-and-respond`
+PASSED (finds the button by its new name), optimize
+319/319, tsc/typecheck:test clean, `uisg check` CHECK OK.
+Note: the #10 demo cuts predate this too — recapture owed
+again before the T5 verdict (§3).
+
 ## 3. Blocked-on summary (owner matters; no row is startable now)
 
 | Item | Blocked on | Next action | Exit |
@@ -611,6 +649,24 @@ Continuation log (this file):
   surfaced beyond load crashes. Queue unchanged: T5
   verdict (§3, user), §1.6 sessions, Gate-3, new §1
   concern — nothing startable.
+- #12 (2026-12-14): §1 row 3 raised by the user ("sidebar
+  still awkward… don't write 'Expand this' just use an
+  icon; don't write 'Why…' just use an icon for
+  'Explain'") and confirmed same-session as §2.4 at
+  priority 1. Executed: all four sidebar Explain
+  disclosures icon-only (question-mark icon,
+  `aria-label`/`title` "Explain", testids/aria-expanded
+  preserved) — hand MatchItem, generated MatchCard/
+  MatchItem via item template regen, NextStepCard,
+  NextStepStrip (+ CSS module icon-button tweaks);
+  skeleton step name retargeted "Why this match?" →
+  "Explain" (`graph.json` + skeleton regen, flow
+  PASSED by new name); demo caption retargeted. Section
+  labels and the strip "{n} more" count unchanged.
+  Proof in §2.4 (unit 32/32, golden-path + next-steps
+  30/30, guided 2/2, axe 10/10, optimize 319/319,
+  `uisg check` OK). Demo recapture owed again before
+  the T5 verdict (§3); queue otherwise unchanged.
 
 ## 6. Verification commands (current at #101; counts in TODO49 gate baseline)
 
