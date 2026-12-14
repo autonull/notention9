@@ -8,16 +8,17 @@ append to it. TODO48 remains the preserved Development Opportunity
 Catalog (untouched). TODO47/TODO46/TODO45 remain frozen earlier
 history.
 
-**Status (#9, 2026-12-14):** §2.3 slices 1–2 shipped
+**Status (#10, 2026-12-14):** §2.3 slices 1–2 shipped
 (#8, §1 row 2): the context rail is one list of expanding
 sections with chat in a modal, and match cards are quiet
 rows (title, one-line why, one primary action) with all
 detail behind the disclosure (#9). §2.0 slices 1–3
-and the §2.1 recorded rejection stand (#6). The
-`demo-2026-12-14` cuts from #7 now predate both rail
-slices, so a recapture is owed again before the T5
-verdict is requested (§3); everything else waits on a
-human verdict, real-user sessions, or a Gate-3 decision.
+and the §2.1 recorded rejection stand (#6). The demo
+recapture owed after both rail slices ran at #10: the
+`demo-2026-12-14` cuts now film the shipped section-rail
++ quiet-card surface, so the T5 verdict (§3) is blocked
+only on the user watching them; everything else waits on
+a human verdict, real-user sessions, or a Gate-3 decision.
 The usability discussion (§1) is open: concerns are recorded
 as raised and reprioritize §2 before further engineering.
 Full `pnpm verify` passed end-to-end at #5 (exit 0, 411 s)
@@ -54,7 +55,7 @@ first, Gemini opt-in only); the 0.8B local-model candidate is
 at #6 (provider decision recorded in §2.1). §2.3 rail
 redesign slices 1–2 are done (#8/#9); everything else
 waits until §1 raises a new concern or a §3 row unblocks
-(next startable: the demo recapture owed before T5, §3).
+(queue empty at #10: recapture done; T5 verdict requestable).
 
 ### 2.0 Notebook-parity default surface (priority 1, from §1)
 
@@ -371,7 +372,7 @@ presentation reorganized (same contract as §2.0).
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked TODO49 #60) | per user/session: run shipped flows → Data tab export → `pnpm loop import-journal <artifact>` → `pnpm loop latency` | n>1 distribution before any baseline claim (currently seeded n=1, p50 0.7s) |
 | §1.7 Gate-3 items | Gate-3 decision (none recorded at #101) | record the decision in §4 first | decided scope, then scoped work |
-| §1.8 T5 re-verdict | demo recapture after the §2.3 rail redesign slices 1–2 (#8/#9), then user watching the cuts of the shipped default surface (current `demo-2026-12-14` cuts from #7 predate §2.3; local-only `doc/evidence/demo-2026-12-14/`) | recapture, then record dated verdict + pacing/caption notes (TODO49 §1.8 T5 track) | verdict recorded before motion polish |
+| §1.8 T5 re-verdict | user watching the #10 cuts of the shipped default surface (recaptured post-§2.3 slices 1–2; local-only `doc/evidence/demo-2026-12-14/`) | record dated verdict + pacing/caption notes (TODO49 §1.8 T5 track) | verdict recorded before motion polish |
 | §1.8 live second-party coda | T5 verdict on the #81 second-browser coda | record dated verdict: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted TODO49 #52/#55) | revisit only with layout work | control reachable in a 390px journey |
 | Decision-1 resolver keep | a funded shipped consumer | grep obligation at context/profile continuations | named consumer + journey, or expiry decision |
@@ -540,6 +541,40 @@ Continuation log (this file):
   owed before T5 (§3); all other rows blocked on
   humans/Gate-3 per §3. Next candidate only when §1 raises
   a new concern or a §3 row unblocks.
+- #10 (2026-12-14): demo recapture executed — the §3 T5
+  prerequisite. `demo-video-capture` + `demo-video-stitch`
+  re-filmed the shipped section-rail + quiet-card surface
+  into `doc/evidence/demo-2026-12-14/` (local-only,
+  `**/*.mp4` gitignored, #60 shape): `01-loop` 41.1 s,
+  `03-system-tour` 58 s, `02-check` 9 s, stitched
+  `demo-2026-12-14.mp4` 50.1 s and extended
+  `04-system-tour-with-sim` 75 s, all 1440×900@30
+  (ffprobe-verified; durations match #7 — holds are
+  scripted). Frame spot-check confirms the filmed
+  surface: Next/Matches section rail with counts, quiet
+  match rows (title + one-line why + Why/Respond),
+  Score/MISSING inside the opened disclosure, receipt
+  line after Respond. Two latent defects surfaced by
+  filming and fixed in-stream (`560c993b`): (1) axe in
+  the loop scene flagged rail section count/meta/chat
+  subtitle text (`--app-faint` 11px, 4.41:1 on the dark
+  rail) — switched to `--app-muted`; the parity axe in
+  the dark seeded theme then flagged hand-card details
+  text in muted (3.93:1 effective; the unseeded golden
+  parity runs light and passed at #9) — hand details now
+  `--app-text-secondary` (collapsed muted still passes
+  rail axe). (2) Tour scene strict-mode violation: the
+  response-note locator matched both the history row and
+  the default-open Replies section button (latent since
+  #8; tour scene had not run since) — scoped to
+  `note-history-rail`. Proof: loop capture 1/1, tour
+  capture 1/1, check capture 1/1, stitch 1/1 (first
+  batch attempt: loop+tour red on the two defects above,
+  check green); hand+rail+generated unit 31/31,
+  golden-path parity 1/1, axe-audit journey 10/10,
+  tsc clean, `uisg check` CHECK OK. §3 T5 row now blocked
+  only on the user watching these cuts and recording the
+  verdict; nothing else in §2/§3 is startable.
 
 ## 6. Verification commands (current at #101; counts in TODO49 gate baseline)
 
