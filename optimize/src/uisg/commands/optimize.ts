@@ -1,6 +1,7 @@
 /**
  * UISG Optimize Command
- * Run full pipeline: types, scan, generate, check
+ * Run full pipeline: scan, generate, types, check (types derive from
+ * generated components, so they emit after generation)
  */
 
 import { ROOT } from '../paths.js';
@@ -45,23 +46,8 @@ export async function runOptimize(
         context: contextProfile?.id ?? 'default',
     };
     
-    // Stage 1: Types
-    console.log('\n[1/4] Generating types (seamProps + componentMap)...');
-    const typesStart = Date.now();
-    try {
-        writeSeamProps();
-        writeComponentMap();
-        results.stages.types = { status: 'ok', durationMs: Date.now() - typesStart };
-        console.log('  ✓ seamProps.ts');
-        console.log('  ✓ componentMap.ts');
-    } catch (e) {
-        results.stages.types = { status: 'error', error: String(e), durationMs: Date.now() - typesStart };
-        console.error('  ✗ Types generation failed:', e);
-        return 1;
-    }
-    
-    // Stage 2: Scan
-    console.log('\n[2/4] Scanning codebase...');
+    // Stage 1: Scan
+    console.log('\n[1/4] Scanning codebase...');
     const scanStart = Date.now();
     try {
         const scanResult = scanAll();
@@ -81,8 +67,8 @@ export async function runOptimize(
         return 1;
     }
     
-    // Stage 3: Generate
-    console.log('\n[3/4] Generating surfaces...');
+    // Stage 2: Generate
+    console.log('\n[2/4] Generating surfaces...');
     const genStart = Date.now();
     try {
         const graph = loadGraph(flags);
@@ -131,6 +117,21 @@ export async function runOptimize(
     } catch (e) {
         results.stages.generate = { status: 'error', error: String(e), durationMs: Date.now() - genStart };
         console.error('  ✗ Generation failed:', e);
+        return 1;
+    }
+    
+    // Stage 3: Types
+    console.log('\n[3/4] Generating types (seamProps + componentMap)...');
+    const typesStart = Date.now();
+    try {
+        writeSeamProps();
+        writeComponentMap();
+        results.stages.types = { status: 'ok', durationMs: Date.now() - typesStart };
+        console.log('  ✓ seamProps.ts');
+        console.log('  ✓ componentMap.ts');
+    } catch (e) {
+        results.stages.types = { status: 'error', error: String(e), durationMs: Date.now() - typesStart };
+        console.error('  ✗ Types generation failed:', e);
         return 1;
     }
     
