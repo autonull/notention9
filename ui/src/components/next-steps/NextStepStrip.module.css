@@ -67,6 +67,8 @@
 
 .why,
 .more {
+  display: inline-flex;
+  align-items: center;
   padding: 3px 5px;
   background: none;
   border: none;

@@ -294,7 +294,7 @@ test('demo video: the system tour', {tag: '@capture'}, async ({page, browser}) =
     const details = rail.getByTestId('match-card-explanation-details').first();
     await expect(details).toBeVisible();
     await expect(details).toContainText('How this match works');
-    await caption(page, 'Why this match?');
+    await caption(page, 'Explain');
     // #78: details span the card below the inline list; scroll the rail
     // as a user would so the hold frames the full explanation.
     await details.scrollIntoViewIfNeeded();

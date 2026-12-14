@@ -101,6 +101,9 @@ describe('MatchItem ergonomics', () => {
         const {getByTestId, queryByTestId} = render(<MatchItem match={rich} isLocal onClick={vi.fn()} onCorrect={onCorrect}/>);
 
         expect(getByTestId('match-open')).toHaveTextContent('Quiet row note');
+        // Icon-only disclosure (TODO50 §2.4): Explain icon, no text label.
+        expect(getByTestId('match-explanation-toggle')).toHaveAttribute('aria-label', 'Explain');
+        expect(getByTestId('match-explanation-toggle')).toHaveTextContent('');
         expect(getByTestId('match-summary')).toHaveTextContent('Matched 1 of 2 requirements');
         expect(queryByTestId('match-explanations')).not.toBeInTheDocument();
         expect(queryByTestId('match-correct-availability')).not.toBeInTheDocument();

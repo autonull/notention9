@@ -2796,7 +2796,7 @@
       "kind": "action",
       "target": {
         "role": "button",
-        "name": "Why this match?"
+        "name": "Explain"
       }
     },
     {

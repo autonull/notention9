@@ -93,6 +93,7 @@ describe('MatchCard (generated)', () => {
     it('has proper accessibility attributes', () => {
         render(<MatchCard match={mockMatch} isLocal={false} />);
         const toggleButton = screen.getByTestId('match-card-explanation-toggle');
+        expect(toggleButton).toHaveAttribute('aria-label', 'Explain');
         expect(toggleButton).toHaveAttribute('aria-expanded', 'false');
         fireEvent.click(toggleButton);
         expect(toggleButton).toHaveAttribute('aria-expanded', 'true');

@@ -70,20 +70,17 @@
 
 .whyButton {
   align-self: flex-start;
-  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
   border: none;
   background: none;
   color: var(--app-faint, #828896);
-  font-size: 11px;
   cursor: pointer;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 2px;
 }
 
 .whyButton:hover {
   color: var(--app-muted, #9aa0ad);
-  text-decoration-color: currentColor;
 }
 
 .why {

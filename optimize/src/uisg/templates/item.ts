@@ -12,7 +12,7 @@ export const itemTemplate = new (class extends BaseTemplate {
         'import React, { useState } from \'react\';',
         'import { cn } from \'../../utils/ui\';',
         'import { Button } from \'../ui/Button\';',
-        'import { ChevronDownIcon, ExternalLinkIcon, MessageSquareIcon, UserPlusIcon } from \'../ui/icons\';',
+        'import { ExternalLinkIcon, MessageSquareIcon, QuestionMarkCircleIcon, UserPlusIcon } from \'../ui/icons\';',
         'import type { Note, ScoredMatch, PropertyMatch, Property } from \'@notention/core\';',
         'import { formatPropertyValues } from \'../../utils/propertyDisplay\';',
         'import { getSelectedVariant } from \'../../dev/generatedMatchCard\';',
@@ -127,13 +127,14 @@ export function ${componentName}({
                 <button
                     type="button"
                     onClick={() => { setShowExplanation(!showExplanation); onExplanation?.(showExplanation ? 'dismissed' : 'explained'); }}
-                    className="inline-flex items-center gap-1 rounded px-1 py-0.5 text-[11px] text-[var(--app-muted)] transition-colors hover:text-[var(--app-text)]"
+                    className="inline-flex items-center rounded p-1 text-[var(--app-muted)] transition-colors hover:text-[var(--app-text)]"
                     data-testid="${testId}-explanation-toggle"
+                    aria-label="Explain"
+                    title="Explain"
                     aria-expanded={showExplanation}
                     aria-controls="${testId}-explanation-details"
                 >
-                    {showExplanation ? 'Hide details' : 'Why this match?'}
-                    <ChevronDownIcon className={cn('w-3 h-3 transition-transform', showExplanation && 'rotate-180')} />
+                    <QuestionMarkCircleIcon className="w-4 h-4" />
                 </button>
 
                 <div className="flex gap-1.5">
@@ -299,6 +300,7 @@ describe('${componentName} (generated)', () => {
     it('has proper accessibility attributes', () => {
         render(<${componentName} match={mockMatch} isLocal={false} />);
         const toggleButton = screen.getByTestId('${testId}-explanation-toggle');
+        expect(toggleButton).toHaveAttribute('aria-label', 'Explain');
         expect(toggleButton).toHaveAttribute('aria-expanded', 'false');
         fireEvent.click(toggleButton);
         expect(toggleButton).toHaveAttribute('aria-expanded', 'true');

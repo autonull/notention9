@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import type {NextStep} from '../../hooks/useNextSteps';
-import {XIcon, CheckIcon, ArrowPathIcon} from '../ui/icons';
+import {XIcon, CheckIcon, ArrowPathIcon, QuestionMarkCircleIcon} from '../ui/icons';
 import styles from './NextStepCard.module.css';
 
 interface NextStepCardProps {
@@ -51,8 +51,10 @@ export function NextStepCard({step, onApply, onDismiss, onUndo}: NextStepCardPro
           className={styles.whyButton}
           onClick={() => setShowWhy(value => !value)}
           aria-expanded={showWhy}
+          aria-label="Explain"
+          title="Explain"
         >
-          Why this step?
+          <QuestionMarkCircleIcon className="w-4 h-4"/>
         </button>
       )}
       {showWhy && step.why && (

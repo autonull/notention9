@@ -93,6 +93,7 @@ describe('MatchItem (generated)', () => {
     it('has proper accessibility attributes', () => {
         render(<MatchItem match={mockMatch} isLocal={false} />);
         const toggleButton = screen.getByTestId('match-item-explanation-toggle');
+        expect(toggleButton).toHaveAttribute('aria-label', 'Explain');
         expect(toggleButton).toHaveAttribute('aria-expanded', 'false');
         fireEvent.click(toggleButton);
         expect(toggleButton).toHaveAttribute('aria-expanded', 'true');

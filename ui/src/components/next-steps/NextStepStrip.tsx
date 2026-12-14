@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import type {Note} from '@notention/core';
-import {ArrowPathIcon, CheckIcon, ChevronRightIcon, SparklesIcon, XIcon} from '../ui/icons';
+import {ArrowPathIcon, CheckIcon, ChevronRightIcon, QuestionMarkCircleIcon, SparklesIcon, XIcon} from '../ui/icons';
 import type {NextStep, UseNextStepsReturn} from '../../hooks/useNextSteps';
 import styles from './NextStepStrip.module.css';
 
@@ -86,8 +86,10 @@ export function NextStepStrip({note, model, onOpenDrawer}: NextStepStripProps) {
               className={styles.why}
               onClick={() => setShowWhy(value => !value)}
               aria-expanded={showWhy}
+              aria-label="Explain"
+              title="Explain"
             >
-              Why
+              <QuestionMarkCircleIcon className="w-4 h-4"/>
             </button>
           )}
           <button

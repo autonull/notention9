@@ -11,7 +11,6 @@ import {
     CheckCircleIcon,
     ExclamationTriangleIcon,
     QuestionMarkCircleIcon,
-    ChevronDownIcon,
     XMarkIcon,
     ArrowRightIcon,
 } from '../ui/icons';
@@ -143,14 +142,14 @@ export function MatchItem({
                         e.stopPropagation();
                         handleExplanationToggle(!explanationsOpen);
                     }}
-                    icon={explanationsOpen ? ChevronDownIcon : ArrowRightIcon}
-                    className="text-[var(--app-faint)] hover:text-[var(--app-text)]"
+                    icon={<QuestionMarkCircleIcon className="h-4 w-4" />}
+                    className="text-[var(--app-muted)] hover:text-[var(--app-text)]"
                     data-testid="match-explanation-toggle"
+                    aria-label="Explain"
+                    title="Explain"
                     aria-expanded={explanationsOpen}
                     aria-controls={`match-explanation-${note.id}`}
-                >
-                    {explanationsOpen ? 'Hide details' : 'Why this match?'}
-                </Button>
+                />
 
                 <div className="flex gap-1.5">
                     {followThrough.length > 0 && onFollowThrough ? (
