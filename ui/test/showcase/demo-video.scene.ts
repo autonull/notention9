@@ -9,7 +9,6 @@ import {RELAY_URL} from '../support/relay';
 import {isolateNetwork} from '../fixtures/routes';
 import {demoNotes, defaultSettings, property} from '../fixtures/workspace';
 import type {Note} from '../fixtures/workspace';
-import {STORAGE_KEYS} from '../../src/config/storageKeys';
 
 const DEMO_DATE = new Date().toISOString().slice(0, 10);
 const EVIDENCE = resolve('../doc/evidence', `demo-${DEMO_DATE}`);
@@ -103,7 +102,6 @@ const seedDemo = async (page: Page, hash?: string) => {
         notes: demoNotes(),
         settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: [RELAY_URL]}}),
         ...(hash ? {hash} : {}),
-        storage: {[STORAGE_KEYS.contextOpen]: true},
     });
 };
 
@@ -139,6 +137,7 @@ test('demo video: the loop from need to response', {tag: '@capture'}, async ({pa
     await hold(4000);
 
     const rail = page.getByRole('complementary', {name: 'Note context'});
+    await glideClick(page, page.getByTestId('context-toggle'));
     await expect(rail.getByRole('tab', {name: 'Matches'})).toBeVisible({timeout: 15_000});
     await glideClick(page, rail.getByRole('tab', {name: 'Matches'}));
     await expect(page.getByTestId('note-matches')).toBeVisible({timeout: 15_000});
@@ -274,6 +273,7 @@ test('demo video: the system tour', {tag: '@capture'}, async ({page, browser}) =
 
     // the typed note is the open note: its Matches tab finds the offer
     const rail = page.getByRole('complementary', {name: 'Note context'});
+    await glideClick(page, page.getByTestId('context-toggle'));
     await expect(rail.getByRole('tab', {name: 'Matches'})).toBeVisible({timeout: 15_000});
     await glideClick(page, rail.getByRole('tab', {name: 'Matches'}));
     await expect(page.getByTestId('note-matches')).toBeVisible({timeout: 15_000});
@@ -368,7 +368,6 @@ test('demo video: the system tour', {tag: '@capture'}, async ({page, browser}) =
     await seed(client2, {
         notes: [offerNote],
         settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: [RELAY_URL]}}),
-        storage: {[STORAGE_KEYS.contextOpen]: true},
     });
     setPage(client2);
     await caption(client2, 'Another client publishes its offer');

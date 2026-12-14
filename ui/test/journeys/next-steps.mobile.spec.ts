@@ -1,5 +1,6 @@
 import {test, expect} from '@playwright/test';
 import {seed} from '../support/seed';
+import {openContextRail} from '../support/selectors';
 import {isolateNetwork} from '../fixtures/routes';
 import {defaultSettings, property} from '../fixtures/workspace';
 import type {Note} from '../fixtures/workspace';
@@ -36,11 +37,11 @@ test('next steps strip appears on mobile note detail', async ({page}) => {
     });
 
     const rail = page.getByRole('complementary', {name: 'Note context'});
-    // No blind Context toggle (#44): the rail auto-opens when
-    // contextCount > 0 (EditorManager effect), and toggling on a stale
-    // isVisible() check raced that auto-open shut. Wait for the editor,
-    // then for the auto-opened rail (mirrors next-steps.spec.ts).
+    // Invocation-only rail (TODO50 #4): wait for the editor, then invoke
+    // via the toggle — never blind-toggle on a stale isVisible() check
+    // (the #44 race that shut the old auto-open rail).
     await expect(page.getByTestId('note-title-input')).toBeVisible();
+    await openContextRail(page);
     await expect(rail).toBeVisible({timeout: 15_000});
     await rail.getByRole('tab', {name: 'Next'}).click();
 

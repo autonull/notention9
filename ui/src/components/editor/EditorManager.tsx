@@ -216,7 +216,6 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
 
     const matches = useMatches(dirtyNote);
     const replyCount = notes.filter(candidate => candidate.properties.some(p => p.key === 'inResponseTo' && p.values.includes(note.id))).length;
-    const contact = dirtyNote.properties.find(p => ['pubkey', 'contact', 'nostr'].includes(p.key))?.values[0];
     const nextStepsModel = useNextSteps({
         note: dirtyNote,
         onOpenPropertyEditor: handleOpenPropertyEditor,
@@ -226,8 +225,9 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
         onExecuteSkill: handleExecuteSkill,
     });
 
-    const contextCount = (nextStepsModel.topNextStep ? 1 : 0) + matches.length + replyCount + (contact ? 1 : 0);
-    const autoOpenedFor = useRef<string | null>(null);
+    // Attention badge counts only waiting items (matches + replies);
+    // the rail itself opens on invocation, never by auto-open (TODO50 #4).
+    const waitingCount = matches.length + replyCount;
 
     const requestMagic = useCallback(() => {
         if (resolveAIProvider(settings.aiProvider) === 'webllm' && settings.aiEnabled) {
@@ -240,13 +240,6 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
         const editor = editorRef.current?.editor;
         if (editor && !editor.isDestroyed) applyFormat(editor, action);
     }, []);
-
-    useEffect(() => {
-        if (contextCount > 0 && autoOpenedFor.current !== note.id) {
-            autoOpenedFor.current = note.id;
-            setIsContextOpen(true);
-        }
-    }, [contextCount, note.id, setIsContextOpen]);
 
     return (
         <div className="relative flex h-full min-h-0 w-full min-w-0 flex-1 flex-col bg-[var(--app-bg)]">
@@ -270,8 +263,8 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
                 onUndo={handleUndo}
                 onRedo={handleRedo}
                 isContextOpen={isContextOpen}
-                onToggleContext={() => setIsContextOpen(!isContextOpen)}
-                contextCount={contextCount}
+                onToggleContext={() => setIsContextOpen(open => !open)}
+                waitingCount={waitingCount}
             />
 
             {publishError && (

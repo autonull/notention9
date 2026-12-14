@@ -8,16 +8,16 @@ append to it. TODO48 remains the preserved Development Opportunity
 Catalog (untouched). TODO47/TODO46/TODO45 remain frozen earlier
 history.
 
-**Status (#3, 2026-12-14):** all TODO49 engineering items are
+**Status (#4, 2026-12-14):** all TODO49 engineering items are
 executed or tabled as blocked below. The completable queue is
-§2.0 notebook parity (slices 1/2a done; 2b next, then 3), then
-full `pnpm verify` (§2.2), then the llama.cpp provider (§2.1,
-measurement anytime); everything else waits on a human verdict,
-real-user sessions, or a Gate-3 decision (§3). The usability
-discussion (§1) is open: concerns are recorded as raised and
-reprioritize §2 before further engineering beyond §2.0. Known
-pre-existing red carried into slice 2b: the six golden-path
-context-rail tests fail identically on a clean tree (see #3).
+§2.0 notebook parity (slices 1/2a/2b done; slice 3 after the
+full verify), then full `pnpm verify` (§2.2, next), then the
+llama.cpp provider (§2.1, measurement anytime); everything
+else waits on a human verdict, real-user sessions, or a
+Gate-3 decision (§3). The usability discussion (§1) is open:
+concerns are recorded as raised and reprioritize §2 before
+further engineering beyond §2.0. The pre-existing golden-path
+context-rail red carried into 2b is fixed there (see #4).
 
 ## 1. Usability concerns (queued discussion)
 
@@ -42,9 +42,9 @@ first, Gemini opt-in only); the 0.8B local-model candidate is
 
 ## 2. Engineering candidates (priority order)
 
-§2.0 slice 2b → §2.2 full verify → §2.0 slice 3
-voice / §2.1 provider (the §2.1 measurement step may run
-anytime; its provider implementation stays last).
+§2.2 full verify → §2.0 slice 3 voice / §2.1 provider
+(the §2.1 measurement step may run anytime; its provider
+implementation stays last).
 
 ### 2.0 Notebook-parity default surface (priority 1, from §1)
 
@@ -98,22 +98,36 @@ Nothing is removed; presentation is reorganized.
   clean tree (stash baseline) — and move to slice 2b below.
   `uisg check` CHECK OK; tsc/typecheck:test and lint lanes
   clean.
-- **Slice 2b (next): context rail on invocation.** Rail hidden by
-  default when a note opens; invoked via a labelled toggle
-  with an attention badge when a match/response is waiting.
-  Rail/settings testids stay reachable for journeys and help
-  topics (executor waits for late mounts, TODO49 #99), reusing
-  the 2a executor-reveal pattern. Carried defect (found #3,
-  pre-existing on a clean tree): the six golden-path
-  context-rail tests cannot open the rail — clicking the
-  `Context` toggle does not reveal the `Note context`
-  complementary within 10 s — so 2b must fix invocation and
-  the journey opener together, not just hide the rail.
-  **Exit:** editor opens rail-free; one invocation reveals
-  Next/Chat/Matches unchanged; guided + golden-path journeys
-  pass. Demo/showcase cuts are recaptured after 2b (they must
-  show the shipped default surface) before any T5 verdict is
-  requested (§3).
+- **Slice 2b (done, TODO50 #4): context rail on invocation.**
+  The auto-open effect is removed (root cause of the carried
+  golden-path defect: auto-open flipped the rail open after
+  the journey's `isVisible()` check, so its toggle click shut
+  it again). The rail now opens only via the labelled Context
+  toggle (`context-toggle`, functional setter, persisted
+  open-preference honored — fresh sessions default closed);
+  the toggle's attention badge counts waiting items only
+  (matches + replies), no longer next-step/contact noise. Rail
+  contents unchanged (Next/Chat/Matches/Replies). Guided tours
+  keep working via executor reveal: steps targeting
+  rail-internal testids/selectors/tabs open the rail in-page
+  (the help overlay covers the toggle for pointer clicks, so
+  journeys must not click it mid-tour — semantic-matching and
+  match-explanations now assert the closed pane at Step 1 and
+  let the tab-matches step reveal it). Journeys invoke via the
+  idempotent `openContextRail` helper (reads `aria-pressed`,
+  never blind-toggles). Showcase/audit scenes invoke the
+  toggle explicitly instead of seeding the persisted key, so
+  recaptures show the shipped default surface first.
+  Carried defect fixed with invocation + opener together.
+  Proof: golden-path 17/17 (was 11/17 with the six context
+  tests red on a clean tree), guided full file + completion +
+  axe + two-client-relay pass (semantic/match-explanations
+  re-run green after the overlay fix), next-steps desktop +
+  a11y + mobile and match-and-respond mobile suites 20/20,
+  new EditorHeader badge tests 3/3, tsc/typecheck:test clean,
+  `uisg check` CHECK OK, lint lanes clean. Demo/showcase cuts
+  are still recaptured after 2b before any T5 verdict is
+  requested (§3) — scenes updated here, capture run owed.
 - **Slice 3 (candidate, after full verify): voice capture.**
   SpeechRecognition dictation into the capture field/editor
   where supported (Chromium), control hidden where
@@ -232,6 +246,19 @@ Continuation log (this file):
   lanes (tone, fabricated, schemas, optimize:check,
   param-visibility, ui-layers) clean. §2.2 full verify still
   sequenced after 2b.
+- #4 (2026-12-14): §2.0 slice 2b context rail on invocation
+  executed (auto-open removed, waiting-only badge, functional
+  toggle, executor rail reveal, `openContextRail` journey
+  helper, showcase/audit scenes invoke explicitly). Carried
+  golden-path defect (#3) root-caused to the auto-open race
+  and fixed: golden-path 17/17, next-steps/a11y/mobile +
+  match-and-respond mobile 20/20, guided + completion + axe +
+  two-client-relay green (2 overlay-click timeouts found and
+  fixed by relying on executor reveal; re-run 2/2), EditorHeader
+  unit tests 3/3, tsc/typecheck:test clean, `uisg check`
+  CHECK OK, lint lanes clean. Next: §2.2 full `pnpm verify`,
+  then slice 3 voice / §2.1 provider measurement; demo
+  recapture still owed before T5 verdict (§3).
 
 ## 6. Verification commands (current at #101; counts in TODO49 gate baseline)
 

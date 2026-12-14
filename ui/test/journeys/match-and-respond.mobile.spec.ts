@@ -1,6 +1,7 @@
 import {test, expect} from '@playwright/test';
 import {generateSecretKey} from 'nostr-tools';
 import {seed} from '../support/seed';
+import {openContextRail} from '../support/selectors';
 import {RELAY_URL} from '../support/relay';
 import {isolateNetwork} from '../fixtures/routes';
 import {defaultSettings, demoNotes} from '../fixtures/workspace';
@@ -26,9 +27,7 @@ test('respond to a match from the mobile context sheet', async ({page}) => {
 
     // On mobile, the context rail is a sheet opened via the Context button
     const rail = page.getByRole('complementary', {name: 'Note context'});
-    if (!(await rail.isVisible())) {
-        await page.getByRole('button', {name: /Context/}).click();
-    }
+    await openContextRail(page);
     await expect(rail).toBeVisible();
 
     // Navigate to Matches tab in the sheet
@@ -74,9 +73,7 @@ test('accept and complete a response on mobile', async ({page}) => {
     });
 
     const rail = page.getByRole('complementary', {name: 'Note context'});
-    if (!(await rail.isVisible())) {
-        await page.getByRole('button', {name: /Context/}).click();
-    }
+    await openContextRail(page);
     await rail.getByRole('tab', {name: 'Matches'}).click();
     await rail.getByRole('button', {name: /Respond/}).first().click();
     await expect(page.getByTestId('match-accept-button')).toBeVisible();
@@ -107,9 +104,7 @@ test('decline a response on mobile', async ({page}) => {
     });
 
     const rail = page.getByRole('complementary', {name: 'Note context'});
-    if (!(await rail.isVisible())) {
-        await page.getByRole('button', {name: /Context/}).click();
-    }
+    await openContextRail(page);
     await rail.getByRole('tab', {name: 'Matches'}).click();
     await rail.getByRole('button', {name: /Respond/}).first().click();
     await expect(page.getByTestId('match-decline-button')).toBeVisible();
@@ -128,9 +123,7 @@ test('view a response from the toast on mobile', async ({page}) => {
     });
 
     const rail = page.getByRole('complementary', {name: 'Note context'});
-    if (!(await rail.isVisible())) {
-        await page.getByRole('button', {name: /Context/}).click();
-    }
+    await openContextRail(page);
     await rail.getByRole('tab', {name: 'Matches'}).click();
     await rail.getByRole('button', {name: /Respond/}).first().click();
     await page.getByRole('button', {name: 'View response'}).click();
@@ -146,9 +139,7 @@ test('reply to a note from the mobile context sheet', async ({page}) => {
     });
 
     const rail = page.getByRole('complementary', {name: 'Note context'});
-    if (!(await rail.isVisible())) {
-        await page.getByRole('button', {name: /Context/}).click();
-    }
+    await openContextRail(page);
     await expect(rail.getByTestId('note-replies')).toBeVisible();
     const input = rail.getByLabel('Write a reply');
     await input.fill('I can help this week.');

@@ -1,5 +1,6 @@
 import {test, expect} from '@playwright/test';
 import {seed} from '../support/seed';
+import {openContextRail} from '../support/selectors';
 import {isolateNetwork} from '../fixtures/routes';
 import {defaultSettings, property, Note} from '../fixtures/workspace';
 
@@ -67,6 +68,7 @@ test.describe('Next Steps E2E', () => {
         });
 
         // Wait for next steps strip to appear
+        await openContextRail(page);
         await page.waitForSelector('[data-testid="next-step-strip"]', {timeout: 15_000});
         
         // Verify the strip is visible and shows a next step
@@ -83,6 +85,7 @@ test.describe('Next Steps E2E', () => {
             hash: '#notes/journey-multi-trigger',
         });
 
+        await openContextRail(page);
         await page.waitForSelector('[data-testid="next-step-strip"]', {timeout: 15_000});
         await expect(page.locator('[data-testid^="next-step-card-"]').first()).toBeVisible();
 
@@ -108,6 +111,7 @@ test.describe('Next Steps E2E', () => {
             hash: '#notes/journey-job-request',
         });
 
+        await openContextRail(page);
         await page.waitForSelector('[data-testid="next-step-strip"]', {timeout: 15_000});
         await expect(page.locator('[data-testid^="next-step-card-"]').first()).toBeVisible();
 
@@ -122,6 +126,8 @@ test.describe('Next Steps E2E', () => {
         await page.waitForSelector('[data-testid="editor-content"]', {timeout: 15_000});
 
         // The dismissed step stays suppressed, so the quiet strip is absent
+        // (rail re-invoked after reload before asserting absence)
+        await openContextRail(page);
         await expect(page.locator('[data-testid="next-step-strip"]')).toHaveCount(0, {timeout: 15_000});
     });
 
@@ -132,6 +138,7 @@ test.describe('Next Steps E2E', () => {
             hash: '#notes/journey-job-request',
         });
 
+        await openContextRail(page);
         await page.waitForSelector('[data-testid="next-step-strip"]', {timeout: 15_000});
         await expect(page.locator('[data-testid^="next-step-card-"]').first()).toBeVisible();
 
@@ -153,6 +160,7 @@ test.describe('Next Steps E2E', () => {
             hash: '#notes/journey-multi-trigger',
         });
 
+        await openContextRail(page);
         await page.waitForSelector('[data-testid="next-step-strip"]', {timeout: 15_000});
         await expect(page.locator('[data-testid^="next-step-card-"]').first()).toBeVisible();
 
@@ -189,6 +197,7 @@ test.describe('Next Steps E2E', () => {
             hash: '#notes/journey-job-request',
         });
 
+        await openContextRail(page);
         await page.waitForSelector('[data-testid="next-step-strip"]', {timeout: 15_000});
         await page.locator('[data-testid^="next-step-card-"]').first().locator('button:has-text("Add")').click();
 
@@ -204,6 +213,7 @@ test.describe('Next Steps E2E', () => {
         });
 
         const rail = page.getByRole('complementary', {name: 'Note context'});
+        await openContextRail(page);
         await expect(rail).toBeVisible();
         const strip = rail.locator('[data-testid="next-step-strip"]');
         await strip.waitFor({timeout: 15_000});
@@ -226,6 +236,7 @@ test.describe('Next Steps E2E', () => {
             hash: '#notes/journey-job-request',
         });
 
+        await openContextRail(page);
         await page.waitForSelector('[data-testid="next-step-strip"]', {timeout: 15_000});
         
         // Verify the strip has aria-live region

@@ -27,7 +27,8 @@ interface EditorHeaderProps {
     onRedo?: () => void;
     isContextOpen?: boolean;
     onToggleContext?: () => void;
-    contextCount?: number;
+    /** Matches + replies waiting; drives the attention badge only. */
+    waitingCount?: number;
 }
 
 /** One quiet bar above the page. Publish is its only primary. */
@@ -51,7 +52,7 @@ export function EditorHeader({
     onRedo,
     isContextOpen = false,
     onToggleContext,
-    contextCount = 0,
+    waitingCount = 0,
 }: EditorHeaderProps) {
     return (
         <header className="flex h-12 shrink-0 items-center gap-2 border-b border-[var(--app-line)] bg-[var(--app-bg)] px-2 md:px-4">
@@ -79,14 +80,15 @@ export function EditorHeader({
                         type="button"
                         onClick={onToggleContext}
                         aria-pressed={isContextOpen}
-                        aria-label={contextCount > 0 ? `Context (${contextCount})` : 'Context'}
+                        aria-label={waitingCount > 0 ? `Context (${waitingCount})` : 'Context'}
+                        data-testid="context-toggle"
                         className="relative inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-[12px] font-medium text-[var(--app-muted)] transition-colors hover:bg-[var(--app-hover)] hover:text-[var(--app-text)]"
                     >
                         Context
-                        {contextCount > 0 && (
-                            <span className="text-[11px] tabular-nums text-[var(--app-faint)]">{contextCount}</span>
+                        {waitingCount > 0 && (
+                            <span className="text-[11px] tabular-nums text-[var(--app-faint)]">{waitingCount}</span>
                         )}
-                        {!isContextOpen && contextCount > 0 && (
+                        {!isContextOpen && waitingCount > 0 && (
                             <span className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-[var(--app-accent)]" aria-hidden="true"/>
                         )}
                     </button>

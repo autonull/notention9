@@ -210,8 +210,10 @@ test('semantic-matching: opens the context matches and describes a need', async 
     await page.getByTestId('sidebar-topic-semantic-matching').click();
     await expect(page.getByText('Step 1 of 8', {exact: true})).toBeVisible();
     await expect(page.getByTestId('note-title-input')).toBeVisible();
-    // Shipped: the context pane auto-opens beside a note with context.
-    await expect(page.getByTestId('note-context-pane')).toBeVisible();
+    // Invocation-only rail (TODO50 #4): closed beside the open note; the
+    // tour's tab-matches step reveals it via the executor (the help
+    // overlay covers the toggle for real pointer clicks).
+    await expect(page.getByTestId('note-context-pane')).toHaveCount(0);
 
     await advanceTo(page, 'Step 2 of 8');
     await advanceTo(page, 'Step 3 of 8');
@@ -234,7 +236,7 @@ test('match-explanations: opens a match card explanation breakdown', async ({pag
     await page.getByTestId('sidebar-topic-match-explanations').click();
     await expect(page.getByText('Step 1 of 9', {exact: true})).toBeVisible();
     await expect(page.getByTestId('note-title-input')).toBeVisible();
-    await expect(page.getByTestId('note-context-pane')).toBeVisible();
+    await expect(page.getByTestId('note-context-pane')).toHaveCount(0);
 
     const inStep = (text: string) => page.getByRole('region', {name: /Step \d+ of \d+/}).getByText(text, {exact: true});
     await advanceTo(page, 'Step 2 of 9');

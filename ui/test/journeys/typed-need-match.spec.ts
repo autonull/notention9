@@ -1,6 +1,7 @@
 import {test, expect} from '@playwright/test';
 import {generateSecretKey} from 'nostr-tools';
 import {seed} from '../support/seed';
+import {openContextRail} from '../support/selectors';
 import {RELAY_URL} from '../support/relay';
 import {isolateNetwork} from '../fixtures/routes';
 import {defaultSettings, demoNotes} from '../fixtures/workspace';
@@ -32,7 +33,7 @@ test('typed plain-English need finds the React offer and responds', async ({page
     await expect(page.locator('.ProseMirror')).toContainText('Budget between 900 and 1200 USD');
 
     const rail = page.getByRole('complementary', {name: 'Note context'});
-    if (!(await rail.isVisible())) await page.getByRole('button', {name: /Context/}).click();
+    await openContextRail(page);
     await expect(rail).toBeVisible();
     await rail.getByRole('tab', {name: 'Matches'}).click();
     await expect(page.getByTestId('note-matches')).toBeVisible();

@@ -1,6 +1,7 @@
 import {test, expect} from '@playwright/test';
 import type {Page} from '@playwright/test';
 import {seed} from '../support/seed';
+import {openContextRail} from '../support/selectors';
 import {settleFrame} from '../support/settle';
 import {isolateNetwork} from '../fixtures/routes';
 import {defaultSettings} from '../fixtures/workspace';
@@ -79,6 +80,7 @@ test.describe('Local matching journey (two-note matching)', () => {
 
         await page.getByTestId('note-history-rail').getByRole('button', {name: /Looking for a React developer/}).click();
         const rail = page.getByRole('complementary', {name: 'Note context'});
+        await openContextRail(page);
         await rail.getByRole('tab', {name: 'Matches'}).click();
         // Pre-receipt the rail renders the generated MatchCard, not the
         // hand-built MatchItem (that renders once a receipt chain exists).
@@ -114,6 +116,7 @@ test.describe('Local matching journey (two-note matching)', () => {
 
         await page.getByTestId('note-history-rail').getByRole('button', {name: /Looking for a React developer/}).click();
         const rail = page.getByRole('complementary', {name: 'Note context'});
+        await openContextRail(page);
         await rail.getByRole('tab', {name: 'Matches'}).click();
         const match = page.getByTestId('note-matches').getByTestId('match-card').first();
         await expect(match).toBeVisible({timeout: 20_000});

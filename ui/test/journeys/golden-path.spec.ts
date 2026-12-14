@@ -2,6 +2,7 @@ import {test, expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {generateSecretKey} from 'nostr-tools';
 import {seed} from '../support/seed';
+import {openContextRail} from '../support/selectors';
 import {RELAY_URL} from '../support/relay';
 import {isolateNetwork} from '../fixtures/routes';
 import {defaultSettings, demoNotes, noteWithDetails} from '../fixtures/workspace';
@@ -26,7 +27,7 @@ test('respond to a match from the note context rail', async ({page}) => {
     await seed(page, {notes: demoNotes(), settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: [RELAY_URL]}}), hash: '#/notes/demo-request-react?tab=matches'});
 
     const rail = page.getByRole('complementary', {name: 'Note context'});
-    if (!(await rail.isVisible())) await page.getByRole('button', {name: /Context/}).click();
+    await openContextRail(page);
     await expect(rail).toBeVisible();
     await expect(page.getByTestId('note-matches')).toBeVisible();
     await rail.getByRole('button', {name: /Respond/}).first().click();
@@ -45,7 +46,7 @@ test('accept and complete a response', async ({page}) => {
     await seed(page, {notes: demoNotes(), settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: [RELAY_URL]}}), hash: '#/notes/demo-request-react?tab=matches'});
 
     const rail = page.getByRole('complementary', {name: 'Note context'});
-    if (!(await rail.isVisible())) await page.getByRole('button', {name: /Context/}).click();
+    await openContextRail(page);
     await rail.getByRole('button', {name: /Respond/}).first().click();
     // Receipt must land (hand-built card renders) before navigating:
     // an immediate hash change can lose the queued Respond click.
@@ -70,7 +71,7 @@ test('decline a response', async ({page}) => {
     await seed(page, {notes: demoNotes(), settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: [RELAY_URL]}}), hash: '#/notes/demo-request-react?tab=matches'});
 
     const rail = page.getByRole('complementary', {name: 'Note context'});
-    if (!(await rail.isVisible())) await page.getByRole('button', {name: /Context/}).click();
+    await openContextRail(page);
     await rail.getByRole('button', {name: /Respond/}).first().click();
     await expect(page.getByTestId('match-decline-button')).toBeVisible();
     await open(page, '#/notes/demo-request-react?tab=matches');
@@ -87,7 +88,7 @@ test('review a sealed response for a remote match', async ({page}) => {
     await seed(page, {notes, settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: [RELAY_URL]}}), hash: '#/notes/demo-request-react?tab=matches'});
 
     const rail = page.getByRole('complementary', {name: 'Note context'});
-    if (!(await rail.isVisible())) await page.getByRole('button', {name: /Context/}).click();
+    await openContextRail(page);
     await rail.getByRole('button', {name: /Respond/}).first().click();
 
     const dialog = page.getByRole('dialog', {name: 'Review this share'});
@@ -105,7 +106,7 @@ test('view a response from the toast', async ({page}) => {
     await seed(page, {notes: demoNotes(), settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: [RELAY_URL]}}), hash: '#/notes/demo-request-react?tab=matches'});
 
     const rail = page.getByRole('complementary', {name: 'Note context'});
-    if (!(await rail.isVisible())) await page.getByRole('button', {name: /Context/}).click();
+    await openContextRail(page);
     await rail.getByRole('button', {name: /Respond/}).first().click();
     await page.getByRole('button', {name: 'View response'}).click();
 
@@ -277,7 +278,7 @@ test('a note with no next step offers the action instead of telling', async ({pa
     await seed(page, {notes: demoNotes(), settings: defaultSettings(), hash: '#/notes/demo-journal-week'});
 
     const rail = page.getByRole('complementary', {name: 'Note context'});
-    if (!(await rail.isVisible())) await page.getByRole('button', {name: /Context/}).click();
+    await openContextRail(page);
     await expect(rail).toBeVisible();
 
     const addDetail = rail.getByRole('button', {name: 'Add detail'});
@@ -291,7 +292,7 @@ test('reply to a note from the context rail', async ({page}) => {
     await seed(page, {notes: demoNotes(), settings: defaultSettings({nostr: {privkey: Buffer.from(generateSecretKey()).toString('hex'), relays: [RELAY_URL]}}), hash: '#/notes/demo-request-react?tab=replies'});
 
     const rail = page.getByRole('complementary', {name: 'Note context'});
-    if (!(await rail.isVisible())) await page.getByRole('button', {name: /Context/}).click();
+    await openContextRail(page);
     await expect(rail.getByTestId('note-replies')).toBeVisible();
     const input = rail.getByLabel('Write a reply');
     await input.fill('I can help this week.');

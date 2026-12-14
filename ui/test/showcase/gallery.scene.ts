@@ -4,7 +4,7 @@ import {snap} from '../support/capture';
 import {isolateNetwork} from '../fixtures/routes';
 import {demoNotes, defaultSettings, property} from '../fixtures/workspace';
 import {generateSecretKey, getPublicKey} from 'nostr-tools';
-import {STORAGE_KEYS} from '../../src/config/storageKeys';
+import {openContextRail} from '../support/selectors';
 import {clearRelay, RELAY_URL} from '../support/relay';
 
 test.beforeEach(async ({page}) => {
@@ -23,8 +23,8 @@ const gallery = async (
         notes: options.notes === false ? [] : demoNotes(),
         settings: defaultSettings(options.theme ? {theme: options.theme} : {}),
         hash: options.hash,
-        ...(options.contextOpen ? {storage: {[STORAGE_KEYS.contextOpen]: true}} : {}),
     });
+    if (options.contextOpen) await openContextRail(page);
     if (options.name.startsWith('settings/')) {
         // Returning-user scene: the first-run wizard key lives in localStorage,
         // outside the seeded localforage store.
@@ -119,8 +119,8 @@ test('note-chat', async ({page}) => {
         notes,
         settings: defaultSettings({nostr: {privkey, relays: [RELAY_URL]}}),
         hash: '#/notes/demo-request-react?tab=chat',
-        storage: {[STORAGE_KEYS.contextOpen]: true},
     });
+    await openContextRail(page);
     await expect(page.getByText('No messages yet.')).toBeVisible({timeout: 15_000});
     await snap(page, {
         area: 'note',

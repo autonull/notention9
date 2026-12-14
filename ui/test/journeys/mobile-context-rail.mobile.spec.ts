@@ -1,5 +1,6 @@
 import {test, expect} from '@playwright/test';
 import {seed} from '../support/seed';
+import {openContextRail} from '../support/selectors';
 import {defaultSettings, demoNotes} from '../fixtures/workspace';
 
 test.beforeEach(async ({page}) => {
@@ -19,7 +20,7 @@ test('mobile note detail is full-screen with a context sheet', async ({page}) =>
     );
     expect(bodyFont).toBeGreaterThanOrEqual(16);
     const rail = page.getByRole('complementary', {name: 'Note context'});
-    if (!(await rail.isVisible())) await page.getByRole('button', {name: /Context/}).click();
+    await openContextRail(page);
     await expect(rail).toBeVisible();
     await expect(rail.getByRole('tab', {name: 'Next'})).toBeVisible();
     await expect(rail.getByRole('tab', {name: 'Matches'})).toBeVisible();

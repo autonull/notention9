@@ -2,6 +2,7 @@ import {test} from '@playwright/test';
 import {seed} from '../support/seed';
 import {isolateNetwork} from '../fixtures/routes';
 import {auditCases} from '../fixtures/auditCases';
+import {openContextRail} from '../support/selectors';
 import {measureTaskFirst, writeTaskFirstEvidence, type TaskFirstCase, type TaskFirstMetrics} from '../support/taskFirst';
 
 for (const viewport of ['desktop', 'mobile'] as const) {
@@ -16,6 +17,7 @@ for (const viewport of ['desktop', 'mobile'] as const) {
         for (const item of auditCases) {
             await isolateNetwork(page);
             await seed(page, item.prepare);
+            if (item.invokeContext) await openContextRail(page);
             if (item.waitFor) await page.locator(item.waitFor).first().waitFor({timeout: 10_000}).catch(() => {});
             await page.waitForTimeout(item.settleMs ?? 250);
 

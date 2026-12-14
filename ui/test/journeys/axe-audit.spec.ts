@@ -4,6 +4,7 @@ import {appendFileSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {seed} from '../support/seed';
+import {openContextRail} from '../support/selectors';
 import {settle} from '../support/settle';
 import {defaultSettings, demoNotes} from '../fixtures/workspace';
 
@@ -35,6 +36,7 @@ const VIEWS = [
 ];
 
 async function openRail(page: any) {
+    await openContextRail(page);
     await page.getByRole('tab', {name: 'Matches'}).click();
     await settle(page);
 }

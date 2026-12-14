@@ -1,6 +1,7 @@
 import {test, expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {seed} from '../support/seed';
+import {openContextRail} from '../support/selectors';
 import {isolateNetwork} from '../fixtures/routes';
 import {defaultSettings, property, Note} from '../fixtures/workspace';
 
@@ -67,6 +68,7 @@ test.describe('axe: Next Steps Strip', () => {
             hash: '#notes/a11y-job-request',
         });
 
+        await openContextRail(page);
         await page.waitForSelector('[data-testid="next-step-strip"]', {timeout: 15_000});
 
         const results = await new AxeBuilder({page})
@@ -97,6 +99,7 @@ test.describe('axe: Next Steps Strip', () => {
             hash: '#notes/a11y-multi-trigger',
         });
 
+        await openContextRail(page);
         await page.waitForSelector('[data-testid="next-step-strip"]', {timeout: 15_000});
 
         const results = await new AxeBuilder({page})
@@ -128,6 +131,7 @@ test.describe('axe: Next Steps Strip', () => {
         });
 
         await page.waitForSelector('[data-testid="editor-content"]', {timeout: 15_000});
+        await openContextRail(page);
         await expect(page.locator('[data-testid="next-step-strip"]')).toHaveCount(0);
 
         const results = await new AxeBuilder({page})
@@ -160,6 +164,7 @@ test.describe('axe: Next Steps Drawer', () => {
             hash: '#notes/a11y-multi-trigger',
         });
 
+        await openContextRail(page);
         await page.waitForSelector('[data-testid="next-step-strip"]', {timeout: 15_000});
         
         // Open drawer

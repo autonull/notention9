@@ -6,6 +6,7 @@ import {seed} from '../support/seed';
 import {measureSpace, writeSpaceEvidence, type SpaceCase, type SpaceMetrics} from '../support/space';
 import {isolateNetwork} from '../fixtures/routes';
 import {auditCases} from '../fixtures/auditCases';
+import {openContextRail} from '../support/selectors';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const SHOTS = path.join(ROOT, 'doc/evidence/space');
@@ -22,6 +23,7 @@ test('space utilization baseline', async ({page}) => {
         for (const item of auditCases) {
             await isolateNetwork(page);
             await seed(page, item.prepare);
+            if (item.invokeContext) await openContextRail(page);
             if (item.waitFor) await page.locator(item.waitFor).first().waitFor({timeout: 10_000}).catch(() => {});
             await page.waitForTimeout(item.settleMs ?? 250);
 

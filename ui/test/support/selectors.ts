@@ -17,6 +17,16 @@ export const openCommandPalette = async (page: Page) => {
  *  open it (idempotently) before addressing rail-only controls. Only
  *  valid where the history rail is mounted — canvas-mode bars carry
  *  their own always-visible arrange trigger. */
+/** The note context rail is invocation-only (TODO50 #4): open it via
+ *  its toggle (idempotent — reads aria-pressed, never blind-toggles,
+ *  which raced the old auto-open shut) and wait for the rail. */
+export const openContextRail = async (page: Page) => {
+    const toggle = page.getByTestId('context-toggle');
+    if (await toggle.getAttribute('aria-pressed') === 'true') return;
+    await toggle.click();
+    await page.getByRole('complementary', {name: 'Note context'}).waitFor({state: 'visible'});
+};
+
 export const openSidebarView = async (page: Page) => {
     const toggle = page.getByTestId('sidebar-view-toggle');
     if (await toggle.getAttribute('aria-expanded') === 'true') return;

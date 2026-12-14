@@ -1,5 +1,4 @@
 import type {SeedOptions} from '../support/seed';
-import {STORAGE_KEYS} from '../../src/config/storageKeys';
 import {defaultSettings, demoNotes, deletedNote, noteWithDetails, taskNotes} from './workspace';
 
 export interface AuditCase {
@@ -8,6 +7,8 @@ export interface AuditCase {
     prepare: SeedOptions;
     waitFor?: string;
     settleMs?: number;
+    /** Invoke the context rail after seeding (invocation-only, TODO50 #4). */
+    invokeContext?: boolean;
 }
 
 export const auditCases: AuditCase[] = [
@@ -18,7 +19,7 @@ export const auditCases: AuditCase[] = [
     {id: 'trash', state: 'populated', prepare: {notes: [deletedNote()], settings: defaultSettings(), hash: '#trash'}},
     {id: 'timeline', state: 'populated', prepare: {notes: demoNotes(), settings: defaultSettings(), hash: '#timeline'}, waitFor: '.rbc-calendar'},
     {id: 'notes-board', state: 'populated', prepare: {notes: [...demoNotes(), ...taskNotes()], settings: defaultSettings(), hash: '#notes?mode=board'}, waitFor: '[aria-label="Board"]'},
-    {id: 'note-replies', state: 'populated', prepare: {notes: [noteWithDetails()], settings: defaultSettings(), hash: '#notes/scene-editor-note?tab=replies', storage: {[STORAGE_KEYS.contextOpen]: true}}, waitFor: '[data-testid="note-replies"]'},
+    {id: 'note-replies', state: 'populated', prepare: {notes: [noteWithDetails()], settings: defaultSettings(), hash: '#notes/scene-editor-note?tab=replies'}, invokeContext: true, waitFor: '[data-testid="note-replies"]'},
     {id: 'labels', state: 'populated', prepare: {notes: demoNotes(), settings: defaultSettings(), hash: '#labels'}},
     {id: 'ontology', state: 'populated', prepare: {notes: demoNotes(), settings: defaultSettings(), hash: '#ontology'}, waitFor: 'text=shared vocabulary'},
     {id: 'map', state: 'populated', prepare: {notes: demoNotes(), settings: defaultSettings(), hash: '#map'}, waitFor: '.leaflet-container'},

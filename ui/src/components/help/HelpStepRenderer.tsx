@@ -44,6 +44,27 @@ function revealSidebarControls(testId: string): void {
   if (toggle && toggle.getAttribute('aria-expanded') !== 'true') toggle.click();
 }
 
+// Testids rendered only inside the note context rail (TODO50 #4): the
+// rail is invocation-only now, so a guided step targeting one of these
+// opens it via the Context toggle (same polling contract as above).
+const RAIL_TESTIDS = new Set([
+  'note-context-pane', 'note-matches', 'note-chat', 'note-replies',
+  'note-status', 'note-timeline', 'missing-detail-prompt',
+  'tab-next', 'tab-matches', 'tab-chat', 'tab-replies',
+]);
+const RAIL_TABS = new Set(['next', 'matches', 'chat', 'replies']);
+
+function revealContextRail(target: HelpTarget): void {
+  const {testId, selector, role, name} = target;
+  const internal =
+    (testId !== undefined && (RAIL_TESTIDS.has(testId) || testId.startsWith('match-') || testId.startsWith('next-step'))) ||
+    (selector !== undefined && ['note-chat', 'note-matches', 'match-card'].some(hint => selector.includes(hint))) ||
+    (role === 'tab' && name !== undefined && RAIL_TABS.has(name.toLowerCase()));
+  if (!internal) return;
+  const toggle = document.querySelector<HTMLElement>('[data-testid="context-toggle"]');
+  if (toggle && toggle.getAttribute('aria-pressed') !== 'true') toggle.click();
+}
+
 export interface HelpStepRendererProps {
   className?: string;
 }
@@ -110,14 +131,21 @@ export function HelpStepRenderer({ className }: HelpStepRendererProps) {
         findElement: (target) => {
           if (target.testId) {
             const element = document.querySelector<HTMLElement>(`[data-testid="${target.testId}"]`);
-            if (!element) revealSidebarControls(target.testId);
+            if (!element) {
+              revealSidebarControls(target.testId);
+              revealContextRail(target);
+            }
             return element;
           }
           if (target.selector) {
-            return document.querySelector(target.selector);
+            const element = document.querySelector<HTMLElement>(target.selector);
+            if (!element) revealContextRail(target);
+            return element;
           }
           if (target.role && target.name) {
-            return document.querySelector(`[role="${target.role}"][aria-label="${target.name}"]`);
+            const element = document.querySelector<HTMLElement>(`[role="${target.role}"][aria-label="${target.name}"]`);
+            if (!element) revealContextRail(target);
+            return element;
           }
           return null;
         },

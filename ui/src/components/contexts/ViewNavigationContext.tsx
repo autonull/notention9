@@ -1,4 +1,4 @@
-import React, { createContext, ReactNode, useState, useEffect } from 'react';
+import React, { createContext, ReactNode, useState, useEffect, type SetStateAction, type Dispatch } from 'react';
 import { useLocalForage } from '../../hooks/useLocalForage';
 import type { NoteMode, NoteTab, NotesGroup, NotesSection, SettingsTab, SidebarViewMode, SortOrder, View } from '@notention/core';
 import { STORAGE_KEYS } from '../../config/storageKeys';
@@ -52,7 +52,7 @@ export interface ViewNavigationContextType {
     contextShare: number;
     setContextShare: (share: number) => void;
     isContextOpen: boolean;
-    setIsContextOpen: (isOpen: boolean) => void;
+    setIsContextOpen: Dispatch<SetStateAction<boolean>>;
     noteTab: NoteTab;
     setNoteTab: (tab: NoteTab) => void;
     settingsTab: SettingsTab;
