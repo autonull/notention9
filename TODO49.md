@@ -1,7 +1,9 @@
 # Notention — TODO49: Remaining work, reprioritized by usability (successor to TODO47)
 
 **Created:** 2026-12-11 (continuation #48).
-**This file is the single current plan.** TODO47 is frozen as the
+**This file was the single current plan until #101; frozen
+2026-12-14 as the historical record — successor: TODO50.md.
+Do not append.** TODO47 is frozen as the
 historical record (continuations #38–#47, §1–§6); do not append to
 it. TODO48 remains the preserved Development Opportunity Catalog
 (untouched). TODO46/TODO45 remain frozen earlier history.

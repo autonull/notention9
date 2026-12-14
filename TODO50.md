@@ -1,0 +1,156 @@
+# Notention — TODO50: Remaining work, reorganized (successor to TODO49)
+
+**Created:** 2026-12-14 (successor drafted at TODO49 #101).
+**This file is the single current plan.** TODO49 is frozen as the
+historical record at #101 (continuations #49–#101: gate baselines,
+Met records, demo-video track, perf/preload chain #90–#101); do not
+append to it. TODO48 remains the preserved Development Opportunity
+Catalog (untouched). TODO47/TODO46/TODO45 remain frozen earlier
+history.
+
+**Status (#101, 2026-12-14):** all TODO49 engineering items are
+executed or tabled as blocked below. Two engineering candidates
+remain completable (§2); everything else waits on a human verdict,
+real-user sessions, or a Gate-3 decision (§3). A fundamental
+usability discussion is queued (§1) and reprioritizes this file
+before further engineering.
+
+## 1. Usability concerns (queued discussion)
+
+Raised by the user 2026-12-14 ("fundamental usability concerns"),
+deferred until this successor was drafted so decisions land in a
+lean file. No concerns or decisions are recorded yet — the table
+below is filled during the discussion, and §2/§3 are reprioritized
+from its outcomes.
+
+| Date | Concern | Decision | Affects |
+|---|---|---|---|
+| | | | |
+
+Standing context the discussion inherits (from TODO49, not
+prejudged): no real-user latency distribution exists yet (§3,
+§1.6 of TODO49); T5 demo-video verdicts are still owed (§3);
+provider preference was settled at TODO49 #101 (smallest model
+first, Gemini opt-in only); the 0.8B local-model candidate is
+§2.1 below.
+
+## 2. Engineering candidates (priority order)
+
+### 2.1 Localhost llama.cpp provider — measure first (S, then S/M)
+
+Carried from TODO49 #101. The shipped UI offers heuristic
+(`LocalProvider`), in-browser WebLLM (default Llama-3.2-1B since
+#101), and remote Gemini (explicit selection only). Optimize
+tooling already defaults to an on-disk 0.8B GGUF
+(`models/Qwen_Qwen3.5-0.8B-Q4_K_M.gguf`, 580 MB) via
+`optimize/src/prompts/providers/llamaCppProvider.ts` —
+OpenAI-compatible `http://localhost:8080/v1`.
+
+1. **Measure (zero code):** run the existing canary/perf lanes
+   with `LLAMA_MODEL_PATH` pointing at the 0.8B GGUF; record
+   extraction accuracy on eval cases and p50/p95 against the
+   perf budgets (LLM p50 ≤ 800 ms, p95 ≤ 1500 ms).
+2. **If viable:** add a localhost-server provider to the shipped
+   UI (`BaseProvider` interface; AI SDK `createOpenAI({baseURL})`
+   transport mirroring `RemoteProvider`, TODO49 #97) behind an
+   explicit settings opt-in (endpoint field). Rank by measured
+   size/latency under the #101 smallest-first principle; Gemini
+   remains last and opt-in only.
+3. **Exit:** measured numbers recorded here, then either the
+   provider lands with unit + journey proof, or a recorded
+   rejection with the numbers that decided it.
+
+### 2.2 Full `pnpm verify` (owed since TODO49 #91)
+
+No continuation since #91 ran the full verify; only targeted
+lanes. Run it end-to-end and record the outcome here (counts,
+duration, failures dispositioned as fix candidates or recorded
+environmental). Expect hours-scale wall time on this box
+(TODO49 #92) and load-dependent journey flake — use the serial
+(`--workers=1`) strategy proven at TODO49 #100 when the box is
+loaded. **Exit:** verify exit code + counts recorded in §5 log.
+
+## 3. Blocked-on summary (owner matters; no row is startable now)
+
+| Item | Blocked on | Next action | Exit |
+|---|---|---|---|
+| §1.6 latency baseline | human real-user sessions (probe path unblocked TODO49 #60) | per user/session: run shipped flows → Data tab export → `pnpm loop import-journal <artifact>` → `pnpm loop latency` | n>1 distribution before any baseline claim (currently seeded n=1, p50 0.7s) |
+| §1.7 Gate-3 items | Gate-3 decision (none recorded at #101) | record the decision in §4 first | decided scope, then scoped work |
+| §1.8 T5 re-verdict | user watching the current `demo-2026-12-13` cuts (local only) | record dated verdict + pacing/caption notes (TODO49 §1.8 T5 track) | verdict recorded before motion polish |
+| §1.8 live second-party coda | T5 verdict on the #81 second-browser coda | record dated verdict: keep / revise / retire the coda | verdict recorded before motion polish |
+| Decision-5 layout-fixed residual | a layout change (accepted TODO49 #52/#55) | revisit only with layout work | control reachable in a 390px journey |
+| Decision-1 resolver keep | a funded shipped consumer | grep obligation at context/profile continuations | named consumer + journey, or expiry decision |
+
+## 4. Gate-3 carried items (do not start)
+
+Unchanged from TODO49 §1.7 / TODO47 §1.8 / TODO46 §3.10–§3.11:
+P2.3 skeleton-fallback production import (waits on Gate-3 input),
+TODO41 waiver accelerants, 864-note corpus fixture, README2
+Tier 0–3 kernel gaps (catalogue in TODO48; graph-only modelling
+allowed, kernel work is not). Re-audited at every TODO49
+continuation (#50–#101): no Gate-3 decision recorded in
+TODO46/TODO47/TODO49/TODO50 (grep). Revisit only when Gate 3 is
+decided and the decision is recorded in §3.
+
+## 5. Carried acceptance (not reopened)
+
+Met criteria live in the frozen TODO49 record and are not
+reopened here: §1.1–§1.5 executed (#49); grilling decisions 1–9
+executed (#52); topics disabled by default (#57); §1.8
+engineering exits — simulator movie, prod boot, capture scenes,
+video delivery local-only (#60), sim stitch T4 (#61), T5 rebuilds
+(#62/#63); extraction/matching fixes — free-text chips (#64),
+LM/Editor methods (#65), bidirectional contains (#67),
+same-intent exclusion (#69), budget ranges/comparatives
+(#72/#73), fragment-chip replacement (#77), explanation layout
+(#78), fork titles (#80), feed kinds + matcher priority
+(#81/#82); lint lanes restored (#83–#87); manifest idempotence
+(#89); perf honesty + lane lifecycle + real TTI (#90–#94); lazy
+surfaces — editor/leaflet/calendar/AI-SDK Gemini (#95–#97), mesh
+SDK (#98), SettingsView + executor target wait (#99), HelpView
+(#100); smallest-model preference (#101). Earlier met criteria
+remain in TODO47 §4 / TODO49.
+
+Continuation log (this file): none yet.
+
+## 6. Verification commands (current at #101; counts in TODO49 gate baseline)
+
+```sh
+pnpm uisg check                                # the gate (0 findings)
+pnpm uisg analyze --strict                     # must agree with check
+pnpm --filter @notention/optimize test         # 319 tests (+4 skipped)
+pnpm --filter @notention/core test             # 1253 tests
+pnpm --filter @notention/ui test               # batched UI suites
+pnpm --filter @notention/ui exec tsc --noEmit  # UI typecheck 0
+pnpm --filter @notention/ui typecheck:test     # exit 0
+pnpm lint:fabricated                           # exit 0
+pnpm lint:schemas                              # exit 0
+pnpm optimize:check                            # exit 0
+pnpm lint:tone                                 # exit 0
+pnpm exec tsx scripts/verify-param-visibility.ts  # exit 0
+
+# Guided help topics (shipped-effect assertions):
+pnpm --filter @notention/ui exec playwright test \
+  --config test/playwright.config.ts \
+  test/journeys/help-guided-actions.spec.ts \
+  test/journeys/help-system-completion.spec.ts --reporter=list
+
+# Combined journeys+mobile in one invocation (--retries=0 for flakes;
+# add --workers=1 serial when the box is loaded — parallel runs
+# collapse under external load, TODO49 #100):
+pnpm --filter @notention/ui exec playwright test \
+  --config test/playwright.config.ts \
+  --project=journeys --project=mobile --retries=0 --reporter=list
+```
+
+Journey tests need `--config test/playwright.config.ts` (owns the
+dev-server webServer on :4199); running a spec without it fails
+with connection-refused. Check/kill :4199 listeners before a run
+whenever results look like a dead server (`reuseExistingServer`
+serves stale code forever — TODO49 #56 gotcha). Assert shipped
+effects (testids/aria/formats) by regex step numbers, not exact
+totals; `pnpm uisg check` green after every batch; an item is
+done only at its gate command/artifact. Reuse existing
+journeys/commands — no new harness before Gate 3 without waiver.
+Timing values on this shared, loaded box are directional only
+(TODO49 #95).
