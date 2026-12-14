@@ -25,7 +25,10 @@ Full `pnpm verify` passed end-to-end at #5 (exit 0, 411 s)
 after three latent lane defects were fixed in-stream (see #5);
 #6 fixed two more latent measurement-lane defects in-stream
 (§2.1 record); #9 fixed one pre-existing guided-tour defect
-in-stream (§2.3 slice 2 record).
+in-stream (§2.3 slice 2 record); #11 re-ran full
+`pnpm verify` to exit 0 at HEAD (attempt #3; attempts
+#1–#2 died at L2 on box-load browser crashes — every
+lane also passed individually, counts in the #11 log).
 
 ## 1. Usability concerns (queued discussion)
 
@@ -575,6 +578,39 @@ Continuation log (this file):
   tsc clean, `uisg check` CHECK OK. §3 T5 row now blocked
   only on the user watching these cuts and recording the
   verdict; nothing else in §2/§3 is startable.
+- #11 (2026-12-14): full `pnpm verify` re-run at HEAD
+  (last end-to-end pass was #5, pre-#6–#10) — **exit 0 on
+  attempt #3** (~7 min, box load 8–17 from other tenants).
+  Attempt #1 died at L2 (`flow.capture-and-edit` page
+  crash at seed goto); attempt #2 passed every L0+L1 lane
+  then died at L2 the same way (target crashed, retry
+  timed out with 5 failed journey assertions under load).
+  Between attempts every remaining lane was run
+  individually and passed: L2 capture-and-edit standalone,
+  L3 publish-gate + capture-and-edit-palette first try,
+  golden-path/ontology-conflict/capture-and-edit-keyboard
+  on retry (all `Target crashed` before, no assertion
+  failures observed in any crashed run), matrix affected
+  20/20, decide + auto-promote (expanded-reason
+  re-promoted provisional), perf budgets (TTI/INP skipped
+  standalone without preview; measured in attempt #3).
+  Attempt #3 passing counts: core 1254, agent 29, cli 6,
+  optimize 319 (+4 skipped), UI batched passed, match
+  canary pass, uisg gate + optimize pipeline pass, L2
+  capture-and-edit + L3 flows 5/5 (golden-path,
+  publish-gate, ontology-conflict, palette, keyboard),
+  matrix 20/20 + decide + auto-promote pass, perf pass
+  (heuristic 6 ms; LLM p50/p95 5 ms on heuristic fallback;
+  bundle 302.7 KB; TTI 587 ms; INP 30.2 ms). Gate
+  artifacts recorded in `f7d91dda`; generator exhaust
+  (manifest/scan/summary timestamps — scan regen also
+  newly lists DictateButton, restored per #5 pattern
+  since `uisg check` passes either way — and untracked
+  items/editors/test shadows) cleaned/restored, not
+  committed. No code changes: no latent lane defects
+  surfaced beyond load crashes. Queue unchanged: T5
+  verdict (§3, user), §1.6 sessions, Gate-3, new §1
+  concern — nothing startable.
 
 ## 6. Verification commands (current at #101; counts in TODO49 gate baseline)
 
