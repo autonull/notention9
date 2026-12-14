@@ -8,12 +8,14 @@ append to it. TODO48 remains the preserved Development Opportunity
 Catalog (untouched). TODO47/TODO46/TODO45 remain frozen earlier
 history.
 
-**Status (#6, 2026-12-14):** the completable queue is empty.
-§2.0 slice 3 voice capture shipped (#6) and the §2.1 llama.cpp
+**Status (#7, 2026-12-14):** the completable queue is empty.
+§2.0 slice 3 voice capture shipped (#6), the §2.1 llama.cpp
 measurement completed with a recorded rejection (#6, numbers
-in §2.1 following step 3); every remaining row waits on a
-human verdict, real-user sessions, or a Gate-3 decision (§3),
-plus the demo recapture owed before asking for the T5 verdict.
+in §2.1 following step 3), and the demo recapture ran (#7:
+`demo-2026-12-14` cuts of the shipped default surface,
+local-only per #60); every remaining row now waits purely
+on a human verdict, real-user sessions, or a Gate-3
+decision (§3) — the T5 verdict is requestable as-is.
 The usability discussion (§1) is open: concerns are recorded
 as raised and reprioritize §2 before further engineering.
 Full `pnpm verify` passed end-to-end at #5 (exit 0, 411 s)
@@ -128,8 +130,8 @@ Nothing is removed; presentation is reorganized.
   a11y + mobile and match-and-respond mobile suites 20/20,
   new EditorHeader badge tests 3/3, tsc/typecheck:test clean,
   `uisg check` CHECK OK, lint lanes clean. Demo/showcase cuts
-  are still recaptured after 2b before any T5 verdict is
-  requested (§3) — scenes updated here, capture run owed.
+  recaptured after 2b at #7 (below) before any T5 verdict is
+  requested (§3).
 - **Slice 3 (done, TODO50 #6): voice capture.** One shared
   `useDictation` hook + `DictateButton` (existing
   `MicrophoneIcon`, `aria-pressed` listening state, final
@@ -262,7 +264,7 @@ runs, not committed.
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked TODO49 #60) | per user/session: run shipped flows → Data tab export → `pnpm loop import-journal <artifact>` → `pnpm loop latency` | n>1 distribution before any baseline claim (currently seeded n=1, p50 0.7s) |
 | §1.7 Gate-3 items | Gate-3 decision (none recorded at #101) | record the decision in §4 first | decided scope, then scoped work |
-| §1.8 T5 re-verdict | user watching demo cuts of the shipped default surface (recapture after §2.0 slice 2b; current `demo-2026-12-13` cuts predate it) | recapture, then record dated verdict + pacing/caption notes (TODO49 §1.8 T5 track) | verdict recorded before motion polish |
+| §1.8 T5 re-verdict | user watching the `demo-2026-12-14` cuts of the shipped default surface (recaptured #7, post-2b and post-slice-3; local-only `doc/evidence/demo-2026-12-14/`) | record dated verdict + pacing/caption notes (TODO49 §1.8 T5 track) | verdict recorded before motion polish |
 | §1.8 live second-party coda | T5 verdict on the #81 second-browser coda | record dated verdict: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted TODO49 #52/#55) | revisit only with layout work | control reachable in a 390px journey |
 | Decision-1 resolver keep | a funded shipped consumer | grep obligation at context/profile continuations | named consumer + journey, or expiry decision |
@@ -378,6 +380,22 @@ Continuation log (this file):
   clean, `uisg check` CHECK OK. Queue now empty: demo
   recapture still owed before asking for the T5 verdict (§3);
   all other rows blocked on humans/Gate-3 per §3.
+- #7 (2026-12-14): demo recapture executed — the last
+  startable engineering item. `demo-video-capture` +
+  `demo-video-stitch` projects filmed the shipped default
+  surface post-2b/post-slice-3 into
+  `doc/evidence/demo-2026-12-14/` (local-only, `**/*.mp4`
+  gitignored, #60 shape): `01-loop` 41.1 s (passed on retry
+  #1 — first attempt hit the 240 s click timeout under box
+  load avg ~7), `03-system-tour` 58 s first pass,
+  `02-check` 9 s, stitched `demo-2026-12-14.mp4` 50.1 s and
+  extended `04-system-tour-with-sim` 75 s, all 1440×900@30
+  (ffprobe-verified). Frame spot-check confirms the filmed
+  surface: slim sidebar (search + View only), rail invoked
+  explicitly with badge, dictation button beside Describe
+  it. No scene changes needed. §3 T5 row now blocked only on
+  the user watching these cuts and recording the verdict;
+  nothing else in §2/§3 is startable.
 
 ## 6. Verification commands (current at #101; counts in TODO49 gate baseline)
 
