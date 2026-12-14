@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 
 import {useSettings} from '../hooks/useSettingsContext';
 import {useView} from '../hooks/useViewContext';
@@ -7,7 +7,6 @@ import {useChatNotifications} from '../hooks/useChatNotifications';
 import {useMetaprogramming} from '../hooks/useMetaprogramming';
 import {LoadingSpinner} from './ui/icons';
 import {NotesView} from './views/NotesView';
-import {SettingsView} from './views/SettingsView';
 import {HelpView, HelpDisabledNotice} from './views/HelpView';
 import {useHelp} from '../hooks/useHelp';
 
@@ -23,6 +22,9 @@ const SETTINGS_TOPIC_IDS = new Set([
     'skills-and-ontology',
 ]);
 
+const loadSettingsView = () => import('./views/SettingsView').then(m => ({ default: m.SettingsView }));
+const SettingsView = React.lazy(loadSettingsView);
+const settingsFallback = (<div className="flex h-full items-center justify-center"><LoadingSpinner className="h-12 w-12"/></div>);
 const GraphEditor = React.lazy(() => import('../dev/GraphEditor').then(m => ({ default: m.GraphEditor })));
 const TemplatePlayground = React.lazy(() => import('../dev/TemplatePlayground').then(m => ({ default: m.TemplatePlayground })));
 const TimeTravelDebugger = React.lazy(() => import('../dev/TimeTravelDebugger').then(m => ({ default: m.TimeTravelDebugger })));
@@ -41,6 +43,13 @@ export function MainView({loading = false}: MainViewProps) {
     useChatNotifications();
     useMetaprogramming();
 
+    // Warm the lazy settings chunk on help entry, before any topic is
+    // picked: executor steps act on the embedded view immediately, and
+    // a cold Suspense fallback turns its first clicks into no-ops (#99).
+    useEffect(() => {
+        if (activeView === 'help') void loadSettingsView();
+    }, [activeView]);
+
     if (loading || settingsLoading) {
         return (
             <div className="flex h-full items-center justify-center">
@@ -50,7 +59,7 @@ export function MainView({loading = false}: MainViewProps) {
     }
 
     if (activeView === 'settings') {
-        return <SettingsView/>;
+        return <React.Suspense fallback={settingsFallback}><SettingsView/></React.Suspense>;
     }
 
     if (activeView === 'help') {
@@ -65,7 +74,7 @@ export function MainView({loading = false}: MainViewProps) {
         // document. Settings topics mount the settings view embedded
         // (tab clicks do not switch the main view away from help).
         const underlay = SETTINGS_TOPIC_IDS.has(currentTopicId ?? '')
-            ? <SettingsView embedded/>
+            ? <React.Suspense fallback={settingsFallback}><SettingsView embedded/></React.Suspense>
             : <NotesView/>;
         return (
             <>

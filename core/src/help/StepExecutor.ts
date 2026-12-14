@@ -12,6 +12,10 @@ export interface StepExecutionContext {
   onStepComplete?: (stepId: string, success: boolean) => void;
   getState?: (path: string) => unknown;
   findElement?: (target: HelpTarget) => HTMLElement | null;
+  /** How long arrival actions/validations poll for their target to
+   *  appear before reporting 'Element not found' (async-mounted lazy
+   *  surfaces: editor, settings). Default 10000 ms; 0 = single lookup. */
+  actionTargetTimeoutMs?: number;
   /** Viewport Y below which content is obscured (the mobile help
    *  sheet's top edge, supplied by the UI layer). Proportional by
    *  construction — a fraction of viewport height, never a measured
@@ -272,6 +276,25 @@ export class StepExecutor {
     this.abortController?.abort();
   }
 
+  private targetTimeoutMs(): number {
+    return this.context.actionTargetTimeoutMs ?? 10_000;
+  }
+
+  /** Arrival actions race async-mounted surfaces (lazy editor #95,
+   *  lazy settings #99): poll for the target instead of reporting
+   *  'Element not found' on the first lookup. Existence only —
+   *  visibility/fallback semantics stay with the caller. */
+  private async waitForElement(target?: HelpTarget): Promise<HTMLElement | null> {
+    if (!target) return null;
+    let element = this.context.findElement?.(target) ?? null;
+    const deadline = Date.now() + this.targetTimeoutMs();
+    while (!element && Date.now() < deadline) {
+      await new Promise(resolve => setTimeout(resolve, 50));
+      element = this.context.findElement?.(target) ?? null;
+    }
+    return element;
+  }
+
   private async executeAction(step: HelpStep): Promise<StepResult> {
     if (!step.action) {
       return { success: false, error: 'No action defined', shouldAutoAdvance: false };
@@ -281,16 +304,29 @@ export class StepExecutor {
 
     switch (type) {
       case 'click': {
-        const element = this.context.findElement?.(step.target!);
+        let element = this.context.findElement?.(step.target!) ?? null;
+        let fallback = step.fallbackTarget
+          ? this.context.findElement?.(step.fallbackTarget) ?? null
+          : null;
+        // Neither side mounted yet (async surface): poll for either
+        // instead of failing on first lookup (#99).
+        if (!element && !fallback) {
+          const deadline = Date.now() + this.targetTimeoutMs();
+          while (Date.now() < deadline) {
+            await new Promise(resolve => setTimeout(resolve, 50));
+            element ??= this.context.findElement?.(step.target!) ?? null;
+            fallback ??= step.fallbackTarget
+              ? this.context.findElement?.(step.fallbackTarget) ?? null
+              : null;
+            if (element || fallback) break;
+          }
+        }
         // Dual-target (#39): when the target is absent or hidden at this
         // viewport, act on the declared fallback instead (visible control
         // with the same effect, e.g. the mobile settings Section select).
         // Without a usable fallback the primary is still clicked, matching
         // pre-#39 behavior for targets hidden at this viewport.
         const visible = element !== null && element !== undefined && isElementVisible(element);
-        const fallback = !visible && step.fallbackTarget
-          ? this.context.findElement?.(step.fallbackTarget)
-          : null;
         const acted = visible ? element : fallback ?? element ?? null;
         if (!acted) {
           return { success: false, error: 'Element not found', shouldAutoAdvance: false };
@@ -306,7 +342,7 @@ export class StepExecutor {
         return { success: true, shouldAutoAdvance: true };
       }
       case 'fill': {
-        const element = this.context.findElement?.(step.target!) as (HTMLInputElement | HTMLTextAreaElement | HTMLElement) | null;
+        const element = await this.waitForElement(step.target) as (HTMLInputElement | HTMLTextAreaElement | HTMLElement) | null;
         if (element) {
           scrollActedIntoView(element, this.context.getVisibleBottom?.() ?? viewportBottom());
           if (element.isContentEditable) {
@@ -322,7 +358,7 @@ export class StepExecutor {
         return { success: false, error: 'Element not found', shouldAutoAdvance: false };
       }
       case 'key': {
-        const element = this.context.findElement?.(step.target!);
+        const element = await this.waitForElement(step.target);
         const key = value ?? (options?.key as string | undefined);
         if (!element || !key) return { success: false, error: !element ? 'Element not found' : 'No key defined', shouldAutoAdvance: false };
         scrollActedIntoView(element, this.context.getVisibleBottom?.() ?? viewportBottom());
@@ -335,7 +371,7 @@ export class StepExecutor {
         return { success: true, shouldAutoAdvance: true };
       }
       case 'hover': {
-        const element = this.context.findElement?.(step.target!);
+        const element = await this.waitForElement(step.target);
         if (element) {
           scrollActedIntoView(element, this.context.getVisibleBottom?.() ?? viewportBottom());
           element.dispatchEvent(new Event('mouseenter', { bubbles: true }));
@@ -344,7 +380,7 @@ export class StepExecutor {
         return { success: false, error: 'Element not found', shouldAutoAdvance: false };
       }
       case 'scroll': {
-        const element = this.context.findElement?.(step.target!);
+        const element = await this.waitForElement(step.target);
         if (element) {
           element.scrollIntoView({ behavior: 'smooth', block: 'center' });
           return { success: true, shouldAutoAdvance: true };
@@ -396,17 +432,17 @@ export class StepExecutor {
         return { success, shouldAutoAdvance: success, error: success ? undefined : `Expected array to contain ${JSON.stringify(expectedValue)}` };
       }
       case 'elementVisible': {
-        const element = this.context.findElement?.(target!);
+        const element = await this.waitForElement(target);
         const success = element !== null && element !== undefined && element.offsetParent !== null;
         return { success, shouldAutoAdvance: success, error: success ? undefined : 'Element not visible' };
       }
       case 'elementExists': {
-        const element = this.context.findElement?.(target!);
+        const element = await this.waitForElement(target);
         const success = element !== null && element !== undefined;
         return { success, shouldAutoAdvance: success, error: success ? undefined : 'Element not found' };
       }
       case 'elementContainsText': {
-        const element = this.context.findElement?.(target!);
+        const element = await this.waitForElement(target);
         const success = !!element && (element.textContent ?? '').includes(String(expectedValue ?? ''));
         return { success, shouldAutoAdvance: success, error: success ? undefined : `Element does not contain ${JSON.stringify(expectedValue)}` };
       }

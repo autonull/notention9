@@ -166,11 +166,27 @@ describe('StepExecutor fill', () => {
     it('reports failure when the fill target is absent', async () => {
         const executor = new StepExecutor(
             {getTopic: () => topic} as never,
-            {findElement: () => null},
+            {findElement: () => null, actionTargetTimeoutMs: 0},
         );
         await executor.startTopic('test-topic');
         const result = await executor.executeCurrentStep();
         expect(result).toMatchObject({success: false, error: 'Element not found'});
+    });
+
+    it('waits for a late-appearing fill target (#99)', async () => {
+        const setter = vi.fn();
+        const element = Object.create({set value(v: string) { setter(v); }});
+        element.value = '';
+        element.dispatchEvent = vi.fn(() => true);
+        let lookups = 0;
+        const executor = new StepExecutor(
+            {getTopic: () => topic} as never,
+            {findElement: () => (++lookups > 3 ? element : null) as never},
+        );
+        await executor.startTopic('test-topic');
+        const result = await executor.executeCurrentStep();
+        expect(result.success).toBe(true);
+        expect(setter).toHaveBeenCalledWith('My first note');
     });
 });
 
@@ -193,9 +209,9 @@ describe('StepExecutor click fallbackTarget', () => {
         offsetParent: visible ? {} : null,
         getClientRects: () => visible ? [{}] : [],
     });
-    const executorFor = (primary: unknown, fallback: unknown, withFallback = true) => new StepExecutor(
+    const executorFor = (primary: unknown, fallback: unknown, withFallback = true, timeoutMs?: number) => new StepExecutor(
         {getTopic: () => clickTopic(withFallback)} as never,
-        {findElement: (target: {testId?: string}) => (target.testId === 'setting-nostr' ? primary : fallback) as never},
+        {findElement: (target: {testId?: string}) => (target.testId === 'setting-nostr' ? primary : fallback) as never, actionTargetTimeoutMs: timeoutMs},
     );
 
     it('clicks the visible primary and leaves the fallback untouched', async () => {
@@ -240,9 +256,21 @@ describe('StepExecutor click fallbackTarget', () => {
     });
 
     it('reports failure when primary and fallback are both absent', async () => {
-        const executor = executorFor(null, null);
+        const executor = executorFor(null, null, true, 0);
         await executor.startTopic('test-topic');
         expect(await executor.executeCurrentStep()).toMatchObject({success: false, error: 'Element not found'});
+    });
+
+    it('waits for a late-mounted primary instead of failing (#99)', async () => {
+        const primary = button(true);
+        let lookups = 0;
+        const executor = new StepExecutor(
+            {getTopic: () => clickTopic(false)} as never,
+            {findElement: () => (++lookups > 3 ? primary : null) as never},
+        );
+        await executor.startTopic('test-topic');
+        expect((await executor.executeCurrentStep()).success).toBe(true);
+        expect(primary.click).toHaveBeenCalledTimes(1);
     });
 });
 
