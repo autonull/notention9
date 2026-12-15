@@ -42,7 +42,7 @@ const gallery = async (
         // Editor scenes: data-ready is on the shell, which mounts before
         // the lazy editor chunk — snap only once the title input exists,
         // else the frame is the "Loading editor…" fallback (TODO50 #27).
-        await page.locator(options.waitForSelector).waitFor({state: 'visible', timeout: 15_000});
+        await page.locator(options.waitForSelector).first().waitFor({state: 'visible', timeout: 15_000});
     }
     const [area = '', state = ''] = options.name.split('/');
     await snap(page, {
@@ -225,6 +225,9 @@ test('map', async ({page}) => {
     await gallery(page, {
         name: 'notes/map',
         hash: '#/notes?mode=map',
+        // Map (leaflet) is a lazy chunk: snap only once pins exist, else
+        // the frame is the "Loading map…" fallback (cf. editor #27).
+        waitForSelector: '.leaflet-marker-icon',
         description: 'Notes with locations plotted on the map.',
     });
 });
