@@ -8,7 +8,7 @@ append to it. TODO48 remains the preserved Development Opportunity
 Catalog (untouched). TODO47/TODO46/TODO45 remain frozen earlier
 history.
 
-**Status (#19, 2026-12-15):** §2.3 slices 1–2 shipped
+**Status (#20, 2026-12-15):** §2.3 slices 1–2 shipped
 (#8, §1 row 2): the context rail is one list of expanding
 sections with chat in a modal, and match cards are quiet
 rows (title, one-line why, one primary action) with all
@@ -38,7 +38,7 @@ lands its bounded fix set (§2.5); #16 remeasures §2.1 on
 an unloaded box (rejection stands, §2.1 record); #17 opens
 the §2.8 refinement program (slice 1 header/meta
 iconization, slice 2 tag/overflow mnemonics, slice 3 tooltip
-discoverability; screenshots-only
+discoverability, slice 4 rail action sizing; screenshots-only
 feedback per user direction) on the user's video-review
 verdict; #15
 executes §2.6
@@ -660,11 +660,23 @@ rides on captures, not new cuts (§3).
   focus-tooltip test) + DictateButton suite, tsc clean,
   `uisg check` OK, journeys 21/21 (voice-capture, golden-path,
   capture-and-edit), showcase editor 6/6, gallery merged (48).
+- **Slice 4 (done, TODO50 #20): rail primary-action sizing.**
+  Audit: hand `MatchItem` actions are Button xs (28px, matching
+  NextStepCard's 28px CSS row), but the generated-card template
+  emitted sm (32px/13px) — the chunky outliers in captures.
+  Template actions (Connect/Chat/Respond/View) now xs; both
+  generated surfaces regenerated (`--target=react`). Coarse-
+  pointer targets unaffected (`touch-target-48` media query).
+  Board/map/timeline bars audited same slice and kept
+  (ArrangeMenu-led, already icon+label). **Exit met:**
+  generated unit 18/18, `uisg check` OK, journeys 22/22
+  (golden-path + mobile match-and-respond), showcase matching
+  2/2 + frame review; gallery merged (48).
 - **Queued candidates (scope per slice, from capture
-  evidence; none committed):** rail
-  card primary-action sizing; sidebar search/New-note row
-  consolidation; board/map/timeline bar icon audit. Each
-  slice reuses existing gates; no new harness.
+  evidence; none committed):** sidebar search/New-note row
+  consolidation; empty-notebook first-screen capture-field
+  chrome audit; settings/help icon-label consistency pass.
+  Each slice reuses existing gates; no new harness.
 
 ## 3. Blocked-on summary (owner matters; no row is startable now)
 
@@ -1056,6 +1068,14 @@ Continuation log (this file):
   journeys 21/21, showcase editor 6/6, gallery merged (48).
   Next: slice 4 scoping from captures (rail primary-action
   sizing / sidebar consolidation / board-map-timeline bars).
+- #20 (2026-12-15): §2.8 slice 4 executed — template action
+  buttons sm->xs so every rail primary action shares the 28px
+  row (hand cards + NextStep already did); generated surfaces
+  regenerated; board/map/timeline bars audited and kept.
+  Proof: generated unit 18/18, `uisg check` OK, journeys
+  22/22 (golden-path + mobile match), showcase matching 2/2,
+  gallery merged (48). Next: slice 5 scoping from captures
+  (sidebar header consolidation / first-screen audit).
 
 ## 6. Verification commands (current at #15; counts in TODO49 gate baseline, updated per continuation)
 
