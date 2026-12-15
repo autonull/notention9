@@ -92,9 +92,8 @@ export function MatchItem({
     // summary becomes segmented ticks; the sentence stays sr-only.
     const matchedCount = result.scoreBreakdown?.matched ?? result.matches.length;
     const requiredCount = result.scoreBreakdown?.required ?? matchedCount + (result.missing?.length ?? 0);
-    // Accent means complete (TODO50 §2.12): primary Respond only when
-    // nothing is missing; partial matches stay quiet secondary.
-    const isCompleteMatch = requiredCount > 0 && matchedCount >= requiredCount;
+    // Match actions are uniform icon-only chips (TODO50 §2.14):
+    // completeness lives in the ticks above, not in button color.
     const standardSummary = why?.startsWith('Matched ');
     const missingKeys = (result.unmet?.map(item => item.key) ?? result.missing?.map(prop => prop.key) ?? []).filter(Boolean);
     const followThrough = followThroughActions(receiptState);
@@ -181,31 +180,31 @@ export function MatchItem({
                     ) : isLocal ? (
                         <Button
                             size="xs"
-                            variant={isCompleteMatch ? 'primary' : 'secondary'}
+                            variant="secondary"
                             onClick={(e) => { e.stopPropagation(); onRespond?.(); }}
                             icon={ArrowRightIcon}
                             data-testid="match-respond-button"
-                        >
-                            Respond
-                        </Button>
+                            aria-label="Respond"
+                            title="Respond"
+                        />
                     ) : isContact ? (
                         <Button
                             size="xs"
                             variant="secondary"
                             onClick={(e) => { e.stopPropagation(); onChat?.(); }}
                             icon={ChatIcon}
-                        >
-                            Chat
-                        </Button>
+                            aria-label="Chat"
+                            title="Chat"
+                        />
                     ) : (
                         <Button
                             size="xs"
                             variant="secondary"
                             onClick={(e) => { e.stopPropagation(); onConnect?.(); }}
                             icon={UserPlusIcon}
-                        >
-                            Connect
-                        </Button>
+                            aria-label="Connect"
+                            title="Connect"
+                        />
                     )}
                 </div>
             </div>

@@ -123,14 +123,18 @@ describe('MatchItem ergonomics', () => {
         expect(onCorrect).toHaveBeenCalledWith('availability');
     });
 
-    it('emphasizes Respond only for a complete match (§2.12)', () => {
+    it('shows a uniform icon-only Respond arrow (§2.14)', () => {
         const incomplete = {...match, result: {...match.result, scoreBreakdown: {matched: 1, required: 3}}} as unknown as ScoredMatch;
         const complete = {...match, result: {...match.result, scoreBreakdown: {matched: 3, required: 3}}} as unknown as ScoredMatch;
         const a = render(<MatchItem match={incomplete} isLocal onRespond={vi.fn()}/>);
-        expect(a.getByTestId('match-respond-button')).toHaveAttribute('data-variant', 'secondary');
+        const aRespond = a.getByTestId('match-respond-button');
+        expect(aRespond).toHaveAttribute('aria-label', 'Respond');
+        expect(aRespond).toHaveAttribute('data-variant', 'secondary');
+        expect(aRespond.textContent).toBe('');
         a.unmount();
         const b = render(<MatchItem match={complete} isLocal onRespond={vi.fn()}/>);
-        expect(b.getByTestId('match-respond-button')).toHaveAttribute('data-variant', 'primary');
+        expect(b.getByTestId('match-respond-button')).toHaveAttribute('aria-label', 'Respond');
+        expect(b.getByTestId('match-respond-button')).toHaveAttribute('data-variant', 'secondary');
     });
 
     it('keeps Respond from opening the note', () => {

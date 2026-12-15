@@ -73,15 +73,20 @@ describe('MatchItem (generated)', () => {
         expect(screen.getByTestId('match-item-respond-button')).toBeInTheDocument();
     });
 
-    it('emphasizes Respond only for a complete match (TODO50 §2.12)', () => {
-        // mockMatch: 2 matched, 1 missing -> incomplete -> secondary.
+    it('shows a uniform icon-only Respond arrow (TODO50 §2.14)', () => {
+        // mockMatch: 2 matched, 1 missing; completeness lives in the ticks.
         render(<MatchItem match={mockMatch} isLocal={true} onRespond={() => {}} />);
-        expect(screen.getByTestId('match-item-respond-button')).toHaveAttribute('data-variant', 'secondary');
+        const respond = screen.getByTestId('match-item-respond-button');
+        expect(respond).toHaveAttribute('aria-label', 'Respond');
+        expect(respond).toHaveAttribute('data-variant', 'secondary');
+        expect(respond.textContent).toBe('');
     });
 
-    it('shows primary Respond for a complete match (TODO50 §2.12)', () => {
+    it('keeps the same quiet Respond arrow for a complete match (TODO50 §2.14)', () => {
         render(<MatchItem match={{...mockMatch, result: {...mockMatch.result, missing: []}}} isLocal={true} onRespond={() => {}} />);
-        expect(screen.getByTestId('match-item-respond-button')).toHaveAttribute('data-variant', 'primary');
+        const respond = screen.getByTestId('match-item-respond-button');
+        expect(respond).toHaveAttribute('aria-label', 'Respond');
+        expect(respond).toHaveAttribute('data-variant', 'secondary');
     });
 
     it('toggles explanation details on button click', () => {

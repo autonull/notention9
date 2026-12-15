@@ -12,7 +12,7 @@ export const itemTemplate = new (class extends BaseTemplate {
         'import React, { useState } from \'react\';',
         'import { cn } from \'../../utils/ui\';',
         'import { Button } from \'../ui/Button\';',
-        'import { ExternalLinkIcon, MessageSquareIcon, QuestionMarkCircleIcon, UserPlusIcon } from \'../ui/icons\';',
+        'import { ArrowRightIcon, ExternalLinkIcon, MessageSquareIcon, QuestionMarkCircleIcon, UserPlusIcon } from \'../ui/icons\';',
         'import type { Note, ScoredMatch, PropertyMatch, Property } from \'@notention/core\';',
         'import { formatPropertyValues } from \'../../utils/propertyDisplay\';',
         'import { getSelectedVariant } from \'../../dev/generatedMatchCard\';',
@@ -108,9 +108,8 @@ export function ${componentName}({
     const missingKeys = (result.missing?.map(prop => prop.key) ?? []).filter(Boolean);
     const strengthSegments = Math.min(requiredCount, 8);
     const strengthFilled = requiredCount <= 0 ? 0 : requiredCount <= 8 ? matchedCount : Math.round(strengthSegments * matchedCount / requiredCount);
-    // Accent means complete (TODO50 §2.12): primary Respond only when
-    // nothing is missing; partial matches stay quiet secondary.
-    const isCompleteMatch = requiredCount > 0 && matchedCount >= requiredCount;
+    // Match actions are uniform icon-only chips (TODO50 §2.14):
+    // completeness lives in the ticks above, not in button color.
 
     return (
         <article
@@ -164,20 +163,18 @@ export function ${componentName}({
 
                 <div className="flex gap-1.5">
                     {!isLocal && !isContact && onConnect && (
-                        <Button size="xs" variant="secondary" onClick={onConnect} data-testid="${testId}-connect-button">
-                            <UserPlusIcon className="w-3 h-3" />
-                            Connect
+                        <Button size="xs" variant="secondary" onClick={onConnect} data-testid="${testId}-connect-button" aria-label="Connect" title="Connect">
+                            <UserPlusIcon className="h-4 w-4" />
                         </Button>
                     )}
                     {!isLocal && isContact && onChat && (
-                        <Button size="xs" variant="secondary" onClick={onChat} data-testid="${testId}-chat-button">
-                            <MessageSquareIcon className="w-3 h-3" />
-                            Chat
+                        <Button size="xs" variant="secondary" onClick={onChat} data-testid="${testId}-chat-button" aria-label="Chat" title="Chat">
+                            <MessageSquareIcon className="h-4 w-4" />
                         </Button>
                     )}
                     {isLocal && onRespond && (
-                        <Button size="xs" variant={isCompleteMatch ? 'primary' : 'secondary'} onClick={onRespond} data-testid="${testId}-respond-button">
-                            Respond
+                        <Button size="xs" variant="secondary" onClick={onRespond} data-testid="${testId}-respond-button" aria-label="Respond" title="Respond">
+                            <ArrowRightIcon className="h-4 w-4" />
                         </Button>
                     )}
                 </div>
@@ -305,15 +302,20 @@ describe('${componentName} (generated)', () => {
         expect(screen.getByTestId('${testId}-respond-button')).toBeInTheDocument();
     });
 
-    it('emphasizes Respond only for a complete match (TODO50 §2.12)', () => {
-        // mockMatch: 2 matched, 1 missing -> incomplete -> secondary.
+    it('shows a uniform icon-only Respond arrow (TODO50 §2.14)', () => {
+        // mockMatch: 2 matched, 1 missing; completeness lives in the ticks.
         render(<${componentName} match={mockMatch} isLocal={true} onRespond={() => {}} />);
-        expect(screen.getByTestId('${testId}-respond-button')).toHaveAttribute('data-variant', 'secondary');
+        const respond = screen.getByTestId('${testId}-respond-button');
+        expect(respond).toHaveAttribute('aria-label', 'Respond');
+        expect(respond).toHaveAttribute('data-variant', 'secondary');
+        expect(respond.textContent).toBe('');
     });
 
-    it('shows primary Respond for a complete match (TODO50 §2.12)', () => {
+    it('keeps the same quiet Respond arrow for a complete match (TODO50 §2.14)', () => {
         render(<${componentName} match={{...mockMatch, result: {...mockMatch.result, missing: []}}} isLocal={true} onRespond={() => {}} />);
-        expect(screen.getByTestId('${testId}-respond-button')).toHaveAttribute('data-variant', 'primary');
+        const respond = screen.getByTestId('${testId}-respond-button');
+        expect(respond).toHaveAttribute('aria-label', 'Respond');
+        expect(respond).toHaveAttribute('data-variant', 'secondary');
     });
 
     it('toggles explanation details on button click', () => {
