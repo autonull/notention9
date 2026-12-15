@@ -15,10 +15,10 @@ rows (title, one-line why, one primary action) with all
 detail behind the disclosure (#9). §2.0 slices 1–3
 and the §2.1 recorded rejection stand (#6). The demo
 recapture owed after both rail slices ran at #10: the
-`demo-2026-12-14` cuts now film the shipped section-rail
-+ quiet-card surface, so the T5 verdict (§3) is blocked
-only on the user watching them (note: #12 icon disclosures
-postdate the #10 cuts — recapture owed again, §3);
+`demo-2026-12-14` cuts film the shipped section-rail
++ quiet-card surface as of #10, but #12 icon disclosures
+and #13 audit fixes postdate them — a recapture is owed
+again before the T5 verdict (§2.6, then §3 user verdict);
 everything else waits on a human verdict, real-user
 sessions, or a Gate-3 decision.
 The usability discussion (§1) is open: concerns are recorded
@@ -39,11 +39,12 @@ lands its bounded fix set (§2.5).
 
 Raised by the user 2026-12-14 ("fundamental usability
 concerns"), deferred until this successor was drafted so
-decisions land in a lean file. **Discussion open:** the first
-concern is recorded and confirmed below; further concerns are
+decisions land in a lean file. **Discussion open:** four
+concerns are recorded and confirmed below (rows 1–4, all
+executed: §2.0, §2.3, §2.4, §2.5); further concerns are
 expected. Record each as raised (date, concern, decision,
-affected section) and reprioritize §2 from the outcomes before
-starting engineering beyond the current §2.0 slice.
+affected section) and reprioritize §2 from the outcomes
+before starting further engineering.
 
 | Date | Concern | Decision | Affects |
 |---|---|---|---|
@@ -61,13 +62,13 @@ first, Gemini opt-in only); the 0.8B local-model candidate is
 
 ## 2. Engineering candidates (priority order)
 
-§2.0 slice 3 voice and the §2.1 measurement both executed
-at #6 (provider decision recorded in §2.1). §2.3 rail
-redesign slices 1–2 are done (#8/#9); everything else
-waits until §1 raises a new concern or a §3 row unblocks
-(queue empty at #10: recapture done; T5 verdict requestable).
-§1 row 3 (#12) reprioritized: §2.4 sidebar icon disclosures
-is the current priority-1 candidate.
+§2.0 slices 1–3, §2.1 recorded rejection, §2.3 slices 1–2,
+§2.4 icon disclosures, and §2.5 UI audit are all done
+(#1–#13). **Next startable: §2.6** (verify re-run +
+recapture + space captures, prerequisites for the §3 T5
+verdict). §2.7 lists startable hardening/cleanup owed
+since #5/#13. Everything else waits until §1 raises a new
+concern or a §3 row unblocks on a human/Gate-3 decision.
 
 ### 2.0 Notebook-parity default surface (priority 1, from §1)
 
@@ -473,13 +474,69 @@ regenerated (full showcase load-flaky; ride the next
 recapture). Demo recapture still owed before T5 (§3) —
 now first startable item.
 
+### 2.6 Recapture + verify gate (next startable, before T5)
+
+Ordered steps (each at its existing gate; no new harness):
+
+1. **Full `pnpm verify` re-run** at HEAD — last end-to-end
+   pass was #11, before #12/#13 UI changes (targeted
+   suites only since). Exit: exit 0, or in-stream fixes
+   for latent lane defects per the #5/#11 pattern; commit
+   gate artifacts (matrix/decide/auto-promote) and the
+   regenerated `doc/uisg/scan.json` (now lists
+   `DictateButton` from #6, restored uncommitted at #11)
+   instead of restoring them this time.
+2. **Demo recapture**: `demo-video-capture` +
+   `demo-video-stitch` projects into
+   `doc/evidence/demo-2026-12-14/` (local-only mp4s),
+   ffprobe durations/resolution + frame spot-check of the
+   icon-toggle + audit-fixed surface (no backdrop blur).
+3. **Space captures**: targeted showcase scenes
+   (matching/editor/chat/modals/next-steps/mobile) +
+   screenshot index swap into `doc/evidence/space/`
+   (full project is load-flaky, §2.7 — targeted scenes
+   are the fallback until hardened).
+
+Then §3 T5 row is blocked only on the user verdict.
+
+### 2.7 Hardening + carried cleanups (startable candidates)
+
+- **Showcase project load-hardening**: full
+  `--project=showcase` run is load-fragile (#13: chat
+  scene hit its 120 s timeout at load 15–19, then the
+  dev server died and later scenes cascaded
+  connection-refused). Recheck on a quieter box first;
+  if it reproduces, raise chat-scene waits/timeouts or
+  make seed/relay waits resilient, and confirm the
+  webServer survives a scene timeout. Exit: full
+  showcase project green serial, or a recorded
+  load-caveat with the targeted-scene fallback in §6.
+- **`flow.next-steps` compilation defect** (recorded at
+  #5, still open): `pnpm uisg run flow.next-steps` fails
+  flow compilation (registry journey itself passes via
+  the optimize project). Recheck first (may have been
+  fixed incidentally by #8/#11 skeleton syncs); if
+  reproduced, fix in-stream and add the flow to the
+  verify L3 lane list beside its siblings. Exit:
+  `uisg run flow.next-steps` PASSED.
+- **Dead-code disposition**: `useHelpContextual` (5 s
+  poll interval) is defined and barrel-exported but
+  never called — delete hook + exports, or record a
+  keep decision with its intended consumer. Exit:
+  deleted with `uisg check` OK, or keep-decision logged.
+- **Accepted non-goals** (do not reopen without a new
+  §1 concern): bare spinner on lazy SettingsView load
+  (#13), offline map grey-tiles/pins-only fallback
+  (#13), settings-scoped pollers (AgentStatus 10 s,
+  DataTab 60 s — mounted only in settings).
+
 ## 3. Blocked-on summary (owner matters; no row is startable now)
 
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked TODO49 #60) | per user/session: run shipped flows → Data tab export → `pnpm loop import-journal <artifact>` → `pnpm loop latency` | n>1 distribution before any baseline claim (currently seeded n=1, p50 0.7s) |
 | §1.7 Gate-3 items | Gate-3 decision (none recorded at #101) | record the decision in §4 first | decided scope, then scoped work |
-| §1.8 T5 re-verdict | user watching the #10 cuts of the shipped default surface (recaptured post-§2.3 slices 1–2; local-only `doc/evidence/demo-2026-12-14/`) | record dated verdict + pacing/caption notes (TODO49 §1.8 T5 track) | verdict recorded before motion polish |
+| §1.8 T5 re-verdict | §2.6 recapture of the post-#12/#13 surface, then user watching the cuts (current #10 cuts predate #12/#13; local-only `doc/evidence/demo-2026-12-14/`) | recapture (§2.6), then record dated verdict + pacing/caption notes (TODO49 §1.8 T5 track) | verdict recorded before motion polish |
 | §1.8 live second-party coda | T5 verdict on the #81 second-browser coda | record dated verdict: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted TODO49 #52/#55) | revisit only with layout work | control reachable in a 390px journey |
 | Decision-1 resolver keep | a funded shipped consumer | grep obligation at context/profile continuations | named consumer + journey, or expiry decision |
@@ -756,8 +813,33 @@ Continuation log (this file):
   (reduced motion, lazy surfaces, no webfonts, scoped
   pollers). Proof in §2.5. Next startable: demo
   recapture (post-#12/#13 surface) before T5 (§3).
+- #14 (2026-12-14, plan audit; no code): completeness
+  audit of the forward path at user request ("ensure
+  TODO50 path forward is clear and complete, with any
+  additional work to include"). Gaps found and fixed in
+  plan text: status lead claimed T5 blocked "only" on
+  the user watching while #12/#13 postdated the cuts
+  (now: recapture first, §2.6); §2 intro still pointed
+  at #10 queue state (now: #12/#13 done, §2.6 next
+  startable); recapture existed only as log asides (now
+  §2.6 with ordered steps: verify re-run post-#12/#13,
+  commit regenerated scan.json `DictateButton` entry
+  instead of restoring, demo recapture, targeted space
+  captures); two startable items had no forward row —
+  showcase load-hardening (chat-scene timeout/server
+  crash cascade, #13) and the `flow.next-steps`
+  compilation defect open since #5 — plus dead
+  `useHelpContextual` disposition, all collected in
+  §2.7 with accepted non-goals recorded; §1 intro
+  refreshed (rows 1–4 executed); §3 T5 row now routes
+  through §2.6; §6 header current at #13 with
+  capture/showcase/strobe commands added. No scope
+  invented: every added item traces to a recorded
+  observation (#5/#11/#13). Blocked rows unchanged
+  (T5 verdict, §1.6 sessions, Gate-3, coda,
+  Decision-1/5 residuals).
 
-## 6. Verification commands (current at #101; counts in TODO49 gate baseline)
+## 6. Verification commands (current at #13; counts in TODO49 gate baseline, updated per continuation)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
@@ -794,6 +876,23 @@ pnpm perf:budget
 # back to heuristic latencies with a warning:
 LLAMA_MODEL_PATH=models/Qwen_Qwen3.5-0.8B-Q4_K_M.gguf \
   pnpm perf:budget --skip-browser --runs=20
+
+# Demo recapture (§2.6; capture serial, then stitch):
+pnpm --filter @notention/ui exec playwright test \
+  --config test/playwright.config.ts \
+  --project=demo-video-capture --project=demo-video-stitch \
+  --reporter=list
+
+# Showcase captures — targeted scenes on a loaded box (full
+# project is load-flaky, §2.7; writes doc/screenshot/.tmp):
+pnpm --filter @notention/ui exec playwright test \
+  --config test/playwright.config.ts --project=showcase \
+  test/showcase/matching.scene.ts --workers=1 --reporter=list
+
+# Idle CPU/battery check (§2.5 audit method; dev server on
+# :4199 first, headless — frame metrics refuse, main.work kept):
+strobe record http://localhost:4199 --headless --for 10s
+strobe query rec_<id> insights
 
 # Voice capture (TODO50 §2.0 slice 3; fake recognizer in-page):
 pnpm --filter @notention/ui exec playwright test \
