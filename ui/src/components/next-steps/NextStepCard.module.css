@@ -103,7 +103,10 @@
   font-size: 0.6875rem;
 }
 
-.primaryAction,
+/* Neutral like the match chips (TODO50 §2.26): in the rail the accent
+   means match-strength data, so the apply verb no longer carries it.
+   Stale refresh keeps its amber state styling below. */
+.actionButton,
 .undoAction {
   display: inline-flex;
   min-height: 1.75rem;
@@ -111,57 +114,46 @@
   justify-content: center;
   gap: 0.3125rem;
   padding: 0.25rem 0.625rem;
-  border: 0.0625rem solid transparent;
+  border: 0.0625rem solid var(--app-line, #23272f);
   border-radius: 0.375rem;
+  background: var(--app-raised, #191c22);
+  color: var(--app-text-secondary, #c2c6cf);
   font-size: 0.75rem;
   font-weight: 500;
   cursor: pointer;
 }
 
-.primaryAction {
-  background: var(--app-accent, #6366f1);
-  color: #fff;
+.actionButton:hover:not(:disabled),
+.undoAction:hover {
+  border-color: var(--app-line-strong, #343a45);
+  color: var(--app-text, #edeef2);
 }
 
-.primaryAction:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--app-accent, #6366f1) 88%, black);
-}
-
-.primaryAction.refreshAction {
+.actionButton.refreshAction {
   border-color: rgb(230 192 123 / 0.3);
   background: rgb(230 192 123 / 0.1);
   color: #e6c07b;
 }
 
-.primaryAction.refreshAction:hover:not(:disabled) {
+.actionButton.refreshAction:hover:not(:disabled) {
   background: rgb(230 192 123 / 0.16);
 }
 
-.primaryAction:disabled {
+.actionButton:disabled {
   cursor: not-allowed;
   opacity: 0.5;
 }
 
-.undoAction {
-  border-color: var(--app-line, #23272f);
-  background: var(--app-raised, #191c22);
-  color: var(--app-text-secondary, #c2c6cf);
-}
-
-.undoAction:hover {
-  border-color: var(--app-line-strong, #343a45);
-}
-
 .dismissButton:focus-visible,
 .whyButton:focus-visible,
-.primaryAction:focus-visible,
+.actionButton:focus-visible,
 .undoAction:focus-visible {
   outline: 0.125rem solid var(--app-accent, #6366f1);
   outline-offset: 0.125rem;
 }
 
 @media (pointer: coarse) {
-  .primaryAction,
+  .actionButton,
   .undoAction {
     min-height: 2.5rem;
   }

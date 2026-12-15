@@ -85,13 +85,15 @@
   background: var(--app-hover, #20242c);
 }
 
+/* Neutral like the match chips (TODO50 §2.26): in the rail the accent
+   means match-strength data, so the apply verb no longer carries it. */
 .apply {
   min-height: 1.625rem;
   padding: 0.1875rem 0.5625rem;
-  border: none;
+  border: 0.0625rem solid var(--app-line, #23272f);
   border-radius: 0.375rem;
-  background: var(--app-accent, #6366f1);
-  color: #fff;
+  background: var(--app-raised, #191c22);
+  color: var(--app-text-secondary, #c2c6cf);
   font-size: 0.6875rem;
   font-weight: 500;
   white-space: nowrap;
@@ -100,7 +102,8 @@
 }
 
 .apply:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--app-accent, #6366f1) 88%, black);
+  border-color: var(--app-line-strong, #343a45);
+  color: var(--app-text, #edeef2);
 }
 
 .apply:disabled {

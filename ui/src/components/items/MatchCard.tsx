@@ -103,43 +103,29 @@ export function MatchCard({
             tabIndex={onClick ? 0 : undefined}
             onKeyDown={onClick ? e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(); }} : undefined}
         >
-            <div className="min-w-0">
-                {note.title && (
-                    <h4 className="truncate text-ui-md font-semibold leading-4 text-[var(--app-text)]">{note.title}</h4>
-                )}
-                {standardSummary && requiredCount > 0 ? (
-                    <div className="mt-1 flex items-center gap-1.5" data-testid="match-strength">
-                        <span role="img" aria-label={`Matched ${matchedCount} of ${requiredCount} requirements`} className="flex items-center gap-1">
-                            {Array.from({length: strengthSegments}, (_, index) => (
-                                <span key={index} aria-hidden="true" className={cn('h-2 w-3 rounded-full', index < strengthFilled ? 'bg-[var(--app-accent)]' : 'bg-[var(--app-line-strong)]')} />
-                            ))}
-                        </span>
-                        <span className="text-ui-sm tabular-nums text-[var(--app-text-secondary)]">{matchedCount}/{requiredCount}</span>
-                        {missingKeys.length > 0 && (
-                            <span className="truncate text-ui-xs text-[var(--app-muted)]">missing {missingKeys.slice(0, 2).join(', ')}</span>
+            {/* Actions ride the title row (TODO50 §2.26): no separate
+                action row, so collapsed cards are title + strength only. */}
+            <div>
+                <div className="flex items-start gap-2">
+                    <div className="min-w-0 flex-1">
+                        {note.title && (
+                            <h4 className="line-clamp-2 text-ui-md font-semibold leading-4 text-[var(--app-text)]">{note.title}</h4>
                         )}
-                        <span className="sr-only" data-testid="match-summary">{why}</span>
                     </div>
-                ) : why && (
-                    <p className="mt-1 line-clamp-1 text-ui-xs leading-4 text-[var(--app-muted)]" data-testid="match-summary">{why}</p>
-                )}
-            </div>
 
-            <div className="mt-2 flex items-center justify-between">
-                <button
-                    type="button"
-                    onClick={() => { setShowExplanation(!showExplanation); onExplanation?.(showExplanation ? 'dismissed' : 'explained'); }}
-                    className="inline-flex items-center rounded p-1 text-[var(--app-muted)] transition-colors hover:text-[var(--app-text)]"
-                    data-testid="match-card-explanation-toggle"
-                    aria-label="Explain"
-                    title="Explain"
-                    aria-expanded={showExplanation}
-                    aria-controls="match-card-explanation-details"
-                >
-                    <QuestionMarkCircleIcon className="w-4 h-4" />
-                </button>
-
-                <div className="flex gap-1.5">
+                <div className="flex shrink-0 items-center gap-1.5">
+                    <button
+                        type="button"
+                        onClick={() => { setShowExplanation(!showExplanation); onExplanation?.(showExplanation ? 'dismissed' : 'explained'); }}
+                        className="inline-flex items-center rounded p-1 text-[var(--app-muted)] transition-colors hover:text-[var(--app-text)]"
+                        data-testid="match-card-explanation-toggle"
+                        aria-label="Explain"
+                        title="Explain"
+                        aria-expanded={showExplanation}
+                        aria-controls="match-card-explanation-details"
+                    >
+                        <QuestionMarkCircleIcon className="w-4 h-4" />
+                    </button>
                     {!isLocal && !isContact && onConnect && (
                         <Button size="xs" variant="secondary" onClick={onConnect} data-testid="match-card-connect-button" aria-label="Connect" title="Connect">
                             <UserPlusIcon className="h-4 w-4" />
@@ -155,7 +141,24 @@ export function MatchCard({
                             <ArrowRightIcon className="h-4 w-4" />
                         </Button>
                     )}
+                    </div>
                 </div>
+                {standardSummary && requiredCount > 0 ? (
+                    <div className="mt-1 flex items-center gap-1.5" data-testid="match-strength">
+                        <span role="img" aria-label={`Matched ${matchedCount} of ${requiredCount} requirements`} className="flex items-center gap-1">
+                            {Array.from({length: strengthSegments}, (_, index) => (
+                                <span key={index} aria-hidden="true" className={cn('h-2 w-3 rounded-full', index < strengthFilled ? 'bg-[var(--app-accent)]' : 'bg-[var(--app-line-strong)]')} />
+                            ))}
+                        </span>
+                        <span className="text-ui-sm tabular-nums text-[var(--app-text-secondary)]">{matchedCount}/{requiredCount}</span>
+                        {missingKeys.length > 0 && (
+                            <span className="min-w-0 truncate text-ui-xs text-[var(--app-muted)]">missing {missingKeys.slice(0, 2).join(', ')}</span>
+                        )}
+                        <span className="sr-only" data-testid="match-summary">{why}</span>
+                    </div>
+                ) : why && (
+                    <p className="mt-1 line-clamp-1 text-ui-xs leading-4 text-[var(--app-muted)]" data-testid="match-summary">{why}</p>
+                )}
             </div>
 
             {showExplanation && (

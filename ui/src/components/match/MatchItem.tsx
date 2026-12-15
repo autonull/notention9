@@ -116,68 +116,45 @@ export function MatchItem({
             data-uisg-variant={uisgVariant ?? undefined}
             data-uisg-value-variant={valueVariant ?? undefined}
         >
-            <div className="min-w-0">
-                {onClick ? (
-                    <button
-                        type="button"
-                        onClick={(event) => { event.stopPropagation(); onClick(); }}
-                        className="line-clamp-2 text-left text-ui-md font-semibold leading-4 text-[var(--app-text)]"
-                        data-testid="match-open"
-                    >
-                        {heading}
-                    </button>
-                ) : (
-                    <p className="line-clamp-2 text-ui-md font-semibold leading-4 text-[var(--app-text)]">
-                        {heading}
-                    </p>
-                )}
-                {standardSummary && requiredCount > 0 ? (
-                    <MatchStrengthBar matched={matchedCount} required={requiredCount} missingKeys={missingKeys} summary={why}/>
-                ) : why && (
-                    <p className="mt-1 line-clamp-1 text-ui-xs leading-4 text-[var(--app-muted)]" data-testid="match-summary">
-                        {why}
-                    </p>
-                )}
-                {receiptEventId && (
-                    <p className="mt-1 text-xs leading-4 text-[var(--app-faint)]" data-testid="match-delivery">
-                        Receipt recorded · {receiptEventId.slice(0, 8)}
-                    </p>
-                )}
-            </div>
+            {/* Actions ride the title row (TODO50 §2.26): no separate
+                action row, so collapsed cards are title + strength only.
+                Follow-through verbs keep their own row below. */}
+            <div>
+                <div className="flex items-start gap-2">
+                    <div className="min-w-0 flex-1">
+                    {onClick ? (
+                        <button
+                            type="button"
+                            onClick={(event) => { event.stopPropagation(); onClick(); }}
+                            className="block w-full line-clamp-2 text-left text-ui-md font-semibold leading-4 text-[var(--app-text)]"
+                            data-testid="match-open"
+                        >
+                            {heading}
+                        </button>
+                    ) : (
+                        <p className="line-clamp-2 text-ui-md font-semibold leading-4 text-[var(--app-text)]">
+                            {heading}
+                        </p>
+                    )}
+                    </div>
 
-            <div className="flex items-center justify-between">
-                <Button
-                    size="xs"
-                    variant="ghost"
-                    onClick={(e) => {
-                        e.stopPropagation();
-                        handleExplanationToggle(!explanationsOpen);
-                    }}
-                    icon={<QuestionMarkCircleIcon className="h-4 w-4" />}
-                    className="text-[var(--app-muted)] hover:text-[var(--app-text)]"
-                    data-testid="match-explanation-toggle"
-                    aria-label="Explain"
-                    title="Explain"
-                    aria-expanded={explanationsOpen}
-                    aria-controls={`match-explanation-${note.id}`}
-                />
-
-                <div className="flex gap-1.5">
-                    {followThrough.length > 0 && onFollowThrough ? (
-                        <>
-                            {followThrough.map(action => (
-                                <Button
-                                    key={action}
-                                    size="xs"
-                                    variant={action === 'accept' ? 'primary' : 'secondary'}
-                                    onClick={(e) => { e.stopPropagation(); onFollowThrough(action); }}
-                                    data-testid={`match-${action}-button`}
-                                >
-                                    {FOLLOW_THROUGH[action].label}
-                                </Button>
-                            ))}
-                        </>
-                    ) : isLocal ? (
+                <div className="flex shrink-0 items-center gap-1.5">
+                    <Button
+                        size="xs"
+                        variant="ghost"
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            handleExplanationToggle(!explanationsOpen);
+                        }}
+                        icon={<QuestionMarkCircleIcon className="h-4 w-4" />}
+                        className="text-[var(--app-muted)] hover:text-[var(--app-text)]"
+                        data-testid="match-explanation-toggle"
+                        aria-label="Explain"
+                        title="Explain"
+                        aria-expanded={explanationsOpen}
+                        aria-controls={`match-explanation-${note.id}`}
+                    />
+                    {!(followThrough.length > 0 && onFollowThrough) && (isLocal ? (
                         <Button
                             size="xs"
                             variant="secondary"
@@ -205,9 +182,38 @@ export function MatchItem({
                             aria-label="Connect"
                             title="Connect"
                         />
-                    )}
+                    ))}
+                    </div>
                 </div>
+                {standardSummary && requiredCount > 0 ? (
+                    <MatchStrengthBar matched={matchedCount} required={requiredCount} missingKeys={missingKeys} summary={why}/>
+                ) : why && (
+                    <p className="mt-1 line-clamp-1 text-ui-xs leading-4 text-[var(--app-muted)]" data-testid="match-summary">
+                        {why}
+                    </p>
+                )}
+                {receiptEventId && (
+                    <p className="mt-1 text-xs leading-4 text-[var(--app-faint)]" data-testid="match-delivery">
+                        Receipt recorded · {receiptEventId.slice(0, 8)}
+                    </p>
+                )}
             </div>
+
+            {followThrough.length > 0 && onFollowThrough && (
+                <div className="flex justify-end gap-1.5">
+                    {followThrough.map(action => (
+                        <Button
+                            key={action}
+                            size="xs"
+                            variant={action === 'accept' ? 'primary' : 'secondary'}
+                            onClick={(e) => { e.stopPropagation(); onFollowThrough(action); }}
+                            data-testid={`match-${action}-button`}
+                        >
+                            {FOLLOW_THROUGH[action].label}
+                        </Button>
+                    ))}
+                </div>
+            )}
 
             {explanationsOpen && (
                 <div

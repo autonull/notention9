@@ -33,7 +33,7 @@ export function MatchStrengthBar({matched, required, missingKeys = [], summary}:
             </span>
             <span className="text-ui-sm tabular-nums text-[var(--app-text-secondary)]">{matched}/{required}</span>
             {missingKeys.length > 0 && (
-                <span className="truncate text-ui-xs text-[var(--app-muted)]">missing {missingKeys.slice(0, 2).join(', ')}</span>
+                <span className="min-w-0 truncate text-ui-xs text-[var(--app-muted)]">missing {missingKeys.slice(0, 2).join(', ')}</span>
             )}
             {summary && <span className="sr-only" data-testid="match-summary">{summary}</span>}
         </div>

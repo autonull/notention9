@@ -72,7 +72,7 @@ export function NextStepCard({step, onApply, onDismiss, onUndo}: NextStepCardPro
           )
         ) : (
           <button
-            className={`${styles.primaryAction} ${isStale ? styles.refreshAction : ''}`}
+            className={`${styles.actionButton} ${isStale ? styles.refreshAction : ''}`}
             onClick={() => onApply?.(step.id)}
             disabled={isStale && !step.apply}
           >
