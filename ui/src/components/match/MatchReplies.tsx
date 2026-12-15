@@ -26,7 +26,7 @@ export function MatchReplies({matches, onMatchClick, onMatchRespond}: MatchRepli
                 {matches.map((match) => (
                     <div key={match.note.id} className="relative pl-6 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-0.5 before:bg-[var(--app-line-strong)]">
                         {/* Avatar / Line Connector Placeholder */}
-                        <div className="absolute left-[-5px] top-4 w-2.5 h-2.5 rounded-full bg-[var(--app-line)] border-2 border-[var(--app-bg)]"></div>
+                        <div className="absolute left-[-0.3125rem] top-4 w-2.5 h-2.5 rounded-full bg-[var(--app-line)] border-2 border-[var(--app-bg)]"></div>
 
                         <MatchItem
                             match={match}

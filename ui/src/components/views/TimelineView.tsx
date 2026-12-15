@@ -46,7 +46,7 @@ export function TimelineView() {
     const [view, setView] = useState<View>('month');
     const [compactView, setCompactView] = useState<'list' | 'calendar'>('list');
     const anchored = useRef(false);
-    const compact = useMediaQuery('(max-width: 767px)');
+    const compact = useMediaQuery('(max-width: 47.9375em)');
 
     // Get all notes that have a location property
     const locationNotes = useMemo(() => {
@@ -180,7 +180,7 @@ export function TimelineView() {
 
     return (
         <div className="flex h-full min-h-0 flex-col overflow-hidden">
-            <div className="mb-3 flex flex-none flex-wrap items-center gap-x-3 gap-y-2 text-[12px] text-[var(--app-muted)]">
+            <div className="mb-3 flex flex-none flex-wrap items-center gap-x-3 gap-y-2 text-ui-sm text-[var(--app-muted)]">
                 <div
                     className="flex items-center gap-1.5 rounded-lg border border-[var(--app-line)] bg-[var(--app-surface)] pl-2 pr-1"
                     title="Filter events by proximity to a location note"
@@ -188,7 +188,7 @@ export function TimelineView() {
                     <MapPinIcon className="h-3.5 w-3.5 text-[var(--app-accent-text)]"/>
                     <select
                         aria-label="Filter by location"
-                        className="max-w-[14rem] bg-transparent py-1 text-[12px] text-[var(--app-text-secondary)] focus:outline-none"
+                        className="max-w-[14rem] bg-transparent py-1 text-ui-sm text-[var(--app-text-secondary)] focus:outline-none"
                         value={locationFilterId}
                         onChange={(e) => setLocationFilterId(e.target.value)}
                     >
@@ -207,10 +207,10 @@ export function TimelineView() {
                             aria-label="Radius in kilometres"
                             value={filterRadius}
                             onChange={(e) => setFilterRadius(Number(e.target.value))}
-                            className="w-14 border-b border-[var(--app-line)] bg-transparent px-1 py-0.5 text-[12px] text-[var(--app-text)] focus:border-[var(--app-accent-line)] focus:outline-none"
+                            className="w-14 border-b border-[var(--app-line)] bg-transparent px-1 py-0.5 text-ui-sm text-[var(--app-text)] focus:border-[var(--app-accent-line)] focus:outline-none"
                             min="1"
                         />
-                        <span className="text-[11px] text-[var(--app-faint)]">km</span>
+                        <span className="text-ui-xs text-[var(--app-faint)]">km</span>
                     </label>
                 )}
 
@@ -265,12 +265,12 @@ export function TimelineView() {
                                 className="flex w-full items-center gap-3 px-3 py-3 text-left transition-colors hover:bg-[var(--app-hover)]"
                             >
                                 <span className="w-14 shrink-0">
-                                    <span className="block text-[12px] font-semibold text-[var(--app-text)]">{format(event.start, 'MMM d')}</span>
-                                    <span className="block text-[11px] tabular-nums text-[var(--app-faint)]">{format(event.start, 'HH:mm')}</span>
+                                    <span className="block text-ui-sm font-semibold text-[var(--app-text)]">{format(event.start, 'MMM d')}</span>
+                                    <span className="block text-ui-xs tabular-nums text-[var(--app-faint)]">{format(event.start, 'HH:mm')}</span>
                                 </span>
                                 <span className="min-w-0 flex-1">
-                                    <span className="block truncate text-[13px] font-medium text-[var(--app-text)]">{event.title}</span>
-                                    {event.location && <span className="block truncate text-[11px] text-[var(--app-faint)]">{event.location}</span>}
+                                    <span className="block truncate text-ui-md font-medium text-[var(--app-text)]">{event.title}</span>
+                                    {event.location && <span className="block truncate text-ui-xs text-[var(--app-faint)]">{event.location}</span>}
                                 </span>
                                 <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 text-[var(--app-faint)]"/>
                             </button>
@@ -302,7 +302,7 @@ export function TimelineView() {
                     aria-label="Undated notes"
                     className="mt-3 max-h-40 shrink-0 overflow-y-auto rounded-lg border border-[var(--app-line)] bg-[var(--app-surface)] px-3 py-2 custom-scrollbar"
                 >
-                    <h3 className="text-[12px] font-semibold text-[var(--app-text-secondary)]">
+                    <h3 className="text-ui-sm font-semibold text-[var(--app-text-secondary)]">
                         Undated ({undatedNotes.length})
                     </h3>
                     <ul className="mt-1 divide-y divide-[var(--app-line)]">
@@ -313,7 +313,7 @@ export function TimelineView() {
                                     onClick={() => handleSelectEvent({id: note.id, title: note.title || 'Untitled', start: new Date(), end: new Date()})}
                                     className="flex w-full items-center gap-3 px-1 py-2 text-left transition-colors hover:bg-[var(--app-hover)]"
                                 >
-                                    <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-[var(--app-text)]">
+                                    <span className="min-w-0 flex-1 truncate text-ui-md font-medium text-[var(--app-text)]">
                                         {note.title || 'Untitled'}
                                     </span>
                                     <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 text-[var(--app-faint)]"/>

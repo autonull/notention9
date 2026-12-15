@@ -17,7 +17,7 @@ const meta: Meta<typeof Toast> = {
       const [show, setShow] = useState(false)
       return (
         <div>
-          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '16px' }}>
+          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1rem' }}>
             <Button onClick={() => setShow(true)}>Show Toast</Button>
           </div>
           <Story show={show} onClose={() => setShow(false)} />
@@ -118,7 +118,7 @@ export const Persistent: Story = {
 export const AllVariants: Story = {
   render: () => (
     <ToastProvider>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', width: '350px' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', width: '21.875rem' }}>
         <Toast id="success" type="success" title="Success" message="Operation completed successfully" duration={5000} onClose={() => {}} />
         <Toast id="error" type="error" title="Error" message="Something went wrong" duration={5000} onClose={() => {}} />
         <Toast id="warning" type="warning" title="Warning" message="Please review your input" duration={5000} onClose={() => {}} />
@@ -130,7 +130,7 @@ export const AllVariants: Story = {
 
 export const DifferentPositions: Story = {
   render: () => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1rem' }}>
       <ToastProvider>
         <Toast id="top-right" type="success" title="Top Right" message="Default position" duration={8000} onClose={() => {}} />
       </ToastProvider>

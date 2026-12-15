@@ -115,7 +115,7 @@ export function NostrTab({
                 />
                 {settings.nostr.privkey && nsec && npub ? (
                     <div className="space-y-4">
-                        <p className="text-[12px] text-[var(--app-muted)]">
+                        <p className="text-ui-sm text-[var(--app-muted)]">
                             Your keys are stored locally on this device. Keep your private key
                             safe and do not share it.
                         </p>

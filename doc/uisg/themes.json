@@ -1,22 +1,22 @@
 {
   "default": {
     "accent": "#6366f1",
-    "radius": "9px",
+    "radius": "0.5625rem",
     "font": "Inter"
   },
   "brand-acme": {
     "accent": "#FF6B35",
-    "radius": "12px",
+    "radius": "0.75rem",
     "font": "Inter"
   },
   "brand-beta": {
     "accent": "#00D4AA",
-    "radius": "4px",
+    "radius": "0.25rem",
     "font": "JetBrains Mono"
   },
   "high-contrast": {
     "accent": "#FFFF00",
-    "radius": "0px",
+    "radius": "0",
     "font": "system-ui"
   }
 }

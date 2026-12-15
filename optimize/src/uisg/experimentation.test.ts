@@ -84,7 +84,7 @@ describe('theme tokens', () => {
     });
 
     it('resolves tokens and lists themes', () => {
-        expect(getTheme('brand-acme')).toEqual({ accent: '#FF6B35', radius: '12px', font: 'Inter' });
+        expect(getTheme('brand-acme')).toEqual({ accent: '#FF6B35', radius: '0.75rem', font: 'Inter' });
         expect(listThemes().map(({ id }) => id)).toEqual(expect.arrayContaining(['default', 'brand-acme', 'brand-beta', 'high-contrast']));
     });
 
@@ -96,7 +96,7 @@ describe('theme tokens', () => {
         const tokens = getTheme('brand-beta');
         const css = emitThemeCss('brand-beta', tokens);
         expect(css).toContain('--accent-color: #00D4AA;');
-        expect(css).toContain('--theme-radius: 4px;');
+        expect(css).toContain('--theme-radius: 0.25rem;');
         expect(css).toContain('--theme-font: JetBrains Mono;');
 
         const path = writeThemeCss('brand-beta');

@@ -118,7 +118,7 @@ export function AttributeEditorModal({
                             value={description}
                             onChange={(e) => setDescription(e.target.value)}
                             placeholder="What does this attribute represent?"
-                            className="w-full bg-[var(--app-surface)] border border-[var(--app-line)] rounded-md px-3 py-2 text-[var(--app-text)] focus:outline-none focus:ring-2 focus:ring-[var(--app-accent)] min-h-[80px] transition-colors"
+                            className="w-full bg-[var(--app-surface)] border border-[var(--app-line)] rounded-md px-3 py-2 text-[var(--app-text)] focus:outline-none focus:ring-2 focus:ring-[var(--app-accent)] min-h-[5rem] transition-colors"
                         />
                     </div>
 

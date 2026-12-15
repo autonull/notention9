@@ -185,8 +185,8 @@ export function SkillManagementView() {
             <section className="rounded-lg border border-[var(--app-line)] bg-[var(--app-surface)] p-4">
                 <div className="flex items-start justify-between gap-4">
                     <div>
-                        <p className="text-[13px] font-medium text-[var(--app-text)]">Require approval</p>
-                        <p className="mt-0.5 text-[12px] text-[var(--app-muted)]">
+                        <p className="text-ui-md font-medium text-[var(--app-text)]">Require approval</p>
+                        <p className="mt-0.5 text-ui-sm text-[var(--app-muted)]">
                             Skills request approval before executing an external action.
                         </p>
                     </div>
@@ -204,14 +204,14 @@ export function SkillManagementView() {
                         <div className="flex flex-wrap items-start justify-between gap-3 p-4">
                             <div className="min-w-0 flex-1">
                                 <div className="flex flex-wrap items-center gap-2">
-                                    <h3 className="text-[13px] font-semibold text-[var(--app-text)]">{skill.name}</h3>
+                                    <h3 className="text-ui-md font-semibold text-[var(--app-text)]">{skill.name}</h3>
                                     <Chip tone={skill.approved ? 'success' : 'neutral'} size="xs">
                                         {skill.approved ? 'Auto-execute' : 'Needs approval'}
                                     </Chip>
                                     <Chip size="xs">v{skill.version}</Chip>
                                 </div>
-                                <p className="mt-1 text-[12px] leading-5 text-[var(--app-muted)]">{skill.description}</p>
-                                <div className="mt-2 flex flex-wrap gap-3 text-[11px] text-[var(--app-faint)]">
+                                <p className="mt-1 text-ui-sm leading-5 text-[var(--app-muted)]">{skill.description}</p>
+                                <div className="mt-2 flex flex-wrap gap-3 text-ui-xs text-[var(--app-faint)]">
                                     <span className="flex items-center gap-1">
                                         <ClockIcon className="h-3 w-3"/>
                                         Last run {formatTime(skill.lastExecuted)}
@@ -244,11 +244,11 @@ export function SkillManagementView() {
 
                         <div className="grid gap-2 border-t border-[var(--app-line)] p-3 sm:grid-cols-3">
                             <div className="rounded-md bg-[var(--app-raised)] p-2.5">
-                                <div className="text-[11px] text-[var(--app-faint)]">External domains</div>
-                                <div className="mt-1 text-[12px] text-[var(--app-text-secondary)]">
+                                <div className="text-ui-xs text-[var(--app-faint)]">External domains</div>
+                                <div className="mt-1 text-ui-sm text-[var(--app-text-secondary)]">
                                     {(skill.domains ?? []).length > 0 ? (
                                         (skill.domains ?? []).map(d => (
-                                            <span key={d} className="mr-1 inline-block rounded border border-[var(--app-line)] px-1.5 py-0.5 text-[11px]">{d}</span>
+                                            <span key={d} className="mr-1 inline-block rounded border border-[var(--app-line)] px-1.5 py-0.5 text-ui-xs">{d}</span>
                                         ))
                                     ) : (
                                         <span className="text-[var(--app-faint)]">None (local only)</span>
@@ -257,8 +257,8 @@ export function SkillManagementView() {
                             </div>
 
                             <div className="rounded-md bg-[var(--app-raised)] p-2.5">
-                                <div className="text-[11px] text-[var(--app-faint)]">Authentication</div>
-                                <div className="mt-1 text-[12px]">
+                                <div className="text-ui-xs text-[var(--app-faint)]">Authentication</div>
+                                <div className="mt-1 text-ui-sm">
                                     {skill.requiresAuth ? (
                                         <span className="text-amber-300">Required</span>
                                     ) : (
@@ -268,8 +268,8 @@ export function SkillManagementView() {
                             </div>
 
                             <div className="rounded-md bg-[var(--app-raised)] p-2.5">
-                                <div className="text-[11px] text-[var(--app-faint)]">Status</div>
-                                <div className="mt-1 text-[12px]">
+                                <div className="text-ui-xs text-[var(--app-faint)]">Status</div>
+                                <div className="mt-1 text-ui-sm">
                                     {skill.approved ? (
                                         <span className="flex items-center gap-1 text-emerald-300">
                                             <CheckCircleIcon className="h-3 w-3"/> Auto-approved
@@ -288,8 +288,8 @@ export function SkillManagementView() {
                 {skills.length === 0 && (
                     <div className="rounded-lg border border-dashed border-[var(--app-line-strong)] p-8 text-center">
                         <ShieldIcon className="mx-auto mb-3 h-6 w-6 text-[var(--app-faint)]"/>
-                        <p className="text-[13px] font-medium text-[var(--app-text-secondary)]">No skills registered</p>
-                        <p className="mt-1 text-[12px] text-[var(--app-muted)]">Skills appear here when they are available.</p>
+                        <p className="text-ui-md font-medium text-[var(--app-text-secondary)]">No skills registered</p>
+                        <p className="mt-1 text-ui-sm text-[var(--app-muted)]">Skills appear here when they are available.</p>
                     </div>
                 )}
             </div>
@@ -297,7 +297,7 @@ export function SkillManagementView() {
             <section className="space-y-3">
                 <SectionHeader title="Execution history" />
                 {history.length === 0 ? (
-                    <p className="rounded-lg border border-[var(--app-line)] bg-[var(--app-surface)] p-4 text-[12px] text-[var(--app-muted)]">
+                    <p className="rounded-lg border border-[var(--app-line)] bg-[var(--app-surface)] p-4 text-ui-sm text-[var(--app-muted)]">
                         No executions yet.
                     </p>
                 ) : (
@@ -307,10 +307,10 @@ export function SkillManagementView() {
                                 <Chip tone={record.success ? 'success' : 'danger'} size="xs">
                                     {record.success ? 'Success' : 'Failed'}
                                 </Chip>
-                                <span className="font-mono text-[11px] text-[var(--app-text-secondary)]">{record.skillId}</span>
-                                <span className="text-[11px] text-[var(--app-faint)]">note {record.noteId.slice(0, 8)}…</span>
-                                <span className="ml-auto text-[11px] text-[var(--app-faint)]">{formatTime(record.timestamp)}</span>
-                                {record.error && <div className="w-full text-[11px] text-red-400">{record.error}</div>}
+                                <span className="font-mono text-ui-xs text-[var(--app-text-secondary)]">{record.skillId}</span>
+                                <span className="text-ui-xs text-[var(--app-faint)]">note {record.noteId.slice(0, 8)}…</span>
+                                <span className="ml-auto text-ui-xs text-[var(--app-faint)]">{formatTime(record.timestamp)}</span>
+                                {record.error && <div className="w-full text-ui-xs text-red-400">{record.error}</div>}
                             </div>
                         ))}
                     </div>

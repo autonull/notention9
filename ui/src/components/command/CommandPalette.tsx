@@ -272,7 +272,7 @@ export function CommandPalette({ isOpen, onClose, onAction }: CommandPaletteProp
             />
 
             {/* Palette */}
-            <div ref={paletteRef} tabIndex={-1} className={cn('relative w-full overflow-hidden rounded-xl border border-[var(--app-line)] bg-[var(--app-panel)] shadow-[var(--app-shadow)] animate-slide-in-down focus:outline-none focus-visible:outline-none', scope === 'explore' || previewNote ? 'max-w-5xl' : 'max-w-[640px]')}>
+            <div ref={paletteRef} tabIndex={-1} className={cn('relative w-full overflow-hidden rounded-xl border border-[var(--app-line)] bg-[var(--app-panel)] shadow-[var(--app-shadow)] animate-slide-in-down focus:outline-none focus-visible:outline-none', scope === 'explore' || previewNote ? 'max-w-5xl' : 'max-w-[40rem]')}>
                 {scope === 'search' && (
                     <div className="flex h-12 items-center gap-2.5 border-b border-[var(--app-line)] px-4">
                         <SearchIcon className="h-4 w-4 shrink-0 text-[var(--app-faint)]" aria-hidden="true" />
@@ -283,11 +283,11 @@ export function CommandPalette({ isOpen, onClose, onAction }: CommandPaletteProp
                             onChange={handleInputChange}
                             placeholder="Search notes, details, tags, and commands…"
                             data-testid="command-palette-input"
-                            className="h-11 min-w-0 flex-1 bg-transparent px-0 text-[14px] text-[var(--app-text)] placeholder:text-[var(--app-faint)] outline-none focus:outline-none focus-visible:outline-none"
+                            className="h-11 min-w-0 flex-1 bg-transparent px-0 text-ui-lg text-[var(--app-text)] placeholder:text-[var(--app-faint)] outline-none focus:outline-none focus-visible:outline-none"
                             autoComplete="off"
                             spellCheck={false}
                         />
-                        <kbd className="shrink-0 rounded border border-[var(--app-line)] bg-[var(--app-bg)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--app-faint)]">
+                        <kbd className="shrink-0 rounded border border-[var(--app-line)] bg-[var(--app-bg)] px-1.5 py-0.5 font-mono text-ui-xs text-[var(--app-faint)]">
                             {modShortcut('K')}
                         </kbd>
                     </div>
@@ -301,7 +301,7 @@ export function CommandPalette({ isOpen, onClose, onAction }: CommandPaletteProp
                             onClick={() => setScope(item.id)}
                             aria-pressed={scope === item.id}
                             className={cn(
-                                'h-7 rounded-md px-2.5 text-[12px] font-medium transition-colors',
+                                'h-7 rounded-md px-2.5 text-ui-sm font-medium transition-colors',
                                 scope === item.id
                                     ? 'bg-[var(--app-hover)] text-[var(--app-text)]'
                                     : 'text-[var(--app-muted)] hover:text-[var(--app-text-secondary)]'
@@ -330,7 +330,7 @@ export function CommandPalette({ isOpen, onClose, onAction }: CommandPaletteProp
                     aria-label="Search results"
                 >
                     {results.length === 0 ? (
-                        <div className="px-4 py-10 text-center text-[12px] text-[var(--app-muted)]">
+                        <div className="px-4 py-10 text-center text-ui-sm text-[var(--app-muted)]">
                             {query ? 'No matching commands or notes' : 'Type to search commands and notes'}
                         </div>
                     ) : (
@@ -359,7 +359,7 @@ export function CommandPalette({ isOpen, onClose, onAction }: CommandPaletteProp
 
                                     return (
                                         <div key={category} className="space-y-1">
-                                            <div className="flex items-center gap-2 px-2 py-1.5 text-[11px] font-medium uppercase tracking-wider text-[var(--app-muted)]">
+                                            <div className="flex items-center gap-2 px-2 py-1.5 text-ui-xs font-medium uppercase tracking-wider text-[var(--app-muted)]">
                                                 <categoryInfo.icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                                                 <span>{categoryInfo.label}</span>
                                                 <span className="ml-auto text-[var(--app-faint)]">{categoryResults.length}</span>
@@ -389,23 +389,23 @@ export function CommandPalette({ isOpen, onClose, onAction }: CommandPaletteProp
                                                         <RowIcon className={cn('h-4 w-4 shrink-0', isSelected ? 'text-[var(--app-accent-text)]' : 'text-[var(--app-faint)]')} aria-hidden="true" />
                                                         <div className="flex-1 min-w-0">
                                                             <div className="flex items-center gap-2 truncate">
-                                                                <span className="truncate text-[13px] font-medium">
+                                                                <span className="truncate text-ui-md font-medium">
                                                                     {highlightMatch(action.label, query)}
                                                                 </span>
                                                                 {action.shortcutDisplay && (
-                                                                    <kbd className="ml-auto shrink-0 rounded border border-[var(--app-line)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--app-faint)]">
+                                                                    <kbd className="ml-auto shrink-0 rounded border border-[var(--app-line)] px-1.5 py-0.5 font-mono text-ui-xs text-[var(--app-faint)]">
                                                                         {action.shortcutDisplay}
                                                                     </kbd>
                                                                 )}
                                                             </div>
                                                             {action.description && (
-                                                                <div className="truncate text-[11px] text-[var(--app-muted)]">
+                                                                <div className="truncate text-ui-xs text-[var(--app-muted)]">
                                                                     {highlightMatch(action.description, query)}
                                                                 </div>
                                                             )}
                                                         </div>
                                                         {isNote && !isNotesCategory && (
-                                                            <span className="shrink-0 rounded border border-[var(--app-line)] px-1.5 py-0.5 text-[11px] text-[var(--app-faint)]">
+                                                            <span className="shrink-0 rounded border border-[var(--app-line)] px-1.5 py-0.5 text-ui-xs text-[var(--app-faint)]">
                                                                 Note
                                                             </span>
                                                         )}
@@ -424,7 +424,7 @@ export function CommandPalette({ isOpen, onClose, onAction }: CommandPaletteProp
                 )}
 
                 {/* Footer hint */}
-                <div className="flex items-center justify-between border-t border-[var(--app-line)] px-4 py-2 text-[11px] text-[var(--app-faint)]">
+                <div className="flex items-center justify-between border-t border-[var(--app-line)] px-4 py-2 text-ui-xs text-[var(--app-faint)]">
                     <span>{scope === 'search' ? '↑↓ navigate • → preview • Enter open • Esc close' : 'Esc close'}</span>
                     <span className="tabular-nums">
                         {scope === 'search'

@@ -13,7 +13,7 @@ export function LanguageTab() {
     return (
         <div className="space-y-6">
             <div>
-                <h3 className="text-[13px] font-semibold text-[var(--app-text)] mb-2">{t('settings.languageRegion')}</h3>
+                <h3 className="text-ui-md font-semibold text-[var(--app-text)] mb-2">{t('settings.languageRegion')}</h3>
                 <p className="text-[var(--app-muted)] text-sm mb-4">
                     {t('settings.language')}: Choose your preferred language. The interface will update immediately.
                 </p>
@@ -34,7 +34,7 @@ export function LanguageTab() {
             </div>
 
             <div>
-                <h3 className="text-[13px] font-semibold text-[var(--app-text)] mb-2">{t('settings.textDirection')}</h3>
+                <h3 className="text-ui-md font-semibold text-[var(--app-text)] mb-2">{t('settings.textDirection')}</h3>
                 <p className="text-[var(--app-muted)] text-sm mb-4">
                     {t('settings.currentDirection')}: <strong className="text-[var(--app-text)]">{directionLabel}</strong>.
                     {t('settings.autoDetermined')}
@@ -64,7 +64,7 @@ export function LanguageTab() {
             </div>
 
             <div>
-                <h3 className="text-[13px] font-semibold text-[var(--app-text)] mb-2">{t('settings.availableLanguages')}</h3>
+                <h3 className="text-ui-md font-semibold text-[var(--app-text)] mb-2">{t('settings.availableLanguages')}</h3>
                 <p className="text-[var(--app-muted)] text-sm mb-4">
                     {t('settings.supportedLanguagesCount', {count: supportedLanguages.length})}
                 </p>

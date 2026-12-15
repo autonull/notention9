@@ -48,12 +48,12 @@ export function SettingsDirectory({value, onSelect, rtl = false, className}: Set
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
                 data-testid="settings-search"
-                className="mb-3 h-8 w-full rounded-md border border-[var(--app-line)] bg-[var(--app-surface)] px-2 text-[13px] text-[var(--app-text)] focus:border-[var(--app-accent-line)] focus:outline-none"
+                className="mb-3 h-8 w-full rounded-md border border-[var(--app-line)] bg-[var(--app-surface)] px-2 text-ui-md text-[var(--app-text)] focus:border-[var(--app-accent-line)] focus:outline-none"
             />
             <div role="tablist" aria-orientation="vertical" onKeyDown={handleKeyDown}>
                 {visibleGroups.map(group => (
                     <div key={group.id} className="mb-4">
-                        <div className="px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--app-muted)]">
+                        <div className="px-2 pb-1.5 text-ui-xs font-semibold uppercase tracking-[0.08em] text-[var(--app-muted)]">
                             {group.label}
                         </div>
                         <div className="space-y-0.5">
@@ -73,7 +73,7 @@ export function SettingsDirectory({value, onSelect, rtl = false, className}: Set
                                     tabIndex={value === tab.id ? 0 : -1}
                                     onClick={() => select(tab.id)}
                                     className={cn(
-                                        'flex h-8 w-full items-center gap-2 rounded-md px-2 text-[13px] transition-colors',
+                                        'flex h-8 w-full items-center gap-2 rounded-md px-2 text-ui-md transition-colors',
                                         rtl ? 'text-right' : 'text-left',
                                         value === tab.id
                                             ? 'bg-[var(--app-raised)] font-medium text-[var(--app-text)]'

@@ -191,7 +191,7 @@ export function useInfiniteScroll<T>(
                     paginated.loadMore();
                 }
             },
-            {rootMargin: '200px', threshold: 0.1}
+            {rootMargin: '12.5rem', threshold: 0.1}
         );
 
         observerRef.current.observe(sentinel);

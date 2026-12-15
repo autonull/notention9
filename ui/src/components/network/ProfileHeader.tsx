@@ -143,7 +143,7 @@ export function ProfileHeader({
                         type="button"
                         onClick={() => navigator.clipboard.writeText(npub)}
                         title="Copy npub"
-                        className="min-w-0 max-w-[16rem] truncate font-mono text-[11px] text-[var(--app-faint)] transition-colors hover:text-[var(--app-text-secondary)]"
+                        className="min-w-0 max-w-[16rem] truncate font-mono text-ui-xs text-[var(--app-faint)] transition-colors hover:text-[var(--app-text-secondary)]"
                     >
                         {formatNpub(npub)}
                     </button>

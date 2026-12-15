@@ -67,7 +67,7 @@ export function AgentStatus() {
             <div className="p-4 border-b border-[var(--app-line)] flex items-center justify-between bg-[var(--app-panel)]">
                 <div className="flex items-center gap-3">
                     <div
-                        className={`w-3 h-3 rounded-full ${isRunning ? 'bg-[var(--color-success)] shadow-[0_0_8px_rgba(34,197,94,0.6)]' : 'bg-[var(--color-error)]'}`}/>
+                        className={`w-3 h-3 rounded-full ${isRunning ? 'bg-[var(--color-success)] shadow-[0_0_0.5rem_rgba(34,197,94,0.6)]' : 'bg-[var(--color-error)]'}`}/>
                     <h3 className="text-lg font-bold text-[var(--app-text)] tracking-wide">{status.state.toUpperCase()}</h3>
                 </div>
                 <Badge variant="outline" size="sm" className="font-mono">v{status.version}</Badge>

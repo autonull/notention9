@@ -52,21 +52,21 @@ export const AllIcons: Story = {
     <div style={{ 
       display: 'grid', 
       gridTemplateColumns: 'repeat(auto-fill, minmax(80px, 1fr))', 
-      gap: '16px',
-      maxWidth: '800px'
+      gap: '1rem',
+      maxWidth: '50rem'
     }}>
       {iconNames.map(name => (
         <div key={name} style={{ 
           display: 'flex', 
           flexDirection: 'column', 
           alignItems: 'center', 
-          gap: '8px',
-          padding: '12px',
+          gap: '0.5rem',
+          padding: '0.75rem',
           border: '1px solid #eee',
-          borderRadius: '8px'
+          borderRadius: '0.5rem'
         }}>
           <IconWrapper name={name} size="lg" />
-          <span style={{ fontSize: '11px', textAlign: 'center', wordBreak: 'break-word' }}>{name.replace('Icon', '')}</span>
+          <span style={{ fontSize: '0.6875rem', textAlign: 'center', wordBreak: 'break-word' }}>{name.replace('Icon', '')}</span>
         </div>
       ))}
     </div>
@@ -75,7 +75,7 @@ export const AllIcons: Story = {
 
 export const CommonIcons: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: '24px', flexWrap: 'wrap', alignItems: 'center' }}>
+    <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
       <IconWrapper name="HomeIcon" size="xl" />
       <IconWrapper name="UserIcon" size="xl" />
       <IconWrapper name="SettingsIcon" size="xl" />
@@ -96,7 +96,7 @@ export const CommonIcons: Story = {
 
 export const AllSizes: Story = {
   render: () => (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
       <IconWrapper name="HomeIcon" size="xs" />
       <IconWrapper name="HomeIcon" size="sm" />
       <IconWrapper name="HomeIcon" size="md" />
@@ -108,7 +108,7 @@ export const AllSizes: Story = {
 
 export const WithColors: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: '24px', alignItems: 'center', flexWrap: 'wrap' }}>
+    <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
       <IconWrapper name="HomeIcon" size="xl" color="#0066cc" />
       <IconWrapper name="UserIcon" size="xl" color="#28a745" />
       <IconWrapper name="SettingsIcon" size="xl" color="#dc3545" />
@@ -121,14 +121,14 @@ export const WithColors: Story = {
 
 export const InteractiveIcons: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: '16px', alignItems: 'center', flexWrap: 'wrap' }}>
+    <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap' }}>
       {['HomeIcon', 'UserIcon', 'SettingsIcon', 'SearchIcon', 'BellIcon', 'MailIcon', 'HeartIcon', 'StarIcon'].map(name => (
         <button
           key={name}
           style={{
-            padding: '12px',
+            padding: '0.75rem',
             border: '1px solid #ddd',
-            borderRadius: '8px',
+            borderRadius: '0.5rem',
             background: 'white',
             cursor: 'pointer',
             transition: 'all 0.2s',
@@ -148,7 +148,7 @@ export const InteractiveIcons: Story = {
 
 export const NavigationIcons: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
+    <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
       {[
         { name: 'HomeIcon', label: 'Home' },
         { name: 'CompassIcon', label: 'Explore' },
@@ -163,14 +163,14 @@ export const NavigationIcons: Story = {
           display: 'flex', 
           flexDirection: 'column', 
           alignItems: 'center', 
-          gap: '4px',
-          padding: '12px',
+          gap: '0.25rem',
+          padding: '0.75rem',
           border: '1px solid #eee',
-          borderRadius: '8px',
-          minWidth: '80px'
+          borderRadius: '0.5rem',
+          minWidth: '5rem'
         }}>
           <IconWrapper name={item.name} size="lg" />
-          <span style={{ fontSize: '12px', textAlign: 'center' }}>{item.label}</span>
+          <span style={{ fontSize: '0.75rem', textAlign: 'center' }}>{item.label}</span>
         </div>
       ))}
     </div>
@@ -179,7 +179,7 @@ export const NavigationIcons: Story = {
 
 export const EditorIcons: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+    <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
       {[
         'BoldIcon', 'ItalicIcon', 'UnderlineIcon', 'StrikethroughIcon',
         'CodeIcon', 'CodeBlockIcon', 'QuoteIcon', 'Heading1Icon', 'Heading2Icon', 'Heading3Icon',
@@ -192,9 +192,9 @@ export const EditorIcons: Story = {
         <button
           key={name}
           style={{
-            padding: '8px',
+            padding: '0.5rem',
             border: '1px solid transparent',
-            borderRadius: '4px',
+            borderRadius: '0.25rem',
             background: 'transparent',
             cursor: 'pointer',
             transition: 'all 0.15s',
@@ -214,21 +214,21 @@ export const AllIconsGrid: Story = {
     <div style={{ 
       display: 'grid', 
       gridTemplateColumns: 'repeat(auto-fill, minmax(80px, 1fr))', 
-      gap: '16px',
-      maxWidth: '800px'
+      gap: '1rem',
+      maxWidth: '50rem'
     }}>
       {iconNames.map(name => (
         <div key={name} style={{ 
           display: 'flex', 
           flexDirection: 'column', 
           alignItems: 'center', 
-          gap: '8px',
-          padding: '12px',
+          gap: '0.5rem',
+          padding: '0.75rem',
           border: '1px solid #eee',
-          borderRadius: '8px'
+          borderRadius: '0.5rem'
         }}>
           <IconWrapper name={name} size="lg" />
-          <span style={{ fontSize: '11px', textAlign: 'center', wordBreak: 'break-word' }}>{name.replace('Icon', '')}</span>
+          <span style={{ fontSize: '0.6875rem', textAlign: 'center', wordBreak: 'break-word' }}>{name.replace('Icon', '')}</span>
         </div>
       ))}
     </div>

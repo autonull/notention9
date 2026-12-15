@@ -80,7 +80,7 @@ export function MainView({loading = false}: MainViewProps) {
         return (
             <>
                 {underlay}
-                <div className="fixed inset-y-0 right-0 z-[600] flex w-[min(640px,94vw)] flex-col overflow-y-auto border-l border-[var(--app-border)] bg-[var(--app-bg)] shadow-2xl" data-testid="help-overlay">
+                <div className="fixed inset-y-0 right-0 z-[600] flex w-[min(40rem,94vw)] flex-col overflow-y-auto border-l border-[var(--app-border)] bg-[var(--app-bg)] shadow-2xl" data-testid="help-overlay">
                     <React.Suspense fallback={lazyFallback}><HelpView/></React.Suspense>
                 </div>
             </>

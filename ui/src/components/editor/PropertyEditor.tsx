@@ -329,7 +329,7 @@ export function PropertyEditor({
                 <div className="mb-2 flex items-center gap-2">
                     <label htmlFor="property-key-input" className="block text-xs font-bold text-[var(--app-muted)] tracking-wider">Key</label>
                     {type && !readonly && (
-                        <span className="ml-auto rounded border border-[var(--app-line)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--app-faint)]">{type}</span>
+                        <span className="ml-auto rounded border border-[var(--app-line)] px-1.5 py-0.5 text-ui-xs font-medium text-[var(--app-faint)]">{type}</span>
                     )}
                 </div>
                 <Input

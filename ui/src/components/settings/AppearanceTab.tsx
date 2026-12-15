@@ -51,7 +51,7 @@ export function AppearanceTab() {
                     columns={3}
                     label="Theme"
                 />
-                <p className="text-[11px] text-[var(--app-faint)]">
+                <p className="text-ui-xs text-[var(--app-faint)]">
                     System preference:{' '}
                     <span className="font-medium text-[var(--app-muted)]">
                         {window.matchMedia('(prefers-color-scheme: dark)').matches ? 'Dark' : 'Light'}
@@ -105,7 +105,7 @@ export function AppearanceTab() {
                     })}
                 </div>
                 <div className="flex items-center gap-2">
-                    <label htmlFor="custom-accent" className="text-[12px] text-[var(--app-muted)]">Custom</label>
+                    <label htmlFor="custom-accent" className="text-ui-sm text-[var(--app-muted)]">Custom</label>
                     <input
                         id="custom-accent"
                         type="color"
@@ -126,7 +126,7 @@ export function AppearanceTab() {
                                 event.target.value = accentColor;
                             }
                         }}
-                        className="h-8 w-24 rounded-md border border-[var(--app-line)] bg-[var(--app-surface)] px-2 font-mono text-[12px] text-[var(--app-text-secondary)] focus:border-[var(--app-accent-line)] focus:outline-none"
+                        className="h-8 w-24 rounded-md border border-[var(--app-line)] bg-[var(--app-surface)] px-2 font-mono text-ui-sm text-[var(--app-text-secondary)] focus:border-[var(--app-accent-line)] focus:outline-none"
                         placeholder="#RRGGBB"
                         aria-label="Custom accent color hex"
                     />
@@ -150,15 +150,15 @@ export function AppearanceTab() {
                         </Select>
                     </div>
                     <div className="flex flex-wrap items-center gap-4">
-                        <label className="flex items-center gap-2 text-[12px] text-[var(--app-text-secondary)]">
+                        <label className="flex items-center gap-2 text-ui-sm text-[var(--app-text-secondary)]">
                             <input type="checkbox" className="h-3.5 w-3.5 accent-[var(--app-accent)]" defaultChecked />
                             Checkbox
                         </label>
-                        <label className="flex items-center gap-2 text-[12px] text-[var(--app-text-secondary)]">
+                        <label className="flex items-center gap-2 text-ui-sm text-[var(--app-text-secondary)]">
                             <input type="radio" className="h-3.5 w-3.5 accent-[var(--app-accent)]" defaultChecked />
                             Radio
                         </label>
-                        <label className="flex items-center gap-2 text-[12px] text-[var(--app-text-secondary)]">
+                        <label className="flex items-center gap-2 text-ui-sm text-[var(--app-text-secondary)]">
                             <input type="checkbox" role="switch" className="h-3.5 w-3.5 accent-[var(--app-accent)]" />
                             Toggle
                         </label>

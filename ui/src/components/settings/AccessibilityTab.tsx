@@ -67,7 +67,7 @@ export function AccessibilityTab() {
     return (
         <div className="space-y-6">
             <div>
-                <h3 className="text-[13px] font-semibold text-[var(--app-text)] mb-2">Motion</h3>
+                <h3 className="text-ui-md font-semibold text-[var(--app-text)] mb-2">Motion</h3>
                 <p className="text-[var(--app-muted)] text-sm mb-4">
                     Reduce animations and transitions for users sensitive to motion.
                     When enabled, all animations and transitions are disabled or significantly reduced.
@@ -106,7 +106,7 @@ export function AccessibilityTab() {
             </div>
             
             <div>
-                <h3 className="text-[13px] font-semibold text-[var(--app-text)] mb-2">Contrast</h3>
+                <h3 className="text-ui-md font-semibold text-[var(--app-text)] mb-2">Contrast</h3>
                 <p className="text-[var(--app-muted)] text-sm mb-4">
                     Increase contrast for better readability. When enabled, borders are stronger,
                     text is more legible, and focus indicators are more prominent.
@@ -145,7 +145,7 @@ export function AccessibilityTab() {
             </div>
             
             <div>
-                <h3 className="text-[13px] font-semibold text-[var(--app-text)] mb-2">Color-blind friendly</h3>
+                <h3 className="text-ui-md font-semibold text-[var(--app-text)] mb-2">Color-blind friendly</h3>
                 <p className="text-[var(--app-muted)] text-sm mb-4">
                     All status indicators use both color and text/icons. No essential information
                     is conveyed by color alone.

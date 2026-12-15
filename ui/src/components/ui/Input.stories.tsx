@@ -113,7 +113,7 @@ export const Small: Story = {
   args: {
     placeholder: 'Small input',
     label: 'Small',
-    wrapperClassName: 'max-w-[160px]',
+    wrapperClassName: 'max-w-[10rem]',
   },
 }
 
@@ -121,13 +121,13 @@ export const Large: Story = {
   args: {
     placeholder: 'Large input',
     label: 'Large',
-    wrapperClassName: 'max-w-[320px]',
+    wrapperClassName: 'max-w-[20rem]',
   },
 }
 
 export const AllTypes: Story = {
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '300px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', width: '18.75rem' }}>
       <Input type="text" label="Text" placeholder="Text input" />
       <Input type="email" label="Email" placeholder="Email input" />
       <Input type="password" label="Password" placeholder="Password input" />
@@ -140,7 +140,7 @@ export const AllTypes: Story = {
 
 export const FormExample: Story = {
   render: () => (
-    <form style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '320px' }}>
+    <form style={{ display: 'flex', flexDirection: 'column', gap: '1rem', width: '20rem' }}>
       <Input
         label="Full Name"
         placeholder="John Doe"
@@ -164,7 +164,7 @@ export const FormExample: Story = {
         placeholder="Tell us about yourself"
         hint="Optional"
       />
-      <button type="submit" style={{ padding: '10px', background: '#0066cc', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>
+      <button type="submit" style={{ padding: '0.625rem', background: '#0066cc', color: 'white', border: 'none', borderRadius: '0.25rem', cursor: 'pointer' }}>
         Submit
       </button>
     </form>

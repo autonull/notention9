@@ -124,7 +124,7 @@ export function DetailChips({note, onEdit, onAdd, readOnly = false, className = 
                     }}
                     aria-label={`Edit ${property.key}`}
                     title={property.values.join(', ')}
-                    className="inline-flex h-6 items-center gap-1 rounded-md border border-[var(--app-line)] bg-[var(--app-raised)] px-2 text-[11px] font-medium text-[var(--app-muted)] transition-colors hover:border-[var(--app-line-strong)] hover:text-[var(--app-text-secondary)]"
+                    className="inline-flex h-6 items-center gap-1 rounded-md border border-[var(--app-line)] bg-[var(--app-raised)] px-2 text-ui-xs font-medium text-[var(--app-muted)] transition-colors hover:border-[var(--app-line-strong)] hover:text-[var(--app-text-secondary)]"
                 >
                     <span className="text-[var(--app-text-secondary)]">{property.key}</span>
                     <span className="text-[var(--app-faint)]">=</span>

@@ -57,17 +57,17 @@ export function FeedRow({
                 {leading && <div className="shrink-0">{leading}</div>}
                 <div className="min-w-0 flex-1">
                     <div className="flex min-w-0 items-baseline gap-2">
-                        <span className="min-w-0 truncate text-[13px] font-medium leading-5 text-[var(--app-text)]">
+                        <span className="min-w-0 truncate text-ui-md font-medium leading-5 text-[var(--app-text)]">
                             {title}
                         </span>
                         {meta && (
-                            <span className="ml-auto flex shrink-0 items-center gap-1.5 text-[11px] tabular-nums text-[var(--app-faint)]">
+                            <span className="ml-auto flex shrink-0 items-center gap-1.5 text-ui-xs tabular-nums text-[var(--app-faint)]">
                                 {meta}
                             </span>
                         )}
                     </div>
                     {body && (
-                        <div className="mt-1 whitespace-pre-wrap break-words text-[13px] leading-6 text-[var(--app-text-secondary)]">
+                        <div className="mt-1 whitespace-pre-wrap break-words text-ui-md leading-6 text-[var(--app-text-secondary)]">
                             {body}
                         </div>
                     )}

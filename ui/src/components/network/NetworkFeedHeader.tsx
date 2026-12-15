@@ -38,7 +38,7 @@ export function NetworkFeedHeader({
     const showDomains = Boolean(setActiveFilterId && ontology?.length);
 
     const chipClass = (active: boolean) => cn(
-        'h-7 shrink-0 whitespace-nowrap rounded-md border px-2 text-[11px] font-medium transition-colors',
+        'h-7 shrink-0 whitespace-nowrap rounded-md border px-2 text-ui-xs font-medium transition-colors',
         active
             ? 'border-[var(--app-accent-line)] bg-[var(--app-accent-soft)] text-[var(--app-accent-text)]'
             : 'border-[var(--app-line)] bg-[var(--app-surface)] text-[var(--app-muted)] hover:border-[var(--app-line-strong)] hover:text-[var(--app-text-secondary)]'
@@ -57,7 +57,7 @@ export function NetworkFeedHeader({
                         variant="ghost"
                         size="sm"
                     />
-                    <p className="min-w-0 truncate text-[13px] text-[var(--app-text-secondary)]">
+                    <p className="min-w-0 truncate text-ui-md text-[var(--app-text-secondary)]">
                         Matches for “{matchAgainstTitle}”
                     </p>
                 </div>

@@ -154,7 +154,7 @@ export function ${componentName}({
                     placeholder={placeholder}
                     readOnly={readOnly}
                     className={cn(
-                        'w-full min-h-[100px] p-3 rounded-lg border bg-[var(--app-surface)] text-[var(--app-text)]',
+                        'w-full min-h-[6.25rem] p-3 rounded-lg border bg-[var(--app-surface)] text-[var(--app-text)]',
                         'placeholder-[var(--app-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--app-accent)]',
                         'transition-colors resize-none font-mono text-sm leading-relaxed',
                         readOnly && 'opacity-60 cursor-not-allowed',
@@ -194,7 +194,7 @@ export function ${componentName}({
                                 data-testid={testId + '-suggestion-' + node.id}
                             >
                                 <div className="font-medium">{node.label}</div>
-                                <div className="text-[11px] text-[var(--app-muted)]">{node.type}</div>
+                                <div className="text-ui-xs text-[var(--app-muted)]">{node.type}</div>
                             </button>
                         ))}
                     </div>
@@ -216,7 +216,7 @@ export function ${componentName}({
                                         <span className="text-[var(--app-muted)]">{prop.operator}</span>
                                         <span>{prop.values.join(', ')}</span>
                                     </div>
-                                    <div className="text-[11px] text-[var(--app-muted)]">
+                                    <div className="text-ui-xs text-[var(--app-muted)]">
                                         Confidence: {Math.round(proposal.confidence * 100)}% · {prop.provenance}
                                     </div>
                                 </div>
@@ -289,7 +289,7 @@ export function ${componentName}({
                         )}
                     </Button>
                     {providerKind && (
-                        <span className="text-[11px] text-[var(--app-muted)]">Provider: {providerKind}</span>
+                        <span className="text-ui-xs text-[var(--app-muted)]">Provider: {providerKind}</span>
                     )}
                 </div>
             )}

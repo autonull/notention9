@@ -129,7 +129,7 @@ export function BasePanel({
                 ? renderEmpty(testId + '-list', emptyMessage)
                 : (
                     <div data-testid={testId + '-list'}>
-                        <div className="flex items-center justify-center h-24 text-[12px] text-[var(--app-muted)]">
+                        <div className="flex items-center justify-center h-24 text-ui-sm text-[var(--app-muted)]">
                             {emptyMessage}
                         </div>
                     </div>
@@ -151,12 +151,12 @@ export function BasePanel({
                                     : (
                                         <>
                                             {item.title && (
-                                                <div className="truncate text-[12px] font-medium text-[var(--app-text-secondary)]">
+                                                <div className="truncate text-ui-sm font-medium text-[var(--app-text-secondary)]">
                                                     {item.title}
                                                 </div>
                                             )}
                                             {item.subtitle && (
-                                                <div className="mt-0.5 line-clamp-2 text-[11px] leading-4 text-[var(--app-muted)]">
+                                                <div className="mt-0.5 line-clamp-2 text-ui-xs leading-4 text-[var(--app-muted)]">
                                                     {item.subtitle}
                                                 </div>
                                             )}
@@ -201,7 +201,7 @@ export function BasePanel({
             {(title || effectiveTabs.length > 1) && (
                 <div className="flex items-center justify-between shrink-0 border-b border-[var(--app-line)] px-2 py-1.5">
                     {title && (
-                        <h3 className="text-[12px] font-semibold text-[var(--app-text-secondary)] truncate">
+                        <h3 className="text-ui-sm font-semibold text-[var(--app-text-secondary)] truncate">
                             {title}
                         </h3>
                     )}

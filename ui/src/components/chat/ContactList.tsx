@@ -82,7 +82,7 @@ export function ContactList({
     return (
         <div className="flex h-full min-h-0 flex-col border-r border-[var(--app-line)]">
             <div className="flex shrink-0 items-center gap-2 border-b border-[var(--app-line)] px-3 py-2">
-                <h2 className="text-[13px] font-medium text-[var(--app-text)]">Chats</h2>
+                <h2 className="text-ui-md font-medium text-[var(--app-text)]">Chats</h2>
                 <IconButton
                     onClick={() => setIsAddingContact(value => !value)}
                     icon={UserPlusIcon}
@@ -112,7 +112,7 @@ export function ContactList({
                                 Add
                             </Button>
                         </div>
-                        {error && <p className="text-[11px] text-red-300">{error}</p>}
+                        {error && <p className="text-ui-xs text-red-300">{error}</p>}
                     </form>
                 )}
                 <Input

@@ -220,7 +220,7 @@ export function ShortcutsTab() {
                     
                     return (
                         <div key={category} className="mb-4">
-                            <h3 className="mb-2 px-1 text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--app-faint)]">
+                            <h3 className="mb-2 px-1 text-ui-xs font-medium uppercase tracking-[0.08em] text-[var(--app-faint)]">
                                 {category}
                             </h3>
                             <div className="space-y-2">
@@ -267,7 +267,7 @@ export function ShortcutsTab() {
                                                     <>
                                                         {shortcut ? (
                                                             <>
-                                                                <kbd className="px-2 py-1 text-xs font-mono bg-[var(--app-raised)] border border-[var(--app-line-strong)] rounded text-[var(--app-text-secondary)] min-w-[120px] text-center">
+                                                                <kbd className="px-2 py-1 text-xs font-mono bg-[var(--app-raised)] border border-[var(--app-line-strong)] rounded text-[var(--app-text-secondary)] min-w-[7.5rem] text-center">
                                                                     {formatShortcutDisplay(shortcut)}
                                                                 </kbd>
                                                                 <IconButton

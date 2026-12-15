@@ -283,7 +283,7 @@ export function ImportExportSection({
                     onChange={handleImportFile}
                 />
             </div>
-            <p className="text-[12px] text-[var(--app-muted)] mt-2">
+            <p className="text-ui-sm text-[var(--app-muted)] mt-2">
                 Backups include notes and settings, never your private key. Encrypted backups require a passphrase. Single notes can be exported from the editor menu.
             </p>
 

@@ -78,7 +78,7 @@ export function NostrEventCard({
                         {hashtags.slice(0, Math.max(0, MAX_CHIPS - properties.length)).map(tag => (
                             <Chip key={tag} size="xs">#{tag}</Chip>
                         ))}
-                        {chipCount > MAX_CHIPS && <span className="text-[11px] text-[var(--app-faint)]">+{chipCount - MAX_CHIPS}</span>}
+                        {chipCount > MAX_CHIPS && <span className="text-ui-xs text-[var(--app-faint)]">+{chipCount - MAX_CHIPS}</span>}
                     </>
                 ) : undefined
             }

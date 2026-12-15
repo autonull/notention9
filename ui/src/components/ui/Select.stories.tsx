@@ -153,7 +153,7 @@ export const Large: Story = {
 
 export const AllSizes: Story = {
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '300px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', width: '18.75rem' }}>
       <Select label="Small" options={defaultOptions} />
       <Select label="Medium" options={defaultOptions} />
       <Select label="Large" options={defaultOptions} />
@@ -181,7 +181,7 @@ export const WithGroupsAndSearch: Story = {
 
 export const FormExample: Story = {
   render: () => (
-    <form style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '320px' }}>
+    <form style={{ display: 'flex', flexDirection: 'column', gap: '1rem', width: '20rem' }}>
       <Select
         label="Department"
        
@@ -217,7 +217,7 @@ export const FormExample: Story = {
           { value: 'rust', label: 'Rust' },
         ]}
       />
-      <button type="submit" style={{ padding: '10px', background: '#0066cc', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>
+      <button type="submit" style={{ padding: '0.625rem', background: '#0066cc', color: 'white', border: 'none', borderRadius: '0.25rem', cursor: 'pointer' }}>
         Submit Application
       </button>
     </form>

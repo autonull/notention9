@@ -93,8 +93,8 @@ export function ChatWindow({
         return (
             <div className="flex h-full flex-col items-center justify-center gap-2 px-6 text-center">
                 <ChatIcon className="h-5 w-5 text-[var(--app-faint)]"/>
-                <p className="text-[13px] font-medium text-[var(--app-text-secondary)]">Select a contact to start chatting</p>
-                <p className="text-[11px] text-[var(--app-faint)]">Your messages are end-to-end encrypted.</p>
+                <p className="text-ui-md font-medium text-[var(--app-text-secondary)]">Select a contact to start chatting</p>
+                <p className="text-ui-xs text-[var(--app-faint)]">Your messages are end-to-end encrypted.</p>
             </div>
         );
     }
@@ -117,11 +117,11 @@ export function ChatWindow({
                     size="sm"
                 />
                 <div className="min-w-0">
-                    <p className="truncate text-[13px] font-medium text-[var(--app-text)]">
+                    <p className="truncate text-ui-md font-medium text-[var(--app-text)]">
                         {selectedContact.name || selectedProfile?.name || 'Anonymous'}
                     </p>
                     <p
-                        className={cn('truncate font-mono text-[11px]', selectedContact.isAgent ? 'text-[var(--app-accent-text)]' : 'text-[var(--app-faint)]')}
+                        className={cn('truncate font-mono text-ui-xs', selectedContact.isAgent ? 'text-[var(--app-accent-text)]' : 'text-[var(--app-faint)]')}
                         title={selectedContact.isAgent ? 'AI agent' : nip19.npubEncode(selectedContact.pubkey)}
                     >
                         {selectedContact.isAgent ? 'Agent' : formatNpub(nip19.npubEncode(selectedContact.pubkey))}
@@ -159,8 +159,8 @@ export function ChatWindow({
             <div className="min-h-0 flex-1 space-y-1.5 overflow-y-auto p-3">
                 {messages.length === 0 && !isLoading && (
                     <div className="py-8 text-center">
-                        <p className="text-[13px] text-[var(--app-text-secondary)]">No messages yet.</p>
-                        <p className="text-[11px] text-[var(--app-faint)]">Say hello.</p>
+                        <p className="text-ui-md text-[var(--app-text-secondary)]">No messages yet.</p>
+                        <p className="text-ui-xs text-[var(--app-faint)]">Say hello.</p>
                     </div>
                 )}
                 {isLoading && (
@@ -182,7 +182,7 @@ export function ChatWindow({
                             <div className="flex max-w-[85%] items-center gap-1.5 sm:max-w-[70%]">
                                 <div
                                     className={cn(
-                                        'min-w-0 whitespace-pre-wrap break-words rounded-lg border px-3 py-2 text-[13px] leading-6',
+                                        'min-w-0 whitespace-pre-wrap break-words rounded-lg border px-3 py-2 text-ui-md leading-6',
                                         isMe
                                             ? 'border-[var(--app-accent-line)] bg-[var(--app-accent-soft)] text-[var(--app-text)]'
                                             : 'border-[var(--app-line)] bg-[var(--app-raised)] text-[var(--app-text-secondary)]'
@@ -211,7 +211,7 @@ export function ChatWindow({
                                 )}
                             </div>
                             {showTime && (
-                                <span className="mt-0.5 px-1 text-[11px] tabular-nums text-[var(--app-faint)]">
+                                <span className="mt-0.5 px-1 text-ui-xs tabular-nums text-[var(--app-faint)]">
                                     {new Date(msg.created_at * 1000).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'})}
                                 </span>
                             )}

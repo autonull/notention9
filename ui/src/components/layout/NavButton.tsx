@@ -51,7 +51,7 @@ export function NavButton({
                     variant="danger"
                     size="sm"
                     pill
-                    className="absolute -top-1.5 -right-1.5 min-w-[16px] h-4 font-bold ring-1 ring-neutral-900"
+                    className="absolute -top-1.5 -right-1.5 min-w-[1rem] h-4 font-bold ring-1 ring-neutral-900"
                 >
                     {badgeCount > 99 ? '99+' : badgeCount}
                 </Badge>

@@ -140,12 +140,12 @@ export function RelayManagementSection({settings, setSettings}: RelayManagementS
 
     return (
         <div className="border-t border-[var(--app-line)] pt-6">
-            <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-[var(--app-text)] mb-4 flex items-center gap-3">
+            <h2 className="text-ui-xl font-semibold tracking-[-0.01em] text-[var(--app-text)] mb-4 flex items-center gap-3">
                 <NetworkIcon tone="accent" className="h-6 w-6"/>
                 Network Relays
             </h2>
             <div className="space-y-4 max-w-lg">
-                <p className="text-[12px] text-[var(--app-muted)]">
+                <p className="text-ui-sm text-[var(--app-muted)]">
                     Manage the relays you connect to. These servers store and broadcast your notes.
                     Relays are automatically sorted by health (latency + success rate) for publishing.
                 </p>

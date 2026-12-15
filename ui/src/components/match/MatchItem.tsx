@@ -119,20 +119,20 @@ export function MatchItem({
                     <button
                         type="button"
                         onClick={(event) => { event.stopPropagation(); onClick(); }}
-                        className="line-clamp-2 text-left text-[13px] font-semibold leading-4 text-[var(--app-text)]"
+                        className="line-clamp-2 text-left text-ui-md font-semibold leading-4 text-[var(--app-text)]"
                         data-testid="match-open"
                     >
                         {heading}
                     </button>
                 ) : (
-                    <p className="line-clamp-2 text-[13px] font-semibold leading-4 text-[var(--app-text)]">
+                    <p className="line-clamp-2 text-ui-md font-semibold leading-4 text-[var(--app-text)]">
                         {heading}
                     </p>
                 )}
                 {standardSummary && requiredCount > 0 ? (
                     <MatchStrengthBar matched={matchedCount} required={requiredCount} missingKeys={missingKeys} summary={why}/>
                 ) : why && (
-                    <p className="mt-1 line-clamp-1 text-[11px] leading-4 text-[var(--app-muted)]" data-testid="match-summary">
+                    <p className="mt-1 line-clamp-1 text-ui-xs leading-4 text-[var(--app-muted)]" data-testid="match-summary">
                         {why}
                     </p>
                 )}
@@ -213,7 +213,7 @@ export function MatchItem({
                     className="animate-slide-in-down space-y-3 pt-3"
                     data-testid="match-explanation-details"
                 >
-                    <p className="flex items-center gap-1 text-[11px] text-[var(--app-text-secondary)]">
+                    <p className="flex items-center gap-1 text-ui-xs text-[var(--app-text-secondary)]">
                         {note.author && !isLocal && <NetworkIcon className="h-3 w-3 shrink-0" />}
                         <span title={direction === 'outgoing' ? 'Your note matches this one' : direction ? 'This note matches yours' : undefined}>{meta}</span>
                     </p>
@@ -226,11 +226,11 @@ export function MatchItem({
 
                     {result.conflicts && result.conflicts.length > 0 && (
                         <div className="space-y-2">
-                            <div className="text-[12px] font-medium text-[var(--app-text-secondary)]">Conflicts</div>
+                            <div className="text-ui-sm font-medium text-[var(--app-text-secondary)]">Conflicts</div>
                             {result.conflicts.map((m, i) => (
                                 <div
                                     key={`conflict-detail-${i}`}
-                                    className="rounded border border-[var(--color-error)]/20 bg-[var(--color-error-bg)] p-2 text-[11px] text-[var(--color-error-text)]"
+                                    className="rounded border border-[var(--color-error)]/20 bg-[var(--color-error-bg)] p-2 text-ui-xs text-[var(--color-error-text)]"
                                 >
                                     <div className="flex items-center gap-1">
                                         <XMarkIcon className="h-3 w-3" />
@@ -249,7 +249,7 @@ export function MatchItem({
 
                     {result.missing && result.missing.length > 0 && (
                         <div className="space-y-2">
-                            <div className="text-[12px] font-medium text-[var(--app-text-secondary)]">Missing properties</div>
+                            <div className="text-ui-sm font-medium text-[var(--app-text-secondary)]">Missing properties</div>
                             {result.missing.map((p, i) => (
                                 <div
                                     key={`missing-detail-${i}`}
@@ -274,7 +274,7 @@ export function MatchItem({
                                     key={`missing-${i}`}
                                     type="button"
                                     onClick={(e) => { e.stopPropagation(); onCorrect?.(item.key); }}
-                                    className="inline-flex items-center gap-1 rounded border border-dashed border-[var(--app-line-strong)] px-1.5 py-0.5 text-[11px] text-[var(--app-text-secondary)] hover:text-[var(--app-text)]"
+                                    className="inline-flex items-center gap-1 rounded border border-dashed border-[var(--app-line-strong)] px-1.5 py-0.5 text-ui-xs text-[var(--app-text-secondary)] hover:text-[var(--app-text)]"
                                     title={item.reason}
                                     data-testid={`match-correct-${item.key}`}
                                 >
@@ -288,7 +288,7 @@ export function MatchItem({
                     {result.assumptions && result.assumptions.length > 0 && (
                         <div className="space-y-1">
                             {result.assumptions.map((assumption, i) => (
-                                <p key={`assumption-${i}`} className="flex items-center gap-1 text-[11px] text-[var(--app-text-secondary)]" title={`${assumption.source} assumption (${Math.round(assumption.confidence * 100)}%)`}>
+                                <p key={`assumption-${i}`} className="flex items-center gap-1 text-ui-xs text-[var(--app-text-secondary)]" title={`${assumption.source} assumption (${Math.round(assumption.confidence * 100)}%)`}>
                                     <SparklesIcon className="h-2.5 w-2.5 shrink-0" />
                                     Assumed: {assumption.key}
                                 </p>

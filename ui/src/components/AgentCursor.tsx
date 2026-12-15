@@ -37,23 +37,23 @@ export function AgentCursor() {
             }}
         >
             <div style={{
-                width: '20px',
-                height: '20px',
+                width: '1.25rem',
+                height: '1.25rem',
                 background: 'red',
                 borderRadius: '50%',
                 opacity: 0.7,
-                boxShadow: '0 0 10px rgba(255,0,0,0.5)'
+                boxShadow: '0 0 0.625rem rgba(255,0,0,0.5)'
             }}/>
             {action && (
                 <div style={{
                     position: 'absolute',
-                    top: '25px',
-                    left: '10px',
+                    top: '1.5625rem',
+                    left: '0.625rem',
                     background: 'rgba(0,0,0,0.8)',
                     color: 'white',
-                    padding: '4px 8px',
-                    borderRadius: '4px',
-                    fontSize: '12px',
+                    padding: '0.25rem 0.5rem',
+                    borderRadius: '0.25rem',
+                    fontSize: '0.75rem',
                     whiteSpace: 'nowrap'
                 }}>
                     Agent: {action}

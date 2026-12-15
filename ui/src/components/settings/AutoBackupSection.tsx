@@ -148,14 +148,14 @@ export function AutoBackupSection({onBackupDue}: AutoBackupSectionProps) {
                         onChange={(e) => updateAutoBackup({enabled: e.target.checked})}
                         className="w-4 h-4 text-[var(--app-accent)] border-[var(--app-line-strong)] rounded focus:ring-[var(--app-accent)]"
                     />
-                    <span className="text-[13px] text-[var(--app-text-secondary)]">Enable automatic backup reminders</span>
+                    <span className="text-ui-md text-[var(--app-text-secondary)]">Enable automatic backup reminders</span>
                 </label>
 
                 {autoBackup.enabled && (
                     <>
                         {/* Frequency */}
                         <div className="pl-7">
-                            <label className="block text-[12px] text-[var(--app-muted)] mb-1">Backup frequency</label>
+                            <label className="block text-ui-sm text-[var(--app-muted)] mb-1">Backup frequency</label>
                             <select
                                 value={autoBackup.frequency}
                                 onChange={(e) => updateAutoBackup({frequency: e.target.value as any})}
@@ -177,13 +177,13 @@ export function AutoBackupSection({onBackupDue}: AutoBackupSectionProps) {
                                     onChange={(e) => updateAutoBackup({encrypt: e.target.checked})}
                                     className="w-4 h-4 text-[var(--app-accent)] border-[var(--app-line-strong)] rounded focus:ring-[var(--app-accent)]"
                                 />
-                                <span className="text-[13px] text-[var(--app-text-secondary)]">Encrypt backups (recommended)</span>
+                                <span className="text-ui-md text-[var(--app-text-secondary)]">Encrypt backups (recommended)</span>
                                 <LockIcon className="h-4 w-4 text-[var(--app-muted)]"/>
                             </label>
 
                             {autoBackup.encrypt && (
                                 <div className="pl-7 mt-2 space-y-2">
-                                    <label className="block text-[12px] text-[var(--app-muted)] mb-1">Passphrase</label>
+                                    <label className="block text-ui-sm text-[var(--app-muted)] mb-1">Passphrase</label>
                                     <div className="flex gap-2">
                                         <input
                                             type={showPassphrase ? 'text' : 'password'}
@@ -210,7 +210,7 @@ export function AutoBackupSection({onBackupDue}: AutoBackupSectionProps) {
 
                         {/* Rotation count */}
                         <div className="pl-7">
-                            <label className="block text-[12px] text-[var(--app-muted)] mb-1">
+                            <label className="block text-ui-sm text-[var(--app-muted)] mb-1">
                                 Rotation count: {autoBackup.rotationCount} backups
                             </label>
                             <input

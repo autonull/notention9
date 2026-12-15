@@ -52,7 +52,7 @@ export function NoteGridItem({note, isSelected, onSelect}: NoteGridItemProps) {
                 isVeryLowPriority && 'border-dashed'
             )}
         >
-            <div className="flex min-w-0 items-center gap-2 text-[11px] text-[var(--app-muted)]">
+            <div className="flex min-w-0 items-center gap-2 text-ui-xs text-[var(--app-muted)]">
                 <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--note-accent)]" aria-hidden="true"/>
                 <span className="truncate capitalize">{label || 'note'}</span>
                 <span className="ml-auto flex shrink-0 items-center gap-1.5 text-[var(--app-faint)]">
@@ -61,14 +61,14 @@ export function NoteGridItem({note, isSelected, onSelect}: NoteGridItemProps) {
                 </span>
             </div>
 
-            <span className="line-clamp-2 text-[15px] font-medium leading-[1.35] text-[var(--app-text)]">
+            <span className="line-clamp-2 text-ui-xl font-medium leading-[1.35] text-[var(--app-text)]">
                 {note.title || 'Untitled'}
             </span>
-            <span className="line-clamp-2 text-[13px] leading-[1.45] text-[var(--app-muted)]">
+            <span className="line-clamp-2 text-ui-md leading-[1.45] text-[var(--app-muted)]">
                 {contentPreview}
             </span>
 
-            <div className="mt-auto flex items-center gap-2 pt-0.5 text-[11px] text-[var(--app-faint)]">
+            <div className="mt-auto flex items-center gap-2 pt-0.5 text-ui-xs text-[var(--app-faint)]">
                 <span className="truncate">{relativeTime}</span>
                 <span className="ml-auto flex items-center gap-2">
                     <SkillExecutionIndicator noteId={note.id}/>

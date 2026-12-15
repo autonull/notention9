@@ -72,10 +72,10 @@ export function NoteItemSkeleton() {
             <Skeleton variant="text" lines={2} className="pl-1 mb-2"/>
             <div className="flex items-center justify-between pl-1 relative z-10">
                 <div className="flex items-center gap-1.5 overflow-hidden">
-                    <Skeleton variant="text" width="80px" className="text-xs whitespace-nowrap"/>
+                    <Skeleton variant="text" width="5rem" className="text-xs whitespace-nowrap"/>
                     <div className="flex gap-1">
- <Skeleton variant="text" width="50px" height="16px" className="text-xs tracking-wider font-bold rounded"/>
- <Skeleton variant="text" width="50px" height="16px" className="text-xs tracking-wider font-bold rounded"/>
+ <Skeleton variant="text" width="3.125rem" height="1rem" className="text-xs tracking-wider font-bold rounded"/>
+ <Skeleton variant="text" width="3.125rem" height="1rem" className="text-xs tracking-wider font-bold rounded"/>
                     </div>
                 </div>
                 <div className="flex items-center gap-0.5 opacity-0">
@@ -96,12 +96,12 @@ export function NetworkEventSkeleton() {
                 <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2">
                         <Skeleton variant="text" width="60%" className="font-medium"/>
-                        <Skeleton variant="text" width="80px" className="text-xs text-right"/>
+                        <Skeleton variant="text" width="5rem" className="text-xs text-right"/>
                     </div>
                     <Skeleton variant="text" lines={2} className="mt-2 text-sm"/>
                     <div className="flex flex-wrap gap-2 mt-3">
-                        <Skeleton variant="text" width="80px" height="24px" className="rounded-full"/>
-                        <Skeleton variant="text" width="80px" height="24px" className="rounded-full"/>
+                        <Skeleton variant="text" width="5rem" height="1.5rem" className="rounded-full"/>
+                        <Skeleton variant="text" width="5rem" height="1.5rem" className="rounded-full"/>
                     </div>
                 </div>
             </div>
@@ -115,9 +115,9 @@ export function EditorSkeleton() {
             <div className="flex-shrink-0 p-4 border-b border-neutral-700/50">
                 <Skeleton variant="text" width="40%" className="text-xl font-semibold mb-2"/>
                 <div className="flex flex-wrap gap-2">
-                    <Skeleton variant="text" width="80px" height="24px" className="rounded-full"/>
-                    <Skeleton variant="text" width="80px" height="24px" className="rounded-full"/>
-                    <Skeleton variant="text" width="80px" height="24px" className="rounded-full"/>
+                    <Skeleton variant="text" width="5rem" height="1.5rem" className="rounded-full"/>
+                    <Skeleton variant="text" width="5rem" height="1.5rem" className="rounded-full"/>
+                    <Skeleton variant="text" width="5rem" height="1.5rem" className="rounded-full"/>
                 </div>
             </div>
             <div className="flex-1 p-6 space-y-4 overflow-y-auto">
@@ -160,13 +160,13 @@ export function MatchesPanelSkeleton() {
                             <Skeleton variant="text" width="70%" className="font-medium"/>
                             <Skeleton variant="text" width="50%" className="text-sm mt-1"/>
                             <div className="flex flex-wrap gap-2 mt-3">
-                                <Skeleton variant="text" width="70px" height="22px" className="rounded-full"/>
-                                <Skeleton variant="text" width="70px" height="22px" className="rounded-full"/>
+                                <Skeleton variant="text" width="4.375rem" height="1.375rem" className="rounded-full"/>
+                                <Skeleton variant="text" width="4.375rem" height="1.375rem" className="rounded-full"/>
                             </div>
                         </div>
                         <div className="text-right flex-shrink-0">
-                            <Skeleton variant="text" width="50px" className="text-2xl font-bold text-green-400"/>
-                            <Skeleton variant="text" width="80px" className="text-xs mt-1"/>
+                            <Skeleton variant="text" width="3.125rem" className="text-2xl font-bold text-green-400"/>
+                            <Skeleton variant="text" width="5rem" className="text-xs mt-1"/>
                         </div>
                     </div>
                 </Skeleton>

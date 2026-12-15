@@ -25,9 +25,9 @@
         --app-accent-alt-text: color-mix(in srgb, var(--app-accent-alt) 58%, white);
         --app-accent-text: color-mix(in srgb, var(--app-accent) 58%, white);
         --app-text-on-accent: #fff;
-        --app-radius: var(--theme-radius, 9px);
+        --app-radius: var(--theme-radius, 0.5625rem);
         --app-font: var(--theme-font, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif);
-        --app-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -12px rgb(0 0 0 / 0.5);
+        --app-shadow: 0 0.0625rem 0.125rem rgb(0 0 0 / 0.4), 0 0.5rem 1.5rem -0.75rem rgb(0 0 0 / 0.5);
 
         /* Semantic color tokens for visual consistency */
         --color-error: #e08a96;
@@ -65,11 +65,11 @@
         --text-page-h2: 1.375rem;
         --history-share: 22%;
         --context-share: 20%;
-        --pane-handle: 6px;
-        --ui-pad: 14px;
-        --ui-gap: 12px;
-        --ui-row: 40px;
-        --ui-note-min: 116px;
+        --pane-handle: 0.375rem;
+        --ui-pad: 0.875rem;
+        --ui-gap: 0.75rem;
+        --ui-row: 2.5rem;
+        --ui-note-min: 7.25rem;
         --color-surface: var(--app-surface);
         --color-surface-raised: var(--app-raised);
         --color-surface-hover: var(--app-hover);
@@ -93,7 +93,7 @@
         --app-text-secondary: #3d4148;
         --app-muted: #5a5f69;
         --app-faint: #666b75;
-        --app-shadow: 0 1px 2px rgb(28 25 23 / 0.06), 0 8px 24px -16px rgb(28 25 23 / 0.18);
+        --app-shadow: 0 0.0625rem 0.125rem rgb(28 25 23 / 0.06), 0 0.5rem 1.5rem -1rem rgb(28 25 23 / 0.18);
         --app-accent-hover: color-mix(in srgb, var(--app-accent) 82%, black);
 
         /* Semantic color tokens for light theme */
@@ -126,10 +126,10 @@
 
     /* Safe area insets for mobile */
     :root {
-        --safe-area-inset-top: env(safe-area-inset-top, 0px);
-        --safe-area-inset-right: env(safe-area-inset-right, 0px);
-        --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
-        --safe-area-inset-left: env(safe-area-inset-left, 0px);
+        --safe-area-inset-top: env(safe-area-inset-top, 0rem);
+        --safe-area-inset-right: env(safe-area-inset-right, 0rem);
+        --safe-area-inset-bottom: env(safe-area-inset-bottom, 0rem);
+        --safe-area-inset-left: env(safe-area-inset-left, 0rem);
     }
 
     html {
@@ -138,17 +138,17 @@
 
     html.density-compact {
         --chrome-height: 2.75rem;
-        --ui-pad: 10px;
-        --ui-gap: 8px;
-        --ui-row: 34px;
-        --ui-note-min: 96px;
+        --ui-pad: 0.625rem;
+        --ui-gap: 0.5rem;
+        --ui-row: 2.125rem;
+        --ui-note-min: 6rem;
     }
 
     html.density-comfortable {
-        --ui-pad: 14px;
-        --ui-gap: 12px;
-        --ui-row: 40px;
-        --ui-note-min: 116px;
+        --ui-pad: 0.875rem;
+        --ui-gap: 0.75rem;
+        --ui-row: 2.5rem;
+        --ui-note-min: 7.25rem;
     }
 
     body {
@@ -156,7 +156,7 @@
         background: var(--app-bg);
         color: var(--app-text);
         font-family: var(--app-font);
-        font-size: 14px;
+        font-size: 0.875rem;
         line-height: 1.5;
         -webkit-font-smoothing: antialiased;
         text-rendering: optimizeLegibility;
@@ -168,8 +168,8 @@
     }
 
     :focus-visible {
-        outline: 2px solid var(--app-accent);
-        outline-offset: 2px;
+        outline: 0.125rem solid var(--app-accent);
+        outline-offset: 0.125rem;
     }
 
     input::placeholder,
@@ -185,8 +185,8 @@
 }
 
 .custom-scrollbar::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
+    width: 0.625rem;
+    height: 0.625rem;
 }
 
 .custom-scrollbar::-webkit-scrollbar-track {
@@ -195,8 +195,8 @@
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
     background: var(--app-line-strong);
-    border: 3px solid transparent;
-    border-radius: 999px;
+    border: 0.1875rem solid transparent;
+    border-radius: 62.4375rem;
     background-clip: padding-box;
 }
 
@@ -209,23 +209,23 @@
 @media (pointer: coarse) {
     .touch-target,
     .touch-target-48 {
-        min-height: 44px;
-        min-width: 44px;
+        min-height: 2.75rem;
+        min-width: 2.75rem;
     }
 }
 
 .focus-ring-high-contrast:focus-visible {
-    outline: 2px solid var(--app-accent);
-    outline-offset: 2px;
+    outline: 0.125rem solid var(--app-accent);
+    outline-offset: 0.125rem;
 }
 
 .skip-link {
     position: fixed;
-    top: -100px;
-    left: 12px;
+    top: -6.25rem;
+    left: 0.75rem;
     z-index: 80;
-    padding: 10px 14px;
-    border-radius: 10px;
+    padding: 0.625rem 0.875rem;
+    border-radius: 0.625rem;
     background: var(--app-text);
     color: var(--app-bg);
     font-weight: 600;
@@ -233,25 +233,25 @@
 }
 
 .skip-link:focus {
-    top: 12px;
+    top: 0.75rem;
 }
 
 /* Legacy hooks used by a few views, kept intentionally small. */
 .glass {
     background: color-mix(in srgb, var(--app-surface) 82%, transparent);
-    backdrop-filter: blur(12px);
+    backdrop-filter: blur(0.75rem);
 }
 
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    height: 34px;
-    padding: 0 12px;
-    border: 1px solid transparent;
+    gap: 0.375rem;
+    height: 2.125rem;
+    padding: 0 0.75rem;
+    border: 0.0625rem solid transparent;
     border-radius: var(--app-radius);
-    font-size: 13px;
+    font-size: 0.8125rem;
     font-weight: 500;
     line-height: 1;
     cursor: pointer;
@@ -293,38 +293,38 @@
 }
 
 .btn-xs {
-    height: 26px;
-    padding: 0 8px;
-    font-size: 12px;
+    height: 1.625rem;
+    padding: 0 0.5rem;
+    font-size: 0.75rem;
 }
 
 .btn-sm {
-    height: 30px;
-    padding: 0 10px;
-    font-size: 12px;
+    height: 1.875rem;
+    padding: 0 0.625rem;
+    font-size: 0.75rem;
 }
 
 .input {
     width: 100%;
-    height: 36px;
-    padding: 0 11px;
-    border: 1px solid var(--app-line);
+    height: 2.25rem;
+    padding: 0 0.6875rem;
+    border: 0.0625rem solid var(--app-line);
     border-radius: var(--app-radius);
     background: var(--app-surface);
     color: var(--app-text);
-    font-size: 13px;
+    font-size: 0.8125rem;
 }
 
 .input:focus {
     outline: none;
     border-color: var(--app-accent-line);
-    box-shadow: 0 0 0 3px var(--app-accent-soft);
+    box-shadow: 0 0 0 0.1875rem var(--app-accent-soft);
 }
 
 .container {
     width: 100%;
     margin-inline: auto;
-    padding-inline: 20px;
+    padding-inline: 1.25rem;
 }
 
 .stagger-children > * {
@@ -343,22 +343,22 @@
 }
 
 @keyframes fade-in-up {
-    from { opacity: 0; transform: translateY(4px); }
+    from { opacity: 0; transform: translateY(0.25rem); }
     to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes fade-in-down {
-    from { opacity: 0; transform: translateY(-4px); }
+    from { opacity: 0; transform: translateY(-0.25rem); }
     to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes fade-in-left {
-    from { opacity: 0; transform: translateX(-6px); }
+    from { opacity: 0; transform: translateX(-0.375rem); }
     to { opacity: 1; transform: translateX(0); }
 }
 
 @keyframes fade-in-right {
-    from { opacity: 0; transform: translateX(6px); }
+    from { opacity: 0; transform: translateX(0.375rem); }
     to { opacity: 1; transform: translateX(0); }
 }
 
@@ -384,43 +384,43 @@
 }
 
 @keyframes slide-in-up {
-    from { opacity: 0; transform: translateY(8px); }
+    from { opacity: 0; transform: translateY(0.5rem); }
     to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes slide-in-down {
-    from { opacity: 0; transform: translateY(-8px); }
+    from { opacity: 0; transform: translateY(-0.5rem); }
     to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes slide-in-left {
-    from { opacity: 0; transform: translateX(-10px); }
+    from { opacity: 0; transform: translateX(-0.625rem); }
     to { opacity: 1; transform: translateX(0); }
 }
 
 @keyframes slide-in-right {
-    from { opacity: 0; transform: translateX(10px); }
+    from { opacity: 0; transform: translateX(0.625rem); }
     to { opacity: 1; transform: translateX(0); }
 }
 
 @keyframes slide-out-down {
     from { opacity: 1; transform: translateY(0); }
-    to { opacity: 0; transform: translateY(8px); }
+    to { opacity: 0; transform: translateY(0.5rem); }
 }
 
 @keyframes slide-out-up {
     from { opacity: 1; transform: translateY(0); }
-    to { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 0; transform: translateY(-0.5rem); }
 }
 
 @keyframes slide-out-left {
     from { opacity: 1; transform: translateX(0); }
-    to { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 0; transform: translateX(-0.625rem); }
 }
 
 @keyframes slide-out-right {
     from { opacity: 1; transform: translateX(0); }
-    to { opacity: 0; transform: translateX(10px); }
+    to { opacity: 0; transform: translateX(0.625rem); }
 }
 
 @keyframes slide-in-from-top {
@@ -509,10 +509,10 @@ html.high-contrast [class*='border-'] {
 /* Screen reader only utility */
 .sr-only {
     position: absolute;
-    width: 1px;
-    height: 1px;
+    width: 0.0625rem;
+    height: 0.0625rem;
     padding: 0;
-    margin: -1px;
+    margin: -0.0625rem;
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
@@ -539,7 +539,7 @@ html.reduced-motion .help-step-renderer {
 }
 
 html.high-contrast [data-testid="spotlight-overlay"] .absolute.inset-0 {
-    border-width: 3px !important;
+    border-width: 0.1875rem !important;
     border-color: var(--app-text) !important;
 }
 

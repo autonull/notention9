@@ -263,7 +263,7 @@ export function NotesView() {
                                 onChange={(e) => setCaptureText(e.target.value)}
                                 placeholder="Type here — it becomes your first note"
                                 aria-label="Type here — it becomes your first note"
-                                className="w-full rounded-lg border border-[var(--app-line)] bg-[var(--app-surface)] px-4 py-3 pr-12 text-[15px] text-[var(--app-text)] placeholder:text-[var(--app-faint)] focus:border-[var(--app-accent)] focus:outline-none"
+                                className="w-full rounded-lg border border-[var(--app-line)] bg-[var(--app-surface)] px-4 py-3 pr-12 text-ui-xl text-[var(--app-text)] placeholder:text-[var(--app-faint)] focus:border-[var(--app-accent)] focus:outline-none"
                             />
                             <DictateButton
                                 onText={appendCapture}
@@ -329,7 +329,7 @@ export function NotesView() {
                                     group={notesGroup}
                                     onGroupChange={setNotesGroup}
                                 />
-                                <span className="ml-auto text-[11px] font-medium text-[var(--app-muted)]">{browseModeLabel(activeMode)}</span>
+                                <span className="ml-auto text-ui-xs font-medium text-[var(--app-muted)]">{browseModeLabel(activeMode)}</span>
                             </div>
                         )}
                         {tabsRail && (
@@ -341,11 +341,11 @@ export function NotesView() {
                                         role="tab"
                                         aria-selected={section === tab.id}
                                         onClick={() => setNotesSection(tab.id)}
-                                        className={`flex h-7 min-w-0 shrink items-center gap-1 rounded-md px-1.5 text-[12px] font-medium transition-colors ${section === tab.id ? 'bg-[var(--app-raised)] text-[var(--app-text)]' : 'text-[var(--app-muted)] hover:bg-[var(--app-hover)] hover:text-[var(--app-text-secondary)]'}`}
+                                        className={`flex h-7 min-w-0 shrink items-center gap-1 rounded-md px-1.5 text-ui-sm font-medium transition-colors ${section === tab.id ? 'bg-[var(--app-raised)] text-[var(--app-text)]' : 'text-[var(--app-muted)] hover:bg-[var(--app-hover)] hover:text-[var(--app-text-secondary)]'}`}
                                     >
                                         <tab.icon className="h-3.5 w-3.5 shrink-0"/>
                                         <span className="truncate">{tab.label}</span>
-                                        <span className="text-[11px] tabular-nums text-[var(--app-muted)]">{counts[tab.id]}</span>
+                                        <span className="text-ui-xs tabular-nums text-[var(--app-muted)]">{counts[tab.id]}</span>
                                     </button>
                                 ))}
                                 <ArrangeMenu
@@ -356,7 +356,7 @@ export function NotesView() {
                                     group={notesGroup}
                                     onGroupChange={setNotesGroup}
                                 />
-                                <span className="ml-auto text-[11px] font-medium text-[var(--app-muted)]">{browseModeLabel(activeMode)}</span>
+                                <span className="ml-auto text-ui-xs font-medium text-[var(--app-muted)]">{browseModeLabel(activeMode)}</span>
                             </div>
                         )}
                         {modeSurface && (
@@ -364,12 +364,12 @@ export function NotesView() {
                                 <button
                                     type="button"
                                     onClick={() => setNotesMode('list')}
-                                    className="inline-flex h-10 touch-target items-center gap-1 rounded-md px-2 text-[12px] font-medium text-[var(--app-muted)] transition-colors hover:bg-[var(--app-hover)] hover:text-[var(--app-text)]"
+                                    className="inline-flex h-10 touch-target items-center gap-1 rounded-md px-2 text-ui-sm font-medium text-[var(--app-muted)] transition-colors hover:bg-[var(--app-hover)] hover:text-[var(--app-text)]"
                                 >
                                     <ArrowLeftIcon className="h-3.5 w-3.5"/>
                                     Notes
                                 </button>
-                                <span className="ml-auto text-[11px] font-medium text-[var(--app-muted)]">{browseModeLabel(activeMode)}</span>
+                                <span className="ml-auto text-ui-xs font-medium text-[var(--app-muted)]">{browseModeLabel(activeMode)}</span>
                             </div>
                         )}
                         <div ref={scrollRef} className="flex min-h-0 flex-1 flex-col overflow-y-auto custom-scrollbar">
@@ -489,7 +489,7 @@ function Board({groups, renderNote, fit = false}: {
 }) {
     if (groups.length === 0) {
         return (
-            <p className="px-1 py-8 text-[12px] text-[var(--app-muted)]">
+            <p className="px-1 py-8 text-ui-sm text-[var(--app-muted)]">
                 Group this board by status to see columns.
             </p>
         );
@@ -503,12 +503,12 @@ function Board({groups, renderNote, fit = false}: {
             data-board-fit={fit || undefined}
         >
             {groups.map(group => (
-                <section key={group.id} role="listitem" className={fit ? 'min-w-0 flex-1 basis-0' : 'min-w-[240px] max-w-[320px] flex-1 basis-0 shrink-0'}>
-                    <h3 className="mb-1 flex items-center justify-between gap-2 px-1 text-[12px] font-medium text-[var(--app-text-secondary)]">
+                <section key={group.id} role="listitem" className={fit ? 'min-w-0 flex-1 basis-0' : 'min-w-[15rem] max-w-[20rem] flex-1 basis-0 shrink-0'}>
+                    <h3 className="mb-1 flex items-center justify-between gap-2 px-1 text-ui-sm font-medium text-[var(--app-text-secondary)]">
                         <span className="truncate capitalize" title={group.label}>
                             {group.label}
                         </span>
-                        <span className="text-[11px] tabular-nums text-[var(--app-faint)]">{group.notes.length}</span>
+                        <span className="text-ui-xs tabular-nums text-[var(--app-faint)]">{group.notes.length}</span>
                     </h3>
                     <div className="space-y-2" role="list" aria-label={`${group.label} notes`}>
                         {group.notes.map(renderNote)}

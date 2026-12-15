@@ -37,7 +37,7 @@ export function ChatPanel({initialPubkey, className}: ChatPanelProps) {
                 <div className="px-3">
                     <ConnectIdentityPrompt onNavigateToSettings={() => setActiveView('settings')}/>
                 </div>
-                <p className="px-4 py-6 text-center text-[11px] leading-5 text-[var(--app-faint)]">
+                <p className="px-4 py-6 text-center text-ui-xs leading-5 text-[var(--app-faint)]">
                     Add an identity to send encrypted messages. Your key stays on this device.
                 </p>
             </div>

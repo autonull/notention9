@@ -4,8 +4,8 @@
 }
 
 .property-block:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(96, 165, 250, 0.15);
+    transform: translateY(-0.0625rem);
+    box-shadow: 0 0.25rem 0.75rem rgba(96, 165, 250, 0.15);
 }
 
 /* Success glow animation */
@@ -14,7 +14,7 @@
         box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
     }
     50% {
-        box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+        box-shadow: 0 0 0 0.5rem rgba(16, 185, 129, 0);
     }
     100% {
         box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);

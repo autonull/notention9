@@ -30,7 +30,7 @@ export function AutomationTab() {
                 <div className="flex items-center justify-between">
                     <div className="flex-grow">
                         <label className="font-medium text-[var(--app-text-secondary)]">Enable Automation</label>
-                        <p className="text-[12px] text-[var(--app-muted)] mt-1">
+                        <p className="text-ui-sm text-[var(--app-muted)] mt-1">
                             When enabled, the assistant can auto-tag notes, suggest matches, and run automation rules.
                         </p>
                     </div>
@@ -59,7 +59,7 @@ export function AutomationTab() {
                     <div className="flex items-center justify-between pt-4 border-t border-[var(--app-line)]">
                         <div className="flex-grow">
                             <label className="font-medium text-[var(--app-text-secondary)]">Advanced Settings</label>
-                            <p className="text-[12px] text-[var(--app-muted)] mt-1">
+                            <p className="text-ui-sm text-[var(--app-muted)] mt-1">
                                 Configure agent connection, automation rules, and processing options.
                             </p>
                         </div>
@@ -91,7 +91,7 @@ export function AutomationTab() {
                                     <InformationCircleIcon tone="accent" className="w-4 h-4"/>
                                     Agent Connection
                                 </h4>
-                                <p className="text-[12px] text-[var(--app-muted)] mb-3">
+                                <p className="text-ui-sm text-[var(--app-muted)] mb-3">
                                     The agent handles semantic processing, skill execution, and memory management.
                                 </p>
                                 <div className="flex gap-2">
@@ -114,7 +114,7 @@ export function AutomationTab() {
 
                             <div className="p-3 bg-[var(--app-raised)] rounded-lg border border-[var(--app-line)]">
                                 <h4 className="font-medium text-[var(--app-text)] mb-2">Automation Rules</h4>
-                                <p className="text-[12px] text-[var(--app-muted)] mb-3">
+                                <p className="text-ui-sm text-[var(--app-muted)] mb-3">
                                     Create <code className="text-[var(--app-accent-text)]">if/then</code> rules that run automatically on your notes.
                                 </p>
                                 <Button
@@ -132,7 +132,7 @@ export function AutomationTab() {
 
             {!enabled && (
                 <div className="p-3 bg-[var(--app-raised)] border border-[var(--app-line)]/30 rounded-lg text-center">
-                    <p className="text-[12px] text-[var(--app-muted)]">
+                    <p className="text-ui-sm text-[var(--app-muted)]">
                         Enable automation to unlock smart features like auto-tagging, match suggestions, and conditional rules.
                     </p>
                 </div>

@@ -133,7 +133,7 @@ export function RelayDiscoverySection({settings, setSettings}: RelayDiscoverySec
                 icon={NetworkIcon}
             />
             <div className="space-y-4 max-w-lg">
-                <p className="text-[12px] text-[var(--app-muted)]">
+                <p className="text-ui-sm text-[var(--app-muted)]">
                     Discover and add Nostr relays from well-known lists. Relays are automatically sorted by health (latency + success rate).
                 </p>
 
@@ -147,7 +147,7 @@ export function RelayDiscoverySection({settings, setSettings}: RelayDiscoverySec
                         {isDiscovering ? 'Discovering...' : 'Discover Relays'}
                     </Button>
                     {lastDiscovered && (
-                        <span className="flex items-center gap-1 text-[12px] text-[var(--app-muted)] px-3 py-1.5 bg-[var(--app-raised)] rounded-lg">
+                        <span className="flex items-center gap-1 text-ui-sm text-[var(--app-muted)] px-3 py-1.5 bg-[var(--app-raised)] rounded-lg">
                             Last updated: {new Date(lastDiscovered).toLocaleTimeString()}
                         </span>
                     )}

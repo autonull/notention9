@@ -53,7 +53,7 @@ export function Toggle({
             </button>
             {label && (
                 <span
-                    className={`text-[12px] font-medium ${disabled ? 'text-[var(--app-faint)]' : 'text-[var(--app-text-secondary)]'} cursor-pointer`}
+                    className={`text-ui-sm font-medium ${disabled ? 'text-[var(--app-faint)]' : 'text-[var(--app-text-secondary)]'} cursor-pointer`}
                     onClick={!disabled ? () => onChange(!checked) : undefined}
                 >
                     {label}

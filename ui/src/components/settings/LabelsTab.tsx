@@ -130,14 +130,14 @@ export function LabelsTab() {
                                 onKeyDown={(e) => e.key === 'Enter' && handleCreateTag()}
                                 fullWidth={false}
                                 wrapperClassName="min-w-0 flex-1"
-                                className="h-[44px]"
+                                className="h-[2.75rem]"
                             />
-                            <Button onClick={handleCreateTag} variant="primary" size="md" touchTarget={false} icon={PlusIcon} className="h-[44px] shrink-0">
+                            <Button onClick={handleCreateTag} variant="primary" size="md" touchTarget={false} icon={PlusIcon} className="h-[2.75rem] shrink-0">
                                 Add
                             </Button>
                         </div>
 
-                        <p className="mt-2 text-[11px] text-[var(--app-faint)]">
+                        <p className="mt-2 text-ui-xs text-[var(--app-faint)]">
                             {sortedTags.length} label{sortedTags.length !== 1 ? 's' : ''} across {notes.length} note{notes.length !== 1 ? 's' : ''}. New labels open a page.
                         </p>
                     </div>
@@ -145,7 +145,7 @@ export function LabelsTab() {
                     <button
                         type="button"
                         onClick={openOntology}
-                        className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[12px] text-[var(--app-muted)] transition-colors hover:bg-[var(--app-hover)] hover:text-[var(--app-text-secondary)]"
+                        className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-ui-sm text-[var(--app-muted)] transition-colors hover:bg-[var(--app-hover)] hover:text-[var(--app-text-secondary)]"
                     >
                         <CogIcon className="h-3.5 w-3.5 shrink-0"/>
                         <span className="min-w-0 flex-1">Advanced: attributes, types, and relationships</span>
@@ -174,7 +174,7 @@ export function LabelsTab() {
                                                 onBlur={() => handleRenameTag(tag, editValue)}
                                                 onKeyDown={(e) => handleKeyDown(e, tag)}
                                                 autoFocus
-                                                className="h-8 flex-1 rounded-md border border-[var(--app-line)] bg-[var(--app-surface)] px-2 text-[13px] text-[var(--app-text)] focus:border-[var(--app-accent-line)] focus:outline-none"
+                                                className="h-8 flex-1 rounded-md border border-[var(--app-line)] bg-[var(--app-surface)] px-2 text-ui-md text-[var(--app-text)] focus:border-[var(--app-accent-line)] focus:outline-none"
                                             />
                                             <Button variant="ghost" size="sm" onClick={() => handleRenameTag(tag, editValue)} icon={CheckIcon} aria-label="Save"/>
                                             <Button variant="ghost" size="sm" onClick={handleCancelEdit} icon={XIcon} aria-label="Cancel"/>
@@ -183,8 +183,8 @@ export function LabelsTab() {
                                         <>
                                             <div className="flex items-center gap-3 flex-1 min-w-0">
                                                 <TagIcon className="h-3.5 w-3.5 shrink-0 text-[var(--app-faint)]"/>
-                                                <span className="truncate text-[13px] font-medium text-[var(--app-text-secondary)]">#{tag}</span>
-                                                <span className="rounded-md border border-[var(--app-line)] bg-[var(--app-raised)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--app-muted)]">
+                                                <span className="truncate text-ui-md font-medium text-[var(--app-text-secondary)]">#{tag}</span>
+                                                <span className="rounded-md border border-[var(--app-line)] bg-[var(--app-raised)] px-1.5 py-0.5 text-ui-xs font-medium text-[var(--app-muted)]">
                                                     {count} note{count !== 1 ? 's' : ''}
                                                 </span>
                                             </div>

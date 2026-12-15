@@ -22,7 +22,7 @@ export function MatchStrengthBar({matched, required, missingKeys = [], summary}:
     const filled = required <= MAX_SEGMENTS ? matched : Math.round(segments * matched / required);
     return (
         <div className="mt-1 flex items-center gap-1.5" data-testid="match-strength">
-            <span role="img" aria-label={`Matched ${matched} of ${required} requirements`} className="flex items-center gap-[3px]">
+            <span role="img" aria-label={`Matched ${matched} of ${required} requirements`} className="flex items-center gap-[0.1875rem]">
                 {Array.from({length: segments}, (_, index) => (
                     <span
                         key={index}
@@ -31,9 +31,9 @@ export function MatchStrengthBar({matched, required, missingKeys = [], summary}:
                     />
                 ))}
             </span>
-            <span className="text-[11px] tabular-nums text-[var(--app-muted)]">{matched}/{required}</span>
+            <span className="text-ui-xs tabular-nums text-[var(--app-muted)]">{matched}/{required}</span>
             {missingKeys.length > 0 && (
-                <span className="truncate text-[11px] text-[var(--app-muted)]">missing {missingKeys.slice(0, 2).join(', ')}</span>
+                <span className="truncate text-ui-xs text-[var(--app-muted)]">missing {missingKeys.slice(0, 2).join(', ')}</span>
             )}
             {summary && <span className="sr-only" data-testid="match-summary">{summary}</span>}
         </div>

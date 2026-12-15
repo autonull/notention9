@@ -76,20 +76,20 @@ export const colors = {
 } as const;
 
 export const spacing = {
-  // Base unit: 4px
+  // Base unit: 0.25rem
   0: '0',
-  1: '0.25rem',  // 4px
-  2: '0.5rem',   // 8px
-  3: '0.75rem',  // 12px
-  4: '1rem',     // 16px
-  5: '1.25rem',  // 20px
-  6: '1.5rem',   // 24px
-  8: '2rem',     // 32px
-  10: '2.5rem',  // 40px
-  12: '3rem',    // 48px
-  16: '4rem',    // 64px
-  20: '5rem',    // 80px
-  24: '6rem',    // 96px
+  1: '0.25rem',
+  2: '0.5rem',
+  3: '0.75rem',
+  4: '1rem',
+  5: '1.25rem',
+  6: '1.5rem',
+  8: '2rem',
+  10: '2.5rem',
+  12: '3rem',
+  16: '4rem',
+  20: '5rem',
+  24: '6rem',
 } as const;
 
 export const borderRadius = {
@@ -112,7 +112,7 @@ export const shadows = {
   xl: 'shadow-xl',
   '2xl': 'shadow-2xl',
   inner: 'shadow-inner',
-  focus: 'shadow-[0_0_0_3px_rgb(59_130_246/0.4)]',
+  focus: 'shadow-[0_0_0_0.1875rem_rgb(59_130_246/0.4)]',
 } as const;
 
 export const typography = {
@@ -121,14 +121,14 @@ export const typography = {
     mono: 'font-mono',
   },
   fontSize: {
-    xs: 'text-xs',      // 12px
-    sm: 'text-sm',      // 14px
-    base: 'text-base',  // 16px
-    lg: 'text-lg',      // 18px
-    xl: 'text-xl',      // 20px
-    '2xl': 'text-2xl',  // 24px
-    '3xl': 'text-3xl',  // 30px
-    '4xl': 'text-4xl',  // 36px
+    xs: 'text-xs',
+    sm: 'text-sm',
+    base: 'text-base',
+    lg: 'text-lg',
+    xl: 'text-xl',
+    '2xl': 'text-2xl',
+    '3xl': 'text-3xl',
+    '4xl': 'text-4xl',
   },
   fontWeight: {
     normal: 'font-normal',
@@ -183,11 +183,11 @@ export const zIndex = {
 } as const;
 
 export const breakpoints = {
-  sm: '640px',
-  md: '768px',
-  lg: '1024px',
-  xl: '1280px',
-  '2xl': '1536px',
+  sm: '40rem',
+  md: '48rem',
+  lg: '64rem',
+  xl: '80rem',
+  '2xl': '96rem',
 } as const;
 
 export const iconSizes = {
@@ -199,9 +199,9 @@ export const iconSizes = {
 } as const;
 
 export const touchTarget = {
-  sm: 'min-h-[40px] min-w-[40px]',
-  default: 'min-h-[44px] min-w-[44px]',
-  lg: 'min-h-[48px] min-w-[48px]',
+  sm: 'min-h-[2.5rem] min-w-[2.5rem]',
+  default: 'min-h-[2.75rem] min-w-[2.75rem]',
+  lg: 'min-h-[3rem] min-w-[3rem]',
 } as const;
 
 export const animation = {
@@ -218,11 +218,11 @@ export const animation = {
 // Component-specific token compositions
 export const componentTokens = {
   button: {
-    base: "inline-flex select-none items-center justify-center gap-2 rounded-[9px] border border-transparent font-medium leading-none transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-accent)]/45 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--app-bg)] disabled:pointer-events-none disabled:opacity-50",
+    base: "inline-flex select-none items-center justify-center gap-2 rounded-[0.5625rem] border border-transparent font-medium leading-none transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-accent)]/45 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--app-bg)] disabled:pointer-events-none disabled:opacity-50",
     sizes: {
       xs: "h-7 px-2.5 text-xs",
-      sm: "h-8 px-3 text-[13px]",
-      md: "h-9 px-3.5 text-[13px]",
+      sm: "h-8 px-3 text-ui-md",
+      md: "h-9 px-3.5 text-ui-md",
       lg: "h-10 px-4 text-sm",
     },
     variants: {
@@ -237,7 +237,7 @@ export const componentTokens = {
     loading: "cursor-wait",
   },
   iconButton: {
-    base: "inline-flex select-none items-center justify-center rounded-[9px] border border-transparent transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-accent)]/45 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--app-bg)] disabled:pointer-events-none disabled:opacity-50",
+    base: "inline-flex select-none items-center justify-center rounded-[0.5625rem] border border-transparent transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-accent)]/45 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--app-bg)] disabled:pointer-events-none disabled:opacity-50",
     sizes: {
       xs: "h-6 w-6",
       sm: "h-8 w-8",
@@ -255,8 +255,8 @@ export const componentTokens = {
     disabled: "opacity-50",
   },
   input: {
-    base: "w-full rounded-[9px] border border-[var(--app-line)] bg-[var(--app-surface)] text-[var(--app-text)] transition-colors placeholder:text-[var(--app-faint)] focus:border-[var(--app-accent-line)] focus:outline-none focus:ring-[3px] focus:ring-[var(--app-accent-soft)] disabled:opacity-50",
-    padding: "h-9 px-3 text-[13px]",
+    base: "w-full rounded-[0.5625rem] border border-[var(--app-line)] bg-[var(--app-surface)] text-[var(--app-text)] transition-colors placeholder:text-[var(--app-faint)] focus:border-[var(--app-accent-line)] focus:outline-none focus:ring-[0.1875rem] focus:ring-[var(--app-accent-soft)] disabled:opacity-50",
+    padding: "h-9 px-3 text-ui-md",
     label: "mb-1.5 block text-xs font-medium text-[var(--app-muted)]",
     error: "border-red-500/60 focus:border-red-500 focus:ring-red-500/15",
     errorText: "mt-1.5 text-xs text-red-400",
@@ -283,9 +283,9 @@ export const componentTokens = {
   badge: {
     base: "inline-flex items-center gap-1 border font-medium leading-none",
     sizes: {
-      xs: "px-1.5 py-1 text-[11px]",
-      sm: "px-1.5 py-1 text-[11px]",
-      md: "px-2 py-1 text-[11px]",
+      xs: "px-1.5 py-1 text-ui-xs",
+      sm: "px-1.5 py-1 text-ui-xs",
+      md: "px-2 py-1 text-ui-xs",
     },
     variants: {
       default: "border-[var(--app-line)] bg-[var(--app-raised)] text-[var(--app-muted)]",

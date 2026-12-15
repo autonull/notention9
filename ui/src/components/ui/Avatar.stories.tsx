@@ -89,7 +89,7 @@ export const ExtraSmall: Story = {
 
 export const AllSizes: Story = {
   render: () => (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
       <Avatar name="XS" size="xs" />
       <Avatar name="SM" size="sm" />
       <Avatar name="MD" size="md" />
@@ -149,7 +149,7 @@ export const WithStatusAway: Story = {
 
 export const StatusPositions: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: '24px', alignItems: 'center' }}>
+    <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
       <Avatar name="BR" status="online" statusPosition="bottom-right" size="lg" />
       <Avatar name="BL" status="online" statusPosition="bottom-left" size="lg" />
       <Avatar name="TR" status="online" statusPosition="top-right" size="lg" />
@@ -189,7 +189,7 @@ export const SpecialCharacters: Story = {
 
 export const UserList: Story = {
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', width: '300px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', width: '18.75rem' }}>
       {[
         { name: 'Alice Cooper', status: 'online' as const },
         { name: 'Bob Dylan', status: 'offline' as const },
@@ -197,11 +197,11 @@ export const UserList: Story = {
         { name: 'David Bowie', status: 'away' as const },
         { name: 'Eve Cassidy', status: 'online' as const },
       ].map((user, i) => (
-        <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '8px', borderRadius: '8px', background: '#f5f5f5' }}>
+        <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.5rem', borderRadius: '0.5rem', background: '#f5f5f5' }}>
           <Avatar name={user.name} status={user.status} size="md" />
           <div>
             <div style={{ fontWeight: 500 }}>{user.name}</div>
-            <div style={{ fontSize: '12px', color: '#666', textTransform: 'capitalize' }}>{user.status}</div>
+            <div style={{ fontSize: '0.75rem', color: '#666', textTransform: 'capitalize' }}>{user.status}</div>
           </div>
         </div>
       ))}

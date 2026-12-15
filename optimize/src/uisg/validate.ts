@@ -291,7 +291,7 @@ export const ContextProfilesSchema = z.object({
 
 export const ThemeSchema = z.object({
     accent: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
-    radius: z.string().regex(/^\d+px$/),
+    radius: z.string().regex(/^(\d+(?:\.\d+)?(px|rem|em)|0)$/),
     font: z.string().min(1),
 });
 

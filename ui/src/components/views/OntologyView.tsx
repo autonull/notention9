@@ -107,8 +107,8 @@ export function OntologyView() {
 
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                        <h2 className="text-[18px] font-semibold tracking-[-0.01em] text-[var(--app-text)]">Ontology</h2>
-                        <p className="text-[12px] text-[var(--app-muted)]">
+                        <h2 className="text-ui-2xl font-semibold tracking-[-0.01em] text-[var(--app-text)]">Ontology</h2>
+                        <p className="text-ui-sm text-[var(--app-muted)]">
                             The shared vocabulary of your network, built from the details in your notes.
                         </p>
                     </div>
@@ -116,7 +116,7 @@ export function OntologyView() {
                     <div className="flex items-center gap-2">
                         {safeActiveTab === 'graph' && (
                             <div className="flex items-center gap-2 mr-2">
-                                <span className="hidden text-[11px] text-[var(--app-muted)] sm:inline">Edit mode</span>
+                                <span className="hidden text-ui-xs text-[var(--app-muted)] sm:inline">Edit mode</span>
                                 <Toggle testId="ontology-edit-toggle" checked={isEditing} onChange={() => setIsEditing(p => !p)}/>
                             </div>
                         )}
@@ -165,15 +165,15 @@ export function OntologyView() {
                         <div className="flex gap-3 rounded-lg border border-[var(--app-accent-line)] bg-[var(--app-accent-soft)] p-3">
                             <SparklesIcon className="h-4 w-4 shrink-0 text-[var(--app-accent-text)]" />
                             <div>
-                                <h3 className="text-[13px] font-medium text-[var(--app-text)]">Learned attributes</h3>
-                                <p className="text-[12px] leading-5 text-[var(--app-muted)]">
+                                <h3 className="text-ui-md font-medium text-[var(--app-text)]">Learned attributes</h3>
+                                <p className="text-ui-sm leading-5 text-[var(--app-muted)]">
                                     The system observes your usage and suggests new attributes to add to the ontology.
                                 </p>
                             </div>
                         </div>
 
                         {suggestions.length === 0 ? (
-                            <div className="py-10 text-center text-[12px] text-[var(--app-muted)]">
+                            <div className="py-10 text-center text-ui-sm text-[var(--app-muted)]">
                                 No suggestions yet. Start using new properties in your notes!
                             </div>
                         ) : (

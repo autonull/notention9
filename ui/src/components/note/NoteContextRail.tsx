@@ -68,9 +68,9 @@ function RailSectionHeader({id, label, count, open, onToggle}: {
             className="flex w-full items-center gap-1.5 px-3 py-2.5 text-left transition-colors hover:bg-[var(--app-hover)]"
         >
             <ChevronRightIcon className={cn('h-3.5 w-3.5 shrink-0 text-[var(--app-faint)] transition-transform', open && 'rotate-90')}/>
-            <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--app-muted)]">{label}</span>
+            <span className="text-ui-xs font-semibold uppercase tracking-[0.08em] text-[var(--app-muted)]">{label}</span>
             {count !== undefined && count > 0 && (
-                <span className="text-[11px] tabular-nums text-[var(--app-muted)]">{count}</span>
+                <span className="text-ui-xs tabular-nums text-[var(--app-muted)]">{count}</span>
             )}
         </button>
     );
@@ -214,7 +214,7 @@ export function NoteContextRail({
                                         <NextStepStrip note={note} model={model} onOpenDrawer={onOpenDrawer}/>
                                         {!model.topNextStep && !model.nextSteps.some(step => step.state === 'stale') && (
                                             <div className="space-y-2 px-1 py-2">
-                                                <p className="text-[12px] leading-5 text-[var(--app-muted)]">No next step yet.</p>
+                                                <p className="text-ui-sm leading-5 text-[var(--app-muted)]">No next step yet.</p>
                                                 {onAddDetail && (
                                                     <Button size="xs" variant="secondary" onClick={onAddDetail}>
                                                         Add detail
@@ -227,7 +227,7 @@ export function NoteContextRail({
 
                                 {section.id === 'matches' && (
                                     <div className="space-y-2" data-testid="note-matches">
-                                        <p className="px-1 text-[11px] leading-4 text-[var(--app-muted)]">
+                                        <p className="px-1 text-ui-xs leading-4 text-[var(--app-muted)]">
                                             <span data-testid="note-status" data-status={note.status ?? 'open'}>
                                                 Status · {note.status ?? 'open'}
                                             </span>
@@ -243,7 +243,7 @@ export function NoteContextRail({
                                         {missingDetailKey && !missingDetailDismissed && matches.length === 0 && (
                                             <div
                                                 data-testid="missing-detail-prompt"
-                                                className="flex items-start justify-between gap-2 rounded-lg border border-[var(--color-info-line)] bg-[var(--color-info-bg)] px-2.5 py-2 text-[11px] leading-4 text-[var(--color-info-text)]"
+                                                className="flex items-start justify-between gap-2 rounded-lg border border-[var(--color-info-line)] bg-[var(--color-info-bg)] px-2.5 py-2 text-ui-xs leading-4 text-[var(--color-info-text)]"
                                             >
                                                 <span>
                                                     Add <span className="font-semibold">{missingDetailKey}</span> to improve matching
@@ -272,7 +272,7 @@ export function NoteContextRail({
                                         )}
 
                                         {matches.length === 0 ? (
-                                            <div className="flex items-start gap-2 px-1 py-3 text-[12px] leading-5 text-[var(--app-muted)]">
+                                            <div className="flex items-start gap-2 px-1 py-3 text-ui-sm leading-5 text-[var(--app-muted)]">
                                                 <SparklesIcon className="mt-0.5 h-3.5 w-3.5 shrink-0"/>
                                                 <span>No matches yet.</span>
                                             </div>
@@ -321,7 +321,7 @@ export function NoteContextRail({
                                     <div className="space-y-3" data-testid="note-replies">
                                         <div className="space-y-2">
                                             {replies.length === 0 ? (
-                                                <p className="px-1 py-2 text-[12px] text-[var(--app-muted)]">No replies yet.</p>
+                                                <p className="px-1 py-2 text-ui-sm text-[var(--app-muted)]">No replies yet.</p>
                                             ) : replies.map(item => (
                                                 <button
                                                     key={item.id}
@@ -329,8 +329,8 @@ export function NoteContextRail({
                                                     onClick={() => onNavigateToNote(item.id)}
                                                     className="w-full rounded-lg border border-[var(--app-line)] bg-[var(--app-surface)] p-2.5 text-left transition-colors hover:border-[var(--app-line-strong)]"
                                                 >
-                                                    <span className="block truncate text-[12px] font-medium text-[var(--app-text-secondary)]">{item.title || 'Untitled reply'}</span>
-                                                    <span className="mt-0.5 block line-clamp-2 text-[11px] leading-4 text-[var(--app-muted)]">{getTextFromHtml(item.content)}</span>
+                                                    <span className="block truncate text-ui-sm font-medium text-[var(--app-text-secondary)]">{item.title || 'Untitled reply'}</span>
+                                                    <span className="mt-0.5 block line-clamp-2 text-ui-xs leading-4 text-[var(--app-muted)]">{getTextFromHtml(item.content)}</span>
                                                 </button>
                                             ))}
                                         </div>
@@ -377,8 +377,8 @@ export function NoteContextRail({
                     className="flex w-full items-center gap-1.5 px-3 py-2.5 text-left transition-colors hover:bg-[var(--app-hover)]"
                 >
                     <ChatIcon className="h-3.5 w-3.5 shrink-0 text-[var(--app-faint)]"/>
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--app-muted)]">Chat</span>
-                    <span className="min-w-0 flex-1 truncate text-[11px] text-[var(--app-muted)]">{chatSubtitle}</span>
+                    <span className="text-ui-xs font-semibold uppercase tracking-[0.08em] text-[var(--app-muted)]">Chat</span>
+                    <span className="min-w-0 flex-1 truncate text-ui-xs text-[var(--app-muted)]">{chatSubtitle}</span>
                     <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[var(--app-faint)]"/>
                 </button>
             </div>

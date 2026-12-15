@@ -246,7 +246,7 @@ export function RevisionsTab({ userId = 'default-user' }: RevisionsTabProps) {
                                             </code>
                                             {getStatusBadge(revision.status)}
                                         </div>
-                                        <div className="flex items-center gap-3 text-[12px] text-[var(--app-muted)]">
+                                        <div className="flex items-center gap-3 text-ui-sm text-[var(--app-muted)]">
                                             <span>Author: {revision.author}</span>
                                             <span>Created: {formatDate(revision.createdAt)}</span>
                                             {revision.consentedAt && (
@@ -260,7 +260,7 @@ export function RevisionsTab({ userId = 'default-user' }: RevisionsTabProps) {
 
                                     {/* Resolution Reason (B4.2) */}
                                     {revision.reason && (
-                                        <div className="flex items-center gap-2 text-[13px] text-[var(--app-text-secondary)]">
+                                        <div className="flex items-center gap-2 text-ui-md text-[var(--app-text-secondary)]">
                                             <span className="text-[var(--app-muted)]">Reason:</span>
                                             <code className="bg-[var(--app-surface)] px-2 py-1 rounded text-xs">{formatReason(revision.reason)}</code>
                                         </div>

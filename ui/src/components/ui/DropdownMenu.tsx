@@ -80,7 +80,7 @@ export function DropdownMenu({trigger, items, align = 'right', className = ''}: 
                             onClick={() => !item.disabled && handleItemClick(item.onClick)}
                             disabled={item.disabled}
                             className={`
-                                flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] transition-colors
+                                flex w-full items-center gap-2 px-3 py-2 text-left text-ui-md transition-colors
                                 ${item.disabled ? 'cursor-not-allowed opacity-30' : 'hover:bg-[var(--app-hover)]'}
                                 ${item.variant === 'danger' ? 'text-[var(--color-error)] hover:bg-red-500/10' : 'text-[var(--app-text-secondary)] hover:text-[var(--app-text)]'}
                             `}

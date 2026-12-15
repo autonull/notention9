@@ -74,7 +74,7 @@ export function PropertyChip({node}: PropertyViewProps) {
             role="button"
             tabIndex={0}
             aria-label={`Edit detail ${name} ${operator} ${value}`}
-            className={`node-property mx-0.5 inline-flex max-w-full cursor-pointer select-none items-center gap-1 rounded-md border px-1.5 py-0.5 align-baseline text-[12px] leading-5 transition-colors ${stateClasses}`}
+            className={`node-property mx-0.5 inline-flex max-w-full cursor-pointer select-none items-center gap-1 rounded-md border px-1.5 py-0.5 align-baseline text-ui-sm leading-5 transition-colors ${stateClasses}`}
             data-property-id={propertyId ?? undefined}
             onPointerDown={(event: React.PointerEvent) => {
                 event.preventDefault();

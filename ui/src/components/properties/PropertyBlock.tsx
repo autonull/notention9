@@ -241,7 +241,7 @@ export function PropertyBlock({
                                 <ThumbsDownIcon className="w-3.5 h-3.5" />
                             </button>
                         </div>
-                        {isValid(property) && <div className="w-1.5 h-1.5 rounded-full bg-[var(--color-success)]/50 shadow-[0_0_4px_rgba(34,197,94,0.5)]"></div>}
+                        {isValid(property) && <div className="w-1.5 h-1.5 rounded-full bg-[var(--color-success)]/50 shadow-[0_0_0.25rem_rgba(34,197,94,0.5)]"></div>}
                         <button
                             className="p-1 text-[var(--app-muted)] hover:text-[var(--color-error-text)] hover:bg-[var(--color-error-bg)] rounded transition-colors"
                             onClick={(e) => {
@@ -330,7 +330,7 @@ export function PropertyBlock({
                     </div>
 
                     <div className="flex gap-2">
-                        <div className="w-[100px] flex-shrink-0">
+                        <div className="w-[6.25rem] flex-shrink-0">
                             <OperatorDropdown
                                 value={property.operator}
                                 options={getValidOperators(property.key, ontology)}

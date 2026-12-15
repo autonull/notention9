@@ -42,7 +42,7 @@ export function SharedErrorState({
         inline: 'flex items-center gap-2 px-3 py-2 rounded-lg bg-[var(--color-error-bg)] border border-[var(--color-error-line)] text-[var(--color-error-text)]',
         card: 'flex flex-col items-center justify-center gap-3 p-6 rounded-xl border border-[var(--color-error-line)] bg-[var(--color-error-bg)] text-[var(--color-error-text)] max-w-md',
         toast: 'flex items-center gap-3 px-4 py-3 rounded-lg border border-[var(--color-error-line)] bg-[var(--color-error-bg)] text-[var(--color-error-text)] shadow-[var(--app-shadow)] animate-slide-in-up',
-        page: 'flex flex-col items-center justify-center gap-4 px-6 py-12 text-center min-h-[300px]',
+        page: 'flex flex-col items-center justify-center gap-4 px-6 py-12 text-center min-h-[18.75rem]',
     };
 
     const iconStyles = {

@@ -60,7 +60,7 @@ export const SuggestionList = forwardRef((props: SuggestionListProps, ref) => {
     }
 
     return (
-        <div className="z-50 min-w-[200px] overflow-hidden rounded-xl border border-[var(--app-line)] bg-[var(--app-panel)] shadow-[var(--app-shadow)]">
+        <div className="z-50 min-w-[12.5rem] overflow-hidden rounded-xl border border-[var(--app-line)] bg-[var(--app-panel)] shadow-[var(--app-shadow)]">
             {props.items.map((item, index) => (
                 <button
                     key={`${item.label}-${index}`}
@@ -73,11 +73,11 @@ export const SuggestionList = forwardRef((props: SuggestionListProps, ref) => {
                     )}
                     onClick={() => selectItem(index)}
                 >
-                    <div className={cn('text-[13px] font-medium', index === selectedIndex ? 'text-[var(--app-text)]' : 'text-[var(--app-text-secondary)]')}>
+                    <div className={cn('text-ui-md font-medium', index === selectedIndex ? 'text-[var(--app-text)]' : 'text-[var(--app-text-secondary)]')}>
                         {item.label}
                     </div>
                     {item.description && (
-                        <div className="text-[11px] text-[var(--app-muted)]">
+                        <div className="text-ui-xs text-[var(--app-muted)]">
                             {item.description}
                         </div>
                     )}

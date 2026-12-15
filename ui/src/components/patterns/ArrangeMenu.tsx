@@ -87,7 +87,7 @@ export function ArrangeMenu({
                 aria-expanded={isOpen}
                 aria-label={`Arrange notes: ${browseModeLabel(mode)}, ${sortOrderLabel(sortOrder)}${activeOrder?.direction ? `, ${activeOrder.direction === 'asc' ? 'ascending' : 'descending'}` : ''}`}
                 data-testid="arrange-trigger"
-                className="inline-flex h-7 max-w-full items-center gap-1 rounded-md border border-[var(--app-line)] bg-[var(--app-surface)] px-2 text-[12px] font-medium text-[var(--app-text-secondary)] transition-colors hover:border-[var(--app-line-strong)] hover:text-[var(--app-text)]"
+                className="inline-flex h-7 max-w-full items-center gap-1 rounded-md border border-[var(--app-line)] bg-[var(--app-surface)] px-2 text-ui-sm font-medium text-[var(--app-text-secondary)] transition-colors hover:border-[var(--app-line-strong)] hover:text-[var(--app-text)]"
             >
                 <span className="truncate">{browseModeLabel(mode)} · {sortOrderLabel(sortOrder)}</span>
                 {DirectionIcon && <DirectionIcon className="h-3 w-3 shrink-0 text-[var(--app-faint)]"/>}
@@ -113,7 +113,7 @@ export function ArrangeMenu({
                                         aria-pressed={mode === option.id}
                                         onClick={() => chooseMode(option.id)}
                                         className={cn(
-                                            'flex h-8 items-center gap-1.5 rounded-md px-2 text-[12px] font-medium transition-colors',
+                                            'flex h-8 items-center gap-1.5 rounded-md px-2 text-ui-sm font-medium transition-colors',
                                             mode === option.id
                                                 ? 'bg-[var(--app-hover)] text-[var(--app-text)]'
                                                 : 'text-[var(--app-muted)] hover:bg-[var(--app-hover)] hover:text-[var(--app-text-secondary)]'
@@ -136,7 +136,7 @@ export function ArrangeMenu({
                                     aria-pressed={sortOrder === option.id}
                                     onClick={() => choose(() => onSortOrderChange(option.id))}
                                     className={cn(
-                                        'flex h-7 items-center rounded-md px-2 text-left text-[11px] font-medium transition-colors',
+                                        'flex h-7 items-center rounded-md px-2 text-left text-ui-xs font-medium transition-colors',
                                         sortOrder === option.id
                                             ? 'bg-[var(--app-hover)] text-[var(--app-text)]'
                                             : 'text-[var(--app-muted)] hover:bg-[var(--app-hover)] hover:text-[var(--app-text-secondary)]'
@@ -165,7 +165,7 @@ export function ArrangeMenu({
                                         aria-pressed={group === option.id}
                                         onClick={() => choose(() => onGroupChange(option.id as NotesGroup))}
                                         className={cn(
-                                            'h-7 rounded-md px-2 text-[11px] font-medium transition-colors',
+                                            'h-7 rounded-md px-2 text-ui-xs font-medium transition-colors',
                                             group === option.id
                                                 ? 'bg-[var(--app-hover)] text-[var(--app-text)]'
                                                 : 'text-[var(--app-muted)] hover:bg-[var(--app-hover)] hover:text-[var(--app-text-secondary)]'
@@ -186,7 +186,7 @@ export function ArrangeMenu({
 function ArrangeSection({label, children}: {label: string; children: React.ReactNode}) {
     return (
         <section className="border-b border-[var(--app-line)] px-1 py-2 last:border-b-0">
-            <h3 className="mb-1 px-1 text-[11px] font-medium text-[var(--app-faint)]">{label}</h3>
+            <h3 className="mb-1 px-1 text-ui-xs font-medium text-[var(--app-faint)]">{label}</h3>
             {children}
         </section>
     );

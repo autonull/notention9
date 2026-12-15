@@ -174,7 +174,7 @@ export function DataTab() {
             )}
 
             <div className="border-t border-[var(--app-line)] pt-6">
-                <p className="text-[12px] text-[var(--app-muted)] mb-4">
+                <p className="text-ui-sm text-[var(--app-muted)] mb-4">
                     Your notes and settings are stored locally in your browser&apos;s
                     IndexedDB. Clearing data is irreversible.
                 </p>

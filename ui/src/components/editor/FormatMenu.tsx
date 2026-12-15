@@ -35,7 +35,7 @@ export function FormatMenu({onFormat}: {onFormat?: ((action: FormatAction) => vo
                     aria-label="Text style"
                     title="Text style"
                     aria-haspopup="menu"
-                    className="inline-flex h-8 items-center justify-center rounded-[9px] px-2 text-[13px] font-semibold text-[var(--app-muted)] transition-colors hover:bg-[var(--app-hover)] hover:text-[var(--app-text)]"
+                    className="inline-flex h-8 items-center justify-center rounded-[0.5625rem] px-2 text-ui-md font-semibold text-[var(--app-muted)] transition-colors hover:bg-[var(--app-hover)] hover:text-[var(--app-text)]"
                 >
                     Aa
                 </button>

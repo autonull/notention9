@@ -103,23 +103,23 @@ export function MatchItem({
         >
             <div className="min-w-0">
                 {note.title && (
-                    <h4 className="truncate text-[13px] font-semibold leading-4 text-[var(--app-text)]">{note.title}</h4>
+                    <h4 className="truncate text-ui-md font-semibold leading-4 text-[var(--app-text)]">{note.title}</h4>
                 )}
                 {standardSummary && requiredCount > 0 ? (
                     <div className="mt-1 flex items-center gap-1.5" data-testid="match-strength">
-                        <span role="img" aria-label={`Matched ${matchedCount} of ${requiredCount} requirements`} className="flex items-center gap-[3px]">
+                        <span role="img" aria-label={`Matched ${matchedCount} of ${requiredCount} requirements`} className="flex items-center gap-[0.1875rem]">
                             {Array.from({length: strengthSegments}, (_, index) => (
                                 <span key={index} aria-hidden="true" className={cn('h-1.5 w-2.5 rounded-full', index < strengthFilled ? 'bg-[var(--app-accent)]' : 'bg-[var(--app-line-strong)]')} />
                             ))}
                         </span>
-                        <span className="text-[11px] tabular-nums text-[var(--app-muted)]">{matchedCount}/{requiredCount}</span>
+                        <span className="text-ui-xs tabular-nums text-[var(--app-muted)]">{matchedCount}/{requiredCount}</span>
                         {missingKeys.length > 0 && (
-                            <span className="truncate text-[11px] text-[var(--app-muted)]">missing {missingKeys.slice(0, 2).join(', ')}</span>
+                            <span className="truncate text-ui-xs text-[var(--app-muted)]">missing {missingKeys.slice(0, 2).join(', ')}</span>
                         )}
                         <span className="sr-only" data-testid="match-summary">{why}</span>
                     </div>
                 ) : why && (
-                    <p className="mt-1 line-clamp-1 text-[11px] leading-4 text-[var(--app-muted)]" data-testid="match-summary">{why}</p>
+                    <p className="mt-1 line-clamp-1 text-ui-xs leading-4 text-[var(--app-muted)]" data-testid="match-summary">{why}</p>
                 )}
             </div>
 
@@ -159,7 +159,7 @@ export function MatchItem({
             </div>
 
             {showExplanation && (
-                <div id="match-item-explanation-details" data-testid="match-item-explanation-details" className="mt-3 w-full p-3 rounded bg-[var(--app-raised)] text-[11px] text-[var(--app-text-secondary)]">
+                <div id="match-item-explanation-details" data-testid="match-item-explanation-details" className="mt-3 w-full p-3 rounded bg-[var(--app-raised)] text-ui-xs text-[var(--app-text-secondary)]">
                     <div className="mb-1 flex items-center gap-2 text-[var(--app-muted)]">
                         <span>Score: {Math.round(result.score * 100)}%</span>
                         <span aria-hidden="true">·</span>

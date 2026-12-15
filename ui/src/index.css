@@ -58,7 +58,7 @@
 .suggestion-note {
     color: var(--app-accent);
     text-decoration: underline;
-    text-underline-offset: 2px;
+    text-underline-offset: 0.125rem;
     cursor: pointer;
 }
 
@@ -115,7 +115,7 @@
 }
 
 .ProseMirror blockquote {
-    border-left: 2px solid var(--app-line-strong);
+    border-left: 0.125rem solid var(--app-line-strong);
     padding-left: 0.9rem;
     color: var(--app-muted);
     margin: 0.75rem 0;
@@ -132,7 +132,7 @@
 
 .ProseMirror pre {
     background: var(--app-surface);
-    border: 1px solid var(--app-line);
+    border: 0.0625rem solid var(--app-line);
     color: var(--app-text-secondary);
     padding: 0.85rem 1rem;
     border-radius: 0.6rem;
@@ -146,13 +146,13 @@
 
 .ProseMirror hr {
     border: 0;
-    border-top: 1px solid var(--app-line);
+    border-top: 0.0625rem solid var(--app-line);
     margin: 1.75rem 0;
 }
 
 .ProseMirror u {
     text-decoration: underline;
-    text-underline-offset: 2px;
+    text-underline-offset: 0.125rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -176,20 +176,20 @@ html.reduced-motion *, html.reduced-motion *::before, html.reduced-motion *::aft
 }
 
 @media (prefers-contrast: high) {
-    :focus-visible { outline-width: 3px; outline-color: #fff; }
+    :focus-visible { outline-width: 0.1875rem; outline-color: #fff; }
 }
 
-html.high-contrast :focus-visible { outline-width: 3px; outline-color: #fff; }
+html.high-contrast :focus-visible { outline-width: 0.1875rem; outline-color: #fff; }
 
 /* Touch targets grow only under coarse pointers — see theme.css. These
-   rules were unconditional (TODO50 #23): every Button rendered ≥48px tall
+   rules were unconditional (TODO50 #23): every Button rendered ≥3rem tall
    on desktop, defeating token sizing (the chunky Respond buttons). */
 @media (pointer: coarse) {
-    .touch-target-sm { min-height: 36px; min-width: 36px; }
+    .touch-target-sm { min-height: 2.25rem; min-width: 2.25rem; }
 }
 
 .sr-only {
-    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    position: absolute; width: 0.0625rem; height: 0.0625rem; padding: 0; margin: -0.0625rem;
     overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0;
 }
 
@@ -211,10 +211,10 @@ html.high-contrast :focus-visible { outline-width: 3px; outline-color: #fff; }
 [dir="rtl"] .text-right { text-align: left; }
 [dir="rtl"] .ml-auto { margin-left: 0; margin-right: auto; }
 [dir="rtl"] .mr-auto { margin-right: 0; margin-left: auto; }
-[dir="rtl"] .border-r { border-right-width: 0; border-left-width: 1px; }
-[dir="rtl"] .border-l { border-left-width: 0; border-right-width: 1px; }
-[dir="rtl"] .border-l-2 { border-left-width: 0; border-right-width: 2px; }
-[dir="rtl"] .border-r-2 { border-right-width: 0; border-left-width: 2px; }
+[dir="rtl"] .border-r { border-right-width: 0; border-left-width: 0.0625rem; }
+[dir="rtl"] .border-l { border-left-width: 0; border-right-width: 0.0625rem; }
+[dir="rtl"] .border-l-2 { border-left-width: 0; border-right-width: 0.125rem; }
+[dir="rtl"] .border-r-2 { border-right-width: 0; border-left-width: 0.125rem; }
 [dir="rtl"] .rounded-l-lg { border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: var(--radius-lg, 0.5rem); border-bottom-right-radius: var(--radius-lg, 0.5rem); }
 [dir="rtl"] .rounded-r-lg { border-top-right-radius: 0; border-bottom-right-radius: 0; border-top-left-radius: var(--radius-lg, 0.5rem); border-bottom-left-radius: var(--radius-lg, 0.5rem); }
 /* Pinned inline-start icons flip to the inline-end in RTL. */
@@ -242,14 +242,14 @@ html.high-contrast :focus-visible { outline-width: 3px; outline-color: #fff; }
 
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes fade-in-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes slide-in-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes slide-in-down { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes slide-in-left { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
-@keyframes slide-in-right { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes fade-in-up { from { opacity: 0; transform: translateY(0.5rem); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slide-in-up { from { opacity: 0; transform: translateY(1.25rem); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slide-in-down { from { opacity: 0; transform: translateY(-1.25rem); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slide-in-left { from { opacity: 0; transform: translateX(-1.25rem); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slide-in-right { from { opacity: 0; transform: translateX(1.25rem); } to { opacity: 1; transform: translateX(0); } }
 @keyframes scale-in { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
 @keyframes pulse-subtle { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
-@keyframes slide-down { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slide-down { from { opacity: 0; transform: translateY(-0.5rem); } to { opacity: 1; transform: translateY(0); } }
 
 .animate-fade-in { animation: fade-in 0.2s ease-out; }
 .animate-fade-in-up { animation: fade-in-up 0.3s ease-out; }
@@ -269,7 +269,7 @@ html.high-contrast :focus-visible { outline-width: 3px; outline-color: #fff; }
 
 /* NoteContextRail dense variant */
 .note-rail-dense {
-    --rail-width: 280px;
+    --rail-width: 17.5rem;
 }
 
 .note-rail-dense .custom-scrollbar {
@@ -300,12 +300,12 @@ html.high-contrast :focus-visible { outline-width: 3px; outline-color: #fff; }
     padding-inline: 0.375rem;
 }
 
-.note-rail-dense .text-\[11px\] {
-    font-size: 10px;
+.note-rail-dense .text-\[0.6875rem\] {
+    font-size: 0.625rem;
 }
 
-.note-rail-dense .text-\[12px\] {
-    font-size: 11px;
+.note-rail-dense .text-\[0.75rem\] {
+    font-size: 0.6875rem;
 }
 
 .note-rail-dense .leading-5 {
@@ -323,7 +323,7 @@ html.high-contrast :focus-visible { outline-width: 3px; outline-color: #fff; }
    instead of the top bar; the mobile skill-management journey's
    hit-test failed (dialog Reject centre landed under the sheet), so
    per the decision's own condition this top bar stays. */
-@media (max-width: 639.98px) {
+@media (max-width: 39.9988em) {
     [data-testid="help-overlay"] {
         top: auto;
         bottom: 0;

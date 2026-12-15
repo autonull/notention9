@@ -141,7 +141,7 @@ export function AITab({settings, setSettings}: AITabProps) {
                            className={`font-medium ${isEnabled || (isWebLLM) ? 'text-[var(--app-text-secondary)]' : 'text-[var(--app-muted)]'}`}>
                         Enable AI Features
                     </label>
-                    <p className="text-[12px] text-[var(--app-muted)] mt-1">
+                    <p className="text-ui-sm text-[var(--app-muted)] mt-1">
                         Enables features like note summarization, auto-tagging, and ontology gardening.
                     </p>
                 </div>
@@ -172,7 +172,7 @@ export function AITab({settings, setSettings}: AITabProps) {
                         <label htmlFor="ai-remote-consent" className="font-medium text-[var(--app-text-secondary)]">
                             Allow sending note text to Google Gemini
                         </label>
-                        <p className="text-[12px] text-[var(--app-muted)] mt-1">
+                        <p className="text-ui-sm text-[var(--app-muted)] mt-1">
                             Off by default. When allowed, the text you describe is sent to the remote provider once you
                             confirm it in the composer.
                         </p>
@@ -193,7 +193,7 @@ export function AITab({settings, setSettings}: AITabProps) {
                             <label htmlFor="ai-pii-redaction" className="font-medium text-[var(--app-text-secondary)]">
                                 Redact PII before sending
                             </label>
-                            <p className="text-[12px] text-[var(--app-muted)] mt-1">
+                            <p className="text-ui-sm text-[var(--app-muted)] mt-1">
                                 Automatically mask emails, phone numbers, and SSNs in text sent to the remote provider.
                                 Recommended for privacy.
                             </p>
@@ -211,7 +211,7 @@ export function AITab({settings, setSettings}: AITabProps) {
                             <label htmlFor="ai-pii-override" className="font-medium text-[var(--app-text-secondary)]">
                                 Allow sending unredacted (override)
                             </label>
-                            <p className="text-[12px] text-[var(--app-muted)] mt-1">
+                            <p className="text-ui-sm text-[var(--app-muted)] mt-1">
                                 Explicitly allow sending text with detected PII unmasked. Use with caution.
                             </p>
                         </div>

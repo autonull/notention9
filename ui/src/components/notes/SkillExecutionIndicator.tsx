@@ -2,7 +2,7 @@ import React, {useEffect, useState} from 'react';
 import {agentService} from '../../services/AgentService';
 
 // Mock Spinner if not found, or replace with common one later
-const Spinner = ({size}: { size: string }) => <span style={{marginRight: '5px'}}>⏳</span>;
+const Spinner = ({size}: { size: string }) => <span style={{marginRight: '0.3125rem'}}>⏳</span>;
 
 interface AgentMessage {
     type: string;
@@ -52,7 +52,7 @@ export function SkillExecutionIndicator({noteId}: { noteId: string }) {
             alignItems: 'center',
             fontSize: '0.8em',
             color: 'var(--app-muted)',
-            marginTop: '4px'
+            marginTop: '0.25rem'
         }}>
             <Spinner size="sm"/>
             <span>Executing skills: {matchedSkills.join(', ')}</span>

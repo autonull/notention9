@@ -47,11 +47,11 @@ export function SharedEmptyState({
                     {icon}
                 </div>
             )}
-            <h3 className="mb-2 text-[15px] font-medium text-[var(--app-text)]">
+            <h3 className="mb-2 text-ui-xl font-medium text-[var(--app-text)]">
                 {title}
             </h3>
             {description && (
-                <div className="mb-4 max-w-sm text-[12px] leading-5 text-[var(--app-muted)]">
+                <div className="mb-4 max-w-sm text-ui-sm leading-5 text-[var(--app-muted)]">
                     {description}
                 </div>
             )}

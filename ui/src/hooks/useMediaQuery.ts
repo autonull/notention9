@@ -10,4 +10,4 @@ export function useMediaQuery(query: string): boolean {
     return useSyncExternalStore(subscribe, getSnapshot, () => false);
 }
 
-export const useIsMobile = () => useMediaQuery('(max-width: 767px)');
+export const useIsMobile = () => useMediaQuery('(max-width: 47.9375em)');

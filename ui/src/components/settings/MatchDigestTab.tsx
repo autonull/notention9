@@ -122,7 +122,7 @@ export function MatchDigestTab() {
                 <div className="flex items-center justify-between">
                     <div className="flex-grow">
                         <label className="font-medium text-[var(--app-text-secondary)]">Enable Match Digest</label>
-                        <p className="text-[12px] text-[var(--app-muted)] mt-1">
+                        <p className="text-ui-sm text-[var(--app-muted)] mt-1">
                             Receive digests of new matches, accepted matches, pending actions, and completed actions.
                         </p>
                     </div>
@@ -199,7 +199,7 @@ export function MatchDigestTab() {
                         <div className="pt-4 border-t border-[var(--app-line)]">
                             <label className="block text-sm font-medium text-[var(--app-text-secondary)] mb-2">Include in Digest</label>
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
-                                <label className="flex items-center gap-2 text-[13px] text-[var(--app-text-secondary)]">
+                                <label className="flex items-center gap-2 text-ui-md text-[var(--app-text-secondary)]">
                                     <Toggle
                                         checked={matchDigestSettings.includePendingActions}
                                         onChange={(v) => handleSettingChange('includePendingActions', v)}
@@ -207,7 +207,7 @@ export function MatchDigestTab() {
                                     />
                                     <span>⚡ Pending Actions</span>
                                 </label>
-                                <label className="flex items-center gap-2 text-[13px] text-[var(--app-text-secondary)]">
+                                <label className="flex items-center gap-2 text-ui-md text-[var(--app-text-secondary)]">
                                     <Toggle
                                         checked={matchDigestSettings.includeAcceptedMatches}
                                         onChange={(v) => handleSettingChange('includeAcceptedMatches', v)}
@@ -215,7 +215,7 @@ export function MatchDigestTab() {
                                     />
                                     <span>✅ Accepted Matches</span>
                                 </label>
-                                <label className="flex items-center gap-2 text-[13px] text-[var(--app-text-secondary)]">
+                                <label className="flex items-center gap-2 text-ui-md text-[var(--app-text-secondary)]">
                                     <Toggle
                                         checked={matchDigestSettings.includeDismissedMatches}
                                         onChange={(v) => handleSettingChange('includeDismissedMatches', v)}
@@ -223,7 +223,7 @@ export function MatchDigestTab() {
                                     />
                                     <span>❌ Dismissed Matches</span>
                                 </label>
-                                <label className="flex items-center gap-2 text-[13px] text-[var(--app-text-secondary)]">
+                                <label className="flex items-center gap-2 text-ui-md text-[var(--app-text-secondary)]">
                                     <Toggle
                                         checked={matchDigestSettings.includeCompletedActions}
                                         onChange={(v) => handleSettingChange('includeCompletedActions', v)}
@@ -241,7 +241,7 @@ export function MatchDigestTab() {
                 <div className="flex flex-col md:flex-row gap-3 items-start md:items-center justify-between">
                     <div className="flex-grow">
                         <label className="block text-sm font-medium text-[var(--app-text-secondary)] mb-1">Generate Digest</label>
-                        <p className="text-[12px] text-[var(--app-muted)]">Create an on-demand digest of recent match activity.</p>
+                        <p className="text-ui-sm text-[var(--app-muted)]">Create an on-demand digest of recent match activity.</p>
                     </div>
                     <div className="flex gap-2">
                         <Button
@@ -283,7 +283,7 @@ export function MatchDigestTab() {
                                 {value: 'match_dismissed', label: '❌ Match Dismissed'},
                                 {value: 'action_completed', label: '🏁 Action Completed'},
                             ]}
-                            className="w-auto min-w-[180px]"
+                            className="w-auto min-w-[11.25rem]"
                         />
                         <Button
                             variant="secondary"
@@ -332,7 +332,7 @@ export function MatchDigestTab() {
                             </button>
                         </div>
                     </div>
-                    <pre className="text-[13px] text-[var(--app-text-secondary)] bg-[var(--app-bg)] p-4 rounded overflow-x-auto max-h-96 overflow-y-auto font-mono whitespace-pre-wrap">
+                    <pre className="text-ui-md text-[var(--app-text-secondary)] bg-[var(--app-bg)] p-4 rounded overflow-x-auto max-h-96 overflow-y-auto font-mono whitespace-pre-wrap">
                         {digest}
                     </pre>
                 </div>

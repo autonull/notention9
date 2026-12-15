@@ -172,7 +172,7 @@ export function HelpInteractiveDemo({ className, topicId }: HelpInteractiveDemoP
 
       <div 
         ref={containerRef}
-        className="border border-[var(--app-line)] rounded-lg overflow-hidden bg-[var(--app-surface)] min-h-[300px]"
+        className="border border-[var(--app-line)] rounded-lg overflow-hidden bg-[var(--app-surface)] min-h-[18.75rem]"
         data-testid="interactive-demo-container"
       >
         {!mounted && (

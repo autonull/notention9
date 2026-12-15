@@ -91,7 +91,7 @@ export function HelpShortcutCard({ view, className }: HelpShortcutCardProps) {
                         <Icon className="h-4 w-4 shrink-0 text-[var(--app-accent-text)]" aria-hidden="true" />
                         <div className="flex-1 min-w-0">
                             <div className="text-sm font-medium text-[var(--app-text)] truncate">{label}</div>
-                            <kbd className="mt-0.5 shrink-0 rounded border border-[var(--app-line)] bg-[var(--app-raised)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--app-text-secondary)]">
+                            <kbd className="mt-0.5 shrink-0 rounded border border-[var(--app-line)] bg-[var(--app-raised)] px-1.5 py-0.5 font-mono text-ui-xs text-[var(--app-text-secondary)]">
                                 {keys}
                             </kbd>
                         </div>

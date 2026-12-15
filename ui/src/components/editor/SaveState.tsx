@@ -12,7 +12,7 @@ interface SaveStateProps {
 export function SaveState({status, showSaved = false, className}: SaveStateProps) {
     if (status === 'saving') {
         return (
-            <span className={cn('flex items-center gap-1.5 text-[11px] text-[var(--app-muted)]', className)}>
+            <span className={cn('flex items-center gap-1.5 text-ui-xs text-[var(--app-muted)]', className)}>
                 <LoadingSpinner className="h-3 w-3"/>
                 Saving…
             </span>
@@ -21,7 +21,7 @@ export function SaveState({status, showSaved = false, className}: SaveStateProps
 
     if (status === 'error') {
         return (
-            <span className={cn('flex items-center gap-1.5 text-[11px] text-[var(--color-error-text)]', className)}>
+            <span className={cn('flex items-center gap-1.5 text-ui-xs text-[var(--color-error-text)]', className)}>
                 <ExclamationTriangleIcon className="h-3 w-3"/>
                 Not saved
             </span>
@@ -30,7 +30,7 @@ export function SaveState({status, showSaved = false, className}: SaveStateProps
 
     if (showSaved && status === 'saved') {
         return (
-            <span className={cn('flex items-center gap-1.5 text-[11px] text-[var(--app-faint)]', className)}>
+            <span className={cn('flex items-center gap-1.5 text-ui-xs text-[var(--app-faint)]', className)}>
                 <CheckCircleIcon className="h-3 w-3 text-[var(--color-success-text)]/70"/>
                 Saved
             </span>

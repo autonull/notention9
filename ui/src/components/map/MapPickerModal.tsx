@@ -147,7 +147,7 @@ export function MapPickerModal({
                         />
                         <SearchIcon className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2"/>
                     </div>
-                    <Button type="submit" variant="secondary" disabled={isSearching} className="min-w-[80px]">
+                    <Button type="submit" variant="secondary" disabled={isSearching} className="min-w-[5rem]">
                         {isSearching ? <LoadingSpinner className="w-4 h-4"/> : 'Search'}
                     </Button>
                 </form>

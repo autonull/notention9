@@ -131,7 +131,7 @@ export function Header() {
                 {helpMenuOpen && (
                     <div 
                         ref={helpMenuRef}
-                        className="absolute right-0 top-full mt-1 z-50 min-w-[200px] rounded-lg border border-[var(--app-line)] bg-[var(--app-panel)] shadow-[var(--app-shadow)] overflow-hidden animate-slide-in-down"
+                        className="absolute right-0 top-full mt-1 z-50 min-w-[12.5rem] rounded-lg border border-[var(--app-line)] bg-[var(--app-panel)] shadow-[var(--app-shadow)] overflow-hidden animate-slide-in-down"
                         role="menu"
                         data-testid="help-menu"
                     >
@@ -179,12 +179,12 @@ export function Header() {
                 <button
                     type="button"
                     onClick={openNotes}
-                    className="text-[13px] font-medium text-[var(--app-muted)] transition-colors hover:text-[var(--app-text)]"
+                    className="text-ui-md font-medium text-[var(--app-muted)] transition-colors hover:text-[var(--app-text)]"
                 >
                     Notes
                 </button>
-                <span aria-hidden="true" className="text-[11px] text-[var(--app-faint)]">/</span>
-                <h1 className="text-[14px] font-semibold text-[var(--app-text)]">Settings</h1>
+                <span aria-hidden="true" className="text-ui-xs text-[var(--app-faint)]">/</span>
+                <h1 className="text-ui-lg font-semibold text-[var(--app-text)]">Settings</h1>
                 {actions}
             </header>
         );
@@ -193,9 +193,9 @@ export function Header() {
     return (
         <header className="flex h-12 shrink-0 items-center gap-2 border-b border-[var(--app-line)] bg-[var(--app-bg)] px-3 md:px-4">
             <BrandMark onClick={openNotes}/>
-            <h1 className="text-[13px] font-semibold text-[var(--app-text)]">Notes</h1>
+            <h1 className="text-ui-md font-semibold text-[var(--app-text)]">Notes</h1>
             {activeCount > 0 && (
-                <span className="text-[11px] tabular-nums text-[var(--app-faint)]">{activeCount}</span>
+                <span className="text-ui-xs tabular-nums text-[var(--app-faint)]">{activeCount}</span>
             )}
             {actions}
         </header>

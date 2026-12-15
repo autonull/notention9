@@ -65,22 +65,22 @@ export function ProfileSettings() {
             {/* Manual Mode Toggle */}
             <div className="flex items-center justify-between">
                 <div>
-                    <p className="text-[13px] font-medium">Manual profile selection</p>
-                    <p className="text-[12px] text-[var(--app-muted)]">Disable automatic profile switching based on context</p>
+                    <p className="text-ui-md font-medium">Manual profile selection</p>
+                    <p className="text-ui-sm text-[var(--app-muted)]">Disable automatic profile switching based on context</p>
                 </div>
                 <Toggle checked={isManualMode} onChange={() => setManualMode(!isManualMode)} aria-label="Manual profile selection" />
             </div>
 
             {/* Profile Selector */}
             <div className="space-y-2">
-                <label className="block text-[12px] font-medium text-[var(--app-muted)]">Active profile</label>
+                <label className="block text-ui-sm font-medium text-[var(--app-muted)]">Active profile</label>
                 <Select
                     value={activeProfileId}
                     onChange={(e) => setActiveProfile(e.target.value)}
                     disabled={!isManualMode}
                     options={profiles.map(p => ({ value: p.id, label: `${p.name} — ${p.description}` }))}
                 />
-                {activeProfile && <p className="ml-0.5 text-[12px] text-[var(--app-faint)]">{activeProfile.description}</p>}
+                {activeProfile && <p className="ml-0.5 text-ui-sm text-[var(--app-faint)]">{activeProfile.description}</p>}
             </div>
 
             {/* Strategy Overrides */}
@@ -89,12 +89,12 @@ export function ProfileSettings() {
                     type="button"
                     onClick={() => setShowOverrides(!showOverrides)}
                     aria-expanded={showOverrides}
-                    className="flex h-8 w-full items-center justify-between rounded-md text-[12px] font-medium text-[var(--app-muted)] transition-colors hover:text-[var(--app-text-secondary)]"
+                    className="flex h-8 w-full items-center justify-between rounded-md text-ui-sm font-medium text-[var(--app-muted)] transition-colors hover:text-[var(--app-text-secondary)]"
                 >
                     <span>Strategy overrides</span>
                     {showOverrides ? <ChevronUpIcon className="w-4 h-4"/> : <ChevronDownIcon className="w-4 h-4"/>}
                 </button>
-                <p data-testid="strategy-overrides-inert-note" className="pl-4 text-[12px] text-[var(--app-muted)]">
+                <p data-testid="strategy-overrides-inert-note" className="pl-4 text-ui-sm text-[var(--app-muted)]">
                     Inert: no shipped surface reads strategy overrides yet, so these controls are
                     disabled until a resolver consumer exists (#52, TODO49 decision 2).
                 </p>
@@ -103,14 +103,14 @@ export function ProfileSettings() {
                     <div className="space-y-3 pl-4 border-l-2 border-[var(--app-line)]">
                         {/* Existing overrides */}
                         {Object.entries(overrides).length === 0 ? (
-                            <p className="text-[12px] text-[var(--app-muted)]">No overrides set. Using profile defaults.</p>
+                            <p className="text-ui-sm text-[var(--app-muted)]">No overrides set. Using profile defaults.</p>
                         ) : (
                             Object.entries(overrides).map(([seamId, strategyId]) => {
                                 // Find the role for this seam ID
                                 const seamRole = Object.entries(SEAM_ROLES).find(([, id]) => seamId.startsWith(id))?.[0] as SeamRole | undefined;
                                 return (
                                     <div key={seamId} className="flex items-center gap-3">
-                                        <span className="text-sm font-mono text-[var(--app-muted)] min-w-[150px]">{seamRole ?? seamId}</span>
+                                        <span className="text-sm font-mono text-[var(--app-muted)] min-w-[9.375rem]">{seamRole ?? seamId}</span>
                                         <Select
                                             disabled
                                             value={strategyId}
@@ -128,7 +128,7 @@ export function ProfileSettings() {
                         {/* Add new override */}
                         <div className="pt-2 border-t border-[var(--app-line)]">
                             <div className="flex items-center gap-2 mb-2">
-                                <p className="text-[12px] text-[var(--app-muted)]">Add new override:</p>
+                                <p className="text-ui-sm text-[var(--app-muted)]">Add new override:</p>
                                 {addingOverrideSeam && (
                                     <Button variant="ghost" size="sm" onClick={() => setAddingOverrideSeam(null)}>
                                         Cancel
@@ -140,7 +140,7 @@ export function ProfileSettings() {
                                 <Select disabled options={seamOptions} onChange={handleAddOverrideSeamChange} />
                             ) : (
                                 <div className="flex gap-2">
-                                    <span className="text-sm font-mono text-[var(--app-muted)] min-w-[150px] flex items-center">
+                                    <span className="text-sm font-mono text-[var(--app-muted)] min-w-[9.375rem] flex items-center">
                                         {seamOptions.find(o => o.value === addingOverrideSeam)?.label} ({addingOverrideSeam})
                                     </span>
                                     <Select
@@ -160,7 +160,7 @@ export function ProfileSettings() {
 
             {/* Profile Info */}
             <details className="group">
-                <summary className="cursor-pointer flex items-center gap-2 text-[12px] text-[var(--app-muted)]">
+                <summary className="cursor-pointer flex items-center gap-2 text-ui-sm text-[var(--app-muted)]">
                     <UserGroupIcon className="w-4 h-4" />
                     Available Profiles
                 </summary>
@@ -177,7 +177,7 @@ export function ProfileSettings() {
                             <div className="flex items-center justify-between">
                                 <div>
                                     <p className="font-medium">{profile.name}</p>
-                                    <p className="text-[12px] text-[var(--app-muted)]">{profile.description}</p>
+                                    <p className="text-ui-sm text-[var(--app-muted)]">{profile.description}</p>
                                 </div>
                                 {profile.id === activeProfileId && (
                                     <span className="text-xs text-[var(--app-accent-text)] bg-[var(--app-accent-soft)] px-2 py-0.5 rounded">

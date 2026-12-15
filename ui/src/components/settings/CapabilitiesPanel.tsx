@@ -72,8 +72,8 @@ export function CapabilitiesPanel({onGrantViewed, onRevoked}: CapabilitiesPanelP
                 <div className="flex items-start gap-2 text-[var(--app-muted)]">
                     <ShieldIcon className="mt-0.5 h-4 w-4 shrink-0"/>
                     <div>
-                        <h3 className="text-[13px] font-medium text-[var(--app-text-secondary)]">No capability grants</h3>
-                        <p className="mt-0.5 text-[12px]">Add <code className="font-mono text-[var(--app-accent-text)]">[@allow:browser:navigate:example.com]</code> to a note to grant capabilities.</p>
+                        <h3 className="text-ui-md font-medium text-[var(--app-text-secondary)]">No capability grants</h3>
+                        <p className="mt-0.5 text-ui-sm">Add <code className="font-mono text-[var(--app-accent-text)]">[@allow:browser:navigate:example.com]</code> to a note to grant capabilities.</p>
                     </div>
                 </div>
             </div>

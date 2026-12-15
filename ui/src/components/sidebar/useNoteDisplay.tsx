@@ -152,7 +152,7 @@ export function getNoteItemClasses(
 ): string {
     if (variant === "grid") {
         return `
-            relative flex min-h-[116px] cursor-pointer flex-col rounded-xl border border-[var(--app-line)] bg-[var(--app-surface)] p-3.5 transition-colors
+            relative flex min-h-[7.25rem] cursor-pointer flex-col rounded-xl border border-[var(--app-line)] bg-[var(--app-surface)] p-3.5 transition-colors
             hover:border-[var(--app-line-strong)] hover:bg-[var(--app-panel)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-accent)]/40
             ${isSelected ? "border-[var(--app-accent-line)] bg-[var(--app-panel)]" : ""}
             ${!isSelected && displayState.isVeryLowPriority ? "border-dashed" : ""}
@@ -175,7 +175,7 @@ export function getPropertyBadgeClasses(isSelected: boolean): string {
     // Quiet text, not a boxed chip (TODO50 #3): metadata reads as a faint
     // suffix to the preview line, brightening only on row hover/selection.
     return `
-        inline-block max-w-[150px] truncate whitespace-nowrap text-[11px] font-medium transition-colors
+        inline-block max-w-[9.375rem] truncate whitespace-nowrap text-ui-xs font-medium transition-colors
         ${isSelected
             ? "text-[var(--app-muted)]"
             : "text-[var(--app-faint)] group-hover:text-[var(--app-muted)]"
@@ -185,7 +185,7 @@ export function getPropertyBadgeClasses(isSelected: boolean): string {
 
 export function getRelativeTimeClasses(isSelected: boolean): string {
     return `
-        text-[11px] tabular-nums whitespace-nowrap transition-colors
+        text-ui-xs tabular-nums whitespace-nowrap transition-colors
         ${isSelected ? "text-[var(--app-muted)]" : "text-[var(--app-faint)] group-hover:text-[var(--app-muted)]"}
     `.trim();
 }

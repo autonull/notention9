@@ -131,8 +131,8 @@ export function NetworkManagementSection() {
                             <LockIcon className="h-5 w-5" />
                         </div>
                         <div className="min-w-0">
-                            <h4 className="text-[13px] font-medium text-[var(--app-text)]">Local-only mode</h4>
-                            <p className="text-[12px] text-[var(--app-muted)]">
+                            <h4 className="text-ui-md font-medium text-[var(--app-text)]">Local-only mode</h4>
+                            <p className="text-ui-sm text-[var(--app-muted)]">
                                 {isPrivateMode 
                                     ? 'All network providers disabled. No data leaves this device. Notes sync when re-enabled.' 
                                     : 'Network providers can connect and sync data. Nostr and Meshtastic are available.'}
@@ -146,7 +146,7 @@ export function NetworkManagementSection() {
                             checked={isPrivateMode}
                             onChange={(e) => setPrivacyMode(e.target.checked ? 'local-only' : 'shared')}
                         />
-                        <div className="w-11 h-6 bg-[var(--app-raised)] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[var(--app-line-strong)] after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-yellow-500"></div>
+                        <div className="w-11 h-6 bg-[var(--app-raised)] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[0.125rem] after:left-[0.125rem] after:bg-white after:border-[var(--app-line-strong)] after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-yellow-500"></div>
                         <span className={`ml-3 text-sm font-medium ${isPrivateMode ? 'text-yellow-400' : 'text-[var(--app-muted)]'}`}>
                             {isPrivateMode ? 'Enabled' : 'Disabled'}
                         </span>
@@ -199,7 +199,7 @@ export function NetworkManagementSection() {
                                         aria-label={`Enable ${provider.name}`}
                                         aria-checked={provider.enabled}
                                     />
-                                    <div className="h-6 w-11 rounded-full bg-[var(--app-raised)] after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-[var(--app-line-strong)] after:bg-white after:transition-all after:content-[''] peer-checked:bg-[var(--app-accent)] peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none"/>
+                                    <div className="h-6 w-11 rounded-full bg-[var(--app-raised)] after:absolute after:left-[0.125rem] after:top-[0.125rem] after:h-5 after:w-5 after:rounded-full after:border after:border-[var(--app-line-strong)] after:bg-white after:transition-all after:content-[''] peer-checked:bg-[var(--app-accent)] peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none"/>
                                 </label>
                             </div>
                             {provider.enabled && provider.id === 'meshtastic' && (
@@ -210,7 +210,7 @@ export function NetworkManagementSection() {
                                             <div>
                                                 <label className="mb-1 block text-xs font-medium text-[var(--app-muted)]">Connection Type</label>
                                                 <select
-                                                    className="w-full rounded border border-[var(--app-line)] bg-[var(--app-surface)] p-2 text-[13px] text-[var(--app-text-secondary)]"
+                                                    className="w-full rounded border border-[var(--app-line)] bg-[var(--app-surface)] p-2 text-ui-md text-[var(--app-text-secondary)]"
                                                     value={connectionType}
                                                     onChange={(event) => setConnectionType(event.target.value as 'webserial' | 'server-proxy')}
                                                 >

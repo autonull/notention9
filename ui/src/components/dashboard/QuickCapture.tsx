@@ -127,7 +127,7 @@ export function QuickCapture({
                 )}
 
                 {(extractedProps.length > 0 || input.includes('#')) && (
-                    <div className="flex flex-wrap justify-center gap-2 mb-6 min-h-[28px] animate-fade-in">
+                    <div className="flex flex-wrap justify-center gap-2 mb-6 min-h-[1.75rem] animate-fade-in">
                         {extractedProps.map((prop, idx) => (
                             <Badge
                                 key={`${prop.key}-${idx}`}
@@ -205,8 +205,8 @@ export function QuickCapture({
             </div>
 
             <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-[color-mix(in_srgb,var(--app-accent)_6%,transparent)] blur-3xl" />
-                <div className="absolute bottom-0 right-0 w-[400px] h-[400px] rounded-full bg-[color-mix(in_srgb,var(--app-accent)_5%,transparent)] blur-3xl" />
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[37.5rem] h-[37.5rem] rounded-full bg-[color-mix(in_srgb,var(--app-accent)_6%,transparent)] blur-3xl" />
+                <div className="absolute bottom-0 right-0 w-[25rem] h-[25rem] rounded-full bg-[color-mix(in_srgb,var(--app-accent)_5%,transparent)] blur-3xl" />
             </div>
         </section>
     );

@@ -175,7 +175,7 @@ export function BaseStatus({
                 aria-live={isError ? 'assertive' : 'polite'}
             >
                 {effectiveCompactIconMap[kind]}
-                <span className="truncate max-w-[200px]">{message}</span>
+                <span className="truncate max-w-[12.5rem]">{message}</span>
                 {providerKind && (
                     <span className="ml-1 opacity-75">
                         {effectiveProviderIconMap[providerKind]}

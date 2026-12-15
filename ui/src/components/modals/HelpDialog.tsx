@@ -32,8 +32,8 @@ export function HelpDialog({isOpen, onClose, onAddDetail}: {isOpen: boolean; onC
             footer={onAddDetail ? (
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="min-w-0">
-                        <div className="text-[13px] font-medium text-[var(--app-text)]">Add a detail</div>
-                        <p className="mt-0.5 text-[12px] leading-5 text-[var(--app-muted)]">
+                        <div className="text-ui-md font-medium text-[var(--app-text)]">Add a detail</div>
+                        <p className="mt-0.5 text-ui-sm leading-5 text-[var(--app-muted)]">
                             Use the plus button at the top of the page, or press {modShortcut('Shift+P')}.
                         </p>
                     </div>

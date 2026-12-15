@@ -103,14 +103,14 @@ export function SettingsView({embedded = false}: {embedded?: boolean} = {}) {
 
     return (
         <div className="flex h-full flex-col overflow-hidden bg-[var(--app-bg)]">
-            <div className="mx-auto flex min-h-0 w-full max-w-[1120px] flex-1 flex-col px-4 md:px-6">
+            <div className="mx-auto flex min-h-0 w-full max-w-[70rem] flex-1 flex-col px-4 md:px-6">
                 <label className="mb-3 pt-4 md:mb-4 md:pt-5 lg:hidden">
-                    <span className="mb-1 block text-[11px] font-medium text-[var(--app-muted)]">Section</span>
+                    <span className="mb-1 block text-ui-xs font-medium text-[var(--app-muted)]">Section</span>
                     <select
                         data-testid="settings-section-select"
                         value={settingsTab}
                         onChange={(event) => selectTab(event.target.value as SettingsTab)}
-                        className="h-9 w-full rounded-lg border border-[var(--app-line)] bg-[var(--app-surface)] px-2.5 text-[13px] text-[var(--app-text)] focus:border-[var(--app-accent-line)] focus:outline-none"
+                        className="h-9 w-full rounded-lg border border-[var(--app-line)] bg-[var(--app-surface)] px-2.5 text-ui-md text-[var(--app-text)] focus:border-[var(--app-accent-line)] focus:outline-none"
                     >
                         {(SETTINGS_GROUPS ?? []).map(group => (
                             <optgroup key={group.id} label={group.label}>
@@ -122,7 +122,7 @@ export function SettingsView({embedded = false}: {embedded?: boolean} = {}) {
                     </select>
                 </label>
 
-                <div className="grid min-h-0 flex-1 gap-6 pb-6 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-10">
+                <div className="grid min-h-0 flex-1 gap-6 pb-6 lg:grid-cols-[12.5rem_minmax(0,1fr)] lg:gap-10">
                     <SettingsDirectory
                         value={settingsTab}
                         onSelect={selectTab}
@@ -135,7 +135,7 @@ export function SettingsView({embedded = false}: {embedded?: boolean} = {}) {
                         role="tabpanel"
                         aria-labelledby={`settings-tab-${settingsTab}`}
                         aria-label={activeLabel}
-                        className="min-w-0 max-w-[840px] overflow-y-auto pb-10 custom-scrollbar"
+                        className="min-w-0 max-w-[52.5rem] overflow-y-auto pb-10 custom-scrollbar"
                     >
                         {renderTab()}
                     </section>

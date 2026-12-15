@@ -16,7 +16,7 @@ export function IdentityStrip({avatar, name, handle, chips, actions, className}:
         <div className={cn('flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1.5 py-2', className)}>
             <div className="shrink-0">{avatar}</div>
             <div className="flex min-w-0 items-baseline gap-2">
-                <span className="min-w-0 max-w-[16rem] truncate text-[13px] font-medium text-[var(--app-text)]">{name}</span>
+                <span className="min-w-0 max-w-[16rem] truncate text-ui-md font-medium text-[var(--app-text)]">{name}</span>
                 {handle}
             </div>
             {chips && <div className="flex min-w-0 items-center gap-1.5">{chips}</div>}

@@ -99,7 +99,7 @@ export function MetricsTab() {
             />
 
             <div className="border border-[var(--app-line)] rounded-lg p-4 space-y-4">
-                <p className="text-[12px] text-[var(--app-muted)]">
+                <p className="text-ui-sm text-[var(--app-muted)]">
                     Opt-in metrics help improve Notention by tracking anonymous usage patterns.
                     No personal data is collected. Data stays in your browser unless you export it.
                 </p>
@@ -116,7 +116,7 @@ export function MetricsTab() {
 
                 {consent && (
                     <div className="pt-4 border-t border-[var(--app-line)] space-y-2">
-                        <p className="text-[13px] text-[var(--app-text-secondary)]">
+                        <p className="text-ui-md text-[var(--app-text-secondary)]">
                             <strong>{totalEvents}</strong> events in current session
                         </p>
                         <div className="flex gap-2 flex-wrap">
@@ -136,7 +136,7 @@ export function MetricsTab() {
 
             {consent && totalEvents > 0 && (
                 <div className="border border-[var(--app-line)] rounded-lg p-4">
-                    <h3 className="text-[13px] font-medium text-[var(--app-text)] mb-3">Event Summary</h3>
+                    <h3 className="text-ui-md font-medium text-[var(--app-text)] mb-3">Event Summary</h3>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm">
                         {Object.entries(eventCounts)
                             .sort(([, a], [, b]) => b - a)
@@ -153,13 +153,13 @@ export function MetricsTab() {
             {consent && (
                 <div className="border border-[var(--app-line)] rounded-lg p-4">
                     <div className="flex items-center justify-between mb-3">
-                        <h3 className="text-[13px] font-medium text-[var(--app-text)]">Friction Digest</h3>
+                        <h3 className="text-ui-md font-medium text-[var(--app-text)]">Friction Digest</h3>
                         {loadingDigest && <span className="text-xs text-[var(--app-muted)] animate-pulse">Loading…</span>}
                     </div>
                     {loadingDigest ? (
-                        <p className="text-[12px] text-[var(--app-muted)]">Analyzing friction journal…</p>
+                        <p className="text-ui-sm text-[var(--app-muted)]">Analyzing friction journal…</p>
                     ) : frictionSignals.length === 0 ? (
-                        <p className="text-[12px] text-[var(--app-muted)]">No friction events recorded yet. Use the app to generate signals.</p>
+                        <p className="text-ui-sm text-[var(--app-muted)]">No friction events recorded yet. Use the app to generate signals.</p>
                     ) : (
                         <div className="space-y-4">
                             {Array.from(workflowGroups.entries()).map(([workflow, signals]) => (
@@ -197,7 +197,7 @@ export function MetricsTab() {
 
             {consent && showRaw && queue.length > 0 && (
                 <div className="border border-[var(--app-line)] rounded-lg p-4 max-h-96 overflow-auto">
-                    <h3 className="text-[13px] font-medium text-[var(--app-text)] mb-3">Raw Events (newest first)</h3>
+                    <h3 className="text-ui-md font-medium text-[var(--app-text)] mb-3">Raw Events (newest first)</h3>
                     <pre className="text-xs text-[var(--app-text-secondary)] font-mono whitespace-pre-wrap break-all">
                         {JSON.stringify([...queue].reverse(), null, 2)}
                     </pre>
@@ -206,10 +206,10 @@ export function MetricsTab() {
 
             {!consent && (
                 <div className="border border-[var(--app-line)] rounded-lg p-4 bg-[var(--app-raised)]">
-                    <p className="text-[12px] text-[var(--app-muted)]">
+                    <p className="text-ui-sm text-[var(--app-muted)]">
                         Metrics are disabled. Enable above to start collecting:
                     </p>
-                    <ul className="mt-2 space-y-1 text-[12px] text-[var(--app-muted)]">
+                    <ul className="mt-2 space-y-1 text-ui-sm text-[var(--app-muted)]">
                         <li>Time to first match</li>
                         <li>Match acceptance/rejection rate</li>
                         <li>Export/import success rate</li>

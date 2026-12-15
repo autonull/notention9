@@ -39,19 +39,19 @@ const iconContainerStyles = {
 };
 
 const titleStyles = {
-    default: 'mb-2 text-[15px] font-medium text-[var(--app-text)]',
-    card: 'mb-2 text-[15px] font-medium text-[var(--app-text)]',
-    minimal: 'mb-1 text-[14px] font-medium text-[var(--app-text)]',
-    illustrated: 'mb-2 text-[18px] font-semibold tracking-[-0.01em] text-[var(--app-text)]',
-    actionable: 'mb-2 text-[15px] font-medium text-[var(--app-text)]',
+    default: 'mb-2 text-ui-xl font-medium text-[var(--app-text)]',
+    card: 'mb-2 text-ui-xl font-medium text-[var(--app-text)]',
+    minimal: 'mb-1 text-ui-lg font-medium text-[var(--app-text)]',
+    illustrated: 'mb-2 text-ui-2xl font-semibold tracking-[-0.01em] text-[var(--app-text)]',
+    actionable: 'mb-2 text-ui-xl font-medium text-[var(--app-text)]',
 };
 
 const descriptionStyles = {
-    default: 'mb-4 max-w-sm text-[12px] leading-5 text-[var(--app-muted)]',
-    card: 'mb-4 max-w-sm text-[12px] leading-5 text-[var(--app-muted)]',
-    minimal: 'mb-4 max-w-sm text-[12px] leading-5 text-[var(--app-muted)]',
-    illustrated: 'mb-4 max-w-sm text-[12px] leading-5 text-[var(--app-muted)]',
-    actionable: 'mb-4 max-w-sm text-[12px] leading-5 text-[var(--app-muted)]',
+    default: 'mb-4 max-w-sm text-ui-sm leading-5 text-[var(--app-muted)]',
+    card: 'mb-4 max-w-sm text-ui-sm leading-5 text-[var(--app-muted)]',
+    minimal: 'mb-4 max-w-sm text-ui-sm leading-5 text-[var(--app-muted)]',
+    illustrated: 'mb-4 max-w-sm text-ui-sm leading-5 text-[var(--app-muted)]',
+    actionable: 'mb-4 max-w-sm text-ui-sm leading-5 text-[var(--app-muted)]',
 };
 
 const shortcutContexts: Record<string, {keys: string; label: string}[]> = {

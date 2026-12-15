@@ -13,13 +13,13 @@ function RelayRow({status}: {status: RelayStatus}) {
     return (
         <div className="flex items-center gap-2 px-1 py-1">
             <span className={cn('h-1.5 w-1.5 shrink-0 rounded-full', dotClass(status.reachable))}/>
-            <span className="min-w-0 flex-1 truncate font-mono text-[11px] text-[var(--app-muted)]" title={status.url}>
+            <span className="min-w-0 flex-1 truncate font-mono text-ui-xs text-[var(--app-muted)]" title={status.url}>
                 {status.url}
             </span>
             {status.reachable && status.latency !== undefined && (
-                <span className="text-[11px] tabular-nums text-[var(--app-faint)]">{status.latency}ms</span>
+                <span className="text-ui-xs tabular-nums text-[var(--app-faint)]">{status.latency}ms</span>
             )}
-            <span className={cn('text-[11px] tabular-nums', healthClass)}>{Math.round(health * 100)}%</span>
+            <span className={cn('text-ui-xs tabular-nums', healthClass)}>{Math.round(health * 100)}%</span>
         </div>
     );
 }
@@ -63,7 +63,7 @@ export function RelayStatusChip({relays}: {relays?: string[]}) {
                         {statuses.map(status => <RelayRow key={status.url} status={status}/>)}
                     </div>
                     <div className="mt-2 flex items-center justify-between gap-2 border-t border-[var(--app-line)] pt-2">
-                        <span className="text-[11px] text-[var(--app-faint)]">
+                        <span className="text-ui-xs text-[var(--app-faint)]">
                             {down.length === 0 ? 'All relays reachable' : `${down.length} unreachable`}
                         </span>
                         <Button size="xs" variant="ghost" onClick={retry} loading={checking}>

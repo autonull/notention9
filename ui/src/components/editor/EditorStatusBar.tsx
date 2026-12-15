@@ -17,7 +17,7 @@ export function EditorStatusBar({editor, saveStatus, viewMode = 'rich', onToggle
     const wordCount = text.split(/\s+/).filter((w) => w.length > 0).length;
 
     return (
-        <div className="flex w-full items-center gap-3 text-[11px] tabular-nums text-[var(--app-faint)]">
+        <div className="flex w-full items-center gap-3 text-ui-xs tabular-nums text-[var(--app-faint)]">
             {saveStatus === 'saving' && (
                 <span className="flex items-center gap-1.5 text-[var(--app-muted)]">
                     <LoadingSpinner className="h-3 w-3"/>
@@ -43,7 +43,7 @@ export function EditorStatusBar({editor, saveStatus, viewMode = 'rich', onToggle
                     onClick={onToggleViewMode}
                     aria-pressed={viewMode === 'code'}
                     title={viewMode === 'code' ? 'Back to the page' : 'View HTML source'}
-                    className={`ml-auto inline-flex h-6 items-center gap-1 rounded px-1.5 text-[11px] font-medium transition-colors hover:bg-[var(--app-hover)] ${viewMode === 'code' ? 'text-[var(--app-accent-text)]' : 'text-[var(--app-faint)] hover:text-[var(--app-text-secondary)]'}`}
+                    className={`ml-auto inline-flex h-6 items-center gap-1 rounded px-1.5 text-ui-xs font-medium transition-colors hover:bg-[var(--app-hover)] ${viewMode === 'code' ? 'text-[var(--app-accent-text)]' : 'text-[var(--app-faint)] hover:text-[var(--app-text-secondary)]'}`}
                 >
                     <CodeBracketsIcon className="h-3 w-3"/>
                     {viewMode === 'code' ? 'Page' : 'HTML'}

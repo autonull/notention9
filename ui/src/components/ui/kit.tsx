@@ -15,7 +15,7 @@ export function Chip({
         <span
             className={cn(
                 'inline-flex items-center gap-1 rounded-md border font-medium leading-none',
-                size === 'xs' ? 'px-1.5 py-1 text-[11px]' : 'px-2 py-1 text-[11px]',
+                size === 'xs' ? 'px-1.5 py-1 text-ui-xs' : 'px-2 py-1 text-ui-xs',
                 toneClass(tone),
                 className
             )}
@@ -51,7 +51,7 @@ export function Segmented<T extends string>({
     return (
         <div
             className={cn(
-                'flex shrink-0 items-center gap-0.5 rounded-[9px] border border-[var(--app-line)] bg-[var(--app-surface)] p-0.5',
+                'flex shrink-0 items-center gap-0.5 rounded-[0.5625rem] border border-[var(--app-line)] bg-[var(--app-surface)] p-0.5',
                 className
             )}
             role="tablist"
@@ -69,7 +69,7 @@ export function Segmented<T extends string>({
                         disabled={disabled?.(option.id)}
                         onClick={() => onChange(option.id)}
                         className={cn(
-                            'flex h-7 items-center gap-1.5 rounded-[7px] px-2 text-[12px] font-medium transition-colors disabled:opacity-30',
+                            'flex h-7 items-center gap-1.5 rounded-[0.4375rem] px-2 text-ui-sm font-medium transition-colors disabled:opacity-30',
                             value === option.id
                                 ? 'bg-[var(--app-hover)] text-[var(--app-text)]'
                                 : 'text-[var(--app-muted)] hover:text-[var(--app-text-secondary)]',
@@ -141,7 +141,7 @@ export function Tabs<T extends string>({options, value, onChange, label, size = 
                     onKeyDown={event => handleKeyDown(event, option)}
                     className={cn(
                         'relative -mb-px flex h-9 shrink-0 items-center gap-1.5 border-b-2 px-0.5 font-medium transition-colors disabled:opacity-30',
-                        size === 'sm' ? 'text-[12px]' : 'text-[13px]',
+                        size === 'sm' ? 'text-ui-sm' : 'text-ui-md',
                         value === option.id
                             ? 'border-[var(--app-accent)] text-[var(--app-text)]'
                             : 'border-transparent text-[var(--app-muted)] hover:text-[var(--app-text-secondary)]'
@@ -149,7 +149,7 @@ export function Tabs<T extends string>({options, value, onChange, label, size = 
                 >
                     {option.label}
                     {option.count !== undefined && (
-                        <span className="text-[11px] tabular-nums text-[var(--app-faint)]">{option.count}</span>
+                        <span className="text-ui-xs tabular-nums text-[var(--app-faint)]">{option.count}</span>
                     )}
                 </button>
             ))}
@@ -190,8 +190,8 @@ export function SectionHeader({
             <div className="flex min-w-0 items-start gap-2">
                 {Icon && <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[var(--app-faint)]"/>}
                 <div className="min-w-0">
-                    <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-[var(--app-text)]">{title}</h2>
-                    {description && <p className="mt-0.5 text-[12px] text-[var(--app-muted)]">{description}</p>}
+                    <h2 className="text-ui-xl font-semibold tracking-[-0.01em] text-[var(--app-text)]">{title}</h2>
+                    {description && <p className="mt-0.5 text-ui-sm text-[var(--app-muted)]">{description}</p>}
                 </div>
             </div>
             {actions}
@@ -236,18 +236,18 @@ export function ChoiceGrid<T extends string>({
                         onClick={() => onChange(option.id)}
                         aria-pressed={selected}
                         className={cn(
-                            'flex min-h-[64px] flex-col gap-1 rounded-lg border px-3 py-2.5 text-left transition-colors',
+                            'flex min-h-[4rem] flex-col gap-1 rounded-lg border px-3 py-2.5 text-left transition-colors',
                             selected
                                 ? 'border-[var(--app-accent-line)] bg-[var(--app-accent-soft)] text-[var(--app-text)]'
                                 : 'border-[var(--app-line)] bg-[var(--app-surface)] text-[var(--app-muted)] hover:border-[var(--app-line-strong)] hover:text-[var(--app-text-secondary)]'
                         )}
                     >
-                        <span className="flex items-center gap-2 text-[13px] font-medium">
+                        <span className="flex items-center gap-2 text-ui-md font-medium">
                             {Icon && <Icon className={cn('h-4 w-4', selected ? 'text-[var(--app-accent-text)]' : 'text-[var(--app-faint)]')}/>}
                             {option.label}
                         </span>
                         {option.description && (
-                            <span className="text-[11px] text-[var(--app-muted)]">{option.description}</span>
+                            <span className="text-ui-xs text-[var(--app-muted)]">{option.description}</span>
                         )}
                     </button>
                 );
@@ -258,12 +258,12 @@ export function ChoiceGrid<T extends string>({
 
 export function Kbd({children}: {children: React.ReactNode}) {
     return (
-        <kbd className="shrink-0 rounded border border-[var(--app-line)] bg-[var(--app-bg)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--app-faint)]">
+        <kbd className="shrink-0 rounded border border-[var(--app-line)] bg-[var(--app-bg)] px-1.5 py-0.5 font-mono text-ui-xs text-[var(--app-faint)]">
             {children}
         </kbd>
     );
 }
 
 export function Hint({children, className}: {children: React.ReactNode; className?: string}) {
-    return <p className={cn('text-[11px] leading-5 text-[var(--app-faint)]', className)}>{children}</p>;
+    return <p className={cn('text-ui-xs leading-5 text-[var(--app-faint)]', className)}>{children}</p>;
 }

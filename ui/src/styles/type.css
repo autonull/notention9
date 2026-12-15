@@ -1,3 +1,15 @@
+/* Proportional type scale (TODO50 #24): rem sizes = px/16 at the default
+   root, but scale with the user's root font-size. Replaces text-[Npx]. */
+@theme {
+    --text-ui-2xs: 0.625rem;
+    --text-ui-xs: 0.6875rem;
+    --text-ui-sm: 0.75rem;
+    --text-ui-md: 0.8125rem;
+    --text-ui-lg: 0.875rem;
+    --text-ui-xl: 0.9375rem;
+    --text-ui-2xl: 1.125rem;
+}
+
 @layer utilities {
     .text-display {
         font-size: clamp(2rem, 2.4vw + 1rem, 2.75rem);

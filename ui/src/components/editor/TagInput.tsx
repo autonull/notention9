@@ -61,7 +61,7 @@ export function TagInput({
                 <span
                     key={tag}
                     data-testid="tag-chip"
-                    className="flex shrink-0 items-center gap-1 rounded-md border border-[var(--app-line)] bg-[var(--app-raised)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--app-muted)]"
+                    className="flex shrink-0 items-center gap-1 rounded-md border border-[var(--app-line)] bg-[var(--app-raised)] px-1.5 py-0.5 text-ui-xs font-medium text-[var(--app-muted)]"
                 >
                     {tag}
                     <button
@@ -74,7 +74,7 @@ export function TagInput({
                 </span>
             ))}
             {isExpanded ? (
-                <div className="flex min-w-[120px] flex-grow items-center gap-1">
+                <div className="flex min-w-[7.5rem] flex-grow items-center gap-1">
                     <input
                         ref={inputRef}
                         data-testid="tag-input"
@@ -83,7 +83,7 @@ export function TagInput({
                         onChange={(e) => setInput(e.target.value)}
                         onKeyDown={handleKeyDown}
                         placeholder="Add tags…"
-                        className="min-w-[80px] flex-grow bg-transparent text-[12px] text-[var(--app-text-secondary)] placeholder:text-[var(--app-faint)] focus:outline-none"
+                        className="min-w-[5rem] flex-grow bg-transparent text-ui-sm text-[var(--app-text-secondary)] placeholder:text-[var(--app-faint)] focus:outline-none"
                     />
                     {onAutoTag && (
                         <button
