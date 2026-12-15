@@ -36,7 +36,8 @@ test('export, clear, and restore a backup', async ({page}) => {
     expect(raw).not.toMatch(/"privkey"\s*:\s*"[0-9a-f]{16,}"/i);
 
     await clearStorage(page);
-    await expect(page.getByRole('button', {name: 'New note'}).first()).toBeVisible();
+    // Cleared storage lands on the first-run empty notebook (no New-note action there).
+    await expect(page.getByRole('button', {name: 'Create your first note'})).toBeVisible();
 
     await openDataTab(page);
     await page.setInputFiles('input[type="file"]', {

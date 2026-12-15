@@ -11,8 +11,10 @@ test.describe('Keyboard Navigation', () => {
     });
 
     test('Skip link works and focuses main content', async ({page}) => {
-        // Start from the document, not the auto-focused capture field.
-        await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+        // Start from the document, not the auto-focused capture field:
+        // blur alone keeps the sequential-focus origin at the capture
+        // input, so Tab would land on Dictate; focusing body resets it.
+        await page.evaluate(() => { document.body.tabIndex = -1; document.body.focus(); });
         await page.keyboard.press('Tab');
         const skipLink = page.locator('.skip-link:focus');
         await expect(skipLink).toBeVisible();
