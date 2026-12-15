@@ -106,7 +106,7 @@ export function MatchItem({
         <div
             onClick={onClick}
             className={`
-                group relative flex flex-col gap-2 rounded-lg bg-[var(--app-surface)] p-2.5 transition-colors
+                group relative flex flex-col gap-2 rounded-lg bg-[var(--app-surface)] p-3 transition-colors
                 hover:bg-[var(--app-raised)]
                 ${isLocal ? 'cursor-pointer' : ''}
             `}

@@ -112,7 +112,7 @@ export function ${componentName}({
     return (
         <article
             className={cn(
-                'group relative rounded-lg bg-[var(--app-surface)] p-2.5 transition-colors',
+                'group relative rounded-lg bg-[var(--app-surface)] p-3 transition-colors',
                 'hover:bg-[var(--app-raised)]',
                 onClick && 'cursor-pointer'
             )}
@@ -129,12 +129,12 @@ export function ${componentName}({
                 )}
                 {standardSummary && requiredCount > 0 ? (
                     <div className="mt-1 flex items-center gap-1.5" data-testid="match-strength">
-                        <span role="img" aria-label={\`Matched \${matchedCount} of \${requiredCount} requirements\`} className="flex items-center gap-[0.1875rem]">
+                        <span role="img" aria-label={\`Matched \${matchedCount} of \${requiredCount} requirements\`} className="flex items-center gap-1">
                             {Array.from({length: strengthSegments}, (_, index) => (
-                                <span key={index} aria-hidden="true" className={cn('h-1.5 w-2.5 rounded-full', index < strengthFilled ? 'bg-[var(--app-accent)]' : 'bg-[var(--app-line-strong)]')} />
+                                <span key={index} aria-hidden="true" className={cn('h-2 w-3 rounded-full', index < strengthFilled ? 'bg-[var(--app-accent)]' : 'bg-[var(--app-line-strong)]')} />
                             ))}
                         </span>
-                        <span className="text-ui-xs tabular-nums text-[var(--app-muted)]">{matchedCount}/{requiredCount}</span>
+                        <span className="text-ui-sm tabular-nums text-[var(--app-text-secondary)]">{matchedCount}/{requiredCount}</span>
                         {missingKeys.length > 0 && (
                             <span className="truncate text-ui-xs text-[var(--app-muted)]">missing {missingKeys.slice(0, 2).join(', ')}</span>
                         )}

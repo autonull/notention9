@@ -59,7 +59,7 @@
         --note-accent: var(--accent-neutral);
         --chrome-height: 3rem;
         --page-pad: clamp(1.5rem, 5vw, 4rem);
-        --page-measure: 88ch;
+        --page-measure: 68ch;
         --text-page: 1.0625rem;
         --text-page-title: 1.875rem;
         --text-page-h2: 1.375rem;

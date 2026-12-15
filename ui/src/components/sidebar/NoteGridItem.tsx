@@ -44,12 +44,12 @@ export function NoteGridItem({note, isSelected, onSelect}: NoteGridItemProps) {
             aria-current={isSelected ? 'true' : undefined}
             title={note.title}
             className={cn(
-                'group relative flex min-h-[var(--ui-note-min)] cursor-pointer flex-col gap-2 rounded-xl border border-[var(--app-line)] bg-[var(--app-surface)] p-[var(--ui-pad)] transition-colors',
-                'hover:border-[var(--app-line-strong)] hover:bg-[var(--app-panel)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-accent)]/40',
+                'group relative flex min-h-[var(--ui-note-min)] cursor-pointer flex-col gap-2 rounded-xl bg-[var(--app-surface)] p-[var(--ui-pad)] transition-colors',
+                'hover:bg-[var(--app-panel)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-accent)]/40',
                 noteAccentClass(note),
-                isSelected && 'border-[var(--app-accent-line)] bg-[var(--app-panel)]',
+                isSelected && 'bg-[var(--app-panel)] ring-1 ring-[var(--app-accent-line)]',
                 isLowPriority && 'opacity-65',
-                isVeryLowPriority && 'border-dashed'
+                isVeryLowPriority && 'border border-dashed border-[var(--app-line-strong)]'
             )}
         >
             <div className="flex min-w-0 items-center gap-2 text-ui-xs text-[var(--app-muted)]">
