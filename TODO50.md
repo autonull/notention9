@@ -8,7 +8,7 @@ append to it. TODO48 remains the preserved Development Opportunity
 Catalog (untouched). TODO47/TODO46/TODO45 remain frozen earlier
 history.
 
-**Status (#42, 2026-12-15):** All §2.0–§2.7 work is
+**Status (#43, 2026-12-15):** All §2.0–§2.7 work is
 executed and recorded below: notebook-parity surface +
 voice (#1–#6), section rail + quiet cards (#8–#9), icon
 disclosures (#12), UI audit (#13), verify + recapture +
@@ -67,8 +67,11 @@ stale suggestions/chat frames refreshed post-§2.26.**
 **§2.28 (#42): restore glyph fixed — uturn-left replaces
 the rotated copy icon (same glyph as feed Save/fork);
 permanent-delete carries error tint at rest; trash
-capture refreshed.**
-**Open now: user look #4 continues on the #42 captures**
+capture refreshed.** **§2.29
+(#43): shortcut-card labels wrap instead of truncating
+(`Command…`/`Search not…` in explore frame); stale
+connect-identity frame refreshed post-§2.27.**
+**Open now: user look #4 continues on the #43 captures**
 (§3; screenshots-only, #18 — no videos unless asked), then
 motion polish only after a positive verdict. Everything
 else waits on real-user sessions (§1.6) or a Gate-3
@@ -143,9 +146,10 @@ showcase refresh post-§2.14–16 + map capture race fix;
 NEXT accent neutral; **§2.27 done (#41)** feed/extraction
 icon chips + stale-frame refresh; **§2.28 done (#42)**
 restore glyph semantics (uturn-left) + permanent-delete
-tint.
+tint; **§2.29 done (#43)** shortcut-label wrap + stale
+connect-identity refresh.
 **Remaining-work
-order:** user look #4 continues on the #42 captures (§3) →
+order:** user look #4 continues on the #43 captures (§3) →
 motion polish only after a positive verdict. Everything
 else waits until §1 raises a new concern or a §3 row
 unblocks on a human/Gate-3 decision.
@@ -1437,13 +1441,47 @@ contradictory mnemonic left:
   #42 captures — decides iconic feel and unblocks
   motion polish.
 
-## 3. Blocked-on summary (externally blocked rows only — §2.8–§2.28 done #22–#42; next startable step is the user look #4 handoff)
+### 2.29 Shortcut labels wrap; last stale frame (priority 1, from §1 row 4 audit)
+
+Continuation 2026-12-15 ("Continue"; look #4 pending):
+audit of the remaining frames (light appearance,
+timeline, explore, help modal, template selector,
+ontology, connect-identity, applied drawer):
+
+- **Shortcut labels truncated:** `HelpShortcutCard`
+  label carried `truncate` in a 3-column grid, so
+  "Command palette" / "Search notes" ellipsized to
+  `Command…` / `Search not…` in the explore frame
+  (and wherever the card renders narrow: notes/
+  timeline/map empty states, feed empty). Label now
+  wraps (`leading-4`, no truncate); kbd line below
+  unchanged.
+- **Connect-identity frame was stale:** the #41
+  capture pattern (`network feed`) missed the
+  `network no identity` scene, which still showed
+  pre-§2.27 bare ghost feed actions. Refreshed.
+- Audited-kept: light theme (selection = accent-soft,
+  preview variants intentional), timeline event bars
+  (accent-as-data, §2.12), ontology tree (entity
+  names accent = link data), help/applied/template
+  modals (primaries are modal-level actions).
+- **Exit met:** ui typecheck OK, `uisg check` OK,
+  empty-notebook journey 2/2, showcase 2/2 refreshed
+  (search-explore, network no identity; gallery 48).
+  Remaining #33-era frames audited: backgrounds show
+  no surface changed since (editor/list/settings/
+  chat-thread/timeline/map/board/grid frames still
+  current). Next: user look #4 continues (§3) on the
+  #43 captures — decides iconic feel and unblocks
+  motion polish.
+
+## 3. Blocked-on summary (externally blocked rows only — §2.8–§2.29 done #22–#43; next startable step is the user look #4 handoff)
 
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked TODO49 #60) | per user/session: run shipped flows → Data tab export → `pnpm loop import-journal <artifact>` → `pnpm loop latency` | n>1 distribution before any baseline claim (currently seeded n=1, p50 0.7s) |
 | §1.7 Gate-3 items | Gate-3 decision (none recorded at #101) | record the decision in §4 first | decided scope, then scoped work |
-| §1.8 T5 re-verdict | user re-verdict on fresh **screenshots** (no new videos unless asked, #18) — **verdict #1 2026-12-15 (#17): revise** (demo cuts; §2.8 done #22); **re-verdict #2 (#23): revise again** with directives (§1 row 6: type variation, icon-only New-note, Respond height, match-strength bar, mnemonic icons, fewer borders) — executed as §2.9 (#23), full capture set refreshed (`doc/screenshot/` + `doc/evidence/space/`); §2.10 px→rem (#24, rendering-identical at default root); **re-verdict #3 (#25): better, sufficient to continue development, not yet comfortable/iconic** → comfort pass §2.11 (#25); **§2.12 (#26): primary Respond only when complete + borderless selected row**; **§2.13 (#27): full 48/48 set refreshed post-§2.12 + note/detail race fix**; **look #4 directive (#28): Respond → uniform arrow**; **§2.15 (#29): feed actions icon-only**; **§2.16 (#30): palette per-action icons**; **§2.17 (#31): full verify refresh (L0–L3 green)**; **§2.18 (#32): space 38/38 + idle strobe clean**; **§2.19 (#33): full showcase set refreshed post-§2.14–16 (48/48; context/replies arrows, map pins post race fix)**; **§2.20 (#34): icon-only aria-label audit fix (title-only tail closed)**; **§2.21 (#35): a11y lanes refreshed (axe 10/10, next-steps-a11y 4/4, guided-help 42/42)**; **§2.22 (#36): perf-budget lane with preview green (TTI 519 ms, INP 30 ms, bundle 305 KB)**; **§2.23 (#37): full verify refresh post-§2.20 (L0–L3 green in chunks)**; **§2.24 (#38): full journeys+mobile suite green in serial chunks (2 stale specs fixed: export-import empty-state assert, skip-link body-focus origin)**; **§2.25 (#39): optimize journeys lane green (help seed, keyboard registry entry, 17 orphan skeleton files deleted)**; **§2.26 (#40): rail action-row consolidation (match actions on title row, strength row full-width) + NEXT apply neutral (accent = strength data only), 11 rail frames refreshed**; **§2.27 (#41): feed actions + extraction accept/reject are secondary icon chips (feed rides chip row); stale suggestions/chat frames refreshed post-§2.26**; **§2.28 (#42): restore glyph = uturn-left (was rotated copy icon = Save/fork elsewhere), permanent-delete error tint at rest, DataTab trash icon fixed** | user look #4 continues on #42 captures (rail/feed/extraction/suggestions/trash frames refreshed #40–#42; full set otherwise #33) → record verdict + pacing/caption notes (TODO49 §1.8 T5 track); development continues regardless | positive verdict recorded before motion polish |
+| §1.8 T5 re-verdict | user re-verdict on fresh **screenshots** (no new videos unless asked, #18) — **verdict #1 2026-12-15 (#17): revise** (demo cuts; §2.8 done #22); **re-verdict #2 (#23): revise again** with directives (§1 row 6: type variation, icon-only New-note, Respond height, match-strength bar, mnemonic icons, fewer borders) — executed as §2.9 (#23), full capture set refreshed (`doc/screenshot/` + `doc/evidence/space/`); §2.10 px→rem (#24, rendering-identical at default root); **re-verdict #3 (#25): better, sufficient to continue development, not yet comfortable/iconic** → comfort pass §2.11 (#25); **§2.12 (#26): primary Respond only when complete + borderless selected row**; **§2.13 (#27): full 48/48 set refreshed post-§2.12 + note/detail race fix**; **look #4 directive (#28): Respond → uniform arrow**; **§2.15 (#29): feed actions icon-only**; **§2.16 (#30): palette per-action icons**; **§2.17 (#31): full verify refresh (L0–L3 green)**; **§2.18 (#32): space 38/38 + idle strobe clean**; **§2.19 (#33): full showcase set refreshed post-§2.14–16 (48/48; context/replies arrows, map pins post race fix)**; **§2.20 (#34): icon-only aria-label audit fix (title-only tail closed)**; **§2.21 (#35): a11y lanes refreshed (axe 10/10, next-steps-a11y 4/4, guided-help 42/42)**; **§2.22 (#36): perf-budget lane with preview green (TTI 519 ms, INP 30 ms, bundle 305 KB)**; **§2.23 (#37): full verify refresh post-§2.20 (L0–L3 green in chunks)**; **§2.24 (#38): full journeys+mobile suite green in serial chunks (2 stale specs fixed: export-import empty-state assert, skip-link body-focus origin)**; **§2.25 (#39): optimize journeys lane green (help seed, keyboard registry entry, 17 orphan skeleton files deleted)**; **§2.26 (#40): rail action-row consolidation (match actions on title row, strength row full-width) + NEXT apply neutral (accent = strength data only), 11 rail frames refreshed**; **§2.27 (#41): feed actions + extraction accept/reject are secondary icon chips (feed rides chip row); stale suggestions/chat frames refreshed post-§2.26**; **§2.28 (#42): restore glyph = uturn-left (was rotated copy icon = Save/fork elsewhere), permanent-delete error tint at rest, DataTab trash icon fixed**; **§2.29 (#43): HelpShortcutCard labels wrap (were truncating in 3-col grid); stale connect-identity frame refreshed post-§2.27** | user look #4 continues on #43 captures (rail/feed/extraction/suggestions/trash/explore frames refreshed #40–#43; remaining frames audited current at #33 surfaces) → record verdict + pacing/caption notes (TODO49 §1.8 T5 track); development continues regardless | positive verdict recorded before motion polish |
 | §1.8 live second-party coda | T5 verdict on the #81 second-browser coda | record dated verdict: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted TODO49 #52/#55) | revisit only with layout work | control reachable in a 390px journey |
 | Decision-1 resolver keep | a funded shipped consumer | grep obligation at context/profile continuations (re-run #16: `resolveStrategy*` consumers are tests only, zero shipped UI consumers; keep/no-op unchanged) | named consumer + journey, or expiry decision |
@@ -2132,8 +2170,21 @@ Continuation log (this file):
   (gallery 48). Next: user look #4 continues on #42
   captures (§3); motion polish only after a positive
   verdict. Gate-3 (§4) untouched.
+- #43 (2026-12-15): user "Continue" (look #4 pending).
+  Executed §2.29 shortcut-label wrap + stale-frame
+  refresh: HelpShortcutCard label `truncate` removed
+  (wrapped `Command palette`/`Search notes` in explore
+  frame; card also renders in notes/timeline/map/feed
+  empty states); connect-identity frame was stale
+  post-§2.27 (pattern miss) — refreshed. Audited-kept:
+  light theme, timeline accent event bars, ontology
+  accent links, modal primaries. Gates: typecheck OK,
+  `uisg check` OK, empty-notebook journey 2/2,
+  showcase 2/2 (gallery 48). Next: user look #4
+  continues on #43 captures (§3); motion polish only
+  after a positive verdict. Gate-3 (§4) untouched.
 
-## 6. Verification commands (current at #42; counts in TODO49 gate baseline, updated per continuation)
+## 6. Verification commands (current at #43; counts in TODO49 gate baseline, updated per continuation)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
