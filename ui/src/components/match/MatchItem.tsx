@@ -92,6 +92,9 @@ export function MatchItem({
     // summary becomes segmented ticks; the sentence stays sr-only.
     const matchedCount = result.scoreBreakdown?.matched ?? result.matches.length;
     const requiredCount = result.scoreBreakdown?.required ?? matchedCount + (result.missing?.length ?? 0);
+    // Accent means complete (TODO50 §2.12): primary Respond only when
+    // nothing is missing; partial matches stay quiet secondary.
+    const isCompleteMatch = requiredCount > 0 && matchedCount >= requiredCount;
     const standardSummary = why?.startsWith('Matched ');
     const missingKeys = (result.unmet?.map(item => item.key) ?? result.missing?.map(prop => prop.key) ?? []).filter(Boolean);
     const followThrough = followThroughActions(receiptState);
@@ -178,7 +181,7 @@ export function MatchItem({
                     ) : isLocal ? (
                         <Button
                             size="xs"
-                            variant="secondary"
+                            variant={isCompleteMatch ? 'primary' : 'secondary'}
                             onClick={(e) => { e.stopPropagation(); onRespond?.(); }}
                             icon={ArrowRightIcon}
                             data-testid="match-respond-button"

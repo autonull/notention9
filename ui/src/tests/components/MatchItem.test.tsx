@@ -123,6 +123,16 @@ describe('MatchItem ergonomics', () => {
         expect(onCorrect).toHaveBeenCalledWith('availability');
     });
 
+    it('emphasizes Respond only for a complete match (§2.12)', () => {
+        const incomplete = {...match, result: {...match.result, scoreBreakdown: {matched: 1, required: 3}}} as unknown as ScoredMatch;
+        const complete = {...match, result: {...match.result, scoreBreakdown: {matched: 3, required: 3}}} as unknown as ScoredMatch;
+        const a = render(<MatchItem match={incomplete} isLocal onRespond={vi.fn()}/>);
+        expect(a.getByTestId('match-respond-button')).toHaveAttribute('data-variant', 'secondary');
+        a.unmount();
+        const b = render(<MatchItem match={complete} isLocal onRespond={vi.fn()}/>);
+        expect(b.getByTestId('match-respond-button')).toHaveAttribute('data-variant', 'primary');
+    });
+
     it('keeps Respond from opening the note', () => {
         const onClick = vi.fn();
         const onRespond = vi.fn();

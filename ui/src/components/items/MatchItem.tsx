@@ -86,6 +86,9 @@ export function MatchItem({
     const missingKeys = (result.missing?.map(prop => prop.key) ?? []).filter(Boolean);
     const strengthSegments = Math.min(requiredCount, 8);
     const strengthFilled = requiredCount <= 0 ? 0 : requiredCount <= 8 ? matchedCount : Math.round(strengthSegments * matchedCount / requiredCount);
+    // Accent means complete (TODO50 §2.12): primary Respond only when
+    // nothing is missing; partial matches stay quiet secondary.
+    const isCompleteMatch = requiredCount > 0 && matchedCount >= requiredCount;
 
     return (
         <article
@@ -151,7 +154,7 @@ export function MatchItem({
                         </Button>
                     )}
                     {isLocal && onRespond && (
-                        <Button size="xs" variant="primary" onClick={onRespond} data-testid="match-item-respond-button">
+                        <Button size="xs" variant={isCompleteMatch ? 'primary' : 'secondary'} onClick={onRespond} data-testid="match-item-respond-button">
                             Respond
                         </Button>
                     )}

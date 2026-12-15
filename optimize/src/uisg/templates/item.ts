@@ -108,6 +108,9 @@ export function ${componentName}({
     const missingKeys = (result.missing?.map(prop => prop.key) ?? []).filter(Boolean);
     const strengthSegments = Math.min(requiredCount, 8);
     const strengthFilled = requiredCount <= 0 ? 0 : requiredCount <= 8 ? matchedCount : Math.round(strengthSegments * matchedCount / requiredCount);
+    // Accent means complete (TODO50 §2.12): primary Respond only when
+    // nothing is missing; partial matches stay quiet secondary.
+    const isCompleteMatch = requiredCount > 0 && matchedCount >= requiredCount;
 
     return (
         <article
@@ -173,7 +176,7 @@ export function ${componentName}({
                         </Button>
                     )}
                     {isLocal && onRespond && (
-                        <Button size="xs" variant="primary" onClick={onRespond} data-testid="${testId}-respond-button">
+                        <Button size="xs" variant={isCompleteMatch ? 'primary' : 'secondary'} onClick={onRespond} data-testid="${testId}-respond-button">
                             Respond
                         </Button>
                     )}
@@ -300,6 +303,17 @@ describe('${componentName} (generated)', () => {
     it('shows Respond button for local match', () => {
         render(<${componentName} match={mockMatch} isLocal={true} onRespond={() => {}} />);
         expect(screen.getByTestId('${testId}-respond-button')).toBeInTheDocument();
+    });
+
+    it('emphasizes Respond only for a complete match (TODO50 §2.12)', () => {
+        // mockMatch: 2 matched, 1 missing -> incomplete -> secondary.
+        render(<${componentName} match={mockMatch} isLocal={true} onRespond={() => {}} />);
+        expect(screen.getByTestId('${testId}-respond-button')).toHaveAttribute('data-variant', 'secondary');
+    });
+
+    it('shows primary Respond for a complete match (TODO50 §2.12)', () => {
+        render(<${componentName} match={{...mockMatch, result: {...mockMatch.result, missing: []}}} isLocal={true} onRespond={() => {}} />);
+        expect(screen.getByTestId('${testId}-respond-button')).toHaveAttribute('data-variant', 'primary');
     });
 
     it('toggles explanation details on button click', () => {

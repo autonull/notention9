@@ -73,6 +73,17 @@ describe('MatchCard (generated)', () => {
         expect(screen.getByTestId('match-card-respond-button')).toBeInTheDocument();
     });
 
+    it('emphasizes Respond only for a complete match (TODO50 §2.12)', () => {
+        // mockMatch: 2 matched, 1 missing -> incomplete -> secondary.
+        render(<MatchCard match={mockMatch} isLocal={true} onRespond={() => {}} />);
+        expect(screen.getByTestId('match-card-respond-button')).toHaveAttribute('data-variant', 'secondary');
+    });
+
+    it('shows primary Respond for a complete match (TODO50 §2.12)', () => {
+        render(<MatchCard match={{...mockMatch, result: {...mockMatch.result, missing: []}}} isLocal={true} onRespond={() => {}} />);
+        expect(screen.getByTestId('match-card-respond-button')).toHaveAttribute('data-variant', 'primary');
+    });
+
     it('toggles explanation details on button click', () => {
         render(<MatchCard match={mockMatch} isLocal={false} />);
         const toggleButton = screen.getByTestId('match-card-explanation-toggle');
