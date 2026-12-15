@@ -125,6 +125,32 @@ register(
 
 register(
     journey()
+        .id('capture-and-edit-keyboard')
+        .intent('capture a note and edit its properties using keyboard only')
+        .version(1)
+        .journeysTouched('capture', 'edit', 'property-extraction', 'keyboard')
+        .seed({ notes: [testNote], settings: baseSettings })
+        // Synced to the hand-built keyboard spec: Ctrl+N creates the
+        // note; Add detail opens from the focused control with Enter;
+        // the dialog submits with Enter (TODO50 #39).
+        .act(makeTarget('testId', 'app-shell'), 'press', 'Control+n')
+        .script('new Promise(r => setTimeout(r, 300))')
+        .act(makeTarget('role', 'textbox', { name: 'Note title' }), 'fill', 'Keyboard-captured note')
+        .act(makeTarget('testId', 'page-add-detail'), 'press', 'Enter')
+        .script('new Promise(r => setTimeout(r, 300))')
+        .act(makeTarget('label', 'Key', { modal: 'Add detail' }), 'fill', 'employees')
+        .act(makeTarget('label', 'Value', { modal: 'Add detail' }), 'fill', '12')
+        .act(makeTarget('role', 'button', { name: /^add detail$/i, modal: 'Add detail' }), 'press', 'Enter')
+        .script('window.dispatchEvent(new CustomEvent("save-note"))')
+        .wait('note.propertyIndex.employees', ['12'], 3000)
+        .assert('note.propertyIndex.employees', ['12'])
+        .capture('after-keyboard-edit')
+        .status('ready')
+        .build()
+);
+
+register(
+    journey()
         .id('publish-gate')
         .intent('verify publish gate requires confirmation for private notes')
         .version(1)
@@ -226,7 +252,7 @@ register(
 
 // --- Help System Journeys ---
 
-const helpBase: { notes: Note[]; settings: Partial<AppSettings> } = { notes: [], settings: baseSettings };
+const helpBase: { notes: Note[]; settings: Partial<AppSettings> } = { notes: [], settings: { ...baseSettings, helpEnabled: true } };
 
 register(
     journey()
