@@ -88,7 +88,7 @@ export function EditorHeader({
                     >
                         <PanelRightIcon className="h-4 w-4"/>
                         {waitingCount > 0 && (
-                            <span aria-hidden="true" className="absolute -right-0.5 -top-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--app-accent)] px-1 text-[10px] font-semibold leading-none text-white">{waitingCount}</span>
+                            <span aria-hidden="true" className="absolute -right-0.5 -top-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--app-accent)] px-1 text-[10px] font-semibold leading-none text-[var(--app-text-on-accent)]">{waitingCount}</span>
                         )}
                     </button>
                     </Tooltip>

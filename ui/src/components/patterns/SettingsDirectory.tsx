@@ -53,7 +53,7 @@ export function SettingsDirectory({value, onSelect, rtl = false, className}: Set
             <div role="tablist" aria-orientation="vertical" onKeyDown={handleKeyDown}>
                 {visibleGroups.map(group => (
                     <div key={group.id} className="mb-4">
-                        <div className="px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--app-faint)]">
+                        <div className="px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--app-muted)]">
                             {group.label}
                         </div>
                         <div className="space-y-0.5">

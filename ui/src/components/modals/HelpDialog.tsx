@@ -15,7 +15,7 @@ const SHORTCUTS: Array<[string, string]> = [
 ];
 
 const CONCEPTS = [
-    {title: 'Notes are prose plus details', body: 'Write naturally. Add structured details with the "Add detail" control; they render as chips, never as syntax.'},
+    {title: 'Notes are prose plus details', body: 'Write naturally. Add structured details with the plus control at the top of the page; they render as chips, never as syntax.'},
     {title: 'Details make matching work', body: 'A detail is a name, a comparison, and a value. Requests and offers match when their details agree.'},
     {title: 'Privacy is explicit', body: 'Notes stay local until you publish. Private notes are never transmitted; public notes show a preview before leaving your device.'},
 ];
@@ -34,7 +34,7 @@ export function HelpDialog({isOpen, onClose, onAddDetail}: {isOpen: boolean; onC
                     <div className="min-w-0">
                         <div className="text-[13px] font-medium text-[var(--app-text)]">Add a detail</div>
                         <p className="mt-0.5 text-[12px] leading-5 text-[var(--app-muted)]">
-                            Use the Add detail button on the page, or press {modShortcut('Shift+P')}.
+                            Use the plus button at the top of the page, or press {modShortcut('Shift+P')}.
                         </p>
                     </div>
                     <Button onClick={onAddDetail} size="sm" icon={PlusCircleIcon}>

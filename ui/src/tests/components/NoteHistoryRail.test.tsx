@@ -3,7 +3,7 @@ import {render, screen, fireEvent} from '@testing-library/react';
 import type {NotesSection} from '@notention/core';
 import {NoteHistoryRail} from '../../components/sidebar/NoteHistoryRail';
 
-const renderRail = (section: NotesSection = 'all') => render(
+const renderRail = (section: NotesSection = 'all', searchTerm = '', onSearchChange = vi.fn()) => render(
     <NoteHistoryRail
         notes={[]}
         counts={{all: 0, tasks: 0, tags: 0, trash: 0}}
@@ -17,8 +17,8 @@ const renderRail = (section: NotesSection = 'all') => render(
         onGroupChange={vi.fn()}
         selectedNoteId={null}
         onSelect={vi.fn()}
-        searchTerm=""
-        onSearchChange={vi.fn()}
+        searchTerm={searchTerm}
+        onSearchChange={onSearchChange}
         share={22}
         onShareChange={vi.fn()}
     />,
@@ -44,6 +44,21 @@ describe('NoteHistoryRail View disclosure (TODO50 #3)', () => {
         fireEvent.click(toggle);
         expect(toggle.getAttribute('aria-expanded')).toBe('false');
         expect(screen.queryByTestId('arrange-trigger')).toBeNull();
+    });
+
+    it('clear-search × appears only with a term, clears it, and refocuses the field', () => {
+        const onSearchChange = vi.fn();
+        renderRail('all', 'winter', onSearchChange);
+        expect(screen.queryByTestId('sidebar-search-clear')).toBeTruthy();
+
+        fireEvent.click(screen.getByTestId('sidebar-search-clear'));
+        expect(onSearchChange).toHaveBeenCalledWith('');
+        expect(document.activeElement).toBe(screen.getByLabelText('Search notes'));
+    });
+
+    it('no clear-search × on an empty term', () => {
+        renderRail();
+        expect(screen.queryByTestId('sidebar-search-clear')).toBeNull();
     });
 
     it('starts expanded in a non-All section so the active filter is visible', () => {

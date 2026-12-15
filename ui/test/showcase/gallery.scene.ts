@@ -30,7 +30,10 @@ const gallery = async (
         // outside the seeded localforage store.
         await page.evaluate(() => localStorage.setItem('notention:settings:wizard:completed', 'true'));
         await page.reload();
-        await page.waitForSelector('[data-ready]');
+        // data-ready sits on the app shell, which mounts before the lazy
+        // SettingsView chunk — wait for the directory itself (attached
+        // covers the CSS-hidden mobile directory).
+        await page.getByTestId('settings-directory').waitFor({state: 'attached', timeout: 15_000});
     }
     if (options.waitFor) {
         await page.getByText(options.waitFor, {exact: false}).first().waitFor({timeout: 15_000});

@@ -1,6 +1,6 @@
 import React from 'react';
 import {cn} from '../../utils/ui';
-import {SearchIcon, SparklesIcon, ArrowRightIcon, HelpIcon} from './icons';
+import {SearchIcon, SparklesIcon, ArrowRightIcon, HelpIcon, PlusIcon} from './icons';
 import {modShortcut} from '../../utils/platform';
 import {Button} from './Button';
 
@@ -245,7 +245,7 @@ function createFirstNotePreset({onCreateNote, onLoadSample, capture}: PresetProp
                 <Button
                     variant="primary"
                     size="lg"
-                    leftIcon={<SparklesIcon className="w-4 h-4"/>}
+                    leftIcon={<PlusIcon className="w-4 h-4"/>}
                     className="touch-target-48"
                     onClick={onCreateNote}
                     data-testid="empty-state-primary-cta"

@@ -1,11 +1,12 @@
-import React, {useState} from 'react';
+import React, {useRef, useState} from 'react';
 import type {Note, NoteMode, NotesGroup, NotesSection, SortOrder} from '@notention/core';
 import {NoteListItem} from './NoteListItem';
 import {noteRowTabIndex} from './useNoteDisplay';
 import {ArrangeMenu} from '../patterns/ArrangeMenu';
 import {PaneResizer} from '../ui/ResizablePane';
 import {Input} from '../ui/Input';
-import {ChevronDownIcon, SearchIcon} from '../ui/icons';
+import {Tooltip} from '../ui/Overlay';
+import {ChevronDownIcon, SearchIcon, XIcon} from '../ui/icons';
 import {cn} from '../../utils/ui';
 
 interface NoteHistoryRailProps {
@@ -63,7 +64,12 @@ export function NoteHistoryRail({
     // View disclosure — session state only, no settings key. A non-All
     // section starts expanded so the active filter stays visible.
     const [viewOpen, setViewOpen] = useState(() => section !== 'all');
+    const searchRef = useRef<HTMLInputElement>(null);
     const sectionLabel = SECTIONS.find(tab => tab.id === section)?.label;
+    const clearSearch = () => {
+        onSearchChange('');
+        searchRef.current?.focus();
+    };
     return (
         <div
             className={cn('flex h-full min-h-0 w-full shrink-0 lg:w-[var(--history-share)]', className)}
@@ -71,17 +77,31 @@ export function NoteHistoryRail({
             data-testid="note-history-rail"
         >
             <div className="flex min-w-0 flex-1 flex-col border-r border-[var(--app-line)] bg-[var(--app-bg)]">
-                <div className="shrink-0 space-y-2 px-3 pt-3">
+                <div className="shrink-0 space-y-2 px-2 pt-3">
                     <div className="flex items-center gap-1.5">
                         <div className="relative min-w-0 flex-1">
-                            <SearchIcon className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--app-faint)]"/>
+                            <SearchIcon className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--app-muted)]"/>
                             <Input
+                                ref={searchRef}
                                 value={searchTerm}
                                 onChange={event => onSearchChange(event.target.value)}
                                 placeholder="Search notes…"
                                 aria-label="Search notes"
-                                className="h-8 w-full pl-7 text-[12px]"
+                                className={cn('h-8 w-full pl-7 text-[12px]', searchTerm && 'pr-7')}
                             />
+                            {searchTerm && (
+                                <Tooltip content="Clear search" position="bottom">
+                                    <button
+                                        type="button"
+                                        onClick={clearSearch}
+                                        aria-label="Clear search"
+                                        data-testid="sidebar-search-clear"
+                                        className="absolute right-1 top-1/2 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-[var(--app-muted)] transition-colors hover:bg-[var(--app-hover)] hover:text-[var(--app-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-accent)]/45"
+                                    >
+                                        <XIcon className="h-3.5 w-3.5"/>
+                                    </button>
+                                </Tooltip>
+                            )}
                         </div>
                         <button
                             type="button"
@@ -89,10 +109,13 @@ export function NoteHistoryRail({
                             aria-expanded={viewOpen}
                             aria-controls="sidebar-view-controls"
                             data-testid="sidebar-view-toggle"
-                            className="inline-flex h-8 shrink-0 items-center gap-1 rounded-md border border-[var(--app-line)] bg-[var(--app-surface)] px-2 text-[12px] font-medium text-[var(--app-text-secondary)] transition-colors hover:border-[var(--app-line-strong)] hover:text-[var(--app-text)]"
+                            className={cn(
+                                'inline-flex h-8 shrink-0 items-center gap-1 rounded-md px-2 text-[12px] font-medium text-[var(--app-text-secondary)] transition-colors hover:bg-[var(--app-hover)] hover:text-[var(--app-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-accent)]/45',
+                                viewOpen && 'bg-[var(--app-hover)] text-[var(--app-text)]'
+                            )}
                         >
                             <span className="truncate">{sectionLabel && section !== 'all' ? `View · ${sectionLabel}` : 'View'}</span>
-                            <ChevronDownIcon className={cn('h-3.5 w-3.5 shrink-0 text-[var(--app-faint)] transition-transform', viewOpen && 'rotate-180')}/>
+                            <ChevronDownIcon className={cn('h-3.5 w-3.5 shrink-0 text-[var(--app-muted)] transition-transform', viewOpen && 'rotate-180')}/>
                         </button>
                     </div>
 
@@ -124,7 +147,7 @@ export function NoteHistoryRail({
                                 )}
                             >
                                 <span className="truncate">{tab.label}</span>
-                                <span className="text-[11px] tabular-nums text-[var(--app-faint)]">{counts[tab.id]}</span>
+                                <span className="text-[11px] tabular-nums text-[var(--app-muted)]">{counts[tab.id]}</span>
                             </button>
                         ))}
                     </div>
