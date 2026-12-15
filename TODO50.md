@@ -8,19 +8,21 @@ append to it. TODO48 remains the preserved Development Opportunity
 Catalog (untouched). TODO47/TODO46/TODO45 remain frozen earlier
 history.
 
-**Status (#22, 2026-12-15):** All §2.0–§2.7 work is
+**Status (#23, 2026-12-15):** All §2.0–§2.7 work is
 executed and recorded below: notebook-parity surface +
 voice (#1–#6), section rail + quiet cards (#8–#9), icon
 disclosures (#12), UI audit (#13), verify + recapture +
 gallery/space (#15), hardening (#15), localhost llama.cpp
 provider rejected incl. unloaded remeasure (#6/#16).
-**§2.8 refinement program complete (#17–#22):** slices 1–7
-done + finish screenshot set captured (#22: showcase
-48/48, space audit 38/38). **Open now: user T5 re-verdict
-on the fresh screenshots** (§3; screenshots-only, #18 — no
-videos unless asked), then motion polish only after a
-positive verdict. Everything else waits on real-user
-sessions (§1.6) or a Gate-3 decision (§4).
+**§2.8 refinement complete (#17–#22); user T5 re-verdict
+#2 on the #22 captures: revise again** (directives in §1
+row 6) → executed as §2.9 same day (#23), full screenshot
+set refreshed (showcase 48/48, space audit 38/38).
+**Open now: user T5 re-verdict #3 on the #23 captures**
+(§3; screenshots-only, #18 — no videos unless asked), then
+motion polish only after a positive verdict. Everything
+else waits on real-user sessions (§1.6) or a Gate-3
+decision (§4).
 **Reading guide:** forward truth = this Status + §1 + §2.8
 + §3 + §6. §2.0–§2.7 slice records and the §5 log are the
 executed history — statements there are as-of their
@@ -33,9 +35,10 @@ counts in the §5 log, gate baseline in TODO49.
 
 Raised by the user 2026-12-14 ("fundamental usability
 concerns"), deferred until this successor was drafted so
-decisions land in a lean file. **Discussion open:** five
+decisions land in a lean file. **Discussion open:** six
 concerns are recorded and confirmed below (rows 1–4 executed:
-§2.0, §2.3, §2.4, §2.5; row 5 open: §2.8 refinement program);
+§2.0, §2.3, §2.4, §2.5; row 5 executed: §2.8; row 6 executed:
+§2.9);
 further concerns are expected and reprioritize §2 first. Record each as raised (date, concern, decision,
 affected section) and reprioritize §2 from the outcomes
 before starting further engineering.
@@ -48,6 +51,7 @@ before starting further engineering.
 | 2026-12-14 | Complete UI audit before next capture: get the UI looking/feeling good while conserving CPU/battery/screenspace/time. | **Confirmed 2026-12-14: audit-first continuation (§2.5).** Method: static greps (animation/blur/polling/transitions), strobe headless idle recording, fresh showcase captures across surfaces. Fixes bounded to evidence-backed waste; accepted items recorded, not churned. | New §2.5 at priority 1; recapture after audit fixes (still owed, §3) |
 
 | 2026-12-15 | User reviewed the `demo-2026-12-15` cuts (#15): UI still reads half-baked; needs more experimentation and work/refinement toward the ultimate comfortable UI. | **Confirmed 2026-12-15: refinement program at priority 1.** Direction: continue streamlining, consolidating, iconizing, mnemonic styling, font-size varying, and reorganizing — classic, unique but familiar, inspiring, comfortable for everyone. T5 verdict recorded as **revise** (§3); motion polish stays gated on the re-verdict after refinement. Contract unchanged: nothing removed, reorganized behind progressive disclosure. | New §2.8 program ahead of blocked §3 rows; slice 1 executed as TODO50 #17 |
+| 2026-12-15 | User T5 re-verdict #2 on the #22 captures: vary font sizes more to focus attention; "New Note" should be icon-only (smaller, less distracting); "Respond" button too tall/wasteful; "Matched … requirements" clunky — consider a small inline bar chart of relative match strength; too few icons/emojis as familiarizable mnemonics; remove unnecessary borders for visual simplicity — variation only to convey visualized data, not arbitrary theming ("form follows function"). | **Confirmed 2026-12-15: executed as §2.9 (#23).** Root cause for Respond found: unconditional `.touch-target-48` in `index.css` forced ≥48px on every Button on desktop (defeating token sizes since forever; theme.css coarse-only rule documented the intent) — scoped to coarse pointers. New-note icon-only everywhere; strength segmented-tick bar replaces the matched-requirements sentence (full sentence sr-only); type hierarchy stepped (list titles 14px, match titles 13px semibold text); mnemonic icons added (rail section tabs, all 18 settings tabs); borders removed where bg already separates (match cards, explanation panels, NEXT strip/card) and kept only where they carry data (stale dashed state, error/warning boxes, chip token edges, search fields). Icons over emojis: the icon set is the consistent mnemonic system; emoji rendering varies by platform. | New §2.9 record; T5 re-verdict #3 owed on #23 captures (§3) |
 
 
 Standing context the discussion inherits (from TODO49, not
@@ -62,9 +66,9 @@ first, Gemini opt-in only); the 0.8B local-model candidate is
 §2.0 slices 1–3, §2.1 recorded rejection, §2.3 slices 1–2,
 §2.4 icon disclosures, §2.5 UI audit, §2.6 recapture +
 verify gate, and §2.7 hardening/cleanups are all done
-(#1–#16). **§2.8 refinement program is done** (#17–#22:
-slices 1–7 + finish screenshot set). **Remaining-work
-order:** user T5 re-verdict on the #22 captures (§3) →
+(#1–#16). **§2.8 refinement done (#17–#22); §2.9 done
+(#23)** from T5 re-verdict #2 (§1 row 6). **Remaining-work
+order:** user T5 re-verdict #3 on the #23 captures (§3) →
 motion polish only after a positive verdict. Everything
 else waits until §1 raises a new concern or a §3 row
 unblocks on a human/Gate-3 decision.
@@ -706,13 +710,65 @@ rides on captures, not new cuts (§3).
   churn for its own sake. Each slice reuses existing gates;
   no new harness.
 
-## 3. Blocked-on summary (externally blocked rows only — §2.8 done #22; next startable step is the user T5 re-verdict handoff)
+### 2.9 Form-follows-function pass (priority 1, from §1 row 6)
+
+User T5 re-verdict #2 (#23) directives, executed same day:
+
+- **Button heights (root-cause fix):** `ui/src/index.css`
+  `.touch-target-48`/`.touch-target` were unconditional
+  min-48/44px, overriding the coarse-only rule in
+  `theme.css` — every default Button (Respond included) was
+  ≥48px on desktop regardless of token size, silently
+  defeating #20's xs sizing. Scoped to `@media (pointer:
+  coarse)` (theme block governs 44px there; `.touch-target-sm`
+  had zero consumers, now coarse-only too). Desktop buttons
+  render at token heights again (xs=28px).
+- **New-note icon-only:** Header text+plus Button →
+  `IconButton` plus-only at all widths (tooltip "New note",
+  aria-label/testid preserved; mobile was already icon-only).
+- **Match-strength bar:** standard `Matched X of Y
+  requirements` summary → segmented ticks (one per requirement,
+  accent=met, line=missing, cap 8 proportional) + `X/Y` fraction
+  + `missing <keys>` remainder; full sentence sr-only under the
+  preserved `match-summary` testid. Shared `MatchStrengthBar`
+  for the hand card; template inlines the mirror (codegen
+  boundary precedent) — both generated surfaces regenerated
+  (`surface.match-card`, `surface.matchitem`). Non-standard
+  summaries keep the text line.
+- **Type hierarchy:** list-row titles 13→14px; match-card titles
+  12px medium secondary → 13px semibold text (both surfaces).
+  Tiers now read: page title ≫ editor title > list/match titles
+  > body/preview > 11px index/meta labels.
+- **Mnemonic icons:** rail section tabs gain icons (All=inbox,
+  Tasks=check-circle, Tags=tag, Trash=trash; both tab lists);
+  all 18 settings tabs gain config icons rendered in
+  `SettingsDirectory`. Icons chosen over emojis (consistent
+  set, platform-stable rendering).
+- **Borders removed where redundant:** match cards (hand +
+  generated; hover raises bg instead), generated explanation
+  panel, hand explanation divider, NextStepCard + NextStepStrip
+  hint rows. Kept where they carry data: stale/applied dashed
+  state borders, conflict/missing semantic boxes, chip token
+  edges, search fields. Faint 11px text swept to muted in the
+  touched surfaces (NotesView bars, NextStepCard chip/buttons —
+  #9 precedent).
+- **Exit met:** tsc/typecheck:test clean, units 28/28 (hand +
+  generated match cards incl. new bar assertions, rail),
+  `uisg check` OK, lint:fabricated/tone clean, journeys 52/52
+  (golden-path/organize/empty/settings/capture-and-edit +
+  axe/mobile-arrange/match-mobile + next-steps/a11y), full
+  showcase 48/48 + space audit 38/38 refreshed, frames reviewed
+  (bars at 3/3 and 1/3+missing, compact Respond, icon-only
+  New-note, settings tab icons, borderless NEXT). Next: T5
+  re-verdict #3 (§3).
+
+## 3. Blocked-on summary (externally blocked rows only — §2.8/§2.9 done #22/#23; next startable step is the user T5 re-verdict handoff)
 
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked TODO49 #60) | per user/session: run shipped flows → Data tab export → `pnpm loop import-journal <artifact>` → `pnpm loop latency` | n>1 distribution before any baseline claim (currently seeded n=1, p50 0.7s) |
 | §1.7 Gate-3 items | Gate-3 decision (none recorded at #101) | record the decision in §4 first | decided scope, then scoped work |
-| §1.8 T5 re-verdict | user re-verdict on fresh **screenshots** (no new videos unless asked, #18) — **verdict 2026-12-15 (#17): revise** (user watched `demo-2026-12-15`; UI still half-baked, refinement before motion polish); §2.8 slices 1–7 + full capture set done #22 (`doc/screenshot/` gallery + `doc/evidence/space/`) | user reviews #22 captures → record re-verdict + pacing/caption notes (TODO49 §1.8 T5 track) | re-verdict recorded before motion polish |
+| §1.8 T5 re-verdict | user re-verdict on fresh **screenshots** (no new videos unless asked, #18) — **verdict #1 2026-12-15 (#17): revise** (demo cuts; §2.8 done #22); **re-verdict #2 (#23): revise again** with directives (§1 row 6: type variation, icon-only New-note, Respond height, match-strength bar, mnemonic icons, fewer borders) — executed as §2.9 (#23), full capture set refreshed (`doc/screenshot/` + `doc/evidence/space/`) | user reviews #23 captures → record re-verdict #3 + pacing/caption notes (TODO49 §1.8 T5 track) | re-verdict recorded before motion polish |
 | §1.8 live second-party coda | T5 verdict on the #81 second-browser coda | record dated verdict: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted TODO49 #52/#55) | revisit only with layout work | control reachable in a 390px journey |
 | Decision-1 resolver keep | a funded shipped consumer | grep obligation at context/profile continuations (re-run #16: `resolveStrategy*` consumers are tests only, zero shipped UI consumers; keep/no-op unchanged) | named consumer + journey, or expiry decision |
@@ -1141,8 +1197,28 @@ Continuation log (this file):
   guided help). Next: user T5 re-verdict on #22 captures
   (§3); motion polish only after. No §2 item startable
   beyond that; Gate-3 (§4) untouched.
+- #23 (2026-12-15): user T5 re-verdict #2 on #22 captures =
+  revise (recorded §1 row 6 / §3): type-size variation,
+  icon-only New-note, Respond too tall, matched-requirements
+  text → inline bar chart, more mnemonic icons, fewer borders
+  (form follows function). Executed as §2.9: unconditional
+  `.touch-target-48` in index.css scoped to coarse pointers
+  (root cause — every Button was ≥48px on desktop, defeating
+  token sizes incl. #20's xs Respond); New-note → IconButton
+  plus-only; segmented-tick MatchStrengthBar (hand component +
+  template mirror, both generated surfaces regenerated; full
+  sentence sr-only, `match-summary` testid preserved); titles
+  stepped (list 14px, match 13px semibold); rail tab icons +
+  18 settings-tab icons; borders removed from match/NEXT cards
+  (kept for stale state, semantic boxes, chips, fields); faint
+  11px swept to muted in touched surfaces. Proof: tsc/
+  typecheck:test, units 28/28 incl. new bar assertions, `uisg
+  check` OK, lint lanes clean, journeys 52/52, full showcase
+  48/48 + space audit 38/38 refreshed, frames reviewed. Next:
+  user T5 re-verdict #3 on #23 captures (§3); motion polish
+  only after. Gate-3 (§4) untouched.
 
-## 6. Verification commands (current at #22; counts in TODO49 gate baseline, updated per continuation)
+## 6. Verification commands (current at #23; counts in TODO49 gate baseline, updated per continuation)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
