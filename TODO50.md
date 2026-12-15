@@ -8,20 +8,19 @@ append to it. TODO48 remains the preserved Development Opportunity
 Catalog (untouched). TODO47/TODO46/TODO45 remain frozen earlier
 history.
 
-**Status (#21, 2026-12-15):** All §2.0–§2.7 work is
+**Status (#22, 2026-12-15):** All §2.0–§2.7 work is
 executed and recorded below: notebook-parity surface +
 voice (#1–#6), section rail + quiet cards (#8–#9), icon
 disclosures (#12), UI audit (#13), verify + recapture +
 gallery/space (#15), hardening (#15), localhost llama.cpp
 provider rejected incl. unloaded remeasure (#6/#16).
-**Open now: §2.8 refinement program** (priority 1, from §1
-row 5). The user reviewed the #15 demo cuts at #17 —
-verdict **revise** (UI still half-baked) — and directed
-screenshots-only feedback (#18; no videos unless asked).
-Slices 1–4 done (#17–#20); slices 5–7 queued in §2.8 with
-exits, then a full screenshot set for the T5 re-verdict
-(§3) before any motion polish. Everything else waits on
-real-user sessions (§1.6) or a Gate-3 decision (§4).
+**§2.8 refinement program complete (#17–#22):** slices 1–7
+done + finish screenshot set captured (#22: showcase
+48/48, space audit 38/38). **Open now: user T5 re-verdict
+on the fresh screenshots** (§3; screenshots-only, #18 — no
+videos unless asked), then motion polish only after a
+positive verdict. Everything else waits on real-user
+sessions (§1.6) or a Gate-3 decision (§4).
 **Reading guide:** forward truth = this Status + §1 + §2.8
 + §3 + §6. §2.0–§2.7 slice records and the §5 log are the
 executed history — statements there are as-of their
@@ -63,13 +62,12 @@ first, Gemini opt-in only); the 0.8B local-model candidate is
 §2.0 slices 1–3, §2.1 recorded rejection, §2.3 slices 1–2,
 §2.4 icon disclosures, §2.5 UI audit, §2.6 recapture +
 verify gate, and §2.7 hardening/cleanups are all done
-(#1–#16). **Open: §2.8 refinement program** (#17, from the
-user's video-review verdict) — slices are scoped per
-continuation from capture evidence. **Remaining-work order:**
-§2.8 slices 5–7 (queued with exits in §2.8) → full screenshot
-set → user T5 re-verdict (§3) → motion polish only after.
-Everything else waits until §1 raises a new concern or a §3
-row unblocks on a human/Gate-3 decision.
+(#1–#16). **§2.8 refinement program is done** (#17–#22:
+slices 1–7 + finish screenshot set). **Remaining-work
+order:** user T5 re-verdict on the #22 captures (§3) →
+motion polish only after a positive verdict. Everything
+else waits until §1 raises a new concern or a §3 row
+unblocks on a human/Gate-3 decision.
 
 ### 2.0 Notebook-parity default surface (priority 1, from §1)
 
@@ -659,34 +657,62 @@ rides on captures, not new cuts (§3).
   generated unit 18/18, `uisg check` OK, journeys 22/22
   (golden-path + mobile match-and-respond), showcase matching
   2/2 + frame review; gallery merged (48).
-- **Slice 5 (queued): sidebar header consolidation.** Scope:
-  search field + View disclosure + New-note row in
-  `NoteHistoryRail` (iconize/align without hiding the active
-  filter — #3 contract). Exit: rail unit + organize/mobile-
-  arrange journeys green, captures reviewed.
-- **Slice 6 (queued): empty-notebook first-screen audit.**
-  Scope: capture-field chrome on the rail-free first screen
-  (#1 parity surface). Exit: `empty-notebook` + voice-capture
-  journeys green, captures reviewed.
-- **Slice 7 (queued): settings/help consistency pass.** Scope:
-  icon/label treatment in Settings + Help surfaces vs the
-  editor pattern. Exit: axe-audit + guided help green,
-  captures reviewed.
-- **Finish (after slices 5–7):** full screenshot set
-  (gallery swap + audit space) → user T5 re-verdict on
-  captures (§3) → motion polish only after a positive
-  verdict. An audit that finds a surface already consistent
+- **Slice 5 (done, TODO50 #22): sidebar header consolidation.**
+  Header inset px-3→px-2 (aligns with list cards); View
+  toggle drops its bordered box for the quiet ghost style
+  (hover/open raised, focus ring; `View · <section>` label
+  kept — #3 contract); search field gains a clear ×
+  (Tooltip + aria "Clear search", testid
+  `sidebar-search-clear`, refocuses the field); search icon,
+  View chevron, and section-tab counts faint→muted (#9 axe
+  precedent). The scoped "New-note row" lives in the global
+  Header (already icon+label mnemonic) — audited, kept.
+  **Exit met:** rail unit 4/4 (2 new clear-search tests),
+  organize + mobile-arrange green, tsc/typecheck:test clean,
+  `uisg check` OK, frame reviewed (quiet View, aligned inset).
+- **Slice 6 (done, TODO50 #22): empty-notebook first-screen audit.**
+  First-note CTA icon sparkle→plus (create mnemonic now
+  matches the Header "New note" plus everywhere; sparkle
+  stays reserved for extraction/auto-tag). Capture field
+  audited and kept (autofocus, DictateButton Tooltip since
+  #19, sample-workspace ghost action). **Exit met:**
+  `empty-notebook` + voice-capture journeys green, frame
+  reviewed.
+- **Slice 7 (done, TODO50 #22): settings/help consistency pass.**
+  HelpDialog copy named a text "Add detail" control that no
+  longer exists (icon-only since #17) → "plus control/button
+  at the top of the page" (both spots). SettingsDirectory
+  group labels faint→muted (same 11px uppercase index style,
+  #9 contrast precedent). Kept: settings text primary
+  actions (Publish pattern), directory text navigation
+  labels (navigation, not chrome disclosures). Gallery
+  settings scenes raced the lazy chunk (`data-ready` is the
+  app shell — `settings/general.png` showed only the load
+  spinner); scenes now wait for `settings-directory`
+  attached. **Exit met:** axe-audit + guided help 52/52,
+  frames reviewed (settings/general = real Profile surface).
+- **Finish (done, TODO50 #22, except verdict):** full
+  screenshot set — showcase 48/48 serial single invocation
+  (`SCREENSHOT_WORKERS=1`, gallery swapped) + space audit
+  38/38 (space jpgs + utilization/task-first artifacts
+  regenerated). Frames reviewed: editor rail header, empty
+  first screen, help modal, settings. One latent defect
+  fixed in-stream: `lint:tone` was red since #17 (Editor-
+  Header badge `text-white`) → `--app-text-on-accent` token;
+  lane green at baseline (120). **Next: user T5 re-verdict
+  on captures (§3) → motion polish only after a positive
+  verdict.** An audit that finds a surface already consistent
   closes that slice as kept (precedent slices 2/4) — no
   churn for its own sake. Each slice reuses existing gates;
   no new harness.
 
-## 3. Blocked-on summary (externally blocked rows only — the startable program is §2.8)
+## 3. Blocked-on summary (externally blocked rows only — §2.8 done #22; next startable step is the user T5 re-verdict handoff)
 
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked TODO49 #60) | per user/session: run shipped flows → Data tab export → `pnpm loop import-journal <artifact>` → `pnpm loop latency` | n>1 distribution before any baseline claim (currently seeded n=1, p50 0.7s) |
 | §1.7 Gate-3 items | Gate-3 decision (none recorded at #101) | record the decision in §4 first | decided scope, then scoped work |
-| §1.8 T5 re-verdict | refinement program (§2.8), then user re-verdict on fresh **screenshots** (no new videos unless asked, #18) — **verdict 2026-12-15 (#17): revise** (user watched `demo-2026-12-15`; UI still half-baked, refinement before motion polish) | execute §2.8 slices → screenshot captures → user re-verdict + pacing/caption notes (TODO49 §1.8 T5 track) | re-verdict recorded before motion polish |
+| §1.8 T5 re-verdict | user re-verdict on fresh **screenshots** (no new videos unless asked, #18) — **verdict 2026-12-15 (#17): revise** (user watched `demo-2026-12-15`; UI still half-baked, refinement before motion polish); §2.8 slices 1–7 + full capture set done #22 (`doc/screenshot/` gallery + `doc/evidence/space/`) | user reviews #22 captures → record re-verdict + pacing/caption notes (TODO49 §1.8 T5 track) | re-verdict recorded before motion polish |
 | §1.8 live second-party coda | T5 verdict on the #81 second-browser coda | record dated verdict: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted TODO49 #52/#55) | revisit only with layout work | control reachable in a 390px journey |
 | Decision-1 resolver keep | a funded shipped consumer | grep obligation at context/profile continuations (re-run #16: `resolveStrategy*` consumers are tests only, zero shipped UI consumers; keep/no-op unchanged) | named consumer + journey, or expiry decision |
@@ -1094,8 +1120,29 @@ Continuation log (this file):
   §2.5/§2.6 tails annotated superseded (history kept);
   §6 header/counts refreshed (core 1255). No scope changes;
   Gate-3 (§4) untouched.
+- #22 (2026-12-15): §2.8 slices 5–7 + finish executed.
+  Slice 5: rail header px-2 inset, quiet-ghost View toggle
+  (label kept per #3), search clear × (Tooltip/aria/refocus,
+  testid preserved), faint→muted icon/counts; New-note is
+  global-Header — audited, kept. Slice 6: first-note CTA
+  sparkle→plus; capture field audited/kept. Slice 7:
+  HelpDialog "Add detail" text-control copy → plus-control
+  wording; SettingsDirectory group labels faint→muted;
+  gallery settings scenes wait on `settings-directory`
+  (spinner-only `settings/general.png` fixed). Finish:
+  showcase 48/48 serial (gallery swapped) + space audit
+  38/38 (artifacts regenerated); frames reviewed. Latent
+  `lint:tone` defect since #17 fixed in-stream (Editor-
+  Header badge `text-white` → `--app-text-on-accent`;
+  lane green at baseline 120). Proof: rail 4/4 + EmptyState
+  + EditorHeader units, tsc/typecheck:test, `uisg check`
+  OK, lint:fabricated/tone clean, journeys 8/8 (organize/
+  mobile-arrange/empty-notebook/voice) + 52/52 (axe-audit/
+  guided help). Next: user T5 re-verdict on #22 captures
+  (§3); motion polish only after. No §2 item startable
+  beyond that; Gate-3 (§4) untouched.
 
-## 6. Verification commands (current at #21; counts in TODO49 gate baseline, updated per continuation)
+## 6. Verification commands (current at #22; counts in TODO49 gate baseline, updated per continuation)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
