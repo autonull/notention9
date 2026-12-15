@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T21:59:54.299Z",
+  "generatedAt": "2026-12-15T15:46:27.316Z",
   "cases": [
     {
       "view": "notes",
@@ -9,15 +9,15 @@
         "primaries": [
           {
             "label": "Create your first note",
-            "top": 388,
-            "tabStops": 4,
+            "top": 566,
+            "tabStops": 6,
             "visible": true
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 13,
-        "firstContentTop": null,
-        "tabStopsToContent": null
+        "focusableCount": 8,
+        "firstContentTop": 493,
+        "tabStopsToContent": 4
       }
     },
     {
@@ -34,7 +34,7 @@
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 14,
+        "focusableCount": 10,
         "firstContentTop": 60,
         "tabStopsToContent": 5
       }
@@ -48,12 +48,12 @@
           {
             "label": "Publish",
             "top": 0,
-            "tabStops": 11,
+            "tabStops": 7,
             "visible": true
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 32,
+        "focusableCount": 24,
         "firstContentTop": 12,
         "tabStopsToContent": 0
       }
@@ -72,9 +72,9 @@
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 28,
-        "firstContentTop": 60,
-        "tabStopsToContent": 5
+        "focusableCount": 25,
+        "firstContentTop": null,
+        "tabStopsToContent": null
       }
     },
     {
@@ -91,7 +91,7 @@
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 12,
+        "focusableCount": 13,
         "firstContentTop": 60,
         "tabStopsToContent": 5
       }
@@ -110,15 +110,15 @@
           },
           {
             "label": "Month",
-            "top": 134,
-            "tabStops": 18,
+            "top": 178,
+            "tabStops": 15,
             "visible": true
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 57,
-        "firstContentTop": 60,
-        "tabStopsToContent": 5
+        "focusableCount": 61,
+        "firstContentTop": 177,
+        "tabStopsToContent": -1
       }
     },
     {
@@ -135,9 +135,9 @@
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 36,
-        "firstContentTop": 60,
-        "tabStopsToContent": 5
+        "focusableCount": 33,
+        "firstContentTop": 108,
+        "tabStopsToContent": -1
       }
     },
     {
@@ -149,7 +149,7 @@
           {
             "label": "Publish",
             "top": 0,
-            "tabStops": 11,
+            "tabStops": 7,
             "visible": true
           }
         ],
@@ -205,15 +205,15 @@
         "primaries": [
           {
             "label": "Drop a pin to capture a location",
-            "top": 77,
-            "tabStops": 36,
+            "top": 121,
+            "tabStops": 33,
             "visible": true
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 37,
-        "firstContentTop": 60,
-        "tabStopsToContent": 5
+        "focusableCount": 34,
+        "firstContentTop": null,
+        "tabStopsToContent": null
       }
     },
     {
@@ -249,7 +249,7 @@
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 18,
+        "focusableCount": 14,
         "firstContentTop": 60,
         "tabStopsToContent": 5
       }
@@ -263,17 +263,12 @@
           {
             "label": "Publish",
             "top": 0,
-            "tabStops": 11,
+            "tabStops": 7,
             "visible": true
           }
         ],
-        "duplicateLabels": [
-          {
-            "label": "add detail",
-            "count": 2
-          }
-        ],
-        "focusableCount": 27,
+        "duplicateLabels": [],
+        "focusableCount": 26,
         "firstContentTop": 12,
         "tabStopsToContent": 0
       }
@@ -305,19 +300,76 @@
         "primaries": [
           {
             "label": "Create your first note",
-            "top": 211,
-            "tabStops": 4,
+            "top": 474,
+            "tabStops": 6,
             "visible": true
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 13,
+        "focusableCount": 8,
+        "firstContentTop": 401,
+        "tabStopsToContent": 4
+      }
+    },
+    {
+      "view": "notes",
+      "state": "populated",
+      "viewport": "mobile",
+      "metrics": {
+        "primaries": [
+          {
+            "label": "New note",
+            "top": 8,
+            "tabStops": 2,
+            "visible": true
+          }
+        ],
+        "duplicateLabels": [],
+        "focusableCount": 8,
+        "firstContentTop": 60,
+        "tabStopsToContent": 5
+      }
+    },
+    {
+      "view": "note",
+      "state": "populated",
+      "viewport": "mobile",
+      "metrics": {
+        "primaries": [
+          {
+            "label": "Publish",
+            "top": 0,
+            "tabStops": 3,
+            "visible": true
+          }
+        ],
+        "duplicateLabels": [],
+        "focusableCount": 20,
+        "firstContentTop": 0,
+        "tabStopsToContent": -1
+      }
+    },
+    {
+      "view": "notes",
+      "state": "populated",
+      "viewport": "mobile",
+      "metrics": {
+        "primaries": [
+          {
+            "label": "New note",
+            "top": 8,
+            "tabStops": 2,
+            "visible": true
+          }
+        ],
+        "duplicateLabels": [],
+        "focusableCount": 16,
         "firstContentTop": null,
         "tabStopsToContent": null
       }
     },
     {
-      "view": "notes",
+      "view": "trash",
       "state": "populated",
       "viewport": "mobile",
       "metrics": {
@@ -336,63 +388,6 @@
       }
     },
     {
-      "view": "note",
-      "state": "populated",
-      "viewport": "mobile",
-      "metrics": {
-        "primaries": [
-          {
-            "label": "Publish",
-            "top": 0,
-            "tabStops": 3,
-            "visible": true
-          }
-        ],
-        "duplicateLabels": [],
-        "focusableCount": 23,
-        "firstContentTop": 0,
-        "tabStopsToContent": -1
-      }
-    },
-    {
-      "view": "notes",
-      "state": "populated",
-      "viewport": "mobile",
-      "metrics": {
-        "primaries": [
-          {
-            "label": "New note",
-            "top": 8,
-            "tabStops": 2,
-            "visible": true
-          }
-        ],
-        "duplicateLabels": [],
-        "focusableCount": 11,
-        "firstContentTop": 0,
-        "tabStopsToContent": -1
-      }
-    },
-    {
-      "view": "trash",
-      "state": "populated",
-      "viewport": "mobile",
-      "metrics": {
-        "primaries": [
-          {
-            "label": "New note",
-            "top": 8,
-            "tabStops": 2,
-            "visible": true
-          }
-        ],
-        "duplicateLabels": [],
-        "focusableCount": 11,
-        "firstContentTop": 60,
-        "tabStopsToContent": 5
-      }
-    },
-    {
       "view": "timeline",
       "state": "populated",
       "viewport": "mobile",
@@ -406,9 +401,9 @@
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 19,
-        "firstContentTop": 0,
-        "tabStopsToContent": -1
+        "focusableCount": 30,
+        "firstContentTop": null,
+        "tabStopsToContent": null
       }
     },
     {
@@ -425,8 +420,8 @@
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 29,
-        "firstContentTop": 0,
+        "focusableCount": 31,
+        "firstContentTop": 152,
         "tabStopsToContent": -1
       }
     },
@@ -444,7 +439,7 @@
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 18,
+        "focusableCount": 22,
         "firstContentTop": 0,
         "tabStopsToContent": -1
       }
@@ -495,15 +490,15 @@
         "primaries": [
           {
             "label": "Drop a pin to capture a location",
-            "top": 121,
-            "tabStops": 29,
+            "top": 165,
+            "tabStops": 34,
             "visible": true
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 30,
-        "firstContentTop": 0,
-        "tabStopsToContent": -1
+        "focusableCount": 35,
+        "firstContentTop": null,
+        "tabStopsToContent": null
       }
     },
     {
@@ -539,7 +534,7 @@
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 16,
+        "focusableCount": 12,
         "firstContentTop": 60,
         "tabStopsToContent": 5
       }
@@ -557,13 +552,8 @@
             "visible": true
           }
         ],
-        "duplicateLabels": [
-          {
-            "label": "add detail",
-            "count": 2
-          }
-        ],
-        "focusableCount": 18,
+        "duplicateLabels": [],
+        "focusableCount": 21,
         "firstContentTop": 0,
         "tabStopsToContent": -1
       }
@@ -582,7 +572,7 @@
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 29,
+        "focusableCount": 25,
         "firstContentTop": 60,
         "tabStopsToContent": 5
       }
