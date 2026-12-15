@@ -134,11 +134,11 @@ export function DataTab() {
                 <SectionHeader
                     title="Deleted notes"
                     description="Restore or remove them permanently. Nothing expires on its own."
-                    icon={DocumentDuplicateIcon}
+                    icon={TrashIcon}
                 />
                 <Button
                     variant="secondary"
-                    icon={DocumentDuplicateIcon}
+                    icon={TrashIcon}
                     onClick={() => {
                         setNotesSection('trash');
                         setActiveView('notes');

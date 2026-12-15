@@ -1,6 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import type {Note} from '@notention/core';
-import {DocumentDuplicateIcon, PinIcon, TrashIcon} from '../ui/icons';
+import {ArrowUturnLeftIcon, PinIcon, TrashIcon} from '../ui/icons';
 import {IconButton} from '../ui/Button';
 import {cn} from '../../utils/ui';
 import {useSwipeActions, type SwipeActionItem} from '../../hooks/useTouchGestures';
@@ -67,7 +67,7 @@ export const NoteListItem = React.memo(({
         ...(isTrash && onRestore ? [{
             id: 'restore',
             label: 'Restore',
-            icon: <DocumentDuplicateIcon className="w-5 h-5 transform rotate-180"/>,
+            icon: <ArrowUturnLeftIcon className="w-5 h-5"/>,
             onClick: () => onRestore!(),
             variant: 'primary',
             backgroundColor: 'var(--color-success)',
@@ -209,10 +209,11 @@ export const NoteListItem = React.memo(({
                             onClick={(e) => { e.stopPropagation(); onRestore(); }}
                             tabIndex={-1}
                             className="p-1"
-                            icon={() => <DocumentDuplicateIcon className="h-3.5 w-3.5 transform rotate-180"/>}
+                            icon={() => <ArrowUturnLeftIcon className="h-3.5 w-3.5"/>}
                             size="xs"
                             variant="ghost"
                             aria-label="Restore note"
+                            title="Restore note"
                         />
                     )}
                     {onPin && !isTrash && (
@@ -224,16 +225,23 @@ export const NoteListItem = React.memo(({
                             size="xs"
                             variant="ghost"
                             aria-label={isPinned ? 'Unpin note' : 'Pin note'}
+                            title={isPinned ? 'Unpin note' : 'Pin note'}
                         />
                     )}
                     <IconButton
                         onClick={(e) => { e.stopPropagation(); onDelete?.(); }}
                         tabIndex={-1}
-                        className="p-1 hover:text-red-400"
+                        className={cn(
+                            'p-1',
+                            // Permanent delete (already trashed) carries the error
+                            // tint at rest (TODO50 §2.28); move-to-trash is recoverable.
+                            isTrash ? 'text-[var(--color-error-text)]' : 'hover:text-[var(--color-error-text)]'
+                        )}
                         icon={TrashIcon}
                         size="xs"
                         variant="ghost"
                         aria-label={isTrash ? 'Delete permanently' : 'Move to trash'}
+                        title={isTrash ? 'Delete permanently' : 'Move to trash'}
                     />
                 </div>
             )}
