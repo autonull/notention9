@@ -139,19 +139,19 @@ export function ${componentName}({
 
                 <div className="flex gap-1.5">
                     {!isLocal && !isContact && onConnect && (
-                        <Button size="sm" variant="secondary" onClick={onConnect} data-testid="${testId}-connect-button">
+                        <Button size="xs" variant="secondary" onClick={onConnect} data-testid="${testId}-connect-button">
                             <UserPlusIcon className="w-3 h-3" />
                             Connect
                         </Button>
                     )}
                     {!isLocal && isContact && onChat && (
-                        <Button size="sm" variant="secondary" onClick={onChat} data-testid="${testId}-chat-button">
+                        <Button size="xs" variant="secondary" onClick={onChat} data-testid="${testId}-chat-button">
                             <MessageSquareIcon className="w-3 h-3" />
                             Chat
                         </Button>
                     )}
                     {isLocal && onRespond && (
-                        <Button size="sm" variant="primary" onClick={onRespond} data-testid="${testId}-respond-button">
+                        <Button size="xs" variant="primary" onClick={onRespond} data-testid="${testId}-respond-button">
                             Respond
                         </Button>
                     )}
@@ -190,7 +190,7 @@ export function ${componentName}({
                     </div>
                     {onView && (
                         <div className="mt-2">
-                            <Button size="sm" variant="ghost" onClick={onView} data-testid="${testId}-view-button">
+                            <Button size="xs" variant="ghost" onClick={onView} data-testid="${testId}-view-button">
                                 <ExternalLinkIcon className="w-3 h-3" />
                                 View
                             </Button>
