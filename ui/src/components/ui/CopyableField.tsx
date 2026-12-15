@@ -48,6 +48,7 @@ export function CopyableField({
                     onClick={handleCopy}
                     className="p-2 bg-neutral-600 rounded-md hover:bg-neutral-500 self-start mt-0.5"
                     title="Copy to clipboard"
+                    aria-label="Copy to clipboard"
                     type="button"
                 >
                     <ClipboardIcon className="h-4 w-4"/>

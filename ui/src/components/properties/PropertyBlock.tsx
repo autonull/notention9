@@ -201,7 +201,7 @@ export function PropertyBlock({
                             <button
                                 className="p-1 text-[var(--app-muted)] hover:text-[var(--color-info-text)] hover:bg-[var(--color-info-bg)] rounded transition-colors"
                                 onClick={handleFocusSource}
-                                title="Focus source text"
+                                title="Focus source text" aria-label="Focus source text"
                             >
                                 <PinIcon className="w-3.5 h-3.5" />
                             </button>
@@ -214,7 +214,7 @@ export function PropertyBlock({
                                     e.stopPropagation();
                                     recordFriction({ workflow: 'match', seam: 'property', kind: 'match_accepted', count: 1 });
                                 }}
-                                title="Accept property"
+                                title="Accept property" aria-label="Accept property"
                             >
                                 <CheckIcon className="w-3.5 h-3.5" />
                             </button>
@@ -225,7 +225,7 @@ export function PropertyBlock({
                                     setIsEditing(true);
                                     recordFriction({ workflow: 'match', seam: 'property', kind: 'correction', count: 1 });
                                 }}
-                                title="Correct property"
+                                title="Correct property" aria-label="Correct property"
                             >
                                 <EditIcon className="w-3.5 h-3.5" />
                             </button>
@@ -236,7 +236,7 @@ export function PropertyBlock({
                                     recordFriction({ workflow: 'match', seam: 'property', kind: 'match_rejected', count: 1 });
                                     onDelete();
                                 }}
-                                title="Reject property"
+                                title="Reject property" aria-label="Reject property"
                             >
                                 <ThumbsDownIcon className="w-3.5 h-3.5" />
                             </button>
@@ -248,7 +248,7 @@ export function PropertyBlock({
                                 e.stopPropagation();
                                 onDelete();
                             }}
-                            title="Delete property"
+                            title="Delete property" aria-label="Delete property"
                         >
                             <TrashIcon className="w-3.5 h-3.5" />
                         </button>
@@ -277,7 +277,7 @@ export function PropertyBlock({
                                 <button
                                     className="p-1 text-[var(--app-muted)] hover:text-[var(--color-info-text)] hover:bg-[var(--color-info-bg)] rounded transition-colors"
                                     onClick={handleFocusSource}
-                                    title="Focus source text"
+                                    title="Focus source text" aria-label="Focus source text"
                                 >
                                     <PinIcon className="w-3.5 h-3.5" />
                                 </button>
@@ -291,7 +291,7 @@ export function PropertyBlock({
                                         recordFriction({ workflow: 'match', seam: 'property', kind: 'match_accepted', count: 1 });
                                         handleSave();
                                     }}
-                                    title="Accept property"
+                                    title="Accept property" aria-label="Accept property"
                                 >
                                     <CheckIcon className="w-3.5 h-3.5" />
                                 </button>
@@ -301,7 +301,7 @@ export function PropertyBlock({
                                         e.stopPropagation();
                                         recordFriction({ workflow: 'match', seam: 'property', kind: 'correction', count: 1 });
                                     }}
-                                    title="Mark as corrected"
+                                    title="Mark as corrected" aria-label="Mark as corrected"
                                 >
                                     <EditIcon className="w-3.5 h-3.5" />
                                 </button>
@@ -312,7 +312,7 @@ export function PropertyBlock({
                                         recordFriction({ workflow: 'match', seam: 'property', kind: 'match_rejected', count: 1 });
                                         onDelete();
                                     }}
-                                    title="Reject property"
+                                    title="Reject property" aria-label="Reject property"
                                 >
                                     <ThumbsDownIcon className="w-3.5 h-3.5" />
                                 </button>

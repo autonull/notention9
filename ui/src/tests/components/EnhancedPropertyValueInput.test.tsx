@@ -26,4 +26,16 @@ describe('EnhancedPropertyValueInput', () => {
 
         expect(onChange).toHaveBeenCalledWith('degraded');
     });
+
+    it('gives the geo map picker an accessible name (TODO50 §2.20)', () => {
+        const geo: OntologyAttribute = {
+            type: 'geo',
+            operators: {real: ['is'], imaginary: []},
+        };
+        render(<EnhancedPropertyValueInput value="" onChange={() => {}} attributeDef={geo} onPickLocation={vi.fn()}/>);
+
+        const button = screen.getByRole('button', {name: 'Pick from Map'});
+        expect(button).toHaveAttribute('title', 'Pick from Map');
+        expect(button.textContent).toBe('');
+    });
 });

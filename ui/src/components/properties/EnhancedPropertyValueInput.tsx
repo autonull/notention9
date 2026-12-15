@@ -149,6 +149,7 @@ export function EnhancedPropertyValueInput({
                         variant="secondary"
                         icon={MapIcon}
                         title="Pick from Map"
+                        aria-label="Pick from Map"
                     />
                 )}
             </div>

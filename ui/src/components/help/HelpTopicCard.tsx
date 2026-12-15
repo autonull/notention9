@@ -115,6 +115,8 @@ export function HelpTopicCard({ topic, className }: HelpTopicCardProps) {
               onClick={handleVideoPlay}
               className="bg-white/10 backdrop-blur-sm"
               data-testid="topic-video-play"
+              aria-label={`Play video: ${topic.title}`}
+              title="Watch Video Tutorial"
             >
               <PlayCircleIcon className="w-12 h-12 text-[var(--app-text)]" />
             </Button>
