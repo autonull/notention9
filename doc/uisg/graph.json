@@ -1277,7 +1277,7 @@
         "expanded-reason": {
           "description": "Candidate: reason expanded inline.",
           "status": "promoted",
-          "promotedAt": "2026-12-14T21:53:21.051Z",
+          "promotedAt": "2026-12-15T01:11:50.909Z",
           "metrics": {
             "bundleSizeKb": 16155,
             "chunkCount": 64,
@@ -1288,7 +1288,7 @@
             "typeErrors": 0,
             "accessibilityViolations": 0
           },
-          "updatedAt": "2026-12-14T21:53:21.051Z"
+          "updatedAt": "2026-12-15T01:11:50.909Z"
         },
         "popover-reason": {
           "description": "Candidate: reason in a popover on demand.",

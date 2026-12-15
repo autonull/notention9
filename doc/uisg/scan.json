@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "scannedAt": "2026-12-14T18:10:35.542Z",
+  "scannedAt": "2026-12-15T01:08:31.971Z",
   "surfaces": [
     {
       "id": "surface.quickcapture",
@@ -139,46 +139,6 @@
       ]
     },
     {
-      "id": "surface.conditionalautomationview",
-      "component": "ConditionalAutomationView",
-      "file": "ui/src/components/items/ConditionalAutomationView.tsx",
-      "exports": [
-        "ConditionalAutomationView"
-      ]
-    },
-    {
-      "id": "surface.confirmationmodal",
-      "component": "ConfirmationModal",
-      "file": "ui/src/components/items/ConfirmationModal.tsx",
-      "exports": [
-        "ConfirmationModal"
-      ]
-    },
-    {
-      "id": "surface.emptystate",
-      "component": "EmptyState",
-      "file": "ui/src/components/items/EmptyState.tsx",
-      "exports": [
-        "EmptyState"
-      ]
-    },
-    {
-      "id": "surface.loadingspinner",
-      "component": "LoadingSpinner",
-      "file": "ui/src/components/items/LoadingSpinner.tsx",
-      "exports": [
-        "LoadingSpinner"
-      ]
-    },
-    {
-      "id": "surface.mapview",
-      "component": "MapView",
-      "file": "ui/src/components/items/MapView.tsx",
-      "exports": [
-        "MapView"
-      ]
-    },
-    {
       "id": "surface.matchitem",
       "component": "MatchItem",
       "file": "ui/src/components/items/MatchItem.tsx",
@@ -187,75 +147,11 @@
       ]
     },
     {
-      "id": "surface.networkview",
-      "component": "NetworkView",
-      "file": "ui/src/components/items/NetworkView.tsx",
-      "exports": [
-        "NetworkView"
-      ]
-    },
-    {
-      "id": "surface.ontologyview",
-      "component": "OntologyView",
-      "file": "ui/src/components/items/OntologyView.tsx",
-      "exports": [
-        "OntologyView"
-      ]
-    },
-    {
-      "id": "surface.settingsdirectory",
-      "component": "SettingsDirectory",
-      "file": "ui/src/components/items/SettingsDirectory.tsx",
-      "exports": [
-        "SettingsDirectory"
-      ]
-    },
-    {
-      "id": "surface.settingsview",
-      "component": "SettingsView",
-      "file": "ui/src/components/items/SettingsView.tsx",
-      "exports": [
-        "SettingsView"
-      ]
-    },
-    {
       "id": "surface.sharereviewmodal",
       "component": "ShareReviewModal",
-      "file": "ui/src/components/items/ShareReviewModal.tsx",
+      "file": "ui/src/components/modals/ShareReviewModal.tsx",
       "exports": [
         "ShareReviewModal"
-      ]
-    },
-    {
-      "id": "surface.skillmanagementview",
-      "component": "SkillManagementView",
-      "file": "ui/src/components/items/SkillManagementView.tsx",
-      "exports": [
-        "SkillManagementView"
-      ]
-    },
-    {
-      "id": "surface.timelineview",
-      "component": "TimelineView",
-      "file": "ui/src/components/items/TimelineView.tsx",
-      "exports": [
-        "TimelineView"
-      ]
-    },
-    {
-      "id": "surface.toast",
-      "component": "Toast",
-      "file": "ui/src/components/items/Toast.tsx",
-      "exports": [
-        "Toast"
-      ]
-    },
-    {
-      "id": "surface.unifiedselector",
-      "component": "UnifiedSelector",
-      "file": "ui/src/components/items/UnifiedSelector.tsx",
-      "exports": [
-        "UnifiedSelector"
       ]
     },
     {
@@ -283,6 +179,30 @@
       ]
     },
     {
+      "id": "surface.settingsdirectory",
+      "component": "SettingsDirectory",
+      "file": "ui/src/components/patterns/SettingsDirectory.tsx",
+      "exports": [
+        "SettingsDirectory"
+      ]
+    },
+    {
+      "id": "surface.unifiedselector",
+      "component": "UnifiedSelector",
+      "file": "ui/src/components/properties/UnifiedSelector.tsx",
+      "exports": [
+        "UnifiedSelector"
+      ]
+    },
+    {
+      "id": "surface.skillmanagementview",
+      "component": "SkillManagementView",
+      "file": "ui/src/components/skills/SkillManagementView.tsx",
+      "exports": [
+        "SkillManagementView"
+      ]
+    },
+    {
       "id": "surface.degradedbanner",
       "component": "DegradedBanner",
       "file": "ui/src/components/status/DegradedBanner.tsx",
@@ -304,6 +224,86 @@
       "file": "ui/src/components/status/OfflineBanner.tsx",
       "exports": [
         "OfflineBanner"
+      ]
+    },
+    {
+      "id": "surface.mapview",
+      "component": "MapView",
+      "file": "ui/src/components/views/MapView.tsx",
+      "exports": [
+        "MapView"
+      ]
+    },
+    {
+      "id": "surface.networkview",
+      "component": "NetworkView",
+      "file": "ui/src/components/views/NetworkView.tsx",
+      "exports": [
+        "NetworkView"
+      ]
+    },
+    {
+      "id": "surface.ontologyview",
+      "component": "OntologyView",
+      "file": "ui/src/components/views/OntologyView.tsx",
+      "exports": [
+        "OntologyView"
+      ]
+    },
+    {
+      "id": "surface.settingsview",
+      "component": "SettingsView",
+      "file": "ui/src/components/views/SettingsView.tsx",
+      "exports": [
+        "SettingsView"
+      ]
+    },
+    {
+      "id": "surface.timelineview",
+      "component": "TimelineView",
+      "file": "ui/src/components/views/TimelineView.tsx",
+      "exports": [
+        "TimelineView"
+      ]
+    },
+    {
+      "id": "surface.conditionalautomationview",
+      "component": "ConditionalAutomationView",
+      "file": "ui/src/generated/items/ConditionalAutomationView.tsx",
+      "exports": [
+        "ConditionalAutomationView"
+      ]
+    },
+    {
+      "id": "surface.confirmationmodal",
+      "component": "ConfirmationModal",
+      "file": "ui/src/generated/items/ConfirmationModal.tsx",
+      "exports": [
+        "ConfirmationModal"
+      ]
+    },
+    {
+      "id": "surface.emptystate",
+      "component": "EmptyState",
+      "file": "ui/src/generated/items/EmptyState.tsx",
+      "exports": [
+        "EmptyState"
+      ]
+    },
+    {
+      "id": "surface.loadingspinner",
+      "component": "LoadingSpinner",
+      "file": "ui/src/generated/items/LoadingSpinner.tsx",
+      "exports": [
+        "LoadingSpinner"
+      ]
+    },
+    {
+      "id": "surface.toast",
+      "component": "Toast",
+      "file": "ui/src/generated/items/Toast.tsx",
+      "exports": [
+        "Toast"
       ]
     }
   ],
@@ -615,13 +615,6 @@
       ]
     },
     {
-      "name": "AgentStatusIndicator",
-      "file": "ui/src/components/agent/AgentStatusIndicator.tsx",
-      "exports": [
-        "AgentStatusIndicator"
-      ]
-    },
-    {
       "name": "LocalMatchesPanel",
       "file": "ui/src/components/assistant/LocalMatchesPanel.tsx",
       "exports": [
@@ -890,34 +883,6 @@
       ]
     },
     {
-      "name": "DescribeItComposer",
-      "file": "ui/src/components/editors/DescribeItComposer.tsx",
-      "exports": [
-        "DescribeItComposer"
-      ]
-    },
-    {
-      "name": "EditorManager",
-      "file": "ui/src/components/editors/EditorManager.tsx",
-      "exports": [
-        "EditorManager"
-      ]
-    },
-    {
-      "name": "PropertyEditor",
-      "file": "ui/src/components/editors/PropertyEditor.tsx",
-      "exports": [
-        "PropertyEditor"
-      ]
-    },
-    {
-      "name": "PropertyEditorMobile",
-      "file": "ui/src/components/editors/PropertyEditorMobile.tsx",
-      "exports": [
-        "PropertyEditorMobile"
-      ]
-    },
-    {
       "name": "HelpFeedback",
       "file": "ui/src/components/help/HelpFeedback.tsx",
       "exports": [
@@ -1002,104 +967,6 @@
       ]
     },
     {
-      "name": "AppShell",
-      "file": "ui/src/components/items/AppShell.tsx",
-      "exports": [
-        "AppShell"
-      ]
-    },
-    {
-      "name": "ArrangeMenu",
-      "file": "ui/src/components/items/ArrangeMenu.tsx",
-      "exports": [
-        "ArrangeMenu"
-      ]
-    },
-    {
-      "name": "ArrangeMenuMobile",
-      "file": "ui/src/components/items/ArrangeMenuMobile.tsx",
-      "exports": [
-        "ArrangeMenuMobile"
-      ]
-    },
-    {
-      "name": "AutomationsView",
-      "file": "ui/src/components/items/AutomationsView.tsx",
-      "exports": [
-        "AutomationsView"
-      ]
-    },
-    {
-      "name": "CommandPalette",
-      "file": "ui/src/components/items/CommandPalette.tsx",
-      "exports": [
-        "CommandPalette"
-      ]
-    },
-    {
-      "name": "ConditionalAutomationView",
-      "file": "ui/src/components/items/ConditionalAutomationView.tsx",
-      "exports": [
-        "ConditionalAutomationView"
-      ]
-    },
-    {
-      "name": "ConfirmationModal",
-      "file": "ui/src/components/items/ConfirmationModal.tsx",
-      "exports": [
-        "ConfirmationModal"
-      ]
-    },
-    {
-      "name": "EmptyState",
-      "file": "ui/src/components/items/EmptyState.tsx",
-      "exports": [
-        "EmptyState"
-      ]
-    },
-    {
-      "name": "HeaderMobile",
-      "file": "ui/src/components/items/HeaderMobile.tsx",
-      "exports": [
-        "HeaderMobile"
-      ]
-    },
-    {
-      "name": "HelpSystem",
-      "file": "ui/src/components/items/HelpSystem.tsx",
-      "exports": [
-        "HelpSystem"
-      ]
-    },
-    {
-      "name": "LoadingSpinner",
-      "file": "ui/src/components/items/LoadingSpinner.tsx",
-      "exports": [
-        "LoadingSpinner"
-      ]
-    },
-    {
-      "name": "MainView",
-      "file": "ui/src/components/items/MainView.tsx",
-      "exports": [
-        "MainView"
-      ]
-    },
-    {
-      "name": "MapView",
-      "file": "ui/src/components/items/MapView.tsx",
-      "exports": [
-        "MapView"
-      ]
-    },
-    {
-      "name": "MapViewMobile",
-      "file": "ui/src/components/items/MapViewMobile.tsx",
-      "exports": [
-        "MapViewMobile"
-      ]
-    },
-    {
       "name": "MatchCard",
       "file": "ui/src/components/items/MatchCard.tsx",
       "exports": [
@@ -1114,129 +981,10 @@
       ]
     },
     {
-      "name": "MetaphorRenderer",
-      "file": "ui/src/components/items/MetaphorRenderer.tsx",
-      "exports": [
-        "MetaphorRenderer"
-      ]
-    },
-    {
-      "name": "NetworkView",
-      "file": "ui/src/components/items/NetworkView.tsx",
-      "exports": [
-        "NetworkView"
-      ]
-    },
-    {
-      "name": "NextStepCard",
-      "file": "ui/src/components/items/NextStepCard.tsx",
-      "exports": [
-        "NextStepCard"
-      ]
-    },
-    {
-      "name": "NotesView",
-      "file": "ui/src/components/items/NotesView.tsx",
-      "exports": [
-        "NotesView"
-      ]
-    },
-    {
-      "name": "OntologyView",
-      "file": "ui/src/components/items/OntologyView.tsx",
-      "exports": [
-        "OntologyView"
-      ]
-    },
-    {
-      "name": "QuickCapture",
-      "file": "ui/src/components/items/QuickCapture.tsx",
-      "exports": [
-        "QuickCapture"
-      ]
-    },
-    {
-      "name": "SaveState",
-      "file": "ui/src/components/items/SaveState.tsx",
-      "exports": [
-        "SaveState"
-      ]
-    },
-    {
-      "name": "SettingsDirectory",
-      "file": "ui/src/components/items/SettingsDirectory.tsx",
-      "exports": [
-        "SettingsDirectory"
-      ]
-    },
-    {
-      "name": "SettingsView",
-      "file": "ui/src/components/items/SettingsView.tsx",
-      "exports": [
-        "SettingsView"
-      ]
-    },
-    {
-      "name": "ShareReviewModal",
-      "file": "ui/src/components/items/ShareReviewModal.tsx",
-      "exports": [
-        "ShareReviewModal"
-      ]
-    },
-    {
-      "name": "SkillManagementView",
-      "file": "ui/src/components/items/SkillManagementView.tsx",
-      "exports": [
-        "SkillManagementView"
-      ]
-    },
-    {
-      "name": "TagInput",
-      "file": "ui/src/components/items/TagInput.tsx",
-      "exports": [
-        "TagInput"
-      ]
-    },
-    {
-      "name": "TemplateSelector",
-      "file": "ui/src/components/items/TemplateSelector.tsx",
-      "exports": [
-        "TemplateSelector"
-      ]
-    },
-    {
-      "name": "TimelineView",
-      "file": "ui/src/components/items/TimelineView.tsx",
-      "exports": [
-        "TimelineView"
-      ]
-    },
-    {
-      "name": "Toast",
-      "file": "ui/src/components/items/Toast.tsx",
-      "exports": [
-        "Toast"
-      ]
-    },
-    {
-      "name": "UnifiedSelector",
-      "file": "ui/src/components/items/UnifiedSelector.tsx",
-      "exports": [
-        "UnifiedSelector"
-      ]
-    },
-    {
       "name": "BrandMark",
       "file": "ui/src/components/layout/BrandMark.tsx",
       "exports": [
         "BrandMark"
-      ]
-    },
-    {
-      "name": "ConnectionStatus",
-      "file": "ui/src/components/layout/ConnectionStatus.tsx",
-      "exports": [
-        "ConnectionStatus"
       ]
     },
     {
@@ -2018,6 +1766,13 @@
       "file": "ui/src/components/ui/CopyableField.tsx",
       "exports": [
         "CopyableField"
+      ]
+    },
+    {
+      "name": "DictateButton",
+      "file": "ui/src/components/ui/DictateButton.tsx",
+      "exports": [
+        "DictateButton"
       ]
     },
     {
