@@ -50,6 +50,42 @@ export function NostrEventCard({
         setActiveView('notes');
     };
 
+    // Icon chips ride the property-chip row (TODO50 §2.27), right-aligned;
+    // secondary variant so they read as chips, not bare glyphs (§2.15
+    // intent). Bare events (no chips) keep the action row below the body.
+    const actions = (
+        <>
+            {onApplyMatch && properties.length > 0 && (
+                <Button
+                    onClick={() => onApplyMatch(event)}
+                    variant="secondary"
+                    size="xs"
+                    icon={MergeIcon}
+                    aria-label="Apply match"
+                    title="Apply these details to your note"
+                />
+            )}
+            {onFork && (
+                <Button
+                    onClick={onFork}
+                    variant="secondary"
+                    size="xs"
+                    icon={DocumentDuplicateIcon}
+                    aria-label="Save"
+                    title="Save a copy to your notes"
+                />
+            )}
+            <Button
+                onClick={handleChat}
+                variant="secondary"
+                size="xs"
+                icon={ChatIcon}
+                aria-label="Chat"
+                title="Chat"
+            />
+        </>
+    );
+
     return (
         <FeedRow
             leading={<Avatar src={profile?.picture} pubkey={event.pubkey} size="sm"/>}
@@ -79,41 +115,11 @@ export function NostrEventCard({
                             <Chip key={tag} size="xs">#{tag}</Chip>
                         ))}
                         {chipCount > MAX_CHIPS && <span className="text-ui-xs text-[var(--app-faint)]">+{chipCount - MAX_CHIPS}</span>}
+                        <span className="ml-auto flex items-center gap-1">{actions}</span>
                     </>
                 ) : undefined
             }
-            actions={
-                <>
-                    {onApplyMatch && properties.length > 0 && (
-                        <Button
-                            onClick={() => onApplyMatch(event)}
-                            variant="ghost"
-                            size="xs"
-                            icon={MergeIcon}
-                            aria-label="Apply match"
-                            title="Apply these details to your note"
-                        />
-                    )}
-                    {onFork && (
-                        <Button
-                            onClick={onFork}
-                            variant="ghost"
-                            size="xs"
-                            icon={DocumentDuplicateIcon}
-                            aria-label="Save"
-                            title="Save a copy to your notes"
-                        />
-                    )}
-                    <Button
-                        onClick={handleChat}
-                        variant="ghost"
-                        size="xs"
-                        icon={ChatIcon}
-                        aria-label="Chat"
-                        title="Chat"
-                    />
-                </>
-            }
+            actions={chipCount > 0 ? undefined : actions}
         />
     );
 }

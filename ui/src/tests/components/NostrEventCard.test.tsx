@@ -23,15 +23,15 @@ const event = {
     sig: 'test-sig',
 } as unknown as ScoredNostrEvent;
 
-describe('NostrEventCard actions (§2.15)', () => {
-    it('shows icon-only Apply/Save/Chat actions with accessible names', () => {
+describe('NostrEventCard actions (§2.15, chips §2.27)', () => {
+    it('shows icon-only Apply/Save/Chat chips with accessible names', () => {
         const onApplyMatch = vi.fn();
         const onFork = vi.fn();
         render(<NostrEventCard event={event} profile={undefined} onApplyMatch={onApplyMatch} onFork={onFork}/>);
 
         for (const name of ['Apply match', 'Save', 'Chat']) {
             const button = screen.getByRole('button', {name});
-            expect(button).toHaveAttribute('data-variant', 'ghost');
+            expect(button).toHaveAttribute('data-variant', 'secondary');
             expect(button.textContent).toBe('');
         }
     });

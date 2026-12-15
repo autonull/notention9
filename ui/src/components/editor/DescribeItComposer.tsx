@@ -182,25 +182,29 @@ export function DescribeItComposer({isOpen, onClose, onApply, ontology, placehol
                                             className="w-full rounded-lg border border-[var(--app-line)] bg-[var(--app-surface)] px-2 py-1 text-xs text-[var(--app-text)] focus:border-[var(--app-accent-line)] focus:outline-none"
                                         />
                                     </div>
+                                    {/* Accept/Reject are secondary icon chips (TODO50 §2.27),
+                                        same language as match/feed chips; accept keeps the
+                                        success tint so the verdict stays readable. */}
                                     <div className="flex items-center gap-1">
-                                        <button
+                                        <Button
                                             data-testid="describe-it-accept"
+                                            size="xs"
+                                            variant="secondary"
+                                            icon={CheckIcon}
                                             onClick={() => accept(proposal)}
                                             title={`Accept ${proposal.property.key}`}
                                             aria-label={`Accept ${proposal.property.key}`}
-                                            className="rounded-lg p-1.5 text-[var(--color-success-text)] hover:bg-[var(--color-success-bg)] hover:text-[var(--color-success-text)]"
-                                        >
-                                            <CheckIcon className="w-4 h-4"/>
-                                        </button>
-                                        <button
+                                            className="text-[var(--color-success-text)]"
+                                        />
+                                        <Button
                                             data-testid="describe-it-reject"
+                                            size="xs"
+                                            variant="secondary"
+                                            icon={XMarkIcon}
                                             onClick={() => reject(proposal)}
                                             title={`Reject ${proposal.property.key}`}
                                             aria-label={`Reject ${proposal.property.key}`}
-                                            className="rounded-lg p-1.5 text-[var(--app-muted)] hover:bg-[var(--app-hover)] hover:text-[var(--app-text-secondary)]"
-                                        >
-                                            <XMarkIcon className="w-4 h-4"/>
-                                        </button>
+                                        />
                                     </div>
                                 </div>
                             ))}
