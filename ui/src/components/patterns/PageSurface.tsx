@@ -3,6 +3,7 @@ import type {Note, Property} from '@notention/core';
 import {cn} from '../../utils/ui';
 import {formatPropertyValues} from '../../utils/propertyDisplay';
 import {PlusIcon} from '../ui/icons';
+import {Tooltip} from '../ui/Overlay';
 
 interface PageSurfaceProps {
     children: React.ReactNode;
@@ -131,6 +132,7 @@ export function DetailChips({note, onEdit, onAdd, readOnly = false, className = 
                 </button>
             ))}
             {!readOnly && (
+                <Tooltip content="Add detail" position="top">
                 <button
                     type="button"
                     onPointerDown={(event) => {
@@ -142,11 +144,11 @@ export function DetailChips({note, onEdit, onAdd, readOnly = false, className = 
                     }}
                     data-testid="page-add-detail"
                     aria-label="Add detail"
-                    title="Add detail"
                     className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--app-faint)] transition-colors hover:bg-[var(--app-hover)] hover:text-[var(--app-text-secondary)]"
                 >
                     <PlusIcon className="h-3.5 w-3.5"/>
                 </button>
+                </Tooltip>
             )}
         </div>
     );

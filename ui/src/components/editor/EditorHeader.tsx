@@ -1,6 +1,7 @@
 import React from 'react';
 import {ArrowLeftIcon, PanelRightIcon} from '../ui/icons';
 import {IconButton} from '../ui/Button';
+import {Tooltip} from '../ui/Overlay';
 import {EditorControls} from './EditorControls';
 import {FormatMenu} from './FormatMenu';
 import {SkillExecutionIndicator} from '../notes/SkillExecutionIndicator';
@@ -76,12 +77,12 @@ export function EditorHeader({
             <div className="ml-auto flex min-w-0 shrink-0 items-center gap-1">
                 <FormatMenu onFormat={onFormat}/>
                 {onToggleContext && (
+                    <Tooltip content="Context" position="bottom">
                     <button
                         type="button"
                         onClick={onToggleContext}
                         aria-pressed={isContextOpen}
                         aria-label={waitingCount > 0 ? `Context (${waitingCount})` : 'Context'}
-                        title="Context"
                         data-testid="context-toggle"
                         className="relative inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--app-muted)] transition-colors hover:bg-[var(--app-hover)] hover:text-[var(--app-text)]"
                     >
@@ -90,6 +91,7 @@ export function EditorHeader({
                             <span aria-hidden="true" className="absolute -right-0.5 -top-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--app-accent)] px-1 text-[10px] font-semibold leading-none text-white">{waitingCount}</span>
                         )}
                     </button>
+                    </Tooltip>
                 )}
                 <EditorControls
                     onPublish={onPublish}

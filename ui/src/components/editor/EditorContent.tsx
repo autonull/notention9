@@ -12,6 +12,7 @@ import type {TiptapEditorRef} from './TiptapEditor';
 import {DetailChips, PageHeader, PageSurface} from '../patterns/PageSurface';
 import {LightBulbIcon} from '../ui/icons';
 import {DictateButton} from '../ui/DictateButton';
+import {Tooltip} from '../ui/Overlay';
 
 interface EditorContentProps {
     editorRef: React.RefObject<TiptapEditorRef | null>;
@@ -111,16 +112,17 @@ export function EditorContent({
                                         />
                                     )}
                                     {!readOnly && (
+                                        <Tooltip content="Describe it" position="top">
                                         <button
                                             type="button"
                                             data-testid="describe-it"
                                             onClick={onDescribe}
                                             aria-label="Describe it"
-                                            title="Describe it"
                                             className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--app-muted)] transition-colors hover:bg-[var(--app-hover)] hover:text-[var(--app-text)]"
                                         >
                                             <LightBulbIcon className="h-3.5 w-3.5"/>
                                         </button>
+                                        </Tooltip>
                                     )}
                                     <TagInput
                                         tags={dirtyNote.tags}

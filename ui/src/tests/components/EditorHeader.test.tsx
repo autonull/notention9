@@ -23,7 +23,7 @@ describe('EditorHeader context toggle (TODO50 #4)', () => {
         expect(toggle.getAttribute('aria-label')).toBe('Context');
         expect(toggle.getAttribute('aria-pressed')).toBe('false');
         expect(toggle.textContent).toBe('');
-        expect(toggle.getAttribute('title')).toBe('Context');
+        expect(toggle.getAttribute('title')).toBeNull();
         expect(toggle.querySelector('[aria-hidden="true"]')).toBeNull();
     });
 
@@ -34,6 +34,12 @@ describe('EditorHeader context toggle (TODO50 #4)', () => {
         expect(closed.toggle.querySelector('[aria-hidden="true"]')).not.toBeNull();
         fireEvent.click(closed.toggle);
         expect(closed.onToggleContext).toHaveBeenCalledTimes(1);
+    });
+
+    it('shows the Context tooltip on focus (TODO50 #19)', async () => {
+        const {toggle} = renderHeader();
+        fireEvent.focus(toggle);
+        expect(await screen.findByRole('tooltip')).toHaveTextContent('Context');
     });
 
     it('keeps the count badge while open', () => {

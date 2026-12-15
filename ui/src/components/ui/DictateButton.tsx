@@ -1,6 +1,7 @@
 import React from 'react';
 import {useDictation} from '../../hooks/useDictation';
 import {MicrophoneIcon} from './icons';
+import {Tooltip} from './Overlay';
 
 interface DictateButtonProps {
     onText: (text: string) => void;
@@ -16,13 +17,13 @@ export function DictateButton({onText, testId = 'dictation-toggle', className = 
     const {supported, listening, toggle} = useDictation(onText);
     if (!supported) return null;
     return (
+        <Tooltip content={listening ? 'Stop dictation' : 'Dictate'} position="top">
         <button
             type="button"
             data-testid={testId}
             onClick={toggle}
             aria-pressed={listening}
             aria-label={listening ? 'Stop dictation' : 'Dictate'}
-            title={listening ? 'Stop dictation' : 'Dictate'}
             className={[
                 'inline-flex shrink-0 items-center justify-center rounded-md transition-colors',
                 listening
@@ -33,5 +34,6 @@ export function DictateButton({onText, testId = 'dictation-toggle', className = 
         >
             <MicrophoneIcon className="h-4 w-4"/>
         </button>
+        </Tooltip>
     );
 }

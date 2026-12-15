@@ -1,5 +1,6 @@
 import React, {KeyboardEvent, useState, useRef, useEffect} from 'react';
 import {LoadingSpinner, SparklesIcon, TagIcon, XMarkIcon, PlusIcon} from '../ui/icons';
+import {Tooltip} from '../ui/Overlay';
 
 interface TagInputProps {
     tags: string[];
@@ -97,11 +98,11 @@ export function TagInput({
                     )}
                 </div>
             ) : (
+                <Tooltip content="Add tag" position="top">
                 <button
                     type="button"
                     data-testid="tag-add-button"
                     aria-label="Add tag"
-                    title="Add tag"
                     onClick={() => {
                         setIsExpanded(true);
                         requestAnimationFrame(() => inputRef.current?.focus());
@@ -110,6 +111,7 @@ export function TagInput({
                 >
                     <PlusIcon className="h-3.5 w-3.5"/>
                 </button>
+                </Tooltip>
             )}
             {onAutoTag && !isExpanded && (
                 <button
