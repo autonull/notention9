@@ -8,7 +8,7 @@ append to it. TODO48 remains the preserved Development Opportunity
 Catalog (untouched). TODO47/TODO46/TODO45 remain frozen earlier
 history.
 
-**Status (#26, 2026-12-15):** All §2.0–§2.7 work is
+**Status (#27, 2026-12-15):** All §2.0–§2.7 work is
 executed and recorded below: notebook-parity surface +
 voice (#1–#6), section rail + quiet cards (#8–#9), icon
 disclosures (#12), UI audit (#13), verify + recapture +
@@ -24,8 +24,10 @@ rendering-identical at default root). **User re-verdict #3
 yet the comfortable/iconic feel** → comfort pass as §2.11
 (#25). **§2.12 (#26, user-directed continuation): accent
 means something — primary Respond only for complete
-matches, borderless selected list row.** **Open now: user
-look #4 on the #26 captures**
+matches, borderless selected list row.** **§2.13 (#27):
+full 48/48 evidence set refreshed post-§2.12; note/detail
+capture race fixed.** **Open now: user look #4 on the #27
+captures**
 (§3; screenshots-only, #18 — no videos unless asked), then
 motion polish only after a positive verdict. Everything
 else waits on real-user sessions (§1.6) or a Gate-3
@@ -81,8 +83,9 @@ verify gate, and §2.7 hardening/cleanups are all done
 (#24)** proportional units (§1 row 7); **§2.11 done (#25)**
 comfort pass from re-verdict #3 (§1 row 8); **§2.12 done
 (#26)** accent-means-complete + borderless selected row
-(§1 row 9). **Remaining-work
-order:** user look #4 on the #26 captures (§3) →
+(§1 row 9); **§2.13 done (#27)** evidence integrity
+(full-set refresh + detail race fix). **Remaining-work
+order:** user look #4 on the #27 captures (§3) →
 motion polish only after a positive verdict. Everything
 else waits until §1 raises a new concern or a §3 row
 unblocks on a human/Gate-3 decision.
@@ -876,13 +879,45 @@ incoherences; fixed boundedly:
   on #26 captures — decides iconic feel and unblocks motion
   polish.
 
-## 3. Blocked-on summary (externally blocked rows only — §2.8–§2.12 done #22–#26; next startable step is the user look #4 handoff)
+### 2.13 Evidence integrity — full set refreshed, detail race fixed (priority 1, from §1 row 9 continuation)
+
+User "Continue" 2026-12-15 (look #4 still pending):
+the gallery was mostly #23 frames (pre-68ch,
+pre-borderless grid, pre-§2.12), so look #4 would judge
+stale evidence. Executed:
+
+- **Full showcase recapture 48/48 serial** (gallery 19 +
+  editor/matching/modals/chat/trash 12 + next-steps/
+  suggestions/network 17, index merged): every frame now
+  post-§2.11/§2.12. Fresh audit confirms borderless grid
+  cards, 68ch editor, §2.12 match emphasis.
+- **`note/detail` race fixed:** the scene snapped the
+  lazy editor's "Loading editor…" fallback (`data-ready`
+  is on the shell; context/chat frames loaded only by
+  rail-open luck). `gallery()` gains `waitForSelector`;
+  detail/context/replies wait for `#note-title-input`
+  visible — the settings-scene pattern. Recaptured
+  loaded at 68ch.
+- Audited/kept: board last-column clip at 1440 (recorded
+  desktop context default is board-scroll, U9/M1; the fit
+  variant exists — changing a recorded context default is
+  a decision change, not churned pre-look-#4); editor
+  icon row (aria-labels + Add-detail Tooltip present;
+  the ⋮ menu carries labeled overflow); chat/palette/
+  search frames (already comfortable fresh).
+- **Exit met:** showcase 48/48 + 3 editor scenes re-run
+  post-fix, frames reviewed (detail/context/replies
+  loaded), `typecheck:test` clean, `uisg check` OK.
+  Next: user look #4 (§3) on #27 captures — decides
+  iconic feel and unblocks motion polish.
+
+## 3. Blocked-on summary (externally blocked rows only — §2.8–§2.13 done #22–#27; next startable step is the user look #4 handoff)
 
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked TODO49 #60) | per user/session: run shipped flows → Data tab export → `pnpm loop import-journal <artifact>` → `pnpm loop latency` | n>1 distribution before any baseline claim (currently seeded n=1, p50 0.7s) |
 | §1.7 Gate-3 items | Gate-3 decision (none recorded at #101) | record the decision in §4 first | decided scope, then scoped work |
-| §1.8 T5 re-verdict | user re-verdict on fresh **screenshots** (no new videos unless asked, #18) — **verdict #1 2026-12-15 (#17): revise** (demo cuts; §2.8 done #22); **re-verdict #2 (#23): revise again** with directives (§1 row 6: type variation, icon-only New-note, Respond height, match-strength bar, mnemonic icons, fewer borders) — executed as §2.9 (#23), full capture set refreshed (`doc/screenshot/` + `doc/evidence/space/`); §2.10 px→rem (#24, rendering-identical at default root); **re-verdict #3 (#25): better, sufficient to continue development, not yet comfortable/iconic** → comfort pass §2.11 (#25); **§2.12 (#26): primary Respond only when complete + borderless selected row** | user look #4 on #26 captures (match emphasis, editor measure, board tiles) → record verdict + pacing/caption notes (TODO49 §1.8 T5 track); development continues regardless | positive verdict recorded before motion polish |
+| §1.8 T5 re-verdict | user re-verdict on fresh **screenshots** (no new videos unless asked, #18) — **verdict #1 2026-12-15 (#17): revise** (demo cuts; §2.8 done #22); **re-verdict #2 (#23): revise again** with directives (§1 row 6: type variation, icon-only New-note, Respond height, match-strength bar, mnemonic icons, fewer borders) — executed as §2.9 (#23), full capture set refreshed (`doc/screenshot/` + `doc/evidence/space/`); §2.10 px→rem (#24, rendering-identical at default root); **re-verdict #3 (#25): better, sufficient to continue development, not yet comfortable/iconic** → comfort pass §2.11 (#25); **§2.12 (#26): primary Respond only when complete + borderless selected row**; **§2.13 (#27): full 48/48 set refreshed post-§2.12 + note/detail race fix** | user look #4 on #27 captures (full set) → record verdict + pacing/caption notes (TODO49 §1.8 T5 track); development continues regardless | positive verdict recorded before motion polish |
 | §1.8 live second-party coda | T5 verdict on the #81 second-browser coda | record dated verdict: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted TODO49 #52/#55) | revisit only with layout work | control reachable in a 390px journey |
 | Decision-1 resolver keep | a funded shipped consumer | grep obligation at context/profile continuations (re-run #16: `resolveStrategy*` consumers are tests only, zero shipped UI consumers; keep/no-op unchanged) | named consumer + journey, or expiry decision |
@@ -1376,8 +1411,23 @@ Continuation log (this file):
   reviewed (only 3/3 Respond blue). Next: user look #4 on
   #26 captures (§3); motion polish only after. Gate-3 (§4)
   untouched.
+- #27 (2026-12-15): user "Continue" (§1 row 9 directive;
+  look #4 still pending). Executed §2.13 evidence
+  integrity: full showcase recapture 48/48 serial
+  post-§2.12 (38 frames changed; manifest identical);
+  `note/detail` had regressed to shooting the lazy
+  editor's "Loading editor…" fallback even in full runs
+  — `gallery()` gained `waitForSelector`, detail/context/
+  replies now wait for `#note-title-input`, recaptured
+  loaded at 68ch. Fresh-frame audit: borderless grid,
+  §2.12 emphasis confirmed; board clip audited-kept
+  (recorded desktop board-scroll default, U9/M1). Proof:
+  showcase 48/48 + 3 post-fix scenes, `typecheck:test`
+  clean, `uisg check` OK, frames reviewed. Next: user
+  look #4 on #27 captures (§3); motion polish only after.
+  Gate-3 (§4) untouched.
 
-## 6. Verification commands (current at #26; counts in TODO49 gate baseline, updated per continuation)
+## 6. Verification commands (current at #27; counts in TODO49 gate baseline, updated per continuation)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
