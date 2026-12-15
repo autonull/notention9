@@ -56,8 +56,12 @@ chunks — 2 stale specs fixed in-stream (export-import,
 keyboard-navigation), all 37 spec files green.** **§2.25
 (#39): optimize journeys lane — help seed + keyboard
 registry journey fixed, 17 orphan skeleton journeys
-deleted, suite green (31 files / 29 tests).**
-**Open now: user look #4 continues on the #33 captures**
+deleted, suite green (31 files / 29 tests).** **§2.26
+(#40): rail action-row consolidation — match-card `?`+chip
+ride the title row (no separate action row), NEXT
+apply neutral (accent in rail = strength data only);
+11 showcase frames refreshed.**
+**Open now: user look #4 continues on the #40 captures**
 (§3; screenshots-only, #18 — no videos unless asked), then
 motion polish only after a positive verdict. Everything
 else waits on real-user sessions (§1.6) or a Gate-3
@@ -127,9 +131,11 @@ showcase refresh post-§2.14–16 + map capture race fix;
 **§2.22 done (#36)** perf-budget lane with preview;
 **§2.23 done (#37)** full verify refresh (no code change);
 **§2.24 done (#38)** full journeys suite + 2 spec fixes;
-**§2.25 done (#39)** optimize journeys lane fixes.
+**§2.25 done (#39)** optimize journeys lane fixes;
+**§2.26 done (#40)** rail action-row consolidation +
+NEXT accent neutral.
 **Remaining-work
-order:** user look #4 continues on the #33 captures (§3) →
+order:** user look #4 continues on the #40 captures (§3) →
 motion polish only after a positive verdict. Everything
 else waits until §1 raises a new concern or a §3 row
 unblocks on a human/Gate-3 decision.
@@ -1307,13 +1313,57 @@ failures in 3 latent classes, all fixed in-stream**:
   Next: user look #4 continues (§3) on #33 captures
   — decides iconic feel and unblocks motion polish.
 
-## 3. Blocked-on summary (externally blocked rows only — §2.8–§2.25 done #22–#39; next startable step is the user look #4 handoff)
+### 2.26 Rail action-row consolidation (priority 1, from §1 rows 4/9/10 audit)
+
+Continuation 2026-12-15 ("Continue implementing
+TODO50"; look #4 pending): re-audit of the #33 rail
+captures found two incoherences left after §2.14–§2.16:
+
+- **Match cards carried a separate action row:** the
+  `?` toggle and the icon chip sat on their own `mt-2`
+  row below the strength ticks, so a collapsed card was
+  title + ticks + a mostly-empty row (5.5 matches visible
+  in the rail viewport). Actions now ride the title row
+  (hand `MatchItem` + template → generated
+  `MatchCard`/`MatchItem`); the strength row stays
+  full-width below it, so ticks/fraction/missing text
+  keep their width. Title clamps to 2 lines instead of
+  truncating mid-word at the narrower width (hand button
+  needed `block w-full` to clamp at all); follow-through
+  text verbs (Accept/Decline/…) keep their own row —
+  consequential verbs, §2.14 audit unchanged.
+- **NEXT apply still wore the accent:** `Widen`/`Add`
+  were primary-blue, so in the rail blue meant ticks,
+  Publish, and next-step apply at once. Apply is now
+  neutral raised/line (strip `.apply` + card
+  `.primaryAction` → `.actionButton`, sharing the Undo
+  tokens; stale Refresh keeps its amber state style in
+  the card). Accent in the rail now means match-strength
+  data only; Publish stays the page-level primary.
+- **Missing-text clip fixed in-stream:** the missing-keys
+  span lacked `min-w-0`, so at narrow widths it clipped
+  at the card edge instead of ellipsizing
+  (`MatchStrengthBar` + inline template mirror).
+- **Exit met:** ui typecheck OK, targeted units
+  30/30 (MatchItem hand+generated, NextStepCard),
+  `uisg check` OK (template + generated in sync),
+  lint:type/tone at baseline, affected journeys green
+  20/20 (next-steps ×3, match-and-respond mobile rail,
+  typed-need-match), showcase 11/11 refreshed
+  (note-context/replies, matching results, next-steps
+  ×8; gallery 48). First capture pass exposed the
+  title/missing truncation above — fixed before the
+  final capture. Next: user look #4 continues (§3) on
+  the #40 captures — decides iconic feel and unblocks
+  motion polish.
+
+## 3. Blocked-on summary (externally blocked rows only — §2.8–§2.26 done #22–#40; next startable step is the user look #4 handoff)
 
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked TODO49 #60) | per user/session: run shipped flows → Data tab export → `pnpm loop import-journal <artifact>` → `pnpm loop latency` | n>1 distribution before any baseline claim (currently seeded n=1, p50 0.7s) |
 | §1.7 Gate-3 items | Gate-3 decision (none recorded at #101) | record the decision in §4 first | decided scope, then scoped work |
-| §1.8 T5 re-verdict | user re-verdict on fresh **screenshots** (no new videos unless asked, #18) — **verdict #1 2026-12-15 (#17): revise** (demo cuts; §2.8 done #22); **re-verdict #2 (#23): revise again** with directives (§1 row 6: type variation, icon-only New-note, Respond height, match-strength bar, mnemonic icons, fewer borders) — executed as §2.9 (#23), full capture set refreshed (`doc/screenshot/` + `doc/evidence/space/`); §2.10 px→rem (#24, rendering-identical at default root); **re-verdict #3 (#25): better, sufficient to continue development, not yet comfortable/iconic** → comfort pass §2.11 (#25); **§2.12 (#26): primary Respond only when complete + borderless selected row**; **§2.13 (#27): full 48/48 set refreshed post-§2.12 + note/detail race fix**; **look #4 directive (#28): Respond → uniform arrow**; **§2.15 (#29): feed actions icon-only**; **§2.16 (#30): palette per-action icons**; **§2.17 (#31): full verify refresh (L0–L3 green)**; **§2.18 (#32): space 38/38 + idle strobe clean**; **§2.19 (#33): full showcase set refreshed post-§2.14–16 (48/48; context/replies arrows, map pins post race fix)**; **§2.20 (#34): icon-only aria-label audit fix (title-only tail closed)**; **§2.21 (#35): a11y lanes refreshed (axe 10/10, next-steps-a11y 4/4, guided-help 42/42)**; **§2.22 (#36): perf-budget lane with preview green (TTI 519 ms, INP 30 ms, bundle 305 KB)**; **§2.23 (#37): full verify refresh post-§2.20 (L0–L3 green in chunks)**; **§2.24 (#38): full journeys+mobile suite green in serial chunks (2 stale specs fixed: export-import empty-state assert, skip-link body-focus origin)**; **§2.25 (#39): optimize journeys lane green (help seed, keyboard registry entry, 17 orphan skeleton files deleted)** | user look #4 continues on #33 captures (full set) → record verdict + pacing/caption notes (TODO49 §1.8 T5 track); development continues regardless | positive verdict recorded before motion polish |
+| §1.8 T5 re-verdict | user re-verdict on fresh **screenshots** (no new videos unless asked, #18) — **verdict #1 2026-12-15 (#17): revise** (demo cuts; §2.8 done #22); **re-verdict #2 (#23): revise again** with directives (§1 row 6: type variation, icon-only New-note, Respond height, match-strength bar, mnemonic icons, fewer borders) — executed as §2.9 (#23), full capture set refreshed (`doc/screenshot/` + `doc/evidence/space/`); §2.10 px→rem (#24, rendering-identical at default root); **re-verdict #3 (#25): better, sufficient to continue development, not yet comfortable/iconic** → comfort pass §2.11 (#25); **§2.12 (#26): primary Respond only when complete + borderless selected row**; **§2.13 (#27): full 48/48 set refreshed post-§2.12 + note/detail race fix**; **look #4 directive (#28): Respond → uniform arrow**; **§2.15 (#29): feed actions icon-only**; **§2.16 (#30): palette per-action icons**; **§2.17 (#31): full verify refresh (L0–L3 green)**; **§2.18 (#32): space 38/38 + idle strobe clean**; **§2.19 (#33): full showcase set refreshed post-§2.14–16 (48/48; context/replies arrows, map pins post race fix)**; **§2.20 (#34): icon-only aria-label audit fix (title-only tail closed)**; **§2.21 (#35): a11y lanes refreshed (axe 10/10, next-steps-a11y 4/4, guided-help 42/42)**; **§2.22 (#36): perf-budget lane with preview green (TTI 519 ms, INP 30 ms, bundle 305 KB)**; **§2.23 (#37): full verify refresh post-§2.20 (L0–L3 green in chunks)**; **§2.24 (#38): full journeys+mobile suite green in serial chunks (2 stale specs fixed: export-import empty-state assert, skip-link body-focus origin)**; **§2.25 (#39): optimize journeys lane green (help seed, keyboard registry entry, 17 orphan skeleton files deleted)**; **§2.26 (#40): rail action-row consolidation (match actions on title row, strength row full-width) + NEXT apply neutral (accent = strength data only), 11 rail frames refreshed** | user look #4 continues on #40 captures (rail frames refreshed at #40; full set otherwise #33) → record verdict + pacing/caption notes (TODO49 §1.8 T5 track); development continues regardless | positive verdict recorded before motion polish |
 | §1.8 live second-party coda | T5 verdict on the #81 second-browser coda | record dated verdict: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted TODO49 #52/#55) | revisit only with layout work | control reachable in a 390px journey |
 | Decision-1 resolver keep | a funded shipped consumer | grep obligation at context/profile continuations (re-run #16: `resolveStrategy*` consumers are tests only, zero shipped UI consumers; keep/no-op unchanged) | named consumer + journey, or expiry decision |
@@ -1959,8 +2009,24 @@ Continuation log (this file):
   user look #4 continues on #33 captures (§3);
   motion polish only after a positive verdict.
   Gate-3 (§4) untouched.
+- #40 (2026-12-15): user "Continue implementing
+  TODO50" (look #4 pending). Executed §2.26 rail
+  action-row consolidation from capture re-audit:
+  match-card `?`+chip ride the title row (separate
+  action row deleted; strength row full-width below;
+  title clamps 2 lines; follow-through verbs keep
+  their row); NEXT apply neutral raised/line (strip
+  + card `.actionButton`; stale Refresh amber kept in
+  card) so rail accent means strength data only;
+  missing-keys span `min-w-0` clip fixed in-stream.
+  Gates: ui typecheck OK, targeted units 30/30,
+  `uisg check` OK, lint:type/tone at baseline,
+  affected journeys 20/20, showcase 11/11 refreshed
+  (gallery 48). Next: user look #4 continues on #40
+  captures (§3); motion polish only after a positive
+  verdict. Gate-3 (§4) untouched.
 
-## 6. Verification commands (current at #39; counts in TODO49 gate baseline, updated per continuation)
+## 6. Verification commands (current at #40; counts in TODO49 gate baseline, updated per continuation)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
