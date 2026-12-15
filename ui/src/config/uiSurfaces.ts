@@ -1,10 +1,28 @@
 import type {ComponentType} from 'react';
 import {
+    ArrowPathIcon,
+    BellIcon,
+    BoltIcon,
+    BookOpenIcon,
+    ChartBarIcon,
     ClockIcon,
     ColumnsIcon,
+    DatabaseIcon,
+    EyeIcon,
+    GlobeIcon,
     GridIcon,
+    HistoryIcon,
+    KeyIcon,
+    KeyboardIcon,
     ListIcon,
     MapIcon,
+    NetworkIcon,
+    OntologyIcon,
+    PaletteIcon,
+    SparklesIcon,
+    TagIcon,
+    UsersIcon,
+    WifiIcon,
 } from '../components/ui/icons';
 import type {NoteMode, NoteTab, SettingsTab, SortOrder} from '@notention/core';
 
@@ -94,7 +112,7 @@ export const PALETTE_SCOPES: Array<UiOption<PaletteScope>> = [
 export interface SettingsGroupConfig {
     id: string;
     label: string;
-    tabs: Array<{id: SettingsTab; label: string}>;
+    tabs: Array<{id: SettingsTab; label: string; icon?: ComponentType<{className?: string}>}>;
 }
 
 /** The single source of truth for the settings directory. */
@@ -103,48 +121,48 @@ export const SETTINGS_GROUPS: SettingsGroupConfig[] = [
         id: 'general',
         label: 'General',
         tabs: [
-            {id: 'general', label: 'Profile'},
-            {id: 'appearance', label: 'Appearance'},
-            {id: 'language', label: 'Language & Region'},
-            {id: 'shortcuts', label: 'Keyboard Shortcuts'},
-            {id: 'accessibility', label: 'Accessibility'},
+            {id: 'general', label: 'Profile', icon: UsersIcon},
+            {id: 'appearance', label: 'Appearance', icon: PaletteIcon},
+            {id: 'language', label: 'Language & Region', icon: GlobeIcon},
+            {id: 'shortcuts', label: 'Keyboard Shortcuts', icon: KeyboardIcon},
+            {id: 'accessibility', label: 'Accessibility', icon: EyeIcon},
         ],
     },
     {
         id: 'networkIdentity',
         label: 'Network & Identity',
         tabs: [
-            {id: 'network', label: 'Networks'},
-            {id: 'nostr', label: 'Nostr Keys'},
-            {id: 'sync', label: 'Sync'},
-            {id: 'relayDiscovery', label: 'Relay Discovery'},
+            {id: 'network', label: 'Networks', icon: NetworkIcon},
+            {id: 'nostr', label: 'Nostr Keys', icon: KeyIcon},
+            {id: 'sync', label: 'Sync', icon: ArrowPathIcon},
+            {id: 'relayDiscovery', label: 'Relay Discovery', icon: WifiIcon},
         ],
     },
     {
         id: 'aiAutomation',
         label: 'AI & Automation',
         tabs: [
-            {id: 'ai', label: 'AI Assistant'},
-            {id: 'automation', label: 'Automation'},
-            {id: 'matchDigest', label: 'Match Digest'},
+            {id: 'ai', label: 'AI Assistant', icon: SparklesIcon},
+            {id: 'automation', label: 'Automation', icon: BoltIcon},
+            {id: 'matchDigest', label: 'Match Digest', icon: BellIcon},
         ],
     },
     {
         id: 'data',
         label: 'Data',
         tabs: [
-            {id: 'data', label: 'Data Management'},
-            {id: 'metrics', label: 'Metrics'},
-            {id: 'revisions', label: 'Revisions'},
+            {id: 'data', label: 'Data Management', icon: DatabaseIcon},
+            {id: 'metrics', label: 'Metrics', icon: ChartBarIcon},
+            {id: 'revisions', label: 'Revisions', icon: HistoryIcon},
         ],
     },
     {
         id: 'advanced',
         label: 'Advanced',
         tabs: [
-            {id: 'labels', label: 'Labels'},
-            {id: 'ontology', label: 'Ontology'},
-            {id: 'skills', label: 'Skills'},
+            {id: 'labels', label: 'Labels', icon: TagIcon},
+            {id: 'ontology', label: 'Ontology', icon: OntologyIcon},
+            {id: 'skills', label: 'Skills', icon: BookOpenIcon},
         ],
     },
 ];

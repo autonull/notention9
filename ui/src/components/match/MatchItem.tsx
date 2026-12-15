@@ -15,6 +15,7 @@ import {
     ArrowRightIcon,
 } from '../ui/icons';
 import {Button} from '../ui/Button';
+import {MatchStrengthBar} from './MatchStrengthBar';
 import {formatPropertyRange, formatPropertyValue, formatPropertyValues} from '../../utils/propertyDisplay';
 import {getSelectedVariant} from '../../dev/generatedMatchCard';
 
@@ -87,6 +88,12 @@ export function MatchItem({
         note.author && !isLocal ? `${note.author.slice(0, 8)}…` : undefined,
     ].filter(Boolean).join(' · ');
     const correctItems = result.unmet?.length ? result.unmet : result.missing?.map(p => ({key: p.key, reason: `Missing property: ${p.key}`})) ?? [];
+    // Strength bar (TODO50 #23): the standard "Matched X of Y requirements"
+    // summary becomes segmented ticks; the sentence stays sr-only.
+    const matchedCount = result.scoreBreakdown?.matched ?? result.matches.length;
+    const requiredCount = result.scoreBreakdown?.required ?? matchedCount + (result.missing?.length ?? 0);
+    const standardSummary = why?.startsWith('Matched ');
+    const missingKeys = (result.unmet?.map(item => item.key) ?? result.missing?.map(prop => prop.key) ?? []).filter(Boolean);
     const followThrough = followThroughActions(receiptState);
     const [explanationsOpen, setExplanationsOpen] = React.useState(false);
 
@@ -99,8 +106,8 @@ export function MatchItem({
         <div
             onClick={onClick}
             className={`
-                group relative flex flex-col gap-2 rounded-lg border border-[var(--app-line)] bg-[var(--app-surface)] p-2.5 transition-colors
-                hover:border-[var(--app-line-strong)]
+                group relative flex flex-col gap-2 rounded-lg bg-[var(--app-surface)] p-2.5 transition-colors
+                hover:bg-[var(--app-raised)]
                 ${isLocal ? 'cursor-pointer' : ''}
             `}
             data-testid="match-item"
@@ -112,17 +119,19 @@ export function MatchItem({
                     <button
                         type="button"
                         onClick={(event) => { event.stopPropagation(); onClick(); }}
-                        className="line-clamp-2 text-left text-[12px] font-medium leading-4 text-[var(--app-text-secondary)] hover:text-[var(--app-text)]"
+                        className="line-clamp-2 text-left text-[13px] font-semibold leading-4 text-[var(--app-text)]"
                         data-testid="match-open"
                     >
                         {heading}
                     </button>
                 ) : (
-                    <p className="line-clamp-2 text-[12px] font-medium leading-4 text-[var(--app-text-secondary)]">
+                    <p className="line-clamp-2 text-[13px] font-semibold leading-4 text-[var(--app-text)]">
                         {heading}
                     </p>
                 )}
-                {why && (
+                {standardSummary && requiredCount > 0 ? (
+                    <MatchStrengthBar matched={matchedCount} required={requiredCount} missingKeys={missingKeys} summary={why}/>
+                ) : why && (
                     <p className="mt-1 line-clamp-1 text-[11px] leading-4 text-[var(--app-muted)]" data-testid="match-summary">
                         {why}
                     </p>
@@ -201,7 +210,7 @@ export function MatchItem({
             {explanationsOpen && (
                 <div
                     id={`match-explanation-${note.id}`}
-                    className="animate-slide-in-down space-y-3 border-t border-[var(--app-line)] pt-3"
+                    className="animate-slide-in-down space-y-3 pt-3"
                     data-testid="match-explanation-details"
                 >
                     <p className="flex items-center gap-1 text-[11px] text-[var(--app-text-secondary)]">

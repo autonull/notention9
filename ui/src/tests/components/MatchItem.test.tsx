@@ -105,6 +105,10 @@ describe('MatchItem ergonomics', () => {
         expect(getByTestId('match-explanation-toggle')).toHaveAttribute('aria-label', 'Explain');
         expect(getByTestId('match-explanation-toggle')).toHaveTextContent('');
         expect(getByTestId('match-summary')).toHaveTextContent('Matched 1 of 2 requirements');
+        // Strength bar (TODO50 #23): ticks + fraction visible, sentence sr-only.
+        expect(getByTestId('match-strength')).toHaveTextContent('1/2');
+        expect(getByTestId('match-strength')).toHaveTextContent('missing availability');
+        expect(getByTestId('match-strength').querySelector('[role="img"]')?.getAttribute('aria-label')).toBe('Matched 1 of 2 requirements');
         expect(queryByTestId('match-explanations')).not.toBeInTheDocument();
         expect(queryByTestId('match-correct-availability')).not.toBeInTheDocument();
         expect(document.body).not.toHaveTextContent('93% match');

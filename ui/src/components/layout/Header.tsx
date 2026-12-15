@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import {useView} from '../../hooks/useViewContext';
 import {useNotes} from '../../hooks/useNotes';
 import {useSettings} from '../../hooks/useSettingsContext';
-import {Button, IconButton} from '../ui/Button';
+import {IconButton} from '../ui/Button';
 import {BrandMark} from './BrandMark';
 import {PlusIcon, SearchIcon, SettingsIcon, HelpCircleIcon} from '../ui/icons';
 import {modShortcut} from '../../utils/platform';
@@ -105,19 +105,16 @@ export function Header() {
                 data-testid="search-button"
             />
             {!isFirstRun && (
-                <Button
-                    type="button"
+                <IconButton
                     onClick={createNote}
-                    aria-label="New note"
-                    data-testid="new-note-button"
+                    tooltip="New note"
+                    tooltipPosition="bottom"
+                    icon={PlusIcon}
                     variant={notesAreTheTask ? 'primary' : 'secondary'}
                     size="sm"
-                    touchTarget={false}
-                    className="gap-1.5 px-2.5"
-                >
-                    <PlusIcon className="h-4 w-4"/>
-                    <span className="hidden md:inline">New note</span>
-                </Button>
+                    aria-label="New note"
+                    data-testid="new-note-button"
+                />
             )}
             <div className="relative">
                 <IconButton

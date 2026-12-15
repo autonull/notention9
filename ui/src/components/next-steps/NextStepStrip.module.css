@@ -12,12 +12,12 @@
   min-height: 38px;
   padding: 7px 8px;
   background: var(--app-surface, #101216);
-  border: 1px solid var(--app-line, #23272f);
   border-radius: 9px;
 }
 
+/* Border reserved for state: applied hints are the only boxed rows. */
 .hint.appliedHint {
-  border-style: dashed;
+  border: 1px dashed var(--app-line-strong, #343a45);
 }
 
 .appliedIcon {

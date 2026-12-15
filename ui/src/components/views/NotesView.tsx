@@ -15,7 +15,7 @@ import {noteRowTabIndex} from '../sidebar/useNoteDisplay';
 import {EmptyState, EmptyStatePreset, NotesEmptyIllustration, ConfirmationModal} from '../ui/Primitives';
 import {Button} from '../ui/Button';
 import {DictateButton} from '../ui/DictateButton';
-import {ArrowLeftIcon, PlusIcon, RefreshIcon} from '../ui/icons';
+import {ArrowLeftIcon, CheckCircleIcon, InboxIcon, PlusIcon, RefreshIcon, TagIcon, TrashIcon} from '../ui/icons';
 import {browseModeLabel} from '../../config/uiSurfaces';
 import {selectIndex, type NoteIndexGroup} from '../../utils/noteIndex';
 import {HelpShortcutCard} from '../help/HelpShortcutCard';
@@ -47,11 +47,11 @@ function useLazyComponent<P extends object>(
 const SCROLL_KEY = 'notention-notes-scroll';
 
 /** Section tabs for the sidebar-tabs variant (ADR 021; mirrors the rail tablist). */
-const SIDEBAR_TABS: Array<{id: NotesSection; label: string}> = [
-    {id: 'all', label: 'All'},
-    {id: 'tasks', label: 'Tasks'},
-    {id: 'tags', label: 'Tags'},
-    {id: 'trash', label: 'Trash'},
+const SIDEBAR_TABS: Array<{id: NotesSection; label: string; icon: typeof InboxIcon}> = [
+    {id: 'all', label: 'All', icon: InboxIcon},
+    {id: 'tasks', label: 'Tasks', icon: CheckCircleIcon},
+    {id: 'tags', label: 'Tags', icon: TagIcon},
+    {id: 'trash', label: 'Trash', icon: TrashIcon},
 ];
 
 export function NotesView() {
@@ -329,7 +329,7 @@ export function NotesView() {
                                     group={notesGroup}
                                     onGroupChange={setNotesGroup}
                                 />
-                                <span className="ml-auto text-[11px] font-medium text-[var(--app-faint)]">{browseModeLabel(activeMode)}</span>
+                                <span className="ml-auto text-[11px] font-medium text-[var(--app-muted)]">{browseModeLabel(activeMode)}</span>
                             </div>
                         )}
                         {tabsRail && (
@@ -343,8 +343,9 @@ export function NotesView() {
                                         onClick={() => setNotesSection(tab.id)}
                                         className={`flex h-7 min-w-0 shrink items-center gap-1 rounded-md px-1.5 text-[12px] font-medium transition-colors ${section === tab.id ? 'bg-[var(--app-raised)] text-[var(--app-text)]' : 'text-[var(--app-muted)] hover:bg-[var(--app-hover)] hover:text-[var(--app-text-secondary)]'}`}
                                     >
+                                        <tab.icon className="h-3.5 w-3.5 shrink-0"/>
                                         <span className="truncate">{tab.label}</span>
-                                        <span className="text-[11px] tabular-nums text-[var(--app-faint)]">{counts[tab.id]}</span>
+                                        <span className="text-[11px] tabular-nums text-[var(--app-muted)]">{counts[tab.id]}</span>
                                     </button>
                                 ))}
                                 <ArrangeMenu
@@ -355,7 +356,7 @@ export function NotesView() {
                                     group={notesGroup}
                                     onGroupChange={setNotesGroup}
                                 />
-                                <span className="ml-auto text-[11px] font-medium text-[var(--app-faint)]">{browseModeLabel(activeMode)}</span>
+                                <span className="ml-auto text-[11px] font-medium text-[var(--app-muted)]">{browseModeLabel(activeMode)}</span>
                             </div>
                         )}
                         {modeSurface && (
@@ -368,7 +369,7 @@ export function NotesView() {
                                     <ArrowLeftIcon className="h-3.5 w-3.5"/>
                                     Notes
                                 </button>
-                                <span className="ml-auto text-[11px] font-medium text-[var(--app-faint)]">{browseModeLabel(activeMode)}</span>
+                                <span className="ml-auto text-[11px] font-medium text-[var(--app-muted)]">{browseModeLabel(activeMode)}</span>
                             </div>
                         )}
                         <div ref={scrollRef} className="flex min-h-0 flex-1 flex-col overflow-y-auto custom-scrollbar">

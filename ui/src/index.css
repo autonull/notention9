@@ -181,9 +181,12 @@ html.reduced-motion *, html.reduced-motion *::before, html.reduced-motion *::aft
 
 html.high-contrast :focus-visible { outline-width: 3px; outline-color: #fff; }
 
-.touch-target-48 { min-height: 48px; min-width: 48px; }
-.touch-target { min-height: 44px; min-width: 44px; }
-.touch-target-sm { min-height: 36px; min-width: 36px; }
+/* Touch targets grow only under coarse pointers — see theme.css. These
+   rules were unconditional (TODO50 #23): every Button rendered ≥48px tall
+   on desktop, defeating token sizing (the chunky Respond buttons). */
+@media (pointer: coarse) {
+    .touch-target-sm { min-height: 36px; min-width: 36px; }
+}
 
 .sr-only {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;

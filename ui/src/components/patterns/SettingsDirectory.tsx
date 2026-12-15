@@ -73,13 +73,14 @@ export function SettingsDirectory({value, onSelect, rtl = false, className}: Set
                                     tabIndex={value === tab.id ? 0 : -1}
                                     onClick={() => select(tab.id)}
                                     className={cn(
-                                        'flex h-8 w-full items-center rounded-md px-2 text-[13px] transition-colors',
+                                        'flex h-8 w-full items-center gap-2 rounded-md px-2 text-[13px] transition-colors',
                                         rtl ? 'text-right' : 'text-left',
                                         value === tab.id
                                             ? 'bg-[var(--app-raised)] font-medium text-[var(--app-text)]'
                                             : 'text-[var(--app-muted)] hover:bg-[var(--app-hover)] hover:text-[var(--app-text-secondary)]'
                                     )}
                                 >
+                                    {tab.icon && <tab.icon className="h-3.5 w-3.5 shrink-0"/>}
                                     <span className="truncate">{tab.label}</span>
                                 </button>
                             ))}

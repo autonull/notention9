@@ -6,7 +6,7 @@ import {ArrangeMenu} from '../patterns/ArrangeMenu';
 import {PaneResizer} from '../ui/ResizablePane';
 import {Input} from '../ui/Input';
 import {Tooltip} from '../ui/Overlay';
-import {ChevronDownIcon, SearchIcon, XIcon} from '../ui/icons';
+import {CheckCircleIcon, ChevronDownIcon, InboxIcon, SearchIcon, TagIcon, TrashIcon, XIcon} from '../ui/icons';
 import {cn} from '../../utils/ui';
 
 interface NoteHistoryRailProps {
@@ -31,11 +31,11 @@ interface NoteHistoryRailProps {
     className?: string;
 }
 
-const SECTIONS: Array<{id: NotesSection; label: string}> = [
-    {id: 'all', label: 'All'},
-    {id: 'tasks', label: 'Tasks'},
-    {id: 'tags', label: 'Tags'},
-    {id: 'trash', label: 'Trash'},
+const SECTIONS: Array<{id: NotesSection; label: string; icon: typeof InboxIcon}> = [
+    {id: 'all', label: 'All', icon: InboxIcon},
+    {id: 'tasks', label: 'Tasks', icon: CheckCircleIcon},
+    {id: 'tags', label: 'Tags', icon: TagIcon},
+    {id: 'trash', label: 'Trash', icon: TrashIcon},
 ];
 
 /** The semantic index: one list with subsets, arrangements, and orders. */
@@ -146,6 +146,7 @@ export function NoteHistoryRail({
                                         : 'text-[var(--app-muted)] hover:bg-[var(--app-hover)] hover:text-[var(--app-text-secondary)]'
                                 )}
                             >
+                                <tab.icon className="h-3.5 w-3.5 shrink-0"/>
                                 <span className="truncate">{tab.label}</span>
                                 <span className="text-[11px] tabular-nums text-[var(--app-muted)]">{counts[tab.id]}</span>
                             </button>

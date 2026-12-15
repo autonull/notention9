@@ -42,6 +42,7 @@ interface ${componentName}Props {
             matches: PropertyMatch[];
             conflicts?: PropertyMatch[] | undefined;
             missing?: Property[] | undefined;
+            scoreBreakdown?: { matched: number; required: number } | undefined;
         };
         direction?: string | undefined;
     };
@@ -99,12 +100,20 @@ export function ${componentName}({
         || (firstMatch ? firstMatch.requestProp.key + ' ' + firstMatch.requestProp.operator + ' ' + displayValues(firstMatch.requestProp.values) + (firstMatch.reason ? ' \u2014 ' + formatExplanationReason(firstMatch.reason) : '') : undefined)
         || note.content?.replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim()
         || undefined;
+    // Strength bar (TODO50 #23): standard summary becomes segmented ticks;
+    // the sentence stays sr-only. Inline mirror of ui MatchStrengthBar.
+    const matchedCount = result.scoreBreakdown?.matched ?? result.matches.length;
+    const requiredCount = result.scoreBreakdown?.required ?? matchedCount + (result.missing?.length ?? 0);
+    const standardSummary = why?.startsWith('Matched ');
+    const missingKeys = (result.missing?.map(prop => prop.key) ?? []).filter(Boolean);
+    const strengthSegments = Math.min(requiredCount, 8);
+    const strengthFilled = requiredCount <= 0 ? 0 : requiredCount <= 8 ? matchedCount : Math.round(strengthSegments * matchedCount / requiredCount);
 
     return (
         <article
             className={cn(
-                'group relative rounded-lg border border-[var(--app-line)] bg-[var(--app-surface)] p-2.5 transition-colors',
-                'hover:border-[var(--app-line-strong)]',
+                'group relative rounded-lg bg-[var(--app-surface)] p-2.5 transition-colors',
+                'hover:bg-[var(--app-raised)]',
                 onClick && 'cursor-pointer'
             )}
             data-testid="${testId}"
@@ -116,9 +125,22 @@ export function ${componentName}({
         >
             <div className="min-w-0">
                 {note.title && (
-                    <h4 className="truncate text-[12px] font-medium leading-4 text-[var(--app-text-secondary)]">{note.title}</h4>
+                    <h4 className="truncate text-[13px] font-semibold leading-4 text-[var(--app-text)]">{note.title}</h4>
                 )}
-                {why && (
+                {standardSummary && requiredCount > 0 ? (
+                    <div className="mt-1 flex items-center gap-1.5" data-testid="match-strength">
+                        <span role="img" aria-label={\`Matched \${matchedCount} of \${requiredCount} requirements\`} className="flex items-center gap-[3px]">
+                            {Array.from({length: strengthSegments}, (_, index) => (
+                                <span key={index} aria-hidden="true" className={cn('h-1.5 w-2.5 rounded-full', index < strengthFilled ? 'bg-[var(--app-accent)]' : 'bg-[var(--app-line-strong)]')} />
+                            ))}
+                        </span>
+                        <span className="text-[11px] tabular-nums text-[var(--app-muted)]">{matchedCount}/{requiredCount}</span>
+                        {missingKeys.length > 0 && (
+                            <span className="truncate text-[11px] text-[var(--app-muted)]">missing {missingKeys.slice(0, 2).join(', ')}</span>
+                        )}
+                        <span className="sr-only" data-testid="match-summary">{why}</span>
+                    </div>
+                ) : why && (
                     <p className="mt-1 line-clamp-1 text-[11px] leading-4 text-[var(--app-muted)]" data-testid="match-summary">{why}</p>
                 )}
             </div>
@@ -159,7 +181,7 @@ export function ${componentName}({
             </div>
 
             {showExplanation && (
-                <div id="${testId}-explanation-details" data-testid="${testId}-explanation-details" className="mt-3 w-full p-3 rounded bg-[var(--app-raised)] border border-[var(--app-line)] text-[11px] text-[var(--app-text-secondary)]">
+                <div id="${testId}-explanation-details" data-testid="${testId}-explanation-details" className="mt-3 w-full p-3 rounded bg-[var(--app-raised)] text-[11px] text-[var(--app-text-secondary)]">
                     <div className="mb-1 flex items-center gap-2 text-[var(--app-muted)]">
                         <span>Score: {Math.round(result.score * 100)}%</span>
                         <span aria-hidden="true">·</span>
