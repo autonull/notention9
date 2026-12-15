@@ -32,7 +32,9 @@ in-stream (§2.3 slice 2 record); #11 re-ran full
 lane also passed individually, counts in the #11 log);
 #12 (§1 row 3) makes sidebar disclosures icon-only (§2.4);
 #13 (§1 row 4) completes the pre-capture UI audit and
-lands its bounded fix set (§2.5); #15 executes §2.6
+lands its bounded fix set (§2.5); #16 remeasures §2.1 on
+an unloaded box (rejection stands, §2.1 record); #15
+executes §2.6
 (verify re-run — attempt #1 surfaced the generateId
 length defect, fixed in-stream; demo + gallery + space
 recapture) and §2.7 (flow.next-steps compilation +
@@ -246,6 +248,20 @@ OpenAI-compatible `http://localhost:8080/v1`.
    --provider=llamacpp --golden-only` (9/10, 28 s, no flag
    needed after the default fix); same with `--quality-only`
    (2/100, F1 0.304, 290 s).
+
+   **Unloaded remeasure (2026-12-15, TODO50 #16, load ~1–3):**
+   the #6 latency caveat ("load avg ~4 — directional") is now
+   retired. Same commands on a quiet box: `perf:budget
+   --runs=20 --skip-browser` (n=20, incl. model load) —
+   heuristic 28 ms (pass ≤300); LLM **p50 1313 ms (fail
+   ≤800), p95 2655 ms (fail ≤1500)** — p50 worse than the
+   loaded #6 run (979 ms), i.e. the miss is not load-driven
+   (small-n variance, same conclusion). Golden canary
+   identical: 9/10 (same noisy-transcript miss). **Decision
+   stands:** the localhost llama.cpp provider stays rejected
+   on latency; accuracy did not change. Reopen only under
+   the original conditions (smaller/faster model, trimmed
+   prompt, or budgets revised by a §1 decision).
 
 ### 2.2 Full `pnpm verify` (done, TODO50 #5)
 
@@ -574,7 +590,7 @@ Then §3 T5 row is blocked only on the user verdict.
 | §1.8 T5 re-verdict | user watching the cuts (recapture done #15; local-only `doc/evidence/demo-2026-12-15/`) | watch, then record dated verdict + pacing/caption notes (TODO49 §1.8 T5 track) | verdict recorded before motion polish |
 | §1.8 live second-party coda | T5 verdict on the #81 second-browser coda | record dated verdict: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted TODO49 #52/#55) | revisit only with layout work | control reachable in a 390px journey |
-| Decision-1 resolver keep | a funded shipped consumer | grep obligation at context/profile continuations | named consumer + journey, or expiry decision |
+| Decision-1 resolver keep | a funded shipped consumer | grep obligation at context/profile continuations (re-run #16: `resolveStrategy*` consumers are tests only, zero shipped UI consumers; keep/no-op unchanged) | named consumer + journey, or expiry decision |
 
 ## 4. Gate-3 carried items (do not start)
 
@@ -906,6 +922,19 @@ Continuation log (this file):
   swapped (48) + audit space spec regenerated
   `doc/evidence/space/`. Next: §3 T5 user verdict only;
   no §2 item startable.
+- #16 (2026-12-15, audit/remeasure; no code): user
+  directed "keep improving" while the T5 mp4 review is
+  pending (verdict still owed; nothing gated on it here).
+  §2.1 unloaded remeasure executed under its own reopen
+  condition (box load ~1–3 vs #6's ~4): latency still
+  fails both budgets (p50 1313 ms > 800, p95 2655 ms >
+  1500, n=20), golden canary identical 9/10 — recorded
+  rejection stands and is no longer load-directional
+  (see §2.1 record). Decision-1 grep obligation re-run:
+  `resolveStrategy*` consumers tests-only, zero shipped
+  UI consumers; keep/no-op unchanged (§3). `uisg check`
+  CHECK OK at HEAD; tree clean apart from this entry.
+  No §2 item became startable; Gate-3 (§4) untouched.
 
 ## 6. Verification commands (current at #15; counts in TODO49 gate baseline, updated per continuation)
 
