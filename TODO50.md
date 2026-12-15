@@ -8,7 +8,7 @@ append to it. TODO48 remains the preserved Development Opportunity
 Catalog (untouched). TODO47/TODO46/TODO45 remain frozen earlier
 history.
 
-**Status (#18, 2026-12-15):** §2.3 slices 1–2 shipped
+**Status (#19, 2026-12-15):** §2.3 slices 1–2 shipped
 (#8, §1 row 2): the context rail is one list of expanding
 sections with chat in a modal, and match cards are quiet
 rows (title, one-line why, one primary action) with all
@@ -37,7 +37,8 @@ lane also passed individually, counts in the #11 log);
 lands its bounded fix set (§2.5); #16 remeasures §2.1 on
 an unloaded box (rejection stands, §2.1 record); #17 opens
 the §2.8 refinement program (slice 1 header/meta
-iconization, slice 2 tag/overflow mnemonics; screenshots-only
+iconization, slice 2 tag/overflow mnemonics, slice 3 tooltip
+discoverability; screenshots-only
 feedback per user direction) on the user's video-review
 verdict; #15
 executes §2.6
@@ -644,10 +645,23 @@ rides on captures, not new cuts (§3).
   tags-and-filters + templates, capture-and-edit, axe incl.
   rail-open), showcase editor 6/6 — frame reviewed (tag row is
   now `# chips + sparkle` icons only); gallery merged (48).
+- **Slice 3 (done, TODO50 #19): first-run discoverability decided
+  with evidence.** Audit: a styled 200 ms hover+focus `Tooltip`
+  already exists (`ui/Overlay`, used by `IconButton`), while the
+  slice-1/2 hand buttons relied on slow native `title` (no focus
+  affordance, inconsistent delay). Decision: migrate those
+  controls to the Tooltip component — Context toggle (below),
+  Describe it / Add detail / tag-add / Dictate (above) — keeping
+  aria-labels/testids; `Aa` keeps its native title (already a
+  mnemonic glyph; DropdownMenu trigger composition untouched).
+  No coach-mark/hint system: hover/focus labels + aria + guided
+  topics carry discoverability; touch relies on mic/bulb/plus
+  mnemonics plus topics. **Exit met:** EditorHeader 4/4 (new
+  focus-tooltip test) + DictateButton suite, tsc clean,
+  `uisg check` OK, journeys 21/21 (voice-capture, golden-path,
+  capture-and-edit), showcase editor 6/6, gallery merged (48).
 - **Queued candidates (scope per slice, from capture
-  evidence; none committed):** first-run discoverability of
-  icon-only controls (tooltip-only vs first-run hints — #1
-  empty-notebook parity tension, decide with evidence); rail
+  evidence; none committed):** rail
   card primary-action sizing; sidebar search/New-note row
   consolidation; board/map/timeline bar icon audit. Each
   slice reuses existing gates; no new harness.
@@ -1033,6 +1047,15 @@ Continuation log (this file):
   check` OK, journeys 16/16, showcase editor 6/6 + frame
   review, gallery merged (48). Next: slice 3 scoping from
   captures (first-run discoverability decision first).
+- #19 (2026-12-15): §2.8 slice 3 executed — discoverability
+  decided with evidence (existing 200 ms hover/focus Tooltip vs
+  slow native titles): Context/Describe/Add-detail/tag-add/
+  Dictate migrated to Tooltip, aria/testids preserved, Aa kept.
+  No coach marks (recorded rationale in §2.8). Proof:
+  EditorHeader 4/4 + DictateButton, tsc, `uisg check` OK,
+  journeys 21/21, showcase editor 6/6, gallery merged (48).
+  Next: slice 4 scoping from captures (rail primary-action
+  sizing / sidebar consolidation / board-map-timeline bars).
 
 ## 6. Verification commands (current at #15; counts in TODO49 gate baseline, updated per continuation)
 
