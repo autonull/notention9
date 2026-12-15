@@ -8,7 +8,7 @@ append to it. TODO48 remains the preserved Development Opportunity
 Catalog (untouched). TODO47/TODO46/TODO45 remain frozen earlier
 history.
 
-**Status (#17, 2026-12-15):** §2.3 slices 1–2 shipped
+**Status (#18, 2026-12-15):** §2.3 slices 1–2 shipped
 (#8, §1 row 2): the context rail is one list of expanding
 sections with chat in a modal, and match cards are quiet
 rows (title, one-line why, one primary action) with all
@@ -36,8 +36,10 @@ lane also passed individually, counts in the #11 log);
 #13 (§1 row 4) completes the pre-capture UI audit and
 lands its bounded fix set (§2.5); #16 remeasures §2.1 on
 an unloaded box (rejection stands, §2.1 record); #17 opens
-the §2.8 refinement program (slice 1: header/meta
-iconization) on the user's video-review verdict; #15
+the §2.8 refinement program (slice 1 header/meta
+iconization, slice 2 tag/overflow mnemonics; screenshots-only
+feedback per user direction) on the user's video-review
+verdict; #15
 executes §2.6
 (verify re-run — attempt #1 surfaced the generateId
 length defect, fixed in-stream; demo + gallery + space
@@ -601,7 +603,9 @@ inspiring, comfortable for everyone. Same contract as
 §2.0/§2.3 (nothing removed; reorganized behind progressive
 disclosure). Each slice: bounded surface, journey/unit proof
 at its gate, fresh captures reviewed before the next slice.
-Recapture + T5 re-verdict follow the program (§3).
+**Feedback medium (2026-12-15): screenshots only — do not
+record demo videos unless the user asks.** The T5 re-verdict
+rides on captures, not new cuts (§3).
 
 - **Slice 1 (done, TODO50 #17): header + meta-row iconization.**
   The textual chrome controls become classic mnemonic icons,
@@ -625,13 +629,27 @@ Recapture + T5 re-verdict follow the program (§3).
   next-steps rerun 8/8, showcase editor+matching 8/8 with frame
   review (uniform icon header w/ badge, icon meta row,
   NEXT/MATCHES index labels); gallery merged (48).
+- **Slice 2 (done, TODO50 #18): tag ghost + overflow mnemonics.**
+  TagInput "+ tag" ghost text -> plus icon-only (aria-label/title
+  "Add tag", testid preserved; the leading tag icon carries the
+  context); the expanded auto-tag sparkle gains the
+  `aria-label` its collapsed twin already had. Overflow (⋮)
+  menu icons corrected to their classic mnemonics: Copy content
+  pencil->clipboard, Save as template duplicate->star, Undo/Redo
+  straight arrows->new `ArrowUturnLeft/RightIcon` curves
+  (labels/testids unchanged). Notes-list rows audited and kept
+  (13px title / 12px preview / hover-revealed meta is already
+  the hierarchy #3 intended). **Exit met:** tsc/typecheck:test
+  clean, `uisg check` OK, journeys 16/16 (guided
+  tags-and-filters + templates, capture-and-edit, axe incl.
+  rail-open), showcase editor 6/6 — frame reviewed (tag row is
+  now `# chips + sparkle` icons only); gallery merged (48).
 - **Queued candidates (scope per slice, from capture
-  evidence; none committed):** TagInput ghost "+ tag" →
-  tag-icon-only; notes-list row type/date micro-type audit;
-  overflow-menu (⋮) item icon/label audit; first-run
-  discoverability of icon-only controls (tooltip-only vs
-  first-run hints — #1 empty-notebook parity tension, decide
-  with evidence); rail card primary-action sizing. Each
+  evidence; none committed):** first-run discoverability of
+  icon-only controls (tooltip-only vs first-run hints — #1
+  empty-notebook parity tension, decide with evidence); rail
+  card primary-action sizing; sidebar search/New-note row
+  consolidation; board/map/timeline bar icon audit. Each
   slice reuses existing gates; no new harness.
 
 ## 3. Blocked-on summary (owner matters; no row is startable now)
@@ -640,7 +658,7 @@ Recapture + T5 re-verdict follow the program (§3).
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked TODO49 #60) | per user/session: run shipped flows → Data tab export → `pnpm loop import-journal <artifact>` → `pnpm loop latency` | n>1 distribution before any baseline claim (currently seeded n=1, p50 0.7s) |
 | §1.7 Gate-3 items | Gate-3 decision (none recorded at #101) | record the decision in §4 first | decided scope, then scoped work |
-| §1.8 T5 re-verdict | refinement program (§2.8), then user re-verdict on new cuts — **verdict 2026-12-15 (#17): revise** (user watched `demo-2026-12-15`; UI still half-baked, refinement before motion polish) | execute §2.8 slices → recapture → user re-verdict + pacing/caption notes (TODO49 §1.8 T5 track) | re-verdict recorded before motion polish |
+| §1.8 T5 re-verdict | refinement program (§2.8), then user re-verdict on fresh **screenshots** (no new videos unless asked, #18) — **verdict 2026-12-15 (#17): revise** (user watched `demo-2026-12-15`; UI still half-baked, refinement before motion polish) | execute §2.8 slices → screenshot captures → user re-verdict + pacing/caption notes (TODO49 §1.8 T5 track) | re-verdict recorded before motion polish |
 | §1.8 live second-party coda | T5 verdict on the #81 second-browser coda | record dated verdict: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted TODO49 #52/#55) | revisit only with layout work | control reachable in a 390px journey |
 | Decision-1 resolver keep | a funded shipped consumer | grep obligation at context/profile continuations (re-run #16: `resolveStrategy*` consumers are tests only, zero shipped UI consumers; keep/no-op unchanged) | named consumer + journey, or expiry decision |
@@ -1005,6 +1023,16 @@ Continuation log (this file):
   showcase editor+matching 8/8, frames reviewed, gallery
   merged (48). Next: §2.8 slice 2 scoping from captures;
   T5 re-verdict after recapture.
+- #18 (2026-12-15): user directed screenshots-only feedback
+  (no new demo videos unless asked) — recorded in §2.8/§3/§6;
+  T5 re-verdict rides on captures. §2.8 slice 2 executed:
+  TagInput ghost -> plus icon-only (+ expanded-sparkle
+  aria-label parity); overflow-menu mnemonics corrected
+  (clipboard/star/new uturn undo-redo icons); notes-list
+  rows audited and kept. Proof: tsc/typecheck:test, `uisg
+  check` OK, journeys 16/16, showcase editor 6/6 + frame
+  review, gallery merged (48). Next: slice 3 scoping from
+  captures (first-run discoverability decision first).
 
 ## 6. Verification commands (current at #15; counts in TODO49 gate baseline, updated per continuation)
 
@@ -1044,14 +1072,20 @@ pnpm perf:budget
 LLAMA_MODEL_PATH=models/Qwen_Qwen3.5-0.8B-Q4_K_M.gguf \
   pnpm perf:budget --skip-browser --runs=20
 
-# Demo recapture (§2.6; capture serial, then stitch):
+# Demo recapture (ONLY when the user asks for video — default
+# feedback medium is screenshots, #18; capture and stitch as
+# SEPARATE invocations — combined, projects interleave and
+# stitch fails ENOENT, #15):
 pnpm --filter @notention/ui exec playwright test \
   --config test/playwright.config.ts \
-  --project=demo-video-capture --project=demo-video-stitch \
-  --reporter=list
-
-# Showcase captures — targeted scenes on a loaded box (full
-# project is load-flaky, §2.7; writes doc/screenshot/.tmp):
+  --project=demo-video-capture --reporter=list
+pnpm --filter @notention/ui exec playwright test \
+  --config test/playwright.config.ts \
+  --project=demo-video-stitch --reporter=list
+# Showcase captures — full project green serial at #15
+# (48/48, SCREENSHOT_WORKERS=1 via showcase.mjs incl. index
+# swap); targeted scenes on a loaded box (writes
+# doc/screenshot/.tmp):
 pnpm --filter @notention/ui exec playwright test \
   --config test/playwright.config.ts --project=showcase \
   test/showcase/matching.scene.ts --workers=1 --reporter=list
