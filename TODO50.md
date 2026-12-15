@@ -8,7 +8,7 @@ append to it. TODO48 remains the preserved Development Opportunity
 Catalog (untouched). TODO47/TODO46/TODO45 remain frozen earlier
 history.
 
-**Status (#31, 2026-12-15):** All §2.0–§2.7 work is
+**Status (#32, 2026-12-15):** All §2.0–§2.7 work is
 executed and recorded below: notebook-parity surface +
 voice (#1–#6), section rail + quiet cards (#8–#9), icon
 disclosures (#12), UI audit (#13), verify + recapture +
@@ -34,7 +34,9 @@ the icon-chip language.** **§2.16 (#30): command palette
 rows carry per-action icons (was one repeated category
 icon per row).** **§2.17 (#31): full verify gate refresh
 — L0–L3 must-pass lanes green (no code change).**
-**Open now: user look #4 continues on the #31 captures**
+**§2.18 (#32): space audit 38/38 + idle strobe clean
+(main 0.05% busy).** **Open now: user look #4 continues
+on the #32 captures**
 (§3; screenshots-only, #18 — no videos unless asked), then
 motion polish only after a positive verdict. Everything
 else waits on real-user sessions (§1.6) or a Gate-3
@@ -96,9 +98,10 @@ comfort pass from re-verdict #3 (§1 row 8); **§2.12 done
 icon-only match-action arrows from look #4 (§1 row 10);
 **§2.15 done (#29)** feed actions icon-only (§1 row 10 audit);
 **§2.16 done (#30)** palette per-action icons; **§2.17
-done (#31)** verify gate refresh (no code change).
+done (#31)** verify gate refresh (no code change); **§2.18 done (#32)**
+space/idle audit refresh.
 **Remaining-work
-order:** user look #4 continues on the #31 captures (§3) →
+order:** user look #4 continues on the #32 captures (§3) →
 motion polish only after a positive verdict. Everything
 else waits until §1 raises a new concern or a §3 row
 unblocks on a human/Gate-3 decision.
@@ -1043,13 +1046,31 @@ in-stream):
   #4 continues (§3) on #31 captures — decides iconic
   feel and unblocks motion polish.
 
-## 3. Blocked-on summary (externally blocked rows only — §2.8–§2.17 done #22–#31; next startable step is the user look #4 handoff)
+### 2.18 Space audit + idle CPU refresh (priority 1, audit; no code change)
+
+Continuation 2026-12-15 ("Continue"; look #4 pending):
+the §2.5 audit lanes last ran at #23. Re-ran both:
+
+- **Space audit 38/38** (`pnpm space:audit`): ratios
+  stable (worst move ≤0.02), refreshed jpgs +
+  `space-utilization.json` + `task-first.json` committed
+  as evidence.
+- **Idle strobe** (dev :4199, headless 10s, rec_1b5439):
+  main 0.05% busy, 0 long tasks, CPU 1.16% of one core
+  all-processes; insights 0 hits. No idle polling/render
+  churn to fix — §2.5 conservation holds post-#28–#30.
+- **Exit met:** audit green, evidence committed, dev
+  server stopped, tree clean between lanes. Next: user
+  look #4 continues (§3) on #32 captures — decides
+  iconic feel and unblocks motion polish.
+
+## 3. Blocked-on summary (externally blocked rows only — §2.8–§2.18 done #22–#32; next startable step is the user look #4 handoff)
 
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked TODO49 #60) | per user/session: run shipped flows → Data tab export → `pnpm loop import-journal <artifact>` → `pnpm loop latency` | n>1 distribution before any baseline claim (currently seeded n=1, p50 0.7s) |
 | §1.7 Gate-3 items | Gate-3 decision (none recorded at #101) | record the decision in §4 first | decided scope, then scoped work |
-| §1.8 T5 re-verdict | user re-verdict on fresh **screenshots** (no new videos unless asked, #18) — **verdict #1 2026-12-15 (#17): revise** (demo cuts; §2.8 done #22); **re-verdict #2 (#23): revise again** with directives (§1 row 6: type variation, icon-only New-note, Respond height, match-strength bar, mnemonic icons, fewer borders) — executed as §2.9 (#23), full capture set refreshed (`doc/screenshot/` + `doc/evidence/space/`); §2.10 px→rem (#24, rendering-identical at default root); **re-verdict #3 (#25): better, sufficient to continue development, not yet comfortable/iconic** → comfort pass §2.11 (#25); **§2.12 (#26): primary Respond only when complete + borderless selected row**; **§2.13 (#27): full 48/48 set refreshed post-§2.12 + note/detail race fix**; **look #4 directive (#28): Respond → uniform arrow**; **§2.15 (#29): feed actions icon-only**; **§2.16 (#30): palette per-action icons**; **§2.17 (#31): full verify refresh (L0–L3 green)** | user look #4 continues on #31 captures (full set) → record verdict + pacing/caption notes (TODO49 §1.8 T5 track); development continues regardless | positive verdict recorded before motion polish |
+| §1.8 T5 re-verdict | user re-verdict on fresh **screenshots** (no new videos unless asked, #18) — **verdict #1 2026-12-15 (#17): revise** (demo cuts; §2.8 done #22); **re-verdict #2 (#23): revise again** with directives (§1 row 6: type variation, icon-only New-note, Respond height, match-strength bar, mnemonic icons, fewer borders) — executed as §2.9 (#23), full capture set refreshed (`doc/screenshot/` + `doc/evidence/space/`); §2.10 px→rem (#24, rendering-identical at default root); **re-verdict #3 (#25): better, sufficient to continue development, not yet comfortable/iconic** → comfort pass §2.11 (#25); **§2.12 (#26): primary Respond only when complete + borderless selected row**; **§2.13 (#27): full 48/48 set refreshed post-§2.12 + note/detail race fix**; **look #4 directive (#28): Respond → uniform arrow**; **§2.15 (#29): feed actions icon-only**; **§2.16 (#30): palette per-action icons**; **§2.17 (#31): full verify refresh (L0–L3 green)**; **§2.18 (#32): space 38/38 + idle strobe clean** | user look #4 continues on #32 captures (full set) → record verdict + pacing/caption notes (TODO49 §1.8 T5 track); development continues regardless | positive verdict recorded before motion polish |
 | §1.8 live second-party coda | T5 verdict on the #81 second-browser coda | record dated verdict: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted TODO49 #52/#55) | revisit only with layout work | control reachable in a 390px journey |
 | Decision-1 resolver keep | a funded shipped consumer | grep obligation at context/profile continuations (re-run #16: `resolveStrategy*` consumers are tests only, zero shipped UI consumers; keep/no-op unchanged) | named consumer + journey, or expiry decision |
@@ -1607,8 +1628,16 @@ Continuation log (this file):
   machinery, pre-look-#4) + perf (directional here).
   No code change, no latent defect. Next: user look #4
   continues on #31 captures (§3). Gate-3 (§4) untouched.
+- #32 (2026-12-15): user "Continue" (look #4 pending).
+  Executed §2.18 audit refresh: space audit 38/38
+  (evidence refreshed, ratios stable ≤0.02) + idle
+  strobe rec_1b5439 clean (main 0.05% busy, 0 long
+  tasks, insights 0 hits). No code change, nothing to
+  fix. Next: user look #4 continues on #32 captures
+  (§3); motion polish only after a positive verdict.
+  Gate-3 (§4) untouched.
 
-## 6. Verification commands (current at #31; counts in TODO49 gate baseline, updated per continuation)
+## 6. Verification commands (current at #32; counts in TODO49 gate baseline, updated per continuation)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
