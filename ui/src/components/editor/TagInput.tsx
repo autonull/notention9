@@ -107,7 +107,7 @@ export function TagInput({
                         setIsExpanded(true);
                         requestAnimationFrame(() => inputRef.current?.focus());
                     }}
-                    className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[var(--app-faint)] transition-colors hover:bg-[var(--app-hover)] hover:text-[var(--app-muted)]"
+                    className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[var(--app-line)] bg-[var(--app-raised)] text-[var(--app-muted)] transition-colors hover:border-[var(--app-line-strong)] hover:bg-[var(--app-hover)] hover:text-[var(--app-text)]"
                 >
                     <PlusIcon className="h-3.5 w-3.5"/>
                 </button>
@@ -118,7 +118,7 @@ export function TagInput({
                     type="button"
                     onClick={onAutoTag}
                     disabled={isAutoTagging}
-                    className="grid h-6 w-6 shrink-0 place-items-center rounded-md text-[var(--app-faint)] transition-colors hover:bg-[var(--app-hover)] hover:text-[var(--app-accent-text)] disabled:opacity-50"
+                    className="grid h-6 w-6 shrink-0 place-items-center rounded-md border border-[var(--app-line)] bg-[var(--app-raised)] text-[var(--app-muted)] transition-colors hover:border-[var(--app-line-strong)] hover:bg-[var(--app-hover)] hover:text-[var(--app-accent-text)] disabled:opacity-50"
                     title="Suggest tags with AI"
                     aria-label="Suggest tags"
                 >

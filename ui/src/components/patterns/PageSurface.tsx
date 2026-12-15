@@ -144,7 +144,7 @@ export function DetailChips({note, onEdit, onAdd, readOnly = false, className = 
                     }}
                     data-testid="page-add-detail"
                     aria-label="Add detail"
-                    className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--app-faint)] transition-colors hover:bg-[var(--app-hover)] hover:text-[var(--app-text-secondary)]"
+                    className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-[var(--app-line)] bg-[var(--app-raised)] text-[var(--app-muted)] transition-colors hover:border-[var(--app-line-strong)] hover:bg-[var(--app-hover)] hover:text-[var(--app-text)]"
                 >
                     <PlusIcon className="h-3.5 w-3.5"/>
                 </button>
