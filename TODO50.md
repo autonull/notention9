@@ -8,7 +8,7 @@ append to it. TODO48 remains the preserved Development Opportunity
 Catalog (untouched). TODO47/TODO46/TODO45 remain frozen earlier
 history.
 
-**Status (#37, 2026-12-15):** All §2.0–§2.7 work is
+**Status (#38, 2026-12-15):** All §2.0–§2.7 work is
 executed and recorded below: notebook-parity surface +
 voice (#1–#6), section rail + quiet cards (#8–#9), icon
 disclosures (#12), UI audit (#13), verify + recapture +
@@ -51,6 +51,9 @@ CopyableField copy, geo map picker, help video play).**
 budgets pass (no code change).** **§2.23 (#37): full
 verify refresh post-§2.20 — L0–L3 must-pass lanes
 green in chunks, counts at baseline (no code change).**
+**§2.24 (#38): full journeys+mobile suite in serial
+chunks — 2 stale specs fixed in-stream (export-import,
+keyboard-navigation), all 37 spec files green.**
 **Open now: user look #4 continues on the #33 captures**
 (§3; screenshots-only, #18 — no videos unless asked), then
 motion polish only after a positive verdict. Everything
@@ -119,7 +122,8 @@ showcase refresh post-§2.14–16 + map capture race fix;
 **§2.20 done (#34)** icon-only aria-label audit fix;
 **§2.21 done (#35)** a11y lane refresh (no code change);
 **§2.22 done (#36)** perf-budget lane with preview;
-**§2.23 done (#37)** full verify refresh (no code change).
+**§2.23 done (#37)** full verify refresh (no code change);
+**§2.24 done (#38)** full journeys suite + 2 spec fixes.
 **Remaining-work
 order:** user look #4 continues on the #33 captures (§3) →
 motion polish only after a positive verdict. Everything
@@ -1230,13 +1234,45 @@ lanes in chunks (perf already measured at #36):
   continues (§3) on #33 captures — decides iconic
   feel and unblocks motion polish.
 
-## 3. Blocked-on summary (externally blocked rows only — §2.8–§2.23 done #22–#37; next startable step is the user look #4 handoff)
+### 2.24 Full journeys+mobile suite (priority 1, gate; 2 spec fixes)
+
+Continuation 2026-12-15 ("Proceed"; look #4 pending):
+since #28–§2.20 only targeted journey subsets ran
+(#28–#30, #35, #37's 7 uisg journeys). Ran every
+remaining spec (34 files; axe/next-steps-a11y/help
+already green at #35) in serial chunks
+(`--workers=1`, load ~6): A 6/6, C 10/10, D 12/12,
+E 8/8, F 6/6, G 4/4. Chunk B surfaced **2 failures,
+both stale specs against intentional shipped
+behavior, fixed in-stream**:
+
+- `export-import`: after storage clear the app lands
+  on the first-run empty notebook, where the Header
+  New-note action is deliberately absent
+  (`!isFirstRun` guard, `Header.tsx:107`) — spec now
+  asserts the shipped `Create your first note` empty
+  state (3/3).
+- `keyboard-navigation` skip-link: `blur()` on the
+  auto-focused capture field keeps the
+  sequential-focus origin there, so Tab landed on
+  Dictate; focusing `body` resets the origin
+  (7/7). No shipped change: capture autofocus is
+  the §2.0 notebook-parity design.
+- Chunk B re-ran clean post-fix (32/32).
+  `typecheck:test` clean. Totals: 78 chunk tests
+  here + 56 at #35 = all 37 journey spec files.
+- **Exit met:** full journeys+mobile suite green
+  (2 latent stale-spec defects fixed). Next: user
+  look #4 continues (§3) on #33 captures — decides
+  iconic feel and unblocks motion polish.
+
+## 3. Blocked-on summary (externally blocked rows only — §2.8–§2.24 done #22–#38; next startable step is the user look #4 handoff)
 
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked TODO49 #60) | per user/session: run shipped flows → Data tab export → `pnpm loop import-journal <artifact>` → `pnpm loop latency` | n>1 distribution before any baseline claim (currently seeded n=1, p50 0.7s) |
 | §1.7 Gate-3 items | Gate-3 decision (none recorded at #101) | record the decision in §4 first | decided scope, then scoped work |
-| §1.8 T5 re-verdict | user re-verdict on fresh **screenshots** (no new videos unless asked, #18) — **verdict #1 2026-12-15 (#17): revise** (demo cuts; §2.8 done #22); **re-verdict #2 (#23): revise again** with directives (§1 row 6: type variation, icon-only New-note, Respond height, match-strength bar, mnemonic icons, fewer borders) — executed as §2.9 (#23), full capture set refreshed (`doc/screenshot/` + `doc/evidence/space/`); §2.10 px→rem (#24, rendering-identical at default root); **re-verdict #3 (#25): better, sufficient to continue development, not yet comfortable/iconic** → comfort pass §2.11 (#25); **§2.12 (#26): primary Respond only when complete + borderless selected row**; **§2.13 (#27): full 48/48 set refreshed post-§2.12 + note/detail race fix**; **look #4 directive (#28): Respond → uniform arrow**; **§2.15 (#29): feed actions icon-only**; **§2.16 (#30): palette per-action icons**; **§2.17 (#31): full verify refresh (L0–L3 green)**; **§2.18 (#32): space 38/38 + idle strobe clean**; **§2.19 (#33): full showcase set refreshed post-§2.14–16 (48/48; context/replies arrows, map pins post race fix)**; **§2.20 (#34): icon-only aria-label audit fix (title-only tail closed)**; **§2.21 (#35): a11y lanes refreshed (axe 10/10, next-steps-a11y 4/4, guided-help 42/42)**; **§2.22 (#36): perf-budget lane with preview green (TTI 519 ms, INP 30 ms, bundle 305 KB)**; **§2.23 (#37): full verify refresh post-§2.20 (L0–L3 green in chunks)** | user look #4 continues on #33 captures (full set) → record verdict + pacing/caption notes (TODO49 §1.8 T5 track); development continues regardless | positive verdict recorded before motion polish |
+| §1.8 T5 re-verdict | user re-verdict on fresh **screenshots** (no new videos unless asked, #18) — **verdict #1 2026-12-15 (#17): revise** (demo cuts; §2.8 done #22); **re-verdict #2 (#23): revise again** with directives (§1 row 6: type variation, icon-only New-note, Respond height, match-strength bar, mnemonic icons, fewer borders) — executed as §2.9 (#23), full capture set refreshed (`doc/screenshot/` + `doc/evidence/space/`); §2.10 px→rem (#24, rendering-identical at default root); **re-verdict #3 (#25): better, sufficient to continue development, not yet comfortable/iconic** → comfort pass §2.11 (#25); **§2.12 (#26): primary Respond only when complete + borderless selected row**; **§2.13 (#27): full 48/48 set refreshed post-§2.12 + note/detail race fix**; **look #4 directive (#28): Respond → uniform arrow**; **§2.15 (#29): feed actions icon-only**; **§2.16 (#30): palette per-action icons**; **§2.17 (#31): full verify refresh (L0–L3 green)**; **§2.18 (#32): space 38/38 + idle strobe clean**; **§2.19 (#33): full showcase set refreshed post-§2.14–16 (48/48; context/replies arrows, map pins post race fix)**; **§2.20 (#34): icon-only aria-label audit fix (title-only tail closed)**; **§2.21 (#35): a11y lanes refreshed (axe 10/10, next-steps-a11y 4/4, guided-help 42/42)**; **§2.22 (#36): perf-budget lane with preview green (TTI 519 ms, INP 30 ms, bundle 305 KB)**; **§2.23 (#37): full verify refresh post-§2.20 (L0–L3 green in chunks)**; **§2.24 (#38): full journeys+mobile suite green in serial chunks (2 stale specs fixed: export-import empty-state assert, skip-link body-focus origin)** | user look #4 continues on #33 captures (full set) → record verdict + pacing/caption notes (TODO49 §1.8 T5 track); development continues regardless | positive verdict recorded before motion polish |
 | §1.8 live second-party coda | T5 verdict on the #81 second-browser coda | record dated verdict: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted TODO49 #52/#55) | revisit only with layout work | control reachable in a 390px journey |
 | Decision-1 resolver keep | a funded shipped consumer | grep obligation at context/profile continuations (re-run #16: `resolveStrategy*` consumers are tests only, zero shipped UI consumers; keep/no-op unchanged) | named consumer + journey, or expiry decision |
@@ -1854,8 +1890,22 @@ Continuation log (this file):
   matrix/decide not run (pre-look-#4 rationale, #31).
   No code change. Next: user look #4 continues on
   #33 captures (§3). Gate-3 (§4) untouched.
+- #38 (2026-12-15): user "Proceed" (look #4 pending).
+  Executed §2.24 full journeys+mobile suite in
+  serial chunks (all 37 spec files with #35):
+  A 6/6, B 32/32 post-fix, C 10/10, D 12/12, E 8/8,
+  F 6/6, G 4/4. Two stale specs fixed in-stream —
+  export-import now asserts the first-run
+  `Create your first note` empty state (Header
+  New-note is `!isFirstRun`-guarded by design);
+  keyboard-navigation skip-link focuses `body` to
+  reset sequential origin past the auto-focused
+  capture field. `typecheck:test` clean. Next: user
+  look #4 continues on #33 captures (§3); motion
+  polish only after a positive verdict. Gate-3 (§4)
+  untouched.
 
-## 6. Verification commands (current at #37; counts in TODO49 gate baseline, updated per continuation)
+## 6. Verification commands (current at #38; counts in TODO49 gate baseline, updated per continuation)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
