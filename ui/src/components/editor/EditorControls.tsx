@@ -1,12 +1,12 @@
 import React from 'react';
 import {
-    DocumentDuplicateIcon,
-    EditIcon,
+    StarIcon,
+    ClipboardIcon,
     SparklesIcon,
     EllipsisVerticalIcon,
     ArrowUpTrayIcon,
-    ArrowLeftIcon,
-    ArrowRightIcon,
+    ArrowUturnLeftIcon,
+    ArrowUturnRightIcon,
     CubeIcon,
     MagicWandIcon,
 } from '../ui/icons';
@@ -63,13 +63,13 @@ export function EditorControls({
         }] : []),
         ...(onSaveTemplate ? [{
             label: 'Save as template',
-            icon: DocumentDuplicateIcon,
+            icon: StarIcon,
             onClick: onSaveTemplate,
             testId: 'editor-save-template',
         }] : []),
         ...(onCopyContent ? [{
             label: 'Copy content',
-            icon: EditIcon,
+            icon: ClipboardIcon,
             onClick: onCopyContent,
         }] : []),
         ...(onExport ? [{
@@ -85,12 +85,12 @@ export function EditorControls({
         }] : []),
         ...((canUndo || canRedo) && onUndo && onRedo ? [{
             label: 'Undo',
-            icon: ArrowLeftIcon,
+            icon: ArrowUturnLeftIcon,
             onClick: onUndo,
             disabled: !canUndo,
         }, {
             label: 'Redo',
-            icon: ArrowRightIcon,
+            icon: ArrowUturnRightIcon,
             onClick: onRedo,
             disabled: !canRedo,
         }] : []),

@@ -114,6 +114,8 @@ export { GridIcon } from './icons/GridIcon';
 export { ColumnsIcon } from './icons/ColumnsIcon';
 export { ListIcon } from './icons/ListIcon';
 export { ArrowUpDownIcon } from './icons/ArrowUpDownIcon';
+export { ArrowUturnLeftIcon } from './icons/ArrowUturnLeftIcon';
+export { ArrowUturnRightIcon } from './icons/ArrowUturnRightIcon';
 export { QrCodeIcon } from './icons/QrCodeIcon';
 export { MicrophoneIcon } from './icons/MicrophoneIcon';
 export { MoreHorizontalIcon } from './icons/MoreHorizontalIcon';

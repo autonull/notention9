@@ -90,6 +90,7 @@ export function TagInput({
                             disabled={isAutoTagging}
                             className="shrink-0 rounded p-0.5 text-[var(--app-muted)] transition-colors hover:text-[var(--app-accent-text)] disabled:opacity-50"
                             title="Suggest tags with AI"
+                            aria-label="Suggest tags"
                         >
                             {isAutoTagging ? <LoadingSpinner className="h-3.5 w-3.5"/> : <SparklesIcon className="h-3.5 w-3.5"/>}
                         </button>
@@ -99,14 +100,15 @@ export function TagInput({
                 <button
                     type="button"
                     data-testid="tag-add-button"
+                    aria-label="Add tag"
+                    title="Add tag"
                     onClick={() => {
                         setIsExpanded(true);
                         requestAnimationFrame(() => inputRef.current?.focus());
                     }}
-                    className="inline-flex h-6 shrink-0 items-center gap-1 rounded-md px-1.5 text-[11px] font-medium text-[var(--app-faint)] transition-colors hover:bg-[var(--app-hover)] hover:text-[var(--app-muted)]"
+                    className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[var(--app-faint)] transition-colors hover:bg-[var(--app-hover)] hover:text-[var(--app-muted)]"
                 >
-                    <PlusIcon className="h-3 w-3"/>
-                    tag
+                    <PlusIcon className="h-3.5 w-3.5"/>
                 </button>
             )}
             {onAutoTag && !isExpanded && (
