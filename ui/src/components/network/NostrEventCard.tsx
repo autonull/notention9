@@ -90,10 +90,9 @@ export function NostrEventCard({
                             variant="ghost"
                             size="xs"
                             icon={MergeIcon}
+                            aria-label="Apply match"
                             title="Apply these details to your note"
-                        >
-                            Apply match
-                        </Button>
+                        />
                     )}
                     {onFork && (
                         <Button
@@ -101,19 +100,18 @@ export function NostrEventCard({
                             variant="ghost"
                             size="xs"
                             icon={DocumentDuplicateIcon}
+                            aria-label="Save"
                             title="Save a copy to your notes"
-                        >
-                            Save
-                        </Button>
+                        />
                     )}
                     <Button
                         onClick={handleChat}
                         variant="ghost"
                         size="xs"
                         icon={ChatIcon}
-                    >
-                        Chat
-                    </Button>
+                        aria-label="Chat"
+                        title="Chat"
+                    />
                 </>
             }
         />
