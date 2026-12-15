@@ -8,7 +8,7 @@ append to it. TODO48 remains the preserved Development Opportunity
 Catalog (untouched). TODO47/TODO46/TODO45 remain frozen earlier
 history.
 
-**Status (#28, 2026-12-15):** All §2.0–§2.7 work is
+**Status (#29, 2026-12-15):** All §2.0–§2.7 work is
 executed and recorded below: notebook-parity surface +
 voice (#1–#6), section rail + quiet cards (#8–#9), icon
 disclosures (#12), UI audit (#13), verify + recapture +
@@ -29,7 +29,9 @@ full 48/48 evidence set refreshed post-§2.12; note/detail
 capture race fixed.** **§2.14 (#28): look-#4 directive —
 Respond buttons (inconsistent blue/grey) replaced by a
 uniform icon-only arrow; Chat/Connect likewise.**
-**Open now: user look #4 continues on the #28 captures**
+**§2.15 (#29): feed-card actions (Apply/Save/Chat) join
+the icon-chip language.** **Open now: user look #4
+continues on the #29 captures**
 (§3; screenshots-only, #18 — no videos unless asked), then
 motion polish only after a positive verdict. Everything
 else waits on real-user sessions (§1.6) or a Gate-3
@@ -88,9 +90,10 @@ comfort pass from re-verdict #3 (§1 row 8); **§2.12 done
 (#26)** accent-means-complete + borderless selected row
 (§1 row 9); **§2.13 done (#27)** evidence integrity
 (full-set refresh + detail race fix); **§2.14 done (#28)**
-icon-only match-action arrows from look #4 (§1 row 10).
+icon-only match-action arrows from look #4 (§1 row 10);
+**§2.15 done (#29)** feed actions icon-only (§1 row 10 audit).
 **Remaining-work
-order:** user look #4 continues on the #28 captures (§3) →
+order:** user look #4 continues on the #29 captures (§3) →
 motion polish only after a positive verdict. Everything
 else waits until §1 raises a new concern or a §3 row
 unblocks on a human/Gate-3 decision.
@@ -949,13 +952,38 @@ opportunities that stay clear. Executed:
   user look #4 continues (§3) on #28 captures — decides
   iconic feel and unblocks motion polish.
 
-## 3. Blocked-on summary (externally blocked rows only — §2.8–§2.14 done #22–#28; next startable step is the user look #4 handoff)
+### 2.15 Feed actions join the icon-chip language (priority 1, from §1 row 10 audit)
+
+Continuation 2026-12-15 ("Continue"; look #4 pending):
+the §2.14 audit extended to the remaining card actions.
+`NostrEventCard` feed rows carried icon+text ghost
+buttons (Apply match / Save / Chat) — the pre-§2.14
+pattern. Now icon-only ghosts (merge / copy / bubble),
+`aria-label` + `title` on all three (Chat had neither);
+accessible names unchanged, so role-based journeys pass
+as-is.
+
+- Audited/kept: extraction ✓/× (already carry
+  per-proposal `aria-label` + `title`), publish-review
+  modal verbs (specific, consequential), NEXT verbs
+  (§2.14), `SuggestedMatchItem` (a row, no buttons),
+  profile-form Save (form submit).
+- **Exit met:** tsc clean, `uisg check` OK, new
+  `NostrEventCard` units 3/3 (icon-only names, handler
+  wiring, Apply hidden without properties), network
+  journeys 3/3 (discover desktop+mobile, two-browser),
+  network-feed captures reviewed (quiet icon row under
+  chips). Next: user look #4 continues (§3) on #29
+  captures — decides iconic feel and unblocks motion
+  polish.
+
+## 3. Blocked-on summary (externally blocked rows only — §2.8–§2.15 done #22–#29; next startable step is the user look #4 handoff)
 
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked TODO49 #60) | per user/session: run shipped flows → Data tab export → `pnpm loop import-journal <artifact>` → `pnpm loop latency` | n>1 distribution before any baseline claim (currently seeded n=1, p50 0.7s) |
 | §1.7 Gate-3 items | Gate-3 decision (none recorded at #101) | record the decision in §4 first | decided scope, then scoped work |
-| §1.8 T5 re-verdict | user re-verdict on fresh **screenshots** (no new videos unless asked, #18) — **verdict #1 2026-12-15 (#17): revise** (demo cuts; §2.8 done #22); **re-verdict #2 (#23): revise again** with directives (§1 row 6: type variation, icon-only New-note, Respond height, match-strength bar, mnemonic icons, fewer borders) — executed as §2.9 (#23), full capture set refreshed (`doc/screenshot/` + `doc/evidence/space/`); §2.10 px→rem (#24, rendering-identical at default root); **re-verdict #3 (#25): better, sufficient to continue development, not yet comfortable/iconic** → comfort pass §2.11 (#25); **§2.12 (#26): primary Respond only when complete + borderless selected row**; **§2.13 (#27): full 48/48 set refreshed post-§2.12 + note/detail race fix**; **look #4 directive (#28): Respond → uniform arrow** | user look #4 continues on #28 captures (full set) → record verdict + pacing/caption notes (TODO49 §1.8 T5 track); development continues regardless | positive verdict recorded before motion polish |
+| §1.8 T5 re-verdict | user re-verdict on fresh **screenshots** (no new videos unless asked, #18) — **verdict #1 2026-12-15 (#17): revise** (demo cuts; §2.8 done #22); **re-verdict #2 (#23): revise again** with directives (§1 row 6: type variation, icon-only New-note, Respond height, match-strength bar, mnemonic icons, fewer borders) — executed as §2.9 (#23), full capture set refreshed (`doc/screenshot/` + `doc/evidence/space/`); §2.10 px→rem (#24, rendering-identical at default root); **re-verdict #3 (#25): better, sufficient to continue development, not yet comfortable/iconic** → comfort pass §2.11 (#25); **§2.12 (#26): primary Respond only when complete + borderless selected row**; **§2.13 (#27): full 48/48 set refreshed post-§2.12 + note/detail race fix**; **look #4 directive (#28): Respond → uniform arrow**; **§2.15 (#29): feed actions icon-only** | user look #4 continues on #29 captures (full set) → record verdict + pacing/caption notes (TODO49 §1.8 T5 track); development continues regardless | positive verdict recorded before motion polish |
 | §1.8 live second-party coda | T5 verdict on the #81 second-browser coda | record dated verdict: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted TODO49 #52/#55) | revisit only with layout work | control reachable in a 390px journey |
 | Decision-1 resolver keep | a funded shipped consumer | grep obligation at context/profile continuations (re-run #16: `resolveStrategy*` consumers are tests only, zero shipped UI consumers; keep/no-op unchanged) | named consumer + journey, or expiry decision |
@@ -1479,8 +1507,20 @@ Continuation log (this file):
   arrows). Next: user look #4 continues on #28 captures
   (§3); motion polish only after a positive verdict.
   Gate-3 (§4) untouched.
+- #29 (2026-12-15): user "Continue" (§1 row 10 audit
+  extended; look #4 still pending). Executed §2.15:
+  `NostrEventCard` Apply-match/Save/Chat icon+text ghosts
+  → icon-only ghosts with `aria-label`+`title` (Chat had
+  neither); accessible names unchanged. Audited-kept:
+  extraction ✓/× (already labelled), publish-modal verbs,
+  `SuggestedMatchItem` (row, no buttons), profile Save.
+  Proof: tsc clean, `uisg check` OK, new units 3/3,
+  network journeys 3/3, feed captures reviewed. Next:
+  user look #4 continues on #29 captures (§3); motion
+  polish only after a positive verdict. Gate-3 (§4)
+  untouched.
 
-## 6. Verification commands (current at #28; counts in TODO49 gate baseline, updated per continuation)
+## 6. Verification commands (current at #29; counts in TODO49 gate baseline, updated per continuation)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
