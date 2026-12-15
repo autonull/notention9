@@ -8,7 +8,7 @@ append to it. TODO48 remains the preserved Development Opportunity
 Catalog (untouched). TODO47/TODO46/TODO45 remain frozen earlier
 history.
 
-**Status (#32, 2026-12-15):** All §2.0–§2.7 work is
+**Status (#33, 2026-12-15):** All §2.0–§2.7 work is
 executed and recorded below: notebook-parity surface +
 voice (#1–#6), section rail + quiet cards (#8–#9), icon
 disclosures (#12), UI audit (#13), verify + recapture +
@@ -35,8 +35,12 @@ rows carry per-action icons (was one repeated category
 icon per row).** **§2.17 (#31): full verify gate refresh
 — L0–L3 must-pass lanes green (no code change).**
 **§2.18 (#32): space audit 38/38 + idle strobe clean
-(main 0.05% busy).** **Open now: user look #4 continues
-on the #32 captures**
+(main 0.05% busy).** **§2.19 (#33): full showcase set
+refreshed post-§2.14–16 (48/48 serial); note/context +
+replies frames now show the uniform arrows (were stale
+pre-§2.14 text Respond); map capture race fixed
+in-stream (scene waits for leaflet pins).** **Open now:
+user look #4 continues on the #33 captures**
 (§3; screenshots-only, #18 — no videos unless asked), then
 motion polish only after a positive verdict. Everything
 else waits on real-user sessions (§1.6) or a Gate-3
@@ -99,9 +103,10 @@ icon-only match-action arrows from look #4 (§1 row 10);
 **§2.15 done (#29)** feed actions icon-only (§1 row 10 audit);
 **§2.16 done (#30)** palette per-action icons; **§2.17
 done (#31)** verify gate refresh (no code change); **§2.18 done (#32)**
-space/idle audit refresh.
+space/idle audit refresh; **§2.19 done (#33)** full
+showcase refresh post-§2.14–16 + map capture race fix.
 **Remaining-work
-order:** user look #4 continues on the #32 captures (§3) →
+order:** user look #4 continues on the #33 captures (§3) →
 motion polish only after a positive verdict. Everything
 else waits until §1 raises a new concern or a §3 row
 unblocks on a human/Gate-3 decision.
@@ -1064,13 +1069,46 @@ the §2.5 audit lanes last ran at #23. Re-ran both:
   look #4 continues (§3) on #32 captures — decides
   iconic feel and unblocks motion polish.
 
-## 3. Blocked-on summary (externally blocked rows only — §2.8–§2.18 done #22–#32; next startable step is the user look #4 handoff)
+### 2.19 Full showcase refresh post-§2.14–16 (priority 1, evidence; map race fix)
+
+Continuation 2026-12-15 ("Continue implementing
+TODO50"; look #4 pending): the §2.14–§2.16 slices
+recaptured only their touched scenes, so the full set
+last refreshed at #27 (§2.13) still showed pre-§2.14
+text Respond buttons (blue/grey) in `note/context.png`
++ `note/replies.png`. Re-ran the full showcase serial
+(`SCREENSHOT_WORKERS=1`, 48/48, index rewritten):
+
+- **12 frames changed**, rest byte-identical:
+  context/replies/chat now carry the uniform arrows;
+  matching/feed/search-overlay pick up §2.14–§2.16;
+  settings/chat-thread/next-steps frames re-rendered
+  near-identically. Remaining labelled controls were
+  re-audited against the §2.14–§2.16 kept list (NEXT
+  verbs, Publish, publish-review/extraction modal
+  verbs, form submits, filter/view labels) — no
+  further iconization slice is owed there; reversing
+  a recorded keep needs a new §1 directive.
+- **Map race fixed in-stream:** the first full run
+  captured `Loading map…` (lazy leaflet chunk, same
+  class as the #27 editor race). The `map` scene now
+  waits for `.leaflet-marker-icon` (helper takes
+  `.first()` — 18 pins resolve, strict mode); targeted
+  recapture 1/1 shows pins loaded.
+- **Exit met:** showcase 48/48 serial + map targeted
+  1/1, `typecheck:test` clean, `uisg check` OK,
+  frames reviewed (arrows in context/replies, pins
+  in map). Next: user look #4 continues (§3) on #33
+  captures — decides iconic feel and unblocks motion
+  polish.
+
+## 3. Blocked-on summary (externally blocked rows only — §2.8–§2.19 done #22–#33; next startable step is the user look #4 handoff)
 
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked TODO49 #60) | per user/session: run shipped flows → Data tab export → `pnpm loop import-journal <artifact>` → `pnpm loop latency` | n>1 distribution before any baseline claim (currently seeded n=1, p50 0.7s) |
 | §1.7 Gate-3 items | Gate-3 decision (none recorded at #101) | record the decision in §4 first | decided scope, then scoped work |
-| §1.8 T5 re-verdict | user re-verdict on fresh **screenshots** (no new videos unless asked, #18) — **verdict #1 2026-12-15 (#17): revise** (demo cuts; §2.8 done #22); **re-verdict #2 (#23): revise again** with directives (§1 row 6: type variation, icon-only New-note, Respond height, match-strength bar, mnemonic icons, fewer borders) — executed as §2.9 (#23), full capture set refreshed (`doc/screenshot/` + `doc/evidence/space/`); §2.10 px→rem (#24, rendering-identical at default root); **re-verdict #3 (#25): better, sufficient to continue development, not yet comfortable/iconic** → comfort pass §2.11 (#25); **§2.12 (#26): primary Respond only when complete + borderless selected row**; **§2.13 (#27): full 48/48 set refreshed post-§2.12 + note/detail race fix**; **look #4 directive (#28): Respond → uniform arrow**; **§2.15 (#29): feed actions icon-only**; **§2.16 (#30): palette per-action icons**; **§2.17 (#31): full verify refresh (L0–L3 green)**; **§2.18 (#32): space 38/38 + idle strobe clean** | user look #4 continues on #32 captures (full set) → record verdict + pacing/caption notes (TODO49 §1.8 T5 track); development continues regardless | positive verdict recorded before motion polish |
+| §1.8 T5 re-verdict | user re-verdict on fresh **screenshots** (no new videos unless asked, #18) — **verdict #1 2026-12-15 (#17): revise** (demo cuts; §2.8 done #22); **re-verdict #2 (#23): revise again** with directives (§1 row 6: type variation, icon-only New-note, Respond height, match-strength bar, mnemonic icons, fewer borders) — executed as §2.9 (#23), full capture set refreshed (`doc/screenshot/` + `doc/evidence/space/`); §2.10 px→rem (#24, rendering-identical at default root); **re-verdict #3 (#25): better, sufficient to continue development, not yet comfortable/iconic** → comfort pass §2.11 (#25); **§2.12 (#26): primary Respond only when complete + borderless selected row**; **§2.13 (#27): full 48/48 set refreshed post-§2.12 + note/detail race fix**; **look #4 directive (#28): Respond → uniform arrow**; **§2.15 (#29): feed actions icon-only**; **§2.16 (#30): palette per-action icons**; **§2.17 (#31): full verify refresh (L0–L3 green)**; **§2.18 (#32): space 38/38 + idle strobe clean**; **§2.19 (#33): full showcase set refreshed post-§2.14–16 (48/48; context/replies arrows, map pins post race fix)** | user look #4 continues on #33 captures (full set) → record verdict + pacing/caption notes (TODO49 §1.8 T5 track); development continues regardless | positive verdict recorded before motion polish |
 | §1.8 live second-party coda | T5 verdict on the #81 second-browser coda | record dated verdict: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted TODO49 #52/#55) | revisit only with layout work | control reachable in a 390px journey |
 | Decision-1 resolver keep | a funded shipped consumer | grep obligation at context/profile continuations (re-run #16: `resolveStrategy*` consumers are tests only, zero shipped UI consumers; keep/no-op unchanged) | named consumer + journey, or expiry decision |
@@ -1636,8 +1674,20 @@ Continuation log (this file):
   fix. Next: user look #4 continues on #32 captures
   (§3); motion polish only after a positive verdict.
   Gate-3 (§4) untouched.
+- #33 (2026-12-15): user "Continue implementing the
+  TODO50.md plan" (look #4 pending). Executed §2.19:
+  full showcase refresh post-§2.14–16 (48/48 serial,
+  12 frames changed; context/replies now show uniform
+  arrows, were stale text Respond). Map capture race
+  fixed in-stream (scene waits for leaflet pins,
+  helper `.first()`; targeted 1/1). Kept-list
+  re-audit: no further iconization owed without a new
+  §1 directive. `typecheck:test` + `uisg check` green.
+  Next: user look #4 continues on #33 captures (§3);
+  motion polish only after a positive verdict.
+  Gate-3 (§4) untouched.
 
-## 6. Verification commands (current at #32; counts in TODO49 gate baseline, updated per continuation)
+## 6. Verification commands (current at #33; counts in TODO49 gate baseline, updated per continuation)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
