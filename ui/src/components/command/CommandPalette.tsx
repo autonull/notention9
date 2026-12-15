@@ -3,7 +3,7 @@ import { actionRegistry } from '@notention/core/ui';
 import type { ActionContext, RegisteredAction } from '@notention/core/ui/actionRegistry';
 import { useActionRegistry } from '../../hooks/useActionRegistry';
 import { Button } from '../ui/Button';
-import { KeyIcon, SearchIcon, SearchSparkleIcon, MenuIcon, NoteIcon, ChevronRightIcon, type LucideIcon, FolderIcon, ZapIcon, HelpCircleIcon, SettingsIcon, PaletteIcon } from '../ui/icons';
+import { BookOpenIcon, CheckCircleIcon, CheckIcon, DocumentDuplicateIcon, FolderIcon, HelpCircleIcon, InboxIcon, KeyboardIcon, MapIcon, MenuIcon, NetworkIcon, NoteIcon, PaletteIcon, PlusCircleIcon, SearchIcon, SearchSparkleIcon, SettingsIcon, TrashIcon, XMarkIcon, ZapIcon, type LucideIcon } from '../ui/icons';
 import { useView } from '../../hooks/useViewContext';
 import { useNotes } from '../../hooks/useNotes';
 import { modShortcut } from '../../utils/platform';
@@ -26,9 +26,9 @@ interface CommandPaletteProps {
 }
 
 const CATEGORIES: { id: string; label: string; icon: LucideIcon; order: number }[] = [
-    { id: 'Capture', label: 'Capture', icon: KeyIcon, order: 10 },
-    { id: 'Navigation', label: 'Navigation', icon: ChevronRightIcon, order: 20 },
-    { id: 'Note', label: 'Note Actions', icon: MenuIcon, order: 30 },
+    { id: 'Capture', label: 'Capture', icon: PlusCircleIcon, order: 10 },
+    { id: 'Navigation', label: 'Navigation', icon: MapIcon, order: 20 },
+    { id: 'Note', label: 'Note Actions', icon: NoteIcon, order: 30 },
     { id: 'Search', label: 'Search', icon: SearchSparkleIcon, order: 40 },
     { id: 'Match', label: 'Match', icon: ZapIcon, order: 50 },
     { id: 'Help', label: 'Help', icon: HelpCircleIcon, order: 60 },
@@ -41,6 +41,25 @@ const CATEGORIES: { id: string; label: string; icon: LucideIcon; order: number }
 function getCategoryInfo(category?: string) {
     return CATEGORIES.find(c => c.id === category) ?? CATEGORIES[CATEGORIES.length - 1]!;
 }
+
+// Per-action mnemonics (TODO50 §2.16): category icons repeat on every
+// row, so familiar commands carry their own icon; unknown ids fall
+// back to their category icon.
+const ACTION_ICONS: Record<string, LucideIcon> = {
+    'capture.focus': KeyboardIcon,
+    'capture.newTask': CheckCircleIcon,
+    'capture.newJournal': BookOpenIcon,
+    'nav.goToInbox': InboxIcon,
+    'nav.goToNotes': NoteIcon,
+    'nav.goToGraph': NetworkIcon,
+    'nav.goToSettings': SettingsIcon,
+    'note.delete': TrashIcon,
+    'note.duplicate': DocumentDuplicateIcon,
+    'search.open': SearchIcon,
+    'match.accept': CheckIcon,
+    'match.reject': XMarkIcon,
+    'help.shortcuts': KeyboardIcon,
+};
 
 function formatShortcut(shortcut?: { key: string; ctrl?: boolean; meta?: boolean; shift?: boolean; alt?: boolean }) {
     if (!shortcut) return '';
@@ -368,7 +387,7 @@ export function CommandPalette({ isOpen, onClose, onAction }: CommandPaletteProp
                                                 const action = result.action;
                                                 const isSelected = flatIndex === selectedIndex;
                                                 const isNote = action.id.startsWith('note:');
-                                                const RowIcon = isNote ? NoteIcon : categoryInfo.icon;
+                                                const RowIcon = isNote ? NoteIcon : (ACTION_ICONS[action.id] ?? categoryInfo.icon);
 
                                                 flatIndex++;
                                                 return (
