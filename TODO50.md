@@ -8,7 +8,7 @@ append to it. TODO48 remains the preserved Development Opportunity
 Catalog (untouched). TODO47/TODO46/TODO45 remain frozen earlier
 history.
 
-**Status (#34, 2026-12-15):** All §2.0–§2.7 work is
+**Status (#35, 2026-12-15):** All §2.0–§2.7 work is
 executed and recorded below: notebook-parity surface +
 voice (#1–#6), section rail + quiet cards (#8–#9), icon
 disclosures (#12), UI audit (#13), verify + recapture +
@@ -43,6 +43,9 @@ in-stream (scene waits for leaflet pins).** **§2.20
 (#34): icon-only controls that carried title only now
 carry `aria-label` + `title` (PropertyBlock ×9,
 CopyableField copy, geo map picker, help video play).**
+**§2.21 (#35): a11y lanes refreshed post-§2.20 — axe
+10/10 (both themes incl. rail-open), next-steps-a11y
+4/4, guided-help 42/42 (no code change).**
 **Open now: user look #4 continues on the #33 captures**
 (§3; screenshots-only, #18 — no videos unless asked), then
 motion polish only after a positive verdict. Everything
@@ -108,7 +111,8 @@ icon-only match-action arrows from look #4 (§1 row 10);
 done (#31)** verify gate refresh (no code change); **§2.18 done (#32)**
 space/idle audit refresh; **§2.19 done (#33)** full
 showcase refresh post-§2.14–16 + map capture race fix;
-**§2.20 done (#34)** icon-only aria-label audit fix.
+**§2.20 done (#34)** icon-only aria-label audit fix;
+**§2.21 done (#35)** a11y lane refresh (no code change).
 **Remaining-work
 order:** user look #4 continues on the #33 captures (§3) →
 motion polish only after a positive verdict. Everything
@@ -1135,13 +1139,38 @@ Fixed, no visual change:
   continues (§3) on #33 captures — decides iconic feel
   and unblocks motion polish.
 
-## 3. Blocked-on summary (externally blocked rows only — §2.8–§2.20 done #22–#34; next startable step is the user look #4 handoff)
+### 2.21 A11y lane refresh post-§2.20 (priority 1, audit; no code change)
+
+Continuation 2026-12-15 ("Continue"; look #4 pending):
+re-ran the accessibility lanes after the §2.20 label
+fixes landed on icon-only surfaces the axe views
+themselves do not all reach:
+
+- **axe-audit 10/10** (5 views × dark/light incl.
+  Note-with-rail-open; serious+critical = 0 every
+  cell, evidence lines appended to the gitignored
+  `doc/uisg/axe-audit.jsonl`). §2.14 icon-only match
+  chips + §2.20 labels hold up in the rail-open cell.
+- **next-steps-a11y 4/4**; **guided-help journeys
+  42/42** (help-guided-actions +
+  help-system-completion — exercises the §2.20
+  HelpTopicCard play label in shipped flow).
+- **Decision-1 grep obligation re-run:** `resolveStrategy*`
+  consumers remain core-only (profile/strategy modules
+  + tests), zero shipped UI consumers in `ui/src`;
+  keep/no-op unchanged.
+- **Exit met:** all three lanes green, tree clean
+  after runs (axe evidence gitignored). Next: user
+  look #4 continues (§3) on #33 captures — decides
+  iconic feel and unblocks motion polish.
+
+## 3. Blocked-on summary (externally blocked rows only — §2.8–§2.21 done #22–#35; next startable step is the user look #4 handoff)
 
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked TODO49 #60) | per user/session: run shipped flows → Data tab export → `pnpm loop import-journal <artifact>` → `pnpm loop latency` | n>1 distribution before any baseline claim (currently seeded n=1, p50 0.7s) |
 | §1.7 Gate-3 items | Gate-3 decision (none recorded at #101) | record the decision in §4 first | decided scope, then scoped work |
-| §1.8 T5 re-verdict | user re-verdict on fresh **screenshots** (no new videos unless asked, #18) — **verdict #1 2026-12-15 (#17): revise** (demo cuts; §2.8 done #22); **re-verdict #2 (#23): revise again** with directives (§1 row 6: type variation, icon-only New-note, Respond height, match-strength bar, mnemonic icons, fewer borders) — executed as §2.9 (#23), full capture set refreshed (`doc/screenshot/` + `doc/evidence/space/`); §2.10 px→rem (#24, rendering-identical at default root); **re-verdict #3 (#25): better, sufficient to continue development, not yet comfortable/iconic** → comfort pass §2.11 (#25); **§2.12 (#26): primary Respond only when complete + borderless selected row**; **§2.13 (#27): full 48/48 set refreshed post-§2.12 + note/detail race fix**; **look #4 directive (#28): Respond → uniform arrow**; **§2.15 (#29): feed actions icon-only**; **§2.16 (#30): palette per-action icons**; **§2.17 (#31): full verify refresh (L0–L3 green)**; **§2.18 (#32): space 38/38 + idle strobe clean**; **§2.19 (#33): full showcase set refreshed post-§2.14–16 (48/48; context/replies arrows, map pins post race fix)**; **§2.20 (#34): icon-only aria-label audit fix (title-only tail closed)** | user look #4 continues on #33 captures (full set) → record verdict + pacing/caption notes (TODO49 §1.8 T5 track); development continues regardless | positive verdict recorded before motion polish |
+| §1.8 T5 re-verdict | user re-verdict on fresh **screenshots** (no new videos unless asked, #18) — **verdict #1 2026-12-15 (#17): revise** (demo cuts; §2.8 done #22); **re-verdict #2 (#23): revise again** with directives (§1 row 6: type variation, icon-only New-note, Respond height, match-strength bar, mnemonic icons, fewer borders) — executed as §2.9 (#23), full capture set refreshed (`doc/screenshot/` + `doc/evidence/space/`); §2.10 px→rem (#24, rendering-identical at default root); **re-verdict #3 (#25): better, sufficient to continue development, not yet comfortable/iconic** → comfort pass §2.11 (#25); **§2.12 (#26): primary Respond only when complete + borderless selected row**; **§2.13 (#27): full 48/48 set refreshed post-§2.12 + note/detail race fix**; **look #4 directive (#28): Respond → uniform arrow**; **§2.15 (#29): feed actions icon-only**; **§2.16 (#30): palette per-action icons**; **§2.17 (#31): full verify refresh (L0–L3 green)**; **§2.18 (#32): space 38/38 + idle strobe clean**; **§2.19 (#33): full showcase set refreshed post-§2.14–16 (48/48; context/replies arrows, map pins post race fix)**; **§2.20 (#34): icon-only aria-label audit fix (title-only tail closed)**; **§2.21 (#35): a11y lanes refreshed (axe 10/10, next-steps-a11y 4/4, guided-help 42/42)** | user look #4 continues on #33 captures (full set) → record verdict + pacing/caption notes (TODO49 §1.8 T5 track); development continues regardless | positive verdict recorded before motion polish |
 | §1.8 live second-party coda | T5 verdict on the #81 second-browser coda | record dated verdict: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted TODO49 #52/#55) | revisit only with layout work | control reachable in a 390px journey |
 | Decision-1 resolver keep | a funded shipped consumer | grep obligation at context/profile continuations (re-run #16: `resolveStrategy*` consumers are tests only, zero shipped UI consumers; keep/no-op unchanged) | named consumer + journey, or expiry decision |
@@ -1730,8 +1759,17 @@ Continuation log (this file):
   look #4 continues on #33 captures (§3); motion
   polish only after a positive verdict. Gate-3 (§4)
   untouched.
+- #35 (2026-12-15): user "Continue" (look #4 pending).
+  Executed §2.21 a11y lane refresh: axe-audit 10/10
+  (dark+light incl. rail-open), next-steps-a11y 4/4,
+  guided-help journeys 42/42 — all post-§2.20 labels.
+  Decision-1 grep re-run: `resolveStrategy*` still
+  core-only, zero shipped UI consumers, keep/no-op.
+  No code change, nothing to fix. Next: user look #4
+  continues on #33 captures (§3); motion polish only
+  after a positive verdict. Gate-3 (§4) untouched.
 
-## 6. Verification commands (current at #34; counts in TODO49 gate baseline, updated per continuation)
+## 6. Verification commands (current at #35; counts in TODO49 gate baseline, updated per continuation)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
