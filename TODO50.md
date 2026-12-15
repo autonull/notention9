@@ -8,7 +8,7 @@ append to it. TODO48 remains the preserved Development Opportunity
 Catalog (untouched). TODO47/TODO46/TODO45 remain frozen earlier
 history.
 
-**Status (#35, 2026-12-15):** All §2.0–§2.7 work is
+**Status (#36, 2026-12-15):** All §2.0–§2.7 work is
 executed and recorded below: notebook-parity surface +
 voice (#1–#6), section rail + quiet cards (#8–#9), icon
 disclosures (#12), UI audit (#13), verify + recapture +
@@ -45,7 +45,10 @@ carry `aria-label` + `title` (PropertyBlock ×9,
 CopyableField copy, geo map picker, help video play).**
 **§2.21 (#35): a11y lanes refreshed post-§2.20 — axe
 10/10 (both themes incl. rail-open), next-steps-a11y
-4/4, guided-help 42/42 (no code change).**
+4/4, guided-help 42/42 (no code change).** **§2.22
+(#36): perf-budget lane measured with preview — TTI
+519 ms, INP 30 ms, bundle 305 KB, heuristic 5 ms, all
+budgets pass (no code change).**
 **Open now: user look #4 continues on the #33 captures**
 (§3; screenshots-only, #18 — no videos unless asked), then
 motion polish only after a positive verdict. Everything
@@ -112,7 +115,8 @@ done (#31)** verify gate refresh (no code change); **§2.18 done (#32)**
 space/idle audit refresh; **§2.19 done (#33)** full
 showcase refresh post-§2.14–16 + map capture race fix;
 **§2.20 done (#34)** icon-only aria-label audit fix;
-**§2.21 done (#35)** a11y lane refresh (no code change).
+**§2.21 done (#35)** a11y lane refresh (no code change);
+**§2.22 done (#36)** perf-budget lane with preview.
 **Remaining-work
 order:** user look #4 continues on the #33 captures (§3) →
 motion polish only after a positive verdict. Everything
@@ -1164,13 +1168,41 @@ themselves do not all reach:
   look #4 continues (§3) on #33 captures — decides
   iconic feel and unblocks motion polish.
 
-## 3. Blocked-on summary (externally blocked rows only — §2.8–§2.21 done #22–#35; next startable step is the user look #4 handoff)
+### 2.22 Perf-budget lane with preview (priority 1, measurement; no code change)
+
+Continuation 2026-12-15 ("Proceed"; look #4 pending):
+the perf lane was explicitly not run at #31
+(directional-only on this box). Ran it through the
+verify lane's own helper (`runPerfBudgetWithPreview`:
+fresh UI build, vite preview on :4173 lifecycle,
+then `perf:budget`):
+
+- **All budgets pass, measured (not skipped):**
+  TTI 519 ms (≤1500), INP 30 ms (≤200), bundle
+  304.9 KB gz (≤2048 KB), heuristic extraction
+  p95 5 ms (≤300, 100 runs).
+- LLM p50/p95 rows read 4 ms — the no-env fallback
+  (warned in-lane: no `LLAMA_MODEL_PATH`/
+  `LLAMA_CPP_SERVER_URL` configured, heuristic
+  latencies substituted per the #6 fix). The §2.1
+  localhost rejection is untouched: with the 0.8B
+  model wired, #16 measured p50 1313 ms / p95
+  2655 ms against the same budgets.
+- Absolute values on this shared box are
+  directional (§6); the pass/fail shape is the
+  record. Preview stopped by the lane, tree clean.
+- **Exit met:** perf lane exit 0 with browser
+  TTI/INP measured. Next: user look #4 continues
+  (§3) on #33 captures — decides iconic feel and
+  unblocks motion polish.
+
+## 3. Blocked-on summary (externally blocked rows only — §2.8–§2.22 done #22–#36; next startable step is the user look #4 handoff)
 
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked TODO49 #60) | per user/session: run shipped flows → Data tab export → `pnpm loop import-journal <artifact>` → `pnpm loop latency` | n>1 distribution before any baseline claim (currently seeded n=1, p50 0.7s) |
 | §1.7 Gate-3 items | Gate-3 decision (none recorded at #101) | record the decision in §4 first | decided scope, then scoped work |
-| §1.8 T5 re-verdict | user re-verdict on fresh **screenshots** (no new videos unless asked, #18) — **verdict #1 2026-12-15 (#17): revise** (demo cuts; §2.8 done #22); **re-verdict #2 (#23): revise again** with directives (§1 row 6: type variation, icon-only New-note, Respond height, match-strength bar, mnemonic icons, fewer borders) — executed as §2.9 (#23), full capture set refreshed (`doc/screenshot/` + `doc/evidence/space/`); §2.10 px→rem (#24, rendering-identical at default root); **re-verdict #3 (#25): better, sufficient to continue development, not yet comfortable/iconic** → comfort pass §2.11 (#25); **§2.12 (#26): primary Respond only when complete + borderless selected row**; **§2.13 (#27): full 48/48 set refreshed post-§2.12 + note/detail race fix**; **look #4 directive (#28): Respond → uniform arrow**; **§2.15 (#29): feed actions icon-only**; **§2.16 (#30): palette per-action icons**; **§2.17 (#31): full verify refresh (L0–L3 green)**; **§2.18 (#32): space 38/38 + idle strobe clean**; **§2.19 (#33): full showcase set refreshed post-§2.14–16 (48/48; context/replies arrows, map pins post race fix)**; **§2.20 (#34): icon-only aria-label audit fix (title-only tail closed)**; **§2.21 (#35): a11y lanes refreshed (axe 10/10, next-steps-a11y 4/4, guided-help 42/42)** | user look #4 continues on #33 captures (full set) → record verdict + pacing/caption notes (TODO49 §1.8 T5 track); development continues regardless | positive verdict recorded before motion polish |
+| §1.8 T5 re-verdict | user re-verdict on fresh **screenshots** (no new videos unless asked, #18) — **verdict #1 2026-12-15 (#17): revise** (demo cuts; §2.8 done #22); **re-verdict #2 (#23): revise again** with directives (§1 row 6: type variation, icon-only New-note, Respond height, match-strength bar, mnemonic icons, fewer borders) — executed as §2.9 (#23), full capture set refreshed (`doc/screenshot/` + `doc/evidence/space/`); §2.10 px→rem (#24, rendering-identical at default root); **re-verdict #3 (#25): better, sufficient to continue development, not yet comfortable/iconic** → comfort pass §2.11 (#25); **§2.12 (#26): primary Respond only when complete + borderless selected row**; **§2.13 (#27): full 48/48 set refreshed post-§2.12 + note/detail race fix**; **look #4 directive (#28): Respond → uniform arrow**; **§2.15 (#29): feed actions icon-only**; **§2.16 (#30): palette per-action icons**; **§2.17 (#31): full verify refresh (L0–L3 green)**; **§2.18 (#32): space 38/38 + idle strobe clean**; **§2.19 (#33): full showcase set refreshed post-§2.14–16 (48/48; context/replies arrows, map pins post race fix)**; **§2.20 (#34): icon-only aria-label audit fix (title-only tail closed)**; **§2.21 (#35): a11y lanes refreshed (axe 10/10, next-steps-a11y 4/4, guided-help 42/42)**; **§2.22 (#36): perf-budget lane with preview green (TTI 519 ms, INP 30 ms, bundle 305 KB)** | user look #4 continues on #33 captures (full set) → record verdict + pacing/caption notes (TODO49 §1.8 T5 track); development continues regardless | positive verdict recorded before motion polish |
 | §1.8 live second-party coda | T5 verdict on the #81 second-browser coda | record dated verdict: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted TODO49 #52/#55) | revisit only with layout work | control reachable in a 390px journey |
 | Decision-1 resolver keep | a funded shipped consumer | grep obligation at context/profile continuations (re-run #16: `resolveStrategy*` consumers are tests only, zero shipped UI consumers; keep/no-op unchanged) | named consumer + journey, or expiry decision |
@@ -1768,8 +1800,17 @@ Continuation log (this file):
   No code change, nothing to fix. Next: user look #4
   continues on #33 captures (§3); motion polish only
   after a positive verdict. Gate-3 (§4) untouched.
+- #36 (2026-12-15): user "Proceed" (look #4 pending).
+  Executed §2.22 perf lane via the verify helper
+  (fresh build + preview :4173): TTI 519 ms ≤1500,
+  INP 30 ms ≤200, bundle 304.9 KB ≤2048 KB,
+  heuristic p95 5 ms ≤300 — all pass, measured not
+  skipped. LLM rows are the warned no-env heuristic
+  fallback; §2.1 rejection stands on #16 numbers.
+  No code change. Next: user look #4 continues on
+  #33 captures (§3). Gate-3 (§4) untouched.
 
-## 6. Verification commands (current at #35; counts in TODO49 gate baseline, updated per continuation)
+## 6. Verification commands (current at #36; counts in TODO49 gate baseline, updated per continuation)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
