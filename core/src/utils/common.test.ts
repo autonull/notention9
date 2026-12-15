@@ -225,6 +225,12 @@ describe('common utilities', () => {
             expect(ids.size).toBe(100);
         });
 
+        it('generateId is fixed-length base36 (ts+rand)', () => {
+            for (let i = 0; i < 1000; i++) {
+                expect(generateId()).toMatch(/^[0-9A-Z]{20}$/);
+            }
+        });
+
         it('generateId with prefix', () => {
             const id = generateId('test');
             expect(id.startsWith('test')).toBe(true);

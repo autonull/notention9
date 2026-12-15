@@ -37,7 +37,7 @@ export function generateId(prefixOrOptions: string | IdOptions = ''): string {
         const random = createSeededRandom(seed);
         rand = Math.floor(random() * 0x100000000).toString(36).toUpperCase().padStart(8, '0');
     } else {
-        rand = Math.random().toString(36).substring(2, 12).toUpperCase();
+        rand = Math.random().toString(36).substring(2, 12).padEnd(10, '0').toUpperCase();
     }
     
     return `${prefix}${ts}${rand}`;
