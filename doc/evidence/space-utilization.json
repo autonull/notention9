@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T16:27:39.173Z",
+  "generatedAt": "2026-12-15T18:26:39.931Z",
   "cases": [
     {
       "id": "notes-empty",
@@ -288,7 +288,7 @@
           "height": 900
         },
         "scrollHeight": 900,
-        "contentRatio": 0.947,
+        "contentRatio": 0.929,
         "wastedSpace": 0,
         "wastedRatio": 0,
         "trailingSpace": 0,
@@ -297,30 +297,30 @@
         "overflowX": 0,
         "stretchDefects": [],
         "emptyState": null,
-        "density": 25.8,
+        "density": 16.4,
         "actions": [
           {
-            "label": "Search notes",
-            "top": 60
+            "label": "All37",
+            "top": 56
           },
           {
-            "label": "View",
-            "top": 62
+            "label": "Tasks7",
+            "top": 56
           },
           {
-            "label": "Move to trash",
-            "top": 132
+            "label": "Tags37",
+            "top": 56
           },
           {
-            "label": "Move to trash",
-            "top": 213
+            "label": "Trash0",
+            "top": 56
           },
           {
-            "label": "Move to trash",
-            "top": 293
+            "label": "Arrange notes: Board, Updated, descendin",
+            "top": 56
           }
         ],
-        "facts": 0
+        "facts": 9
       }
     },
     {
@@ -1196,16 +1196,16 @@
           "height": 844
         },
         "scrollHeight": 844,
-        "contentRatio": 0.218,
-        "wastedSpace": 266,
-        "wastedRatio": 0.315,
-        "trailingSpace": 217,
-        "contentHeight": 563,
+        "contentRatio": 0.216,
+        "wastedSpace": 462,
+        "wastedRatio": 0.547,
+        "trailingSpace": 22,
+        "contentHeight": 758,
         "root": "main",
         "overflowX": 0,
         "stretchDefects": [],
         "emptyState": null,
-        "density": 5.3,
+        "density": 4,
         "actions": [
           {
             "label": "ProfileAppearanceLanguage & RegionKeyboa",
@@ -1213,11 +1213,11 @@
           },
           {
             "label": "Skip",
-            "top": 218
+            "top": 417
           },
           {
             "label": "Next",
-            "top": 591
+            "top": 786
           }
         ],
         "facts": 0

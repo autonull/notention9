@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T16:26:16.524Z",
+  "generatedAt": "2026-12-15T18:25:21.925Z",
   "cases": [
     {
       "view": "notes",
@@ -58,7 +58,7 @@
       "metrics": {
         "primaries": [],
         "duplicateLabels": [],
-        "focusableCount": 25,
+        "focusableCount": 28,
         "firstContentTop": null,
         "tabStopsToContent": null
       }
@@ -190,7 +190,7 @@
         "primaries": [
           {
             "label": "Next",
-            "top": 613,
+            "top": 609,
             "tabStops": 9,
             "visible": true
           }
@@ -404,11 +404,18 @@
       "state": "populated",
       "viewport": "mobile",
       "metrics": {
-        "primaries": [],
+        "primaries": [
+          {
+            "label": "Drop a pin to capture a location",
+            "top": 165,
+            "tabStops": 34,
+            "visible": true
+          }
+        ],
         "duplicateLabels": [],
-        "focusableCount": 8,
-        "firstContentTop": 60,
-        "tabStopsToContent": 5
+        "focusableCount": 35,
+        "firstContentTop": null,
+        "tabStopsToContent": null
       }
     },
     {
@@ -416,16 +423,9 @@
       "state": "populated",
       "viewport": "mobile",
       "metrics": {
-        "primaries": [
-          {
-            "label": "Next",
-            "top": 591,
-            "tabStops": 8,
-            "visible": true
-          }
-        ],
+        "primaries": [],
         "duplicateLabels": [],
-        "focusableCount": 9,
+        "focusableCount": 8,
         "firstContentTop": 0,
         "tabStopsToContent": -1
       }
