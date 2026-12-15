@@ -8,54 +8,36 @@ append to it. TODO48 remains the preserved Development Opportunity
 Catalog (untouched). TODO47/TODO46/TODO45 remain frozen earlier
 history.
 
-**Status (#20, 2026-12-15):** §2.3 slices 1–2 shipped
-(#8, §1 row 2): the context rail is one list of expanding
-sections with chat in a modal, and match cards are quiet
-rows (title, one-line why, one primary action) with all
-detail behind the disclosure (#9). §2.0 slices 1–3
-and the §2.1 recorded rejection stand (#6). §2.6 is done
-(#15): full verify passes at HEAD, the demo is recaptured
-(`demo-2026-12-15` local-only cuts film the post-#12/#13
-surface), and gallery + space captures are regenerated.
-The user watched the cuts at #17: verdict **revise** — the
-UI still reads half-baked, so a refinement program (§2.8,
-priority 1) runs before motion polish; the T5 re-verdict
-rides on new cuts after refinement. Everything else waits
-on real-user sessions or a Gate-3 decision.
-The usability discussion (§1) is open: concerns are recorded
-as raised and reprioritize §2 before further engineering.
-Full `pnpm verify` passed end-to-end at #5 (exit 0, 411 s)
-after three latent lane defects were fixed in-stream (see #5);
-#6 fixed two more latent measurement-lane defects in-stream
-(§2.1 record); #9 fixed one pre-existing guided-tour defect
-in-stream (§2.3 slice 2 record); #11 re-ran full
-`pnpm verify` to exit 0 at HEAD (attempt #3; attempts
-#1–#2 died at L2 on box-load browser crashes — every
-lane also passed individually, counts in the #11 log);
-#12 (§1 row 3) makes sidebar disclosures icon-only (§2.4);
-#13 (§1 row 4) completes the pre-capture UI audit and
-lands its bounded fix set (§2.5); #16 remeasures §2.1 on
-an unloaded box (rejection stands, §2.1 record); #17 opens
-the §2.8 refinement program (slice 1 header/meta
-iconization, slice 2 tag/overflow mnemonics, slice 3 tooltip
-discoverability, slice 4 rail action sizing; screenshots-only
-feedback per user direction) on the user's video-review
-verdict; #15
-executes §2.6
-(verify re-run — attempt #1 surfaced the generateId
-length defect, fixed in-stream; demo + gallery + space
-recapture) and §2.7 (flow.next-steps compilation +
-verify L3 lane, dead useHelpContextual deleted, showcase
-48/48 serial green after the rail-invocation scene fix).
+**Status (#21, 2026-12-15):** All §2.0–§2.7 work is
+executed and recorded below: notebook-parity surface +
+voice (#1–#6), section rail + quiet cards (#8–#9), icon
+disclosures (#12), UI audit (#13), verify + recapture +
+gallery/space (#15), hardening (#15), localhost llama.cpp
+provider rejected incl. unloaded remeasure (#6/#16).
+**Open now: §2.8 refinement program** (priority 1, from §1
+row 5). The user reviewed the #15 demo cuts at #17 —
+verdict **revise** (UI still half-baked) — and directed
+screenshots-only feedback (#18; no videos unless asked).
+Slices 1–4 done (#17–#20); slices 5–7 queued in §2.8 with
+exits, then a full screenshot set for the T5 re-verdict
+(§3) before any motion polish. Everything else waits on
+real-user sessions (§1.6) or a Gate-3 decision (§4).
+**Reading guide:** forward truth = this Status + §1 + §2.8
++ §3 + §6. §2.0–§2.7 slice records and the §5 log are the
+executed history — statements there are as-of their
+continuation (#21 annotates the two stale forward claims).
+Verify history: passes at #5 (411 s, 3 latent defects fixed
+in-stream), #11, #15 (generateId defect fixed in-stream);
+counts in the §5 log, gate baseline in TODO49.
 
 ## 1. Usability concerns (queued discussion)
 
 Raised by the user 2026-12-14 ("fundamental usability
 concerns"), deferred until this successor was drafted so
-decisions land in a lean file. **Discussion open:** four
-concerns are recorded and confirmed below (rows 1–4, all
-executed: §2.0, §2.3, §2.4, §2.5); further concerns are
-expected. Record each as raised (date, concern, decision,
+decisions land in a lean file. **Discussion open:** five
+concerns are recorded and confirmed below (rows 1–4 executed:
+§2.0, §2.3, §2.4, §2.5; row 5 open: §2.8 refinement program);
+further concerns are expected and reprioritize §2 first. Record each as raised (date, concern, decision,
 affected section) and reprioritize §2 from the outcomes
 before starting further engineering.
 
@@ -83,9 +65,11 @@ first, Gemini opt-in only); the 0.8B local-model candidate is
 verify gate, and §2.7 hardening/cleanups are all done
 (#1–#16). **Open: §2.8 refinement program** (#17, from the
 user's video-review verdict) — slices are scoped per
-continuation from capture evidence. Everything else waits
-until §1 raises a new concern or a §3 row unblocks on a
-human/Gate-3 decision.
+continuation from capture evidence. **Remaining-work order:**
+§2.8 slices 5–7 (queued with exits in §2.8) → full screenshot
+set → user T5 re-verdict (§3) → motion polish only after.
+Everything else waits until §1 raises a new concern or a §3
+row unblocks on a human/Gate-3 decision.
 
 ### 2.0 Notebook-parity default surface (priority 1, from §1)
 
@@ -503,7 +487,8 @@ parity 11/11, guided chat/match topics 3/3,
 SkeletonRenderer unit 2/2. Evidence space captures not
 regenerated (full showcase load-flaky; ride the next
 recapture). Demo recapture still owed before T5 (§3) —
-now first startable item.
+now first startable item. *(Superseded #21: recapture done
+#15, verdict revise #17, screenshots-only #18 — §2.8/§3.)*
 
 ### 2.6 Recapture + verify gate (done, TODO50 #15)
 
@@ -555,6 +540,8 @@ Ordered steps (each at its existing gate; no new harness):
    (full project green serial since #15, §2.7).
 
 Then §3 T5 row is blocked only on the user verdict.
+*(Superseded #17/#18: verdict = revise; re-verdict rides on
+screenshots after §2.8 — §3.)*
 
 ### 2.7 Hardening + carried cleanups (all done, TODO50 #15)
 
@@ -672,13 +659,28 @@ rides on captures, not new cuts (§3).
   generated unit 18/18, `uisg check` OK, journeys 22/22
   (golden-path + mobile match-and-respond), showcase matching
   2/2 + frame review; gallery merged (48).
-- **Queued candidates (scope per slice, from capture
-  evidence; none committed):** sidebar search/New-note row
-  consolidation; empty-notebook first-screen capture-field
-  chrome audit; settings/help icon-label consistency pass.
-  Each slice reuses existing gates; no new harness.
+- **Slice 5 (queued): sidebar header consolidation.** Scope:
+  search field + View disclosure + New-note row in
+  `NoteHistoryRail` (iconize/align without hiding the active
+  filter — #3 contract). Exit: rail unit + organize/mobile-
+  arrange journeys green, captures reviewed.
+- **Slice 6 (queued): empty-notebook first-screen audit.**
+  Scope: capture-field chrome on the rail-free first screen
+  (#1 parity surface). Exit: `empty-notebook` + voice-capture
+  journeys green, captures reviewed.
+- **Slice 7 (queued): settings/help consistency pass.** Scope:
+  icon/label treatment in Settings + Help surfaces vs the
+  editor pattern. Exit: axe-audit + guided help green,
+  captures reviewed.
+- **Finish (after slices 5–7):** full screenshot set
+  (gallery swap + audit space) → user T5 re-verdict on
+  captures (§3) → motion polish only after a positive
+  verdict. An audit that finds a surface already consistent
+  closes that slice as kept (precedent slices 2/4) — no
+  churn for its own sake. Each slice reuses existing gates;
+  no new harness.
 
-## 3. Blocked-on summary (owner matters; no row is startable now)
+## 3. Blocked-on summary (externally blocked rows only — the startable program is §2.8)
 
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
@@ -1076,14 +1078,30 @@ Continuation log (this file):
   22/22 (golden-path + mobile match), showcase matching 2/2,
   gallery merged (48). Next: slice 5 scoping from captures
   (sidebar header consolidation / first-screen audit).
+- #21 (2026-12-15, plan audit; no code): user directed the
+  plan be made clear/effective/efficient for completing its
+  remaining work. Fixes: Status rewritten compact + in
+  chronological order (was interleaved #15-after-#17 with a
+  stale "new cuts" claim vs #18 screenshots-only) + reading
+  guide (forward truth = Status/§1/§2.8/§3/§6; §2.0–§2.7 +
+  §5 log = executed history); §1 intro updated to row 5;
+  §2 intro now states the remaining-work order (slices 5–7
+  → screenshot set → T5 re-verdict → motion polish); §2.8
+  queued candidates converted to numbered slices 5–7 +
+  finish step, each with scope+exit (audit-and-keep closes
+  a slice); §3 heading clarified (externally blocked only;
+  §2.8 is the startable work); stale forward claims in the
+  §2.5/§2.6 tails annotated superseded (history kept);
+  §6 header/counts refreshed (core 1255). No scope changes;
+  Gate-3 (§4) untouched.
 
-## 6. Verification commands (current at #15; counts in TODO49 gate baseline, updated per continuation)
+## 6. Verification commands (current at #21; counts in TODO49 gate baseline, updated per continuation)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
 pnpm uisg analyze --strict                     # must agree with check
 pnpm --filter @notention/optimize test         # 319 tests (+4 skipped)
-pnpm --filter @notention/core test             # 1254 tests
+pnpm --filter @notention/core test             # 1255 tests
 pnpm --filter @notention/ui test               # batched UI suites
 pnpm --filter @notention/ui exec tsc --noEmit  # UI typecheck 0
 pnpm --filter @notention/ui typecheck:test     # exit 0
