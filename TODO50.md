@@ -17,8 +17,10 @@ provider rejected incl. unloaded remeasure (#6/#16).
 **§2.8 refinement complete (#17–#22); user T5 re-verdict
 #2 on the #22 captures: revise again** (directives in §1
 row 6) → executed as §2.9 same day (#23), full screenshot
-set refreshed (showcase 48/48, space audit 38/38).
-**Open now: user T5 re-verdict #3 on the #23 captures**
+set refreshed (showcase 48/48, space audit 38/38);
+proportional-units pass followed (§2.10, #24 — px→rem,
+rendering-identical at default root).
+**Open now: user T5 re-verdict #3 on the #23/#24 captures**
 (§3; screenshots-only, #18 — no videos unless asked), then
 motion polish only after a positive verdict. Everything
 else waits on real-user sessions (§1.6) or a Gate-3
@@ -35,10 +37,10 @@ counts in the §5 log, gate baseline in TODO49.
 
 Raised by the user 2026-12-14 ("fundamental usability
 concerns"), deferred until this successor was drafted so
-decisions land in a lean file. **Discussion open:** six
+decisions land in a lean file. **Discussion open:** seven
 concerns are recorded and confirmed below (rows 1–4 executed:
 §2.0, §2.3, §2.4, §2.5; row 5 executed: §2.8; row 6 executed:
-§2.9);
+§2.9; row 7 executed: §2.10);
 further concerns are expected and reprioritize §2 first. Record each as raised (date, concern, decision,
 affected section) and reprioritize §2 from the outcomes
 before starting further engineering.
@@ -52,6 +54,7 @@ before starting further engineering.
 
 | 2026-12-15 | User reviewed the `demo-2026-12-15` cuts (#15): UI still reads half-baked; needs more experimentation and work/refinement toward the ultimate comfortable UI. | **Confirmed 2026-12-15: refinement program at priority 1.** Direction: continue streamlining, consolidating, iconizing, mnemonic styling, font-size varying, and reorganizing — classic, unique but familiar, inspiring, comfortable for everyone. T5 verdict recorded as **revise** (§3); motion polish stays gated on the re-verdict after refinement. Contract unchanged: nothing removed, reorganized behind progressive disclosure. | New §2.8 program ahead of blocked §3 rows; slice 1 executed as TODO50 #17 |
 | 2026-12-15 | User T5 re-verdict #2 on the #22 captures: vary font sizes more to focus attention; "New Note" should be icon-only (smaller, less distracting); "Respond" button too tall/wasteful; "Matched … requirements" clunky — consider a small inline bar chart of relative match strength; too few icons/emojis as familiarizable mnemonics; remove unnecessary borders for visual simplicity — variation only to convey visualized data, not arbitrary theming ("form follows function"). | **Confirmed 2026-12-15: executed as §2.9 (#23).** Root cause for Respond found: unconditional `.touch-target-48` in `index.css` forced ≥48px on every Button on desktop (defeating token sizes since forever; theme.css coarse-only rule documented the intent) — scoped to coarse pointers. New-note icon-only everywhere; strength segmented-tick bar replaces the matched-requirements sentence (full sentence sr-only); type hierarchy stepped (list titles 14px, match titles 13px semibold text); mnemonic icons added (rail section tabs, all 18 settings tabs); borders removed where bg already separates (match cards, explanation panels, NEXT strip/card) and kept only where they carry data (stale dashed state, error/warning boxes, chip token edges, search fields). Icons over emojis: the icon set is the consistent mnemonic system; emoji rendering varies by platform. | New §2.9 record; T5 re-verdict #3 owed on #23 captures (§3) |
+| 2026-12-15 | Can pixel measurements be eliminated entirely, relying only on proportional sizing? | **Confirmed 2026-12-15: executed as §2.10 (#24).** Answer with one recorded boundary: shipped UI is now px-free as design values — Tailwind spacing was already rem; font sizes move to a `@theme` rem scale (`text-ui-*` utilities), arbitrary lengths and CSS lengths convert px→rem (media queries→em), theme radius tokens/schema likewise. Irreducible px remains only where px is the API, not a design choice: runtime-measured JS values (swipe transform, Toast gap prop, scrollHeight assignment), canvas/leaflet internals, SVG viewBox/attrs, unitless stroke widths; tests/dev/legacy-generated surfaces are not shipped UI (promoted generated surfaces regenerated from swept templates). Rendering is identical at the default 16px root (÷16 conversions are exact); everything now scales with the user's root font-size. | New §2.10 record; T5 re-verdict #3 owed (§3) |
 
 
 Standing context the discussion inherits (from TODO49, not
@@ -67,8 +70,9 @@ first, Gemini opt-in only); the 0.8B local-model candidate is
 §2.4 icon disclosures, §2.5 UI audit, §2.6 recapture +
 verify gate, and §2.7 hardening/cleanups are all done
 (#1–#16). **§2.8 refinement done (#17–#22); §2.9 done
-(#23)** from T5 re-verdict #2 (§1 row 6). **Remaining-work
-order:** user T5 re-verdict #3 on the #23 captures (§3) →
+(#23)** from T5 re-verdict #2 (§1 row 6); **§2.10 done
+(#24)** proportional units (§1 row 7). **Remaining-work
+order:** user T5 re-verdict #3 on the #23/#24 captures (§3) →
 motion polish only after a positive verdict. Everything
 else waits until §1 raises a new concern or a §3 row
 unblocks on a human/Gate-3 decision.
@@ -762,13 +766,48 @@ User T5 re-verdict #2 (#23) directives, executed same day:
   New-note, settings tab icons, borderless NEXT). Next: T5
   re-verdict #3 (§3).
 
+### 2.10 Proportional units — px eliminated as design values (priority 1, from §1 row 7)
+
+User direction (#24): eliminate pixel measurements, rely on
+proportional sizing. Executed as a mechanical unit conversion
+(÷16, exact in binary — rendering identical at the default
+16px root, proven by frame review):
+
+- **Type scale tokens:** `@theme` `--text-ui-2xs…2xl` in
+  `styles/type.css` (0.625–1.125rem); 287 shipped `text-[Npx]`
+  usages → `text-ui-*` utilities. Spacing/sizing utilities were
+  already rem (Tailwind scale).
+- **Arbitrary + quoted lengths:** 63 bracket lengths
+  (`max-w-[840px]`→`max-w-[52.5rem]`, calc/grid spans included)
+  and 149 quoted style lengths (`width="80px"`, style objects,
+  multi-value shadows/paddings) → rem, across shipped
+  components, stories, templates, and tokens.ts.
+- **CSS:** 340 lengths → rem in all `ui/src` stylesheets
+  (theme vars, modules, calendar/leaflet overrides);
+  4 media-query lengths → em; 2 JS `matchMedia` queries → em.
+- **Theme source of truth:** `themes.json` radii px→rem, theme
+  CSS regenerated to match, `ThemeSchema` radius regex relaxed
+  to proportional lengths (`px|rem|em|0`), experimentation test
+  updated. One `uisg check` cycle caught this (see log).
+- **Recorded remainder (px as API, not design):** 3 dynamic
+  measured values (NoteListItem swipe `translateX(${…}px)`,
+  Toast `${gap}px` prop, PageSurface `scrollHeight`px
+  assignment), canvas/leaflet JS internals, SVG viewBox/attrs,
+  tests/dev/legacy-generated surfaces (non-shipped; promoted
+  generated surfaces verified current against swept templates).
+- **Exit met:** tsc/typecheck:test clean, optimize 319+4 skip,
+  units 23/23 (match/rail/header/generated), `uisg check` OK
+  (theme css current), lint:fabricated/tone/schemas clean,
+  journeys 29/29 (golden-path/axe/organize), matching+editor
+  captures frame-identical to #23. Next: T5 re-verdict #3 (§3).
+
 ## 3. Blocked-on summary (externally blocked rows only — §2.8/§2.9 done #22/#23; next startable step is the user T5 re-verdict handoff)
 
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked TODO49 #60) | per user/session: run shipped flows → Data tab export → `pnpm loop import-journal <artifact>` → `pnpm loop latency` | n>1 distribution before any baseline claim (currently seeded n=1, p50 0.7s) |
 | §1.7 Gate-3 items | Gate-3 decision (none recorded at #101) | record the decision in §4 first | decided scope, then scoped work |
-| §1.8 T5 re-verdict | user re-verdict on fresh **screenshots** (no new videos unless asked, #18) — **verdict #1 2026-12-15 (#17): revise** (demo cuts; §2.8 done #22); **re-verdict #2 (#23): revise again** with directives (§1 row 6: type variation, icon-only New-note, Respond height, match-strength bar, mnemonic icons, fewer borders) — executed as §2.9 (#23), full capture set refreshed (`doc/screenshot/` + `doc/evidence/space/`) | user reviews #23 captures → record re-verdict #3 + pacing/caption notes (TODO49 §1.8 T5 track) | re-verdict recorded before motion polish |
+| §1.8 T5 re-verdict | user re-verdict on fresh **screenshots** (no new videos unless asked, #18) — **verdict #1 2026-12-15 (#17): revise** (demo cuts; §2.8 done #22); **re-verdict #2 (#23): revise again** with directives (§1 row 6: type variation, icon-only New-note, Respond height, match-strength bar, mnemonic icons, fewer borders) — executed as §2.9 (#23), full capture set refreshed (`doc/screenshot/` + `doc/evidence/space/`); §2.10 px→rem (#24, rendering-identical at default root) | user reviews #23/#24 captures → record re-verdict #3 + pacing/caption notes (TODO49 §1.8 T5 track) | re-verdict recorded before motion polish |
 | §1.8 live second-party coda | T5 verdict on the #81 second-browser coda | record dated verdict: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted TODO49 #52/#55) | revisit only with layout work | control reachable in a 390px journey |
 | Decision-1 resolver keep | a funded shipped consumer | grep obligation at context/profile continuations (re-run #16: `resolveStrategy*` consumers are tests only, zero shipped UI consumers; keep/no-op unchanged) | named consumer + journey, or expiry decision |
@@ -1217,8 +1256,24 @@ Continuation log (this file):
   48/48 + space audit 38/38 refreshed, frames reviewed. Next:
   user T5 re-verdict #3 on #23 captures (§3); motion polish
   only after. Gate-3 (§4) untouched.
+- #24 (2026-12-15): user asked whether px can be eliminated
+  entirely for proportional sizing (§1 row 7) — executed as
+  §2.10: `@theme` rem type scale (`text-ui-*`, 287 usages),
+  63 bracket + 149 quoted lengths → rem, 340 CSS lengths →
+  rem (4 media queries + 2 matchMedia → em), themes.json radii
+  → rem + theme CSS regenerated + ThemeSchema regex relaxed
+  (one caught `uisg check` cycle: theme-css stale, then schema
+  — fixed source-of-truth, not reverted). Rendering identical
+  at 16px root (exact ÷16; matching/editor frames verified).
+  Recorded remainder: px-as-API only (3 dynamic measured
+  values, canvas/leaflet internals, SVG attrs/viewBox) and
+  non-shipped tests/dev/legacy-generated. Proof: tsc/
+  typecheck:test, optimize 319/323, units 23/23, `uisg check`
+  OK, lint:fabricated/tone/schemas clean, journeys 29/29.
+  Next: user T5 re-verdict #3 on #23/#24 captures (§3).
+  Gate-3 (§4) untouched.
 
-## 6. Verification commands (current at #23; counts in TODO49 gate baseline, updated per continuation)
+## 6. Verification commands (current at #24; counts in TODO49 gate baseline, updated per continuation)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
