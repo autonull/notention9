@@ -17,7 +17,7 @@ test.beforeEach(async ({page}) => {
 
 const gallery = async (
     page: import('@playwright/test').Page,
-    options: {name: string; hash: string; description: string; notes?: boolean; viewport?: 'desktop' | 'mobile'; contextOpen?: boolean; waitFor?: string; theme?: 'light' | 'dark'}
+    options: {name: string; hash: string; description: string; notes?: boolean; viewport?: 'desktop' | 'mobile'; contextOpen?: boolean; waitFor?: string; waitForSelector?: string; theme?: 'light' | 'dark'}
 ) => {
     await seed(page, {
         notes: options.notes === false ? [] : demoNotes(),
@@ -37,6 +37,12 @@ const gallery = async (
     }
     if (options.waitFor) {
         await page.getByText(options.waitFor, {exact: false}).first().waitFor({timeout: 15_000});
+    }
+    if (options.waitForSelector) {
+        // Editor scenes: data-ready is on the shell, which mounts before
+        // the lazy editor chunk — snap only once the title input exists,
+        // else the frame is the "Loading editor…" fallback (TODO50 #27).
+        await page.locator(options.waitForSelector).waitFor({state: 'visible', timeout: 15_000});
     }
     const [area = '', state = ''] = options.name.split('/');
     await snap(page, {
@@ -68,6 +74,7 @@ test('note-detail', async ({page}) => {
     await gallery(page, {
         name: 'note/detail',
         hash: '#/notes/demo-request-react',
+        waitForSelector: '#note-title-input',
         description: 'The note is the page, with one primary action.',
     });
 });
@@ -77,6 +84,7 @@ test('note-context', async ({page}) => {
         name: 'note/context',
         hash: '#/notes/demo-request-react?tab=matches',
         contextOpen: true,
+        waitForSelector: '#note-title-input',
         description: 'Matches live in the note context rail.',
     });
 });
@@ -108,6 +116,7 @@ test('note-replies', async ({page}) => {
         name: 'note/replies',
         hash: '#/notes/demo-request-react?tab=replies',
         contextOpen: true,
+        waitForSelector: '#note-title-input',
         description: 'Replies are part of the note, with one composer.',
     });
 });
