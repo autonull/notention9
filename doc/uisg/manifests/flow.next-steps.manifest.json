@@ -1,0 +1,160 @@
+{
+  "flowId": "flow.next-steps",
+  "spec": {
+    "id": "next-steps",
+    "version": 1,
+    "intent": "Apply a next-step suggestion",
+    "journeysTouched": [
+      "flow.next-steps"
+    ],
+    "seed": {
+      "notes": [
+        {
+          "id": "journey-job-request",
+          "title": "Frontend developer needed",
+          "content": "Looking for a React developer for a two-week project. Remote work preferred.",
+          "tags": [
+            "request",
+            "work"
+          ],
+          "properties": [
+            {
+              "key": "type",
+              "operator": "is",
+              "values": [
+                "work/job-request"
+              ]
+            },
+            {
+              "key": "role",
+              "operator": "is",
+              "values": [
+                "frontend developer"
+              ]
+            },
+            {
+              "key": "remote",
+              "operator": "is",
+              "values": [
+                "true"
+              ]
+            }
+          ],
+          "createdAt": "2026-12-15T00:58:44.850Z",
+          "updatedAt": "2026-12-15T00:58:44.850Z",
+          "source": {
+            "type": "user",
+            "identifier": "user-default",
+            "timestamp": 1797296324850
+          },
+          "privacy": "private",
+          "priority": 0.8
+        }
+      ],
+      "settings": {
+        "theme": "dark",
+        "density": "comfortable",
+        "accentColor": "#2563eb",
+        "developerMode": true,
+        "aiEnabled": false,
+        "aiProvider": "local",
+        "aiModel": "",
+        "googleGeminiApiKey": "",
+        "nostr": {
+          "privkey": null,
+          "relays": []
+        },
+        "ontology": []
+      }
+    },
+    "steps": [
+      {
+        "kind": "seed",
+        "notes": [
+          {
+            "id": "journey-job-request",
+            "title": "Frontend developer needed",
+            "content": "Looking for a React developer for a two-week project. Remote work preferred.",
+            "tags": [
+              "request",
+              "work"
+            ],
+            "properties": [
+              {
+                "key": "type",
+                "operator": "is",
+                "values": [
+                  "work/job-request"
+                ]
+              },
+              {
+                "key": "role",
+                "operator": "is",
+                "values": [
+                  "frontend developer"
+                ]
+              },
+              {
+                "key": "remote",
+                "operator": "is",
+                "values": [
+                  "true"
+                ]
+              }
+            ],
+            "createdAt": "2026-12-15T00:58:44.850Z",
+            "updatedAt": "2026-12-15T00:58:44.850Z",
+            "source": {
+              "type": "user",
+              "identifier": "user-default",
+              "timestamp": 1797296324850
+            },
+            "privacy": "private",
+            "priority": 0.8
+          }
+        ],
+        "settings": {
+          "theme": "dark",
+          "density": "comfortable",
+          "accentColor": "#2563eb",
+          "developerMode": true,
+          "aiEnabled": false,
+          "aiProvider": "local",
+          "aiModel": "",
+          "googleGeminiApiKey": "",
+          "nostr": {
+            "privkey": null,
+            "relays": []
+          },
+          "ontology": []
+        }
+      },
+      {
+        "kind": "assertVisible",
+        "target": {
+          "role": "tab",
+          "name": "Next"
+        }
+      },
+      {
+        "kind": "act",
+        "target": {
+          "role": "button",
+          "name": "Add"
+        },
+        "action": "click"
+      },
+      {
+        "kind": "assertState",
+        "path": "note.properties"
+      }
+    ],
+    "status": "draft"
+  },
+  "journeyFile": "ui/test/optimize/next-steps.journey.ts",
+  "compilerVersion": "1.0.0",
+  "warnings": [],
+  "sourceMap": "",
+  "generatedAt": "2026-12-15T00:58:44.856Z",
+  "contentHash": "6c4b004"
+}

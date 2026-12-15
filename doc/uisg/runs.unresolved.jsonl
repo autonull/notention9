@@ -66,3 +66,4 @@
 {"flowId":"flow.capture-and-edit-palette","runId":"run_1795492219814_yhdst9e","bundlePath":"data/loop/runs/run-run_1795492219814_yhdst9e/bundle.json","status":"failed","timestamp":"2026-11-24T03:50:31.099Z","dimensions":{}}
 {"flowId":"flow.capture-and-edit-palette","runId":"run_1795492279045_ol7md0m","bundlePath":"data/loop/runs/run-run_1795492279045_ol7md0m/bundle.json","status":"passed","timestamp":"2026-11-24T03:51:29.895Z","dimensions":{}}
 {"flowId":"flow.publish-gate","runId":"run_1795499796093_nt6jeob","bundlePath":"/home/me/.notention/evidence/run_1795499796093_nt6jeob/bundle.json","status":"failed","timestamp":"2026-11-24T05:57:25.561Z","dimensions":{}}
+{"flowId":"flow.next-steps","runId":"run_00MXNZS6O7JDDT17OFNF","bundlePath":"/home/me/.notention/evidence/run_00MXNZS6O7JDDT17OFNF/bundle.json","status":"passed","timestamp":"2026-12-15T00:57:31.219Z","dimensions":{}}

@@ -5,7 +5,6 @@ export { useViewNotification } from './useViewContext';
 export { useViewUIState } from './useViewContext';
 export { useViewLocation } from './useViewContext';
 export { useHelp } from './help';
-export { useHelpContextual } from './help';
 export { useHelpAnalytics } from './help';
 export { useMobile, useIsMobile, useIsTablet, useHasTouch, useSafeAreaInsets } from './useMobile';
 export { useVirtualKeyboard, useViewportHeight, useKeyboardAwareScrollView } from './useVirtualKeyboard';
@@ -40,6 +39,5 @@ export {
 } from './useReactiveStore';
 
 export type { UseHelpReturn } from './help';
-export type { UseHelpContextualReturn } from './help';
 export type { MobileState } from './useMobile';
 export type { VirtualKeyboardState } from './useVirtualKeyboard';

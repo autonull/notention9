@@ -67,6 +67,7 @@ async function main(): Promise<void> {
     run('pnpm uisg run flow.ontology-conflict', 'L3: UISG journey (ontology-conflict)', 600000);
     run('pnpm uisg run flow.capture-and-edit-palette', 'L3: UISG journey (capture-and-edit-palette)', 600000);
     run('pnpm uisg run flow.capture-and-edit-keyboard', 'L3: UISG journey (capture-and-edit-keyboard)', 600000);
+    run('pnpm uisg run flow.next-steps', 'L3: UISG journey (next-steps)', 600000);
 
     // L3: UISG journey matrix + decision gate (affected cells only, skip playwright)
     // Matrix reports results but doesn't fail verification - decide gate handles promotion
