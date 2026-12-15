@@ -8,7 +8,7 @@ append to it. TODO48 remains the preserved Development Opportunity
 Catalog (untouched). TODO47/TODO46/TODO45 remain frozen earlier
 history.
 
-**Status (#15, 2026-12-14):** §2.3 slices 1–2 shipped
+**Status (#17, 2026-12-15):** §2.3 slices 1–2 shipped
 (#8, §1 row 2): the context rail is one list of expanding
 sections with chat in a modal, and match cards are quiet
 rows (title, one-line why, one primary action) with all
@@ -16,10 +16,12 @@ detail behind the disclosure (#9). §2.0 slices 1–3
 and the §2.1 recorded rejection stand (#6). §2.6 is done
 (#15): full verify passes at HEAD, the demo is recaptured
 (`demo-2026-12-15` local-only cuts film the post-#12/#13
-surface), and gallery + space captures are regenerated —
-the §3 T5 row is blocked only on the user watching the
-cuts and recording the verdict; everything else waits on
-a human verdict, real-user sessions, or a Gate-3 decision.
+surface), and gallery + space captures are regenerated.
+The user watched the cuts at #17: verdict **revise** — the
+UI still reads half-baked, so a refinement program (§2.8,
+priority 1) runs before motion polish; the T5 re-verdict
+rides on new cuts after refinement. Everything else waits
+on real-user sessions or a Gate-3 decision.
 The usability discussion (§1) is open: concerns are recorded
 as raised and reprioritize §2 before further engineering.
 Full `pnpm verify` passed end-to-end at #5 (exit 0, 411 s)
@@ -33,7 +35,9 @@ lane also passed individually, counts in the #11 log);
 #12 (§1 row 3) makes sidebar disclosures icon-only (§2.4);
 #13 (§1 row 4) completes the pre-capture UI audit and
 lands its bounded fix set (§2.5); #16 remeasures §2.1 on
-an unloaded box (rejection stands, §2.1 record); #15
+an unloaded box (rejection stands, §2.1 record); #17 opens
+the §2.8 refinement program (slice 1: header/meta
+iconization) on the user's video-review verdict; #15
 executes §2.6
 (verify re-run — attempt #1 surfaced the generateId
 length defect, fixed in-stream; demo + gallery + space
@@ -59,6 +63,9 @@ before starting further engineering.
 | 2026-12-14 | Sidebar still awkward after §2.3; needs further streamlining. Directives: don't write "Expand this" — use an icon; don't write "Why…" — use an icon for "Explain". | **Confirmed 2026-12-14 (user-directed): disclosure buttons in the sidebar become icon-only.** Scope: hand + generated match-card explanation toggles ("Why this match?" / "Hide details"), NextStepCard "Why this step?", NextStepStrip "Why" — all become a question-mark icon button with accessible name "Explain", testids/aria-expanded preserved. Section headers keep their text labels (navigation, not disclosures). | New §2.4 at priority 1 (ahead of blocked §3 rows) |
 | 2026-12-14 | Complete UI audit before next capture: get the UI looking/feeling good while conserving CPU/battery/screenspace/time. | **Confirmed 2026-12-14: audit-first continuation (§2.5).** Method: static greps (animation/blur/polling/transitions), strobe headless idle recording, fresh showcase captures across surfaces. Fixes bounded to evidence-backed waste; accepted items recorded, not churned. | New §2.5 at priority 1; recapture after audit fixes (still owed, §3) |
 
+| 2026-12-15 | User reviewed the `demo-2026-12-15` cuts (#15): UI still reads half-baked; needs more experimentation and work/refinement toward the ultimate comfortable UI. | **Confirmed 2026-12-15: refinement program at priority 1.** Direction: continue streamlining, consolidating, iconizing, mnemonic styling, font-size varying, and reorganizing — classic, unique but familiar, inspiring, comfortable for everyone. T5 verdict recorded as **revise** (§3); motion polish stays gated on the re-verdict after refinement. Contract unchanged: nothing removed, reorganized behind progressive disclosure. | New §2.8 program ahead of blocked §3 rows; slice 1 executed as TODO50 #17 |
+
+
 Standing context the discussion inherits (from TODO49, not
 prejudged): no real-user latency distribution exists yet (§3,
 §1.6 of TODO49); T5 demo-video verdicts are still owed (§3);
@@ -71,9 +78,11 @@ first, Gemini opt-in only); the 0.8B local-model candidate is
 §2.0 slices 1–3, §2.1 recorded rejection, §2.3 slices 1–2,
 §2.4 icon disclosures, §2.5 UI audit, §2.6 recapture +
 verify gate, and §2.7 hardening/cleanups are all done
-(#1–#15). Nothing in §2 is startable now: further work
-waits until §1 raises a new concern or a §3 row unblocks
-on a human/Gate-3 decision.
+(#1–#16). **Open: §2.8 refinement program** (#17, from the
+user's video-review verdict) — slices are scoped per
+continuation from capture evidence. Everything else waits
+until §1 raises a new concern or a §3 row unblocks on a
+human/Gate-3 decision.
 
 ### 2.0 Notebook-parity default surface (priority 1, from §1)
 
@@ -581,13 +590,57 @@ Then §3 T5 row is blocked only on the user verdict.
   (#13), settings-scoped pollers (AgentStatus 10 s,
   DataTab 60 s — mounted only in settings).
 
+### 2.8 Refinement program — ultimate comfortable UI (priority 1, from §1 row 5)
+
+User direction (#17, after reviewing the demo cuts): the UI
+still reads half-baked and needs more experimentation/
+refinement — streamlining, consolidating, iconizing,
+mnemonic styling, font-size varying, reorganizing — toward
+the ultimate Notention UI: classic, unique but familiar,
+inspiring, comfortable for everyone. Same contract as
+§2.0/§2.3 (nothing removed; reorganized behind progressive
+disclosure). Each slice: bounded surface, journey/unit proof
+at its gate, fresh captures reviewed before the next slice.
+Recapture + T5 re-verdict follow the program (§3).
+
+- **Slice 1 (done, TODO50 #17): header + meta-row iconization.**
+  The textual chrome controls become classic mnemonic icons,
+  matching the row they sit in: new `PanelRightIcon`
+  (secondary-sidebar glyph) replaces the "Context" text toggle
+  — icon button like Aa/overflow, waiting count as an accent
+  badge pill (aria-label `Context (n)`, testid, aria-pressed
+  preserved; title tooltip). "Describe it" and "Add detail"
+  become icon-only (bulb / plus, uniform h-6 meta-row icons
+  beside dictation; aria-label/title/testids preserved).
+  Rail section headers + Chat row drop 13px-medium to an
+  11px semibold uppercase tracked index style (type hierarchy
+  vs 12–13px card content); Chat row gains a leading chat icon
+  in the chevron slot. One journey retargeted off incidental
+  button text to the shipped Edit-detail dialog. Kept on
+  purpose: sidebar "View · <section>" label (active-filter
+  visibility contract, #3) and "Aa" (already a mnemonic glyph).
+  **Exit met:** EditorHeader unit 3/3 (new badge semantics),
+  NoteContextRail 7/7, tsc/typecheck:test clean, `uisg check`
+  CHECK OK, lint:fabricated clean, journeys batch 71 passed +
+  next-steps rerun 8/8, showcase editor+matching 8/8 with frame
+  review (uniform icon header w/ badge, icon meta row,
+  NEXT/MATCHES index labels); gallery merged (48).
+- **Queued candidates (scope per slice, from capture
+  evidence; none committed):** TagInput ghost "+ tag" →
+  tag-icon-only; notes-list row type/date micro-type audit;
+  overflow-menu (⋮) item icon/label audit; first-run
+  discoverability of icon-only controls (tooltip-only vs
+  first-run hints — #1 empty-notebook parity tension, decide
+  with evidence); rail card primary-action sizing. Each
+  slice reuses existing gates; no new harness.
+
 ## 3. Blocked-on summary (owner matters; no row is startable now)
 
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked TODO49 #60) | per user/session: run shipped flows → Data tab export → `pnpm loop import-journal <artifact>` → `pnpm loop latency` | n>1 distribution before any baseline claim (currently seeded n=1, p50 0.7s) |
 | §1.7 Gate-3 items | Gate-3 decision (none recorded at #101) | record the decision in §4 first | decided scope, then scoped work |
-| §1.8 T5 re-verdict | user watching the cuts (recapture done #15; local-only `doc/evidence/demo-2026-12-15/`) | watch, then record dated verdict + pacing/caption notes (TODO49 §1.8 T5 track) | verdict recorded before motion polish |
+| §1.8 T5 re-verdict | refinement program (§2.8), then user re-verdict on new cuts — **verdict 2026-12-15 (#17): revise** (user watched `demo-2026-12-15`; UI still half-baked, refinement before motion polish) | execute §2.8 slices → recapture → user re-verdict + pacing/caption notes (TODO49 §1.8 T5 track) | re-verdict recorded before motion polish |
 | §1.8 live second-party coda | T5 verdict on the #81 second-browser coda | record dated verdict: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted TODO49 #52/#55) | revisit only with layout work | control reachable in a 390px journey |
 | Decision-1 resolver keep | a funded shipped consumer | grep obligation at context/profile continuations (re-run #16: `resolveStrategy*` consumers are tests only, zero shipped UI consumers; keep/no-op unchanged) | named consumer + journey, or expiry decision |
@@ -935,6 +988,23 @@ Continuation log (this file):
   UI consumers; keep/no-op unchanged (§3). `uisg check`
   CHECK OK at HEAD; tree clean apart from this entry.
   No §2 item became startable; Gate-3 (§4) untouched.
+- #17 (2026-12-15): user reviewed the `demo-2026-12-15`
+  cuts — verdict recorded in §1 (row 5) / §3: UI still
+  half-baked; refinement program (§2.8) opened at priority
+  1 (streamline/consolidate/iconize/mnemonic/type-vary/
+  reorganize). Slice 1 executed: new `PanelRightIcon`;
+  Context text toggle → icon + accent count-badge pill
+  (aria/testid preserved); Describe-it + Add-detail →
+  icon-only h-6 meta row; rail section/Chat labels →
+  11px uppercase tracked index type, Chat icon in the
+  chevron slot. Kept: sidebar View label (#3 contract),
+  Aa glyph. Proof: EditorHeader 3/3 + rail 7/7,
+  tsc/typecheck:test, `uisg check` OK, lint:fabricated,
+  journeys 71 passed + next-steps 8/8 rerun (one journey
+  retargeted off incidental text to the dialog role),
+  showcase editor+matching 8/8, frames reviewed, gallery
+  merged (48). Next: §2.8 slice 2 scoping from captures;
+  T5 re-verdict after recapture.
 
 ## 6. Verification commands (current at #15; counts in TODO49 gate baseline, updated per continuation)
 
