@@ -151,7 +151,7 @@
     "state": "chat",
     "file": "note/chat.png",
     "viewport": "desktop",
-    "description": "Encrypted chat for a note contact, in the same rail."
+    "description": "Encrypted chat for a note contact, opened from the rail as a modal."
   },
   {
     "area": "note",

@@ -2,6 +2,7 @@ import {test} from '@playwright/test';
 import {seed} from '../support/seed';
 import {snap} from '../support/capture';
 import {isolateNetwork} from '../fixtures/routes';
+import {openContextRail} from '../support/selectors';
 import {defaultSettings, property, Note} from '../fixtures/workspace';
 
 const FIXED_NOW = new Date('2026-10-20T12:00:00.000Z').getTime();
@@ -222,6 +223,7 @@ test('next-steps: single next step (add budget)', async ({page}) => {
         settings: defaultSettings({aiEnabled: false, developerMode: true}),
         hash: '#notes/scene-job-request-note'
     });
+    await openContextRail(page);
     await page.waitForSelector('[data-testid="next-step-strip"]', {timeout: 15_000});
     await page.locator('[data-testid^="next-step-card-"]').first().waitFor({timeout: 10_000});
     await snap(page, {
@@ -240,6 +242,7 @@ test('next-steps: multiple next steps', async ({page}) => {
         settings: defaultSettings({aiEnabled: false, developerMode: true}),
         hash: '#notes/scene-multi-trigger-note'
     });
+    await openContextRail(page);
     await page.waitForSelector('[data-testid="next-step-strip"]', {timeout: 15_000});
     await page.locator('[data-testid^="next-step-card-"]').first().waitFor({timeout: 10_000});
     await snap(page, {
@@ -260,6 +263,7 @@ test('next-steps: applied history shows result links and fit count', async ({pag
     });
     await seedAppliedState(page, 'scene-multi-trigger-note');
     await page.reload();
+    await openContextRail(page);
     await page.waitForSelector('[data-testid="next-step-strip"]', {timeout: 15_000});
 
     // Open drawer to see applied history (multiTriggerNote has multiple steps)
@@ -284,9 +288,11 @@ test('next-steps: stale state after edit', async ({page}) => {
         settings: defaultSettings({aiEnabled: false, developerMode: true}),
         hash: '#notes/scene-job-request-note'
     });
+    await openContextRail(page);
     await page.waitForSelector('[data-testid="next-step-strip"]', {timeout: 15_000});
     await seedStaleState(page, note);
     await page.reload();
+    await openContextRail(page);
     await page.waitForSelector('[data-testid="next-step-strip"]', {timeout: 15_000});
     await page.waitForSelector('[data-testid^="next-step-card-"]', {timeout: 10_000});
 
@@ -306,6 +312,7 @@ test('next-steps: zero match state', async ({page}) => {
         settings: defaultSettings({aiEnabled: false, developerMode: true}),
         hash: '#notes/scene-multi-trigger-note'
     });
+    await openContextRail(page);
     await page.waitForSelector('[data-testid="next-step-strip"]', {timeout: 15_000});
     await page.locator('[data-testid^="next-step-card-"]').first().waitFor({timeout: 10_000});
     
@@ -330,6 +337,7 @@ test('next-steps: mobile view', async ({page}) => {
         settings: defaultSettings({aiEnabled: false, developerMode: true}),
         hash: '#notes/scene-job-request-note'
     });
+    await openContextRail(page);
     await page.waitForSelector('[data-testid="next-step-strip"]', {timeout: 15_000});
     await page.locator('[data-testid^="next-step-card-"]').first().waitFor({timeout: 10_000});
     await snap(page, {
@@ -349,6 +357,7 @@ test('next-steps: drawer opened from strip', async ({page}) => {
         settings: defaultSettings({aiEnabled: false, developerMode: true}),
         hash: '#notes/scene-multi-trigger-note'
     });
+    await openContextRail(page);
     await page.waitForSelector('[data-testid="next-step-strip"]', {timeout: 15_000});
     await page.locator('[data-testid^="next-step-card-"]').first().waitFor({timeout: 10_000});
     

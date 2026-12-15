@@ -132,7 +132,7 @@ The drawer keeps suggestions and history separate from the note, even with no ma
 
 ### note / chat
 
-Encrypted chat for a note contact, in the same rail.
+Encrypted chat for a note contact, opened from the rail as a modal.
 
 ![note / chat](note/chat.png)
 

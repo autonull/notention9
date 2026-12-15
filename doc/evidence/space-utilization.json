@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T20:19:21.227Z",
+  "generatedAt": "2026-12-15T01:48:05.881Z",
   "cases": [
     {
       "id": "notes-empty",
@@ -791,7 +791,7 @@
         "overflowX": 0,
         "stretchDefects": [],
         "emptyState": null,
-        "density": 29.6,
+        "density": 30.8,
         "actions": [
           {
             "label": "Back to notes",
@@ -966,7 +966,7 @@
           "height": 844
         },
         "scrollHeight": 844,
-        "contentRatio": 0.943,
+        "contentRatio": 0.924,
         "wastedSpace": 0,
         "wastedRatio": 0,
         "trailingSpace": 0,
@@ -975,18 +975,30 @@
         "overflowX": 0,
         "stretchDefects": [],
         "emptyState": null,
-        "density": 2.5,
+        "density": 18.8,
         "actions": [
           {
-            "label": "Search notes",
-            "top": 60
+            "label": "All37",
+            "top": 56
           },
           {
-            "label": "View",
-            "top": 62
+            "label": "Tasks7",
+            "top": 56
+          },
+          {
+            "label": "Tags37",
+            "top": 56
+          },
+          {
+            "label": "Trash0",
+            "top": 56
+          },
+          {
+            "label": "Arrange notes: Board, Updated, descendin",
+            "top": 56
           }
         ],
-        "facts": 0
+        "facts": 9
       }
     },
     {

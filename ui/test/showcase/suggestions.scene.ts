@@ -2,6 +2,7 @@ import {test} from '@playwright/test';
 import {seed} from '../support/seed';
 import {snap} from '../support/capture';
 import {isolateNetwork} from '../fixtures/routes';
+import {openContextRail} from '../support/selectors';
 import {defaultSettings, property, Note} from '../fixtures/workspace';
 
 const FIXED_NOW = new Date('2026-10-20T12:00:00.000Z').getTime();
@@ -84,6 +85,7 @@ async function showNextStep(page: any, note: Note) {
         settings: defaultSettings({aiEnabled: false, developerMode: true}),
         hash: `#notes/${note.id}`,
     });
+    await openContextRail(page);
     await page.waitForSelector('[data-testid="next-step-strip"]', {timeout: 15_000});
     await page.locator('[data-testid^="next-step-card-"]').first().waitFor({timeout: 10_000});
 }
