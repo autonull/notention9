@@ -8,7 +8,7 @@ append to it. TODO48 remains the preserved Development Opportunity
 Catalog (untouched). TODO47/TODO46/TODO45 remain frozen earlier
 history.
 
-**Status (#30, 2026-12-15):** All §2.0–§2.7 work is
+**Status (#31, 2026-12-15):** All §2.0–§2.7 work is
 executed and recorded below: notebook-parity surface +
 voice (#1–#6), section rail + quiet cards (#8–#9), icon
 disclosures (#12), UI audit (#13), verify + recapture +
@@ -32,8 +32,9 @@ uniform icon-only arrow; Chat/Connect likewise.**
 **§2.15 (#29): feed-card actions (Apply/Save/Chat) join
 the icon-chip language.** **§2.16 (#30): command palette
 rows carry per-action icons (was one repeated category
-icon per row).** **Open now: user look #4 continues on
-the #30 captures**
+icon per row).** **§2.17 (#31): full verify gate refresh
+— L0–L3 must-pass lanes green (no code change).**
+**Open now: user look #4 continues on the #31 captures**
 (§3; screenshots-only, #18 — no videos unless asked), then
 motion polish only after a positive verdict. Everything
 else waits on real-user sessions (§1.6) or a Gate-3
@@ -94,9 +95,10 @@ comfort pass from re-verdict #3 (§1 row 8); **§2.12 done
 (full-set refresh + detail race fix); **§2.14 done (#28)**
 icon-only match-action arrows from look #4 (§1 row 10);
 **§2.15 done (#29)** feed actions icon-only (§1 row 10 audit);
-**§2.16 done (#30)** palette per-action icons.
+**§2.16 done (#30)** palette per-action icons; **§2.17
+done (#31)** verify gate refresh (no code change).
 **Remaining-work
-order:** user look #4 continues on the #30 captures (§3) →
+order:** user look #4 continues on the #31 captures (§3) →
 motion polish only after a positive verdict. Everything
 else waits until §1 raises a new concern or a §3 row
 unblocks on a human/Gate-3 decision.
@@ -1008,13 +1010,46 @@ icon-free):
   user look #4 continues (§3) on #30 captures — decides
   iconic feel and unblocks motion polish.
 
-## 3. Blocked-on summary (externally blocked rows only — §2.8–§2.16 done #22–#30; next startable step is the user look #4 handoff)
+### 2.17 Full verify gate refresh (priority 1, no code change)
+
+Continuation 2026-12-15 ("Continue"; look #4 pending):
+the last full verify was #15 (§2.6); #26–#30 ran targeted
+proofs only. Re-ran the must-pass `pnpm verify` lanes in
+chunks (box load rose to ~7.8 mid-run; all lanes below
+still green, no latent defect found, nothing fixed
+in-stream):
+
+- **L0:** `lint:fabricated` ✓, purity ✓.
+- **L1 units:** core 1255/1255, agent 29/29, cli 6/6,
+  optimize 319/323 (4 skipped), UI batched 7/7 batches ✓
+  (counts match §6 baseline).
+- **L1 gates:** `eval:match` exit 0 (F1 threshold held),
+  param-visibility exit 0, `uisg check --compile` OK,
+  `pnpm uisg optimize` exit 0 — lane leaves 108
+  generated-churn entries (pre-existing generate
+  non-idempotence, §2.12); cleaned, tree restored.
+- **L2/L3 journeys (uisg run):** capture-and-edit,
+  golden-path, publish-gate, ontology-conflict,
+  capture-and-edit-palette, capture-and-edit-keyboard,
+  next-steps — all PASSED. Run-artifact manifests
+  restored (not committed).
+- **Not run (recorded):** matrix/decide/auto-promote
+  lanes (decision machinery that can mutate variant
+  promotions — not slipped in pre-look-#4; cf. §3
+  Decision-1/5 residuals) and perf budget (preview TTI/
+  INP directional-only on this shared box, §6).
+- **Exit met:** all must-pass lanes green from a clean
+  tree (status verified between lanes). Next: user look
+  #4 continues (§3) on #31 captures — decides iconic
+  feel and unblocks motion polish.
+
+## 3. Blocked-on summary (externally blocked rows only — §2.8–§2.17 done #22–#31; next startable step is the user look #4 handoff)
 
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked TODO49 #60) | per user/session: run shipped flows → Data tab export → `pnpm loop import-journal <artifact>` → `pnpm loop latency` | n>1 distribution before any baseline claim (currently seeded n=1, p50 0.7s) |
 | §1.7 Gate-3 items | Gate-3 decision (none recorded at #101) | record the decision in §4 first | decided scope, then scoped work |
-| §1.8 T5 re-verdict | user re-verdict on fresh **screenshots** (no new videos unless asked, #18) — **verdict #1 2026-12-15 (#17): revise** (demo cuts; §2.8 done #22); **re-verdict #2 (#23): revise again** with directives (§1 row 6: type variation, icon-only New-note, Respond height, match-strength bar, mnemonic icons, fewer borders) — executed as §2.9 (#23), full capture set refreshed (`doc/screenshot/` + `doc/evidence/space/`); §2.10 px→rem (#24, rendering-identical at default root); **re-verdict #3 (#25): better, sufficient to continue development, not yet comfortable/iconic** → comfort pass §2.11 (#25); **§2.12 (#26): primary Respond only when complete + borderless selected row**; **§2.13 (#27): full 48/48 set refreshed post-§2.12 + note/detail race fix**; **look #4 directive (#28): Respond → uniform arrow**; **§2.15 (#29): feed actions icon-only**; **§2.16 (#30): palette per-action icons** | user look #4 continues on #30 captures (full set) → record verdict + pacing/caption notes (TODO49 §1.8 T5 track); development continues regardless | positive verdict recorded before motion polish |
+| §1.8 T5 re-verdict | user re-verdict on fresh **screenshots** (no new videos unless asked, #18) — **verdict #1 2026-12-15 (#17): revise** (demo cuts; §2.8 done #22); **re-verdict #2 (#23): revise again** with directives (§1 row 6: type variation, icon-only New-note, Respond height, match-strength bar, mnemonic icons, fewer borders) — executed as §2.9 (#23), full capture set refreshed (`doc/screenshot/` + `doc/evidence/space/`); §2.10 px→rem (#24, rendering-identical at default root); **re-verdict #3 (#25): better, sufficient to continue development, not yet comfortable/iconic** → comfort pass §2.11 (#25); **§2.12 (#26): primary Respond only when complete + borderless selected row**; **§2.13 (#27): full 48/48 set refreshed post-§2.12 + note/detail race fix**; **look #4 directive (#28): Respond → uniform arrow**; **§2.15 (#29): feed actions icon-only**; **§2.16 (#30): palette per-action icons**; **§2.17 (#31): full verify refresh (L0–L3 green)** | user look #4 continues on #31 captures (full set) → record verdict + pacing/caption notes (TODO49 §1.8 T5 track); development continues regardless | positive verdict recorded before motion polish |
 | §1.8 live second-party coda | T5 verdict on the #81 second-browser coda | record dated verdict: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted TODO49 #52/#55) | revisit only with layout work | control reachable in a 390px journey |
 | Decision-1 resolver keep | a funded shipped consumer | grep obligation at context/profile continuations (re-run #16: `resolveStrategy*` consumers are tests only, zero shipped UI consumers; keep/no-op unchanged) | named consumer + journey, or expiry decision |
@@ -1560,8 +1595,20 @@ Continuation log (this file):
   reviewed. Next: user look #4 continues on #30 captures
   (§3); motion polish only after a positive verdict.
   Gate-3 (§4) untouched.
+- #31 (2026-12-15): user "Continue" (§1 row 10 audit
+  found no further churn candidate — map/trash/template/
+  applied frames audited-kept). Executed §2.17 full
+  verify refresh (last full gate #15): L0 guards ✓,
+  core 1255/agent 29/cli 6/optimize 319/UI batched ✓,
+  eval:match + param-visibility + `uisg check --compile`
+  + `uisg optimize` exit 0 (108 generated-churn entries
+  cleaned), 7 uisg journeys PASSED (manifests restored).
+  Not run: matrix/decide/auto-promote (promotion
+  machinery, pre-look-#4) + perf (directional here).
+  No code change, no latent defect. Next: user look #4
+  continues on #31 captures (§3). Gate-3 (§4) untouched.
 
-## 6. Verification commands (current at #30; counts in TODO49 gate baseline, updated per continuation)
+## 6. Verification commands (current at #31; counts in TODO49 gate baseline, updated per continuation)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
