@@ -8,19 +8,18 @@ append to it. TODO48 remains the preserved Development Opportunity
 Catalog (untouched). TODO47/TODO46/TODO45 remain frozen earlier
 history.
 
-**Status (#13, 2026-12-14):** §2.3 slices 1–2 shipped
+**Status (#15, 2026-12-14):** §2.3 slices 1–2 shipped
 (#8, §1 row 2): the context rail is one list of expanding
 sections with chat in a modal, and match cards are quiet
 rows (title, one-line why, one primary action) with all
 detail behind the disclosure (#9). §2.0 slices 1–3
-and the §2.1 recorded rejection stand (#6). The demo
-recapture owed after both rail slices ran at #10: the
-`demo-2026-12-14` cuts film the shipped section-rail
-+ quiet-card surface as of #10, but #12 icon disclosures
-and #13 audit fixes postdate them — a recapture is owed
-again before the T5 verdict (§2.6, then §3 user verdict);
-everything else waits on a human verdict, real-user
-sessions, or a Gate-3 decision.
+and the §2.1 recorded rejection stand (#6). §2.6 is done
+(#15): full verify passes at HEAD, the demo is recaptured
+(`demo-2026-12-15` local-only cuts film the post-#12/#13
+surface), and gallery + space captures are regenerated —
+the §3 T5 row is blocked only on the user watching the
+cuts and recording the verdict; everything else waits on
+a human verdict, real-user sessions, or a Gate-3 decision.
 The usability discussion (§1) is open: concerns are recorded
 as raised and reprioritize §2 before further engineering.
 Full `pnpm verify` passed end-to-end at #5 (exit 0, 411 s)
@@ -33,7 +32,12 @@ in-stream (§2.3 slice 2 record); #11 re-ran full
 lane also passed individually, counts in the #11 log);
 #12 (§1 row 3) makes sidebar disclosures icon-only (§2.4);
 #13 (§1 row 4) completes the pre-capture UI audit and
-lands its bounded fix set (§2.5).
+lands its bounded fix set (§2.5); #15 executes §2.6
+(verify re-run — attempt #1 surfaced the generateId
+length defect, fixed in-stream; demo + gallery + space
+recapture) and §2.7 (flow.next-steps compilation +
+verify L3 lane, dead useHelpContextual deleted, showcase
+48/48 serial green after the rail-invocation scene fix).
 
 ## 1. Usability concerns (queued discussion)
 
@@ -63,12 +67,11 @@ first, Gemini opt-in only); the 0.8B local-model candidate is
 ## 2. Engineering candidates (priority order)
 
 §2.0 slices 1–3, §2.1 recorded rejection, §2.3 slices 1–2,
-§2.4 icon disclosures, and §2.5 UI audit are all done
-(#1–#13). **Next startable: §2.6** (verify re-run +
-recapture + space captures, prerequisites for the §3 T5
-verdict). §2.7 lists startable hardening/cleanup owed
-since #5/#13. Everything else waits until §1 raises a new
-concern or a §3 row unblocks on a human/Gate-3 decision.
+§2.4 icon disclosures, §2.5 UI audit, §2.6 recapture +
+verify gate, and §2.7 hardening/cleanups are all done
+(#1–#15). Nothing in §2 is startable now: further work
+waits until §1 raises a new concern or a §3 row unblocks
+on a human/Gate-3 decision.
 
 ### 2.0 Notebook-parity default surface (priority 1, from §1)
 
@@ -474,7 +477,34 @@ regenerated (full showcase load-flaky; ride the next
 recapture). Demo recapture still owed before T5 (§3) —
 now first startable item.
 
-### 2.6 Recapture + verify gate (next startable, before T5)
+### 2.6 Recapture + verify gate (done, TODO50 #15)
+
+**Done (#15).** Step 1: full `pnpm verify` exit 0 at HEAD
+(attempt #2; attempt #1 surfaced a latent core defect in-stream
+— unseeded `generateId` produced variable-length ids because
+base36 fractional strings are unpadded, intermittently breaking
+the 20-char snapshot-id contract; `padEnd(10,'0')` + 1000-sample
+length test, `0d00c15b`). Counts: core 1255, agent 29, cli 6,
+optimize 319 (+4 skipped), UI batched pass, L2 capture-and-edit,
+L3 golden-path/publish-gate/ontology-conflict/palette/keyboard/
+next-steps (new lane, §2.7) 6/6, matrix + decide + auto-promote
+pass (`expanded-reason` re-promoted), perf pass (heuristic
+7 ms; LLM fallback 5 ms p50/p95; bundle 302.7 KB; TTI 885 ms;
+INP 30.5 ms). Gate artifacts committed incl. regenerated
+`doc/uisg/scan.json` (lists `DictateButton`); untracked generator
+exhaust cleaned, tracked generated surfaces intact; `uisg check`
+CHECK OK after cleanup. Step 2: demo recaptured into
+`doc/evidence/demo-2026-12-15/` (local-only mp4s): stitched
+50.1 s + clips 41.1/9.0/58.0/75.0 s, all 1440×900@30 (ffprobe);
+frame spot-check shows quiet rows, icon-only Explain, collapsed
+rail sections, flat caption (no backdrop blur). Capture ran
+flaky-retry green (system tour, graph counts "Page crashed"
+under load); the combined capture+stitch invocation interleaves
+projects (stitch ENOENT before clips exist) — stitch re-run alone
+passed, §6 command split accordingly. Step 3: gallery index swap
+(48 screenshots into `doc/screenshot/`, single-run provenance
+after the §2.7 serial re-run) + audit space spec regenerated
+`doc/evidence/space/` + `space-utilization.json` (owed since #13).
 
 Ordered steps (each at its existing gate; no new harness):
 
@@ -488,42 +518,47 @@ Ordered steps (each at its existing gate; no new harness):
    instead of restoring them this time.
 2. **Demo recapture**: `demo-video-capture` +
    `demo-video-stitch` projects into
-   `doc/evidence/demo-2026-12-14/` (local-only mp4s),
+   `doc/evidence/demo-<date>/` (local-only mp4s; #15 used 2026-12-15),
    ffprobe durations/resolution + frame spot-check of the
    icon-toggle + audit-fixed surface (no backdrop blur).
 3. **Space captures**: targeted showcase scenes
    (matching/editor/chat/modals/next-steps/mobile) +
    screenshot index swap into `doc/evidence/space/`
-   (full project is load-flaky, §2.7 — targeted scenes
-   are the fallback until hardened).
+   (full project green serial since #15, §2.7).
 
 Then §3 T5 row is blocked only on the user verdict.
 
-### 2.7 Hardening + carried cleanups (startable candidates)
+### 2.7 Hardening + carried cleanups (all done, TODO50 #15)
 
-- **Showcase project load-hardening**: full
-  `--project=showcase` run is load-fragile (#13: chat
-  scene hit its 120 s timeout at load 15–19, then the
-  dev server died and later scenes cascaded
-  connection-refused). Recheck on a quieter box first;
-  if it reproduces, raise chat-scene waits/timeouts or
-  make seed/relay waits resilient, and confirm the
-  webServer survives a scene timeout. Exit: full
-  showcase project green serial, or a recorded
-  load-caveat with the targeted-scene fallback in §6.
-- **`flow.next-steps` compilation defect** (recorded at
-  #5, still open): `pnpm uisg run flow.next-steps` fails
-  flow compilation (registry journey itself passes via
-  the optimize project). Recheck first (may have been
-  fixed incidentally by #8/#11 skeleton syncs); if
-  reproduced, fix in-stream and add the flow to the
-  verify L3 lane list beside its siblings. Exit:
-  `uisg run flow.next-steps` PASSED.
-- **Dead-code disposition**: `useHelpContextual` (5 s
-  poll interval) is defined and barrel-exported but
-  never called — delete hook + exports, or record a
-  keep decision with its intended consumer. Exit:
-  deleted with `uisg check` OK, or keep-decision logged.
+- **Showcase project load-hardening — RESOLVED (#15):** full
+  `--project=showcase` serial recheck (`SCREENSHOT_WORKERS=1`):
+  first run 36 passed / 12 failed — every failure was
+  next-steps + suggestions scenes waiting for `next-step-strip`
+  visible while the rail is closed by default (stale since #4;
+  matching/gallery/audit scenes already invoke
+  `openContextRail`). Both scenes now invoke the rail before
+  strip waits (`879750c1`); targeted rerun 14/14, then the full
+  project green serial in one invocation: **48/48 passed
+  (3.5 m)** single-run gallery swap (`f74e8d75`). The #13 chat
+  timeout/dev-server cascade did not reproduce serially at
+  load 2–6; no timeout/config change was needed.
+- **`flow.next-steps` compilation defect — FIXED (#15,
+  `cded87f7`):** reproduced on recheck. Root cause: 7
+  hand-authored graph action steps lacked `action` (the
+  compiler requires target + action): `next-steps.apply`,
+  `match-and-respond.open-why`/`respond`,
+  `organize-notes.open-trash`, `network-discover.save`,
+  `backup-restore.export`, `skill-approval.execute` — all
+  button clicks, now `action: click` in `graph.json` +
+  skeleton regen + `flow.next-steps` manifest emitted.
+  `uisg run flow.next-steps` PASSED (retry; first attempt
+  died on box-load dev-server loss, then connection-refused)
+  and the flow is added to the verify L3 lane beside its
+  siblings (green inside the #15 full verify).
+- **Dead-code disposition — DELETED (#15, `cded87f7`):**
+  `useHelpContextual` had zero consumers outside its own
+  barrel exports; hook + `help.ts`/`index.ts` exports
+  deleted, `uisg check` CHECK OK, ui tsc clean.
 - **Accepted non-goals** (do not reopen without a new
   §1 concern): bare spinner on lazy SettingsView load
   (#13), offline map grey-tiles/pins-only fallback
@@ -536,7 +571,7 @@ Then §3 T5 row is blocked only on the user verdict.
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked TODO49 #60) | per user/session: run shipped flows → Data tab export → `pnpm loop import-journal <artifact>` → `pnpm loop latency` | n>1 distribution before any baseline claim (currently seeded n=1, p50 0.7s) |
 | §1.7 Gate-3 items | Gate-3 decision (none recorded at #101) | record the decision in §4 first | decided scope, then scoped work |
-| §1.8 T5 re-verdict | §2.6 recapture of the post-#12/#13 surface, then user watching the cuts (current #10 cuts predate #12/#13; local-only `doc/evidence/demo-2026-12-14/`) | recapture (§2.6), then record dated verdict + pacing/caption notes (TODO49 §1.8 T5 track) | verdict recorded before motion polish |
+| §1.8 T5 re-verdict | user watching the cuts (recapture done #15; local-only `doc/evidence/demo-2026-12-15/`) | watch, then record dated verdict + pacing/caption notes (TODO49 §1.8 T5 track) | verdict recorded before motion polish |
 | §1.8 live second-party coda | T5 verdict on the #81 second-browser coda | record dated verdict: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted TODO49 #52/#55) | revisit only with layout work | control reachable in a 390px journey |
 | Decision-1 resolver keep | a funded shipped consumer | grep obligation at context/profile continuations | named consumer + journey, or expiry decision |
@@ -838,8 +873,41 @@ Continuation log (this file):
   observation (#5/#11/#13). Blocked rows unchanged
   (T5 verdict, §1.6 sessions, Gate-3, coda,
   Decision-1/5 residuals).
+- #15 (2026-12-14): §2.6 + §2.7 executed. §2.7 first
+  (so the verify gate covers final HEAD): dead
+  `useHelpContextual` deleted; `flow.next-steps`
+  compilation defect root-caused to 7 graph action steps
+  missing `action` — all fixed to `click`, skeleton +
+  manifest regen, `uisg run flow.next-steps` PASSED,
+  flow added to verify L3 (a bundle-less run record from a
+  killed wrapper attempt quarantined via `uisg runs
+  --repair`). §2.6 step 1: full `pnpm verify` exit 0
+  (attempt #2; attempt #1 at L0 surfaced the variable-
+  length `generateId` defect — intermittent 19-char ids
+  broke the snapshot-id contract — fixed in-stream
+  `padEnd(10,'0')` + length test). Counts: core 1255,
+  agent 29, cli 6, optimize 319 (+4 skipped), UI batched
+  pass, L2 1/1, L3 6/6 incl. new next-steps lane, matrix/
+  decide/auto-promote pass, perf pass (bundle 302.7 KB,
+  TTI 885 ms, INP 30.5 ms). Gate artifacts committed
+  incl. regenerated `doc/uisg/scan.json` (DictateButton);
+  untracked generator exhaust cleaned. Step 2: demo
+  recaptured `demo-2026-12-15` (stitched 50.1 s; clips
+  41.1/9.0/58.0/75.0 s @1440×900@30; frame spot-check:
+  quiet rows, icon Explain, collapsed sections, flat
+  caption); combined capture+stitch invocation
+  interleaves projects — stitch re-run alone passed.
+  Step 3 + §2.7 showcase: full serial recheck exposed
+  next-steps/suggestions scenes stale since #4 (strip
+  waits under a closed-by-default rail) — scenes now
+  invoke `openContextRail`; targeted 14/14, full project
+  then 48/48 serial green in one invocation (chat scene
+  passed; #13 cascade not reproduced). Gallery index
+  swapped (48) + audit space spec regenerated
+  `doc/evidence/space/`. Next: §3 T5 user verdict only;
+  no §2 item startable.
 
-## 6. Verification commands (current at #13; counts in TODO49 gate baseline, updated per continuation)
+## 6. Verification commands (current at #15; counts in TODO49 gate baseline, updated per continuation)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
