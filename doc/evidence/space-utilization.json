@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T15:48:02.685Z",
+  "generatedAt": "2026-12-15T16:27:39.173Z",
   "cases": [
     {
       "id": "notes-empty",
@@ -12,36 +12,36 @@
           "height": 900
         },
         "scrollHeight": 900,
-        "contentRatio": 0.221,
+        "contentRatio": 0.198,
         "wastedSpace": 0,
         "wastedRatio": 0,
-        "trailingSpace": 231,
-        "contentHeight": 262,
+        "trailingSpace": 241,
+        "contentHeight": 242,
         "root": "main",
         "overflowX": 0,
         "stretchDefects": [],
         "emptyState": {
           "element": "flex flex-col items-center justify-center px-4 py-8 text-cen",
-          "height": 455,
-          "footprint": 0.506
+          "height": 435,
+          "footprint": 0.483
         },
-        "density": 15.3,
+        "density": 16.5,
         "actions": [
           {
             "label": "Type here — it becomes your first note",
-            "top": 493
+            "top": 503
           },
           {
             "label": "Dictate",
-            "top": 499
+            "top": 509
           },
           {
             "label": "Create your first note",
-            "top": 566
+            "top": 576
           },
           {
             "label": "Load sample workspace",
-            "top": 622
+            "top": 624
           }
         ],
         "facts": 0
@@ -79,15 +79,15 @@
           },
           {
             "label": "Move to trash",
-            "top": 120
+            "top": 132
           },
           {
             "label": "Move to trash",
-            "top": 201
+            "top": 213
           },
           {
             "label": "Move to trash",
-            "top": 281
+            "top": 293
           }
         ],
         "facts": 0
@@ -125,15 +125,15 @@
           },
           {
             "label": "Move to trash",
-            "top": 72
+            "top": 84
           },
           {
             "label": "Move to trash",
-            "top": 153
+            "top": 165
           },
           {
             "label": "Move to trash",
-            "top": 233
+            "top": 245
           }
         ],
         "facts": 0
@@ -242,9 +242,9 @@
           "height": 900
         },
         "scrollHeight": 900,
-        "contentRatio": 0.556,
-        "wastedSpace": 172,
-        "wastedRatio": 0.191,
+        "contentRatio": 0.538,
+        "wastedSpace": 188,
+        "wastedRatio": 0.209,
         "trailingSpace": 0,
         "contentHeight": 852,
         "root": "main",
@@ -288,7 +288,7 @@
           "height": 900
         },
         "scrollHeight": 900,
-        "contentRatio": 0.929,
+        "contentRatio": 0.947,
         "wastedSpace": 0,
         "wastedRatio": 0,
         "trailingSpace": 0,
@@ -297,30 +297,30 @@
         "overflowX": 0,
         "stretchDefects": [],
         "emptyState": null,
-        "density": 16.4,
+        "density": 25.8,
         "actions": [
           {
-            "label": "All37",
-            "top": 56
+            "label": "Search notes",
+            "top": 60
           },
           {
-            "label": "Tasks7",
-            "top": 56
+            "label": "View",
+            "top": 62
           },
           {
-            "label": "Tags37",
-            "top": 56
+            "label": "Move to trash",
+            "top": 132
           },
           {
-            "label": "Trash0",
-            "top": 56
+            "label": "Move to trash",
+            "top": 213
           },
           {
-            "label": "Arrange notes: Board, Updated, descendin",
-            "top": 56
+            "label": "Move to trash",
+            "top": 293
           }
         ],
-        "facts": 9
+        "facts": 0
       }
     },
     {
@@ -355,11 +355,11 @@
           },
           {
             "label": "Move to trash",
-            "top": 72
+            "top": 84
           },
           {
             "label": "Back to notes",
-            "top": 0
+            "top": 8
           },
           {
             "label": "Text style",
@@ -380,16 +380,16 @@
           "height": 900
         },
         "scrollHeight": 900,
-        "contentRatio": 0.941,
+        "contentRatio": 0.945,
         "wastedSpace": 0,
         "wastedRatio": 0,
-        "trailingSpace": 6,
-        "contentHeight": 847,
+        "trailingSpace": 2,
+        "contentHeight": 851,
         "root": "main",
         "overflowX": 0,
         "stretchDefects": [],
         "emptyState": null,
-        "density": 54.3,
+        "density": 63.5,
         "actions": [
           {
             "label": "Search settings",
@@ -585,15 +585,15 @@
           },
           {
             "label": "Move to trash",
-            "top": 120
+            "top": 132
           },
           {
             "label": "Move to trash",
-            "top": 201
+            "top": 213
           },
           {
             "label": "Move to trash",
-            "top": 281
+            "top": 293
           }
         ],
         "facts": 0
@@ -631,11 +631,11 @@
           },
           {
             "label": "Move to trash",
-            "top": 72
+            "top": 84
           },
           {
             "label": "Back to notes",
-            "top": 0
+            "top": 8
           },
           {
             "label": "Text style",
@@ -677,15 +677,15 @@
           },
           {
             "label": "Move to trash",
-            "top": 120
+            "top": 132
           },
           {
             "label": "Move to trash",
-            "top": 201
+            "top": 213
           },
           {
             "label": "Move to trash",
-            "top": 281
+            "top": 293
           }
         ],
         "facts": 0
@@ -702,36 +702,36 @@
           "height": 844
         },
         "scrollHeight": 844,
-        "contentRatio": 0.235,
+        "contentRatio": 0.211,
         "wastedSpace": 0,
         "wastedRatio": 0,
-        "trailingSpace": 267,
-        "contentHeight": 262,
+        "trailingSpace": 277,
+        "contentHeight": 242,
         "root": "main",
         "overflowX": 0,
         "stretchDefects": [],
         "emptyState": {
           "element": "flex flex-col items-center justify-center px-4 py-8 text-cen",
-          "height": 327,
-          "footprint": 0.387
+          "height": 307,
+          "footprint": 0.364
         },
-        "density": 15.3,
+        "density": 16.5,
         "actions": [
           {
             "label": "Type here — it becomes your first note",
-            "top": 401
+            "top": 411
           },
           {
             "label": "Dictate",
-            "top": 407
+            "top": 417
           },
           {
             "label": "Create your first note",
-            "top": 474
+            "top": 484
           },
           {
             "label": "Load sample workspace",
-            "top": 530
+            "top": 532
           }
         ],
         "facts": 0
@@ -782,20 +782,20 @@
           "height": 844
         },
         "scrollHeight": 844,
-        "contentRatio": 1,
+        "contentRatio": 0.982,
         "wastedSpace": 0,
         "wastedRatio": 0,
         "trailingSpace": 0,
-        "contentHeight": 844,
+        "contentHeight": 838,
         "root": "main",
         "overflowX": 0,
         "stretchDefects": [],
         "emptyState": null,
-        "density": 30.8,
+        "density": 33.4,
         "actions": [
           {
             "label": "Back to notes",
-            "top": 0
+            "top": 8
           },
           {
             "label": "Text style",
@@ -807,11 +807,11 @@
           },
           {
             "label": "Publish",
-            "top": 0
+            "top": 8
           },
           {
             "label": "More actions",
-            "top": 0
+            "top": 8
           }
         ],
         "facts": 0
@@ -828,7 +828,7 @@
           "height": 844
         },
         "scrollHeight": 844,
-        "contentRatio": 0.924,
+        "contentRatio": 0.919,
         "wastedSpace": 0,
         "wastedRatio": 0,
         "trailingSpace": 0,
@@ -920,7 +920,7 @@
           "height": 844
         },
         "scrollHeight": 844,
-        "contentRatio": 0.896,
+        "contentRatio": 0.892,
         "wastedSpace": 0,
         "wastedRatio": 0,
         "trailingSpace": 0,
@@ -929,7 +929,7 @@
         "overflowX": 0,
         "stretchDefects": [],
         "emptyState": null,
-        "density": 31.4,
+        "density": 32.7,
         "actions": [
           {
             "label": "All33",
@@ -966,7 +966,7 @@
           "height": 844
         },
         "scrollHeight": 844,
-        "contentRatio": 0.924,
+        "contentRatio": 0.919,
         "wastedSpace": 0,
         "wastedRatio": 0,
         "trailingSpace": 0,
@@ -1012,20 +1012,20 @@
           "height": 844
         },
         "scrollHeight": 844,
-        "contentRatio": 1,
+        "contentRatio": 0.981,
         "wastedSpace": 0,
         "wastedRatio": 0,
         "trailingSpace": 0,
-        "contentHeight": 844,
+        "contentHeight": 837,
         "root": "main",
         "overflowX": 0,
         "stretchDefects": [],
         "emptyState": null,
-        "density": 22.5,
+        "density": 22.7,
         "actions": [
           {
             "label": "Back to notes",
-            "top": 0
+            "top": 8
           },
           {
             "label": "Text style",
@@ -1037,11 +1037,11 @@
           },
           {
             "label": "Publish",
-            "top": 0
+            "top": 8
           },
           {
             "label": "More actions",
-            "top": 0
+            "top": 8
           }
         ],
         "facts": 0
@@ -1058,16 +1058,16 @@
           "height": 844
         },
         "scrollHeight": 844,
-        "contentRatio": 0.637,
+        "contentRatio": 0.589,
         "wastedSpace": 23,
         "wastedRatio": 0.027,
-        "trailingSpace": 0,
-        "contentHeight": 780,
+        "trailingSpace": 7,
+        "contentHeight": 774,
         "root": "main",
         "overflowX": 0,
         "stretchDefects": [],
         "emptyState": null,
-        "density": 25.6,
+        "density": 31,
         "actions": [
           {
             "label": "ProfileAppearanceLanguage & RegionKeyboa",
@@ -1113,7 +1113,7 @@
         "overflowX": 0,
         "stretchDefects": [],
         "emptyState": null,
-        "density": 24.4,
+        "density": 25.6,
         "actions": [
           {
             "label": "ProfileAppearanceLanguage & RegionKeyboa",
@@ -1136,7 +1136,7 @@
             "top": 259
           }
         ],
-        "facts": 13
+        "facts": 14
       }
     },
     {
@@ -1196,11 +1196,11 @@
           "height": 844
         },
         "scrollHeight": 844,
-        "contentRatio": 0.232,
-        "wastedSpace": 260,
-        "wastedRatio": 0.307,
-        "trailingSpace": 211,
-        "contentHeight": 569,
+        "contentRatio": 0.218,
+        "wastedSpace": 266,
+        "wastedRatio": 0.315,
+        "trailingSpace": 217,
+        "contentHeight": 563,
         "root": "main",
         "overflowX": 0,
         "stretchDefects": [],
@@ -1213,11 +1213,11 @@
           },
           {
             "label": "Skip",
-            "top": 212
+            "top": 218
           },
           {
             "label": "Next",
-            "top": 585
+            "top": 591
           }
         ],
         "facts": 0
@@ -1268,20 +1268,20 @@
           "height": 844
         },
         "scrollHeight": 844,
-        "contentRatio": 1,
+        "contentRatio": 0.981,
         "wastedSpace": 0,
         "wastedRatio": 0,
         "trailingSpace": 0,
-        "contentHeight": 844,
+        "contentHeight": 837,
         "root": "main",
         "overflowX": 0,
         "stretchDefects": [],
         "emptyState": null,
-        "density": 21.3,
+        "density": 21.5,
         "actions": [
           {
             "label": "Back to notes",
-            "top": 0
+            "top": 8
           },
           {
             "label": "Text style",
@@ -1293,11 +1293,11 @@
           },
           {
             "label": "Publish",
-            "top": 0
+            "top": 8
           },
           {
             "label": "More actions",
-            "top": 0
+            "top": 8
           }
         ],
         "facts": 0

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T15:46:27.316Z",
+  "generatedAt": "2026-12-15T16:26:16.524Z",
   "cases": [
     {
       "view": "notes",
@@ -9,14 +9,14 @@
         "primaries": [
           {
             "label": "Create your first note",
-            "top": 566,
+            "top": 576,
             "tabStops": 6,
             "visible": true
           }
         ],
         "duplicateLabels": [],
         "focusableCount": 8,
-        "firstContentTop": 493,
+        "firstContentTop": 503,
         "tabStopsToContent": 4
       }
     },
@@ -25,14 +25,7 @@
       "state": "populated",
       "viewport": "desktop",
       "metrics": {
-        "primaries": [
-          {
-            "label": "New note",
-            "top": 8,
-            "tabStops": 2,
-            "visible": true
-          }
-        ],
+        "primaries": [],
         "duplicateLabels": [],
         "focusableCount": 10,
         "firstContentTop": 60,
@@ -47,7 +40,7 @@
         "primaries": [
           {
             "label": "Publish",
-            "top": 0,
+            "top": 8,
             "tabStops": 7,
             "visible": true
           }
@@ -63,14 +56,7 @@
       "state": "populated",
       "viewport": "desktop",
       "metrics": {
-        "primaries": [
-          {
-            "label": "New note",
-            "top": 8,
-            "tabStops": 2,
-            "visible": true
-          }
-        ],
+        "primaries": [],
         "duplicateLabels": [],
         "focusableCount": 25,
         "firstContentTop": null,
@@ -82,14 +68,7 @@
       "state": "populated",
       "viewport": "desktop",
       "metrics": {
-        "primaries": [
-          {
-            "label": "New note",
-            "top": 8,
-            "tabStops": 2,
-            "visible": true
-          }
-        ],
+        "primaries": [],
         "duplicateLabels": [],
         "focusableCount": 13,
         "firstContentTop": 60,
@@ -103,21 +82,15 @@
       "metrics": {
         "primaries": [
           {
-            "label": "New note",
-            "top": 8,
-            "tabStops": 2,
-            "visible": true
-          },
-          {
             "label": "Month",
-            "top": 178,
+            "top": 162,
             "tabStops": 15,
             "visible": true
           }
         ],
         "duplicateLabels": [],
         "focusableCount": 61,
-        "firstContentTop": 177,
+        "firstContentTop": 161,
         "tabStopsToContent": -1
       }
     },
@@ -126,14 +99,7 @@
       "state": "populated",
       "viewport": "desktop",
       "metrics": {
-        "primaries": [
-          {
-            "label": "New note",
-            "top": 8,
-            "tabStops": 2,
-            "visible": true
-          }
-        ],
+        "primaries": [],
         "duplicateLabels": [],
         "focusableCount": 33,
         "firstContentTop": 108,
@@ -148,7 +114,7 @@
         "primaries": [
           {
             "label": "Publish",
-            "top": 0,
+            "top": 8,
             "tabStops": 7,
             "visible": true
           }
@@ -173,7 +139,7 @@
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 35,
+        "focusableCount": 43,
         "firstContentTop": 48,
         "tabStopsToContent": 6
       }
@@ -224,7 +190,7 @@
         "primaries": [
           {
             "label": "Next",
-            "top": 603,
+            "top": 613,
             "tabStops": 9,
             "visible": true
           }
@@ -240,14 +206,7 @@
       "state": "empty",
       "viewport": "desktop",
       "metrics": {
-        "primaries": [
-          {
-            "label": "New note",
-            "top": 8,
-            "tabStops": 2,
-            "visible": true
-          }
-        ],
+        "primaries": [],
         "duplicateLabels": [],
         "focusableCount": 14,
         "firstContentTop": 60,
@@ -262,7 +221,7 @@
         "primaries": [
           {
             "label": "Publish",
-            "top": 0,
+            "top": 8,
             "tabStops": 7,
             "visible": true
           }
@@ -278,14 +237,7 @@
       "state": "empty",
       "viewport": "desktop",
       "metrics": {
-        "primaries": [
-          {
-            "label": "New note",
-            "top": 8,
-            "tabStops": 2,
-            "visible": true
-          }
-        ],
+        "primaries": [],
         "duplicateLabels": [],
         "focusableCount": 27,
         "firstContentTop": 60,
@@ -300,14 +252,14 @@
         "primaries": [
           {
             "label": "Create your first note",
-            "top": 474,
+            "top": 484,
             "tabStops": 6,
             "visible": true
           }
         ],
         "duplicateLabels": [],
         "focusableCount": 8,
-        "firstContentTop": 401,
+        "firstContentTop": 411,
         "tabStopsToContent": 4
       }
     },
@@ -316,14 +268,7 @@
       "state": "populated",
       "viewport": "mobile",
       "metrics": {
-        "primaries": [
-          {
-            "label": "New note",
-            "top": 8,
-            "tabStops": 2,
-            "visible": true
-          }
-        ],
+        "primaries": [],
         "duplicateLabels": [],
         "focusableCount": 8,
         "firstContentTop": 60,
@@ -338,7 +283,7 @@
         "primaries": [
           {
             "label": "Publish",
-            "top": 0,
+            "top": 8,
             "tabStops": 3,
             "visible": true
           }
@@ -354,14 +299,7 @@
       "state": "populated",
       "viewport": "mobile",
       "metrics": {
-        "primaries": [
-          {
-            "label": "New note",
-            "top": 8,
-            "tabStops": 2,
-            "visible": true
-          }
-        ],
+        "primaries": [],
         "duplicateLabels": [],
         "focusableCount": 16,
         "firstContentTop": null,
@@ -373,14 +311,7 @@
       "state": "populated",
       "viewport": "mobile",
       "metrics": {
-        "primaries": [
-          {
-            "label": "New note",
-            "top": 8,
-            "tabStops": 2,
-            "visible": true
-          }
-        ],
+        "primaries": [],
         "duplicateLabels": [],
         "focusableCount": 12,
         "firstContentTop": 60,
@@ -392,16 +323,9 @@
       "state": "populated",
       "viewport": "mobile",
       "metrics": {
-        "primaries": [
-          {
-            "label": "New note",
-            "top": 8,
-            "tabStops": 2,
-            "visible": true
-          }
-        ],
+        "primaries": [],
         "duplicateLabels": [],
-        "focusableCount": 30,
+        "focusableCount": 31,
         "firstContentTop": null,
         "tabStopsToContent": null
       }
@@ -411,14 +335,7 @@
       "state": "populated",
       "viewport": "mobile",
       "metrics": {
-        "primaries": [
-          {
-            "label": "New note",
-            "top": 8,
-            "tabStops": 2,
-            "visible": true
-          }
-        ],
+        "primaries": [],
         "duplicateLabels": [],
         "focusableCount": 31,
         "firstContentTop": 152,
@@ -433,7 +350,7 @@
         "primaries": [
           {
             "label": "Publish",
-            "top": 0,
+            "top": 8,
             "tabStops": 3,
             "visible": true
           }
@@ -458,7 +375,7 @@
           }
         ],
         "duplicateLabels": [],
-        "focusableCount": 26,
+        "focusableCount": 30,
         "firstContentTop": 0,
         "tabStopsToContent": -1
       }
@@ -487,18 +404,11 @@
       "state": "populated",
       "viewport": "mobile",
       "metrics": {
-        "primaries": [
-          {
-            "label": "Drop a pin to capture a location",
-            "top": 165,
-            "tabStops": 34,
-            "visible": true
-          }
-        ],
+        "primaries": [],
         "duplicateLabels": [],
-        "focusableCount": 35,
-        "firstContentTop": null,
-        "tabStopsToContent": null
+        "focusableCount": 8,
+        "firstContentTop": 60,
+        "tabStopsToContent": 5
       }
     },
     {
@@ -509,7 +419,7 @@
         "primaries": [
           {
             "label": "Next",
-            "top": 585,
+            "top": 591,
             "tabStops": 8,
             "visible": true
           }
@@ -525,14 +435,7 @@
       "state": "empty",
       "viewport": "mobile",
       "metrics": {
-        "primaries": [
-          {
-            "label": "New note",
-            "top": 8,
-            "tabStops": 2,
-            "visible": true
-          }
-        ],
+        "primaries": [],
         "duplicateLabels": [],
         "focusableCount": 12,
         "firstContentTop": 60,
@@ -547,7 +450,7 @@
         "primaries": [
           {
             "label": "Publish",
-            "top": 0,
+            "top": 8,
             "tabStops": 3,
             "visible": true
           }
@@ -563,14 +466,7 @@
       "state": "empty",
       "viewport": "mobile",
       "metrics": {
-        "primaries": [
-          {
-            "label": "New note",
-            "top": 8,
-            "tabStops": 2,
-            "visible": true
-          }
-        ],
+        "primaries": [],
         "duplicateLabels": [],
         "focusableCount": 25,
         "firstContentTop": 60,
