@@ -22,11 +22,12 @@ describe('EditorHeader context toggle (TODO50 #4)', () => {
         const {toggle} = renderHeader({waitingCount: 0});
         expect(toggle.getAttribute('aria-label')).toBe('Context');
         expect(toggle.getAttribute('aria-pressed')).toBe('false');
-        expect(toggle.textContent).toBe('Context');
+        expect(toggle.textContent).toBe('');
+        expect(toggle.getAttribute('title')).toBe('Context');
         expect(toggle.querySelector('[aria-hidden="true"]')).toBeNull();
     });
 
-    it('badges the waiting count and dots while closed; dot clears when open', () => {
+    it('badges the waiting count on the icon while closed', () => {
         const closed = renderHeader({waitingCount: 3});
         expect(closed.toggle.getAttribute('aria-label')).toBe('Context (3)');
         expect(closed.toggle.textContent).toContain('3');
@@ -35,10 +36,11 @@ describe('EditorHeader context toggle (TODO50 #4)', () => {
         expect(closed.onToggleContext).toHaveBeenCalledTimes(1);
     });
 
-    it('keeps the count label but no attention dot while open', () => {
+    it('keeps the count badge while open', () => {
         const {toggle} = renderHeader({isContextOpen: true, waitingCount: 2});
         expect(toggle.getAttribute('aria-label')).toBe('Context (2)');
         expect(toggle.getAttribute('aria-pressed')).toBe('true');
-        expect(toggle.querySelector('[aria-hidden="true"]')).toBeNull();
+        expect(toggle.textContent).toContain('2');
+        expect(toggle.querySelector('[aria-hidden="true"]')).not.toBeNull();
     });
 });

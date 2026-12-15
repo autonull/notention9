@@ -141,10 +141,11 @@ export function DetailChips({note, onEdit, onAdd, readOnly = false, className = 
                         if (event.detail === 0) onAdd();
                     }}
                     data-testid="page-add-detail"
-                    className="inline-flex h-6 items-center gap-1 rounded-md px-2 text-[11px] font-medium text-[var(--app-faint)] transition-colors hover:bg-[var(--app-hover)] hover:text-[var(--app-text-secondary)]"
+                    aria-label="Add detail"
+                    title="Add detail"
+                    className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--app-faint)] transition-colors hover:bg-[var(--app-hover)] hover:text-[var(--app-text-secondary)]"
                 >
-                    <PlusIcon className="h-3 w-3"/>
-                    Add detail
+                    <PlusIcon className="h-3.5 w-3.5"/>
                 </button>
             )}
         </div>

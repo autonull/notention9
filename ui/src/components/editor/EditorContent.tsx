@@ -115,10 +115,11 @@ export function EditorContent({
                                             type="button"
                                             data-testid="describe-it"
                                             onClick={onDescribe}
-                                            className="inline-flex h-6 items-center gap-1.5 rounded-md px-1.5 text-[12px] font-medium text-[var(--app-muted)] transition-colors hover:bg-[var(--app-hover)] hover:text-[var(--app-text)]"
+                                            aria-label="Describe it"
+                                            title="Describe it"
+                                            className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--app-muted)] transition-colors hover:bg-[var(--app-hover)] hover:text-[var(--app-text)]"
                                         >
                                             <LightBulbIcon className="h-3.5 w-3.5"/>
-                                            Describe it
                                         </button>
                                     )}
                                     <TagInput

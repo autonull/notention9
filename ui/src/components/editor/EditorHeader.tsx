@@ -1,5 +1,5 @@
 import React from 'react';
-import {ArrowLeftIcon} from '../ui/icons';
+import {ArrowLeftIcon, PanelRightIcon} from '../ui/icons';
 import {IconButton} from '../ui/Button';
 import {EditorControls} from './EditorControls';
 import {FormatMenu} from './FormatMenu';
@@ -81,15 +81,13 @@ export function EditorHeader({
                         onClick={onToggleContext}
                         aria-pressed={isContextOpen}
                         aria-label={waitingCount > 0 ? `Context (${waitingCount})` : 'Context'}
+                        title="Context"
                         data-testid="context-toggle"
-                        className="relative inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-[12px] font-medium text-[var(--app-muted)] transition-colors hover:bg-[var(--app-hover)] hover:text-[var(--app-text)]"
+                        className="relative inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--app-muted)] transition-colors hover:bg-[var(--app-hover)] hover:text-[var(--app-text)]"
                     >
-                        Context
+                        <PanelRightIcon className="h-4 w-4"/>
                         {waitingCount > 0 && (
-                            <span className="text-[11px] tabular-nums text-[var(--app-faint)]">{waitingCount}</span>
-                        )}
-                        {!isContextOpen && waitingCount > 0 && (
-                            <span className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-[var(--app-accent)]" aria-hidden="true"/>
+                            <span aria-hidden="true" className="absolute -right-0.5 -top-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--app-accent)] px-1 text-[10px] font-semibold leading-none text-white">{waitingCount}</span>
                         )}
                     </button>
                 )}

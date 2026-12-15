@@ -14,7 +14,7 @@ import type {UseNextStepsReturn} from '../../hooks/useNextSteps';
 import {Button} from '../ui/Button';
 import {Input} from '../ui/Input';
 import {Modal} from '../ui/Modal';
-import {ArrowRightIcon, ChevronRightIcon, SendIcon, SparklesIcon} from '../ui/icons';
+import {ArrowRightIcon, ChatIcon, ChevronRightIcon, SendIcon, SparklesIcon} from '../ui/icons';
 import {cn} from '../../utils/ui';
 import {NextStepStrip} from '../next-steps';
 import {MatchItem} from '../match/MatchItem';
@@ -68,7 +68,7 @@ function RailSectionHeader({id, label, count, open, onToggle}: {
             className="flex w-full items-center gap-1.5 px-3 py-2.5 text-left transition-colors hover:bg-[var(--app-hover)]"
         >
             <ChevronRightIcon className={cn('h-3.5 w-3.5 shrink-0 text-[var(--app-faint)] transition-transform', open && 'rotate-90')}/>
-            <span className="text-[13px] font-medium text-[var(--app-text-secondary)]">{label}</span>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--app-muted)]">{label}</span>
             {count !== undefined && count > 0 && (
                 <span className="text-[11px] tabular-nums text-[var(--app-muted)]">{count}</span>
             )}
@@ -376,7 +376,8 @@ export function NoteContextRail({
                     onClick={() => setChatOpen(true)}
                     className="flex w-full items-center gap-1.5 px-3 py-2.5 text-left transition-colors hover:bg-[var(--app-hover)]"
                 >
-                    <span className="text-[13px] font-medium text-[var(--app-text-secondary)]">Chat</span>
+                    <ChatIcon className="h-3.5 w-3.5 shrink-0 text-[var(--app-faint)]"/>
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--app-muted)]">Chat</span>
                     <span className="min-w-0 flex-1 truncate text-[11px] text-[var(--app-muted)]">{chatSubtitle}</span>
                     <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[var(--app-faint)]"/>
                 </button>

@@ -202,7 +202,7 @@ test.describe('Next Steps E2E', () => {
         await page.locator('[data-testid^="next-step-card-"]').first().locator('button:has-text("Add")').click();
 
         await expect(page.getByPlaceholder('Key (e.g. price)')).toHaveValue('budget');
-        await expect(page.getByText('Add detail')).toBeVisible();
+        await expect(page.getByRole('dialog', {name: 'Edit detail'})).toBeVisible();
     });
 
     test('layout: the next step lives in the note context rail', async ({page}) => {

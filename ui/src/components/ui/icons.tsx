@@ -102,6 +102,7 @@ export { HorizontalRuleIcon } from './icons/HorizontalRuleIcon';
 export { HelpIcon } from './icons/HelpIcon';
 export { SearchSparkleIcon } from './icons/SearchSparkleIcon';
 export { SidebarIcon } from './icons/SidebarIcon';
+export { PanelRightIcon } from './icons/PanelRightIcon';
 export { DownloadIcon } from './icons/DownloadIcon';
 export { ClockIcon } from './icons/ClockIcon';
 export { CurrencyDollarIcon } from './icons/CurrencyDollarIcon';
