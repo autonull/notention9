@@ -8,7 +8,7 @@ append to it. TODO48 remains the preserved Development Opportunity
 Catalog (untouched). TODO47/TODO46/TODO45 remain frozen earlier
 history.
 
-**Status (#44, 2026-12-15):** All §2.0–§2.7 work is
+**Status (#45, 2026-12-15):** All §2.0–§2.7 work is
 executed and recorded below: notebook-parity surface +
 voice (#1–#6), section rail + quiet cards (#8–#9), icon
 disclosures (#12), UI audit (#13), verify + recapture +
@@ -73,7 +73,11 @@ capture refreshed.** **§2.29
 connect-identity frame refreshed post-§2.27.**
 **§2.30 (#44): full verify refresh post-§2.26–29 —
 L0–L3 must-pass lanes green, no code change.**
-**Open now: user look #4 continues on the #44 captures**
+**§2.31 (#45): editor page-header tools (add-detail,
+dictate, Describe-it, tag-add, suggest-tags) were bare
+h-6 glyphs beside the bordered detail/tag pills —
+now secondary chips at rest, same tokens.**
+**Open now: user look #4 continues on the #45 captures**
 (§3; screenshots-only, #18 — no videos unless asked), then
 motion polish only after a positive verdict. Everything
 else waits on real-user sessions (§1.6) or a Gate-3
@@ -150,9 +154,11 @@ icon chips + stale-frame refresh; **§2.28 done (#42)**
 restore glyph semantics (uturn-left) + permanent-delete
 tint; **§2.29 done (#43)** shortcut-label wrap + stale
 connect-identity refresh; **§2.30 done (#44)** verify
-refresh post-§2.26–29 (no code change).
+refresh post-§2.26–29 (no code change); **§2.31 done
+(#45)** editor-header tool chips (add-detail/dictate/
+Describe-it/tag-add/suggest-tags secondary at rest).
 **Remaining-work
-order:** user look #4 continues on the #44 captures (§3) →
+order:** user look #4 continues on the #45 captures (§3) →
 motion polish only after a positive verdict. Everything
 else waits until §1 raises a new concern or a §3 row
 unblocks on a human/Gate-3 decision.
@@ -1510,13 +1516,68 @@ the last full verify was #37 (§2.23), before the
   on the #44 captures — decides iconic feel and
   unblocks motion polish.
 
-## 3. Blocked-on summary (externally blocked rows only — §2.8–§2.30 done #22–#44; next startable step is the user look #4 handoff)
+### 2.31 Editor-header tools join the chip language (priority 1, from §1 row 10 audit)
+
+Continuation 2026-12-15 ("Continue implementing the
+TODO50 plan"; look #4 pending): audit of the #44
+captures found one surface still speaking the old
+bare-glyph language — the note page-header tool row
+under the title (editor/compose frames): add-detail
+`+`, dictate mic, Describe-it bulb, tag-add `+`, and
+suggest-tags sparkles were bare h-6 glyphs with
+hover-only backgrounds, reading as stray characters
+beside the bordered raised detail/tag pills they sit
+among. Same defect class closed for match (§2.14),
+feed (§2.15/§2.27), and extraction (§2.27) actions;
+the editor header was missed.
+
+- **Fix (rest-state classes only; testids, aria,
+  tooltips, and pointer handlers unchanged):** all
+  five become secondary chips at rest —
+  `border-[var(--app-line)] bg-[var(--app-raised)]`
+  with strong-line/hover on hover, muted glyph at
+  rest (was faint on the `+`/sparkles buttons) —
+  tokens identical to the adjacent detail pills
+  (`PageSurface.tsx` DetailChips add,
+  `EditorContent.tsx` Describe-it, `TagInput.tsx`
+  tag-add + collapsed suggest-tags,
+  `DictateButton.tsx` resting/listening). Chip
+  height stays h-6, matching the data pills in the
+  same row (Button `xs` is h-7 — two heights in one
+  row; IconButton forces `aria-pressed`, wrong for
+  plain actions).
+- **Audited-kept:** in-input adornments stay bare —
+  expanded TagInput suggest-tags sparkles inside the
+  tag text field (DictateButton in the first-note
+  capture field now reads as an inset chip, accepted
+  in the refreshed empty frame); the `#` TagIcon is
+  a section marker, not a control; NEXT-strip/card
+  `?`/dismiss glyphs stay tertiary inside their
+  already-raised strip/card (chip-in-chip noise);
+  app top-bar tools (Aa/rail/kebab) are global
+  chrome, not this row.
+- **Evidence:** showcase 27/27 refreshed (editor ×6,
+  note ×5, matching, next-steps ×8, suggestions ×6,
+  notes-empty; gallery 48) — header row now shows
+  chip tools at pill height in compose/detail frames.
+- **Gates:** UI tsc 0; DictateButton units 4/4; UI
+  batched 7/7; `pnpm uisg check` OK;
+  `lint:fabricated` OK; journeys capture-and-edit
+  1/1, capture-and-edit-keyboard + voice-capture
+  4/4. No other verify lanes re-run (class-only
+  change; full refresh was #44).
+- **Exit met:** editor-header tools speak the same
+  chip language as every other run surface. Next:
+  user look #4 continues (§3) on the #45 captures —
+  decides iconic feel and unblocks motion polish.
+
+## 3. Blocked-on summary (externally blocked rows only — §2.8–§2.31 done #22–#45; next startable step is the user look #4 handoff)
 
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked TODO49 #60) | per user/session: run shipped flows → Data tab export → `pnpm loop import-journal <artifact>` → `pnpm loop latency` | n>1 distribution before any baseline claim (currently seeded n=1, p50 0.7s) |
 | §1.7 Gate-3 items | Gate-3 decision (none recorded at #101) | record the decision in §4 first | decided scope, then scoped work |
-| §1.8 T5 re-verdict | user re-verdict on fresh **screenshots** (no new videos unless asked, #18) — **verdict #1 2026-12-15 (#17): revise** (demo cuts; §2.8 done #22); **re-verdict #2 (#23): revise again** with directives (§1 row 6: type variation, icon-only New-note, Respond height, match-strength bar, mnemonic icons, fewer borders) — executed as §2.9 (#23), full capture set refreshed (`doc/screenshot/` + `doc/evidence/space/`); §2.10 px→rem (#24, rendering-identical at default root); **re-verdict #3 (#25): better, sufficient to continue development, not yet comfortable/iconic** → comfort pass §2.11 (#25); **§2.12 (#26): primary Respond only when complete + borderless selected row**; **§2.13 (#27): full 48/48 set refreshed post-§2.12 + note/detail race fix**; **look #4 directive (#28): Respond → uniform arrow**; **§2.15 (#29): feed actions icon-only**; **§2.16 (#30): palette per-action icons**; **§2.17 (#31): full verify refresh (L0–L3 green)**; **§2.18 (#32): space 38/38 + idle strobe clean**; **§2.19 (#33): full showcase set refreshed post-§2.14–16 (48/48; context/replies arrows, map pins post race fix)**; **§2.20 (#34): icon-only aria-label audit fix (title-only tail closed)**; **§2.21 (#35): a11y lanes refreshed (axe 10/10, next-steps-a11y 4/4, guided-help 42/42)**; **§2.22 (#36): perf-budget lane with preview green (TTI 519 ms, INP 30 ms, bundle 305 KB)**; **§2.23 (#37): full verify refresh post-§2.20 (L0–L3 green in chunks)**; **§2.24 (#38): full journeys+mobile suite green in serial chunks (2 stale specs fixed: export-import empty-state assert, skip-link body-focus origin)**; **§2.25 (#39): optimize journeys lane green (help seed, keyboard registry entry, 17 orphan skeleton files deleted)**; **§2.26 (#40): rail action-row consolidation (match actions on title row, strength row full-width) + NEXT apply neutral (accent = strength data only), 11 rail frames refreshed**; **§2.27 (#41): feed actions + extraction accept/reject are secondary icon chips (feed rides chip row); stale suggestions/chat frames refreshed post-§2.26**; **§2.28 (#42): restore glyph = uturn-left (was rotated copy icon = Save/fork elsewhere), permanent-delete error tint at rest, DataTab trash icon fixed**; **§2.29 (#43): HelpShortcutCard labels wrap (were truncating in 3-col grid); stale connect-identity frame refreshed post-§2.27**; **§2.30 (#44): full verify refresh post-§2.26–29 (L0–L3 must-pass green, no code change)** | user look #4 continues on #44 captures (rail/feed/extraction/suggestions/trash/explore frames refreshed #40–#43; remaining frames audited current at #33 surfaces) → record verdict + pacing/caption notes (TODO49 §1.8 T5 track); development continues regardless | positive verdict recorded before motion polish |
+| §1.8 T5 re-verdict | user re-verdict on fresh **screenshots** (no new videos unless asked, #18) — **verdict #1 2026-12-15 (#17): revise** (demo cuts; §2.8 done #22); **re-verdict #2 (#23): revise again** with directives (§1 row 6: type variation, icon-only New-note, Respond height, match-strength bar, mnemonic icons, fewer borders) — executed as §2.9 (#23), full capture set refreshed (`doc/screenshot/` + `doc/evidence/space/`); §2.10 px→rem (#24, rendering-identical at default root); **re-verdict #3 (#25): better, sufficient to continue development, not yet comfortable/iconic** → comfort pass §2.11 (#25); **§2.12 (#26): primary Respond only when complete + borderless selected row**; **§2.13 (#27): full 48/48 set refreshed post-§2.12 + note/detail race fix**; **look #4 directive (#28): Respond → uniform arrow**; **§2.15 (#29): feed actions icon-only**; **§2.16 (#30): palette per-action icons**; **§2.17 (#31): full verify refresh (L0–L3 green)**; **§2.18 (#32): space 38/38 + idle strobe clean**; **§2.19 (#33): full showcase set refreshed post-§2.14–16 (48/48; context/replies arrows, map pins post race fix)**; **§2.20 (#34): icon-only aria-label audit fix (title-only tail closed)**; **§2.21 (#35): a11y lanes refreshed (axe 10/10, next-steps-a11y 4/4, guided-help 42/42)**; **§2.22 (#36): perf-budget lane with preview green (TTI 519 ms, INP 30 ms, bundle 305 KB)**; **§2.23 (#37): full verify refresh post-§2.20 (L0–L3 green in chunks)**; **§2.24 (#38): full journeys+mobile suite green in serial chunks (2 stale specs fixed: export-import empty-state assert, skip-link body-focus origin)**; **§2.25 (#39): optimize journeys lane green (help seed, keyboard registry entry, 17 orphan skeleton files deleted)**; **§2.26 (#40): rail action-row consolidation (match actions on title row, strength row full-width) + NEXT apply neutral (accent = strength data only), 11 rail frames refreshed**; **§2.27 (#41): feed actions + extraction accept/reject are secondary icon chips (feed rides chip row); stale suggestions/chat frames refreshed post-§2.26**; **§2.28 (#42): restore glyph = uturn-left (was rotated copy icon = Save/fork elsewhere), permanent-delete error tint at rest, DataTab trash icon fixed**; **§2.29 (#43): HelpShortcutCard labels wrap (were truncating in 3-col grid); stale connect-identity frame refreshed post-§2.27**; **§2.30 (#44): full verify refresh post-§2.26–29 (L0–L3 must-pass green, no code change)**; **§2.31 (#45): editor-header tools (add-detail/dictate/Describe-it/tag-add/suggest-tags) secondary chips at rest — bare-glyph row closed, 27 frames refreshed** | user look #4 continues on #45 captures (editor-header frames refreshed #45; rail/feed/extraction/suggestions/trash/explore frames refreshed #40–#43; remaining frames audited current at #33 surfaces) → record verdict + pacing/caption notes (TODO49 §1.8 T5 track); development continues regardless | positive verdict recorded before motion polish |
 | §1.8 live second-party coda | T5 verdict on the #81 second-browser coda | record dated verdict: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted TODO49 #52/#55) | revisit only with layout work | control reachable in a 390px journey |
 | Decision-1 resolver keep | a funded shipped consumer | grep obligation at context/profile continuations (re-run #16: `resolveStrategy*` consumers are tests only, zero shipped UI consumers; keep/no-op unchanged) | named consumer + journey, or expiry decision |
@@ -2229,8 +2290,22 @@ Continuation log (this file):
   No code change, no latent defect. Next: user look
   #4 continues on #44 captures (§3); motion polish
   only after a positive verdict. Gate-3 (§4) untouched.
+- #45 (2026-12-15): user "Continue implementing the
+  TODO50 plan" (look #4 pending). Executed §2.31
+  editor-header tool chips: add-detail/dictate/
+  Describe-it/tag-add/suggest-tags (collapsed) h-6
+  bare glyphs → secondary chips at rest (border+
+  raised, data-pill tokens; handlers/testids/aria
+  unchanged). Audited-kept: in-input sparkles, `#`
+  marker, NEXT tertiary glyphs, app top-bar. Gates:
+  tsc 0, DictateButton 4/4, UI batched 7/7,
+  `uisg check` OK, lint:fabricated OK, journeys 5/5
+  (capture-and-edit 1/1, voice+keyboard 4/4),
+  showcase 27/27 (gallery 48). Next: user look #4
+  continues on #45 captures (§3); motion polish only
+  after a positive verdict. Gate-3 (§4) untouched.
 
-## 6. Verification commands (current at #44; counts in TODO49 gate baseline, updated per continuation)
+## 6. Verification commands (current at #45; counts in TODO49 gate baseline, updated per continuation)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
