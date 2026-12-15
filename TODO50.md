@@ -8,7 +8,7 @@ append to it. TODO48 remains the preserved Development Opportunity
 Catalog (untouched). TODO47/TODO46/TODO45 remain frozen earlier
 history.
 
-**Status (#23, 2026-12-15):** All §2.0–§2.7 work is
+**Status (#26, 2026-12-15):** All §2.0–§2.7 work is
 executed and recorded below: notebook-parity surface +
 voice (#1–#6), section rail + quiet cards (#8–#9), icon
 disclosures (#12), UI audit (#13), verify + recapture +
@@ -22,7 +22,10 @@ proportional-units pass followed (§2.10, #24 — px→rem,
 rendering-identical at default root). **User re-verdict #3
 (#25): better, sufficient to continue development, but not
 yet the comfortable/iconic feel** → comfort pass as §2.11
-(#25). **Open now: user look #4 on the #25 captures**
+(#25). **§2.12 (#26, user-directed continuation): accent
+means something — primary Respond only for complete
+matches, borderless selected list row.** **Open now: user
+look #4 on the #26 captures**
 (§3; screenshots-only, #18 — no videos unless asked), then
 motion polish only after a positive verdict. Everything
 else waits on real-user sessions (§1.6) or a Gate-3
@@ -39,10 +42,10 @@ counts in the §5 log, gate baseline in TODO49.
 
 Raised by the user 2026-12-14 ("fundamental usability
 concerns"), deferred until this successor was drafted so
-decisions land in a lean file. **Discussion open:** eight
+decisions land in a lean file. **Discussion open:** nine
 concerns are recorded and confirmed below (rows 1–4 executed:
 §2.0, §2.3, §2.4, §2.5; row 5 executed: §2.8; row 6 executed:
-§2.9; row 7 executed: §2.10; row 8 executed: §2.11);
+§2.9; row 7 executed: §2.10; row 8 executed: §2.11; row 9 executed: §2.12);
 further concerns are expected and reprioritize §2 first. Record each as raised (date, concern, decision,
 affected section) and reprioritize §2 from the outcomes
 before starting further engineering.
@@ -58,6 +61,7 @@ before starting further engineering.
 | 2026-12-15 | User T5 re-verdict #2 on the #22 captures: vary font sizes more to focus attention; "New Note" should be icon-only (smaller, less distracting); "Respond" button too tall/wasteful; "Matched … requirements" clunky — consider a small inline bar chart of relative match strength; too few icons/emojis as familiarizable mnemonics; remove unnecessary borders for visual simplicity — variation only to convey visualized data, not arbitrary theming ("form follows function"). | **Confirmed 2026-12-15: executed as §2.9 (#23).** Root cause for Respond found: unconditional `.touch-target-48` in `index.css` forced ≥48px on every Button on desktop (defeating token sizes since forever; theme.css coarse-only rule documented the intent) — scoped to coarse pointers. New-note icon-only everywhere; strength segmented-tick bar replaces the matched-requirements sentence (full sentence sr-only); type hierarchy stepped (list titles 14px, match titles 13px semibold text); mnemonic icons added (rail section tabs, all 18 settings tabs); borders removed where bg already separates (match cards, explanation panels, NEXT strip/card) and kept only where they carry data (stale dashed state, error/warning boxes, chip token edges, search fields). Icons over emojis: the icon set is the consistent mnemonic system; emoji rendering varies by platform. | New §2.9 record; T5 re-verdict #3 owed on #23 captures (§3) |
 | 2026-12-15 | Can pixel measurements be eliminated entirely, relying only on proportional sizing? | **Confirmed 2026-12-15: executed as §2.10 (#24).** Answer with one recorded boundary: shipped UI is now px-free as design values — Tailwind spacing was already rem; font sizes move to a `@theme` rem scale (`text-ui-*` utilities), arbitrary lengths and CSS lengths convert px→rem (media queries→em), theme radius tokens/schema likewise. Irreducible px remains only where px is the API, not a design choice: runtime-measured JS values (swipe transform, Toast gap prop, scrollHeight assignment), canvas/leaflet internals, SVG viewBox/attrs, unitless stroke widths; tests/dev/legacy-generated surfaces are not shipped UI (promoted generated surfaces regenerated from swept templates). Rendering is identical at the default 16px root (÷16 conversions are exact); everything now scales with the user's root font-size. | New §2.10 record; T5 re-verdict #3 owed (§3) |
 | 2026-12-15 | User re-verdict #3 on the #23/#24 captures: looks better, but still doesn't feel comfortable enough — can't quite pinpoint it. Sufficient for continuing development; feels like an opportunity remains to truly capture the streamlined, classic, iconic Notention experience. | **Confirmed 2026-12-15: development continues; comfort pass executed as §2.11 (#25) from capture audit.** Named discomforts (audit of editor/matching/board/chat/palette frames): editor measure 88ch ≈92 chars/line (not page-like); board/grid cards still boxed while rail cards went borderless (#23) — two card languages; strength ticks timid at capture scale; rail cards cramped (p-2.5) against the airy editor. Fixes: measure 68ch, grid cards borderless (selected=ring, very-low-priority dashed kept as state), ticks h-2/w-3 + fraction stepped up, card padding p-3. Audited-kept: modal borders (elevation is functional), raised-at-rest cards (muddies light theme — padding instead), chat/palette surfaces (already comfortable). Motion polish still waits on the next user look (§3). | New §2.11 record; user look #4 next (§3) |
+| 2026-12-15 | User directed continuation of TODO50 implementation while look #4 (§3) pending. | **Confirmed 2026-12-15: §2.12 executed from re-audit of the #25 captures.** Named incoherences: generated match cards made every partial match primary-blue while the hand card never did (accent carried no data); selected list row still boxed while board/rail cards went borderless (#23/#25). Fixes: primary Respond only when complete (matched ≥ required), partial = secondary (hand + generated + template); selected row borderless (raised surface + accent bar carry selection). Motion polish still gated on look #4 (§3). | New §2.12 record; user look #4 on #26 captures next (§3) |
 
 
 Standing context the discussion inherits (from TODO49, not
@@ -75,8 +79,10 @@ verify gate, and §2.7 hardening/cleanups are all done
 (#1–#16). **§2.8 refinement done (#17–#22); §2.9 done
 (#23)** from T5 re-verdict #2 (§1 row 6); **§2.10 done
 (#24)** proportional units (§1 row 7); **§2.11 done (#25)**
-comfort pass from re-verdict #3 (§1 row 8). **Remaining-work
-order:** user look #4 on the #25 captures (§3) →
+comfort pass from re-verdict #3 (§1 row 8); **§2.12 done
+(#26)** accent-means-complete + borderless selected row
+(§1 row 9). **Remaining-work
+order:** user look #4 on the #26 captures (§3) →
 motion polish only after a positive verdict. Everything
 else waits until §1 raises a new concern or a §3 row
 unblocks on a human/Gate-3 decision.
@@ -833,13 +839,50 @@ four concrete discomforts; fixed boundedly:
   board tiles, stronger ticks). Next: user look #4 (§3) —
   decides iconic feel and unblocks motion polish.
 
-## 3. Blocked-on summary (externally blocked rows only — §2.8–§2.11 done #22–#25; next startable step is the user look #4 handoff)
+### 2.12 Accent means something — one emphasis language (priority 1, from §1 row 9)
+
+User-directed continuation 2026-12-15 while look #4 (§3)
+pending: re-audit of the #25 captures named two remaining
+incoherences; fixed boundedly:
+
+- **Match action emphasis = data:** hand MatchItem Respond
+  was always secondary; generated MatchCard/MatchItem always
+  primary — every 1/3 partial match shouted blue in the rail
+  capture. Now primary only when complete
+  (`requiredCount > 0 && matchedCount >= requiredCount`, the
+  same counts as the strength ticks); partial → secondary.
+  Hand component + both generated surfaces + template mirror
+  (full `pnpm optimize:generate` is non-idempotent — 106
+  stray files on a clean tree, verified this continuation;
+  hand-mirror per #23–#25 pattern).
+- **Selected list row borderless:** the selected row carried
+  a `--app-line` border box while unselected rows are
+  borderless (the #23/#25 card-language split, last surface);
+  now transparent border on all rows — raised surface +
+  accent bar carry selection. Grid-variant row helper
+  aligned to `NoteGridItem` (selected = ring, very-low =
+  dashed border only).
+- Audited/kept: board right-edge column clip (kanban scroll
+  convention; the fit variant exists), NEXT-strip primary
+  (singular next action — correctly the one blue thing),
+  `note/detail` capture (targeted re-runs race editor load
+  and shoot "Loading editor…" — prior capture restored; the
+  matching capture evidences editor + list).
+- **Exit met:** tsc clean, `uisg check` OK, targeted units
+  29/29 (hand + generated, incl. 5 new emphasis assertions),
+  journeys 35/35 (golden-path/organize/axe + match-and-respond
+  and context-rail mobile), matching capture reviewed (only
+  the 3/3 match's Respond is blue). Next: user look #4 (§3)
+  on #26 captures — decides iconic feel and unblocks motion
+  polish.
+
+## 3. Blocked-on summary (externally blocked rows only — §2.8–§2.12 done #22–#26; next startable step is the user look #4 handoff)
 
 | Item | Blocked on | Next action | Exit |
 |---|---|---|---|
 | §1.6 latency baseline | human real-user sessions (probe path unblocked TODO49 #60) | per user/session: run shipped flows → Data tab export → `pnpm loop import-journal <artifact>` → `pnpm loop latency` | n>1 distribution before any baseline claim (currently seeded n=1, p50 0.7s) |
 | §1.7 Gate-3 items | Gate-3 decision (none recorded at #101) | record the decision in §4 first | decided scope, then scoped work |
-| §1.8 T5 re-verdict | user re-verdict on fresh **screenshots** (no new videos unless asked, #18) — **verdict #1 2026-12-15 (#17): revise** (demo cuts; §2.8 done #22); **re-verdict #2 (#23): revise again** with directives (§1 row 6: type variation, icon-only New-note, Respond height, match-strength bar, mnemonic icons, fewer borders) — executed as §2.9 (#23), full capture set refreshed (`doc/screenshot/` + `doc/evidence/space/`); §2.10 px→rem (#24, rendering-identical at default root); **re-verdict #3 (#25): better, sufficient to continue development, not yet comfortable/iconic** → comfort pass §2.11 (#25) | user look #4 on #25 captures (editor measure, board tiles, ticks) → record verdict + pacing/caption notes (TODO49 §1.8 T5 track); development continues regardless | positive verdict recorded before motion polish |
+| §1.8 T5 re-verdict | user re-verdict on fresh **screenshots** (no new videos unless asked, #18) — **verdict #1 2026-12-15 (#17): revise** (demo cuts; §2.8 done #22); **re-verdict #2 (#23): revise again** with directives (§1 row 6: type variation, icon-only New-note, Respond height, match-strength bar, mnemonic icons, fewer borders) — executed as §2.9 (#23), full capture set refreshed (`doc/screenshot/` + `doc/evidence/space/`); §2.10 px→rem (#24, rendering-identical at default root); **re-verdict #3 (#25): better, sufficient to continue development, not yet comfortable/iconic** → comfort pass §2.11 (#25); **§2.12 (#26): primary Respond only when complete + borderless selected row** | user look #4 on #26 captures (match emphasis, editor measure, board tiles) → record verdict + pacing/caption notes (TODO49 §1.8 T5 track); development continues regardless | positive verdict recorded before motion polish |
 | §1.8 live second-party coda | T5 verdict on the #81 second-browser coda | record dated verdict: keep / revise / retire the coda | verdict recorded before motion polish |
 | Decision-5 layout-fixed residual | a layout change (accepted TODO49 #52/#55) | revisit only with layout work | control reachable in a 390px journey |
 | Decision-1 resolver keep | a funded shipped consumer | grep obligation at context/profile continuations (re-run #16: `resolveStrategy*` consumers are tests only, zero shipped UI consumers; keep/no-op unchanged) | named consumer + journey, or expiry decision |
@@ -1318,8 +1361,23 @@ Continuation log (this file):
   29/29, matching/board/editor captures reviewed. Next: user
   look #4 on #25 captures (§3) decides iconic feel + motion
   polish. Gate-3 (§4) untouched.
+- #26 (2026-12-15): user directed continuation while look
+  #4 pending (§1 row 9). Re-audit of #25 captures executed
+  as §2.12: primary Respond only when complete (hand was
+  always-secondary, generated always-primary — accent now
+  carries the ticks' data), selected list row borderless.
+  Full `pnpm optimize:generate` verified non-idempotent
+  (clean-tree churn reverted; hand-mirror per #23–#25).
+  `note/detail` targeted recapture races editor load
+  ("Loading editor…" twice) — prior capture restored,
+  matching capture evidences editor + list. Proof: tsc
+  clean, `uisg check` OK, targeted units 29/29 (5 new
+  emphasis assertions), journeys 35/35, matching capture
+  reviewed (only 3/3 Respond blue). Next: user look #4 on
+  #26 captures (§3); motion polish only after. Gate-3 (§4)
+  untouched.
 
-## 6. Verification commands (current at #25; counts in TODO49 gate baseline, updated per continuation)
+## 6. Verification commands (current at #26; counts in TODO49 gate baseline, updated per continuation)
 
 ```sh
 pnpm uisg check                                # the gate (0 findings)
