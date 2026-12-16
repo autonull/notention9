@@ -2,6 +2,7 @@ import React, {useEffect, useState} from 'react';
 import type {Note} from '@notention/core';
 import {ArrowPathIcon, CheckIcon, ChevronRightIcon, QuestionMarkCircleIcon, SparklesIcon, XIcon} from '../ui/icons';
 import type {NextStep, UseNextStepsReturn} from '../../hooks/useNextSteps';
+import {ActionChip} from '../ui/ActionChip';
 import styles from './NextStepStrip.module.css';
 
 interface NextStepStripProps {
@@ -34,15 +35,15 @@ function AppliedHint({step, count, onOpenDrawer}: {step: NextStep; count: number
         <span className={styles.title}>{step.title}</span>
         <span className={styles.evidence}>{step.evidence}</span>
         <div className={styles.actions}>
-          <button
+          <ActionChip
             type="button"
-            className={styles.why}
+            icon={ArrowPathIcon}
+            label="Undo"
             onClick={() => step.undo?.()}
             aria-label="Undo applied step"
-          >
-            <ArrowPathIcon className="w-3.5 h-3.5"/>
-            Undo
-          </button>
+            size="xs"
+            ghost
+          />
           <DrawerButton count={count} onOpenDrawer={onOpenDrawer}/>
         </div>
       </div>
@@ -81,34 +82,33 @@ export function NextStepStrip({note, model, onOpenDrawer}: NextStepStripProps) {
 
         <div className={styles.actions}>
           {step.why && (
-            <button
+            <ActionChip
               type="button"
-              className={styles.why}
+              icon={QuestionMarkCircleIcon}
               onClick={() => setShowWhy(value => !value)}
               aria-expanded={showWhy}
               aria-label="Explain"
-              title="Explain"
-            >
-              <QuestionMarkCircleIcon className="w-4 h-4"/>
-            </button>
+              tooltip="Explain"
+              size="xs"
+              ghost
+            />
           )}
-          <button
+          <ActionChip
             type="button"
-            className={styles.apply}
+            label={isStale ? 'Refresh' : step.actionLabel || 'Apply'}
             onClick={() => step.apply?.()}
             disabled={applyDisabled}
-          >
-            {isStale ? 'Refresh' : step.actionLabel || 'Apply'}
-          </button>
-          <button
+            size="xs"
+          />
+          <ActionChip
             type="button"
-            className={styles.iconButton}
+            icon={XIcon}
             onClick={() => step.dismiss?.()}
             aria-label="Dismiss suggestion"
-            title="Dismiss"
-          >
-            <XIcon className="w-4 h-4"/>
-          </button>
+            tooltip="Dismiss"
+            size="xs"
+            ghost
+          />
           <DrawerButton count={nextSteps.length} onOpenDrawer={onOpenDrawer}/>
         </div>
       </div>

@@ -6,7 +6,7 @@ import type {NostrEvent, NostrProfile} from '@notention/core';
 import {extractPropertiesFromTags, formatNpub} from '@notention/core';
 import {ChatIcon, DocumentDuplicateIcon, MergeIcon} from '../ui/icons';
 import {Avatar} from '../ui/Avatar';
-import {Button} from '../ui/Button';
+import {ActionChip} from '../ui/ActionChip';
 import {Chip} from '../ui/kit';
 import {FeedRow} from '../patterns/FeedRow';
 import {formatPropertyValues} from '../../utils/propertyDisplay';
@@ -51,37 +51,34 @@ export function NostrEventCard({
     };
 
     // Icon chips ride the property-chip row (TODO50 §2.27), right-aligned;
-    // secondary variant so they read as chips, not bare glyphs (§2.15
+    // ActionChip so they read as chips, not bare glyphs (§2.15
     // intent). Bare events (no chips) keep the action row below the body.
     const actions = (
         <>
             {onApplyMatch && properties.length > 0 && (
-                <Button
+                <ActionChip
                     onClick={() => onApplyMatch(event)}
-                    variant="secondary"
-                    size="xs"
                     icon={MergeIcon}
                     aria-label="Apply match"
-                    title="Apply these details to your note"
+                    tooltip="Apply these details to your note"
+                    size="xs"
                 />
             )}
             {onFork && (
-                <Button
+                <ActionChip
                     onClick={onFork}
-                    variant="secondary"
-                    size="xs"
                     icon={DocumentDuplicateIcon}
                     aria-label="Save"
-                    title="Save a copy to your notes"
+                    tooltip="Save a copy to your notes"
+                    size="xs"
                 />
             )}
-            <Button
+            <ActionChip
                 onClick={handleChat}
-                variant="secondary"
-                size="xs"
                 icon={ChatIcon}
                 aria-label="Chat"
-                title="Chat"
+                tooltip="Chat"
+                size="xs"
             />
         </>
     );

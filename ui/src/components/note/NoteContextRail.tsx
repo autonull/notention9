@@ -11,6 +11,7 @@ import {useView} from '../../hooks/useViewContext';
 import {useNotes} from '../../hooks/useNotes';
 import {useMatches} from '../../hooks/useMatches';
 import type {UseNextStepsReturn} from '../../hooks/useNextSteps';
+import {ActionChip} from '../ui/ActionChip';
 import {Button} from '../ui/Button';
 import {Input} from '../ui/Input';
 import {Modal} from '../ui/Modal';
@@ -216,9 +217,7 @@ export function NoteContextRail({
                                             <div className="space-y-2 px-1 py-2">
                                                 <p className="text-ui-sm leading-5 text-[var(--app-muted)]">No next step yet.</p>
                                                 {onAddDetail && (
-                                                    <Button size="xs" variant="secondary" onClick={onAddDetail}>
-                                                        Add detail
-                                                    </Button>
+                                                    <ActionChip size="xs" onClick={onAddDetail} label="Add detail" />
                                                 )}
                                             </div>
                                         )}

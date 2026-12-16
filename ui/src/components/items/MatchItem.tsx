@@ -5,7 +5,7 @@
 
 import React, { useState } from 'react';
 import { cn } from '../../utils/ui';
-import { Button } from '../ui/Button';
+import { ActionChip } from '../ui/ActionChip';
 import { ArrowRightIcon, ExternalLinkIcon, MessageSquareIcon, QuestionMarkCircleIcon, UserPlusIcon } from '../ui/icons';
 import type { Note, ScoredMatch, PropertyMatch, Property } from '@notention/core';
 import { formatPropertyValues } from '../../utils/propertyDisplay';
@@ -127,19 +127,13 @@ export function MatchItem({
                         <QuestionMarkCircleIcon className="w-4 h-4" />
                     </button>
                     {!isLocal && !isContact && onConnect && (
-                        <Button size="xs" variant="secondary" onClick={onConnect} data-testid="match-item-connect-button" aria-label="Connect" title="Connect">
-                            <UserPlusIcon className="h-4 w-4" />
-                        </Button>
+                        <ActionChip size="xs" onClick={onConnect} data-testid="match-item-connect-button" aria-label="Connect" tooltip="Connect" icon={UserPlusIcon} />
                     )}
                     {!isLocal && isContact && onChat && (
-                        <Button size="xs" variant="secondary" onClick={onChat} data-testid="match-item-chat-button" aria-label="Chat" title="Chat">
-                            <MessageSquareIcon className="h-4 w-4" />
-                        </Button>
+                        <ActionChip size="xs" onClick={onChat} data-testid="match-item-chat-button" aria-label="Chat" tooltip="Chat" icon={MessageSquareIcon} />
                     )}
                     {isLocal && onRespond && (
-                        <Button size="xs" variant="secondary" onClick={onRespond} data-testid="match-item-respond-button" aria-label="Respond" title="Respond">
-                            <ArrowRightIcon className="h-4 w-4" />
-                        </Button>
+                        <ActionChip size="xs" onClick={onRespond} data-testid="match-item-respond-button" aria-label="Respond" tooltip="Respond" icon={ArrowRightIcon} />
                     )}
                     </div>
                 </div>
@@ -193,10 +187,7 @@ export function MatchItem({
                     </div>
                     {onView && (
                         <div className="mt-2">
-                            <Button size="xs" variant="ghost" onClick={onView} data-testid="match-item-view-button">
-                                <ExternalLinkIcon className="w-3 h-3" />
-                                View
-                            </Button>
+                            <ActionChip size="xs" ghost onClick={onView} data-testid="match-item-view-button" icon={ExternalLinkIcon} label="View" />
                         </div>
                     )}
                 </div>

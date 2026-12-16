@@ -1,6 +1,7 @@
 import React, {KeyboardEvent, useState, useRef, useEffect} from 'react';
 import {LoadingSpinner, SparklesIcon, TagIcon, XMarkIcon, PlusIcon} from '../ui/icons';
 import {Tooltip} from '../ui/Overlay';
+import {ActionChip} from '../ui/ActionChip';
 
 interface TagInputProps {
     tags: string[];
@@ -86,44 +87,40 @@ export function TagInput({
                         className="min-w-[5rem] flex-grow bg-transparent text-ui-sm text-[var(--app-text-secondary)] placeholder:text-[var(--app-faint)] focus:outline-none"
                     />
                     {onAutoTag && (
-                        <button
+                        <ActionChip
                             onClick={onAutoTag}
                             disabled={isAutoTagging}
-                            className="shrink-0 rounded p-0.5 text-[var(--app-muted)] transition-colors hover:text-[var(--app-accent-text)] disabled:opacity-50"
-                            title="Suggest tags with AI"
+                            icon={isAutoTagging ? LoadingSpinner : SparklesIcon}
+                            tooltip="Suggest tags with AI"
                             aria-label="Suggest tags"
-                        >
-                            {isAutoTagging ? <LoadingSpinner className="h-3.5 w-3.5"/> : <SparklesIcon className="h-3.5 w-3.5"/>}
-                        </button>
+                            size="xs"
+                        />
                     )}
                 </div>
             ) : (
-                <Tooltip content="Add tag" position="top">
-                <button
+                <ActionChip
                     type="button"
                     data-testid="tag-add-button"
                     aria-label="Add tag"
+                    icon={PlusIcon}
                     onClick={() => {
                         setIsExpanded(true);
                         requestAnimationFrame(() => inputRef.current?.focus());
                     }}
-                    className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[var(--app-line)] bg-[var(--app-raised)] text-[var(--app-muted)] transition-colors hover:border-[var(--app-line-strong)] hover:bg-[var(--app-hover)] hover:text-[var(--app-text)]"
-                >
-                    <PlusIcon className="h-3.5 w-3.5"/>
-                </button>
-                </Tooltip>
+                    tooltip="Add tag"
+                    size="xs"
+                />
             )}
             {onAutoTag && !isExpanded && (
-                <button
+                <ActionChip
                     type="button"
                     onClick={onAutoTag}
                     disabled={isAutoTagging}
-                    className="grid h-6 w-6 shrink-0 place-items-center rounded-md border border-[var(--app-line)] bg-[var(--app-raised)] text-[var(--app-muted)] transition-colors hover:border-[var(--app-line-strong)] hover:bg-[var(--app-hover)] hover:text-[var(--app-accent-text)] disabled:opacity-50"
-                    title="Suggest tags with AI"
+                    icon={isAutoTagging ? LoadingSpinner : SparklesIcon}
+                    tooltip="Suggest tags with AI"
                     aria-label="Suggest tags"
-                >
-                    {isAutoTagging ? <LoadingSpinner className="h-3.5 w-3.5"/> : <SparklesIcon className="h-3.5 w-3.5"/>}
-                </button>
+                    size="xs"
+                />
             )}
         </div>
     );
