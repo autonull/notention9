@@ -2347,6 +2347,10 @@ LLAMA_MODEL_PATH=models/Qwen_Qwen3.5-0.8B-Q4_K_M.gguf \
 # feedback medium is screenshots, #18; capture and stitch as
 # SEPARATE invocations — combined, projects interleave and
 # stitch fails ENOENT, #15):
+
+# Forward plan: see TODO51.md (post-look-#4 motion polish, paper-cuts,
+# test infra overhaul, architecture consolidation, demonstrability,
+# a11y — all gated on TODO50 §3 verdict).
 pnpm --filter @notention/ui exec playwright test \
   --config test/playwright.config.ts \
   --project=demo-video-capture --reporter=list
