@@ -380,3 +380,199 @@ pnpm --filter @notention/ui exec vitest run --coverage
 ## 8. Continuation log (this file)
 
 - #1 (2026-12-16): Plan drafted at TODO50 #45 continuation. Execution blocked on TODO50 §3 look-#4 verdict.
+
+---
+
+## 9. Dependency updates & maintenance (priority 1–2)
+
+### 9.1 Security vulnerabilities (priority 1 — immediate)
+
+| Vulnerability | Severity | Package | Path | Fix |
+|---------------|----------|---------|------|-----|
+| cross-spawn command injection (Windows) | Critical | cross-spawn | `agent>@modelcontextprotocol/sdk>cross-spawn` | Upgrade `@modelcontextprotocol/sdk` or pin cross-spawn ≥7.1.0 |
+| protobufjs code injection | High | protobufjs | `cli>@xenova/transformers>onnxruntime-web>onnx-proto>protobufjs` | Upgrade `@xenova/transformers` or pin protobufjs ≥7.5.6 |
+
+**Action**: `pnpm audit --audit-level=high` in CI verify job; fail on new critical/high.
+
+### 9.2 Deprecated packages (priority 1 — remove/replace)
+
+| Package | Status | Replacement |
+|---------|--------|-------------|
+| `@types/cytoscape` | Deprecated | Types now in `cytoscape` (v3.35+) |
+| `@types/dompurify` | Deprecated | Types now in `dompurify` (v3.4+) |
+| `@types/prosemirror-state` | Deprecated | Types now in `prosemirror-state` (v1.4+) |
+| `@types/testing-library__jest-dom` | Deprecated | Types now in `@testing-library/jest-dom` (v6.6+) |
+| `querystring` | Deprecated (Node.js) | Use `URLSearchParams` or `querystringify` |
+| `@types/eventsource` (cli) | Deprecated | Types now in `eventsource` (v5+) |
+| `@types/marked` (cli) | Deprecated | Types now in `marked` (v18+) |
+
+### 9.3 Major version upgrades (priority 2 — planned)
+
+| Package | Current | Latest | Risk | Notes |
+|---------|---------|--------|------|-------|
+| `zod` | 3.25.76 | 4.6.7 | High | Breaking API changes; coordinate across core/optimize/cli |
+| `marked` | 4.3.0 | 18.4.2 | High | Major rewrite; CLI only |
+| `ai` (ui) | 4.3.19 | 7.1.7 | Medium | `@ai-sdk/openai` 1.x → 4.x; verify streaming |
+| `ai` (cli) | 4.0.0 | 7.1.7 | Medium | Same |
+| `commander` (optimize) | 11.1.0 | 15.1.0 | Low | CLI only |
+| `commander` (cli) | 10.0.1 | 15.1.0 | Low | CLI only |
+| `glob` | 13.0.6 | 15.0.5 | Low | Breaking: `glob.sync` removed |
+| `undici` | 6.29.1 | 8.14.1 | Low | Node fetch impl |
+| `@noble/ciphers` | 1.3.0 | 2.5.0 | Medium | Core crypto; test encryption |
+| `@noble/hashes` | 2.2.0 | 2.5.0 | Low | Core hashing |
+| `better-sqlite3` | 13.1.1 | 13.2.0 | Low | Native rebuild |
+| `@tiptap/*` | 3.33.0 | 3.35.2 | Low | Patch-level; safe |
+| `@playwright/test` | 1.65.2 | 1.66.0 | Low | Test runner |
+| `storybook` | 11.0.2 | 11.0.6 | Low | Dev only |
+| `react-router-dom` | 7.15.0 | 7.18.7 | Low | Patch-level |
+| `@typescript-eslint/*` | 8.74.0 | 8.76.0 | Low | Lint only |
+| `date-fns` | 4.4.0 | 4.4.0 | None | Current |
+
+### 9.4 Toolchain alignment (priority 2)
+
+| Item | Current | Target | Action |
+|------|---------|--------|--------|
+| TypeScript | ui: 5.7.3; core/optimize/cli: 7.0.0 | 7.x (all) | Align ui to 7.x; verify `verbatimModuleSyntax` |
+| Vite | 7.0.6 | 7.x | Current OK |
+| Tailwind CSS | 4.3.5 | 4.x | Current OK (v4 uses CSS-first) |
+| ESLint | 9.x (flat config) | 9.x | Already flat; verify `eslint.config.js` |
+| React | 19.3.1 | 19.x | Current OK |
+| pnpm | 9.x | 10.x | Check workspace support |
+| Node.js | 22 (CI) | 22 LTS | Current OK |
+
+### 9.5 Missing scripts (priority 1 — add to package.json)
+
+| Script | Package | Purpose |
+|--------|---------|---------|
+| `lint:todos` | root | `grep -r TODO/FIXME/HACK` with allow-list; CI gate |
+| `build:analyze` | ui | `vite-bundle-analyzer` → JSON report |
+| `security:audit` | root | `pnpm audit --audit-level=high` + custom greps |
+| `test:coverage` | ui | `vitest run --coverage` (v8 provider) |
+| `verify:all` | root | Single-command `pnpm verify` (target for 2.2) |
+| `typecheck:all` | root | `tsc --noEmit` across all packages |
+| `deps:check` | root | `pnpm outdated --recursive` + deprecated check |
+
+### 9.6 CI/CD enhancements (priority 1 — verify.yml)
+
+| Enhancement | Location | Detail |
+|-------------|----------|--------|
+| Bundle size gate | verify.yml | Add `pnpm --filter @notention/ui exec bundlesize` step |
+| Security audit | verify.yml | Add `pnpm security:audit` step |
+| Type safety gate | verify.yml | Add `pnpm typecheck:all` step |
+| Coverage reporting | verify.yml | Upload `coverage/` artifact; enforce ≥80% on critical paths |
+| Dependency check | verify.yml | Add `pnpm deps:check` step (fail on deprecated) |
+| Matrix shard parallelization | nightly.yml | Already 4 shards; verify `--skip-cached` works |
+| Flake detection | verify.yml | Track flaky tests across runs; `pnpm test -- --retry=0` |
+
+### 9.7 React 19 migration gaps (supplement to 2.7)
+
+| Feature | Status | Files to update |
+|---------|--------|-----------------|
+| `useTransition` | Not used | Note list filter, search, heavy renders |
+| `useDeferredValue` | Not used | Search input → filtered list |
+| `useOptimistic` | Not used | Capture field, tag add/remove, detail chips |
+| `useActionState` | Not used | Form submissions (editor, settings) |
+| `<Suspense>` boundaries | Help/DevBridge only | Editor, matching rail, settings tabs, feed, palette |
+| `React Compiler` | Not ready | Opt-in per component when stable |
+| `forwardRef` cleanup | 14 usages | Ensure all leaf components forward ref |
+
+### 9.8 Tailwind v4 / CSS architecture (priority 2)
+
+| Item | Status | Action |
+|------|--------|--------|
+| CSS-first config | `index.css` @theme | Verify all tokens in `@theme`; no JS config |
+| `text-ui-*` utilities | Defined in `@theme` | Audit usage; remove unused |
+| Proportional units (rem) | Done §2.10 | Verify no px in design values |
+| Dark mode | `class` strategy | Verify `dark:` variants work |
+| Content detection | `index.css` @source | Ensure all component paths covered |
+
+### 9.9 Performance budgets in CI (supplement to 4)
+
+| Budget | Current | CI Gate |
+|--------|---------|---------|
+| Bundle (gzipped) | 305 KB | ≤305 KB (fail on +5%) |
+| TTI (preview) | 519 ms | ≤600 ms (nightly, browser) |
+| INP (preview) | 30 ms | ≤50 ms (nightly, browser) |
+| LCP | Not measured | Add via `strobe` or Lighthouse CI |
+| Idle CPU | 0.05% main | ≤0.1% (strobe 10s headless) |
+
+### 9.10 Developer experience (priority 3)
+
+| Improvement | Detail |
+|-------------|--------|
+| `pnpm dev` starts all workspaces | Single command for full stack |
+| Hot reload for core changes | `tsup --watch` + Vite HMR |
+| Storybook auto-docs | `@storybook/addon-docs` configured |
+| Component playground | `ui/src/dev/KitGallery.tsx` expand |
+| Debug logging | `localStorage.debug` pattern |
+| Time-travel debugger | `ui/src/dev/TimeTravelDebugger.tsx` integrate |
+| Profiler marks | `performance.mark` in critical paths |
+
+---
+
+## 10. Other improvements (priority 2–3)
+
+### 10.1 Code quality & linting
+
+| Improvement | Detail |
+|-------------|--------|
+| ESLint React 19 rules | Add `eslint-plugin-react-hooks@5` (already), `eslint-plugin-react@7.37` — verify `exhaustive-deps` catches all |
+| TypeScript strict flags | Enable `noUncheckedIndexedAccess` (ui has), `exactOptionalPropertyTypes` (ui has), `noImplicitOverride`, `noPropertyAccessFromIndexSignature` |
+| Import sorting | Add `eslint-plugin-import` with `import/order` rule |
+| Unused exports | `eslint-plugin-unused-imports` — remove dead code |
+| Consistent naming | `eslint-plugin-unicorn` — `consistent-destructuring`, `prefer-node-protocol` |
+| JSDoc consistency | Require JSDoc on exported APIs; `eslint-plugin-jsdoc` |
+
+### 10.2 Testing infrastructure
+
+| Improvement | Detail |
+|-------------|--------|
+| Visual regression | `playwright-test-screenshots` or `pixelmatch` — compare showcase frames in CI |
+| Accessibility CI | `axe-core/playwright` already; add `pnpm test:a11y` script running all showcase frames |
+| Mutation testing | `stryker` — verify test quality on critical paths (matching, editor, capture) |
+| Contract testing | `@notention/core` schemas → generated TypeScript; verify round-trip |
+| Load testing | `k6` or `artillery` — simulate concurrent users on capture/match flows |
+| Chaos testing | Randomly kill dev server mid-journey; verify recovery |
+
+### 10.3 Documentation & knowledge
+
+| Improvement | Detail |
+|-------------|--------|
+| API docs generation | `typedoc` → `docs/api/` — publish from CI |
+| Architecture decision records | `docs/adr/` — one per major decision (provider, strategy, UI paradigm) |
+| Component catalog | `storybook build` → static site; auto-deploy preview |
+| Changelog automation | `changesets` or `conventional-changelog` — from commit messages |
+| Release automation | `changesets publish` — version, changelog, npm publish |
+| Contribution guide | `CONTRIBUTING.md` — PR template, commit style, test requirements |
+
+### 10.4 Observability & debugging
+
+| Improvement | Detail |
+|-------------|--------|
+| Structured logging | `pino` or `consola` — replace `console.*` (already 0 in source) |
+| Error tracking | Sentry or self-hosted — capture production errors |
+| Performance marks | `performance.mark` in capture, match, render paths |
+| Bundle timeline | `vite-bundle-analyzer` historical — track size trends |
+| Dependency graph | `madge` or `dependency-cruiser` — visualize imports, detect cycles |
+| Runtime metrics | `web-vitals` — collect TTI, INP, CLS in production |
+
+### 10.5 Architecture hardening
+
+| Improvement | Detail |
+|-------------|--------|
+| Plugin system sandbox | `@notention/plugins` — isolate third-party code (iframe/worker) |
+| Strategy serialization | Versioned strategy configs; migration on load |
+| Offline-first | `localforage` + service worker — queue mutations, sync on reconnect |
+| Multi-device sync | CRDT or operational transform — notes, settings, ontology |
+| End-to-end encryption | `@noble/ciphers` — encrypt notes at rest, decrypt on device |
+| Capability-based security | Fine-grained permissions per plugin/strategy |
+
+### 10.6 Package publishing & distribution
+
+| Improvement | Detail |
+|-------------|--------|
+| `@notention/core` npm publish | `prepublishOnly` builds; `exports` map in package.json |
+| `@notention/ui` as library | Separate `ui:lib` build (no Vite, just `tsup`) |
+| CLI binary | `pkg` already; add `npm` and `github releases` |
+| Docker image | Multi-stage build — `node:22-alpine` base, `pnpm install --prod` |
+| Homebrew formula | `brew tap notention/notention` — auto-update on release |
