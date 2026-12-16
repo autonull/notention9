@@ -84,6 +84,158 @@ True and complete usability, ergonomics, demonstrability.
 
 ---
 
+### 2.6 Security hardening (priority 2)
+*Eliminate XSS surface; CSP-ready.*
+
+| Item | Current | Fix |
+|------|---------|-----|
+| `dangerouslySetInnerHTML` | 2 locations (`NicheSelectors`, `TemplatePlayground`) | Sanitize with DOMPurify or replace with safe rendering |
+| Content Security Policy | None | Add `Content-Security-Policy` header (nonce-based for inline styles) |
+| User-generated HTML in notes | Tiptap output directly rendered | Sanitize on save + render; allow-list tags/attrs |
+| WebSocket/relay messages | No validation on receive | Schema-validate all inbound Nostr events (`zod` schemas exist) |
+
+---
+
+### 2.7 React 19 concurrent features (priority 2)
+*React 19.3.1 available; adopt selective concurrent patterns.*
+
+| Feature | Target | Benefit |
+|---------|--------|---------|
+| `useTransition` | Note list filtering, search, heavy computations | Non-blocking UI during expensive renders |
+| `useDeferredValue` | Search input → filtered list | Decouple input responsiveness from list render |
+| `useOptimistic` | Capture field, tag add/remove, detail chips | Instant perceived latency for mutations |
+| `<Suspense>` boundaries | Expand beyond Help/DevBridge: editor, matching, settings subtrees | Streaming render, better loading UX |
+| `React Compiler` (when stable) | Opt-in per component | Automatic memoization, remove manual `useMemo`/`useCallback` |
+
+---
+
+### 2.8 Error boundary expansion (priority 2)
+*Single root `ErrorBoundary` only; add subtree isolation.*
+
+| Subtree | Boundary | Fallback |
+|---------|----------|----------|
+| Editor (`EditorContent` + `HybridEditor`) | Wrap editor surface | "Editor unavailable — refresh to recover" + reload button |
+| Matching rail (`NoteContextRail`) | Wrap rail sections | "Matches unavailable" inline, rail stays functional |
+| Settings (`SettingsView`) | Per-tab boundary | Tab-specific error, other tabs usable |
+| Network feed (`NetworkFeedHeader` + cards) | Wrap feed | "Feed unavailable — retry" button |
+| Command palette | Wrap palette | "Palette unavailable — ESC to close" |
+
+---
+
+### 2.9 Bundle size & date-fns consolidation (priority 2)
+*`date-fns` imported in 7 files (UI + core); tree-shaking works but consolidate.*
+
+| Location | Imports | Action |
+|----------|---------|--------|
+| `ui/src/components/settings/AutoBackupSection.tsx` | `formatDistanceToNow, parseISO, isPast` | Move to shared `ui/src/utils/date.ts` |
+| `ui/src/components/sidebar/useNoteDisplay.tsx` | `formatDistanceToNowStrict` | Use shared util |
+| `ui/src/components/views/TimelineView.tsx` | `format, getDay, parse, startOfWeek` | Use shared util |
+| `ui/src/components/ui/TimePickerModal.tsx` | `format, isValid, parseISO` | Use shared util |
+| `ui/src/services/ai/LocalProvider.ts` | `addDays, format` | Use shared util |
+| `ui/src/utils/propertyDisplay.ts` | `format, isValid, parseISO` | Use shared util |
+| `core/src/utils/dateParsing.ts` | `addDays, nextFriday, format` | Use shared util (cross-pkg) |
+
+**Target**: Single `date-fns` entry point, Vite tree-shakes unused; bundle audit with `vite-bundle-analyzer` in CI.
+
+---
+
+### 2.10 Context consolidation (priority 2)
+*11 context providers → single `useNoteContext(noteId)` returning structured view.*
+
+| Current context | Consumers | Consolidation target |
+|-----------------|-----------|---------------------|
+| `MatchingContext` | 1 | `useNoteContext().matches` |
+| `SuggestionContext` | 1 | `useNoteContext().suggestions` |
+| `ViewSelectionContext` | 1 | `useNoteContext().selection` |
+| `ViewNotificationContext` | 1 | `useNoteContext().notifications` |
+| `ViewLocationContext` | 1 | `useNoteContext().location` |
+| `ViewUIStateContext` | 1 | `useNoteContext().uiState` |
+| `ViewNavigationContext` | 1 | `useNoteContext().navigation` |
+| `LiveContextContext` | 1 | `useNoteContext().live` |
+| `SelectorRegistryContext` | 1 | `useNoteContext().selectors` |
+| `ErrorHandlerContext` | 1 | `useNoteContext().errors` |
+
+**Benefit**: Reduces provider nesting depth from ~8 to 1; easier testing; single subscription per note.
+
+---
+
+### 2.11 Test coverage expansion (priority 2)
+*361 components, 33 test files (~9% coverage). Target: critical paths 100%, UI components 80%.*
+
+| Area | Current | Target | Method |
+|------|---------|--------|--------|
+| `Button`/`IconButton`/`ActionChip` | Unit tests exist | 100% variants/sizes | Extend existing |
+| `DetailChips`/`TagInput`/`PropertyChip` | No tests | 80% | New test files |
+| `NoteContextRail` sections | No tests | 80% | Render each section |
+| `CommandPalette` actions | No tests | 80% | Keyboard + click paths |
+| `HelpSystem` guided flows | 42/42 guided-help | 100% | Already covered |
+| Journeys (37 specs) | All green | Flake <1% | 2.2 infra fixes |
+
+---
+
+### 2.12 Performance optimization audit (priority 2)
+*217 `useMemo`/`useCallback` across components; audit for over-memoization.*
+
+| Component | Count | Action |
+|-----------|-------|--------|
+| `EditorManager` | 15 | Profile; keep only stable references |
+| `BaseEditor` | 15 | Profile; keep only stable references |
+| `HelpVideoPlayer` | 9 | Profile |
+| `PropertyEditor` | 8 | Profile |
+| `BaseList` | 8 | Profile |
+| `TimelineView` | 7 | Profile |
+| `HelpStepRenderer` | 7 | Profile |
+| `PropertyBlock` | 6 | Profile |
+| `useNoteDisplay` | 6 | Profile |
+| `NotesView` | 6 | Profile |
+
+**Method**: Remove memo, measure render count in dev; restore only where measurable benefit. Target: ≤50 total across codebase.
+
+---
+
+### 2.13 Type safety: eliminate explicit `any` (priority 2)
+*14 files with explicit `any`; replace with proper types.*
+
+| File | Count | Strategy |
+|------|-------|----------|
+| `ui/src/plugins/metaphor/MetaphorViewPlugin.tsx` | 14 | Define `PluginViewProps` interface |
+| `ui/src/strategies/seamProps.ts` | 14 | Generic `SeamProps<T>` |
+| `ui/src/plugins/PluginBuilder.ts` | 11 | Type plugin config schema |
+| `ui/src/hooks/strategyResolverInit.ts` | 10 | Infer from strategy registry |
+| `ui/src/hooks/useNetworkManagement.ts` | 6 | `NetworkProviderConfig` type |
+| `ui/src/hooks/utils/useDebouncedCallback.ts` | 4 | Generic callback type |
+| `ui/src/components/editor/configureSuggestions.ts` | 4 | `SuggestionConfig` interface |
+| `ui/src/components/editor/extensions.ts` | 4 | `MentionCommandProps` type |
+| `ui/src/components/properties/correctionSuggestions.ts` | 2 | `AttributeDef` from ontology |
+| `ui/src/components/settings/NetworkManagementSection.tsx` | 3 | Nostr event types from core |
+
+---
+
+### 2.14 Dead code & TODO ref cleanup (priority 3)
+*53 TODO refs in UI source; 45 in optimize; 6 in core. Remove resolved, file new for real work.*
+
+| Source | Count | Action |
+|--------|-------|--------|
+| `ui/src` | 53 | Audit each: resolved → delete; real work → file TODO51 item |
+| `optimize/src` | 45 | Same |
+| `core/src` | 6 | Same |
+| Generated dir | empty | Remove if unused; `uisg optimize` recreates |
+
+**Tooling**: Add `lint:todos` script → `grep -r TODO` with allow-list; CI fails on new unapproved TODOs.
+
+---
+
+### 2.15 Bundle analysis in CI (priority 3)
+*No automated bundle size tracking.*
+
+| Tool | Integration |
+|------|-------------|
+| `vite-bundle-analyzer` | `pnpm build:analyze` → JSON report |
+| `bundlesize` | CI gate: `main` bundle ≤305 KB gzipped (current baseline) |
+| `source-map-explorer` | PR check: diff vs main, fail on >5% increase |
+
+---
+
 ## 3. Gating & sequencing
 
 ```
@@ -95,6 +247,16 @@ look-#4 verdict (TODO50 §3)
     │                └─ 2.3 architecture (graph modelling; PR-sized)
     │                └─ 2.4 demonstrability (as scenes added)
     │                └─ 2.5 a11y (per surface)
+    │                └─ 2.6 security (PR-sized, no verdict gate)
+    │                └─ 2.7 React 19 (PR-sized, no verdict gate)
+    │                └─ 2.8 error boundaries (PR-sized)
+    │                └─ 2.9 bundle/date-fns (PR-sized)
+    │                └─ 2.10 context consolidation (PR-sized)
+    │                └─ 2.11 test coverage (ongoing)
+    │                └─ 2.12 perf audit (PR-sized)
+    │                └─ 2.13 type safety (PR-sized)
+    │                └─ 2.14 dead code (PR-sized)
+    │                └─ 2.15 bundle CI (infra)
     │
     ├─ revise → refinement cycle (new §2.x in TODO50, same pattern)
     │
@@ -102,6 +264,8 @@ look-#4 verdict (TODO50 §3)
 ```
 
 **No work starts before verdict.** This file is the plan; TODO50 remains the single current execution plan.
+
+*Streams 2.6–2.15 are not verdict-gated; they can begin as PR-sized work once the tree is open for development (post positive verdict or parallel prep). Security (2.6) and type safety (2.13) are highest priority for immediate start.*
 
 ---
 
@@ -113,6 +277,9 @@ look-#4 verdict (TODO50 §3)
 | Showcase (48 frames) | 2.5 min (SCREENSHOT_WORKERS=1) | ≤2 min (workers=2 with relay isolation) | Port-per-worker (7000-7003) already works |
 | Journeys (37 specs) | 3 min serial | ≤2 min (workers=2, retries=0) | Isolated dev-servers per worker |
 | Perf budget (browser) | preview-only | CI gate (nightly) | GitHub Actions scheduled workflow |
+| Bundle analysis | manual | CI gate (every PR) | `vite-bundle-analyzer` + `bundlesize` |
+| Type safety check | manual | CI gate | `tsc --noEmit` + `lint:todos` |
+| Security scan | none | CI gate | `npm audit` + custom `dangerouslySetInnerHTML` grep |
 
 ---
 
@@ -126,6 +293,16 @@ look-#4 verdict (TODO50 §3)
 | 2.3 Architecture | `ActionChip` used in ≥8 locations; token duplicates = 0; dead TODO refs = 0 |
 | 2.4 Demonstrability | Demo video capture+stitch green on demand; gallery index auto-current |
 | 2.5 A11y | axe 10/10 all showcase frames; guided-help 42/42; next-steps-a11y 4/4 |
+| 2.6 Security | 0 `dangerouslySetInnerHTML`; CSP header present; HTML sanitized on save/render |
+| 2.7 React 19 | `useTransition`/`useDeferredValue` in ≥3 locations; Suspense on ≥4 subtrees |
+| 2.8 Error boundaries | 5 subtree boundaries; each has actionable fallback |
+| 2.9 Bundle | `date-fns` single entry; bundle ≤305 KB gzipped; CI gate on +5% |
+| 2.10 Context | 11 providers → 1 `useNoteContext`; provider depth ≤2 |
+| 2.11 Test coverage | Critical paths 100%; UI components 80%; journey flake <1% |
+| 2.12 Perf audit | `useMemo`/`useCallback` ≤50 total; measurable benefit each |
+| 2.13 Type safety | 0 explicit `any` in source (tests/dev excluded) |
+| 2.14 Dead code | 0 unapproved TODO refs; `lint:todos` passes |
+| 2.15 Bundle CI | `vite-bundle-analyzer` report on every PR |
 
 ---
 
@@ -172,6 +349,30 @@ pnpm --filter @notention/ui exec playwright test \
 # Perf (preview on :4173; CI nightly)
 pnpm perf:budget
 LLAMA_MODEL_PATH=models/... pnpm perf:budget --skip-browser --runs=20
+
+# Bundle analysis (2.9, 2.15)
+pnpm --filter @notention/ui exec vite-bundle-analyzer
+pnpm --filter @notention/ui exec bundlesize
+
+# Security scan (2.6)
+grep -r dangerouslySetInnerHTML ui/src --include=*.tsx | grep -v generated
+npm audit --audit-level=high
+
+# Type safety + TODO lint (2.13, 2.14)
+pnpm --filter @notention/ui exec tsc --noEmit
+pnpm lint:todos   # TODO: add script
+
+# React 19 concurrent features check (2.7)
+grep -r "useTransition\|useDeferredValue\|useOptimistic" ui/src --include=*.tsx
+
+# Error boundary check (2.8)
+grep -r "ErrorBoundary" ui/src/components --include=*.tsx | grep -v "export\|import"
+
+# Context consolidation check (2.10)
+grep -r "useContext" ui/src/components --include=*.tsx | grep -v generated
+
+# Test coverage (2.11)
+pnpm --filter @notention/ui exec vitest run --coverage
 ```
 
 ---
