@@ -56,12 +56,12 @@ export const ProviderCommand = BaseCommand.create({
             return true;
         }
         const supported = ProviderFactory.getSupportedProviders();
-        const providerName = parsed.positional[0];
+        const providerName = parsed.positional[0] ?? '';
         if (!supported.includes(providerName)) {
             this.printError(`Provider must be one of: ${supported.join(', ')}`);
             return false;
         }
-        const modelOverride = parsed.positional[1];
+        const modelOverride = parsed.positional[1] ?? '';
         await switchProvider({
             providerName,
             modelOverride,

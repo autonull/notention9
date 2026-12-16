@@ -7,6 +7,7 @@ import { Input } from '../ui/Input';
 import { Toggle } from '../ui/Toggle';
 import { NetworkIcon, ArrowPathIcon, ExclamationTriangleIcon, QuestionMarkCircleIcon, MergeIcon, CheckIcon, XIcon, KeyIcon, WifiIcon, DatabaseIcon, ZapIcon } from '../ui/icons';
 import {SectionHeader} from '../ui/kit';
+import type { NoteRevision } from '@notention/core';
 
 export function SyncTab() {
     const { addToast } = useToast();
@@ -27,7 +28,7 @@ export function SyncTab() {
     const [expandedConflictId, setExpandedConflictId] = useState<string | null>(null);
     const [isSyncing, setIsSyncing] = useState(false);
     const [lastSyncAt, setLastSyncAt] = useState<number | null>(null);
-    const [pendingConflicts, setPendingConflicts] = useState<Array<{ noteId: string; localRevision: any; remoteRevision: any }>>([]);
+    const [pendingConflicts, setPendingConflicts] = useState<Array<{ noteId: string; localRevision: NoteRevision; remoteRevision: NoteRevision }>>([]);
     const [budgetStatus, setBudgetStatus] = useState<ReturnType<typeof getSyncBudgetStatus> | null>(null);
     const [metrics, setMetrics] = useState<ReturnType<typeof getSyncMetrics> | null>(null);
 

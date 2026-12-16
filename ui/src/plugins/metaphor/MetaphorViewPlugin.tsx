@@ -1,22 +1,28 @@
 import {BasePlugin, PluginAPI, PluginManifest} from '../PluginSystem.js';
 import {metaphorRegistry} from '@notention/core';
 import {UIMetaphor, UnifiedMetaphor} from '@notention/core';
+import type {Note} from '@notention/core';
 import {ConditionalAutomationView} from './ConditionalAutomationView.js';
 import React from 'react';
 
+interface MetaphorViewProps {
+    note: Note;
+    metaphor?: UnifiedMetaphor;
+}
+
 export interface MetaphorViewPluginAPI {
-    registerMetaphorView: (metaphorId: string, viewComponent: React.ComponentType<{note: any; metaphor?: UnifiedMetaphor}>) => void;
-    getMetaphorView: (metaphorId: string) => React.ComponentType<{note: any; metaphor?: UnifiedMetaphor}> | undefined;
-    getAllMetaphorViews: () => Record<string, React.ComponentType<{note: any; metaphor?: UnifiedMetaphor}>>;
+    registerMetaphorView: (metaphorId: string, viewComponent: React.ComponentType<MetaphorViewProps>) => void;
+    getMetaphorView: (metaphorId: string) => React.ComponentType<MetaphorViewProps> | undefined;
+    getAllMetaphorViews: () => Record<string, React.ComponentType<MetaphorViewProps>>;
     registerUnifiedMetaphor: (metaphor: UnifiedMetaphor) => void;
 }
 
 export interface MetaphorViewPluginManifest extends PluginManifest {
-    metaphorViews?: Record<string, React.ComponentType<{note: any}>>;
+    metaphorViews?: Record<string, React.ComponentType<MetaphorViewProps>>;
 }
 
 export class MetaphorViewPlugin extends BasePlugin {
-    private metaphorViews: Map<string, React.ComponentType<{note: any; metaphor?: UnifiedMetaphor}>> = new Map();
+    private metaphorViews: Map<string, React.ComponentType<MetaphorViewProps>> = new Map();
 
     manifest: MetaphorViewPluginManifest = {
         id: 'metaphor-view-plugin',
@@ -32,7 +38,7 @@ export class MetaphorViewPlugin extends BasePlugin {
         // Extend the plugin API with metaphor view registration
         const extendedApi = {
             ...api,
-            registerMetaphorView: (metaphorId: string, viewComponent: React.ComponentType<{note: any; metaphor?: UnifiedMetaphor}>) => {
+            registerMetaphorView: (metaphorId: string, viewComponent: React.ComponentType<MetaphorViewProps>) => {
                 this.metaphorViews.set(metaphorId, viewComponent);
                 api.registerComponent(`metaphor-view-${metaphorId}`, viewComponent);
             },
@@ -84,9 +90,10 @@ export class MetaphorViewPlugin extends BasePlugin {
 
     private registerDefaultViewForMetaphor(metaphor: UIMetaphor): void {
         // Create a default fallback view for metaphors without custom views
-        const DefaultView = ({note}: {note: any}) => {
-            const metaphorProp = note.properties.find((p: any) => p.key === 'metaphor' && p.operator === 'is');
-            const currentMetaphor = metaphorProp ? metaphorRegistry.getMetaphor(metaphorProp.values[0]) : metaphor;
+        const DefaultView = ({note}: MetaphorViewProps) => {
+            const metaphorProp = note.properties.find((p) => p.key === 'metaphor' && p.operator === 'is');
+            const metaphorId = metaphorProp?.values[0];
+            const currentMetaphor = metaphorId ? metaphorRegistry.getMetaphor(metaphorId) : metaphor;
 
             return (
                 <div className="p-4 border border-neutral-700 rounded-lg bg-neutral-900/50">
@@ -99,8 +106,8 @@ export class MetaphorViewPlugin extends BasePlugin {
                     </div>
                     <div className="space-y-2 text-sm">
                         {note.properties
-                            .filter((p: any) => p.key !== 'metaphor')
-                            .map((prop: any) => (
+                            .filter((p) => p.key !== 'metaphor')
+                            .map((prop) => (
                                 <div key={`${prop.key}-${prop.operator}-${prop.values.join(',')}`} className="flex gap-2 text-neutral-300">
                                     <span className="text-neutral-400 font-mono text-xs">{prop.key}:</span>
                                     <span>{prop.values.join(', ')}</span>
@@ -115,12 +122,12 @@ export class MetaphorViewPlugin extends BasePlugin {
     }
 
     // Public method to get a view for a metaphor
-    getViewForMetaphor(metaphorId: string): React.ComponentType<{note: any; metaphor?: UnifiedMetaphor}> | undefined {
+    getViewForMetaphor(metaphorId: string): React.ComponentType<MetaphorViewProps> | undefined {
         return this.metaphorViews.get(metaphorId);
     }
 
     // Public method to register a custom view
-    registerView(metaphorId: string, component: React.ComponentType<{note: any; metaphor?: UnifiedMetaphor}>): void {
+    registerView(metaphorId: string, component: React.ComponentType<MetaphorViewProps>): void {
         this.metaphorViews.set(metaphorId, component);
     }
 }
@@ -129,11 +136,11 @@ export class MetaphorViewPlugin extends BasePlugin {
 export const metaphorViewPlugin = new MetaphorViewPlugin();
 
 // Utility function to get metaphor view for a note
-export function getMetaphorViewForNote(note: any): React.ComponentType<{note: any; metaphor?: UnifiedMetaphor}> | undefined {
-    const metaphorProp = note.properties.find((p: any) => p.key === 'metaphor' && p.operator === 'is');
-    if (!metaphorProp || metaphorProp.values.length === 0) return undefined;
+export function getMetaphorViewForNote(note: Note): React.ComponentType<MetaphorViewProps> | undefined {
+    const metaphorProp = note.properties.find((p) => p.key === 'metaphor' && p.operator === 'is');
+    const metaphorId = metaphorProp?.values[0];
+    if (!metaphorId) return undefined;
 
-    const metaphorId = metaphorProp.values[0];
     return metaphorViewPlugin.getViewForMetaphor(metaphorId);
 }
 

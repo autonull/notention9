@@ -11,7 +11,7 @@ import type {OntologyNode, OntologyAttribute} from '@notention/core';
 const config = getStrategyConfig('inline-detail');
 if (!config) throw new Error('Strategy config not found: inline-detail');
 
-interface InlineDetailProps {
+export interface InlineDetailProps {
     ontology: OntologyNode[];
     onInsert: (key: string, operator: string, value: string, icon?: string) => void;
     onCancel: () => void;

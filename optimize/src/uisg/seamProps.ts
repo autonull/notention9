@@ -167,6 +167,43 @@ function zodTypeFromPropShape(propType: string): string {
     return 'z.string()';
 }
 
+function tsTypeFromPropShape(propType: string, key: string): string {
+    // Map known 'any' types to proper types based on key name
+    if (propType === 'any') {
+        switch (key) {
+            case 'attributeDef': return 'OntologyAttribute';
+            case 'match': return 'ScoredMatch';
+            case 'propertyToDelete':
+            case 'propertyReview': return 'Property | null';
+            default: return 'unknown';
+        }
+    }
+    if (propType === 'any[]') {
+        switch (key) {
+            case 'ontology': return 'OntologyNode[]';
+            case 'suggestions': return 'unknown[]';
+            case 'properties': return 'Property[]';
+            case 'notes': return 'Note[]';
+            case 'localMatches': return 'ScoredMatch[]';
+            case 'contacts': return 'unknown[]';
+            default: return 'unknown[]';
+        }
+    }
+    if (propType === 'any | null') {
+        switch (key) {
+            case 'propertyToDelete':
+            case 'propertyReview': return 'Property | null';
+            default: return 'unknown | null';
+        }
+    }
+    if (propType.includes('=>')) {
+        // Function type - keep as is but replace 'any' in params
+        return propType.replace(/\bany\b/g, 'unknown');
+    }
+    // For other types, replace 'any' with 'unknown'
+    return propType.replace(/\bany\b/g, 'unknown');
+}
+
 function zodDefaultFromParamDef(def: ParamDef): string | null {
     if (def.default === undefined) return null;
     if (def.type === 'string') return `.default("${def.default}")`;
@@ -212,7 +249,7 @@ function generateRoleSchema(role: string, seams: SeamDefinition[], strategies: S
         } else if (propType) {
             const zod = zodTypeFromPropShape(propType);
             zodFields.push(`    ${key}: ${zod},`);
-            tsFields.push(`  ${key}?: ${propType};`);
+            tsFields.push(`  ${key}?: ${tsTypeFromPropShape(propType, key)};`);
         } else {
             zodFields.push(`    ${key}: z.unknown(),`);
             tsFields.push(`  ${key}?: unknown;`);
@@ -231,6 +268,8 @@ const TYPE_IMPORT_SOURCES: Record<string, string> = {
     NoteMode: '@notention/core',
     NotesGroup: '@notention/core',
     OntologyNode: '@notention/core',
+    OntologyAttribute: '@notention/core',
+    Property: '@notention/core',
     ScoredMatch: '@notention/core',
     SortOrder: '@notention/core',
     UIMetaphor: '@notention/core',

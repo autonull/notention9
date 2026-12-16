@@ -22,7 +22,6 @@
     "ui/eval"
   ],
   "scripts": {
-    "prepare": "pnpm run build",
     "build": "pnpm run build --workspaces",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "pnpm --filter @notention/core test && pnpm --filter @notention/agent test && pnpm --filter @notention/cli test && pnpm --filter @notention/optimize test && pnpm --filter @notention/simulator test",
@@ -106,5 +105,11 @@
     "ts-morph": "^28.0.0",
     "ts-node": "^10.9.2",
     "vitest": "^5.1.2"
+  },
+  "pnpm": {
+    "overrides": {
+      "cross-spawn": ">=7.1.1",
+      "protobufjs": ">=7.6.1"
+    }
   }
 }

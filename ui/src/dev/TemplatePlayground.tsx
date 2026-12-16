@@ -1,5 +1,6 @@
 // ui/src/dev/TemplatePlayground.tsx - Template AST Builder Playground
 import { useEffect, useRef, useState } from 'react';
+import DOMPurify from 'dompurify';
 import type { JSX } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
@@ -336,7 +337,7 @@ console.log('Test for ${componentName}');`;
                         <div style={styles.panelHeader}>
                             <h3>Live Preview ({target})</h3>
                         </div>
-                        <div style={styles.previewContent} dangerouslySetInnerHTML={{ __html: previewHtml }} />
+                        <div style={styles.previewContent} dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(previewHtml) }} />
                     </div>
 
                     {generated && (

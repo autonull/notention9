@@ -10,6 +10,10 @@ import { resolveSeamId, SEAM_ROLES, type SeamRole } from '@notention/core/consta
 import { profileRegistry } from '@notention/core/ui/ProfileRegistry';
 import { STRATEGY_CONFIGS_UI } from '../strategies/strategyConfigs';
 import { validatePatch } from '@notention/core/utils/candidateValidation';
+import type { OntologyNode, OntologyAttribute } from '@notention/core';
+import type { ScoredMatch, Contact } from '@notention/core';
+import type { Note, PropertyMatch, Property } from '@notention/core';
+import type { NextStep } from '../hooks/useNextSteps';
 
 // Eagerly import all strategy components to avoid React 19 hydration error #525
 // from lazy-loaded chunks in production build
@@ -22,6 +26,8 @@ import { LocalMatchesPanel } from '../components/assistant/LocalMatchesPanel';
 import { MatchCard } from '../components/items/MatchCard';
 import { NotesView } from '../components/views/NotesView';
 import { NextStepCard } from '../components/next-steps/NextStepCard';
+import { InlineDetailStrategy } from '../strategies/InlineDetailStrategy';
+import type { InlineDetailProps } from '../strategies/InlineDetailStrategy';
 
 // Use STRATEGY_CONFIGS_UI directly (synchronous, no async loading)
 const getAllStrategyConfigs = (): typeof STRATEGY_CONFIGS_UI => STRATEGY_CONFIGS_UI;
@@ -36,24 +42,12 @@ type QuickCaptureComponent = React.ComponentType<{
     onTemplateClick: (type: string) => void;
 }>;
 
-type InsertPropertyModalComponent = React.ComponentType<{
-    isOpen: boolean;
-    onClose: () => void;
-    onInsert: (key: string, operator: string, value: string, icon?: string) => void;
-    initialKey?: string;
-    initialOperator?: string;
-    initialValue?: string;
-    attributeDef?: any;
-    ontology?: any[];
-    isEditing?: boolean;
-    onPickLocation?: () => Promise<string>;
-    suggestions?: any[];
-}>;
+type InsertPropertyModalComponent = React.ComponentType<InlineDetailProps>;
 
 type LocalMatchesPanelComponent = React.ComponentType<{
-    localMatches: any[];
-    contacts: any[];
-    onSelect: (match: any) => void;
+    localMatches: ScoredMatch[];
+    contacts: Contact[];
+    onSelect: (match: ScoredMatch) => void;
 }>;
 
 type MatchCardComponent = React.ComponentType<{
@@ -61,9 +55,11 @@ type MatchCardComponent = React.ComponentType<{
         note: { id: string; title?: string; content?: string; author?: string };
         result: {
             score: number;
-            matches: any[];
-            conflicts?: any[] | undefined;
-            missing?: any[] | undefined;
+            summary?: string | undefined;
+            matches: PropertyMatch[];
+            conflicts?: PropertyMatch[] | undefined;
+            missing?: Property[] | undefined;
+            scoreBreakdown?: { matched: number; required: number } | undefined;
         };
         direction?: string | undefined;
     };
@@ -80,14 +76,14 @@ type MatchCardComponent = React.ComponentType<{
 type NotesViewComponent = React.ComponentType<{}>;
 
 type NextStepCardComponent = React.ComponentType<{
-    step: any;
-    onApply: (stepId: string) => void;
-    onDismiss: (stepId: string) => void;
-    onUndo: (stepId: string) => void;
+    step: NextStep;
+    onApply?: (stepId: string) => void;
+    onDismiss?: (stepId: string) => void;
+    onUndo?: (stepId: string) => void;
 }>;
 
 // Strategy component factories for re-registration with revised params
-const strategyComponentFactories = new Map<string, React.ComponentType<any>>();
+const strategyComponentFactories = new Map<string, React.ComponentType<unknown>>();
 
 // Check if running in clean-profile mode (for stranger testing)
 const isCleanProfile =
@@ -126,6 +122,7 @@ export async function registerUIStrategies(): Promise<void> {
 
     // Map of strategy ID to custom strategy component (not Strategy wrapper)
     // Using statically imported components to avoid React 19 hydration error #525
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const strategyImplMap: Record<string, React.ComponentType<any>> = {
         'describe-it-composer': DescribeItComposer,
         'tag-input': TagInput,

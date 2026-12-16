@@ -23,6 +23,12 @@ interface SkillDisplay {
     successCount: number;
 }
 
+interface ApprovalRequest {
+    skill: import('@notention/core').Skill;
+    sequence: import('@notention/core').ActionSequence;
+    reason: string;
+}
+
 export function SkillManagementView() {
     const { settings, setSettings } = useSettings();
     const { addToast } = useToast();
@@ -31,7 +37,7 @@ export function SkillManagementView() {
     const [approvalDialog, setApprovalDialog] = useState<{
         isOpen: boolean;
         skillId: string | null;
-        note: any | null;
+        note: ApprovalRequest | null;
     }>({ isOpen: false, skillId: null, note: null });
     const approvalResolver = useRef<((approved: boolean) => void) | null>(null);
     const [executor] = useState(() => new SkillExecutor());
@@ -94,7 +100,7 @@ export function SkillManagementView() {
         const skill = executor.getSkill(skillId);
         if (!skill) return;
 
-        const testNote = {
+        const testNote: import('@notention/core').Note = {
             id: 'test-' + Date.now(),
             title: 'Test Note',
             content: 'Test content for skill execution',
@@ -102,11 +108,12 @@ export function SkillManagementView() {
             tags: ['test'],
             createdAt: new Date().toISOString(),
             updatedAt: new Date().toISOString(),
-            privacy: 'private' as const,
+            source: { type: 'user', identifier: 'test', timestamp: Date.now() },
+            privacy: 'private',
             priority: 0.5
         };
 
-        const result = await executor.executeSkill(skillId, testNote as any, {
+        const result = await executor.executeSkill(skillId, testNote, {
             onApprovalRequest: async (s, seq, reason) => {
                 return new Promise<boolean>(resolve => {
                     approvalResolver.current = resolve;
@@ -324,7 +331,12 @@ export function SkillManagementView() {
                 onReject={handleReject}
                 skillName={approvalDialog.note?.skill?.name || ''}
                 skillDescription={approvalDialog.note?.skill?.description || ''}
-                actions={approvalDialog.note?.sequence?.actions || []}
+                actions={(approvalDialog.note?.sequence?.actions || []).map(a => ({
+                    type: a.type,
+                    description: a.description ?? '',
+                    url: a.url,
+                    selector: a.selector,
+                }))}
                 domains={approvalDialog.note?.skill?.metadata?.domains || []}
                 requiresAuth={approvalDialog.note?.skill?.metadata?.requiresAuth || false}
                 expectedOutcome={approvalDialog.note?.sequence?.expectedOutcome}

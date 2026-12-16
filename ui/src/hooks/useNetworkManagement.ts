@@ -7,29 +7,19 @@ import {
     Note,
     AppSettings,
     type SyncResult,
+    type NostrConfig,
+    type MeshtasticConfig,
 } from '@notention/core';
 import { useSettings } from './useSettingsContext';
 import { useNotes } from './useNotes';
 import { agentService } from '../services/AgentService';
 import { useEventSubscription } from './useEventSubscription';
 
-interface NostrConfig {
-    privkey?: string | null;
-    relays?: string[];
-    enabled?: boolean;
-}
-
-interface MeshtasticConfig {
-    enabled?: boolean;
-    connectionType?: 'webserial' | 'http' | 'server-proxy';
-    saveReceivedNotes?: boolean;
-}
-
 interface ProviderConfig {
     id: string;
-    create: (settings: any) => NetworkProvider;
-    update: (provider: NetworkProvider, settings: any) => void;
-    subscribe: (provider: NetworkProvider, getUpsertNote: () => ((note: Note, skipAgent?: boolean) => void) | undefined, settings: any) => void;
+    create: (settings: AppSettings) => NetworkProvider;
+    update: (provider: NetworkProvider, settings: AppSettings) => void;
+    subscribe: (provider: NetworkProvider, getUpsertNote: () => ((note: Note, skipAgent?: boolean) => void) | undefined, settings: AppSettings) => void;
 }
 
 const PROVIDER_CONFIGS: Record<string, ProviderConfig> = {
@@ -39,13 +29,13 @@ const PROVIDER_CONFIGS: Record<string, ProviderConfig> = {
             privkey: settings.nostr?.privkey,
             relays: settings.nostr?.relays,
             enabled: settings.privacyMode !== 'local-only'
-        }),
+        } as NostrConfig),
         update: (provider, settings) => {
             (provider as NostrNetworkProvider).setConfig({
                 privkey: settings.nostr?.privkey,
                 relays: settings.nostr?.relays,
                 enabled: settings.privacyMode !== 'local-only'
-            });
+            } as NostrConfig);
             // Update sync budget configuration
             (provider as NostrNetworkProvider).updateSyncBudget(settings);
         },
@@ -63,7 +53,7 @@ const PROVIDER_CONFIGS: Record<string, ProviderConfig> = {
             connectionType: settings.meshtastic?.connectionType,
             saveReceivedNotes: settings.meshtastic?.saveReceivedNotes,
             agentService
-        }),
+        } as MeshtasticConfig),
         update: (provider, settings) => {
             (provider as MeshtasticNetworkProvider).setConfig({
                 enabled: settings.privacyMode !== 'local-only' && settings.meshtastic?.enabled,
@@ -78,7 +68,7 @@ const PROVIDER_CONFIGS: Record<string, ProviderConfig> = {
                     upsertNote?.(note, true);
                 }
             });
-            provider.on('error', (err: any) => console.error('Mesh error:', err));
+            provider.on('error', (err: unknown) => console.error('Mesh error:', err));
         }
     }
 };
@@ -108,7 +98,7 @@ export function useNetworkManagement() {
                 upsertNoteRef.current?.(note, true);
             }
         },
-        error: (err: any) => console.error('Mesh error:', err)
+        error: (err: unknown) => console.error('Mesh error:', err)
     });
 
     // Initialize/update providers
@@ -151,7 +141,7 @@ export function useNetworkManagement() {
         }
     }, [setSettings]);
 
-    const updateProviderSettings = useCallback((id: 'nostr' | 'meshtastic', updates: any) => {
+    const updateProviderSettings = useCallback((id: 'nostr' | 'meshtastic', updates: Record<string, unknown>) => {
         setSettings((prev) => ({
             ...prev,
             [id]: { ...(prev[id] || {}), ...updates }

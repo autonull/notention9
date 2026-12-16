@@ -173,7 +173,7 @@ export class CLICommander {
     if (!args.length) {
         const { startInteractiveSession } = await import('./interactive.js');
         await startInteractiveSession({});
-    } else if (args[0].startsWith('/')) {
+    } else if (args[0]?.startsWith('/')) {
         const { startInteractiveSession } = await import('./interactive.js');
         await startInteractiveSession({ command: args.join(' ') });
     } else {

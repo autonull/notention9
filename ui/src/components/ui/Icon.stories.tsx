@@ -37,7 +37,7 @@ type Story = StoryObj<typeof Icons.HomeIcon>
 
 const iconNames = iconComponents.map(([key]) => key).sort()
 
-const IconWrapper = ({ name, ...props }: { name: string; [key: string]: any }) => {
+const IconWrapper = ({ name, ...props }: { name: string; [key: string]: unknown }) => {
   const Component = Icons[name as keyof typeof Icons]
   if (!Component) return null
   return <Component {...props} />

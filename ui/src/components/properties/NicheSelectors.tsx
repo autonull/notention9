@@ -1,4 +1,5 @@
 import React from 'react';
+import DOMPurify from 'dompurify';
 import type {OntologyNode, OntologyAttribute} from '@notention/core';
 import {SelectorProps, PropertySelector} from './SelectorRegistry';
 import {buildWidgetMetadata} from '@notention/core';
@@ -282,7 +283,7 @@ export const MarkdownSelector: PropertySelector = {
                 placeholder="Write markdown..."
             />
             <div className="border border-[var(--app-line)] rounded p-3 bg-[var(--app-surface)] prose prose-invert max-w-none">
-                <div dangerouslySetInnerHTML={{__html: currentValue}} />
+                <div dangerouslySetInnerHTML={{__html: DOMPurify.sanitize(currentValue)}} />
             </div>
         </div>
     ),

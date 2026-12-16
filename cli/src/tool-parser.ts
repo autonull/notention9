@@ -17,8 +17,10 @@ export function parseToolCalls(text: string): ToolCall[] {
 
     return matches
         .map(match => {
+            const jsonStr = match[1];
+            if (!jsonStr) return null;
             try {
-                return JSON.parse(match[1]);
+                return JSON.parse(jsonStr);
             } catch {
                 log.error('Failed to parse tool JSON snippet');
                 return null;

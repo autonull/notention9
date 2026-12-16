@@ -4,7 +4,7 @@ import {cn} from '../../utils/ui';
 export interface SuggestionItem {
     id: string; // The text to insert
     label: string; // The display text
-    description?: string;
+    description: string;
     type?: 'tag' | 'property' | 'template' | 'format' | 'command';
 }
 

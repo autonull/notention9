@@ -3,7 +3,7 @@
 
 import { z } from "zod";
 import type { NextStep } from "../hooks/useNextSteps";
-import type { Note, NoteMode, NotesGroup, OntologyNode, ScoredMatch, SortOrder, UIMetaphor } from "@notention/core";
+import type { Note, NoteMode, NotesGroup, OntologyAttribute, OntologyNode, Property, ScoredMatch, SortOrder, UIMetaphor } from "@notention/core";
 
 export const captureSeamPropsSchema = z.object({
     placeholder: z.string().default("e.g. I need a React developer for two weeks, up to 900 USD, starting next week"),
@@ -66,11 +66,11 @@ export interface ElicitSeamProps {
   initialKey?: string;
   initialOperator?: string;
   initialValue?: string;
-  attributeDef?: any;
-  ontology?: any[];
+  attributeDef?: OntologyAttribute;
+  ontology?: OntologyNode[];
   isEditing?: boolean;
   onPickLocation?: () => Promise<string>;
-  suggestions?: any[];
+  suggestions?: unknown[];
 }
 
 export const explainSeamPropsSchema = z.object({
@@ -143,24 +143,24 @@ export interface LayoutSeamProps {
   boardVariant?: "board-scroll" | "board-fit-columns";
   defaultMode?: "list" | "grid" | "board" | "timeline" | "map";
   showSidebar?: boolean;
-  properties?: any[];
+  properties?: Property[];
   isAddingProperty?: boolean;
   setIsAddingProperty?: (adding: boolean) => void;
   editingPropertyIndex?: number | null;
   setEditingPropertyIndex?: (index: number | null) => void;
-  propertyToDelete?: any | null;
-  setPropertyToDelete?: (prop: any | null) => void;
+  propertyToDelete?: Property | null;
+  setPropertyToDelete?: (prop: unknown | null) => void;
   onSaveProperty?: (key: string, op: string, value: string) => void;
   onCancelEdit?: () => void;
-  onAcceptReview?: (item: any) => void;
-  propertyReview?: any | null;
+  onAcceptReview?: (item: unknown) => void;
+  propertyReview?: Property | null;
   onDeleteProperty?: () => void;
   onPickLocation?: () => void;
   onPickTime?: (key: string) => void;
-  ontology?: any[];
-  localMatches?: any[];
-  contacts?: any[];
-  onSelect?: (match: any) => void;
+  ontology?: OntologyNode[];
+  localMatches?: ScoredMatch[];
+  contacts?: unknown[];
+  onSelect?: (match: unknown) => void;
 }
 
 export const matchSeamPropsSchema = z.object({
@@ -178,11 +178,11 @@ export interface MatchSeamProps {
   variant?: "compact" | "expanded-reason" | "popover-reason";
   showScore?: boolean;
   showExplanation?: boolean;
-  match?: any;
+  match?: ScoredMatch;
   onSelectNote?: (noteId: string) => void;
   onRejectMatch?: (matchId: string) => void;
   onReviseRequest?: () => void;
-  notes?: any[];
+  notes?: Note[];
 }
 
 export const ontologySeamPropsSchema = z.object({

@@ -198,11 +198,18 @@ export abstract class BaseCommand {
         })(options);
 
         // Return in the format expected by createCommand
-        return {
+        const result: {
+            name: string;
+            description: string;
+            getDefaultConfig: () => Record<string, unknown>;
+            validateConfig: () => { valid: boolean; errors: string[] };
+            execute: (args: string[], context: CommandContext) => Promise<boolean>;
+            validate: (args: string[]) => boolean;
+            aliases?: string[];
+            usage?: string;
+        } = {
             name: options.name,
-            aliases: options.aliases,
             description: options.description,
-            usage: options.usage,
             getDefaultConfig: () => ({}),
             validateConfig: () => ({ valid: true, errors: [] }),
             execute: async (args: string[], context: CommandContext) => {
@@ -217,5 +224,14 @@ export abstract class BaseCommand {
             },
             validate: options.validate ?? (() => true),
         };
+        
+        if (options.aliases && options.aliases.length > 0) {
+            result.aliases = options.aliases;
+        }
+        if (options.usage) {
+            result.usage = options.usage;
+        }
+        
+        return result;
     }
 }

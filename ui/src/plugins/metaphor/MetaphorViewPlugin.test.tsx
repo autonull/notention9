@@ -2,6 +2,7 @@ import {describe, it, expect, vi, beforeEach} from 'vitest';
 import {render, screen} from '@testing-library/react';
 import {metaphorViewPlugin, getMetaphorViewForNote} from './MetaphorViewPlugin.js';
 import {ConditionalAutomationView} from './ConditionalAutomationView.js';
+import type {Note} from '@notention/core';
 
 describe('MetaphorViewPlugin', () => {
     let plugin: typeof metaphorViewPlugin;
@@ -11,7 +12,7 @@ describe('MetaphorViewPlugin', () => {
     });
 
     it('registers and retrieves metaphor views', () => {
-        const TestView = ({note}: {note: any}) => <div data-testid="test-view">{note.title}</div>;
+        const TestView = ({note}: {note: Note}) => <div data-testid="test-view">{note.title}</div>;
 
         plugin.registerView('test-metaphor', TestView);
         const view = plugin.getViewForMetaphor('test-metaphor');
@@ -31,7 +32,7 @@ describe('MetaphorViewPlugin', () => {
 
     it('getMetaphorViewForNote returns correct view for conditional-automation note', () => {
         const now = new Date().toISOString();
-        const note = {
+        const note: Note = {
             id: '1',
             title: 'Test Automation',
             content: '',
@@ -43,6 +44,9 @@ describe('MetaphorViewPlugin', () => {
             tags: ['automation'],
             createdAt: now,
             updatedAt: now,
+            source: {type: 'user', identifier: 'test', timestamp: Date.now()},
+            privacy: 'private',
+            priority: 0,
         };
 
         const view = getMetaphorViewForNote(note);
@@ -51,7 +55,7 @@ describe('MetaphorViewPlugin', () => {
 
     it('getMetaphorViewForNote returns undefined for note without metaphor', () => {
         const now = new Date().toISOString();
-        const note = {
+        const note: Note = {
             id: '1',
             title: 'Regular Note',
             content: '',
@@ -59,6 +63,9 @@ describe('MetaphorViewPlugin', () => {
             tags: [],
             createdAt: now,
             updatedAt: now,
+            source: {type: 'user', identifier: 'test', timestamp: Date.now()},
+            privacy: 'private',
+            priority: 0,
         };
 
         const view = getMetaphorViewForNote(note);
@@ -67,7 +74,7 @@ describe('MetaphorViewPlugin', () => {
 
     it('ConditionalAutomationView renders IF/THEN structure', () => {
         const now = new Date().toISOString();
-        const note = {
+        const note: Note = {
             id: '1',
             title: 'Test Rule',
             content: 'When X then Y',
@@ -84,6 +91,9 @@ describe('MetaphorViewPlugin', () => {
             tags: ['automation', 'climate'],
             createdAt: now,
             updatedAt: now,
+            source: {type: 'user', identifier: 'test', timestamp: Date.now()},
+            privacy: 'private',
+            priority: 0,
         };
 
         render(<ConditionalAutomationView note={note} />);
@@ -107,7 +117,7 @@ describe('MetaphorViewPlugin', () => {
 
     it('ConditionalAutomationView shows empty state for note without rules', () => {
         const now = new Date().toISOString();
-        const note = {
+        const note: Note = {
             id: '1',
             title: 'Empty Rule',
             content: '',
@@ -117,6 +127,9 @@ describe('MetaphorViewPlugin', () => {
             tags: [],
             createdAt: now,
             updatedAt: now,
+            source: {type: 'user', identifier: 'test', timestamp: Date.now()},
+            privacy: 'private',
+            priority: 0,
         };
 
         render(<ConditionalAutomationView note={note} />);

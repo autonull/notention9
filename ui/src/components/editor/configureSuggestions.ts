@@ -3,10 +3,12 @@ import type {Editor} from '@tiptap/core';
 import tippy, {Instance as TippyInstance} from 'tippy.js';
 import {SuggestionItem, SuggestionList} from './SuggestionList';
 
-interface SuggestionProps {
+export type { SuggestionItem } from './SuggestionList';
+
+export interface SuggestionProps {
     query: string;
     editor: Editor;
-    clientRect: any;
+    clientRect?: (() => DOMRect | null) | null;
     event?: KeyboardEvent;
     text: string;
     range: { from: number; to: number };
@@ -16,8 +18,8 @@ interface SuggestionListRef {
     onKeyDown: (props: { event: KeyboardEvent }) => boolean;
 }
 
-export const configureSuggestions = (
-    getItems: (query: string) => SuggestionItem[],
+export const configureSuggestions = <TItem extends SuggestionItem>(
+    getItems: (query: string) => TItem[],
     char: string
 ) => {
     return {
@@ -30,18 +32,19 @@ export const configureSuggestions = (
             let popup: TippyInstance[];
 
             return {
-                onStart: (props: any) => {
+                onStart: (props: SuggestionProps) => {
                     component = new ReactRenderer(SuggestionList, {
                         props,
                         editor: props.editor,
                     });
 
-                    if (!props.clientRect) {
+                    const clientRect = props.clientRect?.();
+                    if (!clientRect) {
                         return;
                     }
 
                     popup = tippy('body', {
-                        getReferenceClientRect: props.clientRect,
+                        getReferenceClientRect: () => clientRect,
                         appendTo: () => document.body,
                         content: component.element,
                         showOnCreate: true,
@@ -55,19 +58,20 @@ export const configureSuggestions = (
                     });
                 },
 
-                onUpdate: (props: any) => {
+                onUpdate: (props: SuggestionProps) => {
                     component.updateProps(props);
 
-                    if (!props.clientRect) {
+                    const clientRect = props.clientRect?.();
+                    if (!clientRect) {
                         return;
                     }
 
                     popup[0]?.setProps({
-                        getReferenceClientRect: props.clientRect,
+                        getReferenceClientRect: () => clientRect,
                     });
                 },
 
-                onKeyDown: (props: any) => {
+                onKeyDown: (props: SuggestionProps) => {
                     if (props.event?.key === 'Escape') {
                         popup[0]?.hide();
                         return true;

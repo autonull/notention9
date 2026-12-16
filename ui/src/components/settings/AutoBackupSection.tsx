@@ -7,6 +7,7 @@ import {
     buildExportEnvelope,
     encryptBackup,
     type EncryptedBackup,
+    type ExportEnvelope,
     isBackupDue,
     calculateNextBackup,
     getAutoBackupState,
@@ -79,7 +80,7 @@ export function AutoBackupSection({onBackupDue}: AutoBackupSectionProps) {
             }
 
             const exportData = buildExportEnvelope(notes, settings);
-            let backupData: any = exportData;
+            let backupData: ExportEnvelope | EncryptedBackup = exportData;
             let fileName = `notention-backup-${new Date().toISOString().slice(0, 10)}.json`;
 
             if (autoBackup.encrypt && backupPassphrase) {
@@ -158,7 +159,7 @@ export function AutoBackupSection({onBackupDue}: AutoBackupSectionProps) {
                             <label className="block text-ui-sm text-[var(--app-muted)] mb-1">Backup frequency</label>
                             <select
                                 value={autoBackup.frequency}
-                                onChange={(e) => updateAutoBackup({frequency: e.target.value as any})}
+                                onChange={(e) => updateAutoBackup({frequency: e.target.value as 'daily' | 'weekly' | 'monthly' | 'disabled'})}
                                 className="w-full md:w-48 bg-[var(--app-raised)] border border-[var(--app-line)] rounded-lg px-3 py-2 text-sm text-[var(--app-text)] focus:outline-none focus:border-[var(--app-accent-line)]"
                             >
                                 <option value="daily">Daily</option>

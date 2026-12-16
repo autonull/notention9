@@ -5,7 +5,25 @@
  */
 
 import React from 'react';
-import type { UiPluginDefinition, ToolbarButtonConfig, SidebarWidgetConfig, SettingsPanelConfig, FeatureFlagDefinition } from './PluginSystemTypes.js';
+import type { 
+    UiPluginDefinition, 
+    ToolbarButtonConfig, 
+    SidebarWidgetConfig, 
+    SettingsPanelConfig, 
+    FeatureFlagDefinition,
+    StrategyRegistrable,
+    StrategyProfile,
+    ProfilePolicy,
+    StrategyExperiment,
+    CommandRegistrable,
+    UnifiedMetaphor,
+    UIMetaphor,
+    RouteRegistration,
+    EventHandlerRegistration,
+    UiComponentRegistration,
+    MetaphorViewProps,
+} from './PluginSystemTypes.js';
+import type { PluginConfigSchema } from '@notention/core';
 
 // ============================================================================
 // Plugin Builder Helper
@@ -50,66 +68,66 @@ export class PluginBuilder {
         return this;
     }
     
-    defaultConfig(config: Record<string, any>): this {
+    defaultConfig(config: Record<string, unknown>): this {
         this.definition.defaultConfig = config;
         return this;
     }
     
-    strategy(strategy: any): this {
+    strategy(strategy: StrategyRegistrable): this {
         this.definition.extensions!.strategies = this.definition.extensions!.strategies ?? [];
         this.definition.extensions!.strategies.push(strategy);
         return this;
     }
     
-    strategies(...strategies: any[]): this {
+    strategies(...strategies: StrategyRegistrable[]): this {
         this.definition.extensions!.strategies = this.definition.extensions!.strategies ?? [];
         this.definition.extensions!.strategies.push(...strategies);
         return this;
     }
     
-    profile(profile: any): this {
+    profile(profile: StrategyProfile): this {
         this.definition.extensions!.profiles = this.definition.extensions!.profiles ?? [];
         this.definition.extensions!.profiles.push(profile);
         return this;
     }
     
-    policy(policy: any): this {
+    policy(policy: ProfilePolicy): this {
         this.definition.extensions!.policies = this.definition.extensions!.policies ?? [];
         this.definition.extensions!.policies.push(policy);
         return this;
     }
     
-    experiment(experiment: any): this {
+    experiment(experiment: StrategyExperiment): this {
         this.definition.extensions!.experiments = this.definition.extensions!.experiments ?? [];
         this.definition.extensions!.experiments.push(experiment);
         return this;
     }
     
-    command(command: any): this {
+    command(command: CommandRegistrable): this {
         this.definition.extensions!.commands = this.definition.extensions!.commands ?? [];
         this.definition.extensions!.commands.push(command);
         return this;
     }
     
-    metaphor(metaphor: any): this {
+    metaphor(metaphor: UnifiedMetaphor): this {
         this.definition.extensions!.metaphors = this.definition.extensions!.metaphors ?? [];
         this.definition.extensions!.metaphors.push(metaphor);
         return this;
     }
     
-    coreMetaphor(metaphor: any): this {
+    coreMetaphor(metaphor: UIMetaphor): this {
         this.definition.extensions!.coreMetaphors = this.definition.extensions!.coreMetaphors ?? [];
         this.definition.extensions!.coreMetaphors.push(metaphor);
         return this;
     }
     
-    component(name: string, component: React.ComponentType<any>): this {
+    component(name: string, component: React.ComponentType<unknown>): this {
         this.definition.ui!.components = this.definition.ui!.components ?? {};
         this.definition.ui!.components[name] = component;
         return this;
     }
     
-    metaphorView(metaphorId: string, view: React.ComponentType<{ note: any; metaphor?: any }>): this {
+    metaphorView(metaphorId: string, view: React.ComponentType<MetaphorViewProps>): this {
         this.definition.ui!.metaphorViews = this.definition.ui!.metaphorViews ?? {};
         this.definition.ui!.metaphorViews[metaphorId] = view;
         return this;
@@ -133,7 +151,7 @@ export class PluginBuilder {
         return this;
     }
     
-    eventHandler(event: string, handler: (data: any) => void | Promise<void>, priority = 0): this {
+    eventHandler(event: string, handler: (data: unknown) => void | Promise<void>, priority = 0): this {
         this.definition.extensions!.eventHandlers = this.definition.extensions!.eventHandlers ?? [];
         this.definition.extensions!.eventHandlers.push({ event, handler, priority });
         return this;
@@ -145,9 +163,10 @@ export class PluginBuilder {
         return this;
     }
     
-    route(path: string, component: React.ComponentType<any>, meta?: any): this {
+    route(path: string, component: React.ComponentType<unknown>, meta?: RouteRegistration['meta']): this {
         this.definition.extensions!.routes = this.definition.extensions!.routes ?? [];
-        this.definition.extensions!.routes.push({ path, component, meta });
+        const route: RouteRegistration = meta ? { path, component, meta } : { path, component };
+        this.definition.extensions!.routes.push(route);
         return this;
     }
     

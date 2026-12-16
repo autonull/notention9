@@ -28,11 +28,9 @@ export function createCommand(config: {
     validate?: (args: string[]) => boolean;
     run: (args: string[], context: CommandContext) => Promise<boolean>;
 }): CommandRegistrable {
-    return {
+    const base: CommandRegistrable = {
         name: config.name,
         description: config.description,
-        aliases: config.aliases,
-        usage: config.usage,
         getDefaultConfig: () => ({}),
         validateConfig: () => ({ valid: true, errors: [] }),
         execute: async (args: string[], context: CommandContext) => {
@@ -41,6 +39,15 @@ export function createCommand(config: {
         },
         validate: config.validate ?? (() => true),
     };
+    
+    if (config.aliases && config.aliases.length > 0) {
+        base.aliases = config.aliases;
+    }
+    if (config.usage) {
+        base.usage = config.usage;
+    }
+    
+    return base;
 }
 
 export { BaseCommand, type FlagDefinition, type CommandOptions, type ParsedArgs } from './BaseCommand.js';

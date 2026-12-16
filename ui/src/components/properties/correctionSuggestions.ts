@@ -5,7 +5,7 @@
  * Based on friction journal analysis of top correction types.
  */
 
-import type { Property, OntologyNode } from '@notention/core';
+import type { Property, OntologyNode, OntologyAttribute } from '@notention/core';
 
 export interface CorrectionSuggestion {
     type: 'key' | 'operator' | 'value';
@@ -160,7 +160,7 @@ export function getCorrectionSuggestions(
 /**
  * Checks if a value would be valid for an attribute
  */
-function isValueValidForAttribute(value: string, attrDef: any): boolean {
+function isValueValidForAttribute(value: string, attrDef: OntologyAttribute): boolean {
     if (!value) return false;
     
     switch (attrDef.type) {
@@ -190,7 +190,7 @@ function adjustOperatorForKey(
     const newAttrDef = findAttributeDef(newKey, ontology);
     if (!newAttrDef) return currentOperator;
     
-    const validOperators = [...newAttrDef.operators.real, ...newAttrDef.operators.imaginary];
+    const validOperators = [...(newAttrDef.operators?.real ?? []), ...(newAttrDef.operators?.imaginary ?? [])];
     if (validOperators.includes(currentOperator)) return currentOperator;
     
     // Return first valid operator
@@ -203,7 +203,9 @@ function adjustOperatorForKey(
 function getDefaultOperator(key: string, ontology: OntologyNode[]): string {
     const attrDef = findAttributeDef(key, ontology);
     if (!attrDef) return 'is';
-    return attrDef.operators.real[0] || 'is';
+    const realOps = attrDef.operators?.real;
+    if (realOps && realOps.length > 0) return realOps[0] ?? 'is';
+    return 'is';
 }
 
 /**
@@ -263,7 +265,7 @@ function getValueCorrections(property: Property, ontology: OntologyNode[]): Corr
 /**
  * Finds attribute definition in ontology
  */
-function findAttributeDef(key: string, ontology: OntologyNode[]): any {
+function findAttributeDef(key: string, ontology: OntologyNode[]): OntologyAttribute | undefined {
     for (const node of ontology) {
         if (node.attributes && node.attributes[key]) {
             return node.attributes[key];

@@ -15,7 +15,7 @@ export interface UseDebouncedCallbackOptions {
  * Creates a debounced version of a callback function.
  * Supports leading/trailing edge invocation and maxWait.
  */
-export function useDebouncedCallback<T extends (...args: any[]) => any>(
+export function useDebouncedCallback<T extends (...args: unknown[]) => unknown>(
     callback: T,
     options: UseDebouncedCallbackOptions
 ): T & {cancel: () => void; flush: () => void; pending: () => boolean} {
@@ -140,7 +140,7 @@ export function useDebouncedCallback<T extends (...args: any[]) => any>(
  * Creates a debounced callback that only invokes on the trailing edge.
  * Most common use case - waits for user to stop calling before executing.
  */
-export function useDebouncedCallbackTrailing<T extends (...args: any[]) => any>(
+export function useDebouncedCallbackTrailing<T extends (...args: unknown[]) => unknown>(
     callback: T,
     delayMs: number
 ): T & {cancel: () => void; flush: () => void; pending: () => boolean} {
@@ -151,7 +151,7 @@ export function useDebouncedCallbackTrailing<T extends (...args: any[]) => any>(
  * Creates a debounced callback that invokes on both leading and trailing edges.
  * Useful for immediate feedback with delayed follow-up.
  */
-export function useDebouncedCallbackBoth<T extends (...args: any[]) => any>(
+export function useDebouncedCallbackBoth<T extends (...args: unknown[]) => unknown>(
     callback: T,
     delayMs: number
 ): T & {cancel: () => void; flush: () => void; pending: () => boolean} {
@@ -162,7 +162,7 @@ export function useDebouncedCallbackBoth<T extends (...args: any[]) => any>(
  * Creates a debounced callback with a maximum wait time.
  * Ensures the callback fires at least every `maxWait` ms even if calls continue.
  */
-export function useDebouncedCallbackMaxWait<T extends (...args: any[]) => any>(
+export function useDebouncedCallbackMaxWait<T extends (...args: unknown[]) => unknown>(
     callback: T,
     delayMs: number,
     maxWait: number

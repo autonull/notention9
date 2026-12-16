@@ -82,9 +82,10 @@ export function NetworkManagementSection() {
                         },
                         onData: (callback) => {
                             // @ts-expect-error - MeshDevice API
-                            device.onTextPacket((packet: any) => {
-                                if (packet.data.data) {
-                                    callback(packet.data.data as Uint8Array, packet.from.toString());
+                            device.onTextPacket((packet: unknown) => {
+                                const p = packet as { data?: { data?: Uint8Array }; from?: { toString(): string } };
+                                if (p.data?.data) {
+                                    callback(p.data.data, p.from?.toString() ?? '');
                                 }
                             });
                         }
@@ -92,15 +93,17 @@ export function NetworkManagementSection() {
 
                     // Listen for telemetry/position in WebSerial mode as well
                     // @ts-expect-error - MeshDevice API
-                    device.onTelemetryPacket(async (packet: any) => {
-                        const nodeId = packet.from.toString();
-                        provider.handleTelemetry(nodeId, packet.data);
+                    device.onTelemetryPacket(async (packet: unknown) => {
+                        const p = packet as { from?: { toString(): string }; data?: unknown };
+                        const nodeId = p.from?.toString() ?? '';
+                        provider.handleTelemetry(nodeId, p.data);
                     });
 
                     // @ts-expect-error - MeshDevice API
-                    device.onPositionPacket(async (packet: any) => {
-                        const nodeId = packet.from.toString();
-                        provider.handlePosition(nodeId, packet.data);
+                    device.onPositionPacket(async (packet: unknown) => {
+                        const p = packet as { from?: { toString(): string }; data?: unknown };
+                        const nodeId = p.from?.toString() ?? '';
+                        provider.handlePosition(nodeId, p.data);
                     });
                 }
 
