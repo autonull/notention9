@@ -47,12 +47,22 @@ export async function initializeSession(
     const config = await configManager.loadConfig(configOverrides);
 
     // Ensure model is set if not provided
-    const finalConfig = {
-        ...config,
-        model: config.model || configManager.getDefaultModel(config.provider)
+    const finalConfig: LLMProviderConfig = {
+        provider: config.provider,
+        model: config.model || configManager.getDefaultModel(config.provider),
+        temperature: config.temperature,
+        maxTokens: config.maxTokens,
     };
+    if (config.baseURL !== undefined) finalConfig.baseURL = config.baseURL;
+    if (config.apiKey !== undefined) finalConfig.apiKey = config.apiKey;
+    // Copy any other provider-specific config from additionalProperties
+    if (config.additionalProperties) {
+        for (const [key, value] of Object.entries(config.additionalProperties)) {
+            finalConfig[key] = value;
+        }
+    }
 
-    const validation = configManager.validateConfig(finalConfig);
+    const validation = configManager.validateConfig(config);
 
     if (!validation.valid) {
         log.error('Configuration validation failed:');
@@ -91,5 +101,5 @@ export async function initializeSession(
         log.warn('Continuing anyway, but you may encounter errors...');
     }
 
-    return { session, provider, config: finalConfig, coreTools: aggregatedTools.coreTools };
+    return { session, provider, config, coreTools: aggregatedTools.coreTools };
 }

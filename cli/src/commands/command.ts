@@ -31,6 +31,8 @@ export function createCommand(config: {
     const base: CommandRegistrable = {
         name: config.name,
         description: config.description,
+        ...(config.aliases?.length ? { aliases: config.aliases } : {}),
+        ...(config.usage ? { usage: config.usage } : {}),
         getDefaultConfig: () => ({}),
         validateConfig: () => ({ valid: true, errors: [] }),
         execute: async (args: string[], context: CommandContext) => {
@@ -39,13 +41,6 @@ export function createCommand(config: {
         },
         validate: config.validate ?? (() => true),
     };
-    
-    if (config.aliases && config.aliases.length > 0) {
-        base.aliases = config.aliases;
-    }
-    if (config.usage) {
-        base.usage = config.usage;
-    }
     
     return base;
 }

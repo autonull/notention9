@@ -43,11 +43,12 @@ registerCommands();
 export { commandRegistry };
 
 export async function handleSlashCommand(input: string, cli: CliClient, tools: any[], session?: LlmSession): Promise<boolean> {
-    const [cmd, ...args] = input.split(' ');
+    const [cmd, ...args] = input.trim().split(' ');
+    if (!cmd) return true;
     const command = commandRegistry.get(cmd);
 
     if (command) {
-        const context: CommandContext = { cli, tools, session };
+        const context: CommandContext = { cli, tools, ...(session ? { session } : {}) };
         return command.execute(args, context);
     }
 

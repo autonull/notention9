@@ -18,7 +18,8 @@
     "ui:dev": "vite dev --config vite.config.ts",
     "test": "NODE_OPTIONS='--no-warnings=ExperimentalWarning' vitest run --passWithNoTests",
     "test:changed": "NODE_OPTIONS='--no-warnings=ExperimentalWarning' vitest run --changed --passWithNoTests",
-    "test:calibrate": "CALIBRATE=1 NODE_OPTIONS='--no-warnings=ExperimentalWarning' vitest run src/scenarios/measurementSuite.test.ts --reporter=verbose"
+    "test:calibrate": "CALIBRATE=1 NODE_OPTIONS='--no-warnings=ExperimentalWarning' vitest run src/scenarios/measurementSuite.test.ts --reporter=verbose",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@notention/core": "workspace:*",
@@ -32,7 +33,7 @@
     "ora": "^5.4.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.13.0",
+    "react-router-dom": "^7.18.7",
     "ws": "^8.23.1"
   },
   "devDependencies": {

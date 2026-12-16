@@ -1,7 +1,7 @@
 # Notention — TODO51: Post-look-#4 plan (successor to TODO50)
 
 **Created:** 2026-12-16 (drafted at TODO50 #45 continuation).
-**Status:** Planning only. Execution blocked until TODO50 §3 look-#4 verdict recorded (positive → motion polish; revise → refinement cycle; retire → scope change).
+**Status:** P0 execution in progress. P0 Security hardening and Type safety complete. P0 Deprecated package removal and Missing scripts complete.
 
 ---
 
@@ -554,3 +554,4 @@ pnpm --filter @notention/ui exec vitest run --coverage
 - #1 (2026-12-16): Plan drafted at TODO50 #45 continuation. Execution blocked on TODO50 §3 look-#4 verdict.
 - #2 (2026-12-16): Consolidated & reprioritized — merged overlapping sections (2.6+9.1, 2.7+9.7, 2.9+9.3+9.8, 2.12+9.9, 2.13+9.4+10.1, 2.14+10.1, 2.15+9.6+9.9, 2.11+10.2, 2.3+10.5, 2.4+10.3, 2.5+10.2); established P0/P1/P2/P3 tiers with dependency graph.
 - #3 (2026-12-16): P0 Security hardening — Fixed cross-spawn CVE (pnpm overrides to >=7.1.1), Fixed protobufjs CVEs (pnpm overrides to >=7.6.1), Removed dangerouslySetInnerHTML (2 locations, now sanitized with DOMPurify). P0 Type safety — Eliminated explicit `any` from 14 files: MetaphorViewPlugin.tsx, seamProps.ts (regenerated), PluginBuilder.ts, PluginSystemTypes.ts, strategyResolverInit.ts, useNetworkManagement.ts, useDebouncedCallback.ts, configureSuggestions.ts, extensions.ts, correctionSuggestions.ts, NetworkManagementSection.tsx, Icon.stories.tsx, SkillManagementView.tsx, AutoBackupSection.tsx, SyncTab.tsx. Typecheck passes for @notention/ui, @notention/core, @notention/optimize.
+- #4 (2026-12-16): P0 Security hardening continued — Fixed tar CVE via pnpm override (>=8.0.0). Fixed dompurify CVE via upgrade to 3.5.0. Removed deprecated packages: @types/cytoscape, @types/dompurify, @types/prosemirror-state, @types/testing-library__jest-dom, querystring, @types/eventsource, @types/marked. Added missing scripts: lint:todos, build:analyze, lint:security, security:audit, test:coverage, verify:all, typecheck:all, deps:check. Fixed CLI type errors (exactOptionalPropertyTypes). Security audit: cross-spawn, protobufjs, tar, dompurify fixed; 5 high vulns remain in transitive deps (sharp via @xenova/transformers, jsondiffpatch via ai, zod) — deferred to P2 major upgrades.

@@ -14,7 +14,8 @@
     "package": "npm run bundle && pkg -t node18-linux-x64 --out-path bin dist/notention.cjs",
     "dev": "tsx watch src/index.ts",
     "test": "vitest run",
-    "test:changed": "vitest run --changed"
+    "test:changed": "vitest run --changed",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@ai-sdk/openai": "^1.0.0",
@@ -29,18 +30,15 @@
     "conf": "^15.1.0",
     "cosmiconfig": "^9.0.0",
     "dotenv": "^16.4.5",
-    "eventsource": "^2.0.2",
+    "eventsource": "^5.1.7",
     "inquirer": "^13.2.2",
-    "marked": "^4.3.0",
-    "marked-terminal": "^7.3.0",
+    "marked": "^18.4.2",
+    "marked-terminal": "^8.0.2",
     "nostr-tools": "^2.26.0",
     "ora": "^9.3.0",
     "zod": "^3.25.76"
   },
   "devDependencies": {
-    "@types/eventsource": "^1.1.15",
-    "@types/marked": "^5.0.2",
-    "@types/marked-terminal": "^6.1.1",
     "@types/node": "^26.6.0",
     "@types/ws": "^8.5.10",
     "esbuild": "^0.28.0",

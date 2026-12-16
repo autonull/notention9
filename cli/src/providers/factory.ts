@@ -98,12 +98,23 @@ function normalizeProviderName(provider: string): string {
 }
 
 function applyProviderDefaults(config: LLMProviderConfig, metadata: ProviderMetadata): LLMProviderConfig {
-    return {
-        ...config,
-        baseURL: config.baseURL ?? metadata.defaultBaseURL,
-        apiKey: config.apiKey ?? metadata.defaultApiKey,
+    const result: LLMProviderConfig = {
+        provider: config.provider,
         model: config.model ?? metadata.defaultModel,
     };
+    if (config.temperature !== undefined) result.temperature = config.temperature;
+    if (config.maxTokens !== undefined) result.maxTokens = config.maxTokens;
+    if (config.baseURL !== undefined) result.baseURL = config.baseURL;
+    else if (metadata.defaultBaseURL !== undefined) result.baseURL = metadata.defaultBaseURL;
+    if (config.apiKey !== undefined) result.apiKey = config.apiKey;
+    else if (metadata.defaultApiKey !== undefined) result.apiKey = metadata.defaultApiKey;
+    // Copy any other provider-specific config
+    for (const key of Object.keys(config)) {
+        if (!['provider', 'model', 'temperature', 'maxTokens', 'baseURL', 'apiKey'].includes(key)) {
+            result[key] = config[key];
+        }
+    }
+    return result;
 }
 
 export class ProviderFactory {

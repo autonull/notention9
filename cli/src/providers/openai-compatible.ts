@@ -37,14 +37,13 @@ export class OpenAICompatibleProvider extends LLMProvider {
 
     private configureSDK() {
         // Use configured values (with defaults applied by factory)
-        const baseURL = this.config.baseURL;
         const apiKey = this.config.apiKey || 'sk-dummy';
+        const createOptions: { baseURL?: string; apiKey: string } = { apiKey };
+        if (this.config.baseURL !== undefined) {
+            createOptions.baseURL = this.config.baseURL;
+        }
 
-        this.sdk = createOpenAI({
-            baseURL,
-            apiKey,
-        });
-
+        this.sdk = createOpenAI(createOptions);
         this.model = this.sdk(this.config.model);
     }
 

@@ -77,7 +77,15 @@
     "bench:plugins": "tsx scripts/bench-plugins.ts",
     "lint:ui-layers": "node scripts/check-ui-layers.mjs",
     "uisg:check": "tsx optimize/src/uisg/cli2.ts check",
-    "phase6:deduplicate": "tsx scripts/phase6-deduplicate-graph.ts"
+    "phase6:deduplicate": "tsx scripts/phase6-deduplicate-graph.ts",
+    "lint:todos": "grep -r \"TODO:\\|FIXME:\\|HACK:\" --include=\"*.ts\" --include=\"*.tsx\" ui/src core/src optimize/src cli/src | grep -v \"generated\\|test\" | grep -v -f .todo-allowlist || exit 0",
+    "build:analyze": "pnpm --filter @notention/ui exec vite-bundle-analyzer",
+    "lint:security": "tsx scripts/lint-security.ts",
+    "security:audit": "pnpm audit --audit-level=high && pnpm lint:security",
+    "test:coverage": "pnpm --filter @notention/ui exec vitest run --coverage",
+    "verify:all": "pnpm lint:fabricated && pnpm lint:schemas && pnpm uisg check && pnpm typecheck:all && pnpm --filter @notention/ui test && pnpm --filter @notention/core test && pnpm --filter @notention/optimize test",
+    "typecheck:all": "pnpm --filter @notention/ui typecheck && pnpm --filter @notention/core typecheck && pnpm --filter @notention/optimize typecheck && pnpm --filter @notention/cli typecheck",
+    "deps:check": "pnpm outdated --recursive --filter=\"!*/node_modules/*\" --long 2>&1 | grep -v \"major\" || true && pnpm lint:todos"
   },
   "dependencies": {
     "@meshtastic/core": "^2.6.7",
@@ -87,8 +95,7 @@
     "date-fns": "^4.4.0",
     "playwright": "^1.65.2",
     "uuid": "^14.0.3",
-    "ws": "^8.23.1",
-    "zod": "^3.25.76"
+    "ws": "^8.23.1"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
@@ -108,8 +115,9 @@
   },
   "pnpm": {
     "overrides": {
-      "cross-spawn": ">=7.1.1",
-      "protobufjs": ">=7.6.1"
+      "cross-spawn": "^7.1.1",
+      "protobufjs": ">=7.6.1",
+      "tar": ">=8.0.0"
     }
   }
 }

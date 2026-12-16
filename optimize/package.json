@@ -38,7 +38,8 @@
     "lint": "eslint src --ext .ts",
     "optimizer": "tsx src/optimizer/cli.ts",
     "prompts:eval": "tsx src/prompts/cli.ts",
-    "ontology:audit": "tsx src/ontology/audit.ts"
+    "ontology:audit": "tsx src/ontology/audit.ts",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@notention/core": "workspace:*",

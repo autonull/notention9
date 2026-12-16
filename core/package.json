@@ -389,6 +389,7 @@
     "dev": "tsup --watch",
     "test": "NODE_OPTIONS='--no-warnings=ExperimentalWarning' vitest run",
     "test:changed": "NODE_OPTIONS='--no-warnings=ExperimentalWarning' vitest run --changed",
+    "typecheck": "tsc --noEmit",
     "prepublishOnly": "pnpm run build"
   },
   "keywords": [
@@ -410,6 +411,7 @@
     "zod": "^3.25.76"
   },
   "devDependencies": {
+    "@opentelemetry/api": "^1.9.0",
     "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^26.6.0",
     "esbuild": "^0.28.0",

@@ -35,7 +35,11 @@ export const validators = {
      */
     oneOf(allowed: string[], argName = 'argument'): (args: string[]) => boolean {
         return (args: string[]) => {
-            if (args.length === 0 || !allowed.includes(args[0])) {
+            if (args.length === 0) {
+                log.warn(`${argName} must be one of: ${allowed.join(', ')}`);
+                return false;
+            }
+            if (!allowed.includes(args[0]!)) {
                 log.warn(`${argName} must be one of: ${allowed.join(', ')}`);
                 return false;
             }
@@ -66,7 +70,11 @@ export const validators = {
                 const { ProviderFactory: PF } = require('../providers/factory.js');
                 ProviderFactory = PF;
             }
-            if (args.length === 0 || !ProviderFactory.getSupportedProviders().includes(args[0])) {
+            if (args.length === 0) {
+                log.warn(`Provider must be one of: ${ProviderFactory.getSupportedProviders().join(', ')}`);
+                return false;
+            }
+            if (!ProviderFactory.getSupportedProviders().includes(args[0]!)) {
                 log.warn(`Provider must be one of: ${ProviderFactory.getSupportedProviders().join(', ')}`);
                 return false;
             }
@@ -88,7 +96,8 @@ export function usageMessage(command: string, syntax: string): string {
 export function createValidator(usage: string, validator: (args: string[]) => boolean): (args: string[]) => boolean {
     return (args: string[]) => {
         if (!validator(args)) {
-            log.warn(usageMessage(usage.split(' ')[0], usage.split(' ').slice(1).join(' ')));
+            const parts = usage.split(' ');
+            log.warn(usageMessage(parts[0]!, parts.slice(1).join(' ')));
             return false;
         }
         return true;
