@@ -9,7 +9,6 @@ import {
 } from '@notention/core';
 import {useView} from '../../hooks/useViewContext';
 import {useNotes} from '../../hooks/useNotes';
-import {useMatches} from '../../hooks/useMatches';
 import type {UseNextStepsReturn} from '../../hooks/useNextSteps';
 import {ActionChip} from '../ui/ActionChip';
 import {Button} from '../ui/Button';
@@ -28,7 +27,7 @@ import {FOLLOW_THROUGH, responseNoteFor, type FollowThroughAction} from '../../s
 import {useFrictionRecorder} from '../../hooks/useFrictionRecorder';
 import {useToast} from '../../hooks/useToast';
 import {useSettings} from '../../hooks/useSettingsContext';
-import {useOntologyMatching} from '../../hooks/useOntologyMatching';
+import {useNoteContext} from '../../components/contexts/NoteContext';
 
 interface NoteContextRailProps {
     note: Note;
@@ -93,12 +92,7 @@ export function NoteContextRail({
     const {settings} = useSettings();
     const railVariant = useSurfaceVariant('surface.notecontextrail');
     const isDense = railVariant === 'dense';
-    const matches = useMatches(note);
-    const {missingDetailKey, actionLabel} = useOntologyMatching({
-        tags: note.tags,
-        properties: note.properties,
-        ontology: settings.ontology ?? [],
-    });
+    const {matches, missingDetailKey, actionLabel, refreshMatches} = useNoteContext();
     const [missingDetailDismissed, setMissingDetailDismissed] = useState(false);
     useEffect(() => {
         setMissingDetailDismissed(false);

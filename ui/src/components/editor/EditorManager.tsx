@@ -27,6 +27,7 @@ import {useMatches} from '../../hooks/useMatches';
 import {cn} from '../../utils/ui';
 import {resolveAIProvider} from '../../services/ai/models';
 import {applyFormat, type FormatAction} from './formatCommands';
+import {NoteProvider} from '../contexts/NoteContext';
 
 interface EditorManagerProps {
     note: Note;
@@ -321,20 +322,22 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
                             onChange={setContextShare}
                             className="absolute inset-y-0 left-0 order-first border-t-0 lg:border-t"
                         />
-                        <NoteContextRail
-                            key={dirtyNote.id}
-                            note={dirtyNote}
-                            model={nextStepsModel}
-                            onOpenDrawer={handleOpenNextStepsDrawer}
-                            onPublish={handlePublish}
-                            isPublished={isPublished}
-                            isPublishing={isPublishing}
-                            onNavigateToNote={setSelectedNoteId}
-                            onRespond={respondToMatch}
-                            onCorrectMatch={(key) => handleOpenPropertyEditor(key, 'is', '')}
-                            onAddDetail={() => editorRef.current?.openPropertyModal()}
-                            className="min-h-0 flex-1"
-                        />
+                        <NoteProvider noteId={dirtyNote.id} note={dirtyNote}>
+                            <NoteContextRail
+                                key={dirtyNote.id}
+                                note={dirtyNote}
+                                model={nextStepsModel}
+                                onOpenDrawer={handleOpenNextStepsDrawer}
+                                onPublish={handlePublish}
+                                isPublished={isPublished}
+                                isPublishing={isPublishing}
+                                onNavigateToNote={setSelectedNoteId}
+                                onRespond={respondToMatch}
+                                onCorrectMatch={(key) => handleOpenPropertyEditor(key, 'is', '')}
+                                onAddDetail={() => editorRef.current?.openPropertyModal()}
+                                className="min-h-0 flex-1"
+                            />
+                        </NoteProvider>
                     </div>
                 )}
             </div>

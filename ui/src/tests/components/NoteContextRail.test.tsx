@@ -8,6 +8,8 @@ const state = vi.hoisted(() => ({
     noteTab: 'next' as string,
     matches: [] as ScoredMatch[],
     notes: [] as Note[],
+    missingDetailKey: null as string | null,
+    actionLabel: undefined as string | undefined,
 }));
 
 vi.mock('../../hooks/useViewContext', () => ({
@@ -16,14 +18,6 @@ vi.mock('../../hooks/useViewContext', () => ({
 
 vi.mock('../../hooks/useNotes', () => ({
     useNotes: () => ({notes: state.notes, addNote: vi.fn(), updateNote: vi.fn()}),
-}));
-
-vi.mock('../../hooks/useMatches', () => ({
-    useMatches: () => state.matches,
-}));
-
-vi.mock('../../hooks/useOntologyMatching', () => ({
-    useOntologyMatching: () => ({missingDetailKey: null, actionLabel: undefined}),
 }));
 
 vi.mock('../../hooks/useFrictionRecorder', () => ({
@@ -35,12 +29,24 @@ vi.mock('../../hooks/useToast', () => ({
 }));
 
 vi.mock('../../hooks/useSettingsContext', () => ({
-    useSettings: () => ({settings: {ontology: [], nostr: {privkey: null}}}),
+    useSettings: () => ({settings: {ontology: [], nostr: {privkey: null}, theme: 'system', density: 'comfortable', language: 'en-US', accessibility: {}}}),
 }));
 
 vi.mock('../../hooks/useStrategyResolver', () => ({
     useSurfaceVariant: () => undefined,
     resolveGeneratedSurface: () => ({component: undefined}),
+}));
+
+vi.mock('../../hooks/useDegradedMode', () => ({
+    useDegradedMode: () => ({isDegraded: vi.fn(() => false)}),
+}));
+
+vi.mock('../../hooks/useAccessibility', () => ({
+    useAccessibility: () => ({settings: {screenReaderOptimized: false}}),
+}));
+
+vi.mock('../../hooks/useLocalForage', () => ({
+    useLocalForage: (_key: string, initial: unknown) => [initial, vi.fn(() => {}), false],
 }));
 
 vi.mock('../../components/next-steps', () => ({
@@ -57,6 +63,60 @@ vi.mock('../../components/items/MatchCard', () => ({
 
 vi.mock('../../components/chat/ChatPanel', () => ({
     ChatPanel: () => <div data-testid="chat-panel-mock">Chat panel</div>,
+}));
+
+vi.mock('../../components/contexts/NoteContext', () => ({
+    useNoteContext: () => ({
+        matches: state.matches,
+        missingDetailKey: state.missingDetailKey,
+        actionLabel: state.actionLabel,
+        refreshMatches: vi.fn(),
+        suggestions: {},
+        addSuggestions: vi.fn(),
+        clearSuggestions: vi.fn(),
+        removeSuggestion: vi.fn(),
+        suggestionsLoading: false,
+        selectedNoteId: null,
+        setSelectedNoteId: vi.fn(),
+        matchingNoteId: null,
+        setMatchingNoteId: vi.fn(),
+        matchNotifications: [],
+        addMatchNotification: vi.fn(),
+        clearMatchNotifications: vi.fn(),
+        matchNotificationCount: 0,
+        userLocation: null,
+        refreshUserLocation: vi.fn(),
+        isContextOpen: false,
+        setIsContextOpen: vi.fn(),
+        contextShare: 20,
+        setContextShare: vi.fn(),
+        selectors: [],
+        registerSelector: vi.fn(),
+        unregisterSelector: vi.fn(),
+        getMatchingSelector: vi.fn(),
+        errors: [],
+        addError: vi.fn(),
+        removeError: vi.fn(),
+        clearErrors: vi.fn(),
+        dismissError: vi.fn(),
+        liveContext: {
+            device: 'desktop',
+            connectivity: 'online',
+            modality: 'pointer',
+            expertise: 'novice',
+            theme: 'system',
+            density: 'comfortable',
+            language: 'en-US',
+            a11yConstraints: [],
+            viewport: 'desktop-1440',
+            reducedMotion: false,
+            highContrast: false,
+            rtl: false,
+        },
+        refreshLiveContext: vi.fn(),
+        ontologyMatching: {missingDetailKey: null, actionLabel: undefined},
+    }),
+    NoteProvider: ({children}: {children: React.ReactNode}) => <>{children}</>,
 }));
 
 import {NoteContextRail} from '../../components/note/NoteContextRail';
@@ -104,6 +164,8 @@ beforeEach(() => {
     state.noteTab = 'next';
     state.matches = [];
     state.notes = [];
+    state.missingDetailKey = null;
+    state.actionLabel = undefined;
 });
 
 describe('NoteContextRail sections (TODO50 §2.3)', () => {
