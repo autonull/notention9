@@ -13,6 +13,7 @@ import {DetailChips, PageHeader, PageSurface} from '../patterns/PageSurface';
 import {LightBulbIcon} from '../ui/icons';
 import {DictateButton} from '../ui/DictateButton';
 import {Tooltip} from '../ui/Overlay';
+import {EditorErrorBoundary} from '../ui/ErrorBoundary';
 
 interface EditorContentProps {
     editorRef: React.RefObject<TiptapEditorRef | null>;
@@ -76,20 +77,21 @@ export function EditorContent({
     return (
         <PageSurface>
             <div className="relative flex min-h-0 flex-1 flex-col" data-testid="editor-content">
-                <HybridEditor
-                    ref={editorRef}
-                    key={dirtyNote.id}
-                    note={dirtyNote}
-                    onSave={onSave}
-                    onNoteUpdate={onNoteUpdate}
-                    ontology={ontology}
-                    templates={templates}
-                    onMagic={onMagic}
-                    notes={notes}
-                    onPickLocation={onPickLocation}
-                    saveStatus={saveStatus}
-                    topContent={
-                        <>
+                <EditorErrorBoundary>
+                    <HybridEditor
+                        ref={editorRef}
+                        key={dirtyNote.id}
+                        note={dirtyNote}
+                        onSave={onSave}
+                        onNoteUpdate={onNoteUpdate}
+                        ontology={ontology}
+                        templates={templates}
+                        onMagic={onMagic}
+                        notes={notes}
+                        onPickLocation={onPickLocation}
+                        saveStatus={saveStatus}
+                        topContent={
+                            <>
                             <PageHeader
                                 title={title}
                                 onTitleChange={onTitleChange}
@@ -139,6 +141,7 @@ export function EditorContent({
                         </>
                     }
                 />
+                </EditorErrorBoundary>
 
                 {isTemplateSelectorOpen && (
                     <TemplateSelector

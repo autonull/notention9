@@ -26,6 +26,7 @@ import { SETTINGS_GROUPS } from '../../config/uiSurfaces';
 import { SettingsDirectory } from '../patterns/SettingsDirectory';
 import { SettingsWizard } from '../settings/SettingsWizard';
 import { useSettings } from '../../hooks/useSettingsContext';
+import { SettingsTabErrorBoundary } from '../ui/ErrorBoundary';
 
 const TABS = SETTINGS_GROUPS.flatMap(group => group.tabs);
 const FIRST_RUN_KEY = 'notention:settings:wizard:completed';
@@ -78,27 +79,35 @@ export function SettingsView({embedded = false}: {embedded?: boolean} = {}) {
               />
             );
         }
-        switch (settingsTab) {
-            case 'ai': return <AITab settings={settings} setSettings={setSettings}/>;
-            case 'automation': return <AutomationTab/>;
-            case 'matchDigest': return <MatchDigestTab/>;
-            case 'labels': return <LabelsTab/>;
-            case 'network': return <NetworkManagementSection/>;
-            case 'nostr': return <NostrTab settings={settings} setSettings={setSettings}/>;
-            case 'data': return <DataTab/>;
-            case 'metrics': return <MetricsTab/>;
-            case 'general': return <ProfileSettings/>;
-            case 'appearance': return <AppearanceTab/>;
-            case 'language': return <LanguageTab/>;
-            case 'revisions': return <RevisionsTab userId="default-user"/>;
-            case 'accessibility': return <AccessibilityTab/>;
-            case 'shortcuts': return <ShortcutsTab/>;
-            case 'sync': return <SyncTab/>;
-            case 'relayDiscovery': return <RelayDiscoverySection settings={settings} setSettings={setSettings}/>;
-            case 'skills': return <SkillManagementView/>;
-            case 'ontology': return <OntologyView/>;
-            default: return null;
-        }
+        const tabLabel = TABS.find(t => t.id === settingsTab)?.label ?? settingsTab;
+        const TabComponent = () => {
+            switch (settingsTab) {
+                case 'ai': return <AITab settings={settings} setSettings={setSettings}/>;
+                case 'automation': return <AutomationTab/>;
+                case 'matchDigest': return <MatchDigestTab/>;
+                case 'labels': return <LabelsTab/>;
+                case 'network': return <NetworkManagementSection/>;
+                case 'nostr': return <NostrTab settings={settings} setSettings={setSettings}/>;
+                case 'data': return <DataTab/>;
+                case 'metrics': return <MetricsTab/>;
+                case 'general': return <ProfileSettings/>;
+                case 'appearance': return <AppearanceTab/>;
+                case 'language': return <LanguageTab/>;
+                case 'revisions': return <RevisionsTab userId="default-user"/>;
+                case 'accessibility': return <AccessibilityTab/>;
+                case 'shortcuts': return <ShortcutsTab/>;
+                case 'sync': return <SyncTab/>;
+                case 'relayDiscovery': return <RelayDiscoverySection settings={settings} setSettings={setSettings}/>;
+                case 'skills': return <SkillManagementView/>;
+                case 'ontology': return <OntologyView/>;
+                default: return null;
+            }
+        };
+        return (
+            <SettingsTabErrorBoundary tabName={tabLabel}>
+                <TabComponent />
+            </SettingsTabErrorBoundary>
+        );
     };
 
     return (

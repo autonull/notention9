@@ -18,6 +18,7 @@ import { getUrlRouter } from '../../utils/UrlRouter';
 import { scoreMatch } from '../../utils/searchScore';
 import { announceToScreenReader } from '../../utils/announce';
 import { useFocusTrap } from '../ui/Overlay';
+import { CommandPaletteErrorBoundary } from '../ui/ErrorBoundary';
 
 interface CommandPaletteProps {
     isOpen: boolean;
@@ -278,12 +279,13 @@ export function CommandPalette({ isOpen, onClose, onAction }: CommandPaletteProp
         : undefined;
 
     return (
-        <div
-            className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-[12vh]"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Search"
-        >
+        <CommandPaletteErrorBoundary>
+            <div
+                className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-[12vh]"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Search"
+            >
             {/* Backdrop */}
             <div
                 className="absolute inset-0 bg-black/55"
@@ -456,5 +458,6 @@ export function CommandPalette({ isOpen, onClose, onAction }: CommandPaletteProp
                 </div>
             </div>
         </div>
-    );
+    </CommandPaletteErrorBoundary>
+);
 }

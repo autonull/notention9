@@ -28,6 +28,7 @@ import {useFrictionRecorder} from '../../hooks/useFrictionRecorder';
 import {useToast} from '../../hooks/useToast';
 import {useSettings} from '../../hooks/useSettingsContext';
 import {useNoteContext} from '../../components/contexts/NoteContext';
+import {MatchingRailErrorBoundary} from '../ui/ErrorBoundary';
 
 interface NoteContextRailProps {
     note: Note;
@@ -219,57 +220,58 @@ export function NoteContextRail({
                                 )}
 
                                 {section.id === 'matches' && (
-                                    <div className="space-y-2" data-testid="note-matches">
-                                        <p className="px-1 text-ui-xs leading-4 text-[var(--app-muted)]">
-                                            <span data-testid="note-status" data-status={note.status ?? 'open'}>
-                                                Status · {note.status ?? 'open'}
-                                            </span>
-                                            {timeline.length > 0 && (
-                                                <span data-testid="note-timeline">
-                                                    {' · '}{timeline.slice(0, 3).map(entry =>
-                                                        `${entry.action} ${new Date(entry.timestamp).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'})}`
-                                                    ).join(' · ')}
+                                    <MatchingRailErrorBoundary>
+                                        <div className="space-y-2" data-testid="note-matches">
+                                            <p className="px-1 text-ui-xs leading-4 text-[var(--app-muted)]">
+                                                <span data-testid="note-status" data-status={note.status ?? 'open'}>
+                                                    Status · {note.status ?? 'open'}
                                                 </span>
-                                            )}
-                                        </p>
+                                                {timeline.length > 0 && (
+                                                    <span data-testid="note-timeline">
+                                                        {' · '}{timeline.slice(0, 3).map(entry =>
+                                                            `${entry.action} ${new Date(entry.timestamp).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'})}`
+                                                        ).join(' · ')}
+                                                    </span>
+                                                )}
+                                            </p>
 
-                                        {missingDetailKey && !missingDetailDismissed && matches.length === 0 && (
-                                            <div
-                                                data-testid="missing-detail-prompt"
-                                                className="flex items-start justify-between gap-2 rounded-lg border border-[var(--color-info-line)] bg-[var(--color-info-bg)] px-2.5 py-2 text-ui-xs leading-4 text-[var(--color-info-text)]"
-                                            >
-                                                <span>
-                                                    Add <span className="font-semibold">{missingDetailKey}</span> to improve matching
-                                                    {actionLabel ? ` or unblock ${actionLabel.toLowerCase()}` : ''}.
-                                                </span>
-                                                <div className="flex shrink-0 items-center gap-1">
-                                                    {onCorrectMatch && (
+                                            {missingDetailKey && !missingDetailDismissed && matches.length === 0 && (
+                                                <div
+                                                    data-testid="missing-detail-prompt"
+                                                    className="flex items-start justify-between gap-2 rounded-lg border border-[var(--color-info-line)] bg-[var(--color-info-bg)] px-2.5 py-2 text-ui-xs leading-4 text-[var(--color-info-text)]"
+                                                >
+                                                    <span>
+                                                        Add <span className="font-semibold">{missingDetailKey}</span> to improve matching
+                                                        {actionLabel ? ` or unblock ${actionLabel.toLowerCase()}` : ''}.
+                                                    </span>
+                                                    <div className="flex shrink-0 items-center gap-1">
+                                                        {onCorrectMatch && (
+                                                            <button
+                                                                type="button"
+                                                                onClick={() => onCorrectMatch(missingDetailKey)}
+                                                                className="rounded px-1.5 py-0.5 font-medium hover:bg-[var(--app-hover)]"
+                                                            >
+                                                                Add detail
+                                                            </button>
+                                                        )}
                                                         <button
                                                             type="button"
-                                                            onClick={() => onCorrectMatch(missingDetailKey)}
-                                                            className="rounded px-1.5 py-0.5 font-medium hover:bg-[var(--app-hover)]"
+                                                            onClick={() => setMissingDetailDismissed(true)}
+                                                            aria-label="Dismiss missing detail"
+                                                            className="rounded px-1.5 py-0.5 hover:bg-[var(--app-hover)]"
                                                         >
-                                                            Add detail
+                                                            Dismiss
                                                         </button>
-                                                    )}
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => setMissingDetailDismissed(true)}
-                                                        aria-label="Dismiss missing detail"
-                                                        className="rounded px-1.5 py-0.5 hover:bg-[var(--app-hover)]"
-                                                    >
-                                                        Dismiss
-                                                    </button>
+                                                    </div>
                                                 </div>
-                                            </div>
-                                        )}
+                                            )}
 
-                                        {matches.length === 0 ? (
-                                            <div className="flex items-start gap-2 px-1 py-3 text-ui-sm leading-5 text-[var(--app-muted)]">
-                                                <SparklesIcon className="mt-0.5 h-3.5 w-3.5 shrink-0"/>
-                                                <span>No matches yet.</span>
-                                            </div>
-                                        ) : matches.map(match => {
+                                            {matches.length === 0 ? (
+                                                <div className="flex items-start gap-2 px-1 py-3 text-ui-sm leading-5 text-[var(--app-muted)]">
+                                                    <SparklesIcon className="mt-0.5 h-3.5 w-3.5 shrink-0"/>
+                                                    <span>No matches yet.</span>
+                                                </div>
+                                            ) : matches.map(match => {
                                             const chain = receiptChainFor(note.id, match.note.id);
                                             const generated = resolveGeneratedSurface('surface.match-card', !!chain);
                                             const {author, ...noteWithoutAuthor} = match.note;
@@ -308,9 +310,10 @@ export function NoteContextRail({
                                             );
                                         })}
                                     </div>
-                                )}
+                                </MatchingRailErrorBoundary>
+                            )}
 
-                                {section.id === 'replies' && (
+                            {section.id === 'replies' && (
                                     <div className="space-y-3" data-testid="note-replies">
                                         <div className="space-y-2">
                                             {replies.length === 0 ? (
