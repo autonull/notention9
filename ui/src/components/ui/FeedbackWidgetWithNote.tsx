@@ -2,7 +2,7 @@ import React from 'react';
 import { FeedbackWidget } from './FeedbackWidget';
 import { useFeedbackNote, type FeedbackNoteData } from '../../hooks/useFeedbackNote';
 import { useSurfaceVariant, useDefaultSurfaceVariant } from '../../hooks/useStrategyResolver';
-import { useLiveContext } from '../../components/contexts/LiveContextContext';
+import { useNoteContext } from '../../components/contexts/NoteContext';
 
 export interface FeedbackWidgetWithNoteProps {
     entityId: string;
@@ -27,7 +27,7 @@ export function FeedbackWidgetWithNote({
     className = ''
 }: FeedbackWidgetWithNoteProps) {
     const { createFeedbackNote } = useFeedbackNote();
-    const { liveContext } = useLiveContext();
+    const { liveContext } = useNoteContext();
     
     // Get the current variant for the surface from graph resolution
     const resolvedVariant = useSurfaceVariant(surfaceId ?? '');

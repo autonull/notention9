@@ -127,7 +127,7 @@ const NoteContext = createContext<NoteContextValue | undefined>(undefined);
 interface NoteProviderProps {
     children: ReactNode;
     noteId: string | null;
-    note?: Note | null;
+    note?: Note | null | undefined;
 }
 
 function getDeviceType(): DeviceType {

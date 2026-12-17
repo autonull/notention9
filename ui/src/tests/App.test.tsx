@@ -1,14 +1,8 @@
 import {render} from '@testing-library/react';
 import {describe, expect, it, vi} from 'vitest';
 import App from '../App';
-import {NotesProvider} from '../components/contexts/NotesContext';
-import {SettingsProvider} from '../components/contexts/SettingsContext';
-import {ToastProvider} from '../components/contexts/ToastProvider';
-import {ViewProvider} from '../components/contexts/ViewContext';
-import {StrategyProvider} from '../hooks/useStrategyResolver';
-import {I18nProvider} from '../components/i18n';
 
-// Mock the hooks
+// Mock all hooks and providers
 vi.mock('../hooks/data/useNotesData', () => ({
     useNotesData: () => ({
         notes: [],
@@ -79,6 +73,14 @@ vi.mock('../hooks/useNetworkManagement', () => ({
     useNetworkManagement: vi.fn(),
 }));
 
+vi.mock('../hooks/useAutoBackup', () => ({
+    useAutoBackup: vi.fn(),
+}));
+
+vi.mock('../hooks/useTheme', () => ({
+    useTheme: vi.fn(),
+}));
+
 vi.mock('../hooks/useLocalForage', () => ({
     useLocalForage: () => [
         {
@@ -116,10 +118,21 @@ vi.mock('../hooks/useAccessibility', () => ({
 vi.mock('../hooks/useStrategyResolver', () => ({
     StrategyProvider: ({ children }: { children: React.ReactNode }) => <>{children}</>,
     initializeStrategySystem: vi.fn(),
+    useStrategyInit: vi.fn(),
+    useActionRegistryInit: vi.fn(),
 }));
 
 vi.mock('../components/i18n', () => ({
     I18nProvider: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+}));
+
+vi.mock('../hooks/useDegradedMode', () => ({
+    DegradedModeProvider: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+    useDegradedMode: () => ({ isDegraded: vi.fn(() => false), addDegradedMode: vi.fn(), removeDegradedMode: vi.fn() }),
+}));
+
+vi.mock('../components/WorkspaceLockGate', () => ({
+    WorkspaceLockGate: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }));
 
 vi.mock('@notention/core/ui/ProfileRegistry', () => ({
@@ -136,15 +149,74 @@ vi.mock('@notention/core/ui/strategy', () => ({
     strategyRegistry: {},
 }));
 
-// Mock the onboarding service and action registry to prevent issues with constructor
+vi.mock('../components/contexts/LiveContextContext', () => ({
+    LiveContextProvider: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+}));
+
+vi.mock('../hooks/useLiveContextSync', () => ({
+    useLiveContextSync: vi.fn(),
+}));
+
+vi.mock('../components/contexts/NoteContext', () => ({
+    NoteProvider: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+    useNoteContext: () => ({
+        matches: [],
+        missingDetailKey: null,
+        actionLabel: undefined,
+        refreshMatches: vi.fn(),
+        suggestions: {},
+        addSuggestions: vi.fn(),
+        clearSuggestions: vi.fn(),
+        removeSuggestion: vi.fn(),
+        suggestionsLoading: false,
+        selectedNoteId: null,
+        setSelectedNoteId: vi.fn(),
+        matchingNoteId: null,
+        setMatchingNoteId: vi.fn(),
+        matchNotifications: [],
+        addMatchNotification: vi.fn(),
+        clearMatchNotifications: vi.fn(),
+        matchNotificationCount: 0,
+        userLocation: null,
+        refreshUserLocation: vi.fn(),
+        isContextOpen: false,
+        setIsContextOpen: vi.fn(),
+        contextShare: 20,
+        setContextShare: vi.fn(),
+        selectors: [],
+        registerSelector: vi.fn(),
+        unregisterSelector: vi.fn(),
+        getMatchingSelector: vi.fn(),
+        errors: [],
+        addError: vi.fn(),
+        removeError: vi.fn(),
+        clearErrors: vi.fn(),
+        dismissError: vi.fn(),
+        liveContext: {
+            device: 'desktop',
+            connectivity: 'online',
+            modality: 'pointer',
+            expertise: 'novice',
+            theme: 'system',
+            density: 'comfortable',
+            language: 'en-US',
+            a11yConstraints: [],
+            viewport: 'desktop-1440',
+            reducedMotion: false,
+            highContrast: false,
+            rtl: false,
+        },
+        refreshLiveContext: vi.fn(),
+        ontologyMatching: {missingDetailKey: null, actionLabel: undefined},
+    }),
+}));
+
 vi.mock('@notention/core', async () => {
     const actual = await vi.importActual('@notention/core');
     return {
         ...actual,
         OnboardingService: class {
-            constructor() {
-            }
-
+            constructor() {}
             generateConfigNoteContent = () => '# System Configuration\n@config:active';
         },
         registerBuiltinActions: vi.fn(),
@@ -155,18 +227,6 @@ describe('App component', () => {
     it('should render without crashing', () => {
         // We just want to make sure rendering doesn't throw an error.
         // We don't need to assert anything about the output for a simple smoke test.
-        expect(() =>
-            render(
-                <ToastProvider>
-                    <SettingsProvider>
-                        <NotesProvider>
-                            <ViewProvider>
-                                <App/>
-                            </ViewProvider>
-                        </NotesProvider>
-                    </SettingsProvider>
-                </ToastProvider>
-            )
-        ).not.toThrow();
+        expect(() => render(<App/>)).not.toThrow();
     });
 });

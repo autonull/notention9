@@ -20,6 +20,7 @@ import {useToast} from '../hooks/useToast';
 import {PendingConfirmationsProvider} from '../hooks/usePendingConfirmations';
 import {PendingConfirmationsModal} from './ui/PendingConfirmationsModal';
 import {useDegradedMode} from '../hooks/useDegradedMode';
+import {NoteProvider} from '../components/contexts/NoteContext';
 
 const DevBridge = import.meta.env.VITE_DEV_HOOKS === 'true'
     ? React.lazy(() => import('../dev/DevBridge').then(m => ({ default: m.DevBridge })))
@@ -40,7 +41,7 @@ const PALETTE_EVENTS = [
 const CAPTURE_TITLES: Record<string, string> = {task: 'New Task', journal: 'Journal'};
 
 export function AppShell() {
-    const {getSortedFilteredNotes, loading: notesLoading, addNote, deleteNote} = useNotes();
+    const {getSortedFilteredNotes, loading: notesLoading, addNote, deleteNote, notes: allNotes} = useNotes();
 
     useSuggestionsCompositionRoot();
     const {
@@ -58,6 +59,7 @@ export function AppShell() {
     } = useView();
 
     const sortedNotes = getSortedFilteredNotes(searchTerm, sortOrder, false, userLocation);
+    const selectedNote = selectedNoteId ? allNotes.find(n => n.id === selectedNoteId) : null;
 
     useUrlRouting();
 
@@ -297,29 +299,31 @@ export function AppShell() {
     return (
         <PendingConfirmationsProvider>
             <SelectorRegistryProvider>
-                <div className="flex h-dvh flex-col bg-[var(--app-bg)] text-[var(--app-text)]" data-testid="app-shell" data-ready>
-                    <Header/>
-                    <ConnectivityBanner/>
-                    <DegradedModeBanner/>
-                    <main id="main-content" className="relative flex-1 overflow-hidden" tabIndex={-1}>
-                        <Suspense fallback={<div className="flex h-full items-center justify-center text-[var(--app-muted)]">Loading…</div>}>
-                            <MainView loading={notesLoading}/>
-                        </Suspense>
-                    </main>
-                    <CommandPalette isOpen={isPaletteOpen} onClose={() => setIsPaletteOpen(false)}/>
-                    <HelpDialog
-                        isOpen={isHelpOpen}
-                        onClose={() => setIsHelpOpen(false)}
-                        onAddDetail={() => {
-                            setIsHelpOpen(false);
-                            window.dispatchEvent(new CustomEvent('open-property-palette'));
-                        }}
-                    />
-                    {import.meta.env.VITE_DEV_HOOKS === 'true' && (
-                        <Suspense fallback={null}><DevBridge/></Suspense>
-                    )}
-                    <PendingConfirmationsModal/>
-                </div>
+                <NoteProvider noteId={selectedNoteId} note={selectedNote ?? undefined}>
+                    <div className="flex h-dvh flex-col bg-[var(--app-bg)] text-[var(--app-text)]" data-testid="app-shell" data-ready>
+                        <Header/>
+                        <ConnectivityBanner/>
+                        <DegradedModeBanner/>
+                        <main id="main-content" className="relative flex-1 overflow-hidden" tabIndex={-1}>
+                            <Suspense fallback={<div className="flex h-full items-center justify-center text-[var(--app-muted)]">Loading…</div>}>
+                                <MainView loading={notesLoading}/>
+                            </Suspense>
+                        </main>
+                        <CommandPalette isOpen={isPaletteOpen} onClose={() => setIsPaletteOpen(false)}/>
+                        <HelpDialog
+                            isOpen={isHelpOpen}
+                            onClose={() => setIsHelpOpen(false)}
+                            onAddDetail={() => {
+                                setIsHelpOpen(false);
+                                window.dispatchEvent(new CustomEvent('open-property-palette'));
+                            }}
+                        />
+                        {import.meta.env.VITE_DEV_HOOKS === 'true' && (
+                            <Suspense fallback={null}><DevBridge/></Suspense>
+                        )}
+                        <PendingConfirmationsModal/>
+                    </div>
+                </NoteProvider>
             </SelectorRegistryProvider>
         </PendingConfirmationsProvider>
     );

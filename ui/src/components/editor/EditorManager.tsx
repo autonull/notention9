@@ -17,7 +17,7 @@ import {EditorContent} from './EditorContent';
 import {EditorModals} from './EditorModals';
 import {PublishErrorBanner} from './PublishErrorBanner';
 import {PropertySuggestions} from './PropertySuggestions';
-import {useSuggestions} from '../contexts/SuggestionContext';
+import {useNoteContext} from '../contexts/NoteContext';
 import {PropertyEditor} from './PropertyEditor';
 import {PaneResizer} from '../ui/ResizablePane';
 import {NextStepsDrawer} from '../next-steps';
@@ -190,7 +190,7 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
         }
     }, [dirtyNote.properties, handleUpdateProperty]);
 
-    const {suggestions, removeSuggestion} = useSuggestions();
+    const {suggestions, removeSuggestion} = useNoteContext();
     const handleAcceptSuggestion = useCallback((property: Property) => {
         const existing = dirtyNote.properties.find(p => p.key === property.key && p.operator === property.operator);
         void handleUpdateTextFromInspector(existing ?? null, property);

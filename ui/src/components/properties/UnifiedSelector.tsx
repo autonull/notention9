@@ -4,7 +4,7 @@ import {SearchIcon, SparklesIcon, PlusIcon, TagIcon, ChevronRightIcon, ChevronDo
 import {Input} from '../ui/Input';
 import {Modal} from '../ui/Modal';
 import {useListNavigation} from '../../hooks/useListNavigation';
-import {useSelectorRegistry, PropertySelector} from './SelectorRegistry';
+import {useNoteContext} from '../contexts/NoteContext';
 import {buildWidgetMetadata} from '@notention/core';
 
 interface UnifiedSelectorOption {
@@ -74,7 +74,7 @@ export function UnifiedSelector({
     const [expandedNodes, setExpandedNodes] = useState<Set<string>>(new Set());
     const [showAll, setShowAll] = useState(false);
     const inputRef = useRef<HTMLInputElement>(null);
-    const {selectors, getMatchingSelector} = useSelectorRegistry();
+    const {selectors, getMatchingSelector} = useNoteContext();
 
     const allOptions = useMemo(() => {
         const baseOptions = flattenOntology(ontology);
