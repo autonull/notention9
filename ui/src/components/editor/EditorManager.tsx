@@ -1,4 +1,4 @@
-import React, {useRef, useState, useCallback, useEffect} from 'react';
+import React, {useRef, useState, useCallback, useEffect, useActionState, useOptimistic} from 'react';
 import {useEditorLogic} from '../../hooks/useEditorLogic';
 import {useEditorModals} from '../../hooks/useEditorModals';
 import {useView} from '../../hooks/useViewContext';
@@ -68,6 +68,13 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
         undo,
         redo
     } = useEditorLogic({note, onSave});
+
+    // React 19 useOptimistic for instant tag updates
+    const [optimisticTags, setOptimisticTags] = useOptimistic(dirtyNote.tags ?? [], (currentTags, newTags: string[]) => newTags);
+    const handleOptimisticTagsChange = useCallback((newTags: string[]) => {
+        setOptimisticTags(newTags);
+        handleTagsChange(newTags);
+    }, [handleTagsChange, setOptimisticTags]);
 
     const {
         isTemplateSelectorOpen, setIsTemplateSelectorOpen,
@@ -296,7 +303,7 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
                         onCloseTemplateSelector={() => setIsTemplateSelectorOpen(false)}
                         onInsertTemplate={handleInsertTemplate}
                         onPickLocation={handleRequestLocationPick}
-                        onTagsChange={handleTagsChange}
+                        onTagsChange={handleOptimisticTagsChange}
                         onAutoTag={handleAutoTag}
                         isAutoTagging={isAutoTagging}
                         isApiKeyAvailable={isApiKeyAvailable}

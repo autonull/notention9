@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState, useDeferredValue } from 'react';
 import { actionRegistry } from '@notention/core/ui';
 import type { ActionContext, RegisteredAction } from '@notention/core/ui/actionRegistry';
 import { useActionRegistry } from '../../hooks/useActionRegistry';
@@ -100,6 +100,7 @@ export function CommandPalette({ isOpen, onClose, onAction }: CommandPaletteProp
     const inputRef = useRef<HTMLInputElement>(null);
     const listRef = useRef<HTMLDivElement>(null);
     const [query, setQuery] = useState('');
+    const deferredQuery = useDeferredValue(query);
     const [selectedIndex, setSelectedIndex] = useState(0);
     const [results, setResults] = useState<ScoredAction[]>([]);
     const [scope, setScope] = useState<'search' | 'explore' | 'chat'>('search');
@@ -133,13 +134,13 @@ export function CommandPalette({ isOpen, onClose, onAction }: CommandPaletteProp
         }));
     }, [notes]);
 
-    // Search and rank results
+    // Search and rank results (deferred for responsive input)
     useEffect(() => {
         const allActions = [...paletteActions, ...noteActions];
         const scored: ScoredAction[] = [];
 
         for (const action of allActions) {
-            const score = scoreMatch(query, action);
+            const score = scoreMatch(deferredQuery, action);
             if (score !== null) {
                 // Notes rank below commands of equal relevance
                 const adjusted = action.id.startsWith('note:') ? score - 50 : score;
@@ -151,7 +152,7 @@ export function CommandPalette({ isOpen, onClose, onAction }: CommandPaletteProp
         setResults(scored.slice(0, 100));
         setSelectedIndex(0);
         setIsPreviewOpen(false);
-    }, [query, paletteActions, noteActions]);
+    }, [deferredQuery, paletteActions, noteActions]);
 
     // Announce async result counts to assistive tech once the query settles.
     useEffect(() => {

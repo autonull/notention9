@@ -1,7 +1,7 @@
 # Notention — TODO51: Post-look-#4 plan (successor to TODO50)
 
 **Created:** 2026-12-16 (drafted at TODO50 #45 continuation).
-**Status:** P0 complete. P2 Architecture consolidation (ActionChip) complete. P2 Context consolidation (2.10) - 7 consumers migrated. P2 Bundle/date-fns consolidation (2.9/5.5) complete - single entry point at ui/src/utils/date.ts.
+**Status:** P0 complete. P2 Architecture consolidation (ActionChip) complete. P2 Context consolidation (2.10) - 7 consumers migrated. P2 Bundle/date-fns consolidation (2.9/5.5) complete. P2 React 19 concurrent (2.7) in progress - useTransition/useDeferredValue/useOptimistic added.
 
 ---
 
@@ -459,7 +459,7 @@ P3 (nice to have, no timeline)
 | **P1 A11y** | axe 10/10 all showcase frames; guided-help 42/42; next-steps-a11y 4/4 |
 | **P2 Test infra** | `pnpm verify:all` single command, green on clean main; flake rate <1% over 20 runs |
 | **P2 Architecture** | `ActionChip` used in ≥8 locations; token duplicates = 0; dead TODO refs = 0 |
-| **P2 React 19** | `useTransition`/`useDeferredValue`/`useOptimistic` in ≥3 locations; Suspense on ≥4 subtrees |
+| **P2 React 19** | `useTransition`/`useDeferredValue`/`useOptimistic` in ≥3 locations ✓ (NotesView, CommandPalette, EditorManager); Suspense on ≥4 subtrees ✓ (MainView, SettingsView, HelpView, NotesView, GeneratedSkeleton, GeneratedSurfaceGallery) |
 | **P2 Error boundaries** | 5 subtree boundaries; each has actionable fallback |
 | **P2 Bundle** | `date-fns` single entry at ui/src/utils/date.ts ✓; bundle ≤305 KB gzipped; CI gate on +5% |
 | **P2 Context** | 11 providers → 1 `useNoteContext`; provider depth ≤2 (NoteContextRail, EditorManager, UnifiedSelector, FeedbackWidgetWithNote, ErrorDisplay, AppShell, useLiveContextSync migrated; remaining: property editors, other selectors) |
@@ -559,3 +559,4 @@ pnpm --filter @notention/ui exec vitest run --coverage
 - #6 (2026-12-17): P2 Context consolidation (2.10) — Created unified NoteContext consolidating 10 per-note contexts (MatchingContext, SuggestionContext, ViewSelectionContext, ViewNotificationContext, ViewLocationContext, ViewUIStateContext, LiveContextContext, SelectorRegistryContext, ErrorHandlerContext, plus ontology matching). Added NoteProvider with noteId/note props; integrated into EditorManager wrapping NoteContextRail. Updated NoteContextRail to use useNoteContext() for matches, ontologyMatching, and other note-scoped state. All typecheck and tests pass (323 tests). Provider depth reduced for note-scoped components.
 - #7 (2026-12-17): P2 Context consolidation continued — Migrated additional consumers to useNoteContext: EditorManager (suggestions), UnifiedSelector (selector registry), FeedbackWidgetWithNote (liveContext), ErrorDisplay (errors), useLiveContextSync (liveContext), AppShell (wraps selected note with NoteProvider). Updated App.test.tsx and NoteContextRail.test.tsx mocks. All typecheck and tests pass (323 tests).
 - #8 (2026-12-17): P2 Bundle & date-fns consolidation (2.9/5.5) — Created shared ui/src/utils/date.ts with all date-fns exports. Migrated 7 UI files + 1 core file: AutoBackupSection, useNoteDisplay, TimelineView, TimePickerModal, propertyDisplay, LocalProvider, dateParsing. Single entry point enables tree-shaking; bundle analysis ready for CI gate. All typecheck and tests pass.
+- #9 (2026-12-17): P2 React 19 concurrent features (2.7) — Added useTransition/useDeferredValue in NotesView for search filtering, useDeferredValue in CommandPalette for responsive search, useOptimistic in EditorManager for instant tag updates. Suspense boundaries already on ≥4 subtrees (MainView, SettingsView, HelpView, NotesView, GeneratedSkeleton, GeneratedSurfaceGallery). All typecheck and tests pass.

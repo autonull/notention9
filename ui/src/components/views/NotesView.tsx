@@ -1,4 +1,4 @@
-import React, {useEffect, useMemo, useRef, useState} from 'react';
+import React, {useEffect, useMemo, useRef, useState, useTransition, useDeferredValue} from 'react';
 import {NoteFilter, type Note, type NotesSection} from '@notention/core';
 
 import {useView} from '../../hooks/useViewContext';
@@ -74,6 +74,16 @@ export function NotesView() {
         historyShare,
         setHistoryShare,
     } = useView();
+
+    // React 19 concurrent features: defer search filtering to keep UI responsive
+    const [isPending, startTransition] = useTransition();
+    const deferredSearchTerm = useDeferredValue(searchTerm);
+
+    const handleSearchChange = (term: string) => {
+        startTransition(() => {
+            setSearchTerm(term);
+        });
+    };
     const {notes: allNotes, restoreNote, permanentlyDeleteNote, addNote} = useNotes();
     const {settings} = useSettings();
     const {addToast} = useToast();
@@ -113,9 +123,9 @@ export function NotesView() {
         arrangement: activeMode,
         order: sortOrder,
         group: notesGroup,
-        query: searchTerm,
+        query: deferredSearchTerm,
         location: userLocation,
-    }, noteFilter), [allNotes, section, activeMode, sortOrder, notesGroup, searchTerm, userLocation, noteFilter]);
+    }, noteFilter), [allNotes, section, activeMode, sortOrder, notesGroup, deferredSearchTerm, userLocation, noteFilter]);
 
     const filteredNotes = index.items;
     const counts = index.counts;
@@ -294,7 +304,7 @@ export function NotesView() {
                 selectedNoteId={selectedNoteId}
                 onSelect={selectNote}
                 searchTerm={searchTerm}
-                onSearchChange={setSearchTerm}
+                onSearchChange={handleSearchChange}
                 share={historyShare}
                 onShareChange={setHistoryShare}
                 onRestore={handleRestore}
