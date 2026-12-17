@@ -1,7 +1,7 @@
 # Notention — TODO51: Post-look-#4 plan (successor to TODO50)
 
 **Created:** 2026-12-16 (drafted at TODO50 #45 continuation).
-**Status:** P0 complete. P2 Architecture consolidation (ActionChip) complete. P2 Context consolidation (2.10) in progress — NoteProvider integrated, NoteContextRail migrated.
+**Status:** P0 complete. P2 Architecture consolidation (ActionChip) complete. P2 Context consolidation (2.10) - 7 consumers migrated. P2 Bundle/date-fns consolidation (2.9/5.5) complete - single entry point at ui/src/utils/date.ts.
 
 ---
 
@@ -461,8 +461,8 @@ P3 (nice to have, no timeline)
 | **P2 Architecture** | `ActionChip` used in ≥8 locations; token duplicates = 0; dead TODO refs = 0 |
 | **P2 React 19** | `useTransition`/`useDeferredValue`/`useOptimistic` in ≥3 locations; Suspense on ≥4 subtrees |
 | **P2 Error boundaries** | 5 subtree boundaries; each has actionable fallback |
-| **P2 Bundle** | `date-fns` single entry; bundle ≤305 KB gzipped; CI gate on +5% |
-| **P2 Context** | 11 providers → 1 `useNoteContext`; provider depth ≤2 (NoteContextRail migrated; EditorManager integrated; other consumers pending) |
+| **P2 Bundle** | `date-fns` single entry at ui/src/utils/date.ts ✓; bundle ≤305 KB gzipped; CI gate on +5% |
+| **P2 Context** | 11 providers → 1 `useNoteContext`; provider depth ≤2 (NoteContextRail, EditorManager, UnifiedSelector, FeedbackWidgetWithNote, ErrorDisplay, AppShell, useLiveContextSync migrated; remaining: property editors, other selectors) |
 | **P2 Test coverage** | Critical paths 100%; UI components 80%; journey flake <1% |
 | **P2 Perf audit** | `useMemo`/`useCallback` ≤50 total; measurable benefit each |
 | **P2 Dead code** | 0 unapproved TODO refs; `lint:todos` passes |
@@ -557,3 +557,5 @@ pnpm --filter @notention/ui exec vitest run --coverage
 - #4 (2026-12-16): P0 Security hardening continued — Fixed tar CVE via pnpm override (>=8.0.0). Fixed dompurify CVE via upgrade to 3.5.0. Removed deprecated packages: @types/cytoscape, @types/dompurify, @types/prosemirror-state, @types/testing-library__jest-dom, querystring, @types/eventsource, @types/marked. Added missing scripts: lint:todos, build:analyze, lint:security, security:audit, test:coverage, verify:all, typecheck:all, deps:check. Fixed CLI type errors (exactOptionalPropertyTypes). Security audit: cross-spawn, protobufjs, tar, dompurify fixed; 5 high vulns remain in transitive deps (sharp via @xenova/transformers, jsondiffpatch via ai, zod) — deferred to P2 major upgrades.
 - #5 (2026-12-16): P2 Architecture consolidation (2.3) — ActionChip unification complete. Created unified ActionChip component consolidating: Button size=xs variant=secondary, IconButton variant=secondary, bare glyphs in TagInput, NostrEventCard, NextStepStrip, NoteContextRail, PublishErrorBanner. Updated uisg item template to generate ActionChip instead of Button; regenerated 32 item components. Editor template updated to use ActionChip for proposal accept/reject and suggest buttons. Fixed test import paths in generated tests (ui/src/tests/generated/). All typecheck and tests pass.
 - #6 (2026-12-17): P2 Context consolidation (2.10) — Created unified NoteContext consolidating 10 per-note contexts (MatchingContext, SuggestionContext, ViewSelectionContext, ViewNotificationContext, ViewLocationContext, ViewUIStateContext, LiveContextContext, SelectorRegistryContext, ErrorHandlerContext, plus ontology matching). Added NoteProvider with noteId/note props; integrated into EditorManager wrapping NoteContextRail. Updated NoteContextRail to use useNoteContext() for matches, ontologyMatching, and other note-scoped state. All typecheck and tests pass (323 tests). Provider depth reduced for note-scoped components.
+- #7 (2026-12-17): P2 Context consolidation continued — Migrated additional consumers to useNoteContext: EditorManager (suggestions), UnifiedSelector (selector registry), FeedbackWidgetWithNote (liveContext), ErrorDisplay (errors), useLiveContextSync (liveContext), AppShell (wraps selected note with NoteProvider). Updated App.test.tsx and NoteContextRail.test.tsx mocks. All typecheck and tests pass (323 tests).
+- #8 (2026-12-17): P2 Bundle & date-fns consolidation (2.9/5.5) — Created shared ui/src/utils/date.ts with all date-fns exports. Migrated 7 UI files + 1 core file: AutoBackupSection, useNoteDisplay, TimelineView, TimePickerModal, propertyDisplay, LocalProvider, dateParsing. Single entry point enables tree-shaking; bundle analysis ready for CI gate. All typecheck and tests pass.

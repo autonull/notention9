@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import type { Note } from '@notention/core';
 import { getTextFromHtml } from '../../utils/html';
-import { formatDistanceToNowStrict } from 'date-fns';
+import { formatDistanceToNowStrict } from '../../utils/date';
 import { formatPropertyValue } from '../../utils/propertyDisplay';
 
 const formatCompactRelativeTime = (date: Date): string =>

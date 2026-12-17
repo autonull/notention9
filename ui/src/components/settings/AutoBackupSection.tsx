@@ -16,7 +16,7 @@ import {
 } from '@notention/core';
 import {ArrowDownIcon, BellIcon, CalendarIcon, LockIcon, TrashIcon, HistoryIcon} from '../ui/icons';
 import {SectionHeader} from '../ui/kit';
-import {formatDistanceToNow, parseISO, isPast} from 'date-fns';
+import {formatDistanceToNow, parseISO, isPast} from '../../utils/date';
 
 interface AutoBackupSectionProps {
     onBackupDue?: () => void;

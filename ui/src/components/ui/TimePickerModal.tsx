@@ -2,7 +2,7 @@ import React, {useEffect, useState} from 'react';
 import {Logger} from '@notention/core';
 import {Modal} from './Modal';
 import {Input} from './Input';
-import {format, isValid, parseISO} from 'date-fns';
+import {format, isValid, parseISO} from '../../utils/date';
 import {useToast} from '../../hooks/useToast';
 
 export interface TimePickerModalProps {

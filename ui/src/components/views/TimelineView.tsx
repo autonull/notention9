@@ -1,7 +1,6 @@
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {Calendar, dateFnsLocalizer, type View} from 'react-big-calendar';
-import {format, getDay, parse, startOfWeek} from 'date-fns';
-import {enUS} from 'date-fns/locale';
+import {format, getDay, parse, startOfWeek, enUS} from '../../utils/date';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 
 import {useNotes} from '../../hooks/useNotes';

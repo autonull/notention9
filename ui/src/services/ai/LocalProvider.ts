@@ -3,7 +3,7 @@ import type {InferredAttribute} from './types';
 import {BaseAIProvider} from './BaseProvider.js';
 import {collectOntologyKeys, parseProperties, parseQuantity, ExtractionPipeline} from '@notention/core';
 import {getTextFromHtml} from '../../utils/html';
-import {addDays, format} from 'date-fns';
+import {addDays, format} from '../../utils/date';
 
 export class LocalAIProvider extends BaseAIProvider {
     readonly name = 'Local (Heuristic)';

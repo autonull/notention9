@@ -1,5 +1,8 @@
 import { addDays, nextFriday, format } from 'date-fns';
 
+// Re-export for core package
+export { addDays, nextFriday, format };
+
 export const parseNaturalDate = (text: string): string | null => {
   const lower = text.toLowerCase().trim();
   const now = new Date();
