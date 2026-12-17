@@ -1,4 +1,5 @@
 import React, {Component, ErrorInfo, ReactNode} from 'react';
+import {eventBus} from '../../utils/eventBus';
 
 export interface ErrorBoundaryProps {
     children: ReactNode;
@@ -244,7 +245,7 @@ export function CommandPaletteErrorBoundary({ children }: { children: ReactNode 
                                 Try Again
                             </button>
                             <button
-                                onClick={() => window.dispatchEvent(new CustomEvent('close-palette'))}
+                                onClick={() => eventBus.emit('palette:close', undefined)}
                                 className="px-4 py-2 bg-[var(--app-hover)] hover:bg-[var(--app-hover-strong)] text-[var(--app-text)] font-medium rounded transition-colors"
                             >
                                 Close (ESC)

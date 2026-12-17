@@ -7,6 +7,7 @@ import {useOntologyIndex} from '../../hooks/useOntologyIndex';
 import {validateAttributeValue} from '@notention/core';
 import {isCustomEnumValue} from '../../utils/propertyValidation';
 import {formatPropertyValue} from '../../utils/propertyDisplay';
+import {eventBus} from '../../utils/eventBus';
 
 const NodeViewWrapper = NodeViewWrapperComponent as any;
 
@@ -63,9 +64,7 @@ export function PropertyChip({node}: PropertyViewProps) {
     const openEditor = (event: React.SyntheticEvent) => {
         event.preventDefault();
         event.stopPropagation();
-        window.dispatchEvent(new CustomEvent('edit-property', {
-            detail: {propertyId, key: name, operator, value, icon},
-        }));
+        eventBus.emit('editor:edit-property', {propertyId, key: name, operator, value, icon});
     };
 
     return (
@@ -79,9 +78,7 @@ export function PropertyChip({node}: PropertyViewProps) {
             onPointerDown={(event: React.PointerEvent) => {
                 event.preventDefault();
                 event.stopPropagation();
-                window.dispatchEvent(new CustomEvent('edit-property', {
-                    detail: {propertyId, key: name, operator, value, icon},
-                }));
+                eventBus.emit('editor:edit-property', {propertyId, key: name, operator, value, icon});
             }}
             onClick={(event: React.MouseEvent) => {
                 if (event.detail !== 0) return;

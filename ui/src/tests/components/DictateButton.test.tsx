@@ -2,47 +2,10 @@ import React from 'react';
 import {describe, expect, it, vi, afterEach} from 'vitest';
 import {act, fireEvent, render, screen} from '@testing-library/react';
 import {DictateButton} from '../../components/ui/DictateButton';
-
-interface FakeResultEvent {
-    resultIndex: number;
-    results: Array<{isFinal: boolean; 0: {transcript: string}}>;
-}
-
-class FakeRecognition {
-    static instances: FakeRecognition[] = [];
-    lang = '';
-    continuous = false;
-    interimResults = false;
-    onresult: ((event: FakeResultEvent) => void) | null = null;
-    onerror: ((event: {error: string}) => void) | null = null;
-    onend: (() => void) | null = null;
-    start = vi.fn();
-    stop = vi.fn(() => this.onend?.());
-    abort = vi.fn();
-
-    constructor() {
-        FakeRecognition.instances.push(this);
-    }
-
-    emit(transcript: string, isFinal = true) {
-        this.onresult?.({resultIndex: 0, results: [{isFinal, 0: {transcript}}]});
-    }
-}
-
-const asWindow = () => window as unknown as {
-    SpeechRecognition?: typeof FakeRecognition;
-    webkitSpeechRecognition?: typeof FakeRecognition;
-};
-
-const installFake = () => {
-    FakeRecognition.instances = [];
-    asWindow().SpeechRecognition = FakeRecognition;
-};
+import {FakeRecognition, installFakeSpeechRecognition, uninstallFakeSpeechRecognition} from '../../../test/support/fakeSpeechRecognition';
 
 afterEach(() => {
-    delete asWindow().SpeechRecognition;
-    delete asWindow().webkitSpeechRecognition;
-    vi.clearAllMocks();
+    uninstallFakeSpeechRecognition();
 });
 
 describe('DictateButton (TODO50 §2.0 slice 3)', () => {
@@ -52,7 +15,7 @@ describe('DictateButton (TODO50 §2.0 slice 3)', () => {
     });
 
     it('dictates final transcripts only, and toggles listening off', () => {
-        installFake();
+        installFakeSpeechRecognition();
         const onText = vi.fn();
         render(<DictateButton onText={onText}/>);
         const toggle = screen.getByTestId('dictation-toggle');
@@ -78,7 +41,7 @@ describe('DictateButton (TODO50 §2.0 slice 3)', () => {
     });
 
     it('clears listening on recognizer error', () => {
-        installFake();
+        installFakeSpeechRecognition();
         render(<DictateButton onText={vi.fn()}/>);
         const toggle = screen.getByTestId('dictation-toggle');
         fireEvent.click(toggle);
@@ -89,7 +52,7 @@ describe('DictateButton (TODO50 §2.0 slice 3)', () => {
     });
 
     it('aborts the recognizer on unmount', () => {
-        installFake();
+        installFakeSpeechRecognition();
         const {unmount} = render(<DictateButton onText={vi.fn()}/>);
         fireEvent.click(screen.getByTestId('dictation-toggle'));
         unmount();

@@ -4,6 +4,7 @@ import {useNotes} from './useNotes';
 import {useView} from './useViewContext';
 import {useToast} from './useToast';
 import {convertEventToNote, parseGeoFromValues} from '@notention/core';
+import {eventBus} from '../utils/eventBus';
 
 interface GeoPoint {
     id: string;
@@ -96,9 +97,7 @@ export function useMapView() {
             // clicked coordinates (NotesView listens and creates a
             // located note). Attached once at init.
             mapRef.current.on('click', (e: L.LeafletMouseEvent) => {
-                window.dispatchEvent(new CustomEvent('drop-pin', {
-                    detail: {lat: e.latlng.lat, lng: e.latlng.lng},
-                }));
+                eventBus.emit('map:drop-pin', {lat: e.latlng.lat, lng: e.latlng.lng, noteId: undefined});
             });
         }
 
@@ -165,9 +164,7 @@ export function useMapView() {
     const captureAtCenter = useCallback(() => {
         const center = mapRef.current?.getCenter();
         if (!center) return;
-        window.dispatchEvent(new CustomEvent('drop-pin', {
-            detail: {lat: center.lat, lng: center.lng},
-        }));
+        eventBus.emit('map:drop-pin', {lat: center.lat, lng: center.lng, noteId: undefined});
     }, []);
 
     return {mapContainerRef, hasPoints: geoPoints.length > 0, captureAtCenter};

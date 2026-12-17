@@ -21,6 +21,7 @@ import {PendingConfirmationsProvider} from '../hooks/usePendingConfirmations';
 import {PendingConfirmationsModal} from './ui/PendingConfirmationsModal';
 import {useDegradedMode} from '../hooks/useDegradedMode';
 import {NoteProvider} from '../components/contexts/NoteContext';
+import {eventBus} from '../utils/eventBus';
 
 const DevBridge = import.meta.env.VITE_DEV_HOOKS === 'true'
     ? React.lazy(() => import('../dev/DevBridge').then(m => ({ default: m.DevBridge })))
@@ -101,7 +102,7 @@ export function AppShell() {
                                 try {
                                     const text = await file.text();
                                     const backup = JSON.parse(text);
-                                    window.dispatchEvent(new CustomEvent('restore-from-backup', {detail: backup}));
+                                    eventBus.emit('settings:restore-from-backup', backup);
                                     removeDegradedMode('storage-corrupt');
                                 } catch (err) {
                                     addToast('Failed to restore backup: ' + (err instanceof Error ? err.message : String(err)), 'error');
@@ -124,7 +125,7 @@ export function AppShell() {
                 action: {
                     label: 'Retry Sync',
                     onClick: () => {
-                        window.dispatchEvent(new CustomEvent('retry-sync'));
+                        eventBus.emit('settings:retry-sync', undefined);
                         removeDegradedMode('sync-failed');
                     }
                 }
@@ -230,7 +231,7 @@ export function AppShell() {
                 setActiveView('help');
                 // The HelpSystem will handle opening the specific topic via URL or state
                 if (typeof detail.topicId === 'string') {
-                    window.dispatchEvent(new CustomEvent('help:openTopic', { detail: { topicId: detail.topicId } }));
+                    eventBus.emit('help:open-topic', { topicId: detail.topicId });
                 }
             },
         };
@@ -251,15 +252,15 @@ export function AppShell() {
             setSelectedNoteId(note.id);
         },
         onSearch: () => {
-            window.dispatchEvent(new CustomEvent('open-search'));
+            eventBus.emit('nav:open-search', undefined);
             setIsPaletteOpen(true);
         },
         onCommandPalette: () => {
-            window.dispatchEvent(new CustomEvent('open-search'));
+            eventBus.emit('nav:open-search', undefined);
             setIsPaletteOpen(true);
         },
-        onPropertyPalette: () => window.dispatchEvent(new CustomEvent('open-property-palette')),
-        onSave: () => window.dispatchEvent(new CustomEvent('save-note')),
+        onPropertyPalette: () => eventBus.emit('editor:open-property-palette', undefined),
+        onSave: () => eventBus.emit('editor:save-note', undefined),
         onPasteToCapture: (clipboardText: string) => {
             const escaped = clipboardText
                 .replace(/&/g, '&amp;')
@@ -270,8 +271,8 @@ export function AppShell() {
             setActiveView('notes');
             setSelectedNoteId(note.id);
         },
-        onUndo: () => window.dispatchEvent(new CustomEvent('editor-undo')),
-        onRedo: () => window.dispatchEvent(new CustomEvent('editor-redo')),
+        onUndo: () => eventBus.emit('editor:undo', undefined),
+        onRedo: () => eventBus.emit('editor:redo', undefined),
         onPreviousNote: () => {
             if (sortedNotes.length > 0 && selectedNoteId) {
                 const currentIndex = sortedNotes.findIndex(note => note.id === selectedNoteId);
@@ -315,7 +316,7 @@ export function AppShell() {
                             onClose={() => setIsHelpOpen(false)}
                             onAddDetail={() => {
                                 setIsHelpOpen(false);
-                                window.dispatchEvent(new CustomEvent('open-property-palette'));
+                                eventBus.emit('editor:open-property-palette', undefined);
                             }}
                         />
                         {import.meta.env.VITE_DEV_HOOKS === 'true' && (

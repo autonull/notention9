@@ -3,6 +3,7 @@ import {useCallback, useEffect, useRef, useState} from 'react';
 import type {KeyValueDriver} from '@notention/core';
 import {getStorageDriver} from '../services/workspaceStorage';
 import {createScopedLogger} from './logging.js';
+import {eventBus} from '../utils/eventBus';
 
 const log = createScopedLogger('useLocalForage');
 
@@ -79,9 +80,7 @@ export function useLocalForage<T>(
                 storage.setItem(key, valueToStore).catch((err) => {
                     log.error(`Error writing to localForage key "${key}"`, err);
                     if (typeof window !== 'undefined') {
-                        window.dispatchEvent(new CustomEvent('storage-error', {
-                            detail: {key, message: err instanceof Error ? err.message : String(err)}
-                        }));
+                        eventBus.emit('storage:error', {key, message: err instanceof Error ? err.message : String(err)});
                     }
                 });
 

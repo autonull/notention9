@@ -1,70 +1,121 @@
-name: Nightly Matrix
-
-# TODO46 §3.7: scheduled version of the doc/uisg/README.md nightly recipe
-# (affected-first, sharded, cache-skipping). Full grid stays manual/weekly.
+name: Nightly
 
 on:
   schedule:
-    - cron: '23 3 * * *'
+    - cron: '0 3 * * *'  # 3 AM UTC daily
   workflow_dispatch:
 
 env:
   NODE_VERSION: '22'
-  PNPM_VERSION: '9'
-  VITE_LLM_SOURCE: 'none'
-  VITE_ENABLE_AGENT: 'false'
-
-concurrency:
-  group: nightly-matrix
-  cancel-in-progress: false
+  PNPM_VERSION: '10'
 
 jobs:
-  matrix:
-    name: Matrix shard ${{ matrix.shard }}/4
+  perf-budget-browser:
+    name: Perf Budget (Browser)
     runs-on: ubuntu-latest
-    timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [0, 1, 2, 3]
+    timeout-minutes: 60
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
         with:
           version: ${{ env.PNPM_VERSION }}
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm --filter @notention/ui build
+      - run: pnpm perf:budget --runs=20
+        env:
+          LLAMA_MODEL_PATH: ${{ secrets.LLAMA_MODEL_PATH }}
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Build @notention/optimize
-        run: pnpm --filter @notention/optimize build
-
-      - name: Install Playwright Chromium
-        run: pnpm --filter @notention/ui exec playwright install --with-deps chromium
-
-      - name: Nightly matrix shard ${{ matrix.shard }}/4
-        run: pnpm uisg matrix --affected --shard ${{ matrix.shard }}/4 --skip-cached
-
-      - name: Stage evidence bundles for upload
-        if: always()
-        run: cp -r ~/.notention/evidence nightly-evidence 2>/dev/null || true
-
-      - name: Upload matrix reports and bundles
-        if: always()
-        uses: actions/upload-artifact@v4
+  uisg-matrix:
+    name: UISG Journey Matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      matrix:
+        shard: [0, 1, 2, 3]
+      fail-fast: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
         with:
-          name: nightly-shard-${{ matrix.shard }}
-          path: |
-            doc/uisg/matrix-*.json
-            nightly-evidence/**/bundle.json
-          retention-days: 14
-          if-no-files-found: ignore
+          version: ${{ env.PNPM_VERSION }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm --filter @notention/ui build
+      - run: pnpm uisg matrix --contexts=all --themes=default --viewports=all --variants=all --no-build --affected --no-playwright --max-cells 20 --allow-large --shard=${{ matrix.shard }}/4
+
+  uisg-decide:
+    name: UISG Decide & Promote
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: uisg-matrix
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - run: |
+          MATRIX_FILE=$(ls -t doc/uisg/matrix-*.json | head -1)
+          if [ -n "$MATRIX_FILE" ]; then
+            pnpm uisg decide --matrix=$MATRIX_FILE
+            pnpm uisg auto-promote
+          else
+            echo "No matrix file found"
+            exit 1
+          fi
+
+  dependency-updates:
+    name: Dependency Updates Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm outdated --recursive --filter="!*/node_modules/*" --long || true
+
+  flake-detection:
+    name: Flake Detection
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm --filter @notention/ui build
+      - run: |
+          for i in {1..5}; do
+            pnpm --filter @notention/ui exec playwright test --config test/playwright.config.ts --project=journeys --retries=0 --reporter=line 2>&1 | tee test-run-$i.log
+          done
+      - run: |
+          # Analyze flakes across runs
+          echo "Flake analysis:"
+          for f in test-run-*.log; do
+            grep -E "(FAIL|PASS)" "$f" | head -50
+          done

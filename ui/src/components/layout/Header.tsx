@@ -7,6 +7,7 @@ import {BrandMark} from './BrandMark';
 import {PlusIcon, SearchIcon, SettingsIcon, HelpCircleIcon} from '../ui/icons';
 import {modShortcut} from '../../utils/platform';
 import {cn} from '../../utils/ui';
+import {eventBus} from '../../utils/eventBus';
 
 export function Header() {
     const {
@@ -26,7 +27,7 @@ export function Header() {
     };
 
     const openSearch = () => {
-        window.dispatchEvent(new CustomEvent('open-search'));
+        eventBus.emit('nav:open-search', undefined);
         setIsPaletteOpen(true);
     };
 
@@ -47,12 +48,12 @@ export function Header() {
     const [helpMenuOpen, setHelpMenuOpen] = useState(false);
 
     const openHelp = () => {
-        window.dispatchEvent(new CustomEvent('action:openHelp'));
+        eventBus.emit('help:open-topic', { topicId: 'help-center' });
         setHelpMenuOpen(false);
     };
 
     const openHelpTopic = (topicId: string) => {
-        window.dispatchEvent(new CustomEvent('action:openHelpTopic', { detail: { topicId } }));
+        eventBus.emit('help:open-topic', { topicId });
         setHelpMenuOpen(false);
     };
 
@@ -73,10 +74,10 @@ export function Header() {
         { id: 'help.topic.chat-basics', label: 'Chat Basics', action: () => openHelpTopic('chat-basics') },
         { id: 'help.topic.skills-and-ontology', label: 'Skills & Ontology', action: () => openHelpTopic('skills-and-ontology') },
         { id: 'help.topic.describe-it-basics', label: 'Describe It', action: () => openHelpTopic('describe-it-basics') },
-        { id: 'help.shortcuts', label: 'Keyboard Shortcuts', action: () => window.dispatchEvent(new CustomEvent('action:openShortcutsHelp')), shortcut: '?' },
+        { id: 'help.shortcuts', label: 'Keyboard Shortcuts', action: () => eventBus.emit('help:open-shortcuts', undefined), shortcut: '?' },
     ] : [
         { id: 'help.enable', label: 'Enable Help Topics', action: enableHelp },
-        { id: 'help.shortcuts', label: 'Keyboard Shortcuts', action: () => window.dispatchEvent(new CustomEvent('action:openShortcutsHelp')), shortcut: '?' },
+        { id: 'help.shortcuts', label: 'Keyboard Shortcuts', action: () => eventBus.emit('help:open-shortcuts', undefined), shortcut: '?' },
     ];
 
     const helpMenuRef = useRef<HTMLDivElement>(null);

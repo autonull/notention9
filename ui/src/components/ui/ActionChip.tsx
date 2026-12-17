@@ -16,7 +16,9 @@ export interface ActionChipProps extends React.ButtonHTMLAttributes<HTMLButtonEl
     tooltip?: string;
     /** Tooltip position */
     tooltipPosition?: 'top' | 'bottom' | 'left' | 'right';
-    /** Whether to show as ghost (no border/bg at rest) */
+    /** Visual variant */
+    variant?: 'secondary' | 'outline' | 'ghost';
+    /** Whether to show as ghost (no border/bg at rest) - alias for variant='ghost' */
     ghost?: boolean;
     /** Active/pressed state */
     isActive?: boolean;
@@ -32,6 +34,7 @@ export const ActionChip = forwardRef<HTMLButtonElement, ActionChipProps>(
             size = 'xs',
             loading = false,
             ghost = false,
+            variant = 'secondary',
             isActive = false,
             disabled,
             children,
@@ -44,15 +47,18 @@ export const ActionChip = forwardRef<HTMLButtonElement, ActionChipProps>(
         ref
     ) => {
         const tokens = componentTokens.button;
+        const resolvedGhost = ghost || variant === 'ghost';
         const baseClasses = cn(
             tokens.base,
             tokens.sizes[size],
-            ghost
+            resolvedGhost
                 ? 'bg-transparent border-transparent text-[var(--app-muted)] hover:bg-[var(--app-hover)] hover:text-[var(--app-text)]'
+                : variant === 'outline'
+                ? tokens.variants.outline
                 : tokens.variants.secondary,
             tokens.disabled,
             loading && tokens.loading,
-            isActive && !ghost && 'bg-[var(--app-hover)] border-[var(--app-line-strong)]',
+            isActive && !resolvedGhost && 'bg-[var(--app-hover)] border-[var(--app-line-strong)]',
             label && 'w-auto px-2',
             'touch-target-48',
             'focus-ring-high-contrast',
@@ -67,6 +73,7 @@ export const ActionChip = forwardRef<HTMLButtonElement, ActionChipProps>(
         delete (domProps as any).label;
         delete (domProps as any).size;
         delete (domProps as any).ghost;
+        delete (domProps as any).variant;
         delete (domProps as any).isActive;
         delete (domProps as any).loading;
         delete (domProps as any).containerClassName;

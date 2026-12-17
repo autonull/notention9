@@ -5,7 +5,7 @@
 
 import React, { useRef, useCallback, useEffect, useState } from 'react';
 import { cn } from '../../utils/ui';
-import { Button } from '../ui/Button';
+import { ActionChip } from '../ui/ActionChip';
 import { tone } from '../../styles/tone';
 import { CheckIcon, XMarkIcon, SparklesIcon, RefreshIcon, AlertCircleIcon } from '../ui/icons';
 import type { OntologyNode } from '@notention/core';
@@ -199,14 +199,8 @@ export function DescribeItComposer({
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-1">
-                                    <Button size="xs" variant="secondary" onClick={() => handleAccept(proposal)} data-testid={testId + '-accept-' + i}>
-                                        <CheckIcon className="w-3 h-3" />
-                                        Accept
-                                    </Button>
-                                    <Button size="xs" variant="ghost" onClick={() => handleReject(proposal)} data-testid={testId + '-reject-' + i}>
-                                        <XMarkIcon className="w-3 h-3" />
-                                        Reject
-                                    </Button>
+                                    <ActionChip size="xs" onClick={() => handleAccept(proposal)} data-testid={testId + '-accept-' + i} icon={CheckIcon} label="Accept" />
+                                    <ActionChip size="xs" ghost onClick={() => handleReject(proposal)} data-testid={testId + '-reject-' + i} icon={XMarkIcon} label="Reject" />
                                 </div>
                             </div>
                         );
@@ -247,25 +241,15 @@ export function DescribeItComposer({
 
             {!readOnly && onSuggest && (
                 <div className="mt-3 flex items-center gap-2">
-                    <Button
+                    <ActionChip
                         size="sm"
                         variant={providerKind === 'remote' ? 'secondary' : 'outline'}
                         onClick={() => onSuggest(value)}
                         disabled={suggestStatus === 'loading'}
                         data-testid={testId + '-suggest'}
-                    >
-                        {suggestStatus === 'loading' ? (
-                            <>
-                                <RefreshIcon className="w-4 h-4 animate-spin" />
-                                <span>Suggesting…</span>
-                            </>
-                        ) : (
-                            <>
-                                <SparklesIcon className="w-4 h-4" />
-                                <span>Suggest Properties</span>
-                            </>
-                        )}
-                    </Button>
+                        icon={suggestStatus === 'loading' ? RefreshIcon : SparklesIcon}
+                        label={suggestStatus === 'loading' ? 'Suggesting…' : 'Suggest Properties'}
+                    />
                     {providerKind && (
                         <span className="text-ui-xs text-[var(--app-muted)]">Provider: {providerKind}</span>
                     )}

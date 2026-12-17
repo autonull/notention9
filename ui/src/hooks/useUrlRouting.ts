@@ -1,6 +1,7 @@
 import {useCallback, useEffect, useRef} from 'react';
 import {useView} from './useViewContext';
 import {UrlRouter, type Route, getUrlRouter} from '../utils/UrlRouter';
+import {eventBus} from '../utils/eventBus';
 
 export function useUrlRouting() {
     const {
@@ -36,15 +37,15 @@ export function useUrlRouting() {
         setNoteTab(route.tab);
         if (route.search) {
             setIsPaletteOpen(true);
-            requestAnimationFrame(() => window.dispatchEvent(new CustomEvent('open-search')));
+            requestAnimationFrame(() => eventBus.emit('nav:open-search', undefined));
         }
         if (route.explore) {
             setIsPaletteOpen(true);
-            requestAnimationFrame(() => window.dispatchEvent(new CustomEvent('open-explore')));
+            requestAnimationFrame(() => eventBus.emit('nav:open-explore', undefined));
         }
         if (route.chat) {
             setIsPaletteOpen(true);
-            requestAnimationFrame(() => window.dispatchEvent(new CustomEvent('open-chat')));
+            requestAnimationFrame(() => eventBus.emit('nav:open-chat', undefined));
         }
         if (route.uisgMode) {
             setUisgMode(route.uisgMode);

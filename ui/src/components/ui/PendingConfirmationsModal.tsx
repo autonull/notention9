@@ -1,6 +1,7 @@
 import React, {useEffect} from 'react';
 import {ConfirmationModal} from './ConfirmationModal';
 import {usePendingConfirmations} from '../../hooks/usePendingConfirmations';
+import {eventBus} from '../../utils/eventBus';
 
 export function PendingConfirmationsModal() {
     const {pendingConfirmations, removePendingConfirmation} = usePendingConfirmations();
@@ -12,18 +13,14 @@ export function PendingConfirmationsModal() {
     const handleConfirm = () => {
         if (current) {
             removePendingConfirmation(current.action);
-            window.dispatchEvent(new CustomEvent('confirmation-granted', {
-                detail: {action: current.action, consequence: current.consequence}
-            }));
+            eventBus.emit('confirmation:granted', {action: current.action, consequence: current.consequence});
         }
     };
 
     const handleCancel = () => {
         if (current) {
             removePendingConfirmation(current.action);
-            window.dispatchEvent(new CustomEvent('confirmation-cancelled', {
-                detail: {action: current.action, consequence: current.consequence}
-            }));
+            eventBus.emit('confirmation:cancelled', {action: current.action, consequence: current.consequence});
         }
     };
 

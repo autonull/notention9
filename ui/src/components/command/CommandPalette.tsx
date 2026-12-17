@@ -8,6 +8,7 @@ import { useView } from '../../hooks/useViewContext';
 import { useNotes } from '../../hooks/useNotes';
 import { modShortcut } from '../../utils/platform';
 import { getTextFromHtml } from '@notention/core';
+import {eventBus} from '../../utils/eventBus';
 import { sanitizeHTML } from '../../utils/sanitize';
 import { cn } from '../../utils/ui';
 import { NetworkView } from '../views/NetworkView';
@@ -123,7 +124,7 @@ export function CommandPalette({ isOpen, onClose, onAction }: CommandPaletteProp
             description: getTextFromHtml(note.content),
             category: 'Notes',
             run: () => {
-                window.dispatchEvent(new CustomEvent('action:openNote', { detail: { noteId: note.id } }));
+                eventBus.emit('nav:open-note', {noteId: note.id});
             },
             priority: 10,
             tags: [

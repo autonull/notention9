@@ -174,7 +174,6 @@ export default defineConfig(({mode}) => {
                 'buffer',
                 'process',
                 'events',
-                'querystring',
                 'string_decoder',
                 'punycode',
                 'url',
@@ -263,14 +262,12 @@ export default defineConfig(({mode}) => {
                 { find: 'buffer', replacement: path.resolve(__dirname, './node_modules/buffer/index.js') },
                 { find: 'process', replacement: path.resolve(__dirname, './public/polyfills/process.js') },
                 { find: 'events', replacement: 'events' },
-                { find: 'querystring', replacement: path.resolve(__dirname, './node_modules/querystring/index.js') },
                 { find: 'string_decoder', replacement: path.resolve(__dirname, './node_modules/string_decoder/lib/string_decoder.js') },
                 { find: 'punycode', replacement: path.resolve(__dirname, './node_modules/punycode/punycode.js') },
                 { find: 'url', replacement: path.resolve(__dirname, './public/polyfills/url.js') },
                 { find: 'vm', replacement: path.resolve(__dirname, './node_modules/vm-browserify/index.js') },
                 { find: 'zlib', replacement: path.resolve(__dirname, './node_modules/zlib-browserify/index.js') },
                 { find: 'constants', replacement: path.resolve(__dirname, './node_modules/constants-browserify/constants.json') },
-                { find: 'querystring', replacement: path.resolve(__dirname, './node_modules/querystring/index.js') },
                 { find: 'path', replacement: path.resolve(__dirname, './node_modules/path-browserify/index.js') },
                 { find: 'os', replacement: path.resolve(__dirname, './node_modules/os-browserify/browser.js') },
                 { find: 'util', replacement: path.resolve(__dirname, './node_modules/util/util.js') },
@@ -387,7 +384,7 @@ export default defineConfig(({mode}) => {
                 external: (id) => {
                     // Explicitly do NOT externalize these Node.js built-ins (they'll be polyfilled)
                     if (id === 'crypto' || id === 'stream' || id === 'assert' || id === 'buffer' || 
-                        id === 'process' || id === 'events' || id === 'querystring' || 
+                        id === 'process' || id === 'events' || 
                         id === 'string_decoder' || id === 'punycode' || id === 'url' || 
                         id === 'vm' || id === 'zlib' || id === 'constants' || id === 'path' || 
                         id === 'os' || id === 'util' || id === 'fs' || id.startsWith('node:')) {
@@ -405,7 +402,7 @@ export default defineConfig(({mode}) => {
                 },
                 plugins: [
                     nodePolyfills({
-                        include: ['os', 'path', 'url', 'util', 'buffer', 'process', 'events', 'stream', 'crypto', 'assert', 'constants', 'querystring', 'string_decoder', 'punycode', 'sys', 'tty', 'vm', 'zlib', 'fs'],
+                        include: ['os', 'path', 'url', 'util', 'buffer', 'process', 'events', 'stream', 'crypto', 'assert', 'constants', 'string_decoder', 'punycode', 'sys', 'tty', 'vm', 'zlib', 'fs'],
                     }),
                     // Opt-in only (ANALYZE_BUNDLE=1 pnpm build): the report is
                     // a generated artifact, gitignored, regenerated on demand.

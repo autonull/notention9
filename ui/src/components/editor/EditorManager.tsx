@@ -25,6 +25,7 @@ import {NoteContextRail} from '../note/NoteContextRail';
 import {SkillApprovalDialog} from '../skills/SkillApprovalDialog';
 import {useMatches} from '../../hooks/useMatches';
 import {cn} from '../../utils/ui';
+import {eventBus} from '../../utils/eventBus';
 import {resolveAIProvider} from '../../services/ai/models';
 import {applyFormat, type FormatAction} from './formatCommands';
 import {NoteProvider} from '../contexts/NoteContext';
@@ -309,7 +310,7 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
                         isApiKeyAvailable={isApiKeyAvailable}
                         onAddDetail={() => editorRef.current?.openPropertyModal()}
                         onEditDetail={setDetailDraft}
-                        onDescribe={() => window.dispatchEvent(new CustomEvent('open-describe-it'))}
+                        onDescribe={() => eventBus.emit('editor:open-describe-it', undefined)}
                     />
                 </div>
 

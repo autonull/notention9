@@ -1,5 +1,6 @@
 import {useEffect} from 'react';
 import {useDegradedMode} from './useDegradedMode';
+import {eventBus} from '../utils/eventBus';
 
 interface AIDegradedModeOptions {
     loading: boolean;
@@ -36,7 +37,7 @@ export function useAIDegradedMode(options: AIDegradedModeOptions) {
                     label: 'Retry',
                     onClick: () => {
                         // The component using this hook should handle retry
-                        window.dispatchEvent(new CustomEvent('retry-ai-extraction'));
+                        eventBus.emit('ai:retry-extraction', undefined);
                         removeDegradedMode('llm-timeout');
                     }
                 }
@@ -55,7 +56,7 @@ export function useAIDegradedMode(options: AIDegradedModeOptions) {
                 action: {
                     label: 'Settings',
                     onClick: () => {
-                        window.dispatchEvent(new CustomEvent('open-settings', {detail: {tab: 'ai'}}));
+                        eventBus.emit('settings:open', {tab: 'ai'});
                     }
                 }
             });

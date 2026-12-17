@@ -37,9 +37,9 @@ const NoteContextRail = React.lazy(() => import('../components/panels/NoteContex
 const NoteHistoryRail = React.lazy(() => import('../components/panels/NoteHistoryRail').then(m => ({ default: m.NoteHistoryRail })));
 
 // Generated editor components
-const EditorManager = React.lazy(() => import('@/generated/editors/EditorManager').then(m => ({ default: m.EditorManager })));
-const PropertyEditor = React.lazy(() => import('@/generated/editors/PropertyEditor').then(m => ({ default: m.PropertyEditor })));
-const DescribeItComposer = React.lazy(() => import('@/generated/editors/DescribeItComposer').then(m => ({ default: m.DescribeItComposer })));
+const EditorManager = React.lazy(() => import('@/components/editors/EditorManager').then(m => ({ default: m.EditorManager })));
+const PropertyEditor = React.lazy(() => import('@/components/editors/PropertyEditor').then(m => ({ default: m.PropertyEditor })));
+const DescribeItComposer = React.lazy(() => import('@/components/editors/DescribeItComposer').then(m => ({ default: m.DescribeItComposer })));
 
 // Generated status components
 const DegradedBanner = React.lazy(() => import('../components/status/DegradedBanner').then(m => ({ default: m.DegradedBanner })));

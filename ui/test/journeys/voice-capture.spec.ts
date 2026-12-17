@@ -17,8 +17,8 @@ const fakeDictation = (page: Page, phrase: string) => page.addInitScript((text) 
         lang = '';
         continuous = false;
         interimResults = false;
-        onresult: ((event: unknown) => void) | null = null;
-        onerror: ((event: unknown) => void) | null = null;
+        onresult: ((event: {resultIndex: number; results: Array<{isFinal: boolean; 0: {transcript: string}}>}) => void) | null = null;
+        onerror: ((event: {error: string}) => void) | null = null;
         onend: (() => void) | null = null;
         start() {
             this.onresult?.({resultIndex: 0, results: [{isFinal: true, 0: {transcript: text}}]});

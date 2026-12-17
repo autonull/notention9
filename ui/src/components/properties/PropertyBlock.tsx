@@ -5,6 +5,7 @@ import {recordFriction, type FrictionKind} from '@notention/core/telemetry/journ
 import {AttributeWidget} from './widgets/registry';
 import {OperatorDropdown} from './OperatorDropdown';
 import {getCorrectionSuggestions, type CorrectionSuggestion} from './correctionSuggestions';
+import {eventBus} from '../../utils/eventBus';
 import {
     ClockIcon,
     CurrencyDollarIcon,
@@ -137,9 +138,7 @@ export function PropertyBlock({
     const handleFocusSource = useCallback((e: React.MouseEvent) => {
         e.stopPropagation();
         if (hasSourceSpan && property.sourceSpan) {
-            window.dispatchEvent(new CustomEvent('focus-property-source', {
-                detail: { start: property.sourceSpan[0], end: property.sourceSpan[1] }
-            }));
+            eventBus.emit('editor:focus-property-source', {start: property.sourceSpan[0], end: property.sourceSpan[1]});
         }
     }, [hasSourceSpan, property.sourceSpan]);
 
