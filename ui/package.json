@@ -8,6 +8,16 @@
     "not dead",
     "> 0.5%"
   ],
+  "bundlesize": [
+    {
+      "path": "dist/assets/*.js",
+      "maxSize": "150 kB"
+    },
+    {
+      "path": "dist/assets/*.css",
+      "maxSize": "50 kB"
+    }
+  ],
   "scripts": {
     "dev": "vite",
     "build": "pnpm --filter @notention/core build && vite build",
@@ -22,7 +32,8 @@
     "screenshots": "node test/scripts/showcase.mjs",
     "test:e2e": "playwright test --config test/playwright.config.ts",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "pnpm --filter @notention/core build && STORYBOOK=1 storybook build"
+    "build-storybook": "pnpm --filter @notention/core build && STORYBOOK=1 storybook build",
+    "bundlesize": "bundlesize"
   },
   "dependencies": {
     "@ai-sdk/openai": "1.3.24",
@@ -119,6 +130,7 @@
     "url": "^0.11.4",
     "util": "^0.12.5",
     "vite": "^7.0.6",
+    "vite-bundle-analyzer": "^1.3.9",
     "vite-plugin-node-polyfills": "^0.28.0",
     "vite-plugin-pwa": "^1.3.0",
     "vitest": "^5.1.2",

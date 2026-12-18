@@ -6,7 +6,7 @@ import {useToast} from '../../hooks/useToast';
 import {useNotes} from '../../hooks/useNotes';
 import {useEditorActions} from '../../hooks/useEditorActions';
 import {useEditorShortcuts} from '../../hooks/useEditorShortcuts';
-import {useNextSteps} from '../../hooks/useNextSteps';
+
 
 import type {Note, OntologyNode, Property} from '@notention/core';
 import {propertyToHtml} from '@notention/core';
@@ -23,7 +23,6 @@ import {PaneResizer} from '../ui/ResizablePane';
 import {NextStepsDrawer} from '../next-steps';
 import {NoteContextRail} from '../note/NoteContextRail';
 import {SkillApprovalDialog} from '../skills/SkillApprovalDialog';
-import {useMatches} from '../../hooks/useMatches';
 import {cn} from '../../utils/ui';
 import {eventBus} from '../../utils/eventBus';
 import {resolveAIProvider} from '../../services/ai/models';
@@ -198,11 +197,8 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
         return { success: false, error: 'Skill execution not yet implemented' };
     }, []);
 
-    const matches = useMatches(dirtyNote);
+    const { matches, nextSteps, topNextStep, hasNextSteps, skillApproval, requestSkillApproval, closeSkillApproval } = useNoteContext();
     const replyCount = notes.filter(candidate => candidate.properties.some(p => p.key === 'inResponseTo' && p.values.includes(note.id))).length;
-    
-    // Use NoteContext for next steps and skill approval
-    const { nextSteps, topNextStep, hasNextSteps, skillApproval, requestSkillApproval, closeSkillApproval } = useNoteContext();
     
     const nextStepsModel = {
         nextSteps,

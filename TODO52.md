@@ -244,10 +244,10 @@ Key dependencies:
 
 | Stream | Criteria |
 |--------|----------|
-| **P2a Context** | 0 `useMatches`/`useNextSteps`/`useOntologyMatching` outside NoteContext; property editors migrated |
+| **P2a Context** | 0 `useMatches`/`useNextSteps`/`useOntologyMatching` outside NoteContext ✓ (DevBridge dev-only exception); property editors migrated ✓ |
 | **P2b Perf** | `useMemo`/`useCallback` ≤50 total; measurable benefit each |
 | **P2c Coverage** | Critical paths 100%; UI components 80%; journey flake <1% over 20 runs |
-| **P2d Bundle** | `vite-bundle-analyzer` report on every PR; `bundlesize` ≤305 KB gzipped; fail on +5% |
+| **P2d Bundle** | `vite-bundle-analyzer` report on every PR; `bundlesize` ≤305 KB gzipped; fail on +5% (current: ~338 KB gzipped main bundle) |
 | **P2e Toolchain** | `pnpm verify:all` single command green; `verbatimModuleSyntax` enabled |
 | **P2f CI/CD** | All 8 verify.yml jobs + gate pass; nightly perf budget fails on regression |
 | **P2g Upgrades** | TypeScript 5.9.2 ✓; zod v4, ai v7, marked 18, commander 15, glob 15, @noble/* pending; no breaking regressions; 0 high vulns |
@@ -275,6 +275,8 @@ pnpm --filter @notention/ui exec playwright test --project=journeys --retries=0 
 # P2d Bundle CI
 pnpm build:analyze
 pnpm --filter @notention/ui exec bundlesize
+# Manual check
+gzip -c ui/dist/assets/main-*.js | wc -c
 
 # P2e Toolchain
 pnpm verify:all
