@@ -259,7 +259,7 @@ export function AppShell() {
             eventBus.emit('nav:open-search', undefined);
             setIsPaletteOpen(true);
         },
-        onPropertyPalette: () => eventBus.emit('editor:open-property-palette', undefined),
+        onPropertyPalette: () => eventBus.emit('editor:open-property-palette', { key: '', operator: 'is', value: '', placeholder: '' }),
         onSave: () => eventBus.emit('editor:save-note', undefined),
         onPasteToCapture: (clipboardText: string) => {
             const escaped = clipboardText
@@ -315,7 +315,7 @@ export function AppShell() {
                         onClose={() => setIsHelpOpen(false)}
                         onAddDetail={() => {
                             setIsHelpOpen(false);
-                            eventBus.emit('editor:open-property-palette', undefined);
+                            eventBus.emit('editor:open-property-palette', { key: '', operator: 'is', value: '', placeholder: '' });
                         }}
                     />
                     {import.meta.env.VITE_DEV_HOOKS === 'true' && (

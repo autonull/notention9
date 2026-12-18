@@ -11,9 +11,16 @@ export interface AppEvents {
   'editor:redo': void;
   'editor:save-note': void;
   'editor:open-describe-it': void;
-  'editor:open-property-palette': void;
+  'editor:open-property-palette': { key: string; operator: string; value: string; placeholder: string };
   'editor:edit-property': { propertyId: string | null | undefined; key: string; operator: string; value: string; icon: string | undefined; previousProperty?: unknown };
+  'editor:update-property': { key: string; operator: string; value: string; previousProperty?: unknown };
+  'editor:remove-property': { key: string };
+  'editor:navigate-to-note': string;
   'editor:focus-property-source': { start: number; end: number };
+
+  // Next step events
+  'next-step:skill-approval': import('@notention/core').NoteSuggestion;
+  'next-step:execute-skill': { skillId: string; note: import('@notention/core').Note };
 
   // Search/navigation events
   'nav:open-search': void;
@@ -98,7 +105,7 @@ export const emitEditorUndo = () => eventBus.emit('editor:undo', undefined);
 export const emitEditorRedo = () => eventBus.emit('editor:redo', undefined);
 export const emitSaveNote = () => eventBus.emit('editor:save-note', undefined);
 export const emitOpenDescribeIt = () => eventBus.emit('editor:open-describe-it', undefined);
-export const emitOpenPropertyPalette = () => eventBus.emit('editor:open-property-palette', undefined);
+export const emitOpenPropertyPalette = (detail?: { key?: string; operator?: string; value?: string; placeholder?: string }) => eventBus.emit('editor:open-property-palette', { key: detail?.key ?? '', operator: detail?.operator ?? 'is', value: detail?.value ?? '', placeholder: detail?.placeholder ?? '' });
 export const emitEditProperty = (detail: EventDetail<'editor:edit-property'>) => eventBus.emit('editor:edit-property', detail);
 export const emitFocusPropertySource = (detail: EventDetail<'editor:focus-property-source'>) => eventBus.emit('editor:focus-property-source', detail);
 

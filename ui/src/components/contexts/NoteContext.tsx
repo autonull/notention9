@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useMemo, useCallback, useState, useEffect, useRef, ReactNode } from 'react';
 import { MatchEngine, DEFAULT_ONTOLOGY } from '@notention/core';
-import type { Property, OntologyNode, Note, GeoCoords, NostrEvent, OntologyAttribute } from '@notention/core';
+import type { Property, OntologyNode, Note, GeoCoords, NostrEvent, OntologyAttribute, NoteSuggestion } from '@notention/core';
 import { useSettings } from '../../hooks/useSettingsContext';
 import { useLocalForage } from '../../hooks/useLocalForage';
 import { useToast } from '../../hooks/useToast';
@@ -14,6 +14,8 @@ import { useDegradedMode } from '../../hooks/useDegradedMode';
 import { useAccessibility } from '../../hooks/useAccessibility';
 import { findLocalMatches } from '@notention/core';
 import type { PropertySelector } from '../properties/SelectorRegistry';
+import { useNoteSuggestions } from '../../hooks/useNoteSuggestions';
+import { eventBus } from '../../utils/eventBus';
 
 export interface ScoredMatch {
     note: Note;
@@ -62,6 +64,29 @@ export interface ErrorMessage {
     };
 }
 
+export type NextStepSource = 'on-device' | 'ai' | 'skill' | 'network';
+
+export interface NextStep {
+    id: string;
+    title: string;
+    evidence: string;
+    why?: string | undefined;
+    source: NextStepSource;
+    state: 'active' | 'stale' | 'applied';
+    actionLabel?: string | undefined;
+    apply?: (() => void) | undefined;
+    dismiss?: (() => void) | undefined;
+    undo?: (() => void) | undefined;
+    skillId?: string | undefined;
+    skillName?: string | undefined;
+    skillDescription?: string | undefined;
+    skillActions?: Array<{ type: string; description: string; url?: string | undefined; selector?: string | undefined }> | undefined;
+    skillDomains?: string[] | undefined;
+    skillRequiresAuth?: boolean | undefined;
+    skillExpectedOutcome?: string | undefined;
+    skillPreview?: string | undefined;
+}
+
 export interface NoteContextValue {
     // Matching
     matches: ScoredMatch[];
@@ -69,7 +94,7 @@ export interface NoteContextValue {
     actionLabel: string | null;
     refreshMatches: () => void;
 
-    // Suggestions
+    // Suggestions (note-scoped)
     suggestions: Record<string, Property[]>;
     addSuggestions: (noteId: string, newSuggestions: Property[]) => void;
     clearSuggestions: (noteId: string) => void;
@@ -120,6 +145,12 @@ export interface NoteContextValue {
         missingDetailKey: string | null;
         actionLabel: string | null;
     };
+
+    // Next steps (computed from note + matches)
+    nextSteps: NextStep[];
+    topNextStep: NextStep | null;
+    hasNextSteps: boolean;
+    refreshNextSteps: () => Promise<void>;
 }
 
 const NoteContext = createContext<NoteContextValue | undefined>(undefined);
@@ -174,6 +205,19 @@ export function NoteProvider({ children, noteId, note, initialSelectors }: NoteP
     const logger = Logger.getInstance();
     const isDegradedFn = isDegraded as (type: string) => boolean;
     const screenReaderOptimized = a11ySettings.screenReaderOptimized;
+
+    // Note suggestions (for next steps)
+    const {
+        activeSuggestions,
+        staleSuggestions,
+        appliedSuggestions,
+        isGenerating: suggestionsGenerating,
+        error: suggestionsError,
+        refresh: refreshSuggestions,
+        applySuggestion,
+        dismissSuggestion,
+        undoApply,
+    } = useNoteSuggestions({ note: note ?? null });
 
     // Matching
     const [matchingEngine] = useState(() => new MatchEngine(settings.ontology ?? DEFAULT_ONTOLOGY));
@@ -387,6 +431,255 @@ export function NoteProvider({ children, noteId, note, initialSelectors }: NoteP
     // Note-scoped friction recorder
     const { recordMatchExplained, recordMatchCorrection } = useFrictionRecorder('match', 'rail');
 
+    // Next steps computation
+    const mapSource = (suggestion: NoteSuggestion): NextStepSource => {
+        const evidence = suggestion.evidence[0];
+        if (!evidence) return 'on-device';
+        switch (evidence.source) {
+            case 'llm': return 'ai';
+            case 'fulfillment': return 'skill';
+            case 'related': return 'network';
+            case 'rules':
+            default: return 'on-device';
+        }
+    };
+
+    const getVerbTitle = (suggestion: NoteSuggestion): string => {
+        const verbMap: Record<NoteSuggestion['kind'], string> = {
+            'add-property': 'Add',
+            'modify-property': 'Change',
+            'remove-property': 'Remove',
+            'fulfillment-hint': 'Run',
+            'related-note': 'Open',
+            'skill-match': 'Run',
+            'inferred-constraint': 'Widen',
+        };
+        const verb = verbMap[suggestion.kind] || 'Add';
+        const prop = suggestion.proposedChange?.property;
+        const prevProp = suggestion.proposedChange?.previousProperty;
+
+        if (prop) return `${verb} ${prop.key}`;
+        if (prevProp) return `${verb} ${prevProp.key}`;
+        if (suggestion.skillId) return `${verb} ${suggestion.skillId}`;
+        if (suggestion.relatedNoteId) return 'Open related note';
+        return suggestion.title || verb;
+    };
+
+    const getEvidenceLine = (suggestion: NoteSuggestion): string => {
+        const evidence = suggestion.evidence[0];
+        if (!evidence) return 'Suggestion available';
+        switch (evidence.source) {
+            case 'rules': return suggestion.description?.trim() || 'Suggested from a note pattern';
+            case 'fulfillment': return 'Skill available';
+            case 'related': return evidence.matchedNoteId ? 'Matching note found' : 'Related content';
+            case 'llm': return 'AI-generated suggestion';
+            default: return 'Suggestion available';
+        }
+    };
+
+    const getWhyLine = (suggestion: NoteSuggestion): string | undefined => {
+        const evidence = suggestion.evidence[0];
+        if (evidence?.source === 'rules' && evidence.ruleId) {
+            return `Rule: ${evidence.ruleId.replace(/^rule-/, '').replace(/-/g, ' ')}`;
+        }
+        return suggestion.description;
+    };
+
+    const getAppliedLine = (suggestion: NoteSuggestion, fitCount?: number): string => {
+        if (suggestion.status !== 'applied') return '';
+        if (typeof fitCount === 'number' && fitCount > 0) {
+            return `${fitCount} offer${fitCount === 1 ? '' : 's'} now match`;
+        }
+        return 'Applied';
+    };
+
+    const nextSteps = useMemo((): NextStep[] => {
+        if (!note) return [];
+
+        const steps: NextStep[] = [];
+
+        // Active suggestions first (ranked by priority)
+        for (const suggestion of activeSuggestions) {
+            const source = mapSource(suggestion);
+            const isSkill = suggestion.kind === 'fulfillment-hint' || suggestion.kind === 'skill-match';
+            const isCounterfactual = suggestion.kind === 'inferred-constraint';
+            const isAddProperty = suggestion.kind === 'add-property';
+            const isModifyProperty = suggestion.kind === 'modify-property';
+            const isRemoveProperty = suggestion.kind === 'remove-property';
+            const isRelatedNote = suggestion.kind === 'related-note';
+
+            let autoExecute = false;
+            if (isSkill && suggestion.skillId) {
+                try { autoExecute = localStorage.getItem(`skill-auto-execute-${suggestion.skillId}`) === 'true'; } catch {}
+            }
+
+            const evidence = suggestion.evidence[0];
+            const skillDetails = evidence?.details as Record<string, unknown> | undefined;
+            const proposedChange = suggestion.proposedChange;
+
+            let actionLabel: string;
+            let apply: () => void;
+
+            if (isAddProperty) {
+                const key = proposedChange?.property?.key || '';
+                const operator = proposedChange?.property?.operator || 'is';
+                const value = proposedChange?.property?.values?.[0] || '';
+                const placeholder = proposedChange?.placeholder ?? '';
+                actionLabel = 'Add';
+                apply = () => { eventBus.emit('editor:open-property-palette', { key, operator, value, placeholder }); };
+            } else if (isModifyProperty) {
+                const key = proposedChange?.property?.key || '';
+                const operator = proposedChange?.property?.operator || 'is';
+                const value = proposedChange?.property?.values?.[0] || '';
+                const previousProperty = proposedChange?.previousProperty;
+                actionLabel = 'Change';
+                apply = () => { eventBus.emit('editor:update-property', { key, operator, value, previousProperty }); };
+            } else if (isRemoveProperty) {
+                const key = proposedChange?.previousProperty?.key || '';
+                actionLabel = 'Remove';
+                apply = () => { eventBus.emit('editor:remove-property', { key }); };
+            } else if (isRelatedNote && suggestion.relatedNoteId) {
+                actionLabel = 'Open';
+                const relatedNoteId = suggestion.relatedNoteId;
+                apply = () => { eventBus.emit('editor:navigate-to-note', relatedNoteId); applySuggestion(suggestion.id); };
+            } else if (isSkill && !autoExecute) {
+                actionLabel = 'Review';
+                apply = () => { eventBus.emit('next-step:skill-approval', suggestion); };
+            } else if (isSkill && autoExecute) {
+                actionLabel = 'Run';
+                const currentNote = note;
+                apply = () => { if (currentNote) eventBus.emit('next-step:execute-skill', { skillId: suggestion.skillId!, note: currentNote }); };
+            } else if (isCounterfactual) {
+                const key = proposedChange?.previousProperty?.key || proposedChange?.property?.key || '';
+                const operator = proposedChange?.property?.operator || proposedChange?.previousProperty?.operator || 'is';
+                const value = proposedChange?.property?.values?.[0] || '';
+                actionLabel = 'Widen';
+                apply = () => { eventBus.emit('editor:update-property', { key, operator, value, previousProperty: proposedChange?.previousProperty }); };
+            } else {
+                actionLabel = 'Apply';
+                apply = () => { applySuggestion(suggestion.id); };
+            }
+
+            const step: NextStep = {
+                id: suggestion.id,
+                title: getVerbTitle(suggestion),
+                evidence: getEvidenceLine(suggestion),
+                why: getWhyLine(suggestion),
+                source,
+                state: 'active',
+                actionLabel,
+                apply,
+                dismiss: () => { dismissSuggestion(suggestion.id); },
+                skillName: skillDetails?.skillName as string,
+                skillDescription: skillDetails?.skillDescription as string,
+                skillActions: skillDetails?.actions as Array<{ type: string; description: string; url?: string; selector?: string }>,
+                skillDomains: skillDetails?.domains as string[],
+                skillRequiresAuth: skillDetails?.requiresAuth as boolean,
+                skillExpectedOutcome: skillDetails?.expectedOutcome as string,
+                skillPreview: skillDetails?.preview as string,
+                skillId: suggestion.skillId,
+            };
+            steps.push(step);
+        }
+
+        // Stale suggestions
+        for (const suggestion of staleSuggestions) {
+            const source = mapSource(suggestion);
+            const isSkill = suggestion.kind === 'fulfillment-hint' || suggestion.kind === 'skill-match';
+            let autoExecute = false;
+            if (isSkill && suggestion.skillId) {
+                try { autoExecute = localStorage.getItem(`skill-auto-execute-${suggestion.skillId}`) === 'true'; } catch {}
+            }
+
+            let actionLabel = 'Refresh';
+            let apply: () => void;
+
+            if (isSkill && !autoExecute) {
+                actionLabel = 'Review';
+                apply = () => { eventBus.emit('next-step:skill-approval', suggestion); };
+            } else if (isSkill && autoExecute) {
+                actionLabel = 'Run';
+                const currentNote = note;
+                apply = () => { if (currentNote) eventBus.emit('next-step:execute-skill', { skillId: suggestion.skillId!, note: currentNote }); };
+            } else {
+                actionLabel = 'Refresh';
+                apply = () => { applySuggestion(suggestion.id); };
+            }
+
+            const step: NextStep = {
+                id: suggestion.id,
+                title: getVerbTitle(suggestion),
+                evidence: getEvidenceLine(suggestion),
+                why: getWhyLine(suggestion),
+                source,
+                state: 'stale',
+                actionLabel,
+                apply,
+                dismiss: () => { dismissSuggestion(suggestion.id); },
+                skillId: suggestion.skillId,
+            };
+
+            steps.push(step);
+        }
+
+        // Applied history
+        for (const applied of appliedSuggestions) {
+            const suggestion = applied.suggestion;
+            const source = mapSource(suggestion);
+            const fitCount = (applied as any).fitCount;
+
+            steps.push({
+                id: suggestion.id,
+                title: getVerbTitle(suggestion),
+                evidence: getAppliedLine(suggestion, fitCount),
+                why: getWhyLine(suggestion),
+                source,
+                state: 'applied',
+                actionLabel: 'Undo',
+                undo: () => { undoApply(suggestion.id); },
+            });
+        }
+
+        // Local matches
+        for (const match of matches.slice(0, 5)) {
+            const fitCount = (match as any).fitCount;
+            steps.push({
+                id: `match-local-${match.note.id}`,
+                title: `View ${match.note.title || 'note'}`,
+                evidence: typeof fitCount === 'number' && fitCount > 0
+                    ? `${fitCount} of ${(match as any).totalProperties || 4} properties fit`
+                    : 'Local match',
+                source: 'network',
+                state: 'active',
+                actionLabel: 'Open',
+                apply: () => { eventBus.emit('editor:navigate-to-note', match.note.id); },
+            });
+        }
+
+        return steps;
+    }, [
+        note?.id,
+        activeSuggestions,
+        staleSuggestions,
+        appliedSuggestions,
+        matches,
+        applySuggestion,
+        dismissSuggestion,
+        undoApply,
+    ]);
+
+    const topNextStep = useMemo(() => {
+        const active = nextSteps.filter(s => s.state === 'active');
+        return active[0] ?? null;
+    }, [nextSteps]);
+
+    const hasNextSteps = nextSteps.length > 0;
+
+    const refreshNextSteps = useCallback(async () => {
+        await refreshSuggestions();
+        refreshMatches();
+    }, [refreshSuggestions, refreshMatches]);
+
     const value = useMemo<NoteContextValue>(() => ({
         matches,
         missingDetailKey: ontologyMatching.missingDetailKey,
@@ -423,6 +716,10 @@ export function NoteProvider({ children, noteId, note, initialSelectors }: NoteP
         liveContext,
         refreshLiveContext,
         ontologyMatching,
+        nextSteps,
+        topNextStep,
+        hasNextSteps,
+        refreshNextSteps,
     }), [
         matches,
         ontologyMatching.missingDetailKey,
@@ -443,6 +740,26 @@ export function NoteProvider({ children, noteId, note, initialSelectors }: NoteP
         matchNotificationCount,
         userLocation,
         refreshUserLocation,
+        isContextOpen,
+        setIsContextOpen,
+        contextShare,
+        setContextShare,
+        selectors,
+        registerSelector,
+        unregisterSelector,
+        getMatchingSelector,
+        errors,
+        addError,
+        removeError,
+        clearErrors,
+        dismissError,
+        liveContext,
+        refreshLiveContext,
+        ontologyMatching,
+        nextSteps,
+        topNextStep,
+        hasNextSteps,
+        refreshNextSteps,
         isContextOpen,
         setIsContextOpen,
         contextShare,
