@@ -1,15 +1,11 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { SSEClientTransport } from "@modelcontextprotocol/sdk/client/sse.js";
-// @ts-ignore
-import EventSourcePkg from "eventsource";
+import { EventSource } from "eventsource";
 import { log } from "./utils.js";
-
-// Handle both CommonJS and ESM interop
-const EventSourceClass = (EventSourcePkg as any).EventSource || EventSourcePkg;
 
 // Polyfill EventSource if needed
 if (!(global as any).EventSource) {
-    (global as any).EventSource = EventSourceClass;
+    (global as any).EventSource = EventSource;
 }
 
 export class CliClient {

@@ -36,7 +36,7 @@
     "lint:fabricated": "tsx scripts/grep-fabricated-paths.ts",
     "lint:copy": "tsx scripts/lint-copy.ts",
     "eval:update-manifest": "tsx scripts/update-case-manifest.ts",
-    "eval:verify-manifest": "tsx -e \"import {verifyManifest} from '@notention/core/eval/caseManifest'; const v=verifyManifest(); console.log(v.valid?'\u2705 OK':'\u274c '+v.error); if(!v.valid)process.exit(1)\"",
+    "eval:verify-manifest": "tsx -e \"import {verifyManifest} from '@notention/core/eval/caseManifest'; const v=verifyManifest(); console.log(v.valid?'✅ OK':'❌ '+v.error); if(!v.valid)process.exit(1)\"",
     "taxonomy:coverage": "tsx scripts/taxonomy-coverage.ts",
     "generate:definitions": "tsx scripts/generate-definitions.ts",
     "help:topics": "node scripts/generate-help-topics.mjs",
@@ -111,6 +111,7 @@
     "pkg": "^5.8.1",
     "ts-morph": "^28.0.0",
     "ts-node": "^10.9.2",
+    "typescript": "^5.9.2",
     "vitest": "^5.1.2"
   },
   "pnpm": {
