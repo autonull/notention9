@@ -1,6 +1,6 @@
-import React, {ReactNode, useCallback, useState} from 'react';
+import React, {type ReactNode, useCallback, useState} from 'react';
 import {Toast} from '../ui/Toast';
-import {ToastContext, ToastMessage, ToastOptions, ToastType} from './ToastContext';
+import {ToastContext, type ToastMessage, type ToastOptions, type ToastType} from './ToastContext';
 
 interface ToastProviderProps {
     children: ReactNode;

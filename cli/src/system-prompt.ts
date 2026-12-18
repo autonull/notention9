@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { log } from './utils.js';
-import { ToolDefinition } from './llm.js';
+import { type ToolDefinition } from './llm.js';
 
 export class SystemPromptBuilder {
     private customPrompt: string | null = null;

@@ -1,4 +1,4 @@
-import {BasePlugin, PluginAPI, pluginManager, PluginManifest} from '../PluginSystem';
+import {BasePlugin, type PluginAPI, pluginManager, type PluginManifest} from '../PluginSystem';
 import {MetaphorRenderer} from '../../components/metaphor/MetaphorRenderer';
 import {Logger} from '@notention/core';
 

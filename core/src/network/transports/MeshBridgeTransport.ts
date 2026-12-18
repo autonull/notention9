@@ -1,4 +1,4 @@
-import { NetworkTransport } from '../types.js';
+import { type NetworkTransport } from '../types.js';
 import { Logger } from '../../utils/logging.js';
 
 const logger = Logger.create('MeshBridgeTransport');

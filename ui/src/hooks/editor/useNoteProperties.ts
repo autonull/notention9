@@ -1,9 +1,9 @@
 import { useCallback, useRef } from 'react';
 import {
-    Note,
-    Property,
+    type Note,
+    type Property,
     NotePipeline,
-    OntologyNode,
+    type OntologyNode,
     replacePropertyInContent
 } from '@notention/core';
 import { useFrictionRecorder } from '../../hooks/useFrictionRecorder';

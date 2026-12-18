@@ -2,7 +2,7 @@ import express from 'express';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
-import { MovieMaker, MovieOptions } from './movie_maker.js';
+import { MovieMaker, type MovieOptions } from './movie_maker.js';
 import { SCENARIOS, generateScenario } from './scenarios/index.js';
 import { startDashboard } from './dashboard/server.js';
 import { MOVIE_SERVER_CONFIG } from './constants.js';
@@ -106,15 +106,16 @@ export class MovieServer {
             } catch {
                 if (this.currentJob) this.currentJob.status = 'failed';
             }
+            return;
         });
 
         this.app.post('/api/jobs/cancel', async (_, res) => {
             if (this.currentJob?.status === 'running') {
                 await this.currentJob.maker.cancel();
                 this.currentJob.status = 'cancelled';
-                res.json({ success: true });
+                return res.json({ success: true });
             } else {
-                res.status(400).json({ error: "No running job" });
+                return res.status(400).json({ error: "No running job" });
             }
         });
 
@@ -151,7 +152,7 @@ export class MovieServer {
                 })
                 .filter((m): m is NonNullable<typeof m> => m !== null);
 
-            res.json(movies);
+            return res.json(movies);
         });
 
         this.app.delete('/api/movies/:name', (req, res) => {
@@ -171,9 +172,9 @@ export class MovieServer {
 
             if (fs.existsSync(dir)) {
                 fs.rmSync(dir, { recursive: true, force: true });
-                res.json({ success: true });
+                return res.json({ success: true });
             } else {
-                res.status(404).json({ error: "Movie not found" });
+                return res.status(404).json({ error: "Movie not found" });
             }
         });
 
@@ -205,9 +206,9 @@ export class MovieServer {
             }
 
             if (videoMetaPath) {
-                res.sendFile(videoMetaPath);
+                return res.sendFile(videoMetaPath);
             } else {
-                res.status(404).json({ error: `Video not found: ${videoId}` });
+                return res.status(404).json({ error: `Video not found: ${videoId}` });
             }
         });
 
@@ -229,7 +230,7 @@ export class MovieServer {
                 })
                 .filter((v): v is NonNullable<typeof v> => v !== null);
 
-            res.json(videos);
+            return res.json(videos);
         });
 
         this.app.use('/movies', express.static(path.resolve(process.cwd(), 'movies')));

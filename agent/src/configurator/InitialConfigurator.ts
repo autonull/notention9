@@ -1,4 +1,4 @@
-import { Note, createNote } from '@notention/core';
+import { type Note, createNote } from '@notention/core';
 import { SYSTEM_TAGS } from '../constants.js';
 
 export class InitialConfigurator {

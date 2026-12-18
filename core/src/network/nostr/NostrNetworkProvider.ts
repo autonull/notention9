@@ -1,7 +1,7 @@
-import { NetworkProvider, NetworkStatus } from '../types.js';
+import { type NetworkProvider, type NetworkStatus } from '../types.js';
 import { PrivacyError } from '../networkGate.js';
 import type { DeliveryReceipt, ShareRequest } from '../share.js';
-import { Note, PrivacyLevel, OntologyNode, AppSettings, type NostrEvent } from '../../types/index.js';
+import { type Note, type PrivacyLevel, type OntologyNode, type AppSettings, type NostrEvent } from '../../types/index.js';
 import { getPublicKey } from 'nostr-tools';
 import {
     publishNoteToNostr,
@@ -14,7 +14,7 @@ import {
     KIND_TEXT_NOTE
 } from './nostr.js';
 import { NetworkDiscoveryService } from './discovery.js';
-import { ScoredMatch } from '../../matching/bidirectional.js';
+import { type ScoredMatch } from '../../matching/bidirectional.js';
 import { hexToBytes } from '../../utils/encoding.js';
 import { MatchEngine } from '../../matching/MatchEngine.js';
 import { relayHealthManager } from './relayHealth.js';

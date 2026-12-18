@@ -23,6 +23,7 @@
     "noUncheckedIndexedAccess": true,
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
+    "verbatimModuleSyntax": true,
     "jsx": "react-jsx",
     "paths": {
       "@/*": [

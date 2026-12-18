@@ -1,4 +1,4 @@
-import { UIMetaphor } from '../../types/metaphor.js';
+import { type UIMetaphor } from '../../types/metaphor.js';
 
 export const DEFAULT_METAPHORS: UIMetaphor[] = [
   {

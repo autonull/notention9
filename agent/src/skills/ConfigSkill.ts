@@ -1,5 +1,5 @@
-import { Note, generateId, PropertyPattern, OntologyNode } from '@notention/core';
-import { Skill, ActionSequence } from '@notention/core';
+import { type Note, generateId, type PropertyPattern, type OntologyNode } from '@notention/core';
+import { type Skill, type ActionSequence } from '@notention/core';
 import { CONFIG_KEYS } from '../constants.js';
 
 export class ConfigSkill implements Skill {

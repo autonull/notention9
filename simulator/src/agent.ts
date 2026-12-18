@@ -1,11 +1,11 @@
 import { WebSocket } from 'ws';
 import { default as chalk, type ChalkInstance } from 'chalk';
 import {
-    NostrEvent,
+    type NostrEvent,
     MatchEngine,
-    OntologyNode,
-    Note,
-    Property,
+    type OntologyNode,
+    type Note,
+    type Property,
     buildDisclosure,
     convertEventToNote,
     createNote,
@@ -62,7 +62,7 @@ export class Agent {
     #engine: MatchEngine;
     #seenEvents = new Set<string>();
     #relay: WebSocket;
-    #runEventSink?: RunEventSink;
+    #runEventSink?: RunEventSink | undefined;
     #readyPromise: Promise<void>;
     #readyResolve!: () => void;
     #lastMatch?: {pubkey: string; note: Note};
@@ -276,7 +276,12 @@ export class Agent {
                 recipientPrivkey: this.#privkey,
                 senderPubkey: event.pubkey,
             });
-            this.receivedSealed.push({from: event.pubkey, body: opened.body, fields: opened.fields});
+            const sealedEntry: {from: string; body: string | null; fields?: Array<{key: string; values: string[]}>} = {
+                from: event.pubkey,
+                body: opened.body
+            };
+            if (opened.fields !== undefined) sealedEntry.fields = opened.fields;
+            this.receivedSealed.push(sealedEntry);
             this.#log('Opened sealed response');
         } catch (error) {
             this.#log(`Could not open sealed response: ${error instanceof Error ? error.message : String(error)}`);

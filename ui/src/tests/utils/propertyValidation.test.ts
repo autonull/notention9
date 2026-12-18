@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { validateAttributeValue } from '@notention/core';
-import { OntologyAttribute } from '@notention/core';
+import { type OntologyAttribute } from '@notention/core';
 
 describe('validateAttributeValue', () => {
     it('should be valid for unknown property', () => {

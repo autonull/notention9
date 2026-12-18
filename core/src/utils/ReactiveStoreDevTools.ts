@@ -4,7 +4,7 @@
  * DevTools integration for the reactive store.
  */
 
-import { createDevTools, DevToolsState } from './signals.js';
+import { createDevTools, type DevToolsState } from './signals.js';
 import type { ReactiveStore } from './ReactiveStoreTypes.js';
 
 // ============================================================================

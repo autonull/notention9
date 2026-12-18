@@ -377,7 +377,6 @@ export default defineConfig(({mode}) => {
                         'vendor-ajv': ['ajv', 'ajv-formats'],
                         'vendor-nostr': ['nostr-tools', '@noble/hashes'],
                         'vendor-mlc': ['@mlc-ai/web-llm'],
-                        'vendor-core': ['@notention/core'],
 
                     },
                 },

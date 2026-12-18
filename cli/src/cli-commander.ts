@@ -1,7 +1,7 @@
 import { Command } from 'commander';
-import { configManager, AppConfig } from './config-manager.js';
+import { configManager, type AppConfig } from './config-manager.js';
 import { SetupManager } from './setup-manager.js';
-import { LLMProviderConfig } from './providers/base.js';
+import { type LLMProviderConfig } from './providers/base.js';
 import { log } from './utils.js';
 import { switchProvider, listProviders, showCurrentProvider } from './provider-switcher.js';
 

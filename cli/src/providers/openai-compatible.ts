@@ -1,11 +1,11 @@
-import { CoreMessage, streamText } from 'ai';
+import { type CoreMessage, streamText } from 'ai';
 import { createOpenAI } from '@ai-sdk/openai';
 import {
     LLMProvider,
-    LLMProviderConfig,
-    GenerateResult,
-    GenerateOptions,
-    ProviderHealthConfig,
+    type LLMProviderConfig,
+    type GenerateResult,
+    type GenerateOptions,
+    type ProviderHealthConfig,
 } from './base.js';
 
 /**

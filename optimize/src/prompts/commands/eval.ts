@@ -4,7 +4,7 @@
  */
 
 import type { Flags } from './sharedTypes.js';
-import { loadGoldenCases, loadQualityCases, toFewShotBank, createProviderFromOptions, cleanupProviders, printResults, Provider } from './helpers.js';
+import { loadGoldenCases, loadQualityCases, toFewShotBank, createProviderFromOptions, cleanupProviders, printResults, type Provider } from './helpers.js';
 
 export async function runEval(
     flags: Flags,

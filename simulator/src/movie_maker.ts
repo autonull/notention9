@@ -1,11 +1,11 @@
-import { Scenario, ScenarioRunner, EventConfig } from './scenario.js';
+import { type Scenario, ScenarioRunner, type EventConfig } from './scenario.js';
 import { Agent } from './agent.js';
 import { DEFAULT_ONTOLOGY } from '@notention/core';
 import { UIServer } from './ui_server.js';
 import { SIMULATION_CONFIG } from './constants.js';
 import { BrowserManager } from './browser_manager.js';
-import { RecordingManager } from './recording_manager.js';
-import { DashboardManager } from './dashboard_manager.js';
+import { RecordingManager, type RecordingManagerOptions } from './recording_manager.js';
+import { DashboardManager, type DashboardManagerOptions } from './dashboard_manager.js';
 import { writeFileSync, existsSync, mkdirSync } from 'fs';
 import { join } from 'path';
 import type { RunEvent } from './types.js';
@@ -30,9 +30,9 @@ export interface MovieOptions {
     outputDir: string;
     view?: 'dashboard' | 'ontology';
     skipUiServer?: boolean;
-    onProgress?: (message: string) => void;
-    onError?: (error: Error) => void;
-    onRunEvent?: (event: RunEvent) => void;
+    onProgress?: ((message: string) => void) | undefined;
+    onError?: ((error: Error) => void) | undefined;
+    onRunEvent?: ((event: RunEvent) => void) | undefined;
     // New options for S4
     enableCaptions?: boolean;
     enableNarration?: boolean;
@@ -60,7 +60,7 @@ export class MovieMaker {
     private cancelled = false;
     private captions: CaptionEntry[] = [];
     private narration: NarrationEntry[] = [];
-    public onRunEvent?: (event: RunEvent) => void;
+    public onRunEvent?: ((event: RunEvent) => void) | undefined;
 
     constructor(
         private readonly relayUrl: string,
@@ -112,13 +112,14 @@ export class MovieMaker {
                 this.narration = await this.generateNarration(scenario);
             }
 
-            this.dashboardManager = new DashboardManager({
+            const dashboardOptions: DashboardManagerOptions = {
                 dashboardPort: this.options.dashboardPort,
                 uiPort: this.options.uiPort,
-                relayUrl: this.relayUrl,
-                onProgress: this.options.onProgress,
-                onError: this.options.onError
-            });
+                relayUrl: this.relayUrl
+            };
+            if (this.options.onProgress !== undefined) dashboardOptions.onProgress = this.options.onProgress;
+            if (this.options.onError !== undefined) dashboardOptions.onError = this.options.onError;
+            this.dashboardManager = new DashboardManager(dashboardOptions);
             this.dashboardManager.start(this.runner.agents);
 
             if (this.cancelled) return;
@@ -269,7 +270,7 @@ export class MovieMaker {
     private captionsToSRT(captions: CaptionEntry[]): string {
         let srt = '';
         for (let i = 0; i < captions.length; i++) {
-            const caption = captions[i];
+            const caption = captions[i]!;
             const start = this.formatTimeSRT(caption.startTime);
             const end = this.formatTimeSRT(caption.endTime);
             srt += `${i + 1}\n${start} --> ${end}\n${caption.text}\n\n`;
@@ -300,16 +301,17 @@ export class MovieMaker {
         const page = await this.browserManager.createPage('recording');
         await this.browserManager.navigateToDashboard(page, this.options.dashboardPort, this.options.view);
 
-        this.recordingManager = new RecordingManager({
+        const recordingOptions: RecordingManagerOptions = {
             outputDir: this.options.outputDir,
             framerate: this.options.framerate,
             resolution: this.options.resolution,
             // Keep every frame: deduping identical frames shrinks the
             // encoded runtime below the scenario duration (TODO49 #60).
-            deduplicateFrames: false,
-            onProgress: this.options.onProgress,
-            onError: this.options.onError
-        });
+            deduplicateFrames: false
+        };
+        if (this.options.onProgress !== undefined) recordingOptions.onProgress = this.options.onProgress;
+        if (this.options.onError !== undefined) recordingOptions.onError = this.options.onError;
+        this.recordingManager = new RecordingManager(recordingOptions);
 
         await this.recordingManager.startRecording(page);
 
@@ -546,7 +548,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         currentTime = 7;
 
         for (let i = 0; i < scenario.events.length; i++) {
-            const event = scenario.events[i];
+            const event = scenario.events[i]!;
             const chapterId = `event-${i + 1}`;
             const chapterTitle = this.eventToChapterTitle(event);
             const chapterDuration = 3;

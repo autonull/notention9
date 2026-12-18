@@ -10,7 +10,7 @@ import { DEFAULT_MAX_REVISIONS_PER_SEAM } from './constants.js';
 import type { Revision, StrategyArtifact, RevisionStatus, RevisionStoreConfig, RevisionSearchQuery } from './types.js';
 import {
     createRevisionIndexes,
-    RevisionIndexes,
+    type RevisionIndexes,
     indexRevision,
     updateRevisionStatus,
     searchRevisions,

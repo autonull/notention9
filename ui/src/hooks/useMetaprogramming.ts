@@ -1,5 +1,5 @@
 import {useEffect} from 'react';
-import {Note, AppSettings} from '@notention/core';
+import {type Note, type AppSettings} from '@notention/core';
 import {useNotes} from './useNotes';
 import {useSettings} from './useSettingsContext';
 

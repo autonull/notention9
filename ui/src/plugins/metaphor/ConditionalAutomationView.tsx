@@ -1,6 +1,6 @@
 import React, {useMemo} from 'react';
 import {cn} from '../../utils/ui';
-import {getTextFromHtml, Property} from '@notention/core';
+import {getTextFromHtml, type Property} from '@notention/core';
 
 interface RuleCardProps {
     note: {

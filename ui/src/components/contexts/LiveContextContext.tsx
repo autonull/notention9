@@ -1,4 +1,4 @@
-import React, { createContext, ReactNode, useState, useEffect, useCallback, useRef } from 'react';
+import React, { createContext, type ReactNode, useState, useEffect, useCallback, useRef } from 'react';
 import { useSettings } from '../../hooks/useSettingsContext';
 import { useDegradedMode } from '../../hooks/useDegradedMode';
 import { useAccessibility } from '../../hooks/useAccessibility';

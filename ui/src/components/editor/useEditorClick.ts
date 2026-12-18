@@ -10,7 +10,7 @@ interface InitialModalData {
     propertyId?: string | undefined;
 }
 
-import {View} from '@notention/core';
+import {type View} from '@notention/core';
 
 interface UseEditorClickProps {
     editor: Editor | null;

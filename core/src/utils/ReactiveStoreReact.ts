@@ -4,7 +4,7 @@
  * React hooks for integrating with the reactive store.
  */
 
-import { createSignal, createEffect, Store } from './signals.js';
+import { createSignal, createEffect, type Store } from './signals.js';
 import type { ReactiveStore, ReactiveStoreState } from './ReactiveStoreTypes.js';
 
 // ============================================================================

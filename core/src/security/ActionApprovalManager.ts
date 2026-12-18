@@ -1,7 +1,7 @@
-import { CapabilityManager, CapabilityType } from './CapabilityManager.js';
-import { LedgerEventType } from '../telemetry/ledger.js';
+import { CapabilityManager, type CapabilityType } from './CapabilityManager.js';
+import { type LedgerEventType } from '../telemetry/ledger.js';
 import { generateId } from '../utils/common.js';
-import { EventStore } from '../schemas/sharedTypes.js';
+import { type EventStore } from '../schemas/sharedTypes.js';
 
 /**
  * Action types that require approval

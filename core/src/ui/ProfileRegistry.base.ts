@@ -30,7 +30,7 @@ export type {
     ResolvedStrategy,
 } from './profileTypes.js';
 import { DEFAULT_PROFILES, DEFAULT_POLICY, DEFAULT_MATCH_DISPLAY_EXPERIMENT } from './profileDefaults.js';
-import { getResolutionStrategyRegistry, ResolutionContext } from './resolutionStrategy.js';
+import { getResolutionStrategyRegistry, type ResolutionContext } from './resolutionStrategy.js';
 import { assignToVariant } from '../utils/resolutionUtils.js';
 import { resolveSeamId } from '../constants/seams.js';
 

@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { evaluateGoldenSet, GoldenCase, DeterministicProvider, type Provider } from '../../prompts/evaluate.js';
+import { evaluateGoldenSet, type GoldenCase, DeterministicProvider, type Provider } from '../../prompts/evaluate.js';
 import { scoreExtraction } from '../../prompts/policy.js';
 import { getOntology } from '@notention/core/ontology';
 import { alignToOntology, createNote, MatchEngine, type Property, type Note, type OntologyNode } from '@notention/core';

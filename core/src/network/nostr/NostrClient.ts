@@ -1,8 +1,8 @@
-import { SimplePool, Filter, Event, finalizeEvent, getPublicKey } from 'nostr-tools';
+import { SimplePool, type Filter, type Event, finalizeEvent, getPublicKey } from 'nostr-tools';
 import { hexToBytes } from '../../utils/encoding.js';
 import { Logger } from '../../utils/logging.js';
-import { EventEnvelope, Filter as TransportFilter } from '../types.js';
-import { Outbox, OutboxEntry, createOutbox } from './Outbox.js';
+import { type EventEnvelope, type Filter as TransportFilter } from '../types.js';
+import { Outbox, type OutboxEntry, createOutbox } from './Outbox.js';
 import { generateId } from '../../utils/common.js';
 
 const logger = Logger.create('NostrClient');

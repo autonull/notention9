@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef } from 'react';
-import { Note } from '@notention/core';
-import { useDebouncedSave, UseDebouncedSaveResult } from '../useDebouncedSave';
+import { type Note } from '@notention/core';
+import { useDebouncedSave, type UseDebouncedSaveResult } from '../useDebouncedSave';
 import { useSettings } from '../useSettingsContext';
 import { useGardener } from '../useGardener';
 import { useToast } from '../useToast';

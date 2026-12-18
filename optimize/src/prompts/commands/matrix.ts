@@ -4,7 +4,7 @@
  */
 
 import type { Flags } from './sharedTypes.js';
-import { loadGoldenCases, loadQualityCases, loadAllQualityCasesForFewShot, runModelEvaluation, ModelMatrixResult } from './helpers.js';
+import { loadGoldenCases, loadQualityCases, loadAllQualityCasesForFewShot, runModelEvaluation, type ModelMatrixResult } from './helpers.js';
 
 export async function runMatrix(
     flags: Flags,

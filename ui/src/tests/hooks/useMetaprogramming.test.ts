@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { getUpdatedSettings } from '../../hooks/useMetaprogramming';
-import { Note, AppSettings } from '@notention/core';
+import { type Note, type AppSettings } from '@notention/core';
 
 describe('getUpdatedSettings', () => {
     const defaultSettings: AppSettings = {

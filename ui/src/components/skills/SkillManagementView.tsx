@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useSettings } from '../../hooks/useSettingsContext';
 import { useToast } from '../../hooks/useToast';
-import { SkillExecutor, SkillExecutionRecord } from '@notention/core';
+import { SkillExecutor, type SkillExecutionRecord } from '@notention/core';
 import { SkillApprovalDialog } from './SkillApprovalDialog';
 import { Button } from '../ui/Button';
 import { Chip, SectionHeader } from '../ui/kit';

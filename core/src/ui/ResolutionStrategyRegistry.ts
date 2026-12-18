@@ -4,7 +4,7 @@
  * Registry for resolution strategies that determine how to select strategies for users.
  */
 
-import { Registry, createInstanceRegistry, Resolvable } from '../utils/Registry.js';
+import { Registry, createInstanceRegistry, type Resolvable } from '../utils/Registry.js';
 import type { ResolutionStrategy, ResolutionContext, ResolutionStrategyConfig, ResolvedStrategy } from './resolutionStrategy.js';
 import {
     OverrideResolutionStrategy,

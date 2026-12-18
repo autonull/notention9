@@ -1,4 +1,4 @@
-import { Pattern } from './types.js';
+import { type Pattern } from './types.js';
 
 export const DEFAULT_PATTERNS: ReadonlyArray<Pattern> = [
   {

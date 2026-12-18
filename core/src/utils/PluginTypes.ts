@@ -4,10 +4,10 @@
  * All TypeScript types and interfaces for the plugin system.
  */
 
-import { StrategyRegistrable } from '../ui/strategy.js';
-import { UnifiedMetaphor } from '../skills/metaphor/UnifiedMetaphor.js';
-import { UIMetaphor } from '../types/metaphor.js';
-import { StrategyProfile, ProfilePolicy, StrategyExperiment } from '../ui/profileTypes.js';
+import { type StrategyRegistrable } from '../ui/strategy.js';
+import { type UnifiedMetaphor } from '../skills/metaphor/UnifiedMetaphor.js';
+import { type UIMetaphor } from '../types/metaphor.js';
+import { type StrategyProfile, type ProfilePolicy, type StrategyExperiment } from '../ui/profileTypes.js';
 import type { View, NoteMode, NotesSection, NoteTab, SettingsTab } from '../types/ui.js';
 import type React from 'react';
 

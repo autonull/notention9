@@ -1,4 +1,4 @@
-import { Note, PropertyPattern, ActionSequence, generateId, Skill } from '@notention/core';
+import { type Note, type PropertyPattern, type ActionSequence, generateId, type Skill } from '@notention/core';
 
 export interface DynamicSkillDefinition {
     id: string;

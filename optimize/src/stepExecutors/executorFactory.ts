@@ -20,7 +20,7 @@
 
 import type { Page, Locator } from '@playwright/test';
 import type { Step, Target } from '../journey.js';
-import { StepExecutor, StepExecutionResult } from './index.js';
+import { type StepExecutor, type StepExecutionResult } from './index.js';
 import { BaseStepExecutor } from './BaseStepExecutor.js';
 
 // Re-export commonly used types

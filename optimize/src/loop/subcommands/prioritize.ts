@@ -2,7 +2,7 @@
  * Prioritize subcommand - prioritizes discovered problems by impact
  */
 
-import { BaseSubcommand, SubcommandConfig, SubcommandOptions } from './base.js';
+import { BaseSubcommand, type SubcommandConfig, type SubcommandOptions } from './base.js';
 import { loadDiscoveredArtifact } from '../artifactIO.js';
 import { 
     deriveProblemsFromDiscovery, 

@@ -7,13 +7,13 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync, appendFileSync } fr
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-    FrictionEvent,
-    FrictionAggregate,
-    FrictionSignal,
-    EvidenceClass,
-    FrictionKind,
-    DurationBucket,
-    JournalConfig,
+    type FrictionEvent,
+    type FrictionAggregate,
+    type FrictionSignal,
+    type EvidenceClass,
+    type FrictionKind,
+    type DurationBucket,
+    type JournalConfig,
     DEFAULT_DIGEST_CONFIG,
     parseFrictionJsonl,
     serializeFrictionEvents,

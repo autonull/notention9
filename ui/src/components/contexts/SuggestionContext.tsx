@@ -1,4 +1,4 @@
-import React, {createContext, ReactNode, useContext} from 'react';
+import React, {createContext, type ReactNode, useContext} from 'react';
 import type {Property} from '@notention/core';
 import {useLocalForage} from '../../hooks/useLocalForage';
 import {STORAGE_KEYS} from '../../config/storageKeys';

@@ -2,7 +2,7 @@ import fs from 'fs';
 import fsPromises from 'fs/promises';
 import path from 'path';
 import readline from 'readline';
-import {LocalTool} from '../llm.js';
+import {type LocalTool} from '../llm.js';
 import {
     resolveSafePath,
     isBinary,

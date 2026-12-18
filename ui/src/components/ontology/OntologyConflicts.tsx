@@ -1,5 +1,5 @@
 import React, {useMemo} from 'react';
-import {Conflict, ConflictGroup} from './ConflictGroup';
+import {type Conflict, ConflictGroup} from './ConflictGroup';
 
 interface OntologyConflictsProps {
     conflicts: Conflict[];

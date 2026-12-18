@@ -1,5 +1,5 @@
 import React from 'react';
-import { IconProps, BaseIcon } from '../Icon';
+import { type IconProps, BaseIcon } from '../Icon';
 
 export function LoadingSpinner({ className, ...props }: IconProps) {
   return (

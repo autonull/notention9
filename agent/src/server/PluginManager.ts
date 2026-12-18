@@ -1,5 +1,5 @@
 import { McpToolRegistry } from './McpToolRegistry.js';
-import { AgentPlugin } from './AgentPlugin.js';
+import { type AgentPlugin } from './AgentPlugin.js';
 
 export class PluginManager {
     private plugins = new Map<string, AgentPlugin>();

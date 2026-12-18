@@ -1,5 +1,5 @@
 import {useCallback, useRef, useState} from 'react';
-import {Property, OntologyNode} from '@notention/core';
+import {type Property, type OntologyNode} from '@notention/core';
 import {inferenceRouter} from '../services/ai/inference';
 import {useAIDegradedMode} from './useAIDegradedMode';
 

@@ -1,9 +1,9 @@
 import StarterKit from '@tiptap/starter-kit';
 import BubbleMenu from '@tiptap/extension-bubble-menu';
-import Mention, { MentionNodeAttrs } from '@tiptap/extension-mention';
+import Mention, { type MentionNodeAttrs } from '@tiptap/extension-mention';
 import { PropertyNode } from './PropertyNode';
 import { GhostTextExtension } from './GhostTextExtension';
-import { configureSuggestions, SuggestionItem } from './configureSuggestions';
+import { configureSuggestions, type SuggestionItem } from './configureSuggestions';
 import { applyFormat, type FormatAction } from './formatCommands';
 import type { Note, Template } from '@notention/core';
 import type { Editor, Range } from '@tiptap/core';

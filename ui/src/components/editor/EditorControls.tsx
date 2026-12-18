@@ -11,7 +11,7 @@ import {
     MagicWandIcon,
 } from '../ui/icons';
 import {IconButton, Button} from '../ui/Button';
-import {DropdownMenu, DropdownMenuItem} from '../ui/Primitives';
+import {DropdownMenu, type DropdownMenuItem} from '../ui/Primitives';
 
 export interface EditorControlsProps {
     onPublish: () => void;

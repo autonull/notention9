@@ -1,9 +1,9 @@
 import { generateObject } from 'ai';
 import { openai } from '@ai-sdk/openai';
 import { z } from 'zod';
-import { Property, OntologyNode } from '@notention/core';
+import { type Property, type OntologyNode } from '@notention/core';
 import { getPrompt } from '@notention/core/prompts';
-import { PropertyExtractor as IPropertyExtractor, ExtractionOptions, ExtractionResult } from '@notention/core/extraction/PropertyExtractorInterface.js';
+import type { PropertyExtractorInterface, ExtractionOptions, PropertyExtractorResult } from '@notention/core';
 
 // Define the schema for the output
 const extractionSchema = z.object({
@@ -14,7 +14,7 @@ const extractionSchema = z.object({
     }))
 });
 
-export class LlmPropertyExtractor implements IPropertyExtractor {
+export class LlmPropertyExtractor implements PropertyExtractorInterface {
     private model = openai('gpt-4o') as any;
     private ontology: OntologyNode[] = [];
 
@@ -48,7 +48,7 @@ export class LlmPropertyExtractor implements IPropertyExtractor {
                 operator: p.operator as any,
                 values: p.values,
                 provenance: 'ai' as const,
-                confidence: options?.confidenceThreshold ?? 0.8,
+                confidence: 0.8,
             }));
         } catch (error) {
             console.error("LLM Extraction failed:", error);
@@ -56,15 +56,18 @@ export class LlmPropertyExtractor implements IPropertyExtractor {
         }
     }
 
-    async extractWithResult(text: string, options?: ExtractionOptions): Promise<ExtractionResult> {
+    async extractWithResult(text: string, options?: ExtractionOptions): Promise<PropertyExtractorResult> {
         const startTime = Date.now();
         const properties = await this.extract(text, options);
-        return {
+        const result: PropertyExtractorResult = {
             properties,
+            byStage: { ai: properties, deterministic: [], pattern: [], fuzzy: [] },
+            explanations: [],
             sourceText: text,
             processingTimeMs: Date.now() - startTime,
             warnings: properties.length === 0 ? ['No properties extracted'] : [],
         };
+        return result;
     }
 
     validateProperty(property: Property): { valid: boolean; errors: string[] } {

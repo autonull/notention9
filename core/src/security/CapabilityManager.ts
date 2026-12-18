@@ -7,7 +7,7 @@
  * Example: [@allow:browser:navigate:indeed.com]
  */
 
-import { Property } from '../types/index.js';
+import { type Property } from '../types/index.js';
 
 export type CapabilityType =
     | 'browser:navigate'

@@ -10,7 +10,7 @@
 
 import type { OntologyNode, Property } from '../types/index.js';
 import type { ExtractionOptions } from './ExtractionPipeline.js';
-import { ExtractionPipeline, defaultStages, createExtractionPipeline, AIExtractionProvider } from './ExtractionPipeline.js';
+import { ExtractionPipeline, defaultStages, createExtractionPipeline, type AIExtractionProvider } from './ExtractionPipeline.js';
 import { OntologyService } from '../ontology/ontologyService.js';
 
 export interface ProgressiveExtractionOptions {

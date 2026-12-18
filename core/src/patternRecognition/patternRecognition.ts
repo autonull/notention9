@@ -3,7 +3,7 @@ import { safeDivide } from '../utils/common.js';
 import { logInfo } from '../utils/logging.js';
 import { BaseService } from '../utils/baseService.js';
 import { DEFAULT_PATTERNS } from './DefaultPatterns.js';
-import { Pattern, UserBehaviorPattern, Prediction } from './types.js';
+import { type Pattern, type UserBehaviorPattern, type Prediction } from './types.js';
 import {
 	discoverCoOccurrencePatterns,
 	discoverSequentialPatterns,

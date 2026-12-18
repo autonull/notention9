@@ -1,6 +1,6 @@
 import { AgentSkillRegistry } from './skills/AgentSkillRegistry.js';
 import { loadAgentConfig } from './config/index.js';
-import { IndeedSkill, CraigslistSkill, GitHubSkill, Note } from '@notention/core';
+import { IndeedSkill, CraigslistSkill, GitHubSkill, type Note } from '@notention/core';
 import { ConfigSkill } from './skills/ConfigSkill.js';
 import { log, error } from './core/utils.js';
 import { PersistenceService } from './persistence.js';

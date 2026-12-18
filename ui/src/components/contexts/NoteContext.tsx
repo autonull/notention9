@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useMemo, useCallback, useState, useEffect, useRef, ReactNode } from 'react';
+import React, { createContext, useContext, useMemo, useCallback, useState, useEffect, useRef, type ReactNode } from 'react';
 import { MatchEngine, DEFAULT_ONTOLOGY } from '@notention/core';
 import type { Property, OntologyNode, Note, GeoCoords, NostrEvent, OntologyAttribute, NoteSuggestion } from '@notention/core';
 import { useSettings } from '../../hooks/useSettingsContext';

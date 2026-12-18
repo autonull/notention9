@@ -155,7 +155,7 @@ async function executeAPIAction(action: any): Promise<any[]> {
     const response = await fetch(action.url, {
         method: action.method || 'GET',
         headers: action.headers || {},
-        body: action.body ? JSON.stringify(action.body) : undefined
+        body: action.body ? JSON.stringify(action.body) : null
     });
 
     if (!response.ok) {

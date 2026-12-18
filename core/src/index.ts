@@ -12,6 +12,7 @@ export * from './constants/index.js';
 export * from './policy/index.js';
 export * from './tracing/index.js';
 export * from './identity/index.js';
+export * from './feedback/types.js';
 
 export * from './prompts/index.js';
 

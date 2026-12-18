@@ -3,6 +3,8 @@
 **Created:** 2026-12-18 (successor to TODO51).  
 **Status:** P0 complete. P2 Architecture consolidation (ActionChip) ✓. P2 Context consolidation (2.10) ✓. P2 Bundle/date-fns (2.9/5.5) ✓. P2 React 19 concurrent (2.7) ✓. P2 Error boundaries (2.8) ✓. P2 Performance audit (2.12) — 38 useMemo/useCallback removed, BaseEditor deleted, useNoteDisplay memoized. P2 Dead code/TODO cleanup (5.9/2.14) ✓. P2 Hook consolidation (5.2) ✓. P2 Token system sweep (5.2) ✓. P2 Test infra orphan journey detection ✓.
 
+**Progress (2026-12-18):** verify:all passes ✓, typecheck passes ✓, all tests pass ✓. verbatimModuleSyntax enabled across all 9 workspaces ✓. useMatches/useNextSteps/useOntologyMatching migration complete (DevBridge dev-only exception) ✓. Bundle size ~338KB gzipped (target 305KB) - needs work.
+
 ---
 
 ## 1. Mission
@@ -323,3 +325,4 @@ pnpm --filter @notention/ui exec playwright test --config test/playwright.config
 - #28 (2026-12-18): P2g Upgrades verified — All 9 workspace packages on TypeScript 5.9.2; pnpm overrides updated; CLI eventsource ESM import fixed. Full test suite passes (323 UI, 1255 core, 323 optimize, 6 cli). UISG check OK.
 - #29 (2026-12-18): P2a Context complete — EditorManager uses NoteContext.matches; 0 `useMatches`/`useNextSteps`/`useOntologyMatching` outside NoteContext (DevBridge dev-only). Bundle size ~338KB gzipped (target 305KB). All typecheck/tests pass (323 UI, 1255 core, 323 optimize, 6 cli). UISG check OK.
 - **TODO52 drafted** — This plan consolidates all remaining work.
+- #30 (2026-12-18): verify:all passes ✓, typecheck passes ✓, all tests pass ✓. verbatimModuleSyntax enabled across all 9 workspaces ✓. useMatches/useNextSteps/useOntologyMatching migration complete (DevBridge dev-only exception) ✓. Bundle size ~338KB gzipped (target 305KB) - needs work.

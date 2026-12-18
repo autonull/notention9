@@ -1,5 +1,5 @@
 import { McpToolRegistry } from './McpToolRegistry.js';
-import { AgentPlugin } from './AgentPlugin.js';
+import { type AgentPlugin } from './AgentPlugin.js';
 import { tryCatch, tryCatchSync, createErrorResponse, createSuccessResponse } from '../utils/errorHandling.js';
 import { Logger } from '@notention/core';
 

@@ -1,6 +1,6 @@
 import { CliClient } from '../client.js';
 import { LlmSession } from '../llm.js';
-import { commandRegistry, CommandContext } from './command.js';
+import { commandRegistry, type CommandContext } from './command.js';
 
 // Import command instances
 import { ConfigCommand, ProvidersCommand, ProviderCommand } from './ConfigCommand.js';

@@ -9,7 +9,7 @@
 import {mkdir, writeFile} from 'node:fs/promises';
 import {dirname} from 'node:path';
 import {getFrictionEvents} from '@notention/core/telemetry/journal';
-import {BaseSubcommand, SubcommandConfig, SubcommandOptions} from './base.js';
+import {BaseSubcommand, type SubcommandConfig, type SubcommandOptions} from './base.js';
 import {
     computeTimeToFirstMatch,
     formatSeconds,

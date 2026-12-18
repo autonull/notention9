@@ -2,7 +2,7 @@ import {useCallback, useMemo, useState} from 'react';
 import {useSettings} from './useSettingsContext';
 import {useNotes} from './useNotes';
 import {useGardener} from './useGardener';
-import {addNode, deleteNode, detectConflicts, addAttribute, OntologyAttribute} from '@notention/core';
+import {addNode, deleteNode, detectConflicts, addAttribute, type OntologyAttribute} from '@notention/core';
 import {useOntologySuggestions} from './useOntologySuggestions';
 
 export type OntologyTab = 'graph' | 'simulator' | 'conflicts' | 'suggestions';

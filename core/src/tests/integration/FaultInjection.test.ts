@@ -130,7 +130,7 @@ describe('Fault Injection Tests', () => {
             });
 
             const result = await progressiveExtract(text, MOCK_ONTOLOGY, slowAIProvider, {
-                aiBudgetMs: 100, // Very short budget
+                aiBudgetMs: 50, // Very short budget - less than the 100ms timeout
             });
 
             expect(result.heuristicProperties.length).toBeGreaterThan(0);

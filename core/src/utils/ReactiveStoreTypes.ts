@@ -4,7 +4,7 @@
  * All TypeScript types, interfaces, and default values for the reactive store.
  */
 
-import { Store, Computed } from './signals.js';
+import { type Store, type Computed } from './signals.js';
 import type { View, NoteMode, NotesSection, NotesGroup, SidebarViewMode, SortOrder, NoteTab, SettingsTab, AppSettings, Note } from '../types/index.js';
 import type { GeoCoords } from '../utils/geo.js';
 import { DEFAULT_APP_SETTINGS } from '../config/index.js';

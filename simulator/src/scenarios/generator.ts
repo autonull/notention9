@@ -1,8 +1,8 @@
-import { Scenario, AgentConfig, EventConfig, InputMethod, Property } from '../types.js';
+import { type Scenario, type AgentConfig, type EventConfig, type InputMethod, type Property } from '../types.js';
 import { SCENARIO_DEFAULTS, ROLES, SKILLS, LOCATIONS, INPUT_METHODS } from '../constants.js';
 
 const prop = (key: string, operator: string, ...values: string[]): Property => ({ key, operator, values });
-const randomElement = <T>(arr: readonly T[]): T => arr[Math.floor(Math.random() * arr.length)];
+const randomElement = <T>(arr: readonly T[]): T => arr[Math.floor(Math.random() * arr.length)]!;
 const randomElements = <T>(arr: readonly T[], count: number): T[] => [...arr].sort(() => 0.5 - Math.random()).slice(0, count);
 
 type Role = typeof ROLES[number];
@@ -27,7 +27,7 @@ export function generateScenario(agentCount: number = SCENARIO_DEFAULTS.generate
             : [prop('role', 'is', role.toLowerCase()), prop('skills', 'contains', ...skills), prop('rate', 'is', '100')];
 
         const interests = isSeeker
-            ? [prop('role', 'is', 'developer'), prop('skills', 'contains', skills[0])]
+            ? [prop('role', 'is', 'developer'), prop('skills', 'contains', skills[0]!)]
             : [prop('budget', 'greater than', '50'), prop('location', 'is', location)];
 
         configs.push({

@@ -5,7 +5,7 @@ import {
     normalizeTerm,
     fuzzyMatchScore,
     matchStrings,
-    StringMatchResult
+    type StringMatchResult
 } from './matchUtils.js';
 import { parseQuantity, compareQuantities, areQuantitiesCompatible } from '../notes/quantities/index.js';
 

@@ -1,4 +1,4 @@
-import { Filter } from '../types.js';
+import { type Filter } from '../types.js';
 import { LocalRelay, localRelayPool } from './LocalRelay.js';
 import { encodeEventToCBOR, decodeEventFromCBOR, computeNoteID, verifyEventSignature } from './protocol.js';
 import type { EventEnvelope, Transport, NetworkStatus } from '../types.js';

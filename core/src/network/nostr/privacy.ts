@@ -1,4 +1,4 @@
-import { Property, PrivacyLevel } from '../../types/index.js';
+import { type Property, type PrivacyLevel } from '../../types/index.js';
 
 /**
  * Hash a string value using SHA-256

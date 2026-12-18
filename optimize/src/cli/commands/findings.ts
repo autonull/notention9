@@ -1,4 +1,4 @@
-import { Command, ParsedArgs, CommandOption, registerCommand } from '../Command.js';
+import { Command, type ParsedArgs, type CommandOption, registerCommand } from '../Command.js';
 import { listFindings } from '../../findingRepository.js';
 import type { Finding } from '../../finding.js';
 

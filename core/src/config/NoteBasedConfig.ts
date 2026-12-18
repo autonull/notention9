@@ -1,4 +1,4 @@
-import { Note, AppSettings, Property } from '../types/index.js';
+import { type Note, type AppSettings, type Property } from '../types/index.js';
 
 /**
  * Extracts configuration from a Note's semantic properties.

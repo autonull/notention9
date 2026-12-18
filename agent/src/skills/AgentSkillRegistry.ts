@@ -1,4 +1,4 @@
-import { Registry, SkillRegistry, SkillRegistrable, SkillRegistryType } from '@notention/core';
+import { Registry, type SkillRegistry, type SkillRegistrable, type SkillRegistryType } from '@notention/core';
 import type { Note, RegisteredSkill } from '@notention/core';
 import type { Skill, SkillMetadata } from './types.js';
 import { Logger } from '@notention/core';
@@ -22,13 +22,14 @@ export class AgentSkillRegistry {
         const registrable = skill as unknown as SkillRegistrable;
         this.registry.register(registrable);
 
-        this.skillMetadata.set(skill.id, {
+        const skillMetadata: SkillMetadata = {
             skill,
             tags: metadata?.tags ?? [],
             domains: metadata?.domains ?? [],
             requiresAuth: metadata?.requiresAuth ?? false,
-            author: metadata?.author
-        });
+        };
+        if (metadata?.author !== undefined) skillMetadata.author = metadata.author;
+        this.skillMetadata.set(skill.id, skillMetadata);
 
         this.logger.info(`✅ Registered: ${skill.name} (${skill.id})`);
     }

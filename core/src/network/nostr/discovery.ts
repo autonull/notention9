@@ -1,11 +1,11 @@
-import { Note, PrivacyLevel, Property, NostrEvent } from '../../types/index.js';
+import { type Note, type PrivacyLevel, type Property, type NostrEvent } from '../../types/index.js';
 import { MatchEngine } from '../../matching/MatchEngine.js';
-import { MatchResult } from '../../matching/index.js';
+import { type MatchResult } from '../../matching/index.js';
 import { pool, DEFAULT_RELAYS, convertEventToNote, queryEvents } from './nostr.js';
-import { Filter } from 'nostr-tools';
+import { type Filter } from 'nostr-tools';
 import { hashValue } from './privacy.js';
 import { Logger } from '../../utils/logging.js';
-import { ScoredMatch, matchRemote } from '../../matching/bidirectional.js';
+import { type ScoredMatch, matchRemote } from '../../matching/bidirectional.js';
 
 export class NetworkDiscoveryService {
     private logger = Logger.getInstance();

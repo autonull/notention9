@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { Note, OntologyNode } from '@notention/core';
+import { type Note, type OntologyNode } from '@notention/core';
 import { useEditorMagic } from '../useEditorMagic';
 import { useEditorTemplates } from '../useEditorTemplates';
 

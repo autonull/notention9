@@ -1,6 +1,6 @@
-import { Note, Property, OntologyNode } from '../types/index.js';
+import { type Note, type Property, type OntologyNode } from '../types/index.js';
 import { MatchEngine } from './MatchEngine.js';
-import { MatchResult } from './index.js';
+import { type MatchResult } from './index.js';
 import { DEFAULT_ONTOLOGY } from '../ontology/ontology.default.js';
 import {
     partitionProperties,

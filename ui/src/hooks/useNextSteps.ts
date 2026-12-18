@@ -1,5 +1,5 @@
 import { useMemo, useState, useCallback } from 'react';
-import { Note, NoteSuggestion } from '@notention/core';
+import { type Note, type NoteSuggestion } from '@notention/core';
 import { useNoteSuggestions } from './useNoteSuggestions';
 
 export type NextStepSource = 'on-device' | 'ai' | 'skill' | 'network';

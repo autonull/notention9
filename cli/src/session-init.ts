@@ -3,7 +3,7 @@ import { configManager, type AppConfig } from './config-manager.js';
 import type { LLMProviderConfig } from './providers/base.js';
 import { log, withSpinner, setVerbose } from './utils.js';
 import { LlmSession } from './llm.js';
-import { AggregatedTools, createToolExecutor } from './tool-executor.js';
+import { type AggregatedTools, createToolExecutor } from './tool-executor.js';
 import { CliClient } from './client.js';
 
 export interface SessionInitOptions {

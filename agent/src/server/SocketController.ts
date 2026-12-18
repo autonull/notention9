@@ -1,11 +1,11 @@
 import { WebSocket } from 'ws';
 import { PersistenceService } from '../persistence.js';
 import { FeedbackCollector } from '../feedback/FeedbackCollector.js';
-import { Note, Feedback, SuggestionOrchestrator, SuggestionEvent, NoteSuggestion, type CapabilityType } from '@notention/core';
+import { type Note, type Feedback, SuggestionOrchestrator, type SuggestionEvent, type NoteSuggestion, type CapabilityType } from '@notention/core';
 import { error, log } from '../core/utils.js';
 import { MeshtasticAgentManager } from '../network/MeshtasticAgentManager.js';
 import { tryCatch } from '../utils/errorHandling.js';
-import { approvalBroker } from './ApprovalBroker.js';
+import { approvalBroker, type ApprovalRequestInput } from './ApprovalBroker.js';
 
 interface SocketMessage {
   type: string;
@@ -165,13 +165,14 @@ export class SocketController {
           return;
         }
 
-        const request = await approvalBroker.create({
+        const approvalInput: ApprovalRequestInput = {
           kind: action.type,
           scope: action.scope || '*',
           preview: this.generateActionPreview(action),
           capabilities: this.extractCapabilitiesFromAction(action),
-          noteId,
-        });
+        };
+        if (noteId !== undefined) approvalInput.noteId = noteId;
+        const request = await approvalBroker.create(approvalInput);
 
         sendResponse(ws, id, true, {
           type: 'action_approval_required',

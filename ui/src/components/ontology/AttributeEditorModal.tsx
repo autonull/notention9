@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import {Modal} from '../ui/Modal';
 import {Button} from '../ui/Button';
 import {Input} from '../ui/Input';
-import { OntologyAttribute } from '@notention/core';
+import { type OntologyAttribute } from '@notention/core';
 import { CodeBlockIcon } from '../ui/icons';
 
 interface AttributeEditorModalProps {

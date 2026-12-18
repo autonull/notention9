@@ -1,5 +1,5 @@
 import React from 'react';
-import { IconProps, OutlineIcon } from '../Icon';
+import { type IconProps, OutlineIcon } from '../Icon';
 
 export function PanelRightIcon(props: IconProps) { return (
 <OutlineIcon {...props}>

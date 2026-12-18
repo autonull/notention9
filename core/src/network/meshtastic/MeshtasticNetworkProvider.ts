@@ -1,6 +1,6 @@
-import { NetworkProvider, NetworkTransport, NetworkStatus } from '../types.js';
-import { Note, PrivacyLevel, OntologyNode, Property } from '../../types/index.js';
-import { ScoredMatch } from '../../matching/bidirectional.js';
+import { type NetworkProvider, type NetworkTransport, type NetworkStatus } from '../types.js';
+import { type Note, type PrivacyLevel, type OntologyNode, type Property } from '../../types/index.js';
+import { type ScoredMatch } from '../../matching/bidirectional.js';
 import { encode, decode } from 'cbor-x';
 import { BaseNetworkProvider, type NetworkProviderConfig, type DiscoveryOptions } from '../BaseNetworkProvider.js';
 import { WebSerialTransport, WebBluetoothTransport, MeshBridgeTransport } from '../transports/index.js';

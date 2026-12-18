@@ -4,7 +4,7 @@
  * Persistence utilities for the reactive store.
  */
 
-import { persistStore, Store } from './signals.js';
+import { persistStore, type Store } from './signals.js';
 import type { ReactiveStore, ReactiveStoreState } from './ReactiveStoreTypes.js';
 import { STORAGE_KEYS } from '../constants/storageKeys.js';
 

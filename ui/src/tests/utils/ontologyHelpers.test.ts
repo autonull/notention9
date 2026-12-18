@@ -6,7 +6,7 @@ import {
     deleteNode,
     findNode,
     mergeAttributes,
-    OntologyNode,
+    type OntologyNode,
     renameAttribute,
     renameNode
 } from '@notention/core';

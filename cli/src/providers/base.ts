@@ -1,4 +1,4 @@
-import { CoreMessage } from 'ai';
+import { type CoreMessage } from 'ai';
 
 /**
  * Common configuration for all LLM providers

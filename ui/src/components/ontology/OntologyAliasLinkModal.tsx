@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import {Modal} from '../ui/Modal';
 import {Button} from '../ui/Button';
-import { OntologyNode } from '@notention/core';
+import { type OntologyNode } from '@notention/core';
 import { levenshteinDistance } from '@notention/core';
 import { SparklesIcon } from '../ui/icons';
 

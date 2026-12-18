@@ -2,7 +2,7 @@
  * Evaluate subcommand - evaluates candidates against baseline (fast mode)
  */
 
-import { BaseSubcommand, SubcommandConfig, SubcommandOptions } from './base.js';
+import { BaseSubcommand, type SubcommandConfig, type SubcommandOptions } from './base.js';
 import { loadGateReports, loadCandidatesFromDir, loadOrRunFastBaseline, runFastEvaluation } from '../artifactIO.js';
 import type { BaselineResult, EvaluationReport, CandidateEvaluation, SerializableEvaluationReport } from '../../synthesis/index.js';
 

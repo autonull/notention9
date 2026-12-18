@@ -1,4 +1,4 @@
-import { SimplePool, Filter } from 'nostr-tools';
+import { SimplePool, type Filter } from 'nostr-tools';
 import type { NostrEvent } from '../types/index.js';
 
 /**

@@ -2,7 +2,7 @@ import React from 'react';
 import {fireEvent, render, screen} from '@testing-library/react';
 import {describe, expect, it, vi} from 'vitest';
 import {NetworkFeedHeader} from '../../components/network/NetworkFeedHeader';
-import {OntologyNode} from '@notention/core';
+import {type OntologyNode} from '@notention/core';
 
 describe('NetworkFeedHeader', () => {
     const mockSetFilter = vi.fn();

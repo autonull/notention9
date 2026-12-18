@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Note } from '@notention/core';
+import { type Note } from '@notention/core';
 import { useNotePersistence } from './useNotePersistence';
 import type { UseDebouncedSaveResult } from '../useDebouncedSave';
 import { useDraftAutosave } from './useDraftAutosave';

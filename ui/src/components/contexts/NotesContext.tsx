@@ -1,5 +1,5 @@
-import React, {createContext, ReactNode} from 'react';
-import {useNotesData, UseNotesDataResult} from '../../hooks/data/useNotesData';
+import React, {createContext, type ReactNode} from 'react';
+import {useNotesData, type UseNotesDataResult} from '../../hooks/data/useNotesData';
 
 // Expose the full data interface
 type NotesContextType = UseNotesDataResult;

@@ -14,7 +14,7 @@
     "composite": false,
     "declarationMap": true,
     "jsx": "react-jsx",
-    "verbatimModuleSyntax": false
+    "verbatimModuleSyntax": true
   },
   "include": ["src", "src/ui", "src/types"],
   "exclude": ["src/tests", "src/index.browser.ts", "src/generated", "**/*.test.ts", "**/*.spec.ts"]

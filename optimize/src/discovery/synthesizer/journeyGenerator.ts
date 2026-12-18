@@ -1,6 +1,6 @@
-import { ComponentScanner, DiscoveryResult, DiscoveredRoute, DiscoveredDialog, DiscoveredAction } from '../scanner/componentScanner.js';
-import { StateSchemaInferencer, InferredStateSchema } from '../scanner/stateSchema.js';
-import { TraceEmitterScanner, TraceEmitter } from '../scanner/traceEmitterScanner.js';
+import { ComponentScanner, type DiscoveryResult, type DiscoveredRoute, type DiscoveredDialog, type DiscoveredAction } from '../scanner/componentScanner.js';
+import { StateSchemaInferencer, type InferredStateSchema } from '../scanner/stateSchema.js';
+import { TraceEmitterScanner, type TraceEmitter } from '../scanner/traceEmitterScanner.js';
 import type { JourneySpec, Step } from '../../journey.js';
 
 export class JourneyGenerator {

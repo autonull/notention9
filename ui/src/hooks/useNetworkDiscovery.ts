@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import { Note, ScoredMatch, OntologyNode, networkRegistry } from '@notention/core';
+import { type Note, type ScoredMatch, type OntologyNode, networkRegistry } from '@notention/core';
 import { useToast } from './useToast';
 
 interface UseNetworkDiscoveryResult {

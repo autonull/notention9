@@ -1,4 +1,4 @@
-import React, { createContext, ReactNode, useState } from 'react';
+import React, { createContext, type ReactNode, useState } from 'react';
 
 export interface ViewUIStateContextType {
     isPaletteOpen: boolean;

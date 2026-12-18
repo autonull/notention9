@@ -2,7 +2,7 @@
  * Request subcommand - emits T4 request from evaluation evidence
  */
 
-import { BaseSubcommand, SubcommandConfig, SubcommandOptions } from './base.js';
+import { BaseSubcommand, type SubcommandConfig, type SubcommandOptions } from './base.js';
 import { loadEvaluationReport } from '../artifactIO.js';
 import { generateT4FromFailedCandidates } from '../../synthesis/index.js';
 import { join } from 'path';

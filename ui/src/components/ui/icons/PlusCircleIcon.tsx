@@ -1,5 +1,5 @@
 import React from 'react';
-import { IconProps, OutlineIcon, SolidIcon } from '../Icon';
+import { type IconProps, OutlineIcon, SolidIcon } from '../Icon';
 
 export function PlusCircleIcon(props: IconProps) { return (
 <OutlineIcon {...props}>

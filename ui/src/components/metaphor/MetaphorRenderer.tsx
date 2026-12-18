@@ -1,5 +1,5 @@
 import React, {useMemo} from 'react';
-import {Note, Property, UIMetaphor} from '@notention/core';
+import {type Note, type Property, type UIMetaphor} from '@notention/core';
 
 interface MetaphorRendererProps {
     note: Note;

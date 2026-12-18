@@ -64,6 +64,11 @@
       "node": "./dist/suggestions/note/index.js",
       "browser": "./dist/browser/suggestions/note/index.js"
     },
+    "./suggestions/note/signature": {
+      "import": "./dist/suggestions/note/signature.js",
+      "node": "./dist/suggestions/note/signature.js",
+      "browser": "./dist/browser/suggestions/note/signature.js"
+    },
     "./extraction": {
       "import": "./dist/extraction/index.js",
       "node": "./dist/extraction/index.js",

@@ -1,5 +1,5 @@
 import React from 'react';
-import {ScoredMatch} from '@notention/core';
+import {type ScoredMatch} from '@notention/core';
 import {MatchItem} from './MatchItem';
 import {SparklesIcon} from '../ui/icons';
 

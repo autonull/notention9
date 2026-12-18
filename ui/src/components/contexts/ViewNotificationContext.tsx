@@ -1,4 +1,4 @@
-import React, { createContext, ReactNode, useState, useCallback } from 'react';
+import React, { createContext, type ReactNode, useState, useCallback } from 'react';
 import type { NostrEvent, Property } from '@notention/core';
 import { useToast } from '../../hooks/useToast';
 import { Logger } from '@notention/core';

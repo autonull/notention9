@@ -1,11 +1,11 @@
 import type { Note, SortOrder, OntologyNode } from '../../types/index.js';
-import { GeoCoords, parseGeoFromValues } from '../../utils/geo.js';
+import { type GeoCoords, parseGeoFromValues } from '../../utils/geo.js';
 import { MatchEngine } from '../../matching/MatchEngine.js';
 import { isSpatialKey, isTemporalKey } from '../properties.js';
 import { parseDateFromValues } from '../../utils/dateParsing.js';
 import { getTextFromHtml } from '../../utils/html.js';
-import { SearchStrategy, CompositeSearchStrategy, SemanticSearchStrategy, TextSearchStrategy, TagSearchStrategy, PropertySearchStrategy } from './SearchStrategy.js';
-import { SortStrategy, UpdatedAtSortStrategy, CreatedAtSortStrategy, TitleSortStrategy, SoonestSortStrategy, NearestSortStrategy, TagsSortStrategy, PinnedFirstSortStrategy } from './SortStrategy.js';
+import { type SearchStrategy, CompositeSearchStrategy, SemanticSearchStrategy, TextSearchStrategy, TagSearchStrategy, PropertySearchStrategy } from './SearchStrategy.js';
+import { type SortStrategy, UpdatedAtSortStrategy, CreatedAtSortStrategy, TitleSortStrategy, SoonestSortStrategy, NearestSortStrategy, TagsSortStrategy, PinnedFirstSortStrategy } from './SortStrategy.js';
 
 export interface NoteMetadata {
     textContent: string;

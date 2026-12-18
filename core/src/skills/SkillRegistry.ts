@@ -1,7 +1,7 @@
-import { Skill } from './types.js';
-import { SkillDefinition } from './skillPatternMatcher.js';
-import { Note } from '../types/index.js';
-import { Registry, SkillRegistrable, SkillRegistryType } from '../utils/Registry.js';
+import { type Skill } from './types.js';
+import { type SkillDefinition } from './skillPatternMatcher.js';
+import { type Note } from '../types/index.js';
+import { Registry, type SkillRegistrable, type SkillRegistryType } from '../utils/Registry.js';
 import { ValidationError } from '../utils/errors/index.js';
 import { logError } from '../utils/logging.js';
 

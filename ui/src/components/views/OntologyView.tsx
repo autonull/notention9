@@ -13,7 +13,7 @@ import {AttributeEditorModal} from '../ontology/AttributeEditorModal';
 import {OntologySuggestionItem} from '../ontology/OntologySuggestionItem';
 import {ConfirmationModal} from '../ui/Primitives';
 import {useToast} from '../../hooks/useToast';
-import {OntologyAttribute} from '@notention/core';
+import {type OntologyAttribute} from '@notention/core';
 import {Skeleton} from '../ui';
 
 export function OntologyView() {

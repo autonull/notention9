@@ -1,4 +1,4 @@
-import { Feedback, Logger } from '@notention/core';
+import { type Feedback, Logger } from '@notention/core';
 
 export class FeedbackCollector {
   private feedbackStore: Map<string, Feedback[]> = new Map();

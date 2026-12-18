@@ -50,7 +50,7 @@ export class AgentSuggestionStateStore implements SuggestionStateStore {
       updatedAt: Date.now()
     };
 
-    this.cache.set(state.noteId, allStates[state.noteId]);
+    this.cache.set(state.noteId, allStates[state.noteId]!);
 
     const tempFile = `${SUGGESTIONS_FILE}.tmp`;
     await fs.writeFile(tempFile, JSON.stringify(allStates, null, 2));

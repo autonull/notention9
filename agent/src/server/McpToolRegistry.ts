@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
+import { type CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 import { Logger, type ActionKind, type CapabilityType, type SideEffect, isConsequentialEffect, guardrail } from '@notention/core';
 import { approvalBroker, type ApprovalBroker } from './ApprovalBroker.js';
 

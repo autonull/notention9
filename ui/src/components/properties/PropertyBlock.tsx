@@ -1,5 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react';
-import {findAttributeDefInTree, OntologyNode, Property} from '@notention/core';
+import {findAttributeDefInTree, type OntologyNode, type Property} from '@notention/core';
 import {getConfidenceBucket, getConfidenceBucketLabel, getConfidenceBucketColor, type PropertyWithCalibration} from '@notention/core/extraction';
 import {recordFriction, type FrictionKind} from '@notention/core/telemetry/journal';
 import {AttributeWidget} from './widgets/registry';

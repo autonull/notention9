@@ -1,5 +1,5 @@
 import { CliClient } from './client.js';
-import { LocalTool } from './llm.js';
+import { type LocalTool } from './llm.js';
 import { loadSimTools, loadCoreTools } from './server-connection.js';
 
 export interface ToolExecutor {

@@ -1,4 +1,4 @@
-import { Agent, AgentProfile } from './agent.js';
+import { Agent, type AgentProfile } from './agent.js';
 import type { Property, OntologyNode, Scenario, AgentConfig, EventConfig, InputMethod, RunEvent, RunEventSink, RunEventType } from './types.js';
 import { default as chalk, type ChalkInstance } from 'chalk';
 import { SIMULATION_CONFIG, AGENT_COLORS } from './constants.js';
@@ -55,9 +55,9 @@ class VirtualClock {
 
 export class ScenarioRunner {
     public readonly agents: Agent[] = [];
-    #colors = AGENT_COLORS.map(c => chalk[c] as ChalkInstance);
-    #onEvent?: (event: EventConfig) => void;
-    #runEventSink?: RunEventSink;
+    #colors = AGENT_COLORS.map(c => (chalk[c] ?? chalk.white) as ChalkInstance)!;
+    #onEvent?: ((event: EventConfig) => void) | undefined;
+    #runEventSink?: RunEventSink | undefined;
     #fastMode = false;
     #virtualClock?: VirtualClock;
 
@@ -152,7 +152,7 @@ export class ScenarioRunner {
                     profile,
                     this.relayUrl,
                     this.ontology,
-                    this.#colors[colorIdx++ % this.#colors.length],
+                    this.#colors[colorIdx++ % this.#colors.length]!,
                     this.#runEventSink
                 );
                 

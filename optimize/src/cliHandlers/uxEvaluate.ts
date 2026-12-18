@@ -1,4 +1,4 @@
-import { UXEvaluationConfig } from '../uiuxEvaluator.js';
+import { type UXEvaluationConfig } from '../uiuxEvaluator.js';
 import { uxEvaluator } from '../uiuxEvaluator.js';
 
 function getThresholdArg(args: string[], flag: string): { min?: number; max?: number; target?: number } | undefined {

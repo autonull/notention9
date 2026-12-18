@@ -1,4 +1,4 @@
-import { Property, Note } from '../types/index.js';
+import { type Property, type Note } from '../types/index.js';
 import { OntologyService } from '../ontology/ontologyService.js';
 import { DEFAULT_ONTOLOGY } from '../ontology/ontology.default.js';
 

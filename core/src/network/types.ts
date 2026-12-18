@@ -1,5 +1,5 @@
-import { Note, PrivacyLevel, OntologyNode } from '../types/index.js';
-import { ScoredMatch } from '../matching/bidirectional.js';
+import { type Note, type PrivacyLevel, type OntologyNode } from '../types/index.js';
+import { type ScoredMatch } from '../matching/bidirectional.js';
 import type { ShareAudience, ShareDecision, ShareRequest, DeliveryReceipt } from './share.js';
 
 export interface NetworkStatus {

@@ -5,7 +5,7 @@
 
 import type { Note, OntologyNode } from '../../types/index.js';
 import { MatchEngine } from '../../matching/MatchEngine.js';
-import { matchBidirectional, matchBidirectionalThresholded, ScoredMatch } from '../../matching/bidirectional.js';
+import { matchBidirectional, matchBidirectionalThresholded, type ScoredMatch } from '../../matching/bidirectional.js';
 
 export interface MatchableNote {
   note: Note;

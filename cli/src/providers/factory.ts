@@ -1,4 +1,4 @@
-import { LLMProvider, LLMProviderConfig } from './base.js';
+import { LLMProvider, type LLMProviderConfig } from './base.js';
 import { OpenAICompatibleProvider } from './openai-compatible.js';
 import { TransformersProvider } from './transformers.js';
 import { log } from '../utils.js';

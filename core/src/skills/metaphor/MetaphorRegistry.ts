@@ -1,5 +1,5 @@
-import { UIMetaphor } from '../../types/metaphor.js';
-import { UnifiedMetaphor, toUIMetaphor } from './UnifiedMetaphor.js';
+import { type UIMetaphor } from '../../types/metaphor.js';
+import { type UnifiedMetaphor, toUIMetaphor } from './UnifiedMetaphor.js';
 import { logInfo, logWarn } from '../../utils/logging.js';
 import { DEFAULT_METAPHORS } from './DefaultMetaphors.js';
 import { getSingleton } from '../../utils/singleton.js';

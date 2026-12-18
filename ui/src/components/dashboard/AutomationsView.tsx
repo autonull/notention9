@@ -2,7 +2,7 @@ import React, {useMemo} from 'react';
 import {useNotes} from '../../hooks/useNotes';
 import {useView} from '../../hooks/useViewContext';
 import {ConditionalAutomationView} from '../../plugins/metaphor/ConditionalAutomationView';
-import {Property} from '@notention/core';
+import {type Property} from '@notention/core';
 import {LoadingSpinner} from '../ui/icons';
 import {cn} from '../../utils/ui';
 

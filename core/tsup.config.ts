@@ -161,6 +161,7 @@ const nodeEntries = [
   // Extensibility
   'src/suggestions/index.ts',
   'src/suggestions/note/index.ts',
+  'src/suggestions/note/signature.ts',
   'src/validation/index.ts',
   'src/config/index.ts',
   'src/help/index.ts',

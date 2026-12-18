@@ -5,7 +5,7 @@ import {
     createNote,
     normalizeNoteProperties,
     NoteFilter,
-    NoteMetadata,
+    type NoteMetadata,
     NotePipeline
 } from '@notention/core';
 import {recordFriction} from '@notention/core/telemetry/journal';

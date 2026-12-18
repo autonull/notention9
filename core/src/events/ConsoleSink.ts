@@ -2,7 +2,7 @@
  * Console sink for event emission
  */
 
-import { EventSink, AnyEvent, ErrorEventPayload } from './EventEmitter.js';
+import { type EventSink, type AnyEvent, type ErrorEventPayload } from './EventEmitter.js';
 
 export interface ConsoleSinkOptions {
     name?: string;

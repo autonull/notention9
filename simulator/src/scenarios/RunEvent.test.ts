@@ -68,8 +68,8 @@ describe('RunEvent sink (Q2)', () => {
         
         const startEvents = events.filter(e => e.type === 'scenario:start');
         expect(startEvents).toHaveLength(1);
-        expect(startEvents[0].scenarioName).toBe('Test Scenario');
-        expect(startEvents[0].data).toEqual({ description: 'A test scenario', duration: 1 });
+        expect(startEvents[0]!.scenarioName).toBe('Test Scenario');
+        expect(startEvents[0]!.data).toEqual({ description: 'A test scenario', duration: 1 });
     });
 
     it('should emit agent:spawn events for each agent', async () => {
@@ -143,7 +143,7 @@ describe('RunEvent sink (Q2)', () => {
         
         const endEvents = events.filter(e => e.type === 'scenario:end');
         expect(endEvents).toHaveLength(1);
-        expect(endEvents[0].scenarioName).toBe('Test Scenario');
+        expect(endEvents[0]!.scenarioName).toBe('Test Scenario');
     });
 
     it('should have timestamp on all events', async () => {

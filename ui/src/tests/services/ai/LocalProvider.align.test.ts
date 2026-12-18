@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest';
 import {LocalAIProvider} from '../../../services/ai/LocalProvider';
-import {OntologyNode} from '@notention/core';
+import {type OntologyNode} from '@notention/core';
 
 describe('LocalAIProvider.alignToOntology', () => {
     const provider = new LocalAIProvider();

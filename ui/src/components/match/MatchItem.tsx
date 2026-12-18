@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScoredMatch, PropertyMatch, MatchDetails, MatchState } from '@notention/core';
+import { type ScoredMatch, type PropertyMatch, type MatchDetails, type MatchState } from '@notention/core';
 import {FOLLOW_THROUGH, followThroughActions, type FollowThroughAction} from '../../services/matchFollowThrough';
 import {
     SparklesIcon,

@@ -1,6 +1,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Note, NoteSuggestion, SuggestionOrchestrator, suggestionOrchestrator, type SuggestionEvent } from '@notention/core';
-import { suggestionSignature } from '@notention/core/suggestions/note/signature';
+import { type Note, type NoteSuggestion, SuggestionOrchestrator, suggestionOrchestrator, type SuggestionEvent } from '@notention/core';
+
+function suggestionSignature(s: NoteSuggestion): string {
+  return [
+    s.evidence[0]?.source ?? 'unknown',
+    s.kind,
+    s.proposedChange?.property?.key ?? '',
+    s.proposedChange?.property?.operator ?? '',
+    s.proposedChange?.property?.values.join(',') ?? '',
+    s.skillId ?? '',
+    s.relatedNoteId ?? '',
+  ].join('|');
+}
 
 export interface UseNoteSuggestionsOptions {
   note: Note | null;

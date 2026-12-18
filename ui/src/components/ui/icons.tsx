@@ -1,5 +1,5 @@
 import React from 'react';
-import { BaseIcon, IconProps, OutlineIcon, SolidIcon } from './Icon';
+import { BaseIcon, type IconProps, OutlineIcon, SolidIcon } from './Icon';
 
 export type { IconProps };
 export type LucideIcon = React.ComponentType<IconProps>;

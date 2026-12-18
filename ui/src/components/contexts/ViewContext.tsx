@@ -1,8 +1,8 @@
-import React, { createContext, ReactNode, useState } from 'react';
+import React, { createContext, type ReactNode, useState } from 'react';
 import { useLocalForage } from '../../hooks/useLocalForage';
 import { useToast } from '../../hooks/useToast';
 import type { NostrEvent, Property, SidebarViewMode, SortOrder, View } from '@notention/core';
-import { GeoCoords, Logger } from '@notention/core';
+import { type GeoCoords, Logger } from '@notention/core';
 import { getCurrentPosition } from '../../utils/geolocation';
 import { STORAGE_KEYS } from '../../config/storageKeys';
 

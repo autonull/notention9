@@ -1,9 +1,9 @@
-import { CoreMessage } from 'ai';
+import { type CoreMessage } from 'ai';
 import {
     LLMProvider,
-    LLMProviderConfig,
-    GenerateResult,
-    GenerateOptions,
+    type LLMProviderConfig,
+    type GenerateResult,
+    type GenerateOptions,
 } from './base.js';
 import { log } from '../utils.js';
 

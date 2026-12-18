@@ -1,5 +1,5 @@
-import { Command, ParsedArgs, CommandOption, registerCommand } from '../Command.js';
-import { UXEvaluationConfig } from '../../uiuxEvaluator.js';
+import { Command, type ParsedArgs, type CommandOption, registerCommand } from '../Command.js';
+import { type UXEvaluationConfig } from '../../uiuxEvaluator.js';
 import { uxEvaluator } from '../../uiuxEvaluator.js';
 
 function getThresholdArg(args: ParsedArgs, flag: string): { min?: number; max?: number; target?: number } | undefined {

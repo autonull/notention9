@@ -2,7 +2,7 @@
  * Remote sink for event emission (HTTP endpoint)
  */
 
-import { EventSink, AnyEvent } from './EventEmitter.js';
+import { type EventSink, type AnyEvent } from './EventEmitter.js';
 
 export interface RemoteSinkOptions {
     name?: string;

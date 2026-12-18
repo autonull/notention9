@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { SuggestedAttribute } from '@notention/core';
+import { type SuggestedAttribute } from '@notention/core';
 import {Button} from '../ui/Button';
 import { PlusIcon } from '../ui/icons';
 

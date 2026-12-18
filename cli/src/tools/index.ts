@@ -1,5 +1,5 @@
 import { CliClient } from '../client.js';
-import { LocalTool } from '../llm.js';
+import { type LocalTool } from '../llm.js';
 import { fsTools } from './fs.js';
 import { shellTools } from './shell.js';
 import { createIngestTools } from './ingest.js';

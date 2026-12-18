@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { BasePlugin } from '../BasePlugin.js';
 import { PersistenceService } from '../../persistence.js';
-import { Note, Property } from '@notention/core';
+import { type Note, type Property } from '@notention/core';
 import { batchDeleteSchema, batchUpdateSchema } from '../../schemas/index.js';
 
 export class BatchPlugin extends BasePlugin {

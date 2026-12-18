@@ -8,7 +8,7 @@
 
 import { observeStrategySystem, EventSeverity, type StrategySystemEventAttributes } from '../observability/index.js';
 import { createObservabilityWrapper, type ObservabilityWrapper } from '../utils/ObservabilityMixin.js';
-import { BaseProfileRegistry, RevisionStoreLike } from './ProfileRegistry.base.js';
+import { BaseProfileRegistry, type RevisionStoreLike } from './ProfileRegistry.base.js';
 import type {
     StrategyProfile,
     ProfilePolicy,

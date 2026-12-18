@@ -1,5 +1,5 @@
 import React, {forwardRef, useCallback, useEffect, useMemo, useState} from 'react';
-import {TiptapEditor, TiptapEditorRef} from './TiptapEditor';
+import {TiptapEditor, type TiptapEditorRef} from './TiptapEditor';
 import {UnifiedSelector} from '../properties/UnifiedSelector';
 import {useSettings} from '../../hooks/useSettingsContext';
 import {useOntologySuggestions} from '../../hooks/useOntologySuggestions';

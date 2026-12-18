@@ -1,6 +1,6 @@
 import React from 'react';
 import { z } from 'zod';
-import { Registry, createInstanceRegistry, ValidationHelpers, Registrable } from '../utils/Registry.js';
+import { Registry, createInstanceRegistry, ValidationHelpers, type Registrable } from '../utils/Registry.js';
 import { Plugin } from '../utils/BasePlugin.js';
 
 /**

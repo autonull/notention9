@@ -96,7 +96,8 @@ Options:
 
         if (!scenario && !args.includes('--ui-server')) {
             if (scenarioName === 'default' && Object.keys(SCENARIOS).length > 0) {
-                scenario = SCENARIOS[Object.keys(SCENARIOS)[0]];
+                const firstKey = Object.keys(SCENARIOS)[0];
+                if (firstKey !== undefined) scenario = SCENARIOS[firstKey];
             } else {
                 console.error(chalk.red(`Error: Scenario '${scenarioName}' not found.`));
                 console.log('Available scenarios:', Object.keys(SCENARIOS).join(', '));

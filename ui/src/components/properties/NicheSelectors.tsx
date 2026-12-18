@@ -1,7 +1,7 @@
 import React from 'react';
 import DOMPurify from 'dompurify';
 import type {OntologyNode, OntologyAttribute} from '@notention/core';
-import {SelectorProps, PropertySelector} from './SelectorRegistry';
+import {type SelectorProps, type PropertySelector} from './SelectorRegistry';
 import {buildWidgetMetadata} from '@notention/core';
 import {EnhancedPropertyValueInput} from './EnhancedPropertyValueInput';
 import {Button} from '../ui/Button';

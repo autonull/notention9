@@ -1,6 +1,6 @@
-import {BasePlugin, PluginAPI, PluginManifest} from '../PluginSystem.js';
+import {BasePlugin, type PluginAPI, type PluginManifest} from '../PluginSystem.js';
 import {metaphorRegistry} from '@notention/core';
-import {UIMetaphor, UnifiedMetaphor} from '@notention/core';
+import {type UIMetaphor, type UnifiedMetaphor} from '@notention/core';
 import type {Note} from '@notention/core';
 import {ConditionalAutomationView} from './ConditionalAutomationView.js';
 import React from 'react';

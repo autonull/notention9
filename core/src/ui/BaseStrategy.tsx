@@ -1,4 +1,4 @@
-import React, { Component, ErrorInfo, ReactElement, ReactNode } from 'react';
+import React, { Component, type ErrorInfo, type ReactElement, type ReactNode } from 'react';
 import { createComponentStrategy, type Seam, type Strategy } from './strategy.js';
 
 export interface BaseStrategyProps {

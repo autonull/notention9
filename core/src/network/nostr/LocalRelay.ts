@@ -1,4 +1,4 @@
-import { SimplePool, Filter } from 'nostr-tools';
+import { SimplePool, type Filter } from 'nostr-tools';
 import type { NostrEvent } from '../../types/index.js';
 import { Logger } from '../../utils/logging.js';
 import { encodeEventToCBOR, decodeEventFromCBOR, signEvent, computeNoteID, verifyEventSignature } from './protocol.js';

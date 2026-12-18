@@ -1,5 +1,5 @@
-import { Note } from '../../types/index.js';
-import { UIMetaphor } from '../../types/metaphor.js';
+import { type Note } from '../../types/index.js';
+import { type UIMetaphor } from '../../types/metaphor.js';
 import { MetaphorRegistry } from './MetaphorRegistry.js';
 import { logInfo } from '../../utils/logging.js';
 

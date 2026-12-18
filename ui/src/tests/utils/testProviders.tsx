@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import React, { type ReactNode } from 'react';
 import { render } from '@testing-library/react';
 import { SettingsContext } from '../../components/contexts/SettingsContext';
 import { ViewNavigationContext } from '../../components/contexts/ViewNavigationContext';

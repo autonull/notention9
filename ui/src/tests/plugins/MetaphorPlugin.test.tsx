@@ -1,6 +1,6 @@
 import {describe, expect, it, vi} from 'vitest';
 import {METAPHOR_PLUGIN_MANIFEST, MetaphorPlugin} from '../../plugins/metaphor/MetaphorPlugin';
-import {PluginAPI} from '../../plugins/PluginSystem';
+import {type PluginAPI} from '../../plugins/PluginSystem';
 import {MetaphorRenderer} from '../../components/metaphor/MetaphorRenderer';
 import {Logger} from '@notention/core';
 

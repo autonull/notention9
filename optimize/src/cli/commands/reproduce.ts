@@ -1,4 +1,4 @@
-import { Command, ParsedArgs, CommandOption, registerCommand } from '../Command.js';
+import { Command, type ParsedArgs, type CommandOption, registerCommand } from '../Command.js';
 import { loadBundle } from '../../replay.js';
 import { findFindingById } from '../../findingRepository.js';
 import { runOptimizeTest, createRunId } from '../../runner.js';

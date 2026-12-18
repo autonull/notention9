@@ -1,5 +1,5 @@
 import type {Dispatch, SetStateAction} from 'react';
-import React, {createContext, ReactNode, useEffect} from 'react';
+import React, {createContext, type ReactNode, useEffect} from 'react';
 import {useLocalForage} from '../../hooks/useLocalForage';
 import type {AppSettings} from '@notention/core';
 import {validateSettings, DEFAULT_APP_SETTINGS} from '@notention/core/config';

@@ -1,6 +1,6 @@
 import { MeshDevice } from "@meshtastic/core";
 import { TransportNodeSerial } from "@meshtastic/transport-node-serial";
-import { MeshtasticNetworkProvider, Note, createShareRequest } from "@notention/core";
+import { MeshtasticNetworkProvider, type Note, createShareRequest } from "@notention/core";
 import { log, error } from "../core/utils.js";
 import { PersistenceService } from "../persistence.js";
 

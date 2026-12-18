@@ -6,10 +6,10 @@
 import type { FrictionEvent, FrictionAggregate, FrictionSignal, FrictionKind, DurationBucket } from '../telemetry/journal.js';
 import type { EvidenceClass } from '../schemas/evidence.js';
 import {
-    FrictionEvent as FrictionEventType,
-    FrictionAggregate as FrictionAggregateType,
-    FrictionSignal as FrictionSignalType,
-    DigestPipelineConfig,
+    type FrictionEvent as FrictionEventType,
+    type FrictionAggregate as FrictionAggregateType,
+    type FrictionSignal as FrictionSignalType,
+    type DigestPipelineConfig,
     DEFAULT_DIGEST_CONFIG,
     filterEventsByTime,
     aggregateEvents,

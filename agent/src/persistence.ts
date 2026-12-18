@@ -1,6 +1,6 @@
 import fs from 'fs/promises';
 import { join } from 'path';
-import { Note, Mutex, Logger } from '@notention/core';
+import { type Note, Mutex, Logger } from '@notention/core';
 import { DATA_PATHS } from './constants.js';
 
 const DATA_DIR = join(process.cwd(), DATA_PATHS.NOTES_DIR);

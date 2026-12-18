@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScoredMatch, Contact } from '@notention/core';
+import { type ScoredMatch, type Contact } from '@notention/core';
 import { MatchItem } from './MatchItem';
 
 interface MatchListProps {

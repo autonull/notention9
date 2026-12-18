@@ -111,7 +111,7 @@ export class MetricsCollector {
         const perDomainBreakdown: Record<string, { matches: number; avgScore: number }> = {};
         for (const match of this.matchEvents) {
             // Extract domain from agent name (e.g., "Developer 1" -> "Developer")
-            const domain = match.agentName.split(' ')[0];
+            const domain = match.agentName.split(' ')[0] ?? 'unknown';
             if (!perDomainBreakdown[domain]) {
                 perDomainBreakdown[domain] = { matches: 0, avgScore: 0 };
             }

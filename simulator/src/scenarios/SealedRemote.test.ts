@@ -31,7 +31,7 @@ describe('sealed remote loop', () => {
                 await sleep(1000);
 
                 expect(requester!.receivedSealed).toHaveLength(1);
-                expect(requester!.receivedSealed[0].body).toBe('SEALED-BODY-DO-NOT-LEAK');
+                expect(requester!.receivedSealed[0]!.body).toBe('SEALED-BODY-DO-NOT-LEAK');
             } finally {
                 await runner.cleanup();
             }

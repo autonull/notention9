@@ -1,4 +1,4 @@
-import { Express } from 'express';
+import { type Express } from 'express';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { SSEServerTransport } from '@modelcontextprotocol/sdk/server/sse.js';
 import { Logger } from '@notention/core';

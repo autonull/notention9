@@ -6,7 +6,7 @@
  * overrides, manual mode) stays for ProfileSettings.
  */
 
-import { useMemo, useContext, createContext, useState, useEffect, useCallback, ReactNode } from 'react';
+import { useMemo, useContext, createContext, useState, useEffect, useCallback, type ReactNode } from 'react';
 import { emitActionTrace, type ActionTrace } from '@notention/core';
 import {
     profileRegistry,

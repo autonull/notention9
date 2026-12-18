@@ -1,4 +1,4 @@
-import { Scenario } from '../types.js';
+import { type Scenario } from '../types.js';
 import { GigEconomyScenario } from './gigEconomy.js';
 import { GoldenPathScenario } from './golden-path.js';
 import { RegressionScenario } from './regression.js';

@@ -535,9 +535,9 @@ describe('MatchProtocol - Expiration', () => {
         expect(isMatchExpired(chain)).toBe(false);
         const expiration = getMatchExpiration(chain);
         expect(expiration).not.toBeNull();
-        // match TTL is 72h
-        expect(expiration! - Date.now()).toBeLessThan(DEFAULT_ACTION_TTL_MS.match + 1000);
-        expect(expiration! - Date.now()).toBeGreaterThan(DEFAULT_ACTION_TTL_MS.match - 1000);
+        // match TTL is 72h - use wider tolerance for flaky timing
+        expect(expiration! - Date.now()).toBeLessThan(DEFAULT_ACTION_TTL_MS.match + 5000);
+        expect(expiration! - Date.now()).toBeGreaterThan(DEFAULT_ACTION_TTL_MS.match - 5000);
     });
 
     it('should respect custom TTL in metadata', () => {

@@ -45,11 +45,16 @@ vi.mock('@notention/ui/strategies/strategyConfigs', () => {
                 showDetails: { type: 'boolean', default: false },
             },
         },
+        {
+            id: 'inline-detail',
+            seam: { id: 'capture-1' },
+            paramSpec: {},
+        },
     ];
     return {
         STRATEGY_CONFIGS_UI: mockStrategyConfigs,
         getAllStrategyConfigs: () => mockStrategyConfigs,
-        getStrategyConfig: vi.fn(),
+        getStrategyConfig: (id: string) => mockStrategyConfigs.find(c => c.id === id),
         getStrategyConfigsByRole: vi.fn(),
     };
 });

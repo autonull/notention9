@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { CoreMessage } from 'ai';
+import { type CoreMessage } from 'ai';
 import { marked } from 'marked';
 import { markedTerminal } from 'marked-terminal';
 import chalk from 'chalk';

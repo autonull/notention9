@@ -4,7 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'url';
 import { cosmiconfig } from 'cosmiconfig';
 import Conf from 'conf';
 import { z } from 'zod';
-import { LLMProviderConfig } from './providers/base.js';
+import { type LLMProviderConfig } from './providers/base.js';
 import { ProviderFactory } from './providers/factory.js';
 
 export type { LLMProviderConfig };

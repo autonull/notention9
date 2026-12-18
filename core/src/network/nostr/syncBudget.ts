@@ -1,6 +1,6 @@
 import type { NostrEvent } from '../../types/index.js';
 import { encodeEventToCBOR } from './protocol.js';
-import { AppSettings } from '../../types/ui.js';
+import { type AppSettings } from '../../types/ui.js';
 
 // Extended Navigator interface for Network Information API
 interface NavigatorWithConnection extends Navigator {

@@ -2,7 +2,7 @@
  * Synthesize subcommand - generates candidate strategies (T1-T2)
  */
 
-import { BaseSubcommand, SubcommandConfig, SubcommandOptions } from './base.js';
+import { BaseSubcommand, type SubcommandConfig, type SubcommandOptions } from './base.js';
 import { loadDiscoveredArtifact } from '../artifactIO.js';
 import { runGatesOnCandidateDir, generateAllCandidates } from '../../synthesis/index.js';
 import { ComponentScanner } from '../../discovery/scanner/componentScanner.js';

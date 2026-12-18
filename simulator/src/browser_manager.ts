@@ -1,4 +1,4 @@
-import { chromium, Browser, BrowserContext, Page } from 'playwright';
+import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
 import { default as chalk } from 'chalk';
 import type { Agent } from './agent.js';
 import { DEFAULT_ONTOLOGY } from '@notention/core';

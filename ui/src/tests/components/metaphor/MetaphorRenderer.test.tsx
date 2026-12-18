@@ -1,7 +1,7 @@
 import {render, screen} from '@testing-library/react';
 import {describe, expect, it} from 'vitest';
 import {MetaphorRenderer} from '../../../components/metaphor/MetaphorRenderer';
-import {Note, UIMetaphor} from '@notention/core';
+import {type Note, type UIMetaphor} from '@notention/core';
 
 describe('MetaphorRenderer', () => {
     const mockMetaphor: UIMetaphor = {

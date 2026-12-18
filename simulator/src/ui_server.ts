@@ -11,16 +11,16 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export interface UIServerOptions {
     port: number;
     uiPath?: string;
-    onReady?: () => void;
-    onError?: (error: Error) => void;
+    onReady?: (() => void) | undefined;
+    onError?: ((error: Error) => void) | undefined;
 }
 
 export class UIServer {
     protected process: ChildProcess | null = null;
     private readonly port: number;
     private readonly uiPath: string;
-    private readonly onReady?: () => void;
-    private readonly onError?: (error: Error) => void;
+    private readonly onReady?: (() => void) | undefined;
+    private readonly onError?: ((error: Error) => void) | undefined;
 
     constructor(options: UIServerOptions) {
         this.port = options.port;
@@ -84,7 +84,9 @@ export class UIServer {
 }
 
 export async function startUIServer(port: number, uiPath?: string): Promise<UIServer> {
-    const server = new UIServer({ port, uiPath });
+    const options: UIServerOptions = { port };
+    if (uiPath !== undefined) options.uiPath = uiPath;
+    const server = new UIServer(options);
     await server.start();
     return server;
 }
@@ -100,7 +102,7 @@ export async function startStaticUIServer(port: number): Promise<UIServer> {
     app.use(express.static(uiBuildDir));
     app.get('*', (req, res) => {
         if (req.path.startsWith('/api')) return res.status(404).send('Not found');
-        res.sendFile(path.join(uiBuildDir, 'index.html'));
+        return res.sendFile(path.join(uiBuildDir, 'index.html'));
     });
 
     // Create a minimal UIServer subclass for static serving

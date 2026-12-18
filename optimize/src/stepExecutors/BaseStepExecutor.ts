@@ -24,7 +24,7 @@
 
 import type { Page, Locator } from '@playwright/test';
 import type { Step, Target } from '../journey.js';
-import { StepExecutor, StepExecutionResult } from './index.js';
+import { type StepExecutor, type StepExecutionResult } from './index.js';
 import {
     STEP_VISIBLE_TIMEOUT_MS,
     STEP_ATTACHED_TIMEOUT_MS,

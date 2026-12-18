@@ -1,4 +1,4 @@
-import { EventEnvelope } from '../types.js';
+import { type EventEnvelope } from '../types.js';
 import { JsonStore } from '../../storage/Storage.js';
 import { getIndexedDBAdapter } from '../../storage/indexedDB.js';
 import { Logger } from '../../utils/logging.js';

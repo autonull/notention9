@@ -1,4 +1,4 @@
-import { TsAstScanner, ScannedType, HookReturnType, StatePathInfo, TypeSchemaData } from './tsAstScanner.js';
+import { TsAstScanner, type ScannedType, type HookReturnType, type StatePathInfo, type TypeSchemaData } from './tsAstScanner.js';
 import { StatePathRegistry } from '../analyzer/statePathRegistry.js';
 
 export interface ResolvedType {

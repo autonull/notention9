@@ -1,4 +1,4 @@
-import React, { createContext, ReactNode, useState, useCallback } from 'react';
+import React, { createContext, type ReactNode, useState, useCallback } from 'react';
 import { useToast } from '../../hooks/useToast';
 import type { GeoCoords } from '@notention/core';
 import { Logger } from '@notention/core';

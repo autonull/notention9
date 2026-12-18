@@ -12,7 +12,7 @@ import type {Note, OntologyNode, Property} from '@notention/core';
 import {propertyToHtml} from '@notention/core';
 import {useRespondToMatch} from '../../hooks/useRespondToMatch';
 import {EditorHeader} from './EditorHeader';
-import {TiptapEditorRef} from './TiptapEditor';
+import {type TiptapEditorRef} from './TiptapEditor';
 import {EditorContent} from './EditorContent';
 import {EditorModals} from './EditorModals';
 import {PublishErrorBanner} from './PublishErrorBanner';

@@ -1,6 +1,6 @@
 import { useTranslation as useI18nextTranslation } from 'react-i18next';
 import { useCallback, useMemo } from 'react';
-import i18n, { SupportedLanguage, SUPPORTED_LANGUAGES, setLanguage, getCurrentLanguage, getDirection, DEFAULT_LANGUAGE } from '../i18n';
+import i18n, { type SupportedLanguage, SUPPORTED_LANGUAGES, setLanguage, getCurrentLanguage, getDirection, DEFAULT_LANGUAGE } from '../i18n';
 import {syncHelpLocale} from '../lib/helpConfig';
 
 export interface UseI18nReturn {

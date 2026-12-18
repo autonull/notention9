@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {agentService} from '../../services/AgentService';
-import {AgentStatus as AgentStatusType} from '@notention/core';
+import {type AgentStatus as AgentStatusType} from '@notention/core';
 import {Badge} from '../ui/Badge';
 
 interface AgentMessage {

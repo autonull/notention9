@@ -1,4 +1,4 @@
-import { OntologyNode, Template, OntologyAttribute } from '../types/index.js';
+import { type OntologyNode, type Template, type OntologyAttribute } from '../types/index.js';
 import { propertyToHtml } from '../notes/serialization.js';
 import { getEffectiveOperators } from '../ontology/operators.js';
 

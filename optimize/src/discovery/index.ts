@@ -44,7 +44,7 @@ export {
 
 export {
     TypeSchemaBuilder,
-    TypeSchema,
+    type TypeSchema,
     type ResolvedType,
     type ResolvedProperty,
 } from './scanner/typeSchema.js';

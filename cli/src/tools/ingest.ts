@@ -1,5 +1,5 @@
 import { CliClient } from '../client.js';
-import { LocalTool } from '../llm.js';
+import { type LocalTool } from '../llm.js';
 import fs from 'fs/promises';
 import path from 'path';
 import { resolveSafePath, isBinary, getTagsForFile, IGNORED_DIRS, IGNORED_EXTS } from '../fs-utils.js';

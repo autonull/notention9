@@ -1,6 +1,6 @@
 import type { Note } from '../../types/index.js';
 import type { NoteMetadata } from './NoteFilter.js';
-import { GeoCoords, haversineDistance } from '../../utils/geo.js';
+import { type GeoCoords, haversineDistance } from '../../utils/geo.js';
 
 export interface SortStrategy {
   sort(notes: (Note & NoteMetadata)[], userLocation?: GeoCoords | null): (Note & NoteMetadata)[];

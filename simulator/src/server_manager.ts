@@ -7,7 +7,7 @@ import fs from 'fs';
 import { fileURLToPath } from 'url';
 import { default as chalk } from 'chalk';
 import { NostrRelay } from '@notention/core';
-import { startDashboard, DashboardAgent } from './dashboard/server.js';
+import { startDashboard, type DashboardAgent } from './dashboard/server.js';
 import { UIServer } from './ui_server.js';
 import { DEFAULT_PORTS } from './constants.js';
 

@@ -1,4 +1,4 @@
-import React, { createContext, ReactNode, useState } from 'react';
+import React, { createContext, type ReactNode, useState } from 'react';
 import type { View } from '@notention/core';
 
 export interface ViewSelectionContextType {

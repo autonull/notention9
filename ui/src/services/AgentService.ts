@@ -1,4 +1,4 @@
-import {generateId, Note, RobustWebSocket} from '@notention/core';
+import {generateId, type Note, RobustWebSocket} from '@notention/core';
 import {capabilities} from '../config/Capabilities';
 
 interface AgentMessage<T = any> {

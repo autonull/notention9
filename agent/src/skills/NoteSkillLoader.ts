@@ -1,4 +1,4 @@
-import { Note } from '@notention/core';
+import { type Note } from '@notention/core';
 import { OntologyService } from '@notention/core';
 import { AgentSkillRegistry } from './AgentSkillRegistry.js';
 import { DynamicSkill } from './DynamicSkill.js';
@@ -31,7 +31,7 @@ export class NoteSkillLoader {
             // Expected: [skill:id:name], [skill:trigger:tag:sometag], etc.
 
             const idProp = note.properties.find(p => p.key === 'skill:id' || p.key === 'skill.id');
-            const id = idProp ? idProp.values[0] : `skill-${note.id.substring(0, 8)}`;
+            const id = idProp?.values[0] ?? `skill-${note.id.substring(0, 8)}`;
 
             // Trigger extraction
             const triggers: { tags: string[], properties: {key:string, value?:string}[] } = { tags: [], properties: [] };
@@ -50,8 +50,11 @@ export class NoteSkillLoader {
                     if (parts.length >= 3) {
                         // Trigger key is already canonical
                         const key = parts[2];
-                        const value = p.values.length > 0 ? p.values[0] : undefined;
-                        triggers.properties.push({ key, value });
+                        if (p.values.length > 0) {
+                            triggers.properties.push({ key, value: p.values[0] } as { key: string; value: string });
+                        } else {
+                            triggers.properties.push({ key: key! } as { key: string; value?: string });
+                        }
                     }
                 }
             });
@@ -65,7 +68,7 @@ export class NoteSkillLoader {
                 return;
             }
 
-            const definition = JSON.parse(jsonMatch[1]);
+            const definition = JSON.parse(jsonMatch[1]!);
 
             // Validate minimal definition
             if (!definition.action || !definition.action.type) {
@@ -75,8 +78,8 @@ export class NoteSkillLoader {
 
             const dynamicDef: DynamicSkillDefinition = {
                 id,
-                name: definition.name || note.title,
-                description: definition.description || `Dynamic skill from note ${note.title}`,
+                name: definition.name ?? note.title ?? 'Untitled',
+                description: definition.description ?? `Dynamic skill from note ${note.title ?? 'Untitled'}`,
                 trigger: triggers,
                 action: definition.action
             };

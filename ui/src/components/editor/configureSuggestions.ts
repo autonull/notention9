@@ -1,7 +1,7 @@
 import {ReactRenderer} from '@tiptap/react';
 import type {Editor} from '@tiptap/core';
-import tippy, {Instance as TippyInstance} from 'tippy.js';
-import {SuggestionItem, SuggestionList} from './SuggestionList';
+import tippy, {type Instance as TippyInstance} from 'tippy.js';
+import {type SuggestionItem, SuggestionList} from './SuggestionList';
 
 export type { SuggestionItem } from './SuggestionList';
 

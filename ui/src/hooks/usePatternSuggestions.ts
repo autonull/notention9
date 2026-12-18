@@ -1,5 +1,5 @@
 import {useCallback, useEffect, useMemo, useState} from 'react';
-import {Note, patternRecognitionService, Property} from '@notention/core';
+import {type Note, patternRecognitionService, type Property} from '@notention/core';
 import {useSettings} from './useSettingsContext';
 import type {SuggestedAttribute} from '@notention/core';
 

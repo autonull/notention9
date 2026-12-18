@@ -6,7 +6,7 @@
 import { z } from 'zod';
 import type { OptimizerCandidate, CandidateEvaluationResult, BudgetConstraints, OptimizerConfig } from './candidateGenerators.js';
 import { Plugin, ValidationHelpers } from '../utils/BasePlugin.js';
-import { BudgetAllocation, CandidateBudget, CandidateCost } from './types.js';
+import { type BudgetAllocation, type CandidateBudget, type CandidateCost } from './types.js';
 
 export abstract class BaseBudgetAllocator extends Plugin<BudgetConstraints> {
     abstract override readonly name: string;

@@ -1,4 +1,4 @@
-import { Note, Property } from '../types/index.js';
+import { type Note, type Property } from '../types/index.js';
 
 /**
  * Inverted index for fast property-based note lookup.

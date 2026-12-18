@@ -73,12 +73,13 @@ export class SkillToolAdapter {
                 selector: a.selector,
             }));
 
-        return {
+        const action: AgentAction = {
             type: 'browser',
             url: (nav as any).url!,
-            extract: scrape ? ((scrape as any).scrapeRules as any) : undefined,
             interactions,
-            screenshot: screenshot ? ((screenshot as any).fullPage ? 'full' : true) : undefined
         };
+        if (scrape) action.extract = (scrape as any).scrapeRules;
+        if (screenshot) action.screenshot = (screenshot as any).fullPage ? 'full' : true;
+        return action;
     }
 }

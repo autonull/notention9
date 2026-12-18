@@ -19,8 +19,8 @@ export interface RecordingManagerOptions {
     framerate: number;
     resolution: { width: number; height: number };
     deduplicateFrames?: boolean; // Skip identical consecutive frames
-    onProgress?: (message: string) => void;
-    onError?: (error: Error) => void;
+    onProgress?: ((message: string) => void) | undefined;
+    onError?: ((error: Error) => void) | undefined;
 }
 
 export class RecordingManager {

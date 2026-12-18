@@ -2,7 +2,7 @@
  * Discover subcommand - discovers components, seams, tasks, and golden cases
  */
 
-import { BaseSubcommand, SubcommandConfig, SubcommandOptions } from './base.js';
+import { BaseSubcommand, type SubcommandConfig, type SubcommandOptions } from './base.js';
 import { ComponentScanner } from '../../discovery/scanner/componentScanner.js';
 import { discoverSeams } from '../../discovery/analyzer/seamAnalyzer.js';
 import { analyzeDuplicates } from '../../discovery/analyzer/duplicateAnalyzer.js';

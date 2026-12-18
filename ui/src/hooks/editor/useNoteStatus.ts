@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { Note, NOTE_STATUS, NotePipeline, OntologyNode, isNoteActive } from '@notention/core';
+import { type Note, NOTE_STATUS, NotePipeline, type OntologyNode, isNoteActive } from '@notention/core';
 
 export function useNoteStatus(
     dirtyNote: Note,

@@ -2,7 +2,7 @@
  * File sink for event emission
  */
 
-import { EventSink, AnyEvent } from './EventEmitter.js';
+import { type EventSink, type AnyEvent } from './EventEmitter.js';
 import { existsSync, mkdirSync } from 'fs';
 import { writeFile, appendFile } from 'fs/promises';
 import { dirname } from 'path';

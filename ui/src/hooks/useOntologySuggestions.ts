@@ -1,5 +1,5 @@
 import {useMemo, useEffect, useState} from 'react';
-import {OntologyService, SuggestedAttribute, SUGGESTION_THRESHOLD} from '@notention/core';
+import {OntologyService, type SuggestedAttribute, SUGGESTION_THRESHOLD} from '@notention/core';
 import {useSettings} from './useSettingsContext';
 import {useNotes} from './useNotes';
 

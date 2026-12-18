@@ -1,15 +1,15 @@
-import { Property, Quantity, PropertyType, OntologyNode } from '../../types/index.js';
+import { type Property, type Quantity, type PropertyType, type OntologyNode } from '../../types/index.js';
 import { OntologyService } from '../../ontology/ontologyService.js';
 import { PropertyValidationError } from '../../utils/errors/index.js';
 import { parseQuantity } from '../quantities/index.js';
 import { normalizeNoteProperties } from '../properties.js';
 import { validateProperty } from '../../utils/validation.js';
-import { ExtractionPipeline, defaultStages, ExtractionOptions } from '../../extraction/index.js';
+import { ExtractionPipeline, defaultStages, type ExtractionOptions } from '../../extraction/index.js';
 import type { ExtractionResult as PipelineExtractionResult } from '../../extraction/ExtractionPipelineTypes.js';
 import type { ExtractionResult as IExtractionResult } from '../../extraction/PropertyExtractorInterface.js';
 import { Logger } from '../../utils/logging.js';
 import { REGEX } from '../../config/index.js';
-import { PropertyExtractor as IPropertyExtractor } from '../../extraction/PropertyExtractorInterface.js';
+import { type PropertyExtractor as IPropertyExtractor } from '../../extraction/PropertyExtractorInterface.js';
 
 // ============================================================================
 // Patterns & Constants

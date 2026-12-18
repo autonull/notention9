@@ -1,4 +1,4 @@
-import { Note, Property, OntologyNode } from '../types/index.js';
+import { type Note, type Property, type OntologyNode } from '../types/index.js';
 import { getOntology } from '../ontology/index.js';
 import { type PropertyMatch, type MatchResult } from './types.js';
 import { evaluateProperty } from './matchers.js';

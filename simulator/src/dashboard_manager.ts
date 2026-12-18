@@ -6,8 +6,8 @@ export interface DashboardManagerOptions {
     dashboardPort: number;
     uiPort: number;
     relayUrl: string;
-    onProgress?: (message: string) => void;
-    onError?: (error: Error) => void;
+    onProgress?: ((message: string) => void) | undefined;
+    onError?: ((error: Error) => void) | undefined;
 }
 
 export class DashboardManager {

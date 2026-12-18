@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { RegressionScenario } from './regression.js';
-import { Scenario } from '../types.js';
+import { type Scenario } from '../types.js';
 import { ScenarioRunner } from '../scenario.js';
 import { MetricsCollector, attachMetricsCollector, type RunMetrics } from '../metricsCollector.js';
 import { DEFAULT_ONTOLOGY } from '@notention/core';

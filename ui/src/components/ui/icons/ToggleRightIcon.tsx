@@ -1,5 +1,5 @@
 import React from 'react';
-import { IconProps, OutlineIcon, SolidIcon } from '../Icon';
+import { type IconProps, OutlineIcon, SolidIcon } from '../Icon';
 
 export function ToggleRightIcon(props: IconProps) { return (
 <SolidIcon {...props}>

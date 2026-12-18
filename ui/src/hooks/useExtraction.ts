@@ -1,5 +1,5 @@
 import {useCallback, useRef, useState} from 'react';
-import {Property, OntologyNode, ExtractionOptions, ExtractionResult, PropertyExtractor} from '@notention/core';
+import {type Property, type OntologyNode, type ExtractionOptions, type ExtractionResult, PropertyExtractor} from '@notention/core';
 import {inferenceRouter} from '../services/ai/inference';
 
 interface ExtractionState<T> {

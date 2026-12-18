@@ -1,8 +1,8 @@
 import type { OntologyNode, OntologyAttribute } from '../types/index.js';
 import {
-    ExtractionSchema,
-    PropertySchema,
-    ExtractionExample,
+    type ExtractionSchema,
+    type PropertySchema,
+    type ExtractionExample,
     findAttributeInOntology,
     isRequiredInOntology,
     attributeToSchema,

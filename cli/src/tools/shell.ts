@@ -1,7 +1,7 @@
 import { exec } from 'child_process';
 import { promisify } from 'util';
 import readline from 'readline';
-import { LocalTool } from '../llm.js';
+import { type LocalTool } from '../llm.js';
 
 const execAsync = promisify(exec);
 

@@ -1,5 +1,5 @@
 import { MatchList } from '../match/MatchList';
-import { ScoredMatch, Contact } from '@notention/core';
+import { type ScoredMatch, type Contact } from '@notention/core';
 
 interface LocalMatchesPanelProps {
     localMatches: ScoredMatch[];

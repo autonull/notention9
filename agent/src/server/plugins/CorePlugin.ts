@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { randomUUID } from 'crypto';
-import { Note, PropertyExtractor, getTextFromHtml, OntologyNode, Property, OntologyService } from '@notention/core';
+import { type Note, PropertyExtractor, getTextFromHtml, type OntologyNode, type Property, OntologyService } from '@notention/core';
 import { PersistenceService } from '../../persistence.js';
 import { Capabilities } from '../../core/Capabilities.js';
 import { BasePlugin } from '../BasePlugin.js';

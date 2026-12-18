@@ -1,5 +1,5 @@
 import {useMemo} from 'react';
-import {OntologyNode, SuggestedAttribute, OntologyAttribute} from '@notention/core';
+import {type OntologyNode, type SuggestedAttribute, type OntologyAttribute} from '@notention/core';
 
 export interface PropertyOption {
     key: string;

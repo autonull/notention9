@@ -1,4 +1,4 @@
-import React, {KeyboardEvent, useState, useRef, useEffect} from 'react';
+import React, {type KeyboardEvent, useState, useRef, useEffect} from 'react';
 import {LoadingSpinner, SparklesIcon, TagIcon, XMarkIcon, PlusIcon} from '../ui/icons';
 import {Tooltip} from '../ui/Overlay';
 import {ActionChip} from '../ui/ActionChip';

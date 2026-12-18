@@ -2,7 +2,7 @@
  * Corpus subcommand - ingests corpus files, extracts vocabulary, generates test cases
  */
 
-import { BaseSubcommand, SubcommandConfig, SubcommandOptions } from './base.js';
+import { BaseSubcommand, type SubcommandConfig, type SubcommandOptions } from './base.js';
 import { ingestCorpus } from '../../synthesis/index.js';
 
 export class CorpusSubcommand extends BaseSubcommand {

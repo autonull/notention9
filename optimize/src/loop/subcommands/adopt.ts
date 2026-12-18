@@ -4,7 +4,7 @@
 
 import { writeFile } from 'fs/promises';
 import { basename, join } from 'path';
-import { BaseSubcommand, SubcommandConfig, SubcommandOptions } from './base.js';
+import { BaseSubcommand, type SubcommandConfig, type SubcommandOptions } from './base.js';
 import { loadEvaluationReport, loadCandidatesFromDir, loadGateReports, loadE2CaptureResult, loadE13AblationResult, type E2CaptureResult, type E13AblationResult } from '../artifactIO.js';
 import { adoptWinner } from '../../synthesis/index.js';
 
