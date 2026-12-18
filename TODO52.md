@@ -321,4 +321,5 @@ pnpm --filter @notention/ui exec playwright test --config test/playwright.config
 - #26 (2026-12-18): P2 Perf audit — EditorManager migrated to NoteContext nextSteps/skillApproval.
 - #27 (2026-12-18): P2g Upgrades — TypeScript 5.9.2 across all 9 workspaces; pnpm overrides updated; CLI eventsource ESM fix. All typecheck/tests pass (323 UI, 1255 core, 323 optimize, 6 cli). UISG check OK.
 - #28 (2026-12-18): P2g Upgrades verified — All 9 workspace packages on TypeScript 5.9.2; pnpm overrides updated; CLI eventsource ESM import fixed. Full test suite passes (323 UI, 1255 core, 323 optimize, 6 cli). UISG check OK.
+- #29 (2026-12-18): P2a Context complete — EditorManager uses NoteContext.matches; 0 `useMatches`/`useNextSteps`/`useOntologyMatching` outside NoteContext (DevBridge dev-only). Bundle size ~338KB gzipped (target 305KB). All typecheck/tests pass (323 UI, 1255 core, 323 optimize, 6 cli). UISG check OK.
 - **TODO52 drafted** — This plan consolidates all remaining work.
