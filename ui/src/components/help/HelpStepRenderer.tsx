@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useHelp, useHelpAnalytics } from '@/hooks';
 import { StepExecutor, createStepExecutor, helpEngine, type StepExecutionContext, type StepResult } from '@/lib/helpConfig';
 import { Button } from '../ui/Button';
@@ -223,7 +223,7 @@ export function HelpStepRenderer({ className }: HelpStepRendererProps) {
   // step whose target/validation is unavailable in this view. A skip
   // records abandonment and persists the new index without marking the
   // step completed; advancing past the last step completes the topic.
-  const advance = useCallback(async (skip: boolean) => {
+  const advance = async (skip: boolean) => {
     const exec = executorRef.current;
     if (!exec || !currentTopicId || !currentStep || !currentTopic) return;
     setIsExecuting(true);
@@ -242,12 +242,12 @@ export function HelpStepRenderer({ className }: HelpStepRendererProps) {
       advanceStep(currentTopicId, nextIndex);
     }
     setIsExecuting(false);
-  }, [currentTopicId, currentTopic, currentStep, currentStepIndex, currentStepResult, updateStep, advanceStep, completeTopic, recordEvent, trackAbandon]);
+  };
 
-  const handleNext = useCallback(() => advance(false), [advance]);
-  const handleSkip = useCallback(() => advance(true), [advance]);
+  const handleNext = () => advance(false);
+  const handleSkip = () => advance(true);
 
-  const handlePrevious = useCallback(async () => {
+  const handlePrevious = async () => {
     const exec = executorRef.current;
     if (!exec || !currentTopicId) return;
     setIsExecuting(true);
@@ -255,9 +255,9 @@ export function HelpStepRenderer({ className }: HelpStepRendererProps) {
     setCurrentStepResult(result);
     advanceStep(currentTopicId, exec.getContext().currentStepIndex);
     setIsExecuting(false);
-  }, [currentTopicId, advanceStep]);
+  };
 
-  const handleRetry = useCallback(async () => {
+  const handleRetry = async () => {
     const exec = executorRef.current;
     if (!exec || !currentTopicId || !currentStep) return;
     trackStepRetry(currentTopicId, currentStep.id);
@@ -265,9 +265,9 @@ export function HelpStepRenderer({ className }: HelpStepRendererProps) {
     const result = await exec.executeCurrentStep();
     setCurrentStepResult(result);
     setIsExecuting(false);
-  }, [currentTopicId, currentStep, trackStepRetry]);
+  };
 
-  const handleReset = useCallback(() => {
+  const handleReset = () => {
     if (!currentTopicId) return;
     resetTopic(currentTopicId);
     setCurrentStepResult(null);
@@ -276,7 +276,7 @@ export function HelpStepRenderer({ className }: HelpStepRendererProps) {
     startedTopicRef.current = null;
     executorLocaleRef.current = null;
     setExecutor(null);
-  }, [currentTopicId, resetTopic]);
+  };
 
   if (!currentTopic) {
     return (

@@ -1,4 +1,4 @@
-import React, {useRef, useState, useCallback, useEffect, useActionState, useOptimistic} from 'react';
+import React, {useRef, useState, useEffect, useCallback, useActionState, useOptimistic} from 'react';
 import {useEditorLogic} from '../../hooks/useEditorLogic';
 import {useEditorModals} from '../../hooks/useEditorModals';
 import {useView} from '../../hooks/useViewContext';
@@ -72,10 +72,10 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
 
     // React 19 useOptimistic for instant tag updates
     const [optimisticTags, setOptimisticTags] = useOptimistic(dirtyNote.tags ?? [], (currentTags, newTags: string[]) => newTags);
-    const handleOptimisticTagsChange = useCallback((newTags: string[]) => {
+    const handleOptimisticTagsChange = (newTags: string[]) => {
         setOptimisticTags(newTags);
         handleTagsChange(newTags);
-    }, [handleTagsChange, setOptimisticTags]);
+    };
 
     const {
         isTemplateSelectorOpen, setIsTemplateSelectorOpen,
@@ -177,13 +177,13 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
     // Next Steps drawer state
     const [isNextStepsDrawerOpen, setIsNextStepsDrawerOpen] = useState(false);
 
-    const handleOpenNextStepsDrawer = useCallback(() => {
+    const handleOpenNextStepsDrawer = () => {
         setIsNextStepsDrawerOpen(true);
-    }, []);
+    };
 
-    const handleCloseNextStepsDrawer = useCallback(() => {
+    const handleCloseNextStepsDrawer = () => {
         setIsNextStepsDrawerOpen(false);
-    }, []);
+    };
 
     // Next Steps apply path handlers
     const handleOpenPropertyEditor = useCallback((key: string, operator: string, value: string, placeholder?: string) => {
@@ -199,11 +199,11 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
     }, [dirtyNote.properties, handleUpdateProperty]);
 
     const {suggestions, removeSuggestion} = useNoteContext();
-    const handleAcceptSuggestion = useCallback((property: Property) => {
+    const handleAcceptSuggestion = (property: Property) => {
         const existing = dirtyNote.properties.find(p => p.key === property.key && p.operator === property.operator);
         void handleUpdateTextFromInspector(existing ?? null, property);
         removeSuggestion(dirtyNote.id, property);
-    }, [dirtyNote.properties, dirtyNote.id, handleUpdateTextFromInspector, removeSuggestion]);
+    };
 
     const handleRemoveProperty = useCallback((key: string) => {
         // Remove the property by setting empty value
@@ -238,17 +238,17 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
     // the rail itself opens on invocation, never by auto-open (TODO50 #4).
     const waitingCount = matches.length + replyCount;
 
-    const requestMagic = useCallback(() => {
+    const requestMagic = () => {
         if (resolveAIProvider(settings.aiProvider) === 'webllm' && settings.aiEnabled) {
             addToast('Loading local model... this may take a while.', 'info');
         }
         handleMagic();
-    }, [settings.aiProvider, settings.aiEnabled, addToast, handleMagic]);
+    };
 
-    const handleFormat = useCallback((action: FormatAction) => {
+    const handleFormat = (action: FormatAction) => {
         const editor = editorRef.current?.editor;
         if (editor && !editor.isDestroyed) applyFormat(editor, action);
-    }, []);
+    };
 
     return (
         <div className="relative flex h-full min-h-0 w-full min-w-0 flex-1 flex-col bg-[var(--app-bg)]">

@@ -123,16 +123,10 @@ export function TimelineView() {
         return evts;
     }, [notes, locationFilterId, filterRadius]);
 
-    const orderedEvents = useMemo(
-        () => [...events].sort((a, b) => a.start.getTime() - b.start.getTime()),
-        [events],
-    );
+    const orderedEvents = [...events].sort((a, b) => a.start.getTime() - b.start.getTime());
 
     const latestEvent = orderedEvents[orderedEvents.length - 1] ?? null;
-    const nextEvent = useMemo(
-        () => orderedEvents.find(event => event.start.getTime() >= Date.now()) ?? null,
-        [orderedEvents],
-    );
+    const nextEvent = orderedEvents.find(event => event.start.getTime() >= Date.now()) ?? null;
     const anchorDate = nextEvent?.start ?? latestEvent?.start ?? null;
 
     useEffect(() => {
@@ -149,7 +143,7 @@ export function TimelineView() {
     // Variant timeline-undated-lane (P1.4): notes without a parseable
     // start/end detail are invisible on the calendar by default; the
     // lane surfaces them explicitly instead of dropping them silently.
-    const uisgVariant = useMemo(() => getSelectedVariant('surface.timelineview'), []);
+    const uisgVariant = getSelectedVariant('surface.timelineview');
     const undatedNotes = useMemo(() => {
         if (uisgVariant !== 'timeline-undated-lane') return [];
         const dateKeys = ['startdatetime', 'startdate', 'start', 'starttime', 'date', 'time', 'datetime', 'begin', 'enddatetime', 'enddate', 'end', 'deadline', 'duedate', 'finish'];

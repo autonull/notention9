@@ -1,4 +1,4 @@
-import React, {useCallback, useEffect, useRef, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {findAttributeDefInTree, OntologyNode, Property} from '@notention/core';
 import {getConfidenceBucket, getConfidenceBucketLabel, getConfidenceBucketColor, type PropertyWithCalibration} from '@notention/core/extraction';
 import {recordFriction, type FrictionKind} from '@notention/core/telemetry/journal';
@@ -51,7 +51,7 @@ export function PropertyBlock({
         }
     }, [autoFocus]);
 
-    const handleSave = useCallback(() => {
+    const handleSave = () => {
         if (hasChanges) {
             onUpdate({...property, values: [localValue]});
             blockRef.current?.classList.add('property-saved');
@@ -61,20 +61,20 @@ export function PropertyBlock({
         }
         setIsEditing(false);
         setHasChanges(false);
-    }, [hasChanges, localValue, property, onUpdate]);
+    };
 
-    const handleCancel = useCallback(() => {
+    const handleCancel = () => {
         setLocalValue(property.values[0] || '');
         setIsEditing(false);
         setHasChanges(false);
-    }, [property]);
+    };
 
-    const handleChange = useCallback((value: string) => {
+    const handleChange = (value: string) => {
         setLocalValue(value);
         setHasChanges(value !== (property.values[0] || ''));
-    }, [property]);
+    };
 
-    const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
+    const handleKeyDown = (e: React.KeyboardEvent) => {
         if (e.key === 'Enter' && !e.shiftKey) {
             e.preventDefault();
             handleSave();
@@ -82,7 +82,7 @@ export function PropertyBlock({
             e.preventDefault();
             handleCancel();
         }
-    }, [handleSave, handleCancel]);
+    };
 
     const getWidget = () => {
         const attributeDef = findAttributeDefInTree(property.key, ontology);
@@ -135,12 +135,12 @@ export function PropertyBlock({
     
     const hasSourceSpan = property.sourceSpan && property.sourceSpan[0] !== undefined && property.sourceSpan[1] !== undefined;
 
-    const handleFocusSource = useCallback((e: React.MouseEvent) => {
+    const handleFocusSource = (e: React.MouseEvent) => {
         e.stopPropagation();
         if (hasSourceSpan && property.sourceSpan) {
             eventBus.emit('editor:focus-property-source', {start: property.sourceSpan[0], end: property.sourceSpan[1]});
         }
-    }, [hasSourceSpan, property.sourceSpan]);
+    };
 
     return (
         <div

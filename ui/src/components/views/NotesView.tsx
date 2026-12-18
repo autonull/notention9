@@ -100,9 +100,9 @@ export function NotesView() {
     // dimension drives rail collapsing in mode surfaces; the board
     // dimension drives Board column fit (context-aware: mobile default
     // is board-fit-columns, U9/M1).
-    const uisgVariant = useMemo(() => getSelectedVariant('surface.notesview'), []);
-    const sidebarVariant = useMemo(() => getSelectedVariant('surface.notesview', 'sidebar'), []);
-    const boardVariant = useMemo(() => getSelectedVariant('surface.notesview', 'board'), []);
+    const uisgVariant = getSelectedVariant('surface.notesview');
+    const sidebarVariant = getSelectedVariant('surface.notesview', 'sidebar');
+    const boardVariant = getSelectedVariant('surface.notesview', 'board');
     const collapseRail = sidebarVariant === 'sidebar-collapsed' && modeSurface;
     // sidebar-tabs (ADR 021): section tab bar replaces the rail in canvas modes.
     const tabsRail = sidebarVariant === 'sidebar-tabs' && modeSurface;

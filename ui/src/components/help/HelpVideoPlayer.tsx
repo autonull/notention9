@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useHelp, useHelpAnalytics } from '@/hooks';
 import { VideoPlayer, createVideoPlayer, type VideoMetadata, type VideoChapter } from '@notention/core/help';
 import { Button } from '../ui/Button';
@@ -102,43 +102,43 @@ export function HelpVideoPlayer({ className }: HelpVideoPlayerProps) {
     player.setCaptionsEnabled(captionsEnabled);
   }, [player, captionsEnabled]);
 
-  const handleMouseMove = useCallback(() => {
+  const handleMouseMove = () => {
     setShowControls(true);
     if (controlsTimeoutRef.current) clearTimeout(controlsTimeoutRef.current);
     controlsTimeoutRef.current = setTimeout(() => setShowControls(false), 3000);
-  }, []);
+  };
 
-  const togglePlay = useCallback(() => {
+  const togglePlay = () => {
     if (playing) player.pause(); else player.play();
-  }, [player, playing]);
+  };
 
-  const handleSeek = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
     const time = parseFloat(e.target.value);
     player.seek(time);
-  }, [player]);
+  };
 
-  const handleVolumeChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleVolumeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const vol = parseFloat(e.target.value);
     player.setVolume(vol);
-  }, [player]);
+  };
 
-  const toggleMute = useCallback(() => {
+  const toggleMute = () => {
     player.setMuted(!muted);
-  }, [player, muted]);
+  };
 
-  const toggleFullscreen = useCallback(() => {
+  const toggleFullscreen = () => {
     player.toggleFullscreen();
-  }, [player]);
+  };
 
-  const handleRateChange = useCallback((rate: number) => {
+  const handleRateChange = (rate: number) => {
     player.setPlaybackRate(rate);
     setShowSettings(false);
-  }, [player]);
+  };
 
-  const seekToChapter = useCallback((chapter: VideoChapter) => {
+  const seekToChapter = (chapter: VideoChapter) => {
     player.seekToChapter(chapter.id);
     setShowChapters(false);
-  }, [player]);
+  };
 
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60);

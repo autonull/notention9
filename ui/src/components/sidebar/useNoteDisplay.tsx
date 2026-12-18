@@ -69,18 +69,28 @@ export function useNoteDisplay(note: Note): NoteDisplayState {
     const isLowPriority = priority < 0.5;
     const isVeryLowPriority = priority < 0.3;
 
-    return {
+    return useMemo(() => ({
         contentPreview,
         relativeTime,
         displayProperties,
         isPublic,
         isImported,
         isPinned,
-        isTrash: false, // Set by consumer if needed
+        isTrash: false,
         priority,
         isLowPriority,
         isVeryLowPriority
-    };
+    }), [
+        contentPreview,
+        relativeTime,
+        displayProperties,
+        isPublic,
+        isImported,
+        isPinned,
+        priority,
+        isLowPriority,
+        isVeryLowPriority
+    ]);
 }
 
 /**

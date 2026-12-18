@@ -1,4 +1,4 @@
-import React, {useState, useRef, useEffect, useCallback, useMemo} from 'react';
+import React, {useState, useRef, useEffect, useMemo} from 'react';
 import {cn} from '../../utils/ui';
 
 /**
@@ -153,7 +153,7 @@ export function BaseList<T>({
         return () => resizeObserver.disconnect();
     }, []);
 
-    const handleScroll = useCallback((e: React.UIEvent<HTMLDivElement>) => {
+    const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
         const target = e.currentTarget;
         setScrollTop(target.scrollTop);
 
@@ -164,9 +164,9 @@ export function BaseList<T>({
                 onLoadMore();
             }
         }
-    }, [onLoadMore, hasMore, isLoading]);
+    };
 
-    const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
+    const handleKeyDown = (e: React.KeyboardEvent) => {
         if (selectionMode === 'none' || items.length === 0) return;
 
         let newFocusedId: string | null = focusedId ?? null;
@@ -211,9 +211,9 @@ export function BaseList<T>({
         if (newFocusedId !== focusedId) {
             onFocusChange?.(newFocusedId);
         }
-    }, [items, getKey, selectionMode, selectedIds, focusedId, onSelectionChange, onFocusChange]);
+    };
 
-    const handleItemClick = useCallback((item: T, e: React.MouseEvent) => {
+    const handleItemClick = (item: T, e: React.MouseEvent) => {
         if (selectionMode === 'none') return;
 
         const key = getKey(item);
@@ -238,11 +238,11 @@ export function BaseList<T>({
 
         onSelectionChange?.(newSelected);
         onFocusChange?.(key);
-    }, [items, getKey, selectionMode, selectedIds, focusedId, onSelectionChange, onFocusChange]);
+    };
 
-    const handleItemFocus = useCallback((item: T) => {
+    const handleItemFocus = (item: T) => {
         onFocusChange?.(getKey(item));
-    }, [getKey, onFocusChange]);
+    };
 
     // Get virtualized items
     const virtualItems = useMemo(() => {
@@ -397,7 +397,7 @@ export function ColumnList<T>({
     cellClassName = '',
     ...props
 }: ColumnListProps<T>) {
-    const renderItem = useCallback((item: T, _index: number, selected: boolean, focused: boolean) => (
+    const renderItem = (item: T, _index: number, selected: boolean, focused: boolean) => (
         <div className={cn('flex w-full', showHeaders ? 'items-center' : '')}>
             {columns.map(column => (
                 <div
@@ -419,7 +419,7 @@ export function ColumnList<T>({
                 </div>
             ))}
         </div>
-    ), [columns, showHeaders, cellClassName]);
+    );
 
     return (
         <div className="flex flex-col">

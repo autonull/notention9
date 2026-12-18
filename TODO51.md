@@ -1,7 +1,7 @@
 # Notention — TODO51: Post-look-#4 plan (successor to TODO50)
 
 **Created:** 2026-12-16 (drafted at TODO50 #45 continuation).
-**Status:** P0 complete. P2 Architecture consolidation (ActionChip) complete. P2 Context consolidation (2.10) - 7 consumers migrated. P2 Bundle/date-fns consolidation (2.9/5.5) complete. P2 React 19 concurrent (2.7) - 3 locations done. P2 Error boundaries (2.8) complete - 5 subtree boundaries with actionable fallbacks.
+**Status:** P0 complete. P2 Architecture consolidation (ActionChip) complete. P2 Context consolidation (2.10) - 7 consumers migrated. P2 Bundle/date-fns consolidation (2.9/5.5) complete. P2 React 19 concurrent (2.7) - 3 locations done. P2 Error boundaries (2.8) complete - 5 subtree boundaries with actionable fallbacks. P2 Performance optimization audit (2.12) - 38 unnecessary useMemo/useCallback removed, dead BaseEditor deleted, useNoteDisplay memoized.
 
 ---
 
@@ -568,3 +568,4 @@ pnpm --filter @notention/ui exec vitest run --coverage
 - #15 (2026-12-17): Major version upgrades (5.11) — Attempted zod v4 + ai v7 upgrades; significant breaking changes in zod v4 function schemas and ZodError types across core/eval packages. Deferred to dedicated migration; remaining on zod v3.25.76, ai v4.3.19, @ai-sdk/openai v1.3.24. 5 high vulns remain in transitive deps (sharp, jsondiffpatch) — tracked for future migration.
 - #16 (2026-12-17): P2 Test coverage expansion (5.7/2.11) — Added comprehensive unit tests for critical components: ActionChip (20 tests), Button/IconButton (32 tests), TagInput (17 tests), PropertyChip (17 tests). All tests pass. Coverage improved for critical paths.
 - #17 (2026-12-17): Test infrastructure fixes — Fixed test mocking for @notention/core dependencies, resolved vitest mock type issues, fixed ActionChip/Button ref forwarding tests, fixed TagInput fireEvent type issues. All typecheck passes individually per package.
+- #18 (2026-12-17): P2 Performance optimization audit (2.12) — Removed 38 unnecessary useMemo/useCallback from components: HelpVideoPlayer (8→0), HelpStepRenderer (6→0), PropertyBlock (5→0), BaseList (4 removed, 2 useMemo kept), TimelineView (3 removed), NotesView (3 removed), EditorManager (6 removed, 9 kept for hook deps). Added memoization to useNoteDisplay return value to fix NoteListItem React.memo effectiveness. Removed dead BaseEditor component (14 useCallback, never used). Total component useMemo/useCallback reduced from 314 to 276. All typecheck and tests pass (323 tests).
