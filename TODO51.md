@@ -1,7 +1,9 @@
-# Notention — TODO51: Post-look-#4 plan (successor to TODO50)
+# Notention — TODO51: Post-look-#4 plan (successor to TODO50) — **SUPERSEDED BY TODO52.md**
 
-**Created:** 2026-12-16 (drafted at TODO50 #45 continuation).
-**Status:** P0 complete. P2 Architecture consolidation (ActionChip) complete. P2 Context consolidation (2.10) - 7 consumers migrated. P2 Bundle/date-fns consolidation (2.9/5.5) complete. P2 React 19 concurrent (2.7) - 3 locations done. P2 Error boundaries (2.8) complete - 5 subtree boundaries with actionable fallbacks. P2 Performance optimization audit (2.12) - 38 unnecessary useMemo/useCallback removed, dead BaseEditor deleted, useNoteDisplay memoized. P2 Dead code & TODO cleanup (5.9/2.14) - 52 non-generated files cleaned of historical TODO references, lint:todos passes.
+**Created:** 2026-12-16 (drafted at TODO50 #45 continuation).  
+**Status at supersession (2026-12-18):** P0 complete. P2 Architecture consolidation (ActionChip) ✓. P2 Context consolidation (2.10) ✓. P2 Bundle/date-fns (2.9/5.5) ✓. P2 React 19 concurrent (2.7) ✓. P2 Error boundaries (2.8) ✓. P2 Performance audit (2.12) — 38 removed, BaseEditor deleted, useNoteDisplay memoized ✓. P2 Dead code/TODO cleanup (5.9/2.14) ✓. P2 Hook consolidation (5.2) ✓. P2 Token system sweep (5.2) ✓. P2 Test infra orphan journey detection ✓.
+
+> **See [TODO52.md](TODO52.md) for consolidated remaining work.** This file retained for history.
 
 ---
 

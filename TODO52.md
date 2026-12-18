@@ -1,0 +1,320 @@
+# Notention — TODO52: Post-P2 Architecture Consolidation Plan
+
+**Created:** 2026-12-18 (successor to TODO51).  
+**Status:** P0 complete. P2 Architecture consolidation (ActionChip) ✓. P2 Context consolidation (2.10) ✓. P2 Bundle/date-fns (2.9/5.5) ✓. P2 React 19 concurrent (2.7) ✓. P2 Error boundaries (2.8) ✓. P2 Performance audit (2.12) — 38 useMemo/useCallback removed, BaseEditor deleted, useNoteDisplay memoized. P2 Dead code/TODO cleanup (5.9/2.14) ✓. P2 Hook consolidation (5.2) ✓. P2 Token system sweep (5.2) ✓. P2 Test infra orphan journey detection ✓.
+
+---
+
+## 1. Mission
+
+Ship a performant, well-tested, demonstrable notebook-parity experience.
+
+- **Performance**: ≤50 useMemo/useCallback; bundle ≤305 KB gzipped; CI-gated budgets.
+- **Testing**: `pnpm verify:all` single command; critical paths 100%; UI components 80%; flake <1%.
+- **Demonstrability**: Showcase gallery auto-current; demo video reliable; journeys trustworthy.
+- **Architecture**: Single `useNoteContext` for all note-scoped state; property editors migrated; no duplicate tokens.
+
+---
+
+## 2. Priority Tiers & Dependency Graph
+
+```
+P2-COMPLETE (done in TODO51)
+├─ ActionChip unification (2.3)
+├─ Context consolidation — 11→1 providers (2.10)
+├─ Bundle/date-fns single entry (2.9/5.5)
+├─ React 19 concurrent features (2.7)
+├─ Error boundaries — 5 subtree (2.8)
+├─ Performance audit — 38 removed (2.12)
+├─ Dead code/TODO cleanup (5.9/2.14)
+├─ Hook consolidation — useMatches/NextSteps/OntologyMatching→useNoteContext (5.2)
+├─ Token system sweep — single source in theme.css (5.2)
+└─ Test infra — orphan journey detection (5.1/2.2)
+
+P2-REMAINING (this plan)
+├─ P2a: Context finish — property editors, other selectors → useNoteContext
+├─ P2b: Perf audit finish — useMemo/useCallback 258→≤50
+├─ P2c: Test coverage — critical 100%, UI 80%, flake <1%
+├─ P2d: Bundle CI — vite-bundle-analyzer + bundlesize gate
+├─ P2e: Toolchain — verify:all single command, TS 7.x verbatimModuleSyntax
+├─ P2f: CI/CD — verify.yml 7 enhancements validated, nightly perf budgets gated
+├─ P2g: Major upgrades — zod v4, ai v7, marked 18, commander 15, glob 15, @noble/*
+├─ P2h: DX — pnpm dev, Storybook docs, KitGallery
+
+P1 (post positive look-#4 verdict)
+├─ 4.1 Motion polish — micro-interactions, stagger, scroll parallax
+├─ 4.2 Paper-cuts — bare glyphs→chips, HelpSearch 3-col, Settings hover, Empty CTAs, Toast gap
+├─ 4.3 Demonstrability — scene() helper, gallery auto-build, demo video capture/stitch, flake dashboard
+└─ 4.4 A11y — HelpSearch roving tabindex, CommandPalette aria-live, MapPicker focus trap, ExtractionStatusBadge icon+text
+
+P3 (nice to have)
+├─ 10.1 Code quality — ESLint React 19 rules, import sorting, unused imports, naming, JSDoc
+├─ 10.2 Testing infra — visual regression, a11y CI, mutation testing, contract testing, load/chaos
+├─ 10.3 Documentation — API docs (typedoc), ADRs, component catalog, changelog automation, releases
+├─ 10.4 Observability — structured logging (pino), error tracking (Sentry), perf marks, bundle timeline, dep graph, web-vitals
+├─ 10.5 Architecture hardening — plugin sandbox, strategy serialization, offline-first, multi-device sync, E2E encryption, capability security
+└─ 10.6 Package publishing — @notention/core npm, @notention/ui lib build, CLI binary (npm/GH releases), Docker, Homebrew
+
+Key dependencies:
+- P2a → P2c (property editors need tests)
+- P2b → P2d (perf audit enables meaningful bundle analysis)
+- P2e → all P2 (verify:all unblocks fast iteration)
+- P2g → P2h (upgrades may affect DX)
+- P1 blocked on look-#4 verdict
+```
+
+---
+
+## 3. P2-REMAINING Work Streams
+
+### 3.1 P2a: Context Finish — Property Editors & Selectors → useNoteContext
+**Target:** All note-scoped state via single `useNoteContext(noteId)`.
+
+| Component | Current | Target |
+|-----------|---------|--------|
+| `PropertyEditor` / `PropertyEditorMobile` | `useMatches`, `useNextSteps`, `useOntologyMatching` direct | `useNoteContext()` |
+| `UnifiedSelector` | `useNoteContext().selectors` ✓ | Done |
+| `NoteContextRail` | `useNoteContext().matches` ✓ | Done |
+| `EditorManager` | `useNoteContext().nextSteps` ✓ | Done |
+| `FeedbackWidgetWithNote` | `useNoteContext().liveContext` ✓ | Done |
+| `ErrorDisplay` | `useNoteContext().errors` ✓ | Done |
+| Property widgets (`BasePropertyWidget`, etc.) | Local state | Migrate suggestion add/remove to context |
+| `useMatches` hook | Standalone | Remove after migration |
+| `useNextSteps` hook | Standalone | Remove after migration |
+| `useOntologyMatching` hook | Standalone | Keep (pure computation), but expose via context |
+
+**Exit:** `grep -r "useMatches\|useNextSteps\|useOntologyMatching" ui/src --include="*.tsx" | grep -v "test\|generated\|NoteContext"` → 0 (except NoteContext implementation).
+
+### 3.2 P2b: Perf Audit Finish — useMemo/useCallback ≤50
+**Current:** ~258 across components (down from 314).  
+**Target:** ≤50 with measurable benefit each.
+
+| Area | Count | Action |
+|------|-------|--------|
+| `contexts/` | 34 | `NoteContext` dominates — audit each memo; keep only stable refs |
+| `editor/` | 27 | `EditorManager` 9 kept for hook deps; profile `EditorContent`, `PropertyEditor` |
+| `settings/` | 26 | `SettingsWizard`, `LabelsTab` — remove unnecessary memos |
+| `editors/` | 20 | `PropertyEditor`, `DescribeItComposer` — profile |
+| `help/` | 17 | `HelpSearch`, `HelpInteractiveDemo` — keep only search debounce |
+| `views/` | 6 | `TimelineView`, `NotesView`, `NetworkView` — profile |
+| `note/` | 6 | `NoteContextRail` — verify `receiptTimelineFor` memo needed |
+
+**Method:** Remove memo, measure render count in dev; restore only where measurable benefit.  
+**Exit:** `grep -r "useMemo\|useCallback" ui/src --include="*.tsx" | grep -v test | wc -l` → ≤50.
+
+### 3.3 P2c: Test Coverage — Critical 100%, UI 80%, Flake <1%
+**Current:** 361 components, 33 test files (~9% coverage).  
+**Target:**
+
+| Area | Current | Target | Method |
+|------|---------|--------|--------|
+| `Button`/`IconButton`/`ActionChip` | Unit exist | 100% variants/sizes | Extend existing |
+| `DetailChips`/`TagInput`/`PropertyChip` | Tests added ✓ | 80% | Extend |
+| `NoteContextRail` sections | No tests | 80% | Render each section |
+| `CommandPalette` actions | No tests | 80% | Keyboard + click paths |
+| `HelpSystem` guided flows | 42/42 ✓ | 100% | Maintain |
+| Journeys (37 specs) | All green | Flake <1% | P2e infra fixes |
+
+**Exit:** `pnpm --filter @notention/ui exec vitest run --coverage` → critical paths 100%, UI components 80%; `pnpm test:e2e` flake rate <1% over 20 runs.
+
+### 3.4 P2d: Bundle CI — vite-bundle-analyzer + bundlesize Gate
+**Current:** Scripts exist (`build:analyze`, `bundlesize`), CI not gated.  
+**Target:**
+
+| Tool | Integration |
+|------|-------------|
+| `vite-bundle-analyzer` | `pnpm build:analyze` → JSON report on every PR |
+| `bundlesize` | CI gate: `main` bundle ≤305 KB gzipped (fail on +5%) |
+| `source-map-explorer` | PR check: diff vs main, fail on >5% increase |
+
+**Exit:** `pnpm build:analyze` produces report; `pnpm --filter @notention/ui exec bundlesize` passes; verify.yml includes both.
+
+### 3.5 P2e: Toolchain — verify:all Single Command + TS 7.x
+**Current:** `verify:all` script defined but not validated as single command.  
+**Target:**
+
+| Item | Action |
+|------|--------|
+| `pnpm verify:all` | Lint→typecheck→units→optimize→uisg-check→journeys (serial chunks); one command |
+| TypeScript 7.x | All packages on 7.x ✓; enable `verbatimModuleSyntax` in all tsconfigs |
+| Import sorting | Add `eslint-plugin-import` with `import/order` (when typescript-eslint supports TS 7.x) |
+| Unused exports | Add `eslint-plugin-unused-imports` (blocked on TS 7.x support) |
+| Consistent naming | Add `eslint-plugin-unicorn` (blocked) |
+| JSDoc consistency | Add `eslint-plugin-jsdoc` (blocked) |
+
+**Exit:** `pnpm verify:all` runs green on clean main; `verbatimModuleSyntax` enabled.
+
+### 3.6 P2f: CI/CD — verify.yml Validated + Nightly Perf Budgets Gated
+**Current:** `.github/workflows/verify.yml` (8 jobs) + `nightly.yml` created.  
+**Target:**
+
+| Enhancement | Location | Status |
+|-------------|----------|--------|
+| Bundle size gate | verify.yml | Add `pnpm --filter @notention/ui exec bundlesize` step |
+| Security audit | verify.yml | Add `pnpm security:audit` step ✓ |
+| Type safety gate | verify.yml | Add `pnpm typecheck:all` step ✓ |
+| Coverage reporting | verify.yml | Upload `coverage/` artifact; enforce ≥80% critical |
+| Dependency check | verify.yml | Add `pnpm deps:check` step ✓ |
+| Matrix shard parallelization | nightly.yml | 4 shards; verify `--skip-cached` works |
+| Flake detection | nightly.yml | Track flaky tests across runs; `pnpm test -- --retry=0` |
+| Perf budget browser | nightly.yml | `pnpm perf:budget` on every nightly; fail on regression |
+
+**Exit:** All 8 verify.yml jobs + gate pass on clean PR; nightly.yml perf budget fails on regression.
+
+### 3.7 P2g: Major Version Upgrades
+**Current:** Deferred in TODO51 #15.  
+**Target:**
+
+| Package | Current | Latest | Risk | Coordination |
+|---------|---------|--------|------|--------------|
+| `zod` | 3.25.76 | 4.6.7 | High | Core/optimize/cli together; schema migration |
+| `marked` | 4.3.0 | 18.4.2 | High | CLI only; preview rendering |
+| `ai` (ui) | 4.3.19 | 7.1.7 | Medium | `@ai-sdk/openai` 1.x→4.x; verify streaming |
+| `ai` (cli) | 4.0.0 | 7.1.7 | Medium | Same |
+| `commander` (optimize) | 11.1.0 | 15.1.0 | Low | CLI only |
+| `commander` (cli) | 10.0.1 | 15.1.0 | Low | CLI only |
+| `glob` | 13.0.6 | 15.0.5 | Low | Breaking: `glob.sync` removed |
+| `undici` | 6.29.1 | 8.14.1 | Low | Node fetch impl |
+| `@noble/ciphers` | 1.3.0 | 2.5.0 | Medium | Core crypto; test encryption |
+| `@noble/hashes` | 2.2.0 | 2.5.0 | Low | Core hashing |
+| `better-sqlite3` | 13.1.1 | 13.2.0 | Low | Native rebuild |
+| `@tiptap/*` | 3.33.0 | 3.35.2 | Low | Patch-level; safe |
+| `@playwright/test` | 1.65.2 | 1.66.0 | Low | Test runner |
+| `storybook` | 11.0.2 | 11.0.6 | Low | Dev only |
+| `react-router-dom` | 7.15.0 | 7.18.7 | Low | Patch-level |
+| `@typescript-eslint/*` | 8.74.0 | 8.76.0 | Low | Lint only |
+
+**Exit:** All upgrades complete; no breaking regressions; 5 high vulns (sharp, jsondiffpatch) resolved.
+
+### 3.8 P2h: Developer Experience
+**Target:**
+
+| Improvement | Detail |
+|-------------|--------|
+| `pnpm dev` starts all workspaces | Single command for full stack |
+| Hot reload for core changes | `tsup --watch` + Vite HMR |
+| Storybook auto-docs | `@storybook/addon-docs` configured |
+| Component playground | `ui/src/dev/KitGallery.tsx` expand |
+| Debug logging | `localStorage.debug` pattern |
+| Time-travel debugger | `ui/src/dev/TimeTravelDebugger.tsx` integrate |
+| Profiler marks | `performance.mark` in critical paths |
+
+**Exit:** `pnpm dev` works; Storybook builds with docs; KitGallery has >10 components.
+
+---
+
+## 4. P1 Work (Blocked on Look-#4 Verdict)
+
+### 4.1 Motion Polish (2.0)
+| Slice | Scope | Exit |
+|-------|-------|------|
+| 4.1.1 | Micro-interactions: press/tap ripple, hover→focus ring parity, 150ms base transition, reduced-motion | `uisg check` OK; showcase 48/48; no INP regression |
+| 4.1.2 | Staggered list animations (FLIP); rail expand/collapse spring; modal enter/exit | `prefers-reduced-motion` disables all; TTI/INP budgets hold |
+| 4.1.3 | Scroll-linked parallax for board/grid (opt-in); timeline scrub preview | Perf lane green; setting persisted |
+| 4.1.4 | Demo video recapture + stitch | `demo-video-capture` + `demo-video-stitch` projects green |
+
+### 4.2 Paper-Cuts (2.1)
+| Item | Fix | Gate |
+|------|-----|------|
+| App top-bar tools (Aa/rail/kebab) — bare h-8 glyphs | Secondary chips at rest (same tokens) or tertiary if global chrome | showcase `settings-*` frames |
+| HelpShortcutCard icon column — 3-col grid misaligned | Icon chip column with fixed width; text wraps | showcase `help` frame |
+| Settings tabs (18) — no hover state | Subtle hover bg from token; active tab keeps accent bar | showcase `settings-*` frames |
+| Empty-state CTA buttons — inconsistent primary/ghost | Unified: primary for main CTA, secondary for alternatives | journeys `empty-state-*` |
+| Toast gap prop uses px runtime value | Convert to rem at use-site | typecheck + visual parity |
+
+### 4.3 Demonstrability Hardening (2.4)
+| Task | Exit |
+|------|------|
+| Showcase scene parameterization — `scene(name, setup, shots[])` helper | New scenes in ≤20 lines |
+| Gallery index auto-build on every showcase run | `build-index.mjs` wired into `pnpm verify` |
+| Demo video: capture + stitch as separate CI jobs | Avoids ENOENT interleaving |
+| Journey flake autopsy dashboard | `test-results/` → JSON → `strobe` insights; tag flakes `flaky:` |
+
+### 4.4 Accessibility Completeness (2.5)
+| Surface | Gap | Fix |
+|---------|-----|-----|
+| `HelpShortcutCard` | Keyboard nav in 3-col grid | `roving-tabindex` pattern |
+| `CommandPalette` | Screen-reader announcement on filter change | `aria-live` region |
+| `MapPickerModal` | Focus trap + landmark roles | `role=dialog`, `aria-modal` |
+| `ExtractionStatusBadge` | Color-only state (green/amber/red) | Add icon + text label |
+
+---
+
+## 5. Acceptance Criteria (Definition of Done)
+
+| Stream | Criteria |
+|--------|----------|
+| **P2a Context** | 0 `useMatches`/`useNextSteps`/`useOntologyMatching` outside NoteContext; property editors migrated |
+| **P2b Perf** | `useMemo`/`useCallback` ≤50 total; measurable benefit each |
+| **P2c Coverage** | Critical paths 100%; UI components 80%; journey flake <1% over 20 runs |
+| **P2d Bundle** | `vite-bundle-analyzer` report on every PR; `bundlesize` ≤305 KB gzipped; fail on +5% |
+| **P2e Toolchain** | `pnpm verify:all` single command green; `verbatimModuleSyntax` enabled |
+| **P2f CI/CD** | All 8 verify.yml jobs + gate pass; nightly perf budget fails on regression |
+| **P2g Upgrades** | All major upgrades complete; no breaking regressions; 0 high vulns |
+| **P2h DX** | `pnpm dev` works; Storybook docs; KitGallery >10 components |
+| **P1 Motion** | `prefers-reduced-motion` disables all; INP ≤30ms; showcase 48/48 no regression |
+| **P1 Paper-cuts** | 0 bare-glyph controls in showcase; all CTAs chip-language |
+| **P1 Demonstrability** | Demo video capture+stitch green; gallery auto-current; flake dashboard |
+| **P1 A11y** | axe 10/10 all showcase frames; guided-help 42/42; next-steps-a11y 4/4 |
+
+---
+
+## 6. Verification Commands
+
+```sh
+# P2a Context finish
+grep -r "useMatches\|useNextSteps\|useOntologyMatching" ui/src --include="*.tsx" | grep -v "test\|generated\|NoteContext"
+
+# P2b Perf audit
+grep -r "useMemo\|useCallback" ui/src --include="*.tsx" | grep -v test | wc -l
+
+# P2c Test coverage
+pnpm --filter @notention/ui exec vitest run --coverage
+pnpm --filter @notention/ui exec playwright test --project=journeys --retries=0 --reporter=list
+
+# P2d Bundle CI
+pnpm build:analyze
+pnpm --filter @notention/ui exec bundlesize
+
+# P2e Toolchain
+pnpm verify:all
+
+# P2f CI/CD
+# Push to main; watch verify.yml + nightly.yml
+
+# P2g Upgrades
+pnpm audit --audit-level=high
+pnpm outdated --recursive
+
+# P2h DX
+pnpm dev
+pnpm --filter @notention/ui exec storybook build
+
+# P1 checks (post verdict)
+grep -r "useTransition\|useDeferredValue\|useOptimistic\|useActionState" ui/src --include="*.tsx"
+grep -r "ErrorBoundary" ui/src/components --include="*.tsx" | grep -v "export\|import"
+pnpm --filter @notention/ui exec playwright test --config test/playwright.config.ts --project=showcase --workers=1
+```
+
+---
+
+## 7. Carried Context (from TODO50/TODO51)
+
+- **Provider preference**: smallest model first, Gemini opt-in only (TODO49 #101).
+- **Gate-3 items** (§4 TODO50): unchanged — P2.3 skeleton-fallback import, TODO41 waiver accelerants, 864-note corpus, README2, Tier 0–3 kernel gaps (graph modelling allowed).
+- **Latency baseline** (§1.6): n=1 seeded; real-user sessions needed before claim.
+- **Decision-1 resolver keep**: grep obligation at context/profile continuations.
+- **Decision-5 layout-fixed residual**: control reachable in 390px journey.
+- **TS strict flags**: exactOptionalPropertyTypes, noUncheckedIndexedAccess, noImplicitReturns, noFallthroughCasesInSwitch, noImplicitOverride, noPropertyAccessFromIndexSignature enabled.
+
+---
+
+## 8. Continuation Log
+
+- #21 (2026-12-18): P2 Context consolidation — SelectorRegistryProvider removed; selectors integrated into NoteProvider.
+- #22 (2026-12-18): P2 Test infra — Orphan journey detection added to `uisg check`.
+- #23 (2026-12-18): P2 Token sweep — Semantic colors consolidated in theme.css; palette.css cleaned.
+- #24 (2026-12-18): P2 Context finish — Legacy provider tree removed from UIProvider.
+- #25 (2026-12-18): P2 Hook consolidation — useMatches/NextSteps/OntologyMatching → useNoteContext.
+- #26 (2026-12-18): P2 Perf audit — EditorManager migrated to NoteContext nextSteps/skillApproval.
+- **TODO52 drafted** — This plan consolidates all remaining work.
