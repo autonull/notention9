@@ -1,7 +1,7 @@
 /**
  * Strategy/profile context provider.
  * Seam-strategy resolution (useSeamStrategy/useResolvedStrategy) was
- * archived in TODO49 §1.3: 0 shipped consumers, and the shipped variant
+ *
  * path is useSurfaceVariant below. Profile config (active profile,
  * overrides, manual mode) stays for ProfileSettings.
  */

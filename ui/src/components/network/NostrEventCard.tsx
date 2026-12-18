@@ -50,7 +50,7 @@ export function NostrEventCard({
         setActiveView('notes');
     };
 
-    // Icon chips ride the property-chip row (TODO50 §2.27), right-aligned;
+    // Icon chips ride the property-chip row, right-aligned;
     // ActionChip so they read as chips, not bare glyphs (§2.15
     // intent). Bare events (no chips) keep the action row below the body.
     const actions = (

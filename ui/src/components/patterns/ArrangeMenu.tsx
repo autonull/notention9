@@ -34,7 +34,7 @@ export function ArrangeMenu({
         if (!isOpen) return;
         // Outside-close on click, not pointerdown: a guided tour's Continue
         // click (help overlay) must not close the dialog before the
-        // executor's layout click runs (TODO46 #35 probe). Registration is
+        // executor's layout click runs. Registration is
         // deferred one macrotask so the opening click itself — which may
         // still be bubbling to document when this effect runs — cannot
         // immediately close the dialog it just opened.

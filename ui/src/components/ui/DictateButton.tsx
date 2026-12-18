@@ -10,9 +10,9 @@ interface DictateButtonProps {
 }
 
 /**
- * Dictation toggle (TODO50 §2.0 slice 3). Renders nothing where the
+ * Dictation toggle (Renders nothing where the
  * browser has no speech recognition — never a stub affordance.
- * Resting state is a secondary chip (TODO50 §2.31), like the other
+ * Resting state is a secondary chip (like the other
  * editor-header tools; in the first-note capture field it reads as
  * an inset chip button.
  */

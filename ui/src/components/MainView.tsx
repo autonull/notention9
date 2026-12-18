@@ -10,7 +10,7 @@ import {NotesView} from './views/NotesView';
 import {HelpDisabledNotice} from './views/HelpDisabledNotice';
 import {useHelp} from '../hooks/useHelp';
 
-// Topics whose steps act on the settings view (TODO46 #36): the help
+// Topics whose steps act on the settings view: the help
 // overlay mounts that view underneath instead of the notes view.
 const SETTINGS_TOPIC_IDS = new Set([
     'agent-capabilities',
@@ -69,7 +69,7 @@ export function MainView({loading = false}: MainViewProps) {
         if (!settings.helpEnabled) {
             return <HelpDisabledNotice/>;
         }
-        // Overlay mount (TODO46 #33, settings #36): guided topic steps
+        // Overlay mount: guided topic steps
         // act on shipped views, so the topic's view stays mounted
         // underneath the help panel and executor targets remain in the
         // document. Settings topics mount the settings view embedded

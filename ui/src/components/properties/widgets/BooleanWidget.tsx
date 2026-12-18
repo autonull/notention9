@@ -2,7 +2,7 @@ import React from 'react';
 import type {WidgetProps} from './types';
 import {PropertyWidgetWrapper, useBasePropertyWidget} from './BasePropertyWidget';
 
-/** Boolean attribute widget (TODO46 §3.6): value serializes as 'true'/'false'
+/** Boolean attribute widget (value serializes as 'true'/'false'
  *  to stay within the string-valued WidgetProps contract. */
 export function BooleanWidget({
     value,

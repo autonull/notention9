@@ -46,7 +46,7 @@ export interface Dictation {
 }
 
 /**
- * Browser speech-recognition dictation (TODO50 §2.0 slice 3).
+ * Browser speech-recognition dictation 
  * Unsupported browsers report `supported: false` so callers hide the
  * control entirely; final transcripts go to `onText`, interim results
  * are not inserted.

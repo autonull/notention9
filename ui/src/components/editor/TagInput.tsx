@@ -51,7 +51,7 @@ export function TagInput({
         onChange(tags.filter((tag) => tag !== tagToRemove));
     };
 
-    // No blur-collapse (TODO46 #36): the input stays until Enter commits
+    // No blur-collapse: the input stays until Enter commits
     // or Escape collapses, so defocusing (e.g. clicking away) never
     // unmounts a half-typed tag.
 

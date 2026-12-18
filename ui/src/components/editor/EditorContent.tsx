@@ -67,7 +67,7 @@ export function EditorContent({
     readOnly = false,
 }: EditorContentProps) {
     const activeMetaphor = metaphorMapper.mapToMetaphor(dirtyNote);
-    // Voice capture (TODO50 §2.0 slice 3): dictated phrases insert at
+    // Voice capture: dictated phrases insert at
     // the editor cursor; the button hides where unsupported.
     const insertDictation = (text: string) => {
         const editor = editorRef.current?.editor;

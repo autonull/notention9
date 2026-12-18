@@ -78,7 +78,7 @@ export function MatchItem({
     const displayValues = (values: string[]): string =>
         humanizedValues ? formatPropertyValues(values) : values.join(', ');
     const score = Math.round(result.score * 100);
-    // Quiet row (TODO50 §2.3 slice 2): collapsed card is title + one-line
+    // Quiet row: collapsed card is title + one-line
     // why + primary action; score/direction/author, chips, conflicts, and
     // missing/assumed detail live behind the explanation disclosure.
     const why = result.summary || result.matches[0]?.reason;
@@ -88,11 +88,11 @@ export function MatchItem({
         note.author && !isLocal ? `${note.author.slice(0, 8)}…` : undefined,
     ].filter(Boolean).join(' · ');
     const correctItems = result.unmet?.length ? result.unmet : result.missing?.map(p => ({key: p.key, reason: `Missing property: ${p.key}`})) ?? [];
-    // Strength bar (TODO50 #23): the standard "Matched X of Y requirements"
+    // Strength bar: the standard "Matched X of Y requirements"
     // summary becomes segmented ticks; the sentence stays sr-only.
     const matchedCount = result.scoreBreakdown?.matched ?? result.matches.length;
     const requiredCount = result.scoreBreakdown?.required ?? matchedCount + (result.missing?.length ?? 0);
-    // Match actions are uniform icon-only chips (TODO50 §2.14):
+    // Match actions are uniform icon-only chips:
     // completeness lives in the ticks above, not in button color.
     const standardSummary = why?.startsWith('Matched ');
     const missingKeys = (result.unmet?.map(item => item.key) ?? result.missing?.map(prop => prop.key) ?? []).filter(Boolean);
@@ -116,7 +116,7 @@ export function MatchItem({
             data-uisg-variant={uisgVariant ?? undefined}
             data-uisg-value-variant={valueVariant ?? undefined}
         >
-            {/* Actions ride the title row (TODO50 §2.26): no separate
+            {/* Actions ride the title row  (no separate
                 action row, so collapsed cards are title + strength only.
                 Follow-through verbs keep their own row below. */}
             <div>

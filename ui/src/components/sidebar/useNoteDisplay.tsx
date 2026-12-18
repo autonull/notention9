@@ -182,7 +182,7 @@ export function getNoteItemClasses(
 }
 
 export function getPropertyBadgeClasses(isSelected: boolean): string {
-    // Quiet text, not a boxed chip (TODO50 #3): metadata reads as a faint
+    // Quiet text, not a boxed chip: metadata reads as a faint
     // suffix to the preview line, brightening only on row hover/selection.
     return `
         inline-block max-w-[9.375rem] truncate whitespace-nowrap text-ui-xs font-medium transition-colors

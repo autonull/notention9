@@ -96,7 +96,7 @@ export function ProfileSettings() {
                 </button>
                 <p data-testid="strategy-overrides-inert-note" className="pl-4 text-ui-sm text-[var(--app-muted)]">
                     Inert: no shipped surface reads strategy overrides yet, so these controls are
-                    disabled until a resolver consumer exists (#52, TODO49 decision 2).
+                    disabled until a resolver consumer exists 
                 </p>
 
                 {showOverrides && (

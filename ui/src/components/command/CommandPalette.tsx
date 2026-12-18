@@ -44,7 +44,7 @@ function getCategoryInfo(category?: string) {
     return CATEGORIES.find(c => c.id === category) ?? CATEGORIES[CATEGORIES.length - 1]!;
 }
 
-// Per-action mnemonics (TODO50 §2.16): category icons repeat on every
+// Per-action mnemonics: category icons repeat on every
 // row, so familiar commands carry their own icon; unknown ids fall
 // back to their category icon.
 const ACTION_ICONS: Record<string, LucideIcon> = {

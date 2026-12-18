@@ -24,7 +24,7 @@ export function DropdownMenu({trigger, items, align = 'right', className = ''}: 
     // Click (not mousedown) close, deferred by a macrotask: a tour's
     // Continue click must reach the executor's item click during React
     // dispatch before this closes the menu, and the opening click's own
-    // bubble must not close the just-opened menu (TODO46 #36, cf. #35).
+    // bubble must not close the just-opened menu.
     useEffect(() => {
         if (!isOpen) return;
         const handleClickOutside = (event: MouseEvent) => {

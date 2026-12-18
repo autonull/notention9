@@ -235,7 +235,7 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
     });
 
     // Attention badge counts only waiting items (matches + replies);
-    // the rail itself opens on invocation, never by auto-open (TODO50 #4).
+    // the rail itself opens on invocation, never by auto-open.
     const waitingCount = matches.length + replyCount;
 
     const requestMagic = () => {

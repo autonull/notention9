@@ -180,7 +180,7 @@ export function useNostrEvents(
             // the relay has answered: end loading now and let live events
             // stream in via subscriptions. Waiting out loadingTimeoutMs
             // after this point left the network/explore feed on its
-            // skeleton for a guaranteed 10s past the answer (TODO47 #43);
+            // skeleton for a guaranteed 10s past the answer;
             // the timeout remains below only as a backstop.
             setIsLoading(false);
             console.log('[useNostrEvents] subscription created, loading cleared; timeout backstop:', loadingTimeoutMs);

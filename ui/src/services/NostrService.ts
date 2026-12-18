@@ -16,7 +16,7 @@ export interface NostrIdentity {
 const logger = Logger.getInstance();
 
 /** Append a contact to the author's kind-3 event. Explicit-arg (#52,
- *  TODO49 decision 7): the caller supplies the identity it already
+ * the caller supplies the identity it already
  *  derives, so no singleton has to be kept in sync from Settings. */
 export async function addContact(identity: NostrIdentity, newPubkey: string): Promise<void> {
     const { privkey, pubkey } = identity;

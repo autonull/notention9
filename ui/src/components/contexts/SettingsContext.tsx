@@ -33,7 +33,7 @@ export function SettingsProvider({
 
     // No settings-driven syncs here (#52): help locale derives solely
     // from the shipped i18n selector (useI18n + boot localStorage —
-    // TODO49 decision 3), and addContact takes its identity explicitly
+    // and addContact takes its identity explicitly
     // from the calling hook (decision 7).
 
     // Populate with default ontology on first run

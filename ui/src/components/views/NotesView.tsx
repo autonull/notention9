@@ -140,7 +140,7 @@ export function NotesView() {
         setSelectedNoteId(note.id);
     };
 
-    // Empty-notebook capture (TODO50 §2.0): typing here creates the
+    // Empty-notebook capture: typing here creates the
     // first note directly — notebook parity for a new user.
     const [captureText, setCaptureText] = useState('');
     const submitCapture = () => {
@@ -151,12 +151,12 @@ export function NotesView() {
         setCaptureText('');
         setSelectedNoteId(note.id);
     };
-    // Voice capture (TODO50 §2.0 slice 3): dictated phrases append to
+    // Voice capture: dictated phrases append to
     // the typed capture text; the button hides where unsupported.
     const appendCapture = (text: string) =>
         setCaptureText(prev => (prev.trim() ? `${prev.trimEnd()} ${text}` : text));
 
-    // Map capture (TODO46 #30): MapView dispatches `drop-pin` with the
+    // Map capture: MapView dispatches `drop-pin` with the
     // clicked/center coordinates; create a located note and open it so
     // the user can title it (same empty-title start as createNote).
     useEffect(() => {

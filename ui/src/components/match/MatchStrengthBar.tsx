@@ -12,7 +12,7 @@ interface MatchStrengthBarProps {
 }
 
 /**
- * Relative match strength as segmented ticks (TODO50 #23): one tick per
+ * Relative match strength as segmented ticks (one tick per
  * requirement, filled = met. Caps at MAX_SEGMENTS with proportional fill;
  * the exact count stays in the accessible label and fraction text.
  */

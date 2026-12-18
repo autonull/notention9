@@ -55,7 +55,7 @@ export function SettingsView({embedded = false}: {embedded?: boolean} = {}) {
     const selectTab = (id: SettingsTab) => {
         setShowWizard(false);
         setSettingsTab(id);
-        // Embedded under the help overlay (TODO46 #36): switching the
+        // Embedded under the help overlay: switching the
         // main view would unmount the tour, so only the tab changes.
         if (!embedded) setActiveView('settings');
     };

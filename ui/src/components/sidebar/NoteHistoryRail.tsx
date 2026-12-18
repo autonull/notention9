@@ -60,7 +60,7 @@ export function NoteHistoryRail({
     onDelete,
     className,
 }: NoteHistoryRailProps) {
-    // Notebook parity (TODO50 #3): arrange + section tabs sit behind one
+    // Notebook parity: arrange + section tabs sit behind one
     // View disclosure — session state only, no settings key. A non-All
     // section starts expanded so the active filter stays visible.
     const [viewOpen, setViewOpen] = useState(() => section !== 'all');

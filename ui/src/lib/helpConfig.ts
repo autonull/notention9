@@ -27,7 +27,7 @@ const isBrowser = typeof window !== 'undefined';
 // generates both catalogues from core at dev/build). Only 'es'
 // localizes; every other UI language falls back to English help
 // (per-topic EN fallback inside the loader). The UI language source is
-// the shipped i18n selector only (#52, TODO49 decision 3): boot reads
+// the shipped i18n selector only: boot reads
 // localStorage `notention-language`, useI18n.handleSetLanguage syncs
 // switches — settings.language never drives the help locale.
 export const HELP_LOCALES = ['en', 'es'] as const;

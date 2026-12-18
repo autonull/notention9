@@ -27,7 +27,7 @@ export function DescribeItComposer({isOpen, onClose, onApply, ontology, placehol
     const [text, setText] = useState('');
     const announce = useAnnounce();
     const textareaRef = useRef<HTMLTextAreaElement>(null);
-    // Variant gate (TODO46 §3.3 Capture): contextual-hint renders
+    // Variant gate: contextual-hint renders
     // ontology-derived hint chips; every other selection keeps the
     // static empty-state hint (static-hint baseline).
     const composerVariant = useSurfaceVariant('surface.describeitcomposer');
@@ -182,7 +182,7 @@ export function DescribeItComposer({isOpen, onClose, onApply, ontology, placehol
                                             className="w-full rounded-lg border border-[var(--app-line)] bg-[var(--app-surface)] px-2 py-1 text-xs text-[var(--app-text)] focus:border-[var(--app-accent-line)] focus:outline-none"
                                         />
                                     </div>
-                                    {/* Accept/Reject are secondary icon chips (TODO50 §2.27),
+                                    {/* Accept/Reject are secondary icon chips (,
                                         same language as match/feed chips; accept keeps the
                                         success tint so the verdict stays readable. */}
                                     <div className="flex items-center gap-1">

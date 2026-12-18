@@ -46,7 +46,7 @@ interface NoteContextRailProps {
 
 type RailSectionId = 'next' | 'matches' | 'replies';
 
-/** Expanding sections (TODO50 §2.3): every top-level item stays
+/** Expanding sections (every top-level item stays
  *  visible as a header; drill-down is selective per section.
  *  Chat is not a section body — it is a summary row opening a
  *  modal, so the conversation gets full width. */

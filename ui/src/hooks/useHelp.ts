@@ -73,7 +73,7 @@ export function useHelp(): UseHelpReturn {
       setCategories(helpEngine.getCategories());
     };
     refresh();
-    // Mid-tour locale switch (#52, TODO49 decision 9): the catalogue
+    // Mid-tour locale switch: the catalogue
     // change clears the loader cache, so the open topic must be reloaded
     // (new locale, EN fallback inside the loader) and topics refreshed
     // again once its steps land — otherwise the renderer only ever sees

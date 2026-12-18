@@ -184,7 +184,7 @@ export const NoteListItem = React.memo(({
                 </p>
                 <div className={cn(
                     'mt-0.5 flex min-w-0 items-center gap-1.5 transition-opacity',
-                    // Row metadata is hover/focus-revealed on desktop (TODO50 #3);
+                    // Row metadata is hover/focus-revealed on desktop;
                     // touch rows and Trash rows keep it visible but quiet.
                     !isMobile && !isTrash && 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100',
                 )}>
@@ -234,7 +234,7 @@ export const NoteListItem = React.memo(({
                         className={cn(
                             'p-1',
                             // Permanent delete (already trashed) carries the error
-                            // tint at rest (TODO50 §2.28); move-to-trash is recoverable.
+                            // tint at rest; move-to-trash is recoverable.
                             isTrash ? 'text-[var(--color-error-text)]' : 'hover:text-[var(--color-error-text)]'
                         )}
                         icon={TrashIcon}

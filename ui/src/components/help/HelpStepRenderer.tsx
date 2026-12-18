@@ -35,7 +35,7 @@ function useHighContrast(): boolean {
   return highContrast;
 }
 
-/** Sidebar chrome sits behind the View disclosure (TODO50 #3): a guided
+/** Sidebar chrome sits behind the View disclosure (a guided
  *  step targeting it opens the disclosure, so the executor's polling
  *  lookup finds the control on the next pass. */
 function revealSidebarControls(testId: string): void {
@@ -44,7 +44,7 @@ function revealSidebarControls(testId: string): void {
   if (toggle && toggle.getAttribute('aria-expanded') !== 'true') toggle.click();
 }
 
-// Testids rendered only inside the note context rail (TODO50 #4/#8):
+// Testids rendered only inside the note context rail:
 // the rail is invocation-only and its sections are collapsed by
 // default, so a guided step targeting one of these opens the rail
 // via the Context toggle and expands the containing section (same
@@ -197,7 +197,7 @@ export function HelpStepRenderer({ className }: HelpStepRendererProps) {
     }
   }, [currentTopicId, currentTopic, executor, startTopic, getProgress, recordEvent]);
 
-  // Mid-tour locale switch (#52, TODO49 decision 9): when the loaded
+  // Mid-tour locale switch: when the loaded
   // topic's locale changes under an open tour, swap the executor's copy
   // to the new-language topic at the same step without re-executing it.
   useEffect(() => {
@@ -295,7 +295,7 @@ export function HelpStepRenderer({ className }: HelpStepRendererProps) {
 
   // Catalogue switched and the full topic is still reloading: show a
   // loading state instead of dereferencing the index entry's missing
-  // steps (#52, TODO49 decision 9).
+  // steps.
   if (!currentTopic.steps?.length) {
     return (
       <div
