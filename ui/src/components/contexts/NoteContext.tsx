@@ -128,6 +128,7 @@ interface NoteProviderProps {
     children: ReactNode;
     noteId: string | null;
     note?: Note | null | undefined;
+    initialSelectors?: PropertySelector[];
 }
 
 function getDeviceType(): DeviceType {
@@ -164,7 +165,7 @@ function getRtl(language: string): boolean {
     return rtlLanguages.includes(langCode);
 }
 
-export function NoteProvider({ children, noteId, note }: NoteProviderProps) {
+export function NoteProvider({ children, noteId, note, initialSelectors }: NoteProviderProps) {
     const { settings } = useSettings();
     const { isDegraded } = useDegradedMode();
     const { settings: a11ySettings } = useAccessibility();
@@ -272,7 +273,7 @@ export function NoteProvider({ children, noteId, note }: NoteProviderProps) {
     const [contextShare, setContextShare] = useState(20);
 
     // Selectors
-    const [selectors, setSelectors] = useState<PropertySelector[]>([]);
+    const [selectors, setSelectors] = useState<PropertySelector[]>(initialSelectors ?? []);
 
     const registerSelector = useCallback((selector: PropertySelector) => {
         setSelectors(prev => {

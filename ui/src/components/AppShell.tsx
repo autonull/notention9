@@ -6,7 +6,9 @@ import {decryptBackup, isEncryptedBackup, readExportEnvelope, type EncryptedBack
 import {Header} from './layout/Header';
 import {CommandPalette} from './command/CommandPalette';
 import {MainView} from './MainView';
-import {SelectorRegistryProvider} from './properties/SelectorRegistry';
+import {builtInSelectors} from './properties/NicheSelectors';
+import {NoteProvider} from '../components/contexts/NoteContext';
+import {eventBus} from '../utils/eventBus';
 
 import {useNotes} from '../hooks/useNotes';
 import {useView} from '../hooks/useViewContext';
@@ -20,8 +22,6 @@ import {useToast} from '../hooks/useToast';
 import {PendingConfirmationsProvider} from '../hooks/usePendingConfirmations';
 import {PendingConfirmationsModal} from './ui/PendingConfirmationsModal';
 import {useDegradedMode} from '../hooks/useDegradedMode';
-import {NoteProvider} from '../components/contexts/NoteContext';
-import {eventBus} from '../utils/eventBus';
 
 const DevBridge = import.meta.env.VITE_DEV_HOOKS === 'true'
     ? React.lazy(() => import('../dev/DevBridge').then(m => ({ default: m.DevBridge })))
@@ -299,33 +299,31 @@ export function AppShell() {
 
     return (
         <PendingConfirmationsProvider>
-            <SelectorRegistryProvider>
-                <NoteProvider noteId={selectedNoteId} note={selectedNote ?? undefined}>
-                    <div className="flex h-dvh flex-col bg-[var(--app-bg)] text-[var(--app-text)]" data-testid="app-shell" data-ready>
-                        <Header/>
-                        <ConnectivityBanner/>
-                        <DegradedModeBanner/>
-                        <main id="main-content" className="relative flex-1 overflow-hidden" tabIndex={-1}>
-                            <Suspense fallback={<div className="flex h-full items-center justify-center text-[var(--app-muted)]">Loading…</div>}>
-                                <MainView loading={notesLoading}/>
-                            </Suspense>
-                        </main>
-                        <CommandPalette isOpen={isPaletteOpen} onClose={() => setIsPaletteOpen(false)}/>
-                        <HelpDialog
-                            isOpen={isHelpOpen}
-                            onClose={() => setIsHelpOpen(false)}
-                            onAddDetail={() => {
-                                setIsHelpOpen(false);
-                                eventBus.emit('editor:open-property-palette', undefined);
-                            }}
-                        />
-                        {import.meta.env.VITE_DEV_HOOKS === 'true' && (
-                            <Suspense fallback={null}><DevBridge/></Suspense>
-                        )}
-                        <PendingConfirmationsModal/>
-                    </div>
-                </NoteProvider>
-            </SelectorRegistryProvider>
+            <NoteProvider noteId={selectedNoteId} note={selectedNote ?? undefined} initialSelectors={builtInSelectors}>
+                <div className="flex h-dvh flex-col bg-[var(--app-bg)] text-[var(--app-text)]" data-testid="app-shell" data-ready>
+                    <Header/>
+                    <ConnectivityBanner/>
+                    <DegradedModeBanner/>
+                    <main id="main-content" className="relative flex-1 overflow-hidden" tabIndex={-1}>
+                        <Suspense fallback={<div className="flex h-full items-center justify-center text-[var(--app-muted)]">Loading…</div>}>
+                            <MainView loading={notesLoading}/>
+                        </Suspense>
+                    </main>
+                    <CommandPalette isOpen={isPaletteOpen} onClose={() => setIsPaletteOpen(false)}/>
+                    <HelpDialog
+                        isOpen={isHelpOpen}
+                        onClose={() => setIsHelpOpen(false)}
+                        onAddDetail={() => {
+                            setIsHelpOpen(false);
+                            eventBus.emit('editor:open-property-palette', undefined);
+                        }}
+                    />
+                    {import.meta.env.VITE_DEV_HOOKS === 'true' && (
+                        <Suspense fallback={null}><DevBridge/></Suspense>
+                    )}
+                    <PendingConfirmationsModal/>
+                </div>
+            </NoteProvider>
         </PendingConfirmationsProvider>
     );
 }

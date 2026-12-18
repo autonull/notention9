@@ -3,8 +3,7 @@ import {TiptapEditor, TiptapEditorRef} from './TiptapEditor';
 import {UnifiedSelector} from '../properties/UnifiedSelector';
 import {useSettings} from '../../hooks/useSettingsContext';
 import {useOntologySuggestions} from '../../hooks/useOntologySuggestions';
-import {SelectorRegistryProvider} from '../properties/SelectorRegistry';
-import {builtInSelectors} from '../properties/NicheSelectors';
+import {useNoteContext} from '../contexts/NoteContext';
 import type {Note} from '@notention/core';
 
 interface HybridEditorProps extends React.ComponentProps<typeof TiptapEditor> {
@@ -46,25 +45,23 @@ export const HybridEditor = forwardRef<TiptapEditorRef, HybridEditorProps>((prop
     };
 
     return (
-        <SelectorRegistryProvider initialSelectors={builtInSelectors}>
-            <div className="flex h-full overflow-hidden bg-[var(--app-bg)] text-[var(--app-text)]" onKeyDownCapture={e => {
-                // Capture phase to potentially intercept
-            }}>
-                {/* Main Editor Area */}
-                <div className="flex-1 flex flex-col min-w-0 relative">
-                    <TiptapEditor ref={ref} {...props} onSave={handleContentChange}/>
+        <div className="flex h-full overflow-hidden bg-[var(--app-bg)] text-[var(--app-text)]" onKeyDownCapture={e => {
+            // Capture phase to potentially intercept
+        }}>
+            {/* Main Editor Area */}
+            <div className="flex-1 flex flex-col min-w-0 relative">
+                <TiptapEditor ref={ref} {...props} onSave={handleContentChange}/>
 
-                    <UnifiedSelector
-                        isOpen={isPropertyPaletteOpen}
-                        onClose={() => setIsPropertyPaletteOpen(false)}
-                        onInsert={handleInsertProperty}
-                        ontology={settings.ontology ?? []}
-                        suggestions={suggestions}
-                        recentKeys={recentKeys}
-                    />
-                </div>
+                <UnifiedSelector
+                    isOpen={isPropertyPaletteOpen}
+                    onClose={() => setIsPropertyPaletteOpen(false)}
+                    onInsert={handleInsertProperty}
+                    ontology={settings.ontology ?? []}
+                    suggestions={suggestions}
+                    recentKeys={recentKeys}
+                />
             </div>
-        </SelectorRegistryProvider>
+        </div>
     );
 });
 

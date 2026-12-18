@@ -4,7 +4,7 @@
  */
 
 import { ROOT } from '../paths.js';
-import { loadGraph, type UisgGraph, uiTestIds } from '../cliUtils.js';
+import { loadGraph, type UisgGraph, uiTestIds, type UisgFlow } from '../cliUtils.js';
 import { validateAgainstRegistry, buildComponentRegistry } from '../registry.js';
 import { validateGraph } from '../validate.js';
 import { validateGraphTruth, checkReadmeCounts } from '../sync.js';
@@ -17,6 +17,7 @@ import { COMPOSITIONS, validateComposition } from '../compose.js';
 import { loadRuns, loadFindings, variantPromotionKeys } from '../records.js';
 import { getEvidenceDirSync } from '@notention/core/constants/paths';
 import { getAllJourneys } from '../../registry.js';
+import { getAllJourneyIds } from '../../journeyRegistry.js';
 import { loadRegressionCatalogue, runSeededRegressions } from '../regressions.js';
 import { roundTripTest } from '../canonicalize.js';
 import { emitSeamProps, loadGeneratedDefinitions } from '../seamProps.js';
@@ -41,6 +42,19 @@ export async function runCheck(
 ): Promise<number> {
     const graph = loadGraph(flags);
     const registryValidation = validateAgainstRegistry(graph, buildComponentRegistry());
+    
+    // Check for orphan journeys: journey IDs in registry not linked to any flow in UISG graph
+    const allJourneyIds = getAllJourneyIds();
+    const uisgJourneyIds = new Set(
+        graph.nodes
+            .filter((n): n is UisgFlow => n.type === 'flow' && 'journey' in n && !!n.journey)
+            .map(n => n.journey!)
+    );
+    const orphanJourneys = allJourneyIds.filter(id => !uisgJourneyIds.has(id));
+    if (orphanJourneys.length > 0) {
+        console.log(`  ⚠️ Orphan journeys (in registry but not linked to UISG flow): ${orphanJourneys.join(', ')}`);
+    }
+    
     const graphTruthErrors = validateGraphTruth(graph);
     const readmeErrors = checkReadmeCounts(graph);
     const compositionErrors = COMPOSITIONS.flatMap(({ name, composition }) =>
