@@ -56,6 +56,27 @@
         --app-overlay-text: var(--app-text);
         --app-overlay-gradient: linear-gradient(to top, var(--app-overlay-strong), transparent);
 
+        /* Semantic color tokens (app-level, single source) */
+        --app-success: var(--color-success);
+        --app-success-text: var(--color-success-text);
+        --app-success-bg: var(--color-success-bg);
+        --app-success-line: var(--color-success-line);
+
+        --app-warning: var(--color-warning);
+        --app-warning-text: var(--color-warning-text);
+        --app-warning-bg: var(--color-warning-bg);
+        --app-warning-line: var(--color-warning-line);
+
+        --app-danger: var(--color-error);
+        --app-danger-text: var(--color-error-text);
+        --app-danger-bg: var(--color-error-bg);
+        --app-danger-line: var(--color-error-line);
+
+        --app-info: var(--color-info);
+        --app-info-text: var(--color-info-text);
+        --app-info-bg: var(--color-info-bg);
+        --app-info-line: var(--color-info-line);
+
         --note-accent: var(--accent-neutral);
         --chrome-height: 3rem;
         --page-pad: clamp(1.5rem, 5vw, 4rem);
@@ -78,6 +99,27 @@
         --color-text-muted: var(--app-muted);
         --color-accent: var(--app-accent);
         --color-accent-hover: var(--app-accent-hover);
+
+        /* Semantic color mappings (legacy -> app tokens) */
+        --color-success: var(--app-success);
+        --color-success-text: var(--app-success-text);
+        --color-success-bg: var(--app-success-bg);
+        --color-success-line: var(--app-success-line);
+
+        --color-warning: var(--app-warning);
+        --color-warning-text: var(--app-warning-text);
+        --color-warning-bg: var(--app-warning-bg);
+        --color-warning-line: var(--app-warning-line);
+
+        --color-error: var(--app-danger);
+        --color-error-text: var(--app-danger-text);
+        --color-error-bg: var(--app-danger-bg);
+        --color-error-line: var(--app-danger-line);
+
+        --color-info: var(--app-info);
+        --color-info-text: var(--app-info-text);
+        --color-info-bg: var(--app-info-bg);
+        --color-info-line: var(--app-info-line);
     }
 
     :root[data-theme='light'] {
@@ -96,32 +138,53 @@
         --app-shadow: 0 0.0625rem 0.125rem rgb(28 25 23 / 0.06), 0 0.5rem 1.5rem -1rem rgb(28 25 23 / 0.18);
         --app-accent-hover: color-mix(in srgb, var(--app-accent) 82%, black);
 
-        /* Semantic color tokens for light theme */
-        --color-error: #b3414f;
-        --color-error-text: #fff1f2;
-        --color-error-bg: #fbeaec;
-        --color-error-line: #fecaca;
+        /* Semantic color tokens (app-level, single source) */
+        --app-success: #2f8a63;
+        --app-success-text: #f0fdf4;
+        --app-success-bg: #ecfdf5;
+        --app-success-line: #bbf7d0;
 
-        --color-success: #2f8a63;
-        --color-success-text: #f0fdf4;
-        --color-success-bg: #ecfdf5;
-        --color-success-line: #bbf7d0;
+        --app-warning: #b45309;
+        --app-warning-text: #fffbeb;
+        --app-warning-bg: #fffbeb;
+        --app-warning-line: #fde68a;
 
-        --color-warning: #b45309;
-        --color-warning-text: #fffbeb;
-        --color-warning-bg: #fffbeb;
-        --color-warning-line: #fde68a;
+        --app-danger: #b3414f;
+        --app-danger-text: #fff1f2;
+        --app-danger-bg: #fbeaec;
+        --app-danger-line: #fecaca;
 
-        --color-info: #2563eb;
-        --color-info-text: #eff6ff;
-        --color-info-bg: #eff6ff;
-        --color-info-line: #bfdbfe;
+        --app-info: #2563eb;
+        --app-info-text: #eff6ff;
+        --app-info-bg: #eff6ff;
+        --app-info-line: #bfdbfe;
 
         /* Overlay tokens for light theme */
         --app-overlay: color-mix(in srgb, var(--app-bg) 75%, transparent);
         --app-overlay-strong: color-mix(in srgb, var(--app-bg) 88%, transparent);
         --app-overlay-text: var(--app-text);
         --app-overlay-gradient: linear-gradient(to top, var(--app-overlay-strong), transparent);
+
+        /* Semantic color mappings (legacy -> app tokens) */
+        --color-success: var(--app-success);
+        --color-success-text: var(--app-success-text);
+        --color-success-bg: var(--app-success-bg);
+        --color-success-line: var(--app-success-line);
+
+        --color-warning: var(--app-warning);
+        --color-warning-text: var(--app-warning-text);
+        --color-warning-bg: var(--app-warning-bg);
+        --color-warning-line: var(--app-warning-line);
+
+        --color-error: var(--app-danger);
+        --color-error-text: var(--app-danger-text);
+        --color-error-bg: var(--app-danger-bg);
+        --color-error-line: var(--app-danger-line);
+
+        --color-info: var(--app-info);
+        --color-info-text: var(--app-info-text);
+        --color-info-bg: var(--app-info-bg);
+        --color-info-line: var(--app-info-line);
     }
 
     /* Safe area insets for mobile */
