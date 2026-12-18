@@ -87,6 +87,14 @@ export interface NextStep {
     skillPreview?: string | undefined;
 }
 
+export interface SkillApprovalState {
+    isOpen: boolean;
+    stepId: string | null;
+    step: NextStep | null;
+    onApprove: (autoExecute: boolean) => void;
+    onReject: () => void;
+}
+
 export interface NoteContextValue {
     // Matching
     matches: ScoredMatch[];
@@ -151,6 +159,11 @@ export interface NoteContextValue {
     topNextStep: NextStep | null;
     hasNextSteps: boolean;
     refreshNextSteps: () => Promise<void>;
+
+    // Skill approval state
+    skillApproval: SkillApprovalState;
+    requestSkillApproval: (step: NextStep) => void;
+    closeSkillApproval: () => void;
 }
 
 const NoteContext = createContext<NoteContextValue | undefined>(undefined);
@@ -675,6 +688,36 @@ export function NoteProvider({ children, noteId, note, initialSelectors }: NoteP
 
     const hasNextSteps = nextSteps.length > 0;
 
+    // Skill approval state
+    const [skillApproval, setSkillApproval] = useState<SkillApprovalState>({
+        isOpen: false,
+        stepId: null,
+        step: null,
+        onApprove: () => {},
+        onReject: () => {},
+    });
+
+    const requestSkillApproval = useCallback((step: NextStep) => {
+        setSkillApproval({
+            isOpen: true,
+            stepId: step.id,
+            step,
+            onApprove: async (autoExecute: boolean) => {
+                if (step.skillId) {
+                    eventBus.emit('next-step:execute-skill', { skillId: step.skillId, note: note! });
+                }
+                setSkillApproval(prev => ({ ...prev, isOpen: false, stepId: null, step: null }));
+            },
+            onReject: () => {
+                setSkillApproval(prev => ({ ...prev, isOpen: false, stepId: null, step: null }));
+            },
+        });
+    }, [note]);
+
+    const closeSkillApproval = useCallback(() => {
+        setSkillApproval(prev => ({ ...prev, isOpen: false, stepId: null, step: null }));
+    }, []);
+
     const refreshNextSteps = useCallback(async () => {
         await refreshSuggestions();
         refreshMatches();
@@ -720,6 +763,9 @@ export function NoteProvider({ children, noteId, note, initialSelectors }: NoteP
         topNextStep,
         hasNextSteps,
         refreshNextSteps,
+        skillApproval,
+        requestSkillApproval,
+        closeSkillApproval,
     }), [
         matches,
         ontologyMatching.missingDetailKey,
@@ -760,6 +806,9 @@ export function NoteProvider({ children, noteId, note, initialSelectors }: NoteP
         topNextStep,
         hasNextSteps,
         refreshNextSteps,
+        skillApproval,
+        requestSkillApproval,
+        closeSkillApproval,
         isContextOpen,
         setIsContextOpen,
         contextShare,

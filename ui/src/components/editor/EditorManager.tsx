@@ -185,37 +185,12 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
         setIsNextStepsDrawerOpen(false);
     };
 
-    // Next Steps apply path handlers
-    const handleOpenPropertyEditor = useCallback((key: string, operator: string, value: string, placeholder?: string) => {
-        editorRef.current?.openPropertyModal(key, {operator, value});
-    }, []);
-
-    const handleApplyPropertyChange = useCallback((key: string, operator: string, value: string, previousProperty?: any) => {
-        // Apply the property update through the existing editor logic
-        const property = dirtyNote.properties.find(p => p.key === key);
-        if (property) {
-            handleUpdateProperty(key, value);
-        }
-    }, [dirtyNote.properties, handleUpdateProperty]);
-
     const {suggestions, removeSuggestion} = useNoteContext();
     const handleAcceptSuggestion = (property: Property) => {
         const existing = dirtyNote.properties.find(p => p.key === property.key && p.operator === property.operator);
         void handleUpdateTextFromInspector(existing ?? null, property);
         removeSuggestion(dirtyNote.id, property);
     };
-
-    const handleRemoveProperty = useCallback((key: string) => {
-        // Remove the property by setting empty value
-        const property = dirtyNote.properties.find(p => p.key === key);
-        if (property) {
-            handleUpdateProperty(key, '');
-        }
-    }, [dirtyNote.properties, handleUpdateProperty]);
-
-    const handleNavigateToNote = useCallback((noteId: string) => {
-        setSelectedNoteId(noteId);
-    }, [setSelectedNoteId]);
 
     const handleExecuteSkill = useCallback(async (skillId: string, note: Note) => {
         // Execute the skill through the existing skill executor
@@ -225,14 +200,21 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
 
     const matches = useMatches(dirtyNote);
     const replyCount = notes.filter(candidate => candidate.properties.some(p => p.key === 'inResponseTo' && p.values.includes(note.id))).length;
-    const nextStepsModel = useNextSteps({
-        note: dirtyNote,
-        onOpenPropertyEditor: handleOpenPropertyEditor,
-        onUpdateProperty: handleApplyPropertyChange,
-        onRemoveProperty: handleRemoveProperty,
-        onNavigateToNote: handleNavigateToNote,
-        onExecuteSkill: handleExecuteSkill,
-    });
+    
+    // Use NoteContext for next steps and skill approval
+    const { nextSteps, topNextStep, hasNextSteps, skillApproval, requestSkillApproval, closeSkillApproval } = useNoteContext();
+    
+    const nextStepsModel = {
+        nextSteps,
+        topNextStep,
+        hasNextSteps,
+        isGenerating: false,
+        error: null,
+        refresh: async () => {},
+        skillApproval,
+        requestSkillApproval,
+        closeSkillApproval,
+    };
 
     // Attention badge counts only waiting items (matches + replies);
     // the rail itself opens on invocation, never by auto-open.
@@ -341,7 +323,7 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
                                 isPublishing={isPublishing}
                                 onNavigateToNote={setSelectedNoteId}
                                 onRespond={respondToMatch}
-                                onCorrectMatch={(key) => handleOpenPropertyEditor(key, 'is', '')}
+                                onCorrectMatch={(key) => eventBus.emit('editor:open-property-palette', { key, operator: 'is', value: '', placeholder: '' })}
                                 onAddDetail={() => editorRef.current?.openPropertyModal()}
                                 className="min-h-0 flex-1"
                             />
