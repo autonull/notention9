@@ -250,7 +250,7 @@ Key dependencies:
 | **P2d Bundle** | `vite-bundle-analyzer` report on every PR; `bundlesize` ≤305 KB gzipped; fail on +5% |
 | **P2e Toolchain** | `pnpm verify:all` single command green; `verbatimModuleSyntax` enabled |
 | **P2f CI/CD** | All 8 verify.yml jobs + gate pass; nightly perf budget fails on regression |
-| **P2g Upgrades** | All major upgrades complete; no breaking regressions; 0 high vulns |
+| **P2g Upgrades** | TypeScript 5.9.2 ✓; zod v4, ai v7, marked 18, commander 15, glob 15, @noble/* pending; no breaking regressions; 0 high vulns |
 | **P2h DX** | `pnpm dev` works; Storybook docs; KitGallery >10 components |
 | **P1 Motion** | `prefers-reduced-motion` disables all; INP ≤30ms; showcase 48/48 no regression |
 | **P1 Paper-cuts** | 0 bare-glyph controls in showcase; all CTAs chip-language |
@@ -317,4 +317,6 @@ pnpm --filter @notention/ui exec playwright test --config test/playwright.config
 - #24 (2026-12-18): P2 Context finish — Legacy provider tree removed from UIProvider.
 - #25 (2026-12-18): P2 Hook consolidation — useMatches/NextSteps/OntologyMatching → useNoteContext.
 - #26 (2026-12-18): P2 Perf audit — EditorManager migrated to NoteContext nextSteps/skillApproval.
+- #27 (2026-12-18): P2g Upgrades — TypeScript 5.9.2 across all 9 workspaces; pnpm overrides updated; CLI eventsource ESM fix. All typecheck/tests pass (323 UI, 1255 core, 323 optimize, 6 cli). UISG check OK.
+- #28 (2026-12-18): P2g Upgrades verified — All 9 workspace packages on TypeScript 5.9.2; pnpm overrides updated; CLI eventsource ESM import fixed. Full test suite passes (323 UI, 1255 core, 323 optimize, 6 cli). UISG check OK.
 - **TODO52 drafted** — This plan consolidates all remaining work.
