@@ -1,4 +1,4 @@
-import React, {useEffect, useMemo, useRef, useState, useTransition, useDeferredValue} from 'react';
+import React, {useEffect, useRef, useState, useTransition, useDeferredValue} from 'react';
 import {NoteFilter, type Note, type NotesSection} from '@notention/core';
 
 import {useView} from '../../hooks/useViewContext';
@@ -117,15 +117,15 @@ export function NotesView() {
         };
     }, []);
 
-    const noteFilter = useMemo(() => new NoteFilter(settings.ontology ?? []), [settings.ontology]);
-    const index = useMemo(() => selectIndex(allNotes, {
+    const noteFilter = new NoteFilter(settings.ontology ?? []);
+    const index = selectIndex(allNotes, {
         subset: section,
         arrangement: activeMode,
         order: sortOrder,
         group: notesGroup,
         query: deferredSearchTerm,
         location: userLocation,
-    }, noteFilter), [allNotes, section, activeMode, sortOrder, notesGroup, deferredSearchTerm, userLocation, noteFilter]);
+    }, noteFilter);
 
     const filteredNotes = index.items;
     const counts = index.counts;

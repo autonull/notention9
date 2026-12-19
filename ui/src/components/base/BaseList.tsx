@@ -1,4 +1,4 @@
-import React, {useState, useRef, useEffect, useMemo} from 'react';
+import React, {useState, useRef, useEffect} from 'react';
 import {cn} from '../../utils/ui';
 
 /**
@@ -245,13 +245,10 @@ export function BaseList<T>({
     };
 
     // Get virtualized items
-    const virtualItems = useMemo(() => {
-        if (!isVirtualized || items.length === 0) return null;
-        return useVirtualization(items, itemHeight, containerHeight, overscan, scrollTop);
-    }, [isVirtualized, items, itemHeight, containerHeight, overscan, scrollTop]);
+    const virtualItems = !isVirtualized || items.length === 0 ? null : useVirtualization(items, itemHeight, containerHeight, overscan, scrollTop);
 
     // Render items
-    const renderItems = useMemo(() => {
+    const renderItems = (() => {
         if (isVirtualized && virtualItems) {
             return (
                 <div style={{height: items.length * itemHeight, position: 'relative'}} data-testid="base-list-items">
@@ -273,7 +270,7 @@ export function BaseList<T>({
         }
 
         return <div data-testid="base-list-items">{items.map((item, index) => renderListItem(item, index))}</div>;
-    }, [isVirtualized, virtualItems, items, itemHeight, getKey]);
+    })();
 
     function renderListItem(item: T, index: number) {
         const key = getKey(item);

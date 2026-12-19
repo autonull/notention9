@@ -1,4 +1,4 @@
-import React, {useMemo} from 'react';
+import React from 'react';
 import {cn} from '../../utils/ui';
 import {getTextFromHtml, type Property} from '@notention/core';
 
@@ -35,24 +35,24 @@ function getPropertyValue(properties: Property[], key: string, operator: string)
 
 export function ConditionalAutomationView({note}: RuleCardProps) {
     // Extract condition and action from note properties
-    const conditions = useMemo(() => {
+    const conditions = (() => {
         const ifProps = getPropertyValue(note.properties, 'if', 'is');
         const conditionProps = getPropertyValue(note.properties, 'condition', 'is');
         const whenProps = getPropertyValue(note.properties, 'when', 'is');
         return [...ifProps, ...conditionProps, ...whenProps].filter(Boolean);
-    }, [note.properties]);
+    })();
 
-    const actions = useMemo(() => {
+    const actions = (() => {
         const thenProps = getPropertyValue(note.properties, 'then', 'is');
         const doProps = getPropertyValue(note.properties, 'do', 'is');
         const actionProps = getPropertyValue(note.properties, 'action', 'is');
         return [...thenProps, ...doProps, ...actionProps].filter(Boolean);
-    }, [note.properties]);
+    })();
 
-    const frequency = useMemo(() => {
+    const frequency = (() => {
         const freqProps = getPropertyValue(note.properties, 'frequency', 'is');
         return freqProps[0] || 'continuous';
-    }, [note.properties]);
+    })();
 
     const frequencyColors: Record<string, string> = {
         'once': 'text-yellow-400 bg-yellow-900/30 border-yellow-500/30',

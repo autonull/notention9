@@ -1,4 +1,4 @@
-import React, {useMemo, useState} from 'react';
+import React, {useState} from 'react';
 
 import {useNetwork} from '../../hooks/useNetwork';
 import type {Note} from '@notention/core';
@@ -31,13 +31,9 @@ export function NetworkView({matchAgainst}: NetworkViewProps) {
     const [activeFilterId, setActiveFilterId] = useState<string>('all');
 
     // Derive top-level categories from ontology
-    const rootCategories = useMemo(() => {
-        return settings.ontology || [];
-    }, [settings.ontology]);
+    const rootCategories = settings.ontology || [];
 
-    const filteredEvents = useMemo(() => {
-        if (activeFilterId === 'all') return sortedEvents;
-
+    const filteredEvents = activeFilterId === 'all' ? sortedEvents : (() => {
         const ontology = settings.ontology ?? [];
         const selectedNode = findNode(ontology, activeFilterId);
         if (!selectedNode) return sortedEvents;
@@ -48,7 +44,7 @@ export function NetworkView({matchAgainst}: NetworkViewProps) {
             const props = parseProperties(event.content);
             return props.some(p => keysInBranch.has(p.key));
         });
-    }, [sortedEvents, activeFilterId, settings.ontology]);
+    })();
 
     return (
         <div className="flex h-full min-h-0 flex-col">

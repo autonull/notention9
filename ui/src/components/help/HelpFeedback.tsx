@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState } from 'react';
 import { useHelp, useHelpAnalytics } from '@/hooks';
 import { Button } from '../ui/Button';
 import { cn } from '../../utils/ui';
@@ -26,15 +26,15 @@ export function HelpFeedback({ topic, className, standalone = false }: HelpFeedb
   const progress = topic ? getProgress(topic.id) : undefined;
   const existingRating = progress?.rating;
 
-  const handleRating = useCallback((value: number) => {
+  const handleRating = (value: number) => {
     if (!topic) return;
     setRatingState(value);
     setRating(topic.id, value);
     trackFeedback(topic.id, value);
     recordEvent({ type: 'feedback_submit', topicId: topic.id, metadata: { rating: value } });
-  }, [topic, setRating, trackFeedback, recordEvent]);
+  };
 
-  const handleSubmit = useCallback(() => {
+  const handleSubmit = () => {
     if (!topic) return;
     if (feedbackText.trim()) {
       setFeedback(topic.id, feedbackText);
@@ -43,13 +43,13 @@ export function HelpFeedback({ topic, className, standalone = false }: HelpFeedb
     setSubmitted(true);
     setShowFeedback(false);
     setFeedbackText('');
-  }, [topic, setFeedback, recordEvent]);
+  };
 
-  const handleCancel = useCallback(() => {
+  const handleCancel = () => {
     setShowFeedback(false);
     setFeedbackText('');
     setRatingState(null);
-  }, []);
+  };
 
   if (!topic && !standalone) {
     return null;

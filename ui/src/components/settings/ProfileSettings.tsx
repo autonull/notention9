@@ -5,7 +5,7 @@ import { getStrategiesForSeam } from '@notention/core/ui/strategy';
 import { Button } from '../ui/Button';
 import { Select } from '../ui/Select';
 import { Toggle } from '../ui/Toggle';
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import { UserGroupIcon, ChevronDownIcon, ChevronUpIcon } from '../ui/icons';
 import {SectionHeader} from '../ui/kit';
 
@@ -26,20 +26,14 @@ export function ProfileSettings() {
     const [showOverrides, setShowOverrides] = useState(false);
     const [addingOverrideSeam, setAddingOverrideSeam] = useState<SeamRole | null>(null);
 
-    const getAvailableStrategies = useMemo(
-        () => (seamRole: SeamRole) => getStrategiesForSeam(resolveSeamId(seamRole)).map(s => ({ id: s.id, name: s.id })),
-        []
-    );
+    const getAvailableStrategies = (seamRole: SeamRole) => getStrategiesForSeam(resolveSeamId(seamRole)).map(s => ({ id: s.id, name: s.id }));
 
-    const seamOptions = useMemo(
-        () => [
-            { value: SEAM_ROLES.CAPTURE, label: 'Capture' },
-            { value: SEAM_ROLES.ELICIT, label: 'Elicit' },
-            { value: SEAM_ROLES.MATCH, label: 'Match Display' },
-            { value: SEAM_ROLES.LAYOUT, label: 'Layout' },
-        ],
-        []
-    );
+    const seamOptions = [
+        { value: SEAM_ROLES.CAPTURE, label: 'Capture' },
+        { value: SEAM_ROLES.ELICIT, label: 'Elicit' },
+        { value: SEAM_ROLES.MATCH, label: 'Match Display' },
+        { value: SEAM_ROLES.LAYOUT, label: 'Layout' },
+    ];
 
     const handleOverrideChange = (seamRole: SeamRole, strategyId: string) => {
         strategyId ? setOverride(seamRole, strategyId) : removeOverride(seamRole);

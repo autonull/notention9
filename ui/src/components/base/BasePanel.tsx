@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useCallback } from 'react';
+import React, { useMemo, useState } from 'react';
 import { cn } from '../../utils/ui';
 import { Tabs } from '../ui/kit';
 import { Button } from '../ui/Button';
@@ -97,15 +97,15 @@ export function BasePanel({
     const open = isOpen ?? localOpen;
     const currentTab = isControlled ? activeTab : localActiveTab;
 
-    const handleOpenChange = useCallback((nextOpen: boolean) => {
+    const handleOpenChange = (nextOpen: boolean) => {
         if (isOpen === undefined) setLocalOpen(nextOpen);
         onOpenChange?.(nextOpen);
-    }, [isOpen, onOpenChange]);
+    };
 
-    const handleTabChange = useCallback((nextTab: string) => {
+    const handleTabChange = (nextTab: string) => {
         if (!isControlled) setLocalActiveTab(nextTab);
         onTabChange?.(nextTab);
-    }, [isControlled, onTabChange]);
+    };
 
     const filteredItems = useMemo(() => {
         if (!filterText) return items;

@@ -191,11 +191,11 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
         removeSuggestion(dirtyNote.id, property);
     };
 
-    const handleExecuteSkill = useCallback(async (skillId: string, note: Note) => {
+    const handleExecuteSkill = async (skillId: string, note: Note) => {
         // Execute the skill through the existing skill executor
         // This will be implemented when we have the skill executor integrated
         return { success: false, error: 'Skill execution not yet implemented' };
-    }, []);
+    };
 
     const { matches, nextSteps, topNextStep, hasNextSteps, skillApproval, requestSkillApproval, closeSkillApproval } = useNoteContext();
     const replyCount = notes.filter(candidate => candidate.properties.some(p => p.key === 'inResponseTo' && p.values.includes(note.id))).length;

@@ -1,4 +1,4 @@
-import React, {useState, useEffect, useMemo} from 'react';
+import React, {useState, useEffect} from 'react';
 import {Button} from '../ui/Button';
 import {useToast} from '../../hooks/useToast';
 import {useSettings} from '../../hooks/useSettingsContext';
@@ -8,8 +8,6 @@ import {
     encryptBackup,
     type EncryptedBackup,
     type ExportEnvelope,
-    isBackupDue,
-    calculateNextBackup,
     getAutoBackupState,
     clearAutoBackupState,
     type BackupRecord,
@@ -20,6 +18,49 @@ import {formatDistanceToNow, parseISO, isPast} from '../../utils/date';
 
 interface AutoBackupSectionProps {
     onBackupDue?: () => void;
+}
+
+function isBackupDue(settings: {autoBackup?: {enabled?: boolean; frequency?: string; lastBackupAt?: string}}): boolean {
+    const autoBackup = settings.autoBackup;
+    if (!autoBackup?.enabled || autoBackup.frequency === 'disabled') return false;
+    if (!autoBackup.lastBackupAt) return true;
+
+    const lastBackup = new Date(autoBackup.lastBackupAt);
+    let nextBackup: Date;
+
+    switch (autoBackup.frequency) {
+        case 'daily':
+            nextBackup = new Date(lastBackup.getTime() + 24 * 60 * 60 * 1000);
+            break;
+        case 'weekly':
+            nextBackup = new Date(lastBackup.getTime() + 7 * 24 * 60 * 60 * 1000);
+            break;
+        case 'monthly':
+            nextBackup = new Date(lastBackup.getTime() + 30 * 24 * 60 * 60 * 1000);
+            break;
+        default:
+            return false;
+    }
+
+    return new Date() > nextBackup;
+}
+
+function calculateNextBackup(settings: {autoBackup?: {enabled?: boolean; frequency?: string; lastBackupAt?: string}}): Date | null {
+    const autoBackup = settings.autoBackup;
+    if (!autoBackup?.enabled || autoBackup.frequency === 'disabled') return null;
+    if (!autoBackup.lastBackupAt) return new Date();
+
+    const lastBackup = new Date(autoBackup.lastBackupAt);
+    switch (autoBackup.frequency) {
+        case 'daily':
+            return new Date(lastBackup.getTime() + 24 * 60 * 60 * 1000);
+        case 'weekly':
+            return new Date(lastBackup.getTime() + 7 * 24 * 60 * 60 * 1000);
+        case 'monthly':
+            return new Date(lastBackup.getTime() + 30 * 24 * 60 * 60 * 1000);
+        default:
+            return null;
+    }
 }
 
 export function AutoBackupSection({onBackupDue}: AutoBackupSectionProps) {
@@ -45,8 +86,8 @@ export function AutoBackupSection({onBackupDue}: AutoBackupSectionProps) {
         setSettings(s => ({...s, autoBackup: merged as typeof autoBackup}));
     };
 
-    const nextBackupAt = useMemo(() => calculateNextBackup(settings), [settings.autoBackup]);
-    const isDue = useMemo(() => isBackupDue(settings), [settings.autoBackup]);
+    const nextBackupAt = calculateNextBackup(settings);
+    const isDue = isBackupDue(settings);
 
     useEffect(() => {
         const state = getAutoBackupState();

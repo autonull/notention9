@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useHelp, useHelpAnalytics } from '@/hooks';
 import { InteractiveExample, createInteractiveExample, ComponentSandbox, createComponentSandbox, type InteractiveDemoConfig } from '@notention/core/help';
 import { Button } from '../ui/Button';
@@ -94,16 +94,16 @@ export function HelpInteractiveDemo({ className, topicId }: HelpInteractiveDemoP
     };
   }, [sandbox, mounted, demoConfig]);
 
-  const handleStart = useCallback(async () => {
+  const handleStart = async () => {
     if (!demo || !currentValidationStep) return;
     setError(null);
     const result = await demo.executeStep(currentStepIndex);
     if (!result.success && result.error) {
       setError(result.error);
     }
-  }, [demo, currentValidationStep]);
+  };
 
-  const handleNext = useCallback(async () => {
+  const handleNext = async () => {
     if (!demo) return;
     const nextIndex = currentStepIndex + 1;
     if (nextIndex < validationSteps.length) {
@@ -114,16 +114,16 @@ export function HelpInteractiveDemo({ className, topicId }: HelpInteractiveDemoP
         setError(result.error);
       }
     }
-  }, [demo, currentStepIndex, validationSteps.length]);
+  };
 
-  const handlePrevious = useCallback(() => {
+  const handlePrevious = () => {
     if (currentStepIndex > 0) {
       setCurrentStepIndex(prev => prev - 1);
       setError(null);
     }
-  }, [currentStepIndex]);
+  };
 
-  const handleReset = useCallback(() => {
+  const handleReset = () => {
     if (demo) {
       demo.reset();
       setCurrentStepIndex(0);
@@ -133,7 +133,7 @@ export function HelpInteractiveDemo({ className, topicId }: HelpInteractiveDemoP
       trackDemoStart(topic?.id ?? '', demoConfig!.component);
       recordEvent({ type: 'demo_start', topicId: topic?.id, metadata: { demoId: demoConfig!.component } });
     }
-  }, [demo, demoConfig, topic?.id, trackDemoStart, recordEvent]);
+  };
 
   const progress = validationSteps.length > 0 ? ((currentStepIndex + 1) / validationSteps.length) * 100 : 0;
 

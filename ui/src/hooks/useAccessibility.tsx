@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
 import { useLocalForage } from './useLocalForage';
 import { announceToScreenReader } from '../utils/announce';
 
@@ -91,18 +91,18 @@ export function AccessibilityProvider({ children }: { children: ReactNode }) {
         }
     };
 
-    const updateSetting = useCallback(<K extends keyof AccessibilitySettings>(key: K, value: AccessibilitySettings[K]) => {
+    const updateSetting = <K extends keyof AccessibilitySettings>(key: K, value: AccessibilitySettings[K]) => {
         setSettings(prev => ({ ...prev, [key]: value }));
-    }, []);
+    };
 
-    const resetSettings = useCallback(() => {
+    const resetSettings = () => {
         setSettings(DEFAULT_SETTINGS);
-    }, []);
+    };
 
-    const announce = useCallback((message: string, priority: 'polite' | 'assertive' = 'polite') => {
+    const announce = (message: string, priority: 'polite' | 'assertive' = 'polite') => {
         if (!settings.announceChanges) return;
         announceToScreenReader(message, priority);
-    }, [settings.announceChanges]);
+    };
 
     // Create live region announcer if it doesn't exist
     useEffect(() => {

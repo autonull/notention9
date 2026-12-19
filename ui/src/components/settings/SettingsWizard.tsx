@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState } from 'react';
 import { useSettings } from '@/hooks/useSettingsContext';
 import { useHelp } from '@/hooks/useHelp';
 import { Button } from '../ui/Button';
@@ -65,28 +65,28 @@ export function SettingsWizard({ onComplete, onSkip }: SettingsWizardProps) {
   const isLastStep = currentStep === WIZARD_STEPS.length - 1;
   const progress = ((currentStep + 1) / WIZARD_STEPS.length) * 100;
 
-  const handleNext = useCallback(() => {
+  const handleNext = () => {
     if (currentStep < WIZARD_STEPS.length - 1) {
       setCompletedSteps(prev => new Set([...prev, step.id]));
       setCurrentStep(prev => prev + 1);
     } else {
       onComplete();
     }
-  }, [currentStep, onComplete]);
+  };
 
-  const handleBack = useCallback(() => {
+  const handleBack = () => {
     if (currentStep > 0) {
       setCurrentStep(prev => prev - 1);
     }
-  }, [currentStep]);
+  };
 
-  const handleSkip = useCallback(() => {
+  const handleSkip = () => {
     onSkip();
-  }, [onSkip]);
+  };
 
-  const handleSettingChange = useCallback((key: string, value: unknown) => {
+  const handleSettingChange = (key: string, value: unknown) => {
     setSettings({ [key]: value } as any);
-  }, [setSettings]);
+  };
 
   const renderStepContent = () => {
     switch (step.id) {

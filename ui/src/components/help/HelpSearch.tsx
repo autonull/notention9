@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useHelp } from '@/hooks';
 import { cn } from '../../utils/ui';
 import { SearchIcon, XIcon, ArrowUpIcon, ArrowDownIcon, EnterIcon, EscapeIcon } from '../ui/icons';
@@ -55,7 +55,7 @@ export function HelpSearch({
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  const handleSearch = useCallback((value: string) => {
+  const handleSearch = (value: string) => {
     setQuery(value);
     if (value.trim()) {
       const searchResults = search(value, { limit: 8 });
@@ -69,9 +69,9 @@ export function HelpSearch({
     } else {
       setShowResults(false);
     }
-  }, [search, recentSearches]);
+  };
 
-  const handleSelectResult = useCallback((result: HelpSearchResult, index: number) => {
+  const handleSelectResult = (result: HelpSearchResult, index: number) => {
     onResultSelect?.(result);
     setQuery(result.title);
     setShowResults(false);
@@ -80,9 +80,9 @@ export function HelpSearch({
     const updated = [result.title, ...recentSearches.filter(r => r !== result.title)].slice(0, 5);
     setRecentSearches(updated);
     localStorage.setItem('help:recent-searches', JSON.stringify(updated));
-  }, [onResultSelect, recentSearches]);
+  };
 
-  const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
+  const handleKeyDown = (e: React.KeyboardEvent) => {
     switch (e.key) {
       case 'ArrowDown':
         e.preventDefault();
@@ -119,15 +119,15 @@ export function HelpSearch({
         setSelectedIndex(-1);
         break;
     }
-  }, [showResults, results, recentSearches, selectedIndex, query, handleSelectResult, handleSearch]);
+  };
 
-  const handleClear = useCallback(() => {
+  const handleClear = () => {
     setQuery('');
     setResults([]);
     setShowResults(false);
     setSelectedIndex(-1);
     inputRef.current?.focus();
-  }, []);
+  };
 
   return (
     <div className={cn('help-search relative', className)}>

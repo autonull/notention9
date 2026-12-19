@@ -1,4 +1,4 @@
-import React, {useMemo, useState} from 'react';
+import React, {useState} from 'react';
 import {ShieldIcon, TrashIcon, InformationCircleIcon} from '../ui/icons';
 import {Button} from '../ui/Button';
 import {ConfirmationModal} from '../ui/Primitives';
@@ -25,7 +25,7 @@ export function CapabilitiesPanel({onGrantViewed, onRevoked}: CapabilitiesPanelP
     const [revokeConfirm, setRevokeConfirm] = useState<CapabilityGrant | null>(null);
     const [expandedNoteId, setExpandedNoteId] = useState<string | null>(null);
 
-    const grants = useMemo((): CapabilityGrant[] => {
+    const grants: CapabilityGrant[] = (() => {
         const result: CapabilityGrant[] = [];
         for (const note of notes) {
             const permissions = capabilityManager.extractPermissions(note.properties);
@@ -38,15 +38,15 @@ export function CapabilitiesPanel({onGrantViewed, onRevoked}: CapabilitiesPanelP
             }
         }
         return result;
-    }, [notes]);
+    })();
 
-    const groupedByNote = useMemo(() => {
+    const groupedByNote = (() => {
         const groups: Record<string, CapabilityGrant[]> = {};
         for (const grant of grants) {
             (groups[grant.noteId] ??= []).push(grant);
         }
         return groups;
-    }, [grants]);
+    })();
 
     const handleRevoke = async (grant: CapabilityGrant) => {
         const note = notes.find(n => n.id === grant.noteId);

@@ -1,4 +1,4 @@
-import React, {useEffect, useMemo, useRef, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {Calendar, dateFnsLocalizer, type View} from 'react-big-calendar';
 import {format, getDay, parse, startOfWeek, enUS} from '../../utils/date';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
@@ -48,11 +48,9 @@ export function TimelineView() {
     const compact = useMediaQuery('(max-width: 47.9375em)');
 
     // Get all notes that have a location property
-    const locationNotes = useMemo(() => {
-        return notes.filter(n => n.properties.some(p => ['location', 'geo', 'place'].includes(p.key) && p.values[0]));
-    }, [notes]);
+    const locationNotes = notes.filter(n => n.properties.some(p => ['location', 'geo', 'place'].includes(p.key) && p.values[0]));
 
-    const events = useMemo(() => {
+    const events = (() => {
         const evts: CalendarEvent[] = [];
 
         // If filtering by location, get the reference location
@@ -121,7 +119,7 @@ export function TimelineView() {
         });
 
         return evts;
-    }, [notes, locationFilterId, filterRadius]);
+    })();
 
     const orderedEvents = [...events].sort((a, b) => a.start.getTime() - b.start.getTime());
 
@@ -144,13 +142,11 @@ export function TimelineView() {
     // start/end detail are invisible on the calendar by default; the
     // lane surfaces them explicitly instead of dropping them silently.
     const uisgVariant = getSelectedVariant('surface.timelineview');
-    const undatedNotes = useMemo(() => {
-        if (uisgVariant !== 'timeline-undated-lane') return [];
+    const undatedNotes = uisgVariant !== 'timeline-undated-lane' ? [] : notes.filter(n => {
         const dateKeys = ['startdatetime', 'startdate', 'start', 'starttime', 'date', 'time', 'datetime', 'begin', 'enddatetime', 'enddate', 'end', 'deadline', 'duedate', 'finish'];
-        const hasDate = (n: (typeof notes)[number]) =>
-            n.properties?.some(p => dateKeys.includes(p.key.toLowerCase()) && p.values[0] && !isNaN(new Date(p.values[0]!).getTime()));
-        return notes.filter(n => !hasDate(n));
-    }, [uisgVariant, notes]);
+        const hasDate = n.properties?.some(p => dateKeys.includes(p.key.toLowerCase()) && p.values[0] && !isNaN(new Date(p.values[0]!).getTime()));
+        return !hasDate;
+    });
 
     if (loading) {
         return (

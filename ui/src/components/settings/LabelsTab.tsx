@@ -1,4 +1,4 @@
-import React, {useState, useMemo, useCallback} from 'react';
+import React, {useState} from 'react';
 import {useNotes} from '../../hooks/useNotes';
 import {useView} from '../../hooks/useViewContext';
 import {useToast} from '../../hooks/useToast';
@@ -18,7 +18,7 @@ export function LabelsTab() {
     const [newTagInput, setNewTagInput] = useState('');
     const [tagToDelete, setTagToDelete] = useState<string | null>(null);
 
-    const tagCounts = useMemo(() => {
+    const tagCounts = (() => {
         const counts: Record<string, number> = {};
         notes.forEach(note => {
             note.tags.forEach(tag => {
@@ -26,15 +26,13 @@ export function LabelsTab() {
             });
         });
         return counts;
-    }, [notes]);
+    })();
 
-    const sortedTags = useMemo(() => {
-        return Object.entries(tagCounts)
-            .sort(([, a], [, b]) => b - a)
-            .map(([tag, count]) => ({tag, count}));
-    }, [tagCounts]);
+    const sortedTags = Object.entries(tagCounts)
+        .sort(([, a], [, b]) => b - a)
+        .map(([tag, count]) => ({tag, count}));
 
-    const handleRenameTag = useCallback((oldTag: string, newTag: string) => {
+    const handleRenameTag = (oldTag: string, newTag: string) => {
         if (!newTag.trim() || newTag === oldTag) return;
 
         const normalizedNewTag = newTag.trim().toLowerCase();
@@ -55,9 +53,9 @@ export function LabelsTab() {
 
         addToast(`Renamed "${oldTag}" to "${normalizedNewTag}"`, 'success');
         setEditingTag(null);
-    }, [notes, updateNote, tagCounts, addToast]);
+    };
 
-    const handleDeleteTag = useCallback((tag: string) => {
+    const handleDeleteTag = (tag: string) => {
         notes.forEach(note => {
             if (note.tags.includes(tag)) {
                 updateNote({
@@ -68,7 +66,7 @@ export function LabelsTab() {
             }
         });
         addToast(`Removed label #${tag}`, 'success');
-    }, [notes, updateNote, addToast]);
+    };
 
     const handleCreateTag = () => {
         const tag = newTagInput.trim().toLowerCase().replace(/^#/, '');
