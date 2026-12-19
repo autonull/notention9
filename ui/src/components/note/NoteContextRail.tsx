@@ -99,13 +99,10 @@ export function NoteContextRail({
         setMissingDetailDismissed(false);
     }, [note.id]);
     const [reply, setReply] = useState('');
-    const timeline = useMemo(() => receiptTimelineFor(note.id), [note.id, notes]);
+    const timeline = receiptTimelineFor(note.id);
     const {recordMatchExplained, recordMatchCorrection} = useFrictionRecorder('match', 'rail');
 
-    const noteContact = useMemo(
-        () => note.properties.find(p => ['pubkey', 'contact', 'nostr'].includes(p.key))?.values[0] ?? null,
-        [note.properties]
-    );
+    const noteContact = note.properties.find(p => ['pubkey', 'contact', 'nostr'].includes(p.key))?.values[0] ?? null;
 
     const replies = useMemo(
         () => notes.filter(candidate =>
@@ -137,7 +134,7 @@ export function NoteContextRail({
         setSectionOverrides(prev => ({...prev, [id]: !openSections[id]}));
     };
 
-    const sendReply = useCallback(() => {
+    const sendReply = () => {
         const text = reply.trim();
         if (!text) return;
         addNote({
@@ -150,7 +147,7 @@ export function NoteContextRail({
             ],
         });
         setReply('');
-    }, [reply, note, addNote]);
+    };
 
     const followThrough = useCallback((match: ScoredMatch, action: FollowThroughAction) => {
         const privkey = settings.nostr?.privkey;

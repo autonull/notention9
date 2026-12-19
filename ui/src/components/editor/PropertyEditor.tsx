@@ -1,4 +1,4 @@
-import React, {useEffect, useMemo, useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {ClockIcon, InformationCircleIcon, MapPinIcon, MapIcon, ExclamationTriangleIcon, SparklesIcon} from '../ui/icons';
 import type {OntologyNode, OntologyAttribute} from '@notention/core';
 import {Logger} from '@notention/core';
@@ -106,18 +106,8 @@ export function PropertyEditor({
         setValue(initialValue);
     }, [initialKey, initialOperator, initialValue]);
 
-    const activeDef = useMemo(() => {
-        if (ontology && key) {
-            const found = findAttributeDefInTree(key, ontology);
-            if (found) return found;
-        }
-        return undefined;
-    }, [key, ontology]);
-
-    const validation = useMemo(() => {
-        return validateAttributeValue(key, operator, value, activeDef);
-    }, [key, operator, value, activeDef]);
-
+    const activeDef = ontology && key ? findAttributeDefInTree(key, ontology) : undefined;
+    const validation = validateAttributeValue(key, operator, value, activeDef);
     const customValue = isCustomEnumValue(activeDef, value);
     const canSave = Boolean(key.trim() && value.trim()) && (validation.isValid || customValue);
 
@@ -130,14 +120,9 @@ export function PropertyEditor({
     const isEnum = type === 'enum';
     const isGeo = type === 'geo';
 
-    const compatibleOperators = useMemo(() => {
-        if (activeDef) {
-            return ALL_OPERATORS.filter(o =>
-                activeDef?.operators?.real?.includes(o.value) || activeDef?.operators?.imaginary?.includes(o.value)
-            );
-        }
-        return ALL_OPERATORS;
-    }, [activeDef]);
+    const compatibleOperators = activeDef
+        ? ALL_OPERATORS.filter(o => activeDef?.operators?.real?.includes(o.value) || activeDef?.operators?.imaginary?.includes(o.value))
+        : ALL_OPERATORS;
 
     const handleUseCurrentLocation = async () => {
         try {
@@ -190,7 +175,7 @@ export function PropertyEditor({
         }
     };
 
-    const allSuggestions = useMemo(() => {
+    const allSuggestions = (() => {
         const seen = new Set<string>();
         const merged: SuggestedAttribute[] = [];
         for (const s of [...patternSuggestions, ...ontologySuggestions, ...suggestions]) {
@@ -201,18 +186,14 @@ export function PropertyEditor({
             }
         }
         return merged;
-    }, [patternSuggestions, ontologySuggestions, suggestions]);
+    })();
 
-    const filteredSuggestions = useMemo(() => {
-        if (!key || activeDef) return [];
-        const lower = key.toLowerCase();
-        return allSuggestions
-            .filter(s => s.key.toLowerCase().includes(lower) && s.key.toLowerCase() !== lower)
-            .slice(0, 5);
-    }, [key, allSuggestions, activeDef]);
+    const filteredSuggestions = !key || activeDef ? [] : allSuggestions
+        .filter(s => s.key.toLowerCase().includes(key.toLowerCase()) && s.key.toLowerCase() !== key.toLowerCase())
+        .slice(0, 5);
 
-    const patternSuggestionsFiltered = useMemo(() => filteredSuggestions.filter(s => s.parentContext), [filteredSuggestions]);
-    const learnedSuggestionsFiltered = useMemo(() => filteredSuggestions.filter(s => !s.parentContext), [filteredSuggestions]);
+    const patternSuggestionsFiltered = filteredSuggestions.filter(s => s.parentContext);
+    const learnedSuggestionsFiltered = filteredSuggestions.filter(s => !s.parentContext);
 
     useEffect(() => {
         if (patternSuggestionsFiltered.length > 0) {

@@ -1,4 +1,4 @@
-import React, { createContext, type ReactNode, useState, useCallback } from 'react';
+import React, { createContext, type ReactNode, useState } from 'react';
 import type { NostrEvent, Property } from '@notention/core';
 import { useToast } from '../../hooks/useToast';
 import { Logger } from '@notention/core';
@@ -29,34 +29,27 @@ export function ViewNotificationProvider({ children }: { children: ReactNode }) 
     const { addToast } = useToast();
     const logger = Logger.getInstance();
 
-    const addMatch = useCallback((match: MatchResult) => {
-        setMatches(prev => {
-            if (prev.some(m => m.event.id === match.event.id && m.localNoteId === match.localNoteId)) {
-                return prev;
-            }
-            return [match, ...prev];
-        });
-    }, []);
-
-    const clearNotifications = useCallback(() => {
-        setMatches([]);
-    }, []);
-
-    const incrementChatNotification = useCallback(() => setChatNotificationCount(c => c + 1), []);
-    const resetChatNotification = useCallback(() => setChatNotificationCount(0), []);
-
     const notificationCount = matches.length;
 
     return (
         <ViewNotificationContext.Provider
             value={{
                 matches,
-                addMatch,
-                clearNotifications,
+                addMatch: (match: MatchResult) => {
+                    setMatches(prev => {
+                        if (prev.some(m => m.event.id === match.event.id && m.localNoteId === match.localNoteId)) {
+                            return prev;
+                        }
+                        return [match, ...prev];
+                    });
+                },
+                clearNotifications: () => {
+                    setMatches([]);
+                },
                 notificationCount,
                 chatNotificationCount,
-                incrementChatNotification,
-                resetChatNotification
+                incrementChatNotification: () => setChatNotificationCount(c => c + 1),
+                resetChatNotification: () => setChatNotificationCount(0)
             }}
         >
             {children}

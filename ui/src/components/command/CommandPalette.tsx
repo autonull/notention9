@@ -1,6 +1,6 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState, useDeferredValue } from 'react';
+import React, { useEffect, useRef, useState, useDeferredValue } from 'react';
 import { actionRegistry } from '@notention/core/ui';
-import type { ActionContext, RegisteredAction } from '@notention/core/ui/actionRegistry';
+import type { RegisteredAction } from '@notention/core/ui/actionRegistry';
 import { useActionRegistry } from '../../hooks/useActionRegistry';
 import { Button } from '../ui/Button';
 import { BookOpenIcon, CheckCircleIcon, CheckIcon, DocumentDuplicateIcon, FolderIcon, HelpCircleIcon, InboxIcon, KeyboardIcon, MapIcon, MenuIcon, NetworkIcon, NoteIcon, PaletteIcon, PlusCircleIcon, SearchIcon, SearchSparkleIcon, SettingsIcon, TrashIcon, XMarkIcon, ZapIcon, type LucideIcon } from '../ui/icons';
@@ -108,33 +108,26 @@ export function CommandPalette({ isOpen, onClose, onAction }: CommandPaletteProp
     const [scope, setScope] = useState<'search' | 'explore' | 'chat'>('search');
     const [isPreviewOpen, setIsPreviewOpen] = useState(false);
 
-    // Build context for action enabling
-    const context = useMemo<ActionContext>(() => ({
-        view: 'inbox', // TODO: get actual view
-    }), []);
-
     // Get actions and notes for search
     // Subscribe so actions registered after mount (App effect) show up here.
     const { version } = useActionRegistry();
-    const paletteActions = useMemo(() => actionRegistry.getPaletteActions(context), [context, version]);
-    const noteActions = useMemo((): RegisteredAction[] => {
-        return notes.slice(0, 50).map(note => ({
-            id: `note:${note.id}`,
-            label: note.title || 'Untitled',
-            description: getTextFromHtml(note.content),
-            category: 'Notes',
-            run: () => {
-                eventBus.emit('nav:open-note', {noteId: note.id});
-            },
-            priority: 10,
-            tags: [
-                'note',
-                ...note.tags,
-                ...note.properties.flatMap(property => [property.key, ...property.values]),
-            ],
-            inPalette: true,
-        }));
-    }, [notes]);
+    const paletteActions = actionRegistry.getPaletteActions({ view: 'inbox' });
+    const noteActions: RegisteredAction[] = notes.slice(0, 50).map(note => ({
+        id: `note:${note.id}`,
+        label: note.title || 'Untitled',
+        description: getTextFromHtml(note.content),
+        category: 'Notes',
+        run: () => {
+            eventBus.emit('nav:open-note', {noteId: note.id});
+        },
+        priority: 10,
+        tags: [
+            'note',
+            ...note.tags,
+            ...note.properties.flatMap(property => [property.key, ...property.values]),
+        ],
+        inPalette: true,
+    }));
 
     // Search and rank results (deferred for responsive input)
     useEffect(() => {
@@ -257,20 +250,20 @@ export function CommandPalette({ isOpen, onClose, onAction }: CommandPaletteProp
         return () => window.removeEventListener('keydown', handleKeyDown);
     }, [isOpen, results, selectedIndex, onClose, scope, isPreviewOpen]);
 
-    const executeAction = useCallback((action: RegisteredAction) => {
+    const executeAction = (action: RegisteredAction) => {
         try {
-            action.run(context);
+            action.run({ view: 'inbox' });
             onAction?.(action.id);
             onClose();
         } catch (err) {
             console.error('[CommandPalette] Action failed:', err);
         }
-    }, [context, onAction, onClose]);
+    };
 
-    const handleInputChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setQuery(e.target.value);
         setIsPreviewOpen(false);
-    }, []);
+    };
 
     if (!isOpen) return null;
 

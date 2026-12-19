@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+// no imports needed
 import type { Note } from '@notention/core';
 import { getTextFromHtml } from '../../utils/html';
 import { formatDistanceToNowStrict } from '../../utils/date';
@@ -42,25 +42,20 @@ export interface NoteDisplayState {
  * Consolidates duplicated logic between NoteListItem and NoteGridItem.
  */
 export function useNoteDisplay(note: Note): NoteDisplayState {
-    const contentPreview = useMemo(() => {
-        return getTextFromHtml(note.content) || 'No content';
-    }, [note.content]);
+    const contentPreview = getTextFromHtml(note.content) || 'No content';
 
-    const relativeTime = useMemo(() => {
+    const relativeTime = (() => {
         try {
             return formatRecentTime(new Date(note.updatedAt));
         } catch {
             return '';
         }
-    }, [note.updatedAt]);
+    })();
 
-    const displayProperties = useMemo(() => {
-        const preference = ['intent', 'type', 'status'];
-        const preferred = preference
-            .map(key => note.properties.find(property => property.key === key))
-            .find(Boolean);
-        return preferred ? [preferred] : note.properties.slice(0, 1);
-    }, [note.properties]);
+    const preference = ['intent', 'type', 'status'];
+    const displayProperties = preference
+        .map(key => note.properties.find(property => property.key === key))
+        .find(Boolean) ? [preference.map(key => note.properties.find(p => p.key === key)).find(Boolean)!] : note.properties.slice(0, 1);
 
     const isPublic = note.privacy === 'public';
     const isImported = note.source?.type === 'import' || note.source?.type === 'skill';
@@ -69,7 +64,7 @@ export function useNoteDisplay(note: Note): NoteDisplayState {
     const isLowPriority = priority < 0.5;
     const isVeryLowPriority = priority < 0.3;
 
-    return useMemo(() => ({
+    return {
         contentPreview,
         relativeTime,
         displayProperties,
@@ -80,63 +75,49 @@ export function useNoteDisplay(note: Note): NoteDisplayState {
         priority,
         isLowPriority,
         isVeryLowPriority
-    }), [
-        contentPreview,
-        relativeTime,
-        displayProperties,
-        isPublic,
-        isImported,
-        isPinned,
-        priority,
-        isLowPriority,
-        isVeryLowPriority
-    ]);
+    };
 }
 
 /**
  * Generates highlighted text for search term matching.
  */
 export function useHighlightedText(text: string, searchTerm: string): React.ReactNode | string {
-    return useMemo(() => {
-        if (!searchTerm) return text;
-        const term = searchTerm.toLowerCase();
-        const idx = text.toLowerCase().indexOf(term);
-        if (idx === -1) return text;
-        return (
-            <span>
-                {text.slice(0, idx)}
-                <mark className="bg-yellow-500/30 text-yellow-100 px-0.5 rounded">
-                    {text.slice(idx, idx + term.length)}
-                </mark>
-                {text.slice(idx + term.length)}
-            </span>
-        );
-    }, [text, searchTerm]);
+    if (!searchTerm) return text;
+    const term = searchTerm.toLowerCase();
+    const idx = text.toLowerCase().indexOf(term);
+    if (idx === -1) return text;
+    return (
+        <span>
+            {text.slice(0, idx)}
+            <mark className="bg-yellow-500/30 text-yellow-100 px-0.5 rounded">
+                {text.slice(idx, idx + term.length)}
+            </mark>
+            {text.slice(idx + term.length)}
+        </span>
+    );
 }
 
 /**
  * Generates highlighted preview with context around the match.
  */
 export function useHighlightedPreview(preview: string, searchTerm: string): React.ReactNode | string {
-    return useMemo(() => {
-        if (!searchTerm) return preview;
-        const term = searchTerm.toLowerCase();
-        const idx = preview.toLowerCase().indexOf(term);
-        if (idx === -1) return preview;
-        const start = Math.max(0, idx - 20);
-        const end = Math.min(preview.length, idx + term.length + 20);
-        return (
-            <span>
-                {start > 0 && '...'}
-                {preview.slice(start, idx)}
-                <mark className="bg-yellow-500/30 text-yellow-100 px-0.5 rounded">
-                    {preview.slice(idx, idx + term.length)}
-                </mark>
-                {preview.slice(idx + term.length, end)}
-                {end < preview.length && '...'}
-            </span>
-        );
-    }, [preview, searchTerm]);
+    if (!searchTerm) return preview;
+    const term = searchTerm.toLowerCase();
+    const idx = preview.toLowerCase().indexOf(term);
+    if (idx === -1) return preview;
+    const start = Math.max(0, idx - 20);
+    const end = Math.min(preview.length, idx + term.length + 20);
+    return (
+        <span>
+            {start > 0 && '...'}
+            {preview.slice(start, idx)}
+            <mark className="bg-yellow-500/30 text-yellow-100 px-0.5 rounded">
+                {preview.slice(idx, idx + term.length)}
+            </mark>
+            {preview.slice(idx + term.length, end)}
+            {end < preview.length && '...'}
+        </span>
+    );
 }
 
 /**

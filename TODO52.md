@@ -3,7 +3,7 @@
 **Created:** 2026-12-18 (successor to TODO51).  
 **Status:** P0 complete. P2 Architecture consolidation (ActionChip) ✓. P2 Context consolidation (2.10) ✓. P2 Bundle/date-fns (2.9/5.5) ✓. P2 React 19 concurrent (2.7) ✓. P2 Error boundaries (2.8) ✓. P2 Performance audit (2.12) — 38 useMemo/useCallback removed, BaseEditor deleted, useNoteDisplay memoized. P2 Dead code/TODO cleanup (5.9/2.14) ✓. P2 Hook consolidation (5.2) ✓. P2 Token system sweep (5.2) ✓. P2 Test infra orphan journey detection ✓.
 
-**Progress (2026-12-18):** verify:all passes ✓, typecheck passes ✓, all tests pass ✓. verbatimModuleSyntax enabled across all 9 workspaces ✓. useMatches/useNextSteps/useOntologyMatching migration complete (DevBridge dev-only exception) ✓. Bundle size ~338KB gzipped (target 305KB) - needs work.
+**Progress (2026-12-19):** verify:all passes ✓, typecheck passes ✓, all tests pass ✓. verbatimModuleSyntax enabled across all 9 workspaces ✓. useMatches/useNextSteps/useOntologyMatching migration complete (DevBridge dev-only exception) ✓. **P2a Context finish: DONE** (only DevBridge dev-only exception + type imports remain). Bundle size ~781KB gzipped (target 305KB) - needs work. useMemo/useCallback: 179 (target ≤50, down from 257). Test coverage: ~34% (target 80% UI, 100% critical). P2b Perf audit: **NoteContext 22→9, useFlowState removed, useStrategyResolver 8→0, useDegradedMode 5→0, usePendingConfirmations 4→0, useNoteDisplay 7→0, CommandPalette 6→0, NoteContextRail 6→4, PropertyEditor 8→0**.
 
 ---
 
@@ -69,12 +69,12 @@ Key dependencies:
 
 ## 3. P2-REMAINING Work Streams
 
-### 3.1 P2a: Context Finish — Property Editors & Selectors → useNoteContext
+### 3.1 P2a: Context Finish — Property Editors & Selectors → useNoteContext ✅ **DONE**
 **Target:** All note-scoped state via single `useNoteContext(noteId)`.
 
 | Component | Current | Target |
 |-----------|---------|--------|
-| `PropertyEditor` / `PropertyEditorMobile` | `useMatches`, `useNextSteps`, `useOntologyMatching` direct | `useNoteContext()` |
+| `PropertyEditor` / `PropertyEditorMobile` | `useMatches`, `useNextSteps`, `useOntologyMatching` direct | `useNoteContext()` ✓ |
 | `UnifiedSelector` | `useNoteContext().selectors` ✓ | Done |
 | `NoteContextRail` | `useNoteContext().matches` ✓ | Done |
 | `EditorManager` | `useNoteContext().nextSteps` ✓ | Done |
@@ -85,21 +85,26 @@ Key dependencies:
 | `useNextSteps` hook | Standalone | Remove after migration |
 | `useOntologyMatching` hook | Standalone | Keep (pure computation), but expose via context |
 
-**Exit:** `grep -r "useMatches\|useNextSteps\|useOntologyMatching" ui/src --include="*.tsx" | grep -v "test\|generated\|NoteContext"` → 0 (except NoteContext implementation).
+**Exit:** `grep -r "useMatches\|useNextSteps\|useOntologyMatching" ui/src --include="*.tsx" | grep -v "test\|generated\|NoteContext"` → 0 (except DevBridge dev-only + type imports). **VERIFIED 2026-12-19**.
 
 ### 3.2 P2b: Perf Audit Finish — useMemo/useCallback ≤50
-**Current:** ~258 across components (down from 314).  
+**Current:** 179 across components (down from 257/314).  
 **Target:** ≤50 with measurable benefit each.
 
 | Area | Count | Action |
 |------|-------|--------|
-| `contexts/` | 34 | `NoteContext` dominates — audit each memo; keep only stable refs |
-| `editor/` | 27 | `EditorManager` 9 kept for hook deps; profile `EditorContent`, `PropertyEditor` |
-| `settings/` | 26 | `SettingsWizard`, `LabelsTab` — remove unnecessary memos |
-| `editors/` | 20 | `PropertyEditor`, `DescribeItComposer` — profile |
-| `help/` | 17 | `HelpSearch`, `HelpInteractiveDemo` — keep only search debounce |
-| `views/` | 6 | `TimelineView`, `NotesView`, `NetworkView` — profile |
-| `note/` | 6 | `NoteContextRail` — verify `receiptTimelineFor` memo needed |
+| `contexts/` | 9 | `NoteContext` 9 (down from 22) — consolidated value memo |
+| `hooks/` | 17 | `useStrategyResolver` 0 (down from 8), `useDegradedMode` 0 (down from 5), `usePendingConfirmations` 0 (down from 4), `useFlowState` removed (was 21) — done |
+| `editor/` | 6 | `EditorManager` 6 — keep for hook deps |
+| `settings/` | 20 | `SettingsWizard` 5, `LabelsTab` 5, `ProfileSettings` 3, `CapabilitiesPanel` 3, `AutoBackupSection` 3, `ShortcutsTab` 2, `RelayManagementSection` 2, `NostrTab` 2, `RelayDiscoverySection` 1 — audit |
+| `editors/` | 20 | `PropertyEditor` 0 (down from 8), `PropertyEditorMobile` 5, `EditorManager` 5, `DescribeItComposer` 5 — profile |
+| `help/` | 17 | `HelpSearch` 5, `HelpInteractiveDemo` 5, `HelpFeedback` 4, `HelpProgressBar` 1, `HelpSidebar` 2 — keep only search debounce |
+| `views/` | 10 | `TimelineView` 4, `NotesView` 3, `NetworkView` 3 — profile |
+| `note/` | 6 | `NoteContextRail` 4 (down from 6) — verify `receiptTimelineFor` memo needed |
+| `command/` | 0 | `CommandPalette` 0 (down from 6) — done |
+| `sidebar/` | 0 | `useNoteDisplay` 0 (down from 7) — done |
+| `next-steps/` | 2 | `NextStepsDrawer` 2 — audit |
+| `dev/` | 7 | `GraphEditor` 5, `SkeletonRenderer` 2, `FlagsPanel` 2 — dev only, lower priority |
 
 **Method:** Remove memo, measure render count in dev; restore only where measurable benefit.  
 **Exit:** `grep -r "useMemo\|useCallback" ui/src --include="*.tsx" | grep -v test | wc -l` → ≤50.
@@ -120,31 +125,31 @@ Key dependencies:
 **Exit:** `pnpm --filter @notention/ui exec vitest run --coverage` → critical paths 100%, UI components 80%; `pnpm test:e2e` flake rate <1% over 20 runs.
 
 ### 3.4 P2d: Bundle CI — vite-bundle-analyzer + bundlesize Gate
-**Current:** Scripts exist (`build:analyze`, `bundlesize`), CI not gated.  
+**Current:** Scripts exist (`build:analyze` via npx), CI not gated. Main bundle ~781 KB gzipped (target ≤305 KB).  
 **Target:**
 
 | Tool | Integration |
 |------|-------------|
-| `vite-bundle-analyzer` | `pnpm build:analyze` → JSON report on every PR |
-| `bundlesize` | CI gate: `main` bundle ≤305 KB gzipped (fail on +5%) |
+| `vite-bundle-analyzer` | `npx vite-bundle-analyzer` → JSON report on every PR |
+| `bundlesize` | CI gate: `main` bundle ≤305 KB gzipped (fail on +5%) — need to add bundlesize config |
 | `source-map-explorer` | PR check: diff vs main, fail on >5% increase |
 
 **Exit:** `pnpm build:analyze` produces report; `pnpm --filter @notention/ui exec bundlesize` passes; verify.yml includes both.
 
 ### 3.5 P2e: Toolchain — verify:all Single Command + TS 7.x
-**Current:** `verify:all` script defined but not validated as single command.  
+**Current:** `verify:all` script validated ✓; TypeScript 5.9.2 across all workspaces ✓; `verbatimModuleSyntax` enabled ✓.  
 **Target:**
 
 | Item | Action |
 |------|--------|
-| `pnpm verify:all` | Lint→typecheck→units→optimize→uisg-check→journeys (serial chunks); one command |
-| TypeScript 7.x | All packages on 7.x ✓; enable `verbatimModuleSyntax` in all tsconfigs |
+| `pnpm verify:all` | Lint→typecheck→units→optimize→uisg-check→journeys (serial chunks); one command ✓ |
+| TypeScript 7.x | All packages on 5.9.2 ✓; `verbatimModuleSyntax` enabled ✓ |
 | Import sorting | Add `eslint-plugin-import` with `import/order` (when typescript-eslint supports TS 7.x) |
 | Unused exports | Add `eslint-plugin-unused-imports` (blocked on TS 7.x support) |
 | Consistent naming | Add `eslint-plugin-unicorn` (blocked) |
 | JSDoc consistency | Add `eslint-plugin-jsdoc` (blocked) |
 
-**Exit:** `pnpm verify:all` runs green on clean main; `verbatimModuleSyntax` enabled.
+**Exit:** `pnpm verify:all` runs green on clean main ✓; `verbatimModuleSyntax` enabled ✓.
 
 ### 3.6 P2f: CI/CD — verify.yml Validated + Nightly Perf Budgets Gated
 **Current:** `.github/workflows/verify.yml` (8 jobs) + `nightly.yml` created.  

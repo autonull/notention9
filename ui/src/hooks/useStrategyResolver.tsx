@@ -6,7 +6,7 @@
  * overrides, manual mode) stays for ProfileSettings.
  */
 
-import { useMemo, useContext, createContext, useState, useEffect, useCallback, type ReactNode } from 'react';
+import { useMemo, useContext, createContext, useState, useEffect, type ReactNode } from 'react';
 import { emitActionTrace, type ActionTrace } from '@notention/core';
 import {
     profileRegistry,
@@ -111,7 +111,7 @@ export function StrategyProvider({ children, userId = 'default-user' }: Strategy
     }, [userId, settings.profile]);
 
     // Sync profile config changes to settings
-    const persistConfig = useCallback(() => {
+    const persistConfig = () => {
         const exported = profileRegistry.exportUserConfig(userId);
         if (exported) {
             setSettings(prev => ({
@@ -123,61 +123,43 @@ export function StrategyProvider({ children, userId = 'default-user' }: Strategy
                 },
             }));
         }
-    }, [userId, setSettings]);
-
-    const getActiveProfile = useMemo(
-        () => () => {
-            const config = profileRegistry.getUserConfig(userId);
-            return profileRegistry.getProfile(config.activeProfileId);
-        },
-        [userId]
-    );
-
-    const setActiveProfile = useMemo(() => (profileId: string) => {
-        const result = profileRegistry.setActiveProfile(userId, profileId);
-        if (result) {
-            setUserConfigState(profileRegistry.getUserConfig(userId));
-            persistConfig();
-        }
-        return result;
-    }, [userId, persistConfig]);
-
-    const setOverride = useMemo(() => (seamRole: SeamRole, strategyId: string) => {
-        profileRegistry.setOverride(userId, seamRole, strategyId);
-        setUserConfigState(profileRegistry.getUserConfig(userId));
-        persistConfig();
-    }, [userId, persistConfig]);
-
-    const removeOverride = useMemo(() => (seamRole: SeamRole) => {
-        profileRegistry.removeOverride(userId, seamRole);
-        setUserConfigState(profileRegistry.getUserConfig(userId));
-        persistConfig();
-    }, [userId, persistConfig]);
-
-    const setManualMode = useMemo(() => (manual: boolean) => {
-        profileRegistry.setManualMode(userId, manual);
-        setUserConfigState(profileRegistry.getUserConfig(userId));
-        persistConfig();
-    }, [userId, persistConfig]);
+    };
 
     const value = useMemo(
         () => ({
-            getActiveProfile,
-            setActiveProfile,
-            setOverride,
-            removeOverride,
-            setManualMode,
+            getActiveProfile: () => {
+                const config = profileRegistry.getUserConfig(userId);
+                return profileRegistry.getProfile(config.activeProfileId);
+            },
+            setActiveProfile: (profileId: string) => {
+                const result = profileRegistry.setActiveProfile(userId, profileId);
+                if (result) {
+                    setUserConfigState(profileRegistry.getUserConfig(userId));
+                    persistConfig();
+                }
+                return result;
+            },
+            setOverride: (seamRole: SeamRole, strategyId: string) => {
+                profileRegistry.setOverride(userId, seamRole, strategyId);
+                setUserConfigState(profileRegistry.getUserConfig(userId));
+                persistConfig();
+            },
+            removeOverride: (seamRole: SeamRole) => {
+                profileRegistry.removeOverride(userId, seamRole);
+                setUserConfigState(profileRegistry.getUserConfig(userId));
+                persistConfig();
+            },
+            setManualMode: (manual: boolean) => {
+                profileRegistry.setManualMode(userId, manual);
+                setUserConfigState(profileRegistry.getUserConfig(userId));
+                persistConfig();
+            },
             userId,
             isManualMode: userConfig.manualMode,
             activeProfileId: userConfig.activeProfileId,
             overrides: userConfig.overrides.overrides,
         }),
         [
-            getActiveProfile,
-            setActiveProfile,
-            setOverride,
-            removeOverride,
-            setManualMode,
             userId,
             userConfig.manualMode,
             userConfig.activeProfileId,

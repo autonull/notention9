@@ -255,75 +255,16 @@ export function NoteProvider({ children, noteId, note, initialSelectors }: NoteP
         {}
     );
 
-    const addSuggestions = useCallback((targetNoteId: string, newSuggestions: Property[]) => {
-        setSuggestions(prev => {
-            const existing = prev[targetNoteId] || [];
-            const seen = new Set(existing.map(p => `${p.key}:${p.operator}:${p.values.join(',')}`));
-            const unique = newSuggestions.filter(p => {
-                const id = `${p.key}:${p.operator}:${p.values.join(',')}`;
-                if (seen.has(id)) return false;
-                seen.add(id);
-                return true;
-            });
-            return { ...prev, [targetNoteId]: [...existing, ...unique] };
-        });
-    }, [setSuggestions]);
-
-    const clearSuggestions = useCallback((targetNoteId: string) => {
-        setSuggestions(prev => {
-            const next = { ...prev };
-            delete next[targetNoteId];
-            return next;
-        });
-    }, [setSuggestions]);
-
-    const removeSuggestion = useCallback((targetNoteId: string, suggestion: Property) => {
-        setSuggestions(prev => {
-            const existing = prev[targetNoteId];
-            if (!existing) return prev;
-            return {
-                ...prev,
-                [targetNoteId]: existing.filter(p =>
-                    !(p.key === suggestion.key && p.operator === suggestion.operator && p.values.join(',') === suggestion.values.join(','))
-                )
-            };
-        });
-    }, [setSuggestions]);
-
     // Selection
     const [selectedNoteId, setSelectedNoteId] = useState<string | null>(null);
     const [matchingNoteId, setMatchingNoteId] = useState<string | null>(null);
 
     // Match notifications
     const [matchNotifications, setMatchNotifications] = useState<MatchResult[]>([]);
-
-    const addMatchNotification = useCallback((match: MatchResult) => {
-        setMatchNotifications(prev => {
-            if (prev.some(m => m.event.id === match.event.id && m.localNoteId === match.localNoteId)) {
-                return prev;
-            }
-            return [match, ...prev];
-        });
-    }, []);
-
-    const clearMatchNotifications = useCallback(() => {
-        setMatchNotifications([]);
-    }, []);
-
     const matchNotificationCount = matchNotifications.length;
 
     // Location
     const [userLocation, setUserLocation] = useState<GeoCoords | null>(null);
-
-    const refreshUserLocation = useCallback(async () => {
-        try {
-            const loc = await getCurrentPosition();
-            setUserLocation(loc);
-        } catch (e) {
-            logger.error("Failed to get location", e instanceof Error ? e : new Error(String(e)));
-            addToast("Could not access location for 'Nearest' sort", 'error');
-        }
-    }, [addToast]);
 
     // UI State (note-scoped)
     const [isContextOpen, setIsContextOpen] = useState(false);
@@ -332,45 +273,8 @@ export function NoteProvider({ children, noteId, note, initialSelectors }: NoteP
     // Selectors
     const [selectors, setSelectors] = useState<PropertySelector[]>(initialSelectors ?? []);
 
-    const registerSelector = useCallback((selector: PropertySelector) => {
-        setSelectors(prev => {
-            if (prev.some(s => s.id === selector.id)) return prev;
-            return [...prev, selector].sort((a, b) => b.priority - a.priority);
-        });
-    }, []);
-
-    const unregisterSelector = useCallback((id: string) => {
-        setSelectors(prev => prev.filter(s => s.id !== id));
-    }, []);
-
-    const getMatchingSelector = useCallback((propertyKey: string, propertyDef: OntologyAttribute) => {
-        return selectors.find(s => s.matches(propertyKey, propertyDef)) ?? null;
-    }, [selectors]);
-
     // Errors
     const [errors, setErrors] = useState<ErrorMessage[]>([]);
-
-    const addError = useCallback((error: Omit<ErrorMessage, 'id' | 'timestamp'>): string => {
-        const id = crypto.randomUUID();
-        const newError: ErrorMessage = { ...error, id, timestamp: Date.now() };
-        setErrors(prev => [...prev, newError]);
-        if (error.autoDismiss && error.dismissAfter) {
-            setTimeout(() => dismissError(id), error.dismissAfter);
-        }
-        return id;
-    }, []);
-
-    const removeError = useCallback((id: string) => {
-        setErrors(prev => prev.filter(error => error.id !== id));
-    }, []);
-
-    const dismissError = useCallback((id: string) => {
-        setErrors(prev => prev.filter(error => error.id !== id));
-    }, []);
-
-    const clearErrors = useCallback(() => {
-        setErrors([]);
-    }, []);
 
     // Live context
     const modalityRef = useRef<ModalityType>('pointer');
@@ -729,33 +633,102 @@ export function NoteProvider({ children, noteId, note, initialSelectors }: NoteP
         actionLabel: ontologyMatching.actionLabel,
         refreshMatches,
         suggestions,
-        addSuggestions,
-        clearSuggestions,
-        removeSuggestion,
+        addSuggestions: (targetNoteId: string, newSuggestions: Property[]) => {
+            setSuggestions(prev => {
+                const existing = prev[targetNoteId] || [];
+                const seen = new Set(existing.map(p => `${p.key}:${p.operator}:${p.values.join(',')}`));
+                const unique = newSuggestions.filter(p => {
+                    const id = `${p.key}:${p.operator}:${p.values.join(',')}`;
+                    if (seen.has(id)) return false;
+                    seen.add(id);
+                    return true;
+                });
+                return { ...prev, [targetNoteId]: [...existing, ...unique] };
+            });
+        },
+        clearSuggestions: (targetNoteId: string) => {
+            setSuggestions(prev => {
+                const next = { ...prev };
+                delete next[targetNoteId];
+                return next;
+            });
+        },
+        removeSuggestion: (targetNoteId: string, suggestion: Property) => {
+            setSuggestions(prev => {
+                const existing = prev[targetNoteId];
+                if (!existing) return prev;
+                return {
+                    ...prev,
+                    [targetNoteId]: existing.filter(p =>
+                        !(p.key === suggestion.key && p.operator === suggestion.operator && p.values.join(',') === suggestion.values.join(','))
+                    )
+                };
+            });
+        },
         suggestionsLoading,
         selectedNoteId,
         setSelectedNoteId,
         matchingNoteId,
         setMatchingNoteId,
         matchNotifications,
-        addMatchNotification,
-        clearMatchNotifications,
+        addMatchNotification: (match: MatchResult) => {
+            setMatchNotifications(prev => {
+                if (prev.some(m => m.event.id === match.event.id && m.localNoteId === match.localNoteId)) {
+                    return prev;
+                }
+                return [match, ...prev];
+            });
+        },
+        clearMatchNotifications: () => {
+            setMatchNotifications([]);
+        },
         matchNotificationCount,
         userLocation,
-        refreshUserLocation,
+        refreshUserLocation: async () => {
+            try {
+                const loc = await getCurrentPosition();
+                setUserLocation(loc);
+            } catch (e) {
+                logger.error("Failed to get location", e instanceof Error ? e : new Error(String(e)));
+                addToast("Could not access location for 'Nearest' sort", 'error');
+            }
+        },
         isContextOpen,
         setIsContextOpen,
         contextShare,
         setContextShare,
         selectors,
-        registerSelector,
-        unregisterSelector,
-        getMatchingSelector,
+        registerSelector: (selector: PropertySelector) => {
+            setSelectors(prev => {
+                if (prev.some(s => s.id === selector.id)) return prev;
+                return [...prev, selector].sort((a, b) => b.priority - a.priority);
+            });
+        },
+        unregisterSelector: (id: string) => {
+            setSelectors(prev => prev.filter(s => s.id !== id));
+        },
+        getMatchingSelector: (propertyKey: string, propertyDef: OntologyAttribute) => {
+            return selectors.find(s => s.matches(propertyKey, propertyDef)) ?? null;
+        },
         errors,
-        addError,
-        removeError,
-        clearErrors,
-        dismissError,
+        addError: (error: Omit<ErrorMessage, 'id' | 'timestamp'>): string => {
+            const id = crypto.randomUUID();
+            const newError: ErrorMessage = { ...error, id, timestamp: Date.now() };
+            setErrors(prev => [...prev, newError]);
+            if (error.autoDismiss && error.dismissAfter) {
+                setTimeout(() => { setErrors(prev => prev.filter(err => err.id !== id)); }, error.dismissAfter);
+            }
+            return id;
+        },
+        removeError: (id: string) => {
+            setErrors(prev => prev.filter(error => error.id !== id));
+        },
+        clearErrors: () => {
+            setErrors([]);
+        },
+        dismissError: (id: string) => {
+            setErrors(prev => prev.filter(error => error.id !== id));
+        },
         liveContext,
         refreshLiveContext,
         ontologyMatching,
@@ -764,41 +737,45 @@ export function NoteProvider({ children, noteId, note, initialSelectors }: NoteP
         hasNextSteps,
         refreshNextSteps,
         skillApproval,
-        requestSkillApproval,
-        closeSkillApproval,
+        requestSkillApproval: (step: NextStep) => {
+            setSkillApproval({
+                isOpen: true,
+                stepId: step.id,
+                step,
+                onApprove: async (autoExecute: boolean) => {
+                    if (step.skillId) {
+                        eventBus.emit('next-step:execute-skill', { skillId: step.skillId, note: note! });
+                    }
+                    setSkillApproval(prev => ({ ...prev, isOpen: false, stepId: null, step: null }));
+                },
+                onReject: () => {
+                    setSkillApproval(prev => ({ ...prev, isOpen: false, stepId: null, step: null }));
+                },
+            });
+        },
+        closeSkillApproval: () => {
+            setSkillApproval(prev => ({ ...prev, isOpen: false, stepId: null, step: null }));
+        },
     }), [
         matches,
         ontologyMatching.missingDetailKey,
         ontologyMatching.actionLabel,
         refreshMatches,
         suggestions,
-        addSuggestions,
-        clearSuggestions,
-        removeSuggestion,
         suggestionsLoading,
         selectedNoteId,
         setSelectedNoteId,
         matchingNoteId,
         setMatchingNoteId,
         matchNotifications,
-        addMatchNotification,
-        clearMatchNotifications,
         matchNotificationCount,
         userLocation,
-        refreshUserLocation,
         isContextOpen,
         setIsContextOpen,
         contextShare,
         setContextShare,
         selectors,
-        registerSelector,
-        unregisterSelector,
-        getMatchingSelector,
         errors,
-        addError,
-        removeError,
-        clearErrors,
-        dismissError,
         liveContext,
         refreshLiveContext,
         ontologyMatching,
@@ -807,24 +784,6 @@ export function NoteProvider({ children, noteId, note, initialSelectors }: NoteP
         hasNextSteps,
         refreshNextSteps,
         skillApproval,
-        requestSkillApproval,
-        closeSkillApproval,
-        isContextOpen,
-        setIsContextOpen,
-        contextShare,
-        setContextShare,
-        selectors,
-        registerSelector,
-        unregisterSelector,
-        getMatchingSelector,
-        errors,
-        addError,
-        removeError,
-        clearErrors,
-        dismissError,
-        liveContext,
-        refreshLiveContext,
-        ontologyMatching,
     ]);
 
     return <NoteContext.Provider value={value}>{children}</NoteContext.Provider>;

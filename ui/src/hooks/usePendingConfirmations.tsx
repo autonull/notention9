@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useCallback, type ReactNode } from 'react';
+import { createContext, useContext, useState, type ReactNode } from 'react';
 
 interface PendingConfirmation {
     action: string;
@@ -17,24 +17,18 @@ const PendingConfirmationsContext = createContext<PendingConfirmationsContextVal
 export function PendingConfirmationsProvider({ children }: { children: ReactNode }) {
     const [pendingConfirmations, setPendingConfirmations] = useState<PendingConfirmation[]>([]);
 
-    const addPendingConfirmation = useCallback((confirmation: PendingConfirmation) => {
-        setPendingConfirmations(prev => [...prev, confirmation]);
-    }, []);
-
-    const removePendingConfirmation = useCallback((action: string) => {
-        setPendingConfirmations(prev => prev.filter(c => c.action !== action));
-    }, []);
-
-    const clearPendingConfirmations = useCallback(() => {
-        setPendingConfirmations([]);
-    }, []);
-
     return (
         <PendingConfirmationsContext.Provider value={{
             pendingConfirmations,
-            addPendingConfirmation,
-            removePendingConfirmation,
-            clearPendingConfirmations,
+            addPendingConfirmation: (confirmation: PendingConfirmation) => {
+                setPendingConfirmations(prev => [...prev, confirmation]);
+            },
+            removePendingConfirmation: (action: string) => {
+                setPendingConfirmations(prev => prev.filter(c => c.action !== action));
+            },
+            clearPendingConfirmations: () => {
+                setPendingConfirmations([]);
+            },
         }}>
             {children}
         </PendingConfirmationsContext.Provider>

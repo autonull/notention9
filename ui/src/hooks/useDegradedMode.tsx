@@ -1,4 +1,4 @@
-import {createContext, useContext, useState, useEffect, useCallback, type ReactNode} from 'react';
+import {createContext, useContext, useState, useEffect, type ReactNode} from 'react';
 
 export type DegradedModeType =
     | 'llm-timeout'
@@ -33,33 +33,25 @@ const DegradedModeContext = createContext<DegradedModeContextType | undefined>(u
 export function DegradedModeProvider({children}: {children: ReactNode}) {
     const [degradedModes, setDegradedModes] = useState<DegradedMode[]>([]);
 
-    const addDegradedMode = useCallback((mode: Omit<DegradedMode, 'timestamp'>) => {
-        setDegradedModes(prev => {
-            if (prev.some(m => m.type === mode.type)) return prev;
-            return [...prev, {...mode, timestamp: Date.now()}];
-        });
-    }, []);
-
-    const removeDegradedMode = useCallback((type: DegradedModeType) => {
-        setDegradedModes(prev => prev.filter(m => m.type !== type));
-    }, []);
-
-    const clearDegradedModes = useCallback(() => {
-        setDegradedModes([]);
-    }, []);
-
-    const isDegraded = useCallback((type: DegradedModeType) => {
-        return degradedModes.some(m => m.type === type);
-    }, [degradedModes]);
-
     return (
         <DegradedModeContext.Provider
             value={{
                 degradedModes,
-                addDegradedMode,
-                removeDegradedMode,
-                clearDegradedModes,
-                isDegraded,
+                addDegradedMode: (mode: Omit<DegradedMode, 'timestamp'>) => {
+                    setDegradedModes(prev => {
+                        if (prev.some(m => m.type === mode.type)) return prev;
+                        return [...prev, {...mode, timestamp: Date.now()}];
+                    });
+                },
+                removeDegradedMode: (type: DegradedModeType) => {
+                    setDegradedModes(prev => prev.filter(m => m.type !== type));
+                },
+                clearDegradedModes: () => {
+                    setDegradedModes([]);
+                },
+                isDegraded: (type: DegradedModeType) => {
+                    return degradedModes.some(m => m.type === type);
+                },
             }}
         >
             {children}
