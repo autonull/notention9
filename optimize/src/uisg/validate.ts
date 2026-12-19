@@ -45,7 +45,7 @@ const VariantMetricsSchema = z.object({
 const SurfaceVariantSchema = z.object({
     template: z.string().optional(),
     propsSchema: z.record(z.unknown()).optional(),
-    strategyOverrides: z.record(SeamRoleSchema, z.string()).optional(),
+    strategyOverrides: z.record(z.string(), z.string()).optional(),
     description: z.string().min(1),
     status: z.enum(VARIANT_STATUS_VALUES),
     promotedAt: z.string().optional(),

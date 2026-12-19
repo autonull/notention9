@@ -93,12 +93,12 @@
     "@meshtastic/transport-web-serial": "^0.2.5",
     "@vitejs/plugin-react": "^6.3.1",
     "date-fns": "^4.4.0",
-    "playwright": "^1.65.2",
+    "playwright": "^1.66.0",
     "uuid": "^14.0.3",
-    "ws": "^8.23.1"
+    "ws": "^8.23.4"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.2",
+    "@playwright/test": "^1.66.0",
     "@types/inquirer": "^10.0.0",
     "@types/react": "^19.3.1",
     "@types/react-dom": "^19.3.0",
@@ -118,7 +118,10 @@
     "overrides": {
       "cross-spawn": "^7.1.1",
       "protobufjs": ">=7.6.1",
-      "tar": ">=8.0.0"
+      "tar": ">=8.0.0",
+      "sharp": ">=0.35.5",
+      "jsondiffpatch": ">=0.7.6",
+      "vite": "7.3.8"
     }
   }
 }

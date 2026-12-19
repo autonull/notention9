@@ -20,7 +20,7 @@
     "zod": "^3.25.76"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.2",
+    "@playwright/test": "^1.66.0",
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^26.6.0",
     "typescript": "^5.9.2",
