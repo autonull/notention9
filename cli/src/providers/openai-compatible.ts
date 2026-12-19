@@ -1,5 +1,6 @@
-import { type CoreMessage, streamText } from 'ai';
+import { streamText } from 'ai';
 import { createOpenAI } from '@ai-sdk/openai';
+import { type ModelMessage } from '@ai-sdk/provider-utils';
 import {
     LLMProvider,
     type LLMProviderConfig,
@@ -52,7 +53,7 @@ export class OpenAICompatibleProvider extends LLMProvider {
     }
 
     async generate(
-        messages: CoreMessage[],
+        messages: ModelMessage[],
         options?: GenerateOptions
     ): Promise<GenerateResult> {
         try {
@@ -60,7 +61,7 @@ export class OpenAICompatibleProvider extends LLMProvider {
                 model: this.model,
                 messages,
                 temperature: this.getTemperature(options),
-                maxTokens: this.getMaxTokens(options),
+                maxOutputTokens: this.getMaxOutputTokens(options),
             });
 
             let fullText = '';
@@ -85,14 +86,14 @@ export class OpenAICompatibleProvider extends LLMProvider {
     }
 
     async *generateStream(
-        messages: CoreMessage[],
+        messages: ModelMessage[],
         options?: GenerateOptions
     ): AsyncGenerator<string, void, unknown> {
         const result = await streamText({
             model: this.model,
             messages,
             temperature: this.getTemperature(options),
-            maxTokens: this.getMaxTokens(options),
+            maxOutputTokens: this.getMaxOutputTokens(options),
         });
 
         for await (const chunk of result.textStream) {

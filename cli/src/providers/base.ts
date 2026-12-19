@@ -1,4 +1,4 @@
-import { type CoreMessage } from 'ai';
+import { type ModelMessage } from '@ai-sdk/provider-utils';
 
 /**
  * Common configuration for all LLM providers
@@ -9,7 +9,7 @@ export interface LLMProviderConfig {
     baseURL?: string;
     apiKey?: string;
     temperature?: number;
-    maxTokens?: number;
+    maxOutputTokens?: number;
     [key: string]: any; // Allow provider-specific config
 }
 
@@ -41,7 +41,7 @@ export interface GenerateResult {
  */
 export interface GenerateOptions {
     temperature?: number;
-    maxTokens?: number;
+    maxOutputTokens?: number;
     stream?: boolean;
     stopSequences?: string[];
 }
@@ -141,7 +141,7 @@ export abstract class LLMProvider {
      * Generate text from messages (non-streaming)
      */
     abstract generate(
-        messages: CoreMessage[],
+        messages: ModelMessage[],
         options?: GenerateOptions
     ): Promise<GenerateResult>;
 
@@ -149,7 +149,7 @@ export abstract class LLMProvider {
      * Generate text with streaming
      */
     abstract generateStream(
-        messages: CoreMessage[],
+        messages: ModelMessage[],
         options?: GenerateOptions
     ): AsyncGenerator<string, void, unknown>;
 
@@ -161,10 +161,10 @@ export abstract class LLMProvider {
     }
 
     /**
-     * Get resolved maxTokens from options or config
+     * Get resolved maxOutputTokens from options or config
      */
-    protected getMaxTokens(options?: GenerateOptions): number {
-        return options?.maxTokens ?? this.config.maxTokens ?? 2000;
+    protected getMaxOutputTokens(options?: GenerateOptions): number {
+        return options?.maxOutputTokens ?? this.config.maxOutputTokens ?? 2000;
     }
 
     /**

@@ -1,4 +1,4 @@
-import { type CoreMessage } from 'ai';
+import { type ModelMessage } from '@ai-sdk/provider-utils';
 import {
     LLMProvider,
     type LLMProviderConfig,
@@ -87,7 +87,7 @@ export class TransformersProvider extends LLMProvider {
     }
 
     async generate(
-        messages: CoreMessage[],
+        messages: ModelMessage[],
         options?: GenerateOptions
     ): Promise<GenerateResult> {
         const pipe = await this.ensureModelLoaded();
@@ -98,7 +98,7 @@ export class TransformersProvider extends LLMProvider {
         const prompt = this.formatMessages(messages);
 
         const result = await (pipe as any)(prompt, {
-            max_new_tokens: this.getMaxTokens(options),
+            max_new_tokens: this.getMaxOutputTokens(options),
             temperature: this.getTemperature(options),
             return_full_text: false,
         });
@@ -117,7 +117,7 @@ export class TransformersProvider extends LLMProvider {
     }
 
     async *generateStream(
-        messages: CoreMessage[],
+        messages: ModelMessage[],
         options?: GenerateOptions
     ): AsyncGenerator<string, void, unknown> {
         const pipe = await this.ensureModelLoaded();
@@ -147,14 +147,16 @@ export class TransformersProvider extends LLMProvider {
         }
     }
 
-    private formatMessages(messages: CoreMessage[]): string {
+    private formatMessages(messages: ModelMessage[]): string {
         // Basic ChatML-like or Llama-2 format fallback
         return messages.map(m => {
             const role = m.role === 'user' ? 'User' : 'Assistant';
             // Simple format:
             // User: ...
             // Assistant: ...
-            return `${role}: ${m.content}\n`;
+            const content = typeof m.content === 'string' ? m.content : 
+                Array.isArray(m.content) ? m.content.map(p => 'text' in p ? p.text : '').join('') : '';
+            return `${role}: ${content}\n`;
         }).join('\n') + "Assistant: ";
     }
 }

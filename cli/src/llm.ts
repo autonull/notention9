@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { type CoreMessage } from 'ai';
+import { type ModelMessage, type TextPart } from '@ai-sdk/provider-utils';
 import { marked } from 'marked';
 import { markedTerminal } from 'marked-terminal';
 import chalk from 'chalk';
@@ -11,6 +11,21 @@ import { SystemPromptBuilder } from './system-prompt.js';
 import { parseToolCalls, type ToolCall } from './tool-parser.js';
 
 marked.use(markedTerminal());
+
+// Helper to create user message with text content
+function userMessage(content: string): ModelMessage {
+    return { role: 'user', content };
+}
+
+// Helper to create assistant message with text content
+function assistantMessage(content: string): ModelMessage {
+    return { role: 'assistant', content };
+}
+
+// Helper to create system message
+function systemMessage(content: string): ModelMessage {
+    return { role: 'system', content };
+}
 
 export interface ToolDefinition {
     name: string;
@@ -25,7 +40,7 @@ export interface LocalTool extends ToolDefinition {
 export type { LLMProviderConfig };
 
 export class LlmSession {
-    #history: CoreMessage[] = [];
+    #history: ModelMessage[] = [];
     #toolExecutor: (name: string, args: any) => Promise<any>;
     #tools: ToolDefinition[];
     #provider: LLMProvider;
@@ -58,7 +73,7 @@ export class LlmSession {
         return this.#provider.getConfig();
     }
 
-    public getHistory(): CoreMessage[] {
+    public getHistory(): ModelMessage[] {
         return [...this.#history];
     }
 
@@ -133,7 +148,7 @@ export class LlmSession {
         if (!this.#ontologyCache) await this.fetchOntology();
         if (!this.#capabilitiesCache) await this.fetchCapabilities();
 
-        this.#history.push({ role: 'user', content: input });
+        this.#history.push(userMessage(input));
 
         if (this.#history.length > 50) {
             this.#history = this.#history.slice(this.#history.length - 50);
@@ -145,7 +160,7 @@ export class LlmSession {
         }
     }
 
-    private async streamLLMResponse(messages: CoreMessage[]): Promise<string> {
+    private async streamLLMResponse(messages: ModelMessage[]): Promise<string> {
         const spinner = ora('Thinking...').start();
         let fullText = '';
         let isFirstChunk = true;
@@ -183,13 +198,13 @@ export class LlmSession {
                 this.#activeContext
             );
 
-            const messages: CoreMessage[] = [
-                { role: 'system', content: systemPrompt },
+            const messages: ModelMessage[] = [
+                systemMessage(systemPrompt),
                 ...this.#history
             ];
 
             const fullText = await this.streamLLMResponse(messages);
-            this.#history.push({ role: 'assistant', content: fullText });
+            this.#history.push(assistantMessage(fullText));
 
             const toolCalls = parseToolCalls(fullText);
 
@@ -214,11 +229,11 @@ export class LlmSession {
                 () => this.#toolExecutor(call.tool, call.args)
             );
             const resultStr = JSON.stringify(toolResult, null, 2);
-            this.#history.push({ role: 'user', content: `Tool Result (${call.tool}): ${resultStr}` });
+            this.#history.push(userMessage(`Tool Result (${call.tool}): ${resultStr}`));
         } catch (toolErr: unknown) {
             const msg = toolErr instanceof Error ? toolErr.message : String(toolErr);
             log.error(`Tool execution failed`, toolErr);
-            this.#history.push({ role: 'user', content: `Tool Error (${call.tool}): ${msg}` });
+            this.#history.push(userMessage(`Tool Error (${call.tool}): ${msg}`));
         }
     }
 }

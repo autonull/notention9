@@ -6,7 +6,6 @@
  */
 
 import glob from 'glob';
-const globSync = glob.sync;
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
 
@@ -104,7 +103,7 @@ function scanFile(filePath: string): Array<{ line: number; word: string; context
 }
 
 function main() {
-  const files = globSync('ui/src/**/*.{ts,tsx,js,jsx}', {
+  const files = glob.sync('ui/src/**/*.{ts,tsx,js,jsx}', {
     ignore: ['**/*.d.ts', '**/*.test.ts', '**/*.test.tsx', '**/*.spec.ts', '**/*.spec.tsx', '**/node_modules/**'],
     absolute: true,
   });

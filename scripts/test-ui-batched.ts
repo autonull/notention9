@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // scripts/test-ui-batched.ts - Run UI tests in batches to avoid OOM
 import {execSync} from 'node:child_process';
-import {glob} from 'glob';
+import glob from 'glob';
 import path from 'path';
 import {fileURLToPath} from 'url';
 

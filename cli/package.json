@@ -18,13 +18,15 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@ai-sdk/openai": "^1.0.0",
+    "@ai-sdk/openai": "^4.0.141",
+    "@ai-sdk/provider": "^4.0.43",
+    "@ai-sdk/provider-utils": "^5.0.96",
     "@modelcontextprotocol/sdk": "^1.32.3",
     "@notention/agent": "workspace:*",
     "@notention/core": "workspace:*",
     "@notention/optimize": "workspace:*",
     "@xenova/transformers": "^2.17.2",
-    "ai": "^4.0.0",
+    "ai": "^7.1.15",
     "chalk": "^6.0.0",
     "commander": "^15.1.0",
     "conf": "^15.1.0",

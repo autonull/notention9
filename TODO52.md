@@ -7,6 +7,8 @@
 
 **Progress (2026-12-19, continued):** Phase 1.1–1.2 complete — Low-risk upgrades applied (@tiptap/* 3.35.3, @playwright/test 1.66.0, storybook 11.0.6, react-router-dom 7.18.7, @typescript-eslint/* 8.76.0, better-sqlite3 13.2.0, undici 8.14.1, commander 15.1.0, @noble/hashes 2.5.0, @noble/ciphers 1.3.0, i18next 25.10.10, i18next-browser-languagedetector 8.3.2, react-i18next 15.7.4, @vitejs/plugin-react 5.2.0). Security fixes: sharp ≥0.35.5, jsondiffpatch ≥0.7.6 via pnpm overrides. UISG check fixed (validate.ts: strategyOverrides schema relaxed for zod v4 compat). All verify:all passes. zod v4 migration deferred to Phase 2.2 (high-risk).
 
+**Progress (2026-12-19, continued):** Phase 2.1 complete — Medium-risk upgrades applied: ai v7.1.15 (4.3.19→7.1.15), @ai-sdk/openai v4.0.141 (1.3.24→4.0.141), @ai-sdk/react v4.0.211 (1.2.12→4.0.211), glob v15.0.9 (13.0.6→15.0.9), @noble/hashes v2.5.0 (2.2.0→2.5.0), @noble/ciphers v2.5.0 added to core. CLI providers migrated to AI SDK v7 ModelMessage API (LanguageModelV4Message → ModelMessage from @ai-sdk/provider-utils). glob.sync() usage updated in scripts/test-ui-batched.ts and scripts/lint-copy.ts. All verify:all passes. zod v4 and marked 18 migrations remain for Phase 2.2-2.3 (high-risk).
+
 ---
 
 ## 1. Mission
@@ -314,6 +316,7 @@ pnpm --filter @notention/ui exec playwright test --config test/playwright.config
 - #31 (2026-12-19): P2b Perf audit complete — useMemo/useCallback 257→93; inlined callbacks across NoteContext, ViewNotificationContext, DegradedModeProvider, PendingConfirmationsProvider, StrategyProvider, useNoteDisplay, CommandPalette, NoteContextRail, PropertyEditor, NotesView, NetworkView, TimelineView, CapabilitiesPanel, AutoBackupSection, ProfileSettings, ConditionalAutomationView, HelpFeedback, BaseList, BasePanel, EditorManager, ResizablePane, BasePropertyWidget, UnifiedSelector. All typecheck/tests pass (323 UI, 1255 core, 323 optimize, 6 cli). Bundle size ~781KB gzipped.
 - #32 (2026-12-19): P2f CI/CD **DISABLED** — GitHub Actions workflows removed; all verification local via `pnpm verify:all`. P2d Bundle CI **deprioritized** — manual analysis only; `bundlesize` config added for local gating. vite-bundle-analyzer kept for manual runs.
 - #33 (2026-12-19): Phase 1.1–1.2 complete — Low-risk upgrades applied (@tiptap/* 3.35.3, @playwright/test 1.66.0, storybook 11.0.6, react-router-dom 7.18.7, @typescript-eslint/* 8.76.0, better-sqlite3 13.2.0, undici 8.14.1, commander 15.1.0, @noble/hashes 2.5.0, @noble/ciphers 1.3.0, i18next 25.10.10, i18next-browser-languagedetector 8.3.2, react-i18next 15.7.4, @vitejs/plugin-react 5.2.0). Security fixes: sharp ≥0.35.5, jsondiffpatch ≥0.7.6 via pnpm overrides. UISG check fixed (validate.ts: strategyOverrides schema relaxed for zod v4 compat). All verify:all passes. zod v4 migration deferred to Phase 2.2 (high-risk).
+- #34 (2026-12-19): Phase 2.1 complete — Medium-risk upgrades: ai v7.1.15, @ai-sdk/openai v4.0.141, @ai-sdk/react v4.0.211, glob v15.0.9, @noble/hashes v2.5.0, @noble/ciphers v2.5.0. CLI providers migrated to AI SDK v7 ModelMessage API (LanguageModelV4Message → ModelMessage from @ai-sdk/provider-utils). glob.sync() updated in test/lint scripts. All verify:all passes. zod v4 and marked 18 deferred to Phase 2.2-2.3.
 
 ---
 
