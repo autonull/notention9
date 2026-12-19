@@ -1,4 +1,4 @@
-import React, {useEffect, useMemo, useRef, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import type {OntologyNode, OntologyAttribute, Note} from '@notention/core';
 import {SearchIcon, SparklesIcon, PlusIcon, TagIcon, ChevronRightIcon, ChevronDownIcon} from '../ui/icons';
 import {Input} from '../ui/Input';
@@ -76,7 +76,7 @@ export function UnifiedSelector({
     const inputRef = useRef<HTMLInputElement>(null);
     const {selectors, getMatchingSelector} = useNoteContext();
 
-    const allOptions = useMemo(() => {
+    const allOptions = (() => {
         const baseOptions = flattenOntology(ontology);
         const existingKeys = new Set(baseOptions.map(o => o.key));
 
@@ -95,9 +95,9 @@ export function UnifiedSelector({
         }
 
         return baseOptions;
-    }, [ontology, suggestions]);
+    })();
 
-    const filtered = useMemo(() => {
+    const filtered = (() => {
         if (!filter) {
             if (showAll) return allOptions;
             return allOptions.filter(o => o.depth === 0 || o.depth === 1);
@@ -108,7 +108,7 @@ export function UnifiedSelector({
             o.description?.toLowerCase().includes(lowerFilter) ||
             o.nodePath?.some(p => p.toLowerCase().includes(lowerFilter))
         );
-    }, [filter, allOptions, showAll]);
+    })();
 
     const handleSelect = (key: string) => {
         onInsert(key);

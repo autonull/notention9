@@ -1,4 +1,4 @@
-import React, {useId, useMemo} from 'react';
+import React, {useId} from 'react';
 import type {WidgetProps} from './types';
 
 /**
@@ -57,14 +57,10 @@ export function useBasePropertyWidget(props: BasePropertyWidgetProps) {
     const [internalError, setInternalError] = React.useState<string | undefined>(undefined);
 
     // Format value for display
-    const displayValue = useMemo(() => format ? format(value) : value, [format, value]);
+    const displayValue = format ? format(value) : value;
 
     // Validate on change
-    const validationError = useMemo(() => {
-        if (validate) return validate(value);
-        if (required && !value.trim()) return 'This field is required';
-        return undefined;
-    }, [validate, required, value]);
+    const validationError = validate ? validate(value) : (required && !value.trim() ? 'This field is required' : undefined);
 
     // Combined error (external takes precedence)
     const error = externalError ?? validationError ?? internalError;

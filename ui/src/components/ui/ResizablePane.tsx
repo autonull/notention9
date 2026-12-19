@@ -1,4 +1,4 @@
-import React, {useCallback, useRef} from 'react';
+import React, {useRef} from 'react';
 import {cn} from '../../utils/ui';
 
 interface PaneResizerProps {
@@ -29,11 +29,11 @@ export function PaneResizer({
 }: PaneResizerProps) {
     const drag = useRef<{x: number; value: number} | null>(null);
 
-    const clamp = useCallback((next: number) => Math.min(max, Math.max(min, Math.round(next))), [max, min]);
+    const clamp = (next: number) => Math.min(max, Math.max(min, Math.round(next)));
 
-    const apply = useCallback((deltaPercent: number) => {
+    const apply = (deltaPercent: number) => {
         onChange(clamp(value + (edge === 'right' ? deltaPercent : -deltaPercent)));
-    }, [clamp, edge, onChange, value]);
+    };
 
     const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
         event.preventDefault();

@@ -1,4 +1,4 @@
-import React, {useRef, useState, useEffect, useCallback, useActionState, useOptimistic} from 'react';
+import React, {useRef, useState, useEffect, useActionState, useOptimistic} from 'react';
 import {useEditorLogic} from '../../hooks/useEditorLogic';
 import {useEditorModals} from '../../hooks/useEditorModals';
 import {useView} from '../../hooks/useViewContext';
@@ -98,33 +98,33 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
     const hasPrevious = currentIndex > 0;
     const hasNext = currentIndex !== -1 && currentIndex < safeSortedNotes.length - 1;
 
-    const handlePrevious = useCallback(() => {
+    const handlePrevious = () => {
         if (hasPrevious && sortedNotes) {
             setSelectedNoteId(sortedNotes[currentIndex - 1]!.id);
         }
-    }, [hasPrevious, sortedNotes, currentIndex, setSelectedNoteId]);
+    };
 
-    const handleNext = useCallback(() => {
+    const handleNext = () => {
         if (hasNext && sortedNotes) {
             setSelectedNoteId(sortedNotes[currentIndex + 1]!.id);
         }
-    }, [hasNext, sortedNotes, currentIndex, setSelectedNoteId]);
+    };
 
     const {handleExport, handleCopyContent} = useEditorActions(dirtyNote);
 
-    const handleUndo = useCallback(() => {
+    const handleUndo = () => {
         const restored = undo();
         if (restored) {
             handleNoteUpdate(restored);
         }
-    }, [undo, handleNoteUpdate]);
+    };
 
-    const handleRedo = useCallback(() => {
+    const handleRedo = () => {
         const restored = redo();
         if (restored) {
             handleNoteUpdate(restored);
         }
-    }, [redo, handleNoteUpdate]);
+    };
 
     // Listen for global undo/redo events
     useEffect(() => {
@@ -136,7 +136,7 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
             window.removeEventListener('editor-undo', handleUndoEvent);
             window.removeEventListener('editor-redo', handleRedoEvent);
         };
-    }, [handleUndo, handleRedo]);
+    }, []);
 
     useEditorShortcuts({
         dirtyNote,
