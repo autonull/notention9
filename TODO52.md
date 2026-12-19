@@ -58,16 +58,69 @@ P3 (nice to have)
 └─ 10.6 Package publishing — @notention/core npm, @notention/ui lib build, CLI binary (npm/GH releases), Docker, Homebrew
 
 Key dependencies:
-- P2a → P2c (property editors need tests)
-- P2b → P2d (perf audit enables meaningful bundle analysis)
-- P2e → all P2 (verify:all unblocks fast iteration)
-- P2g → P2h (upgrades may affect DX)
+- **P2g → P2c** (upgrades first; tests written against new APIs)
+- **P2g → P2d** (upgrades first; bundle analysis after modernization)
+- **P2g → P2h** (upgrades may affect DX)
+- **P2b → P2d** (perf audit enables meaningful bundle analysis)
+- **P2e → all** (verify:all unblocks fast iteration)
 - P1 blocked on look-#4 verdict
 ```
 
 ---
 
-## 3. P2-REMAINING Work Streams
+## 3. Consolidated Execution Plan (Optimized Order)
+
+### Phase 1: Foundation & Security (Week 1-2)
+**Goal:** Secure baseline, remove CI debt, fix generated code bloat
+
+| Task | Detail | Exit |
+|------|--------|------|
+| **1.1 Low-risk upgrades** | `@tiptap/*` 3.35.2, `@playwright/test` 1.66.0, `storybook` 11.0.6, `react-router-dom` 7.18.7, `@typescript-eslint/*` 8.76.0, `better-sqlite3` 13.2.0, `undici` 8.14.1, `commander` 15 | All typecheck/tests pass |
+| **1.2 Security vulnerabilities** | `sharp` (high) — upgrade/replace; `jsondiffpatch` (high) — upgrade/replace | `pnpm audit --audit-level=high` clean |
+| **1.3 GitHub Actions removal** | Delete `.github/workflows/verify.yml`, `nightly.yml`; remove CI scripts | `pnpm verify:all` only local verification |
+| **1.4 Codegen fix** | Update `optimize/src/uisg/codegen.ts` template to avoid inline `useCallback`/`useMemo` in generated editors | 15 `useMemo`/`useCallback` eliminated from `ui/src/components/editors/*.tsx` |
+
+### Phase 2: Major Modernization (Week 2-4)
+**Goal:** Breaking upgrades with migration; new APIs stable
+
+| Task | Detail | Exit |
+|------|--------|------|
+| **2.1 Medium-risk upgrades** | `@noble/hashes` 2.5.0, `@noble/ciphers` 2.5.0 (test encryption), `ai` (ui/cli) 4.x→7.x + `@ai-sdk/openai` 1.x→4.x, `glob` 13→15 (remove `glob.sync` usage) | All typecheck/tests pass; streaming verified |
+| **2.2 High-risk: zod v4** | 3.25.76→4.6.7; migrate all schemas across core/optimize/cli; update validation logic | Schema migration complete; no runtime validation regressions |
+| **2.3 High-risk: marked 18** | 4.3.0→18.4.2; CLI preview rendering; verify markdown output | CLI preview parity; no XSS regressions |
+
+### Phase 3: Bundle Optimization (Week 4-5)
+**Goal:** 781KB → 305KB gzipped
+
+| Task | Detail | Exit |
+|------|--------|------|
+| **3.1 Post-upgrade analysis** | `npx vite-bundle-analyzer`; identify remaining heavy chunks | Target chunks identified |
+| **3.2 Lazy-load heavy views** | `NetworkView`, `MapView`, `TimelineView`, `SettingsView` via `React.lazy` + `Suspense` | Main bundle ≤400KB |
+| **3.3 Vendor chunk splitting** | `manualChunks` in Vite config: `cytoscape`, `leaflet`, `@meshtastic/core`, `@noble/*`, ML libs | `vendor-mlc` chunk split; main ≤305KB |
+| **3.4 bundlesize gate** | Local `pnpm bundlesize` fails on +5% | Local gate enforced |
+
+### Phase 4: Test Coverage (Week 5-6)
+**Goal:** Critical 100%, UI 80% against **stable new APIs**
+
+| Task | Detail | Exit |
+|------|--------|------|
+| **4.1 Critical path tests** | `Button`/`IconButton`/`ActionChip` 100%; `NoteContextRail` sections, `CommandPalette` actions 80% | Coverage targets met |
+| **4.2 Journey flake hardening** | Local `pnpm test:e2e` 20 runs; flake <1% | Flake rate <1% |
+
+### Phase 5: DX Polish (Parallel, ongoing)
+**Goal:** Developer experience excellence
+
+| Task | Detail | Exit |
+|------|--------|------|
+| **5.1 `pnpm dev` full stack** | Single command starts all workspaces; `tsup --watch` + Vite HMR | `pnpm dev` works |
+| **5.2 Storybook auto-docs** | `@storybook/addon-docs` configured | Storybook builds with docs |
+| **5.3 KitGallery expansion** | >10 components in `ui/src/dev/KitGallery.tsx` | Gallery current |
+| **5.4 Time-travel debugger** | Integrate `ui/src/dev/TimeTravelDebugger.tsx` | Debugger functional |
+| **5.5 Perf marks** | `performance.mark` in critical paths | Profiling enabled |
+
+---
+
+## 4. P2-REMAINING Work Streams (Reference - Phases Above Supersede)
 
 ### 3.1 P2a: Context Finish — Property Editors & Selectors → useNoteContext ✅ **DONE**
 **Target:** All note-scoped state via single `useNoteContext(noteId)`.
@@ -142,64 +195,9 @@ Key dependencies:
 
 **Exit:** `pnpm build:analyze` produces report locally; `pnpm --filter @notention/ui exec bundlesize` passes locally.
 
-### 3.5 P2e: Toolchain — verify:all Single Command + TS 7.x
-**Current:** `verify:all` script validated ✓; TypeScript 5.9.2 across all workspaces ✓; `verbatimModuleSyntax` enabled ✓.  
-**Target:**
-
-| Item | Action |
-|------|--------|
-| `pnpm verify:all` | Lint→typecheck→units→optimize→uisg-check→journeys (serial chunks); one command ✓ |
-| TypeScript 7.x | All packages on 5.9.2 ✓; `verbatimModuleSyntax` enabled ✓ |
-| Import sorting | Add `eslint-plugin-import` with `import/order` (when typescript-eslint supports TS 7.x) |
-| Unused exports | Add `eslint-plugin-unused-imports` (blocked on TS 7.x support) |
-| Consistent naming | Add `eslint-plugin-unicorn` (blocked) |
-| JSDoc consistency | Add `eslint-plugin-jsdoc` (blocked) |
-
-**Exit:** `pnpm verify:all` runs green on clean main ✓; `verbatimModuleSyntax` enabled ✓.
-
-### 3.6 P2f: CI/CD — **DISABLED**
-GitHub Actions workflows (`.github/workflows/verify.yml`, `nightly.yml`) **disabled/removed**.  
-All verification runs locally via `pnpm verify:all`. No CI gating on PRs.
-
-### 3.7 P2g: Major Version Upgrades
-**Current:** Deferred in TODO51 #15.  
-**Target:**
-
-| Package | Current | Latest | Risk | Coordination |
-|---------|---------|--------|------|--------------|
-| `zod` | 3.25.76 | 4.6.7 | High | Core/optimize/cli together; schema migration |
-| `marked` | 4.3.0 | 18.4.2 | High | CLI only; preview rendering |
-| `ai` (ui) | 4.3.19 | 7.1.7 | Medium | `@ai-sdk/openai` 1.x→4.x; verify streaming |
-| `ai` (cli) | 4.0.0 | 7.1.7 | Medium | Same |
-| `commander` (optimize) | 11.1.0 | 15.1.0 | Low | CLI only |
-| `commander` (cli) | 10.0.1 | 15.1.0 | Low | CLI only |
-| `glob` | 13.0.6 | 15.0.5 | Low | Breaking: `glob.sync` removed |
-| `undici` | 6.29.1 | 8.14.1 | Low | Node fetch impl |
-| `@noble/ciphers` | 1.3.0 | 2.5.0 | Medium | Core crypto; test encryption |
-| `@noble/hashes` | 2.2.0 | 2.5.0 | Low | Core hashing |
-| `better-sqlite3` | 13.1.1 | 13.2.0 | Low | Native rebuild |
-| `@tiptap/*` | 3.33.0 | 3.35.2 | Low | Patch-level; safe |
-| `@playwright/test` | 1.65.2 | 1.66.0 | Low | Test runner |
-| `storybook` | 11.0.2 | 11.0.6 | Low | Dev only |
-| `react-router-dom` | 7.15.0 | 7.18.7 | Low | Patch-level |
-| `@typescript-eslint/*` | 8.74.0 | 8.76.0 | Low | Lint only |
-
-**Exit:** All upgrades complete; no breaking regressions; 5 high vulns (sharp, jsondiffpatch) resolved.
-
-### 3.8 P2h: Developer Experience
-**Target:**
-
-| Improvement | Detail |
-|-------------|--------|
-| `pnpm dev` starts all workspaces | Single command for full stack |
-| Hot reload for core changes | `tsup --watch` + Vite HMR |
-| Storybook auto-docs | `@storybook/addon-docs` configured |
-| Component playground | `ui/src/dev/KitGallery.tsx` expand |
-| Debug logging | `localStorage.debug` pattern |
-| Time-travel debugger | `ui/src/dev/TimeTravelDebugger.tsx` integrate |
-| Profiler marks | `performance.mark` in critical paths |
-
-**Exit:** `pnpm dev` works; Storybook builds with docs; KitGallery has >10 components.
+### 3.5 P2e: Toolchain — verify:all + TS 7.x ✅ **DONE**
+**Current:** `verify:all` validated ✓; TypeScript 5.9.2 ✓; `verbatimModuleSyntax` ✓.  
+**Remaining (deferred):** Import sorting, unused exports, naming, JSDoc (blocked on TS 7.x).
 
 ---
 
@@ -242,59 +240,46 @@ All verification runs locally via `pnpm verify:all`. No CI gating on PRs.
 
 ## 5. Acceptance Criteria (Definition of Done)
 
-| Stream | Criteria |
-|--------|----------|
-| **P2a Context** | 0 `useMatches`/`useNextSteps`/`useOntologyMatching` outside NoteContext ✓ (DevBridge dev-only exception); property editors migrated ✓ |
-| **P2b Perf** | `useMemo`/`useCallback` ≤50 total; measurable benefit each |
-| **P2c Coverage** | Critical paths 100%; UI components 80%; journey flake <1% over 20 runs (local) |
-| **P2d Bundle** | `vite-bundle-analyzer` report manually; `bundlesize` ≤305 KB gzipped local gate; fail on +5% (current: ~781 KB gzipped main bundle) |
-| **P2e Toolchain** | `pnpm verify:all` single command green; `verbatimModuleSyntax` enabled |
-| **P2f CI/CD** | **DISABLED** — GitHub Actions removed; all verification local via `pnpm verify:all` |
-| **P2g Upgrades** | TypeScript 5.9.2 ✓; zod v4, ai v7, marked 18, commander 15, glob 15, @noble/* pending; no breaking regressions; 0 high vulns |
-| **P2h DX** | `pnpm dev` works; Storybook docs; KitGallery >10 components |
-| **P1 Motion** | `prefers-reduced-motion` disables all; INP ≤30ms; showcase 48/48 no regression |
-| **P1 Paper-cuts** | 0 bare-glyph controls in showcase; all CTAs chip-language |
-| **P1 Demonstrability** | Demo video capture+stitch green; gallery auto-current; flake dashboard |
-| **P1 A11y** | axe 10/10 all showcase frames; guided-help 42/42; next-steps-a11y 4/4 |
+| Phase | Criteria |
+|-------|----------|
+| **Phase 1: Foundation** | Low-risk upgrades pass; `pnpm audit --audit-level=high` clean; GitHub Actions removed; generated editors have 0 `useMemo`/`useCallback` |
+| **Phase 2: Modernization** | zod v4 schemas migrated; ai v7 streaming works; marked 18 CLI preview parity; all typecheck/tests pass |
+| **Phase 3: Bundle** | Main bundle ≤305 KB gzipped; `bundlesize` local gate passes; lazy-loaded views |
+| **Phase 4: Tests** | Critical paths 100%; UI components 80%; journey flake <1% (20 runs local) |
+| **Phase 5: DX** | `pnpm dev` works; Storybook with docs; KitGallery >10; time-travel debugger integrated |
+| **P1 (post verdict)** | Motion polish, paper-cuts, demonstrability, a11y per §4 |
 
 ---
 
-## 6. Verification Commands
+## 6. Verification Commands (Per Phase)
 
 ```sh
-# P2a Context finish
-grep -r "useMatches\|useNextSteps\|useOntologyMatching" ui/src --include="*.tsx" | grep -v "test\|generated\|NoteContext"
+# Phase 1: Foundation
+pnpm audit --audit-level=high                    # Security clean
+ls .github/workflows/                            # Empty (Actions removed)
+grep -r "useMemo\|useCallback" ui/src/components/editors/ --include="*.tsx" | grep -v test | wc -l  # → 0
 
-# P2b Perf audit
-grep -r "useMemo\|useCallback" ui/src --include="*.tsx" | grep -v test | wc -l
+# Phase 2: Modernization
+pnpm verify:all                                  # All upgrades pass
+pnpm audit --audit-level=high                    # Still clean
+# zod v4: grep -r "zod" --include="*.ts" | head-20  # v4 patterns
+# ai v7: grep -r "streamText\|generateText" ui/src --include="*.tsx"
 
-# P2c Test coverage
-pnpm --filter @notention/ui exec vitest run --coverage
-pnpm --filter @notention/ui exec playwright test --project=journeys --retries=0 --reporter=list
+# Phase 3: Bundle
+npx vite-bundle-analyzer                         # Manual analysis
+pnpm --filter @notention/ui exec bundlesize      # ≤305KB gate
+gzip -c ui/dist/assets/main-*.js | wc -c         # Manual check
 
-# P2d Bundle CI
-pnpm build:analyze
-pnpm --filter @notention/ui exec bundlesize
-# Manual check
-gzip -c ui/dist/assets/main-*.js | wc -c
+# Phase 4: Tests
+pnpm --filter @notention/ui exec vitest run --coverage  # 100% critical, 80% UI
+pnpm --filter @notention/ui exec playwright test --project=journeys --retries=0 --reporter=list  # Flake check
 
-# P2e Toolchain
-pnpm verify:all
+# Phase 5: DX
+pnpm dev                                         # Full stack starts
+pnpm --filter @notention/ui exec storybook build # Docs build
 
-# P2f CI/CD
-# DISABLED — no CI; all verification via pnpm verify:all locally
-
-# P2g Upgrades
-pnpm audit --audit-level=high
-pnpm outdated --recursive
-
-# P2h DX
-pnpm dev
-pnpm --filter @notention/ui exec storybook build
-
-# P1 checks (post verdict)
+# P1 (post verdict)
 grep -r "useTransition\|useDeferredValue\|useOptimistic\|useActionState" ui/src --include="*.tsx"
-grep -r "ErrorBoundary" ui/src/components --include="*.tsx" | grep -v "export\|import"
 pnpm --filter @notention/ui exec playwright test --config test/playwright.config.ts --project=showcase --workers=1
 ```
 
@@ -329,65 +314,4 @@ pnpm --filter @notention/ui exec playwright test --config test/playwright.config
 
 ---
 
-## 9. Additional Work (Next Session)
-
-### 9.1 Bundle Size Reduction (P2d follow-up)
-**Current:** ~781 KB gzipped (target ≤305 KB) — 2.5× over budget.  
-**High-impact targets:**
-| Target | Current | Strategy |
-|--------|---------|----------|
-| `vendor-mlc` chunk | 2.2 MB gzipped | Vendor split; evaluate if ML libraries needed in main bundle |
-| `cytoscape` | 208 KB gzipped | Lazy-load graph view; code-split |
-| `leaflet` | 80 KB gzipped | Lazy-load map view; code-split |
-| `editor-manager` | 294 KB gzipped | Already optimized; verify no regression |
-| `settings-view` | 58 KB gzipped | Code-split settings routes |
-
-**Actions:**
-- Add `manualChunks` in Vite config for heavy deps
-- Lazy-load `NetworkView`, `MapView`, `TimelineView`, `SettingsView`
-- Audit `@meshtastic/core` and `@noble/*` bundle impact
-- Consider replacing `cytoscape` with lighter alternative for graph view
-
-### 9.2 GitHub Actions Removal
-- Delete `.github/workflows/verify.yml` and `.github/workflows/nightly.yml`
-- Remove any CI-specific scripts from `package.json`
-- Ensure `pnpm verify:all` covers all former CI checks
-
-### 9.3 Security Vulnerabilities (P2g)
-- `sharp` (high) — evaluate if needed; replace with `sharp` v0.33+ or native alternative
-- `jsondiffpatch` (high) — upgrade or replace
-- Run `pnpm audit --audit-level=high` after upgrades
-
-### 9.4 Generated Editor Files (useMemo/useCallback)
-- 15 remaining in `ui/src/components/editors/*.tsx` (generated)
-- Consider codegen template update to avoid inline handlers
-- Or accept as-is since they're generated and not hot-path
-
-### 9.5 Major Upgrades Priority (P2g)
-**Phase 1 (low risk):**
-- `@tiptap/*` 3.33.0 → 3.35.2
-- `@playwright/test` 1.65.2 → 1.66.0
-- `storybook` 11.0.2 → 11.0.6
-- `react-router-dom` 7.15.0 → 7.18.7
-- `@typescript-eslint/*` 8.74.0 → 8.76.0
-- `better-sqlite3` 13.1.1 → 13.2.0
-- `undici` 6.29.1 → 8.14.1
-- `commander` (cli/optimize) 10/11 → 15
-
-**Phase 2 (medium risk):**
-- `@noble/hashes` 2.2.0 → 2.5.0
-- `@noble/ciphers` 1.3.0 → 2.5.0 (test encryption)
-- `ai` (ui/cli) 4.x → 7.x + `@ai-sdk/openai` 1.x → 4.x
-- `glob` 13 → 15 (breaking: `glob.sync` removed)
-
-**Phase 3 (high risk):**
-- `zod` 3.25.76 → 4.6.7 (schema migration required)
-- `marked` 4.3.0 → 18.4.2 (CLI preview rendering)
-
-### 9.6 Developer Experience (P2h)
-- `pnpm dev` single command for full stack
-- Hot reload for core changes (`tsup --watch` + Vite HMR)
-- Storybook auto-docs with `@storybook/addon-docs`
-- KitGallery expansion (>10 components)
-- Time-travel debugger integration
-- Performance marks in critical paths
+## 7. Carried Context (from TODO50/TODO51)
