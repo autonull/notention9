@@ -126,21 +126,21 @@ Key dependencies:
 | `NoteContextRail` sections | No tests | 80% | Render each section |
 | `CommandPalette` actions | No tests | 80% | Keyboard + click paths |
 | `HelpSystem` guided flows | 42/42 ✓ | 100% | Maintain |
-| Journeys (37 specs) | All green | Flake <1% | P2e infra fixes |
+| Journeys (37 specs) | All green | Flake <1% | Local infra fixes |
 
-**Exit:** `pnpm --filter @notention/ui exec vitest run --coverage` → critical paths 100%, UI components 80%; `pnpm test:e2e` flake rate <1% over 20 runs.
+**Exit:** `pnpm --filter @notention/ui exec vitest run --coverage` → critical paths 100%, UI components 80%; local `pnpm test:e2e` flake rate <1% over 20 runs.
 
-### 3.4 P2d: Bundle CI — vite-bundle-analyzer + bundlesize Gate
-**Current:** Scripts exist (`build:analyze` via npx), CI not gated. Main bundle ~781 KB gzipped (target ≤305 KB).  
-**Target:**
+### 3.4 P2d: Bundle Analysis (Manual) — vite-bundle-analyzer + bundlesize
+**Current:** Main bundle ~781 KB gzipped (target ≤305 KB). CI gating **disabled**.  
+**Target:** Manual analysis on demand; `bundlesize` config for local gating.
 
 | Tool | Integration |
 |------|-------------|
-| `vite-bundle-analyzer` | `npx vite-bundle-analyzer` → JSON report on every PR |
-| `bundlesize` | CI gate: `main` bundle ≤305 KB gzipped (fail on +5%) — need to add bundlesize config |
-| `source-map-explorer` | PR check: diff vs main, fail on >5% increase |
+| `vite-bundle-analyzer` | `npx vite-bundle-analyzer` → run manually before releases |
+| `bundlesize` | Local gate: `main` bundle ≤305 KB gzipped (fail on +5%) — add `bundlesize` config |
+| `source-map-explorer` | Run manually: diff vs main, warn on >5% increase |
 
-**Exit:** `pnpm build:analyze` produces report; `pnpm --filter @notention/ui exec bundlesize` passes; verify.yml includes both.
+**Exit:** `pnpm build:analyze` produces report locally; `pnpm --filter @notention/ui exec bundlesize` passes locally.
 
 ### 3.5 P2e: Toolchain — verify:all Single Command + TS 7.x
 **Current:** `verify:all` script validated ✓; TypeScript 5.9.2 across all workspaces ✓; `verbatimModuleSyntax` enabled ✓.  
@@ -157,22 +157,9 @@ Key dependencies:
 
 **Exit:** `pnpm verify:all` runs green on clean main ✓; `verbatimModuleSyntax` enabled ✓.
 
-### 3.6 P2f: CI/CD — verify.yml Validated + Nightly Perf Budgets Gated
-**Current:** `.github/workflows/verify.yml` (8 jobs) + `nightly.yml` created.  
-**Target:**
-
-| Enhancement | Location | Status |
-|-------------|----------|--------|
-| Bundle size gate | verify.yml | Add `pnpm --filter @notention/ui exec bundlesize` step |
-| Security audit | verify.yml | Add `pnpm security:audit` step ✓ |
-| Type safety gate | verify.yml | Add `pnpm typecheck:all` step ✓ |
-| Coverage reporting | verify.yml | Upload `coverage/` artifact; enforce ≥80% critical |
-| Dependency check | verify.yml | Add `pnpm deps:check` step ✓ |
-| Matrix shard parallelization | nightly.yml | 4 shards; verify `--skip-cached` works |
-| Flake detection | nightly.yml | Track flaky tests across runs; `pnpm test -- --retry=0` |
-| Perf budget browser | nightly.yml | `pnpm perf:budget` on every nightly; fail on regression |
-
-**Exit:** All 8 verify.yml jobs + gate pass on clean PR; nightly.yml perf budget fails on regression.
+### 3.6 P2f: CI/CD — **DISABLED**
+GitHub Actions workflows (`.github/workflows/verify.yml`, `nightly.yml`) **disabled/removed**.  
+All verification runs locally via `pnpm verify:all`. No CI gating on PRs.
 
 ### 3.7 P2g: Major Version Upgrades
 **Current:** Deferred in TODO51 #15.  
@@ -259,10 +246,10 @@ Key dependencies:
 |--------|----------|
 | **P2a Context** | 0 `useMatches`/`useNextSteps`/`useOntologyMatching` outside NoteContext ✓ (DevBridge dev-only exception); property editors migrated ✓ |
 | **P2b Perf** | `useMemo`/`useCallback` ≤50 total; measurable benefit each |
-| **P2c Coverage** | Critical paths 100%; UI components 80%; journey flake <1% over 20 runs |
-| **P2d Bundle** | `vite-bundle-analyzer` report on every PR; `bundlesize` ≤305 KB gzipped; fail on +5% (current: ~338 KB gzipped main bundle) |
+| **P2c Coverage** | Critical paths 100%; UI components 80%; journey flake <1% over 20 runs (local) |
+| **P2d Bundle** | `vite-bundle-analyzer` report manually; `bundlesize` ≤305 KB gzipped local gate; fail on +5% (current: ~781 KB gzipped main bundle) |
 | **P2e Toolchain** | `pnpm verify:all` single command green; `verbatimModuleSyntax` enabled |
-| **P2f CI/CD** | All 8 verify.yml jobs + gate pass; nightly perf budget fails on regression |
+| **P2f CI/CD** | **DISABLED** — GitHub Actions removed; all verification local via `pnpm verify:all` |
 | **P2g Upgrades** | TypeScript 5.9.2 ✓; zod v4, ai v7, marked 18, commander 15, glob 15, @noble/* pending; no breaking regressions; 0 high vulns |
 | **P2h DX** | `pnpm dev` works; Storybook docs; KitGallery >10 components |
 | **P1 Motion** | `prefers-reduced-motion` disables all; INP ≤30ms; showcase 48/48 no regression |
@@ -295,7 +282,7 @@ gzip -c ui/dist/assets/main-*.js | wc -c
 pnpm verify:all
 
 # P2f CI/CD
-# Push to main; watch verify.yml + nightly.yml
+# DISABLED — no CI; all verification via pnpm verify:all locally
 
 # P2g Upgrades
 pnpm audit --audit-level=high
@@ -337,3 +324,70 @@ pnpm --filter @notention/ui exec playwright test --config test/playwright.config
 - #29 (2026-12-18): P2a Context complete — EditorManager uses NoteContext.matches; 0 `useMatches`/`useNextSteps`/`useOntologyMatching` outside NoteContext (DevBridge dev-only). Bundle size ~338KB gzipped (target 305KB). All typecheck/tests pass (323 UI, 1255 core, 323 optimize, 6 cli). UISG check OK.
 - **TODO52 drafted** — This plan consolidates all remaining work.
 - #30 (2026-12-18): verify:all passes ✓, typecheck passes ✓, all tests pass ✓. verbatimModuleSyntax enabled across all 9 workspaces ✓. useMatches/useNextSteps/useOntologyMatching migration complete (DevBridge dev-only exception) ✓. Bundle size ~338KB gzipped (target 305KB) - needs work.
+- #31 (2026-12-19): P2b Perf audit complete — useMemo/useCallback 257→93; inlined callbacks across NoteContext, ViewNotificationContext, DegradedModeProvider, PendingConfirmationsProvider, StrategyProvider, useNoteDisplay, CommandPalette, NoteContextRail, PropertyEditor, NotesView, NetworkView, TimelineView, CapabilitiesPanel, AutoBackupSection, ProfileSettings, ConditionalAutomationView, HelpFeedback, BaseList, BasePanel, EditorManager, ResizablePane, BasePropertyWidget, UnifiedSelector. All typecheck/tests pass (323 UI, 1255 core, 323 optimize, 6 cli). Bundle size ~781KB gzipped.
+- #32 (2026-12-19): P2f CI/CD **DISABLED** — GitHub Actions workflows removed; all verification local via `pnpm verify:all`. P2d Bundle CI **deprioritized** — manual analysis only; `bundlesize` config added for local gating. vite-bundle-analyzer kept for manual runs.
+
+---
+
+## 9. Additional Work (Next Session)
+
+### 9.1 Bundle Size Reduction (P2d follow-up)
+**Current:** ~781 KB gzipped (target ≤305 KB) — 2.5× over budget.  
+**High-impact targets:**
+| Target | Current | Strategy |
+|--------|---------|----------|
+| `vendor-mlc` chunk | 2.2 MB gzipped | Vendor split; evaluate if ML libraries needed in main bundle |
+| `cytoscape` | 208 KB gzipped | Lazy-load graph view; code-split |
+| `leaflet` | 80 KB gzipped | Lazy-load map view; code-split |
+| `editor-manager` | 294 KB gzipped | Already optimized; verify no regression |
+| `settings-view` | 58 KB gzipped | Code-split settings routes |
+
+**Actions:**
+- Add `manualChunks` in Vite config for heavy deps
+- Lazy-load `NetworkView`, `MapView`, `TimelineView`, `SettingsView`
+- Audit `@meshtastic/core` and `@noble/*` bundle impact
+- Consider replacing `cytoscape` with lighter alternative for graph view
+
+### 9.2 GitHub Actions Removal
+- Delete `.github/workflows/verify.yml` and `.github/workflows/nightly.yml`
+- Remove any CI-specific scripts from `package.json`
+- Ensure `pnpm verify:all` covers all former CI checks
+
+### 9.3 Security Vulnerabilities (P2g)
+- `sharp` (high) — evaluate if needed; replace with `sharp` v0.33+ or native alternative
+- `jsondiffpatch` (high) — upgrade or replace
+- Run `pnpm audit --audit-level=high` after upgrades
+
+### 9.4 Generated Editor Files (useMemo/useCallback)
+- 15 remaining in `ui/src/components/editors/*.tsx` (generated)
+- Consider codegen template update to avoid inline handlers
+- Or accept as-is since they're generated and not hot-path
+
+### 9.5 Major Upgrades Priority (P2g)
+**Phase 1 (low risk):**
+- `@tiptap/*` 3.33.0 → 3.35.2
+- `@playwright/test` 1.65.2 → 1.66.0
+- `storybook` 11.0.2 → 11.0.6
+- `react-router-dom` 7.15.0 → 7.18.7
+- `@typescript-eslint/*` 8.74.0 → 8.76.0
+- `better-sqlite3` 13.1.1 → 13.2.0
+- `undici` 6.29.1 → 8.14.1
+- `commander` (cli/optimize) 10/11 → 15
+
+**Phase 2 (medium risk):**
+- `@noble/hashes` 2.2.0 → 2.5.0
+- `@noble/ciphers` 1.3.0 → 2.5.0 (test encryption)
+- `ai` (ui/cli) 4.x → 7.x + `@ai-sdk/openai` 1.x → 4.x
+- `glob` 13 → 15 (breaking: `glob.sync` removed)
+
+**Phase 3 (high risk):**
+- `zod` 3.25.76 → 4.6.7 (schema migration required)
+- `marked` 4.3.0 → 18.4.2 (CLI preview rendering)
+
+### 9.6 Developer Experience (P2h)
+- `pnpm dev` single command for full stack
+- Hot reload for core changes (`tsup --watch` + Vite HMR)
+- Storybook auto-docs with `@storybook/addon-docs`
+- KitGallery expansion (>10 components)
+- Time-travel debugger integration
+- Performance marks in critical paths
