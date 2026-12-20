@@ -34,8 +34,6 @@
     "dotenv": "^16.4.5",
     "eventsource": "^5.1.7",
     "inquirer": "^13.2.2",
-    "marked": "^18.4.2",
-    "marked-terminal": "^8.0.2",
     "nostr-tools": "^2.26.0",
     "ora": "^9.3.0",
     "zod": "^3.25.76"

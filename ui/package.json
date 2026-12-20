@@ -8,16 +8,6 @@
     "not dead",
     "> 0.5%"
   ],
-  "bundlesize": [
-    {
-      "path": "dist/assets/*.js",
-      "maxSize": "150 kB"
-    },
-    {
-      "path": "dist/assets/*.css",
-      "maxSize": "50 kB"
-    }
-  ],
   "scripts": {
     "dev": "vite",
     "build": "pnpm --filter @notention/core build && vite build",
@@ -33,7 +23,7 @@
     "test:e2e": "playwright test --config test/playwright.config.ts",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "pnpm --filter @notention/core build && STORYBOOK=1 storybook build",
-    "bundlesize": "bundlesize"
+    "bundlesize": "node scripts/check-bundle-size.mjs"
   },
   "dependencies": {
     "@ai-sdk/openai": "^4.0.141",

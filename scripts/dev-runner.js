@@ -39,21 +39,29 @@ async function start() {
     console.log(`${colors.cyan}Starting Notention System...${colors.reset}`);
     // 2. Start Servers
 
-    console.log(`${colors.cyan}Starting Agent and UI...${colors.reset}`);
+    console.log(`${colors.cyan}Starting Core, Agent and UI...${colors.reset}`);
 
-    const agent = spawn('npm', ['run', 'dev', '-w', '@notention/agent'], {
+    const core = spawn('pnpm', ['--filter', '@notention/core', 'dev'], {
         cwd: process.cwd(),
         shell: true,
         stdio: ['ignore', 'pipe', 'pipe']
     });
 
-    const ui = spawn('npm', ['run', 'dev', '-w', '@notention/ui'], {
+    const agent = spawn('pnpm', ['--filter', '@notention/agent', 'dev'], {
+        cwd: process.cwd(),
+        shell: true,
+        stdio: ['ignore', 'pipe', 'pipe']
+    });
+
+    const ui = spawn('pnpm', ['--filter', '@notention/ui', 'dev'], {
         cwd: process.cwd(),
         shell: true,
         stdio: ['ignore', 'pipe', 'pipe']
     });
 
     // Pipe outputs
+    core.stdout.on('data', data => log('CORE', data, colors.yellow));
+    core.stderr.on('data', data => log('CORE', data, colors.red));
     agent.stdout.on('data', data => log('AGENT', data, colors.blue));
     agent.stderr.on('data', data => log('AGENT', data, colors.red));
 
@@ -69,6 +77,12 @@ async function start() {
         // But basic kill should propagate if we are lucky or we just take down the group.
         // Actually, spawn with shell:true creates a new shell. 
         // The robust way is to use tree-kill or negative PID for process group.
+
+        try {
+            process.kill(-core.pid, 'SIGTERM');
+        } catch (e) {
+            core.kill();
+        }
 
         try {
             process.kill(-agent.pid, 'SIGTERM');
@@ -92,6 +106,7 @@ async function start() {
 
     const simpleCleanup = () => {
         console.log(`\n${colors.yellow}Stopping servers...${colors.reset}`);
+        if (!core.killed) core.kill();
         if (!agent.killed) agent.kill();
         if (!ui.killed) ui.kill();
         process.exit();
@@ -102,6 +117,11 @@ async function start() {
     process.on('exit', simpleCleanup);
 
     // If one fails, kill the other?
+    core.on('close', (code) => {
+        console.log(`${colors.red}Core exited with code ${code}${colors.reset}`);
+        simpleCleanup();
+    });
+
     agent.on('close', (code) => {
         console.log(`${colors.red}Agent exited with code ${code}${colors.reset}`);
         simpleCleanup();

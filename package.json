@@ -47,6 +47,7 @@
     "screenshot": "tsx scripts/screenshot.ts",
     "test:e2e": "pnpm --filter @notention/ui test:e2e",
     "relay": "pnpm --filter @notention/agent relay --",
+    "dev": "node scripts/dev-runner.js",
     "dev:demo": "node scripts/dev-demo.mjs",
     "demo": "node scripts/demo.mjs",
     "ui:dev": "npm run dev -w @notention/ui",

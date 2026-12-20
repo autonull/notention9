@@ -11,7 +11,6 @@ import { getTextFromHtml } from '@notention/core';
 import {eventBus} from '../../utils/eventBus';
 import { sanitizeHTML } from '../../utils/sanitize';
 import { cn } from '../../utils/ui';
-import { NetworkView } from '../views/NetworkView';
 import { ChatPanel } from '../chat/ChatPanel';
 import { NotePreview } from './NotePreview';
 import { PALETTE_SCOPES } from '../../config/uiSurfaces';
@@ -20,6 +19,9 @@ import { scoreMatch } from '../../utils/searchScore';
 import { announceToScreenReader } from '../../utils/announce';
 import { useFocusTrap } from '../ui/Overlay';
 import { CommandPaletteErrorBoundary } from '../ui/ErrorBoundary';
+
+// Lazy load NetworkView - heavy component with cytoscape dependency
+const NetworkView = React.lazy(() => import('../views/NetworkView').then(m => ({ default: m.NetworkView })));
 
 interface CommandPaletteProps {
     isOpen: boolean;
@@ -331,7 +333,9 @@ export function CommandPalette({ isOpen, onClose, onAction }: CommandPaletteProp
                 {/* Results */}
                 {scope === 'explore' ? (
                     <div className="h-[60vh] p-2">
-                        <NetworkView/>
+                        <React.Suspense fallback={<div className="flex h-full items-center justify-center text-[var(--app-muted)]">Loading network…</div>}>
+                            <NetworkView/>
+                        </React.Suspense>
                     </div>
                 ) : scope === 'chat' ? (
                     <div className="h-[60vh] p-2">

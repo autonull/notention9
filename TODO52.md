@@ -81,8 +81,8 @@ Key dependencies:
 |------|--------|------|
 | **1.1 Low-risk upgrades** | `@tiptap/*` 3.35.2, `@playwright/test` 1.66.0, `storybook` 11.0.6, `react-router-dom` 7.18.7, `@typescript-eslint/*` 8.76.0, `better-sqlite3` 13.2.0, `undici` 8.14.1, `commander` 15 | All typecheck/tests pass |
 | **1.2 Security vulnerabilities** | `sharp` (high) — upgrade/replace; `jsondiffpatch` (high) — upgrade/replace | `pnpm audit --audit-level=high` clean |
-| **1.3 GitHub Actions removal** | Delete `.github/workflows/verify.yml`, `nightly.yml`; remove CI scripts | `pnpm verify:all` only local verification |
-| **1.4 Codegen fix** | Update `optimize/src/uisg/codegen.ts` template to avoid inline `useCallback`/`useMemo` in generated editors | 15 `useMemo`/`useCallback` eliminated from `ui/src/components/editors/*.tsx` |
+| **1.3 GitHub Actions removal** ✅ | Delete `.github/workflows/verify.yml`, `nightly.yml`; remove CI scripts | `pnpm verify:all` only local verification |
+| **1.4 Codegen fix** ✅ | Update `optimize/src/uisg/codegen.ts` template to avoid inline `useCallback`/`useMemo` in generated editors | 15 `useMemo`/`useCallback` eliminated from `ui/src/components/editors/*.tsx` |
 
 ### Phase 2: Major Modernization (Week 2-4)
 **Goal:** Breaking upgrades with migration; new APIs stable
@@ -91,7 +91,7 @@ Key dependencies:
 |------|--------|------|
 | **2.1 Medium-risk upgrades** | `@noble/hashes` 2.5.0, `@noble/ciphers` 2.5.0 (test encryption), `ai` (ui/cli) 4.x→7.x + `@ai-sdk/openai` 1.x→4.x, `glob` 13→15 (remove `glob.sync` usage) | All typecheck/tests pass; streaming verified |
 | **2.2 High-risk: zod v4** | 3.25.76→4.6.7; migrate all schemas across core/optimize/cli; update validation logic | Schema migration complete; no runtime validation regressions |
-| **2.3 High-risk: marked 18** | 4.3.0→18.4.2; CLI preview rendering; verify markdown output | CLI preview parity; no XSS regressions |
+| **2.3 High-risk: marked 18** ✅ (dead code) | 4.3.0→18.4.2; CLI preview rendering; verify markdown output | CLI preview parity; no XSS regressions — resolved by removal: `marked` was registered in `cli/src/llm.ts` but never parsed/rendered anywhere; dead setup + `marked`/`marked-terminal` deps removed (marked 18 runtime compatibility verified before removal) |
 
 ### Phase 3: Bundle Optimization (Week 4-5)
 **Goal:** 781KB → 305KB gzipped
@@ -99,9 +99,9 @@ Key dependencies:
 | Task | Detail | Exit |
 |------|--------|------|
 | **3.1 Post-upgrade analysis** | `npx vite-bundle-analyzer`; identify remaining heavy chunks | Target chunks identified |
-| **3.2 Lazy-load heavy views** | `NetworkView`, `MapView`, `TimelineView`, `SettingsView` via `React.lazy` + `Suspense` | Main bundle ≤400KB |
-| **3.3 Vendor chunk splitting** | `manualChunks` in Vite config: `cytoscape`, `leaflet`, `@meshtastic/core`, `@noble/*`, ML libs | `vendor-mlc` chunk split; main ≤305KB |
-| **3.4 bundlesize gate** | Local `pnpm bundlesize` fails on +5% | Local gate enforced |
+| **3.2 Lazy-load heavy views** ✅ | `NetworkView`, `MapView`, `TimelineView`, `SettingsView` via `React.lazy` + `Suspense` | Main bundle ≤400KB — lazy loading done (NetworkView incl.); main-budget exit **not met** (see 3.3) |
+| **3.3 Vendor chunk splitting** ⚠️ partial | `manualChunks` in Vite config: `cytoscape`, `leaflet`, `@meshtastic/core`, `@noble/*`, ML libs | `vendor-mlc` chunk split; main ≤305KB — `vendor-tiptap`/`vendor-leaflet`/`vendor-cytoscape` split out, forced `vendor-mlc` removed (already dynamic-imported); **main still ~785 KB gz — 305 KB target requires core-browser-bundle refactor, remaining** |
+| **3.4 bundlesize gate** ✅ | Local `pnpm bundlesize` fails on +5% | Local gate enforced — dependency-free `ui/scripts/check-bundle-size.mjs` (main ≤805 KB gz = baseline +5%; old `bundlesize` binary not installed/broken via npx) |
 
 ### Phase 4: Test Coverage (Week 5-6)
 **Goal:** Critical 100%, UI 80% against **stable new APIs**
@@ -116,11 +116,11 @@ Key dependencies:
 
 | Task | Detail | Exit |
 |------|--------|------|
-| **5.1 `pnpm dev` full stack** | Single command starts all workspaces; `tsup --watch` + Vite HMR | `pnpm dev` works |
-| **5.2 Storybook auto-docs** | `@storybook/addon-docs` configured | Storybook builds with docs |
-| **5.3 KitGallery expansion** | >10 components in `ui/src/dev/KitGallery.tsx` | Gallery current |
-| **5.4 Time-travel debugger** | Integrate `ui/src/dev/TimeTravelDebugger.tsx` | Debugger functional |
-| **5.5 Perf marks** | `performance.mark` in critical paths | Profiling enabled |
+| **5.1 `pnpm dev` full stack** ✅ | Single command starts all workspaces; `tsup --watch` + Vite HMR | `pnpm dev` works — root `pnpm dev` → `scripts/dev-runner.js` (core `tsup --watch` + agent + ui via pnpm; smoke-verified) |
+| **5.2 Storybook auto-docs** ✅ config | `@storybook/addon-docs` configured | Storybook builds with docs — addon present in `ui/.storybook/main.ts`; storybook build not re-run this slice |
+| **5.3 KitGallery expansion** ✅ | >10 components in `ui/src/dev/KitGallery.tsx` | Gallery current — 15+ components/patterns already showcased |
+| **5.4 Time-travel debugger** ✅ | Integrate `ui/src/dev/TimeTravelDebugger.tsx` | Debugger functional — already lazy-mounted in `MainView` (`uisg-dev` views) |
+| **5.5 Perf marks** ✅ startup | `performance.mark` in critical paths | Profiling enabled — `notention:boot`/`notention:render` marks + measure in `ui/src/index.tsx` |
 
 ---
 
@@ -318,6 +318,7 @@ pnpm --filter @notention/ui exec playwright test --config test/playwright.config
 - #33 (2026-12-19): Phase 1.1–1.2 complete — Low-risk upgrades applied (@tiptap/* 3.35.3, @playwright/test 1.66.0, storybook 11.0.6, react-router-dom 7.18.7, @typescript-eslint/* 8.76.0, better-sqlite3 13.2.0, undici 8.14.1, commander 15.1.0, @noble/hashes 2.5.0, @noble/ciphers 1.3.0, i18next 25.10.10, i18next-browser-languagedetector 8.3.2, react-i18next 15.7.4, @vitejs/plugin-react 5.2.0). Security fixes: sharp ≥0.35.5, jsondiffpatch ≥0.7.6 via pnpm overrides. UISG check fixed (validate.ts: strategyOverrides schema relaxed for zod v4 compat). All verify:all passes. zod v4 migration deferred to Phase 2.2 (high-risk).
 - #34 (2026-12-19): Phase 2.1 complete — Medium-risk upgrades: ai v7.1.15, @ai-sdk/openai v4.0.141, @ai-sdk/react v4.0.211, glob v15.0.9, @noble/hashes v2.5.0, @noble/ciphers v2.5.0. CLI providers migrated to AI SDK v7 ModelMessage API (LanguageModelV4Message → ModelMessage from @ai-sdk/provider-utils). glob.sync() updated in test/lint scripts. All verify:all passes. zod v4 and marked 18 deferred to Phase 2.2-2.3.
 - #35 (2026-12-19): Build working with @vitejs/plugin-react 5.2.0 + vite 7.3.8. All verify:all passes (323 UI, 1255 core, 323 optimize). Bundle size 785KB gzipped (target 305KB). zod v4 migration blocked by extensive schema changes; marked 18 CLI preview parity deferred.
+- #36 (2026-12-20): Phase 1.3 ✅ workflows deleted (local `verify:all` only). Phase 1.4 ✅ codegen editor/panel templates + generated `EditorManager.tsx` inlined (editors 5→0 memos; total 93→88; `uisg check` current). Phase 2.3 ✅ marked was dead code in CLI (registered, never parsed) — removed setup + `marked`/`marked-terminal` deps. Phase 3.2/3.3 ⚠️ NetworkView lazy in CommandPalette; `vendor-tiptap`/`vendor-leaflet`/`vendor-cytoscape` split, forced `vendor-mlc` chunk removed — main still ~785 KB gz (305 KB target remaining, needs core-browser refactor). Phase 3.4 ✅ dependency-free bundlesize gate (`ui/scripts/check-bundle-size.mjs`, main ≤805 KB). Phase 5.1 ✅ root `pnpm dev` (core watch + agent + ui, pnpm; smoke-verified). Phase 5.5 ✅ boot/render perf marks. Remaining: Phase 2.2 zod v4 (~160 files, `.passthrough()` etc.), Phase 3 main→305 KB, Phase 4 coverage/flake, P2b 88→≤50.
 
 ---
 

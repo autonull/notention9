@@ -9,7 +9,7 @@ export const panelTemplate = new (class extends BaseTemplate {
       name: 'panel',
       description: 'Collapsible sidebar/rail with tabs, lists, and content sections',
       defaultImports: [
-        'import React, { useMemo, useState, useCallback } from \'react\';',
+        'import React from \'react\';',
         'import { cn } from \'../../utils/ui\';',
         'import { Tabs } from \'../ui/kit\';',
         'import { Button } from \'../ui/Button\';',

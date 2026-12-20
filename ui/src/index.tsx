@@ -62,6 +62,7 @@ if (uisgRequested && requestedTheme) {
     }
 }
 
+performance.mark('notention:boot');
 const root = ReactDOM.createRoot(rootElement);
 root.render(
     skeletonRequested
@@ -72,6 +73,8 @@ root.render(
                 ? <React.Suspense fallback={null}><KitGallery/></React.Suspense>
                 : <UIProvider><App/></UIProvider>
 );
+performance.mark('notention:render');
+performance.measure('notention:boot-to-render', 'notention:boot', 'notention:render');
 
 // Enhanced focus management for keyboard navigation
 if (typeof window !== 'undefined') {

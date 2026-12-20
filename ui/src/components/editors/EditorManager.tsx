@@ -3,7 +3,7 @@
 // Template: editor
 // Source surface: surface.editormanager
 
-import React, { useRef, useCallback, useEffect, useState } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import { cn } from '../../utils/ui';
 import { ActionChip } from '../ui/ActionChip';
 import { tone } from '../../styles/tone';
@@ -80,11 +80,11 @@ export function EditorManager({
         }
     }, [autoFocus]);
 
-    const handleChange = useCallback((e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
         onChange?.(e.target.value);
-    }, [onChange]);
+    };
 
-    const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
         if (e.key === '/' && !readOnly) {
             e.preventDefault();
             setShowSuggestions(true);
@@ -108,15 +108,15 @@ export function EditorManager({
                 setShowSuggestions(false);
             }
         }
-    }, [value, onChange, ontology.length, readOnly, showSuggestions, suggestionIndex]);
+    };
 
-    const handleAccept = useCallback((proposal: Proposal) => {
+    const handleAccept = (proposal: Proposal) => {
         onAcceptProposal?.(proposal.property);
-    }, [onAcceptProposal]);
+    };
 
-    const handleReject = useCallback((proposal: Proposal) => {
+    const handleReject = (proposal: Proposal) => {
         onRejectProposal?.(proposal.property);
-    }, [onRejectProposal]);
+    };
 
     const pendingProposals = proposals.filter(p => p.status === 'pending');
     const acceptedProposals = proposals.filter(p => p.status === 'accepted');

@@ -1,16 +1,12 @@
 import fs from 'fs';
 import path from 'path';
 import { type ModelMessage, type TextPart } from '@ai-sdk/provider-utils';
-import { marked } from 'marked';
-import { markedTerminal } from 'marked-terminal';
 import chalk from 'chalk';
 import ora from 'ora';
 import { log, withSpinner, resolveSafePath } from './utils.js';
 import { LLMProvider, type LLMProviderConfig } from './providers/base.js';
 import { SystemPromptBuilder } from './system-prompt.js';
 import { parseToolCalls, type ToolCall } from './tool-parser.js';
-
-marked.use(markedTerminal());
 
 // Helper to create user message with text content
 function userMessage(content: string): ModelMessage {

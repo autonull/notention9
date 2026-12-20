@@ -368,16 +368,14 @@ export default defineConfig(({mode}) => {
                     manualChunks: {
                         'vendor-react': ['react', 'react-dom', 'react/jsx-runtime'],
                         'vendor-router': ['react-router-dom'],
-                        // No manual chunks for tiptap/leaflet/calendar/genai/
-                        // tippy/other/mesh: Rollup parked shared CJS helpers
-                        // (requireReactDom etc.) in those chunks, dragging them
-                        // into initial preloads. Unlisted, feature code chunks
-                        // with its lazy graph; shared helpers stay initial (#96, #98).
-                        'vendor-utils': ['date-fns'],
+                        // Heavy libs: separate chunks for lazy-loaded features
+                        'vendor-tiptap': ['@tiptap/react', '@tiptap/core', '@tiptap/starter-kit', '@tiptap/extension-bubble-menu', '@tiptap/extension-mention', '@tiptap/pm/state', '@tiptap/pm/view', '@tiptap/pm/model', '@tiptap/pm/schema-list', '@tiptap/pm/tables'],
+                        'vendor-leaflet': ['leaflet'],
+                        'vendor-cytoscape': ['cytoscape', 'cytoscape-dagre'],
+                        // @mlc-ai/web-llm is dynamically imported; don't force into vendor chunk
                         'vendor-ajv': ['ajv', 'ajv-formats'],
                         'vendor-nostr': ['nostr-tools', '@noble/hashes'],
-                        'vendor-mlc': ['@mlc-ai/web-llm'],
-
+                        'vendor-utils': ['date-fns'],
                     },
                 },
                 external: (id) => {
