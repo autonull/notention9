@@ -365,17 +365,30 @@ export default defineConfig(({mode}) => {
                     main: path.resolve(__dirname, 'index.html'),
                 },
                 output: {
-                    manualChunks: {
-                        'vendor-react': ['react', 'react-dom', 'react/jsx-runtime'],
-                        'vendor-router': ['react-router-dom'],
+                    manualChunks: (id) => {
+                        // Core submodules: split heavy domains into separate chunks
+                        if (id.includes('@notention/core')) {
+                            if (id.includes('/matching/') || id.includes('/matching.js')) return 'core-matching';
+                            if (id.includes('/notes/') || id.includes('/notes.js')) return 'core-notes';
+                            if (id.includes('/ontology/') || id.includes('/ontology.js')) return 'core-ontology';
+                            if (id.includes('/network/nostr/') || id.includes('/network/nostr.js')) return 'core-nostr';
+                            if (id.includes('/network/mesh/') || id.includes('/network/mesh.js')) return 'core-mesh';
+                            if (id.includes('/skills/') || id.includes('/skills.js')) return 'core-skills';
+                            if (id.includes('/extraction/') || id.includes('/extraction.js')) return 'core-extraction';
+                            if (id.includes('/storage/') || id.includes('/storage.js')) return 'core-storage';
+                            if (id.includes('/config/') || id.includes('/config.js')) return 'core-config';
+                            if (id.includes('/ui/') || id.includes('/ui.js')) return 'core-ui';
+                            if (id.includes('/prompts/') || id.includes('/prompts.js')) return 'core-prompts';
+                        }
                         // Heavy libs: separate chunks for lazy-loaded features
-                        'vendor-tiptap': ['@tiptap/react', '@tiptap/core', '@tiptap/starter-kit', '@tiptap/extension-bubble-menu', '@tiptap/extension-mention', '@tiptap/pm/state', '@tiptap/pm/view', '@tiptap/pm/model', '@tiptap/pm/schema-list', '@tiptap/pm/tables'],
-                        'vendor-leaflet': ['leaflet'],
-                        'vendor-cytoscape': ['cytoscape', 'cytoscape-dagre'],
-                        // @mlc-ai/web-llm is dynamically imported; don't force into vendor chunk
-                        'vendor-ajv': ['ajv', 'ajv-formats'],
-                        'vendor-nostr': ['nostr-tools', '@noble/hashes'],
-                        'vendor-utils': ['date-fns'],
+                        if (id.includes('@tiptap/')) return 'vendor-tiptap';
+                        if (id.includes('leaflet')) return 'vendor-leaflet';
+                        if (id.includes('cytoscape')) return 'vendor-cytoscape';
+                        if (id.includes('ajv')) return 'vendor-ajv';
+                        if (id.includes('nostr-tools') || id.includes('@noble/hashes')) return 'vendor-nostr';
+                        if (id.includes('date-fns')) return 'vendor-utils';
+                        if (id.includes('react') || id.includes('react-dom') || id.includes('react/jsx-runtime')) return 'vendor-react';
+                        if (id.includes('react-router-dom')) return 'vendor-router';
                     },
                 },
                 external: (id) => {
