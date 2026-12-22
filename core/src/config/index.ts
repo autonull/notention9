@@ -26,3 +26,6 @@ export * from './settingsSchema.js';
 
 // Note-Based Configuration (config extracted from note properties)
 export * from './NoteBasedConfig.js';
+
+// Re-export UI types
+export type { AppSettings } from '../types/ui.js';

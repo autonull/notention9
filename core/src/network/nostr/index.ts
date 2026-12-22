@@ -1,0 +1,31 @@
+export * from './nostr.js';
+export * from './privacy.js';
+export * from './discovery.js';
+export * from './relay.js';
+export * from './protocol.js';
+export * from './syncProtocol.js';
+export * from './relayDiscovery.js';
+export * from './relayHealth.js';
+export { type SyncBudgetConfig, type SyncMetrics, getConfig, getMetrics, isNetworkAllowed, calculateEventSize, calculateBatchSize, createDeltaFilter, shouldSyncNow, createSyncBudgetReport, updateSyncMetrics, formatBytes, getSyncBudgetStatus } from './syncBudget.js';
+export * from './multiDevice.js';
+export * from './LocalRelay.js';
+export * from './LocalTransport.js';
+export * from './Outbox.js';
+export * from './privateNetwork.js';
+export * from './NostrNetworkProvider.js';
+export * from './NostrClient.js';
+
+// Re-export from other modules for convenience
+export { DEFAULT_RELAYS, resolveRelays } from '../../config/nostr.js';
+export { hexToBytes } from '../../utils/encoding.js';
+export { queryEventsWithTimeout } from '../../utils/nostrQuery.js';
+export { networkRegistry } from '../registry.js';
+export { createShareRequest, type ShareAudience, type ShareRequest, type ShareDisclosure, type ShareDecision, type DeliveryReceipt } from '../share.js';
+export { buildDisclosure } from '../share.js';
+export { emitActionTrace } from '../../tracing/index.js';
+export { NotePipeline } from '../../notes/notes.js';
+export { createResponseNote } from '../../notes/notes.js';
+export { formatPropertyTag } from '../../notes/parsing/parsing.js';
+export { convertEventToNote, KIND_SEMANTIC_NOTE as SEMANTIC_NOTE_KIND } from './nostr.js';
+export type { NostrEvent, Contact, NostrProfile, Note, Property, OntologyNode, PrivacyLevel, NoteSource } from '../../types/index.js';
+export { isNotentionError, ValidationError, NetworkError } from '../../utils/errors/index.js';

@@ -1,9 +1,10 @@
 import { defineConfig } from 'vitest/config';
 import path from 'path';
 
+// @ts-expect-error - vitest config types don't include top-level Vite resolve property
 export default defineConfig({
     resolve: {
-        conditions: ['development', 'node', 'import'],
+        conditions: ['browser', 'development', 'node', 'import'],
         alias: {
             '@': path.resolve(__dirname, './src'),
             '@notention/ui/strategies/strategyConfigs': path.resolve(__dirname, './src/strategies/strategyConfigs.ts'),
@@ -27,6 +28,8 @@ export default defineConfig({
             '@notention/core/matching': path.resolve(__dirname, '../core/src/matching/index.ts'),
             '@notention/core/network': path.resolve(__dirname, '../core/src/network/index.ts'),
             '@notention/core/network/nostr/syncProtocol': path.resolve(__dirname, '../core/src/network/nostr/syncProtocol.ts'),
+            '@notention/core/network/nostr/relayDiscovery': path.resolve(__dirname, '../core/src/network/nostr/relayDiscovery.ts'),
+            '@notention/core/network/nostr': path.resolve(__dirname, '../core/src/network/nostr/index.ts'),
             '@notention/core/skills': path.resolve(__dirname, '../core/src/skills/index.ts'),
             '@notention/core/prompts': path.resolve(__dirname, '../core/src/prompts/index.ts'),
             '@notention/core/export': path.resolve(__dirname, '../core/src/export/index.ts'),
@@ -61,11 +64,11 @@ export default defineConfig({
             shuffle: true,
             seed: 42,
         },
-        forceExit: true,
         coverage: {
             provider: 'v8',
             reporter: ['text', 'json', 'html'],
         },
+        // @ts-expect-error - vitest config types don't include test.resolve property
         resolve: {
             alias: {
                 '@': path.resolve(__dirname, './src'),
@@ -91,6 +94,7 @@ export default defineConfig({
                 '@notention/core/network': path.resolve(__dirname, '../core/src/network/index.ts'),
                 '@notention/core/network/nostr/syncProtocol': path.resolve(__dirname, '../core/src/network/nostr/syncProtocol.ts'),
                 '@notention/core/network/nostr/relayDiscovery': path.resolve(__dirname, '../core/src/network/nostr/relayDiscovery.ts'),
+                '@notention/core/network/nostr': path.resolve(__dirname, '../core/src/network/nostr/index.ts'),
                 '@notention/core/skills': path.resolve(__dirname, '../core/src/skills/index.ts'),
                 '@notention/core/prompts': path.resolve(__dirname, '../core/src/prompts/index.ts'),
                 '@notention/core/export': path.resolve(__dirname, '../core/src/export/index.ts'),

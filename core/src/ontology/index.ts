@@ -46,3 +46,9 @@ export { OntologyService } from './ontologyService.js';
 export * from './biologicalManifest.js';
 export * from './survivalDomains/index.js';
 export * from './ontologyMigration.js';
+
+// Re-export core types
+export type { OntologyNode, Property, OntologyAttribute, Suggestion, NoteStatus, PrivacyLevel, NoteSource, Quantity, CompoundQuantity } from '../types/index.js';
+export { RelatedNotesService, createRelatedNotesService, type RelatedNotesOptions, type RelatedNote } from '../notes/relatedNotes.js';
+export { resolvePresentation, isHighRiskProperty } from '../policy/presentation.js';
+export { EMERGENT_NODE_ID, EMERGENT_NODE_LABEL } from '../config/semantic.js';

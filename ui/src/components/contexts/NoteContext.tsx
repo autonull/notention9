@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useMemo, useCallback, useState, useEffect, useRef, type ReactNode } from 'react';
-import { MatchEngine, findLocalMatches } from '@notention/core/matching';
+import { MatchEngine, findLocalMatches, type ScoredMatch as CoreScoredMatch } from '@notention/core/matching';
 import { DEFAULT_ONTOLOGY } from '@notention/core/ontology';
-import type { Property, OntologyNode, OntologyAttribute, Note, NoteSuggestion, GeoCoords, NostrEvent, MatchResult } from '@notention/core';
+import type { Property, OntologyNode, OntologyAttribute, Note, NoteSuggestion, GeoCoords, NostrEvent } from '@notention/core';
 import { useSettings } from '../../hooks/useSettingsContext';
 import { useLocalForage } from '../../hooks/useLocalForage';
 import { useToast } from '../../hooks/useToast';
@@ -17,11 +17,8 @@ import type { PropertySelector } from '../properties/SelectorRegistry';
 import { useNoteSuggestions } from '../../hooks/useNoteSuggestions';
 import { eventBus } from '../../utils/eventBus';
 
-export interface ScoredMatch {
-    note: Note;
-    result: MatchResult;
-    direction: 'outgoing' | 'incoming';
-}
+// Use core's ScoredMatch for matching results
+type ScoredMatch = CoreScoredMatch;
 
 export type DeviceType = 'desktop' | 'tablet' | 'mobile';
 export type ConnectivityType = 'online' | 'offline' | 'degraded';

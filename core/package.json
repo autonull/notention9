@@ -497,6 +497,18 @@
       "node": "./dist/network/nostr/relayHealth.js",
       "browser": "./dist/browser/network/nostr/relayHealth.js",
       "types": "./dist/network/nostr/relayHealth.d.ts"
+    },
+    "./network/nostr": {
+      "import": "./dist/network/nostr/index.js",
+      "node": "./dist/network/nostr/index.js",
+      "browser": "./dist/browser/network/nostr/index.js",
+      "types": "./dist/network/nostr/index.d.ts"
+    },
+    "./config/nostr": {
+      "import": "./dist/config/nostr.js",
+      "node": "./dist/config/nostr.js",
+      "browser": "./dist/browser/config/nostr.js",
+      "types": "./dist/config/nostr.d.ts"
     }
   },
   "scripts": {

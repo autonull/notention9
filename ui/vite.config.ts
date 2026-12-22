@@ -227,6 +227,7 @@ export default defineConfig(({mode}) => {
                 { find: '@notention/core/telemetry/revisionStore', replacement: path.resolve(__dirname, isDev ? '../core/src/telemetry/revisionStore.browser.ts' : '../core/dist/browser/telemetry/revisionStore.js') },
                 { find: '@notention/core/validation', replacement: path.resolve(__dirname, isDev ? '../core/src/validation/index.ts' : '../core/dist/browser/validation/index.js') },
                 { find: '@notention/core/storage', replacement: path.resolve(__dirname, isDev ? '../core/src/storage/index.ts' : '../core/dist/browser/storage/index.js') },
+                { find: '@notention/core/test-utils', replacement: path.resolve(__dirname, isDev ? '../core/src/test-utils/index.ts' : '../core/dist/browser/test-utils/index.js') },
                 // Additional subpaths for direct imports from @notention/core
                 { find: '@notention/core/extraction', replacement: path.resolve(__dirname, isDev ? '../core/src/extraction/index.browser.ts' : '../core/dist/browser/extraction/index.js') },
                 { find: '@notention/core/notes', replacement: path.resolve(__dirname, isDev ? '../core/src/notes/index.ts' : '../core/dist/browser/notes/index.js') },
@@ -234,6 +235,7 @@ export default defineConfig(({mode}) => {
                 { find: '@notention/core/matching', replacement: path.resolve(__dirname, isDev ? '../core/src/matching/index.ts' : '../core/dist/browser/matching/index.js') },
                 { find: '@notention/core/network/nostr/syncProtocol', replacement: path.resolve(__dirname, isDev ? '../core/src/network/nostr/syncProtocol.ts' : '../core/dist/browser/network/nostr/syncProtocol.js') },
                 { find: '@notention/core/network/nostr/relayDiscovery', replacement: path.resolve(__dirname, isDev ? '../core/src/network/nostr/relayDiscovery.ts' : '../core/dist/browser/network/nostr/relayDiscovery.js') },
+                { find: '@notention/core/network/nostr', replacement: path.resolve(__dirname, isDev ? '../core/src/network/nostr/index.ts' : '../core/dist/browser/network/nostr/index.js') },
                 { find: '@notention/core/network', replacement: path.resolve(__dirname, isDev ? '../core/src/network/index.ts' : '../core/dist/browser/network/index.js') },
                 { find: '@notention/core/skills', replacement: path.resolve(__dirname, isDev ? '../core/src/skills/index.ts' : '../core/dist/browser/skills/index.js') },
                 { find: '@notention/core/prompts', replacement: path.resolve(__dirname, isDev ? '../core/src/prompts/index.ts' : '../core/dist/browser/prompts/index.js') },

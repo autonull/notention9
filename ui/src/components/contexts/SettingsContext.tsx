@@ -4,7 +4,7 @@ import {useLocalForage} from '../../hooks/useLocalForage';
 import type {AppSettings} from '@notention/core';
 import {validateSettings, DEFAULT_APP_SETTINGS} from '@notention/core/config';
 import {DEFAULT_ONTOLOGY} from '@notention/core/ontology';
-import {DEFAULT_RELAYS} from '@notention/core/network/nostr/relay';
+import {DEFAULT_RELAYS} from '@notention/core/network/nostr';
 import {STORAGE_KEYS} from '../../config/storageKeys';
 
 interface SettingsContextType {

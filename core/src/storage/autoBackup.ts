@@ -1,4 +1,5 @@
 import type {AppSettings, Note} from '../types/index.js';
+export type { AppSettings, Note } from '../types/index.js';
 import {buildExportEnvelope} from '../export/exportEnvelope.js';
 import {encryptBackup, type EncryptedBackup} from '../export/backupEncryption.js';
 

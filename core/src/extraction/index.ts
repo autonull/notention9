@@ -9,6 +9,8 @@ export {
     type ExtractionResult as PropertyExtractorResult,
 } from './PropertyExtractorInterface.js';
 
+export { PropertyExtractor } from '../notes/propertyExtractor/PropertyExtractor.js';
+
 export {
     ExtractionPipeline,
     createExtractionPipeline,
@@ -64,3 +66,6 @@ export {
     type ProgressiveExtractionOptions,
     type ProgressiveExtractionResult,
 } from './progressiveExtraction.js';
+
+// Re-export core types
+export type { Property, OntologyNode } from '../types/index.js';

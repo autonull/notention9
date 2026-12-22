@@ -36,6 +36,7 @@ export * from './cliOutput.js';
 export * from './errorHandling.js';
 export { createObservabilityWrapper, type ObservabilityWrapper, type ObservabilityConfig } from './ObservabilityMixin.js';
 export * from '../observability/index.js';
+export * from '../storage/index.js';
 
 // New focused utility modules
 export * from './hashing.js';
