@@ -30,8 +30,8 @@ import { BaseVerdictEngine } from './baseVerdictEngine.js';
 
 export const sequentialConfigSchema = z.object({
     primaryMetric: z.string(),
-    mde: z.record(z.number()),
-    floors: z.record(z.number()),
+    mde: z.record(z.string(), z.number()),
+    floors: z.record(z.string(), z.number()),
     minSampleSize: z.number().int().positive().default(30),
     // Sequential-specific
     alpha: z.number().min(0).max(1).default(0.05),
@@ -47,7 +47,7 @@ export class SequentialVerdictEngine extends BaseVerdictEngine {
     readonly name = 'sequential';
     readonly description = 'Sequential Probability Ratio Test (SPRT) for early stopping';
     readonly evidenceClass: EvidenceClass = 'measured';
-    readonly configSchema = sequentialConfigSchema;
+    readonly configSchema: z.ZodSchema<VerdictEngineConfig> = sequentialConfigSchema;
     
     getName(): string {
         return this.name;
@@ -80,7 +80,7 @@ export class SequentialVerdictEngine extends BaseVerdictEngine {
     validateConfig(config: VerdictEngineConfig): { valid: boolean; errors: string[] } {
         const result = sequentialConfigSchema.safeParse(config);
         if (!result.success) {
-            return { valid: false, errors: result.error.errors.map(e => `${e.path.join('.')}: ${e.message}`) };
+            return { valid: false, errors: result.error.issues.map(e => `${e.path.join('.')}: ${e.message}`) };
         }
         return { valid: true, errors: [] };
     }

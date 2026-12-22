@@ -37,7 +37,7 @@ export type {
 export interface CandidateGenerator {
     readonly name: string;
     readonly description: string;
-    readonly configSchema?: z.ZodSchema;
+    readonly configSchema?: z.ZodSchema<GeneratorOptions>;
     
     getName(): string;
     generate(strategy: StrategyParamConfig, options: GeneratorOptions): OptimizerCandidate[] | Promise<OptimizerCandidate[]>;
@@ -46,7 +46,11 @@ export interface CandidateGenerator {
     validateConfig(config: GeneratorOptions): { valid: boolean; errors: string[] };
 }
 
-type RegistrableGenerator = CandidateGenerator & { getDefaultConfig(): GeneratorOptions; validateConfig(config: GeneratorOptions): { valid: boolean; errors: string[] } };
+type RegistrableGenerator = CandidateGenerator & { 
+    getDefaultConfig(): GeneratorOptions; 
+    validateConfig(config: GeneratorOptions): { valid: boolean; errors: string[] };
+    configSchema?: z.ZodSchema<GeneratorOptions>;
+};
 
 // --- Base Candidate Generator Plugin ---
 

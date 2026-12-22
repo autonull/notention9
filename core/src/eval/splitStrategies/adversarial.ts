@@ -16,17 +16,17 @@ export const adversarialSplitConfigSchema = z.object({
     validationRatio: z.number().min(0).max(1).default(0.2),
     holdoutRatio: z.number().min(0).max(1).default(0.2),
     // Difficulty metrics to use for ranking
-    difficultyMetrics: z.array(z.enum(['completion', 'steps', 'corrections', 'complexity'])).default(['completion', 'corrections']),
+    difficultyMetrics: z.array(z.enum(['completion', 'steps', 'corrections', 'complexity'] as const)).default(['completion', 'corrections']),
     // Direction: 'hard-to-validation' (hard cases in val/holdout) or 'hard-to-search' (for curriculum)
-    direction: z.enum(['hard-to-validation', 'hard-to-search']).default('hard-to-validation'),
+    direction: z.enum(['hard-to-validation', 'hard-to-search'] as const).default('hard-to-validation'),
     // Historical performance data (caseId -> metric values)
-    historicalData: z.record(z.record(z.number())).optional(),
+    historicalData: z.record(z.string(), z.record(z.string(), z.number())).optional(),
 });
 
 export class AdversarialSplitStrategy extends BaseSplitStrategy {
     override readonly name = 'adversarial';
     override readonly description = 'Adversarial split: difficult cases in validation/holdout to stress-test candidates';
-    override readonly configSchema = adversarialSplitConfigSchema;
+    override readonly configSchema: z.ZodSchema<SplitStrategyConfig> = adversarialSplitConfigSchema;
     
     override getName(): string {
         return this.name;
@@ -46,7 +46,7 @@ export class AdversarialSplitStrategy extends BaseSplitStrategy {
     override validateConfig(config: SplitStrategyConfig): { valid: boolean; errors: string[] } {
         const result = adversarialSplitConfigSchema.safeParse(config);
         if (!result.success) {
-            return { valid: false, errors: result.error.errors.map(e => `${e.path.join('.')}: ${e.message}`) };
+            return { valid: false, errors: result.error.issues.map(e => `${e.path.join('.')}: ${e.message}`) };
         }
         const cfg = result.data;
         return validateRatiosSumToOne(cfg.searchRatio, cfg.validationRatio, cfg.holdoutRatio);

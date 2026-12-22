@@ -66,7 +66,8 @@ export interface SplitStrategy {
 // --- SplitStrategy Registrable mixin ---
 type RegistrableSplitStrategy = SplitStrategy & { 
     getDefaultConfig(): SplitStrategyConfig; 
-    validateConfig(config: SplitStrategyConfig): { valid: boolean; errors: string[] } 
+    validateConfig(config: SplitStrategyConfig): { valid: boolean; errors: string[] };
+    configSchema?: z.ZodSchema<SplitStrategyConfig>;
 };
 
 // --- Strategy Registry ---

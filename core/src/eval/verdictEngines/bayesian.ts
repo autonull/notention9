@@ -28,8 +28,8 @@ import { BaseVerdictEngine } from './baseVerdictEngine.js';
 
 export const bayesianConfigSchema = z.object({
     primaryMetric: z.string(),
-    mde: z.record(z.number()),
-    floors: z.record(z.number()),
+    mde: z.record(z.string(), z.number()),
+    floors: z.record(z.string(), z.number()),
     minSampleSize: z.number().int().positive().default(30),
     // Bayesian-specific
     priorMean: z.number().default(0),
@@ -45,7 +45,7 @@ export class BayesianVerdictEngine extends BaseVerdictEngine {
     readonly name = 'bayesian';
     readonly description = 'Bayesian inference with ROPE for practical equivalence testing';
     readonly evidenceClass: EvidenceClass = 'measured';
-    readonly configSchema = bayesianConfigSchema;
+    readonly configSchema: z.ZodSchema<VerdictEngineConfig> = bayesianConfigSchema;
     
     getDefaultConfig(): VerdictEngineConfig {
         return {
@@ -74,7 +74,7 @@ export class BayesianVerdictEngine extends BaseVerdictEngine {
     validateConfig(config: VerdictEngineConfig): { valid: boolean; errors: string[] } {
         const result = bayesianConfigSchema.safeParse(config);
         if (!result.success) {
-            return { valid: false, errors: result.error.errors.map(e => `${e.path.join('.')}: ${e.message}`) };
+            return { valid: false, errors: result.error.issues.map(e => `${e.path.join('.')}: ${e.message}`) };
         }
         return { valid: true, errors: [] };
     }

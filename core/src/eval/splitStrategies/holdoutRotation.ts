@@ -26,7 +26,7 @@ export const holdoutRotationConfigSchema = z.object({
 export class HoldoutRotationSplitStrategy extends BaseSplitStrategy {
     override readonly name = 'holdout-rotation';
     override readonly description = 'Rotating holdout: cycles cases through holdout over time to prevent overfitting';
-    override readonly configSchema = holdoutRotationConfigSchema;
+    override readonly configSchema: z.ZodSchema<SplitStrategyConfig> = holdoutRotationConfigSchema;
     
     override getName(): string {
         return this.name;
@@ -46,7 +46,7 @@ export class HoldoutRotationSplitStrategy extends BaseSplitStrategy {
     override validateConfig(config: SplitStrategyConfig): { valid: boolean; errors: string[] } {
         const result = holdoutRotationConfigSchema.safeParse(config);
         if (!result.success) {
-            return { valid: false, errors: result.error.errors.map(e => `${e.path.join('.')}: ${e.message}`) };
+            return { valid: false, errors: result.error.issues.map(e => `${e.path.join('.')}: ${e.message}`) };
         }
         const cfg = result.data;
         return validateRatiosSumToOne(cfg.searchRatio, cfg.validationRatio, cfg.holdoutRatio);

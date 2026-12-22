@@ -16,7 +16,7 @@ export const stratifiedSplitConfigSchema = z.object({
     validationRatio: z.number().min(0).max(1).default(0.2),
     holdoutRatio: z.number().min(0).max(1).default(0.2),
     // Stratify by: 'intent' | 'tags' | 'provenance' | 'custom'
-    stratifyBy: z.enum(['intent', 'tags', 'provenance', 'custom']).default('intent'),
+    stratifyBy: z.enum(['intent', 'tags', 'provenance', 'custom'] as const).default('intent'),
     // For 'custom', provide a function name or key
     customStrataKey: z.string().optional(),
     minPerStratum: z.number().int().positive().default(1),
@@ -25,7 +25,7 @@ export const stratifiedSplitConfigSchema = z.object({
 export class StratifiedSplitStrategy extends BaseSplitStrategy {
     override readonly name = 'stratified';
     override readonly description = 'Stratified sampling: balanced representation of intents/tags across splits';
-    override readonly configSchema = stratifiedSplitConfigSchema;
+    override readonly configSchema: z.ZodSchema<SplitStrategyConfig> = stratifiedSplitConfigSchema;
     
     override getName(): string {
         return this.name;
@@ -45,7 +45,7 @@ export class StratifiedSplitStrategy extends BaseSplitStrategy {
     override validateConfig(config: SplitStrategyConfig): { valid: boolean; errors: string[] } {
         const result = stratifiedSplitConfigSchema.safeParse(config);
         if (!result.success) {
-            return { valid: false, errors: result.error.errors.map(e => `${e.path.join('.')}: ${e.message}`) };
+            return { valid: false, errors: result.error.issues.map(e => `${e.path.join('.')}: ${e.message}`) };
         }
         const cfg = result.data;
         return validateRatiosSumToOne(cfg.searchRatio, cfg.validationRatio, cfg.holdoutRatio);

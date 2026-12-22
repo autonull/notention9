@@ -20,7 +20,7 @@ import type {
 
 export const extractionExpectationSchema = z.object({
     key: z.string(),
-    operator: z.enum(['equals', 'contains', 'less than', 'greater than', 'matches']),
+    operator: z.enum(['equals', 'contains', 'less than', 'greater than', 'matches'] as const),
     values: z.array(z.string()),
 });
 
@@ -36,20 +36,20 @@ export const intentCaseSchema = z.object({
     prompt: z.string(),
     seed: z.object({
         notes: z.array(z.unknown()),
-        settings: z.record(z.unknown()),
+        settings: z.record(z.string(), z.unknown()),
         revisions: z.array(z.string()),
     }),
     expected: z.object({
         minProperties: z.number().optional(),
         requiredKeys: z.array(z.string()).optional(),
-        outcome: z.enum(['captured', 'elicited', 'matched', 'rendered']),
+        outcome: z.enum(['captured', 'elicited', 'matched', 'rendered'] as const),
         matchMinRecall: z.number().optional(),
         matchMinPrecision: z.number().optional(),
     }),
-    metrics: z.array(z.enum(['completion', 'steps', 'corrections', 'recall', 'precision', 'f1'])),
+    metrics: z.array(z.enum(['completion', 'steps', 'corrections', 'recall', 'precision', 'f1'] as const)),
     tags: z.array(z.string()),
     provenance: z.object({
-        author: z.enum(['human', 'model']),
+        author: z.enum(['human', 'model'] as const),
         source: z.string(),
     }),
 });
@@ -73,9 +73,9 @@ export const qualityCaseSchema = z.object({
 
 export const caseEntrySchema = z.object({
     id: z.string(),
-    family: z.enum(['intent', 'quality']),
-    split: z.enum(['search', 'validation', 'holdout']).optional(),
-    qualityFamily: z.enum(['extraction', 'match']).optional(),
+    family: z.enum(['intent', 'quality'] as const),
+    split: z.enum(['search', 'validation', 'holdout'] as const).optional(),
+    qualityFamily: z.enum(['extraction', 'match'] as const).optional(),
     path: z.string(),
     hash: z.string(),
     tags: z.array(z.string()),

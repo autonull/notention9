@@ -87,7 +87,7 @@ const PromptTraceSchema = z.object({
     promptId: z.string(),
     version: z.string(),
     input: z.unknown(),
-    context: z.record(z.unknown()).optional(),
+    context: z.record(z.string(), z.unknown()).optional(),
     output: z.unknown(),
     parsed: z.unknown().optional(),
     confidence: z.number().nullable(),

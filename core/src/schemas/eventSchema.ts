@@ -14,7 +14,7 @@ export const baseEventSchema = z.object({
     caseId: z.string().optional(),
     revisionId: z.string().optional(),
     evaluationId: z.string().optional(),
-    actor: z.enum(['system', 'human', 'model']),
+    actor: z.enum(['system', 'human', 'model'] as const),
     userId: z.string().optional(),
     modelId: z.string().optional(),
     payload: z.unknown(),
@@ -66,7 +66,7 @@ const strategyResolvedSchema = z.object({
     seamRole: z.string(),
     strategyId: z.string(),
     reason: z.unknown(), // ResolutionReason
-    params: z.record(z.unknown()),
+    params: z.record(z.string(), z.unknown()),
 });
 
 const strategyRenderedSchema = z.object({
@@ -82,7 +82,7 @@ const verdictComputedSchema = z.object({
 });
 
 const gateEvaluatedSchema = z.object({
-    gate: z.enum(['must-win', 'schema', 'floors']),
+    gate: z.enum(['must-win', 'schema', 'floors'] as const),
     passed: z.boolean(),
     details: z.string(),
 });
@@ -91,12 +91,12 @@ const revisionSchema = z.object({
     id: z.string(),
     seamRole: z.string(),
     strategy: z.unknown(),
-    author: z.enum(['human', 'model']),
+    author: z.enum(['human', 'model'] as const),
     model: z.string().optional(),
     promptHash: z.string().optional(),
     parentRevisionId: z.string().optional(),
     evaluationId: z.string().optional(),
-    verdict: z.enum(['pass', 'fail', 'inconclusive']).optional(),
+    verdict: z.enum(['pass', 'fail', 'inconclusive'] as const).optional(),
     status: z.string(),
     consentedBy: z.string().optional(),
     consentedAt: z.string().optional(),
@@ -115,7 +115,7 @@ const revisionCreatedSchema = z.object({
 const revisionEvaluatedSchema = z.object({
     revisionId: z.string(),
     evaluationId: z.string(),
-    verdict: z.enum(['pass', 'fail', 'inconclusive']),
+    verdict: z.enum(['pass', 'fail', 'inconclusive'] as const),
 });
 
 const revisionConsentedSchema = z.object({
@@ -299,7 +299,7 @@ export class EventSchemaRegistry {
             return { success: false, error: result.error };
         }
         
-        return { success: true, data: result.data };
+        return { success: true, data: result.data as z.infer<typeof baseEventSchema> };
     }
     
     /**

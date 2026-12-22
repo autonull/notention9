@@ -156,7 +156,9 @@ function zodTypeFromParamDef(def: ParamDef): string {
 
 function zodTypeFromPropShape(propType: string): string {
     if (propType.includes('=>')) {
-        return 'z.function().args(z.unknown()).returns(z.unknown())';
+        // zod v4: z.function({ input: argsSchema, output: returnsSchema })
+        // input must be a tuple (array of zod types)
+        return 'z.function({ input: z.tuple([z.unknown()]), output: z.unknown() })';
     }
     if (propType.startsWith('Array<') || propType.endsWith('[]')) {
         return 'z.array(z.unknown())';

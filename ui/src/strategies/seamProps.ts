@@ -11,10 +11,10 @@ export const captureSeamPropsSchema = z.object({
     initialOp: z.enum(["is", "equals", "contains", "less than", "greater than", "matches"]),
     isAdding: z.boolean().default(true),
     input: z.string(),
-    onInputChange: z.function().args(z.unknown()).returns(z.unknown()),
-    onSubmit: z.function().args(z.unknown()).returns(z.unknown()),
+    onInputChange: z.function({ input: z.tuple([z.unknown()]), output: z.unknown() }),
+    onSubmit: z.function({ input: z.tuple([z.unknown()]), output: z.unknown() }),
     extractedProps: z.array(z.unknown()),
-    onTemplateClick: z.function().args(z.unknown()).returns(z.unknown()),
+    onTemplateClick: z.function({ input: z.tuple([z.unknown()]), output: z.unknown() }),
 });
 
 export interface CaptureSeamProps {
@@ -31,11 +31,11 @@ export interface CaptureSeamProps {
 
 export const displaySeamPropsSchema = z.object({
     mode: z.string(),
-    onModeChange: z.function().args(z.unknown()).returns(z.unknown()),
+    onModeChange: z.function({ input: z.tuple([z.unknown()]), output: z.unknown() }),
     sortOrder: z.string(),
-    onSortOrderChange: z.function().args(z.unknown()).returns(z.unknown()),
+    onSortOrderChange: z.function({ input: z.tuple([z.unknown()]), output: z.unknown() }),
     group: z.string(),
-    onGroupChange: z.function().args(z.unknown()).returns(z.unknown()),
+    onGroupChange: z.function({ input: z.tuple([z.unknown()]), output: z.unknown() }),
 });
 
 export interface DisplaySeamProps {
@@ -49,14 +49,14 @@ export interface DisplaySeamProps {
 
 export const elicitSeamPropsSchema = z.object({
     autoFocus: z.boolean().default(false),
-    onInsert: z.function().args(z.unknown()).returns(z.unknown()),
+    onInsert: z.function({ input: z.tuple([z.unknown()]), output: z.unknown() }),
     initialKey: z.string(),
     initialOperator: z.string(),
     initialValue: z.string(),
     attributeDef: z.unknown(),
     ontology: z.array(z.unknown()),
     isEditing: z.string(),
-    onPickLocation: z.function().args(z.unknown()).returns(z.unknown()),
+    onPickLocation: z.function({ input: z.tuple([z.unknown()]), output: z.unknown() }),
     suggestions: z.array(z.unknown()),
 });
 
@@ -76,9 +76,9 @@ export interface ElicitSeamProps {
 export const explainSeamPropsSchema = z.object({
     match: z.string(),
     isLocal: z.string(),
-    onExplanation: z.function().args(z.unknown()).returns(z.unknown()),
-    onCorrect: z.function().args(z.unknown()).returns(z.unknown()),
-    onRespond: z.function().args(z.unknown()).returns(z.unknown()),
+    onExplanation: z.function({ input: z.tuple([z.unknown()]), output: z.unknown() }),
+    onCorrect: z.function({ input: z.tuple([z.unknown()]), output: z.unknown() }),
+    onRespond: z.function({ input: z.tuple([z.unknown()]), output: z.unknown() }),
 });
 
 export interface ExplainSeamProps {
@@ -94,9 +94,9 @@ export const intentSeamPropsSchema = z.object({
     showReason: z.boolean().default(true),
     showConfidence: z.boolean().default(false),
     step: z.string(),
-    onApply: z.function().args(z.unknown()).returns(z.unknown()),
-    onDismiss: z.function().args(z.unknown()).returns(z.unknown()),
-    onUndo: z.function().args(z.unknown()).returns(z.unknown()),
+    onApply: z.function({ input: z.tuple([z.unknown()]), output: z.unknown() }),
+    onDismiss: z.function({ input: z.tuple([z.unknown()]), output: z.unknown() }),
+    onUndo: z.function({ input: z.tuple([z.unknown()]), output: z.unknown() }),
 });
 
 export interface IntentSeamProps {
@@ -118,22 +118,22 @@ export const layoutSeamPropsSchema = z.object({
     showSidebar: z.boolean().default(true),
     properties: z.array(z.unknown()),
     isAddingProperty: z.string(),
-    setIsAddingProperty: z.function().args(z.unknown()).returns(z.unknown()),
+    setIsAddingProperty: z.function({ input: z.tuple([z.unknown()]), output: z.unknown() }),
     editingPropertyIndex: z.string(),
-    setEditingPropertyIndex: z.function().args(z.unknown()).returns(z.unknown()),
+    setEditingPropertyIndex: z.function({ input: z.tuple([z.unknown()]), output: z.unknown() }),
     propertyToDelete: z.string(),
-    setPropertyToDelete: z.function().args(z.unknown()).returns(z.unknown()),
-    onSaveProperty: z.function().args(z.unknown()).returns(z.unknown()),
-    onCancelEdit: z.function().args(z.unknown()).returns(z.unknown()),
-    onAcceptReview: z.function().args(z.unknown()).returns(z.unknown()),
+    setPropertyToDelete: z.function({ input: z.tuple([z.unknown()]), output: z.unknown() }),
+    onSaveProperty: z.function({ input: z.tuple([z.unknown()]), output: z.unknown() }),
+    onCancelEdit: z.function({ input: z.tuple([z.unknown()]), output: z.unknown() }),
+    onAcceptReview: z.function({ input: z.tuple([z.unknown()]), output: z.unknown() }),
     propertyReview: z.string(),
-    onDeleteProperty: z.function().args(z.unknown()).returns(z.unknown()),
-    onPickLocation: z.function().args(z.unknown()).returns(z.unknown()),
-    onPickTime: z.function().args(z.unknown()).returns(z.unknown()),
+    onDeleteProperty: z.function({ input: z.tuple([z.unknown()]), output: z.unknown() }),
+    onPickLocation: z.function({ input: z.tuple([z.unknown()]), output: z.unknown() }),
+    onPickTime: z.function({ input: z.tuple([z.unknown()]), output: z.unknown() }),
     ontology: z.array(z.unknown()),
     localMatches: z.array(z.unknown()),
     contacts: z.array(z.unknown()),
-    onSelect: z.function().args(z.unknown()).returns(z.unknown()),
+    onSelect: z.function({ input: z.tuple([z.unknown()]), output: z.unknown() }),
 });
 
 export interface LayoutSeamProps {
@@ -168,9 +168,9 @@ export const matchSeamPropsSchema = z.object({
     showScore: z.boolean().default(true),
     showExplanation: z.boolean().default(false),
     match: z.unknown(),
-    onSelectNote: z.function().args(z.unknown()).returns(z.unknown()),
-    onRejectMatch: z.function().args(z.unknown()).returns(z.unknown()),
-    onReviseRequest: z.function().args(z.unknown()).returns(z.unknown()),
+    onSelectNote: z.function({ input: z.tuple([z.unknown()]), output: z.unknown() }),
+    onRejectMatch: z.function({ input: z.tuple([z.unknown()]), output: z.unknown() }),
+    onReviseRequest: z.function({ input: z.tuple([z.unknown()]), output: z.unknown() }),
     notes: z.array(z.unknown()),
 });
 

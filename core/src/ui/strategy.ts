@@ -163,9 +163,9 @@ export abstract class ComponentStrategy<P extends object> extends Plugin<Compone
     }
 
     readonly configSchema = z.object({
-        params: z.record(z.unknown()).optional(),
+        params: z.record(z.string(), z.unknown()).optional(),
         version: z.string().optional(),
-        defaultProps: z.record(z.unknown()).optional(),
+        defaultProps: z.record(z.string(), z.unknown()).optional(),
     }) as z.ZodSchema<ComponentStrategyConfig>;
 
     override getDefaultConfig(): ComponentStrategyConfig {

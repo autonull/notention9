@@ -9,7 +9,7 @@ export const surface_notecontextrail_PropsSchema = z.object({
     content: z.any().optional(),
     title: z.string().optional(),
     isOpen: z.boolean().optional(),
-    onOpenChange: z.function().args(z.boolean()).returns(z.void()).optional(),
+    onOpenChange: z.function({ input: z.tuple([z.boolean()]), output: z.void() }).optional(),
     tabs: z.array(z.object({
         id: z.string(),
         label: z.string(),
@@ -17,12 +17,12 @@ export const surface_notecontextrail_PropsSchema = z.object({
         icon: z.any().optional(),
     })).optional(),
     activeTab: z.string().optional(),
-    onTabChange: z.function().args(z.string()).returns(z.void()).optional(),
+    onTabChange: z.function({ input: z.tuple([z.string()]), output: z.void() }).optional(),
     items: z.array(z.object({
         id: z.string(),
         title: z.string().optional(),
         subtitle: z.string().optional(),
-        onClick: z.function().returns(z.void()).optional(),
+        onClick: z.function({ input: z.tuple([z.unknown()]), output: z.void() }).optional(),
     })).optional(),
     emptyMessage: z.string().optional(),
     className: z.string().optional(),

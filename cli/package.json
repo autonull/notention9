@@ -36,7 +36,7 @@
     "inquirer": "^13.2.2",
     "nostr-tools": "^2.26.0",
     "ora": "^9.3.0",
-    "zod": "^3.25.76"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.0",

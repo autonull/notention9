@@ -18,7 +18,7 @@ export const fixedSplitConfigSchema = z.object({
 export class FixedSplitStrategy extends BaseSplitStrategy {
     override readonly name = 'fixed';
     override readonly description = 'Use pre-assigned splits from case metadata (backward compatible)';
-    override readonly configSchema = fixedSplitConfigSchema;
+    override readonly configSchema: z.ZodSchema<SplitStrategyConfig> = fixedSplitConfigSchema;
     
     override getName(): string {
         return this.name;
@@ -31,7 +31,7 @@ export class FixedSplitStrategy extends BaseSplitStrategy {
     override validateConfig(config: SplitStrategyConfig): { valid: boolean; errors: string[] } {
         const result = fixedSplitConfigSchema.safeParse(config);
         if (!result.success) {
-            return { valid: false, errors: result.error.errors.map(e => `${e.path.join('.')}: ${e.message}`) };
+            return { valid: false, errors: result.error.issues.map(e => `${e.path.join('.')}: ${e.message}`) };
         }
         return { valid: true, errors: [] };
     }

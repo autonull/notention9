@@ -387,19 +387,19 @@ export const calibrationRecordSchema = z.object({
     revisionId: z.string(),
     runId: z.string(),
     measuredVerdict: z.object({
-        verdict: z.enum(['improved', 'degraded', 'inconclusive', 'invalid']),
+        verdict: z.enum(['improved', 'degraded', 'inconclusive', 'invalid'] as const),
         primaryDelta: z.number(),
         pValue: z.number(),
         confidence: z.number().min(0).max(1),
     }),
     hypothesizedVerdict: z.object({
-        verdict: z.enum(['improved', 'degraded', 'inconclusive', 'invalid']),
+        verdict: z.enum(['improved', 'degraded', 'inconclusive', 'invalid'] as const),
         confidence: z.number().min(0).max(1),
         modelId: z.string(),
         judgeId: z.string(),
     }),
     agrees: z.boolean(),
-    agreementType: z.enum(['full', 'partial', 'none']),
+    agreementType: z.enum(['full', 'partial', 'none'] as const),
 });
 
 export const calibrationSummarySchema = z.object({
@@ -410,7 +410,7 @@ export const calibrationSummarySchema = z.object({
     disagreements: z.number().int().nonnegative(),
     fullAgreementRate: z.number().min(0).max(1),
     partialAgreementRate: z.number().min(0).max(1),
-    byVerdict: z.record(z.object({
+    byVerdict: z.record(z.string(), z.object({
         total: z.number().int().nonnegative(),
         agree: z.number().int().nonnegative(),
         rate: z.number().min(0).max(1),

@@ -69,7 +69,8 @@ export interface VerdictEngine {
 // --- VerdictEngine Registrable mixin ---
 type RegistrableVerdictEngine = VerdictEngine & { 
     getDefaultConfig(): VerdictEngineConfig; 
-    validateConfig(config: VerdictEngineConfig): { valid: boolean; errors: string[] } 
+    validateConfig(config: VerdictEngineConfig): { valid: boolean; errors: string[] };
+    configSchema?: z.ZodSchema<VerdictEngineConfig>;
 };
 
 // --- Engine Registry ---

@@ -30,10 +30,10 @@ export interface JudgeProvenance {
 
 export const judgeProvenanceSchema = z.object({
     judgeId: z.string(),
-    judgeType: z.enum(['human', 'model', 'statistical']),
+    judgeType: z.enum(['human', 'model', 'statistical'] as const),
     timestamp: z.string().datetime(),
     confidence: z.number().min(0).max(1).optional(),
-    metadata: z.record(z.unknown()).optional(),
+    metadata: z.record(z.string(), z.unknown()).optional(),
 });
 
 // --- Evidence class hierarchy ---

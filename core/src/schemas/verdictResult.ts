@@ -54,7 +54,7 @@ export const extendedMetricVerdictSchema = z.object({
     ci: z.tuple([z.number(), z.number()]),
     mde: z.number(),
     passes: z.boolean(),
-    direction: z.enum(['improved', 'degraded', 'no-change']),
+    direction: z.enum(['improved', 'degraded', 'no-change'] as const),
     evidenceClass: evidenceClassSchema,
     judgeProvenance: judgeProvenanceSchema,
     rawData: z.unknown().optional(),
@@ -70,7 +70,7 @@ export interface ExtendedCaseVerdict extends Omit<CaseVerdict, 'primaryMetric' |
 
 export const extendedCaseVerdictSchema = z.object({
     caseId: z.string(),
-    verdict: z.enum(['improved', 'degraded', 'inconclusive', 'invalid']),
+    verdict: z.enum(['improved', 'degraded', 'inconclusive', 'invalid'] as const),
     primaryMetric: extendedMetricVerdictSchema,
     otherMetrics: z.array(extendedMetricVerdictSchema),
     floors: z.array(z.object({
@@ -107,7 +107,7 @@ export const extendedRunVerdictSchema = z.object({
     revisionId: z.string(),
     baselineRevisionId: z.string(),
     caseVerdicts: z.array(extendedCaseVerdictSchema),
-    overallVerdict: z.enum(['improved', 'degraded', 'inconclusive', 'invalid']),
+    overallVerdict: z.enum(['improved', 'degraded', 'inconclusive', 'invalid'] as const),
     summary: z.object({
         improved: z.number(),
         degraded: z.number(),

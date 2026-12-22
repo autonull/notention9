@@ -16,8 +16,8 @@ export const StrategySpecSchema = z.object({
     must: z.array(z.string()).describe('Hard requirements: a11y, keyboard, offline, etc.'),
     may: z.array(z.string()).describe('Allowed dependencies: react, tokens, ui/*, etc.'),
     mustNot: z.array(z.string()).describe('Forbidden: core/security|storage|network, eval, remote URLs'),
-    accepts: z.record(z.unknown()).describe('JSON Schema for input props'),
-    emits: z.record(z.unknown()).describe('JSON Schema for output events'),
+    accepts: z.record(z.string(), z.unknown()).describe('JSON Schema for input props'),
+    emits: z.record(z.string(), z.unknown()).describe('JSON Schema for output events'),
     examples: z.array(z.string()).describe('Example use cases'),
 });
 

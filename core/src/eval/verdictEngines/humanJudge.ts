@@ -25,8 +25,8 @@ import { BaseVerdictEngine } from './baseVerdictEngine.js';
 
 export const humanJudgeConfigSchema = z.object({
     primaryMetric: z.string(),
-    mde: z.record(z.number()),
-    floors: z.record(z.number()),
+    mde: z.record(z.string(), z.number()),
+    floors: z.record(z.string(), z.number()),
     minSampleSize: z.number().int().positive().default(30),
     // Human Judge specific
     reviewerId: z.string(),
@@ -41,7 +41,7 @@ export class HumanJudgeVerdictEngine extends BaseVerdictEngine {
     readonly name = 'human-judge';
     readonly description = 'Human expert review for high-stakes decisions (observed evidence)';
     readonly evidenceClass: EvidenceClass = 'observed';
-    readonly configSchema = humanJudgeConfigSchema;
+    readonly configSchema: z.ZodSchema<VerdictEngineConfig> = humanJudgeConfigSchema;
     
     private reviewCallback?: ((caseId: string, paired: PairedRunResult, config: VerdictEngineConfig) => Promise<HumanReview>) | undefined;
     
@@ -80,7 +80,7 @@ export class HumanJudgeVerdictEngine extends BaseVerdictEngine {
     validateConfig(config: VerdictEngineConfig): { valid: boolean; errors: string[] } {
         const result = humanJudgeConfigSchema.safeParse(config);
         if (!result.success) {
-            return { valid: false, errors: result.error.errors.map(e => `${e.path.join('.')}: ${e.message}`) };
+            return { valid: false, errors: result.error.issues.map(e => `${e.path.join('.')}: ${e.message}`) };
         }
         return { valid: true, errors: [] };
     }

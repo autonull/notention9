@@ -28,7 +28,7 @@ function paramDefToZod(def: ParamDef): z.ZodTypeAny {
             return z.enum(options as [string, ...string[]]).describe(def.description ?? '');
         }
         case 'object':
-            return z.record(z.unknown()).describe(def.description ?? '');
+            return z.record(z.string(), z.unknown()).describe(def.description ?? '');
         case 'array':
             return z.array(z.unknown()).describe(def.description ?? '');
     }

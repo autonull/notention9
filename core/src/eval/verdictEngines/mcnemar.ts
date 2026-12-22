@@ -28,8 +28,8 @@ import { BaseVerdictEngine } from './baseVerdictEngine.js';
 
 export const mcnemarConfigSchema = z.object({
     primaryMetric: z.string(),
-    mde: z.record(z.number()),
-    floors: z.record(z.number()),
+    mde: z.record(z.string(), z.number()),
+    floors: z.record(z.string(), z.number()),
     minSampleSize: z.number().int().positive().default(30),
     // McNemar-specific
     alpha: z.number().min(0).max(1).default(0.05),
@@ -43,7 +43,7 @@ export class McNemarVerdictEngine extends BaseVerdictEngine {
     readonly name = 'mcnemar';
     readonly description = "McNemar's test for paired nominal data / paired t-test for continuous metrics";
     readonly evidenceClass: EvidenceClass = 'measured';
-    readonly configSchema = mcnemarConfigSchema;
+    readonly configSchema: z.ZodSchema<VerdictEngineConfig> = mcnemarConfigSchema;
     
     getDefaultConfig(): VerdictEngineConfig {
         return {
@@ -70,7 +70,7 @@ export class McNemarVerdictEngine extends BaseVerdictEngine {
     validateConfig(config: VerdictEngineConfig): { valid: boolean; errors: string[] } {
         const result = mcnemarConfigSchema.safeParse(config);
         if (!result.success) {
-            return { valid: false, errors: result.error.errors.map(e => `${e.path.join('.')}: ${e.message}`) };
+            return { valid: false, errors: result.error.issues.map(e => `${e.path.join('.')}: ${e.message}`) };
         }
         return { valid: true, errors: [] };
     }

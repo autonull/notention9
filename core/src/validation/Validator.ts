@@ -42,7 +42,7 @@ export class ZodValidator<T> implements Validator<T> {
             };
         }
 
-        const issues: ValidationIssue[] = result.error.errors.map(e => ({
+        const issues: ValidationIssue[] = result.error.issues.map(e => ({
             path: e.path.join('.'),
             message: e.message,
             severity: 'error' as const,

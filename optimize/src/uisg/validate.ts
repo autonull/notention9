@@ -44,7 +44,7 @@ const VariantMetricsSchema = z.object({
 
 const SurfaceVariantSchema = z.object({
     template: z.string().optional(),
-    propsSchema: z.record(z.unknown()).optional(),
+    propsSchema: z.record(z.string(), z.unknown()).optional(),
     strategyOverrides: z.record(z.string(), z.string()).optional(),
     description: z.string().min(1),
     status: z.enum(VARIANT_STATUS_VALUES),
@@ -59,7 +59,7 @@ const NodeSchema = z.discriminatedUnion('type', [
     z.object({ ...baseFields, type: z.literal('capability'), seam: SeamRoleSchema.optional(), strategy: z.string().optional(), skill: z.string().optional(), risk: z.enum(['normal', 'caution', 'destructive']).optional(), effect: z.string().optional() }),
     z.object({ ...baseFields, type: z.literal('flow'), entry: z.string().min(1), outcome: z.string().min(1), journey: z.string().optional() }),
     z.object({ ...baseFields, type: z.literal('step'), kind: z.enum(STEP_KIND_VALUES), target: TargetSchema.optional(), action: z.enum(['click', 'fill', 'press', 'select']).optional(), value: z.string().optional(), statePath: z.string().optional(), stateEquals: z.unknown().optional(), guard: z.string().optional() }),
-    z.object({ ...baseFields, type: z.literal('surface'), risk: EffectRiskSchema.optional(), component: z.string().optional(), route: z.string().optional(), configKey: z.string().optional(), seam: SeamRoleSchema.optional(), template: z.string().optional(), propsSchema: z.record(z.unknown()).optional(), generatedFrom: z.string().optional(), generated: z.boolean().optional(), category: z.string().optional(), variants: z.record(z.string(), SurfaceVariantSchema).optional(), defaultVariant: z.string().optional(), variantDimensions: z.record(z.string(), z.object({ variants: z.array(z.string().min(1)).min(1), default: z.string().optional(), contextDefaults: z.record(z.string(), z.string()).optional() })).optional() }),
+    z.object({ ...baseFields, type: z.literal('surface'), risk: EffectRiskSchema.optional(), component: z.string().optional(), route: z.string().optional(), configKey: z.string().optional(), seam: SeamRoleSchema.optional(), template: z.string().optional(), propsSchema: z.record(z.string(), z.unknown()).optional(), generatedFrom: z.string().optional(), generated: z.boolean().optional(), category: z.string().optional(), variants: z.record(z.string(), SurfaceVariantSchema).optional(), defaultVariant: z.string().optional(), variantDimensions: z.record(z.string(), z.object({ variants: z.array(z.string().min(1)).min(1), default: z.string().optional(), contextDefaults: z.record(z.string(), z.string()).optional() })).optional() }),
     z.object({ ...baseFields, type: z.literal('predicate'), expression: z.string().min(1), registryId: z.string().min(1) }),
     z.object({ ...baseFields, type: z.literal('effect'), reversibility: ReversibilitySchema, risk: EffectRiskSchema, confirmationRequired: z.boolean(), failureModes: z.array(z.string()), registryId: z.string().min(1) }),
     z.object({ ...baseFields, type: z.literal('metric'), expression: z.string().optional(), registryId: z.string().min(1), unit: z.string().optional() }),
@@ -295,11 +295,11 @@ export const ThemeSchema = z.object({
     font: z.string().min(1),
 });
 
-export const ThemesSchema = z.record(ThemeSchema);
+export const ThemesSchema = z.record(z.string(), ThemeSchema);
 
 export const VariantPatchSchema = z.object({
     template: z.string().optional(),
-    propsSchema: z.record(z.unknown()).optional(),
+    propsSchema: z.record(z.string(), z.unknown()).optional(),
     strategyOverrides: z.record(z.string(), z.string()).optional(),
     description: z.string().optional(),
     status: z.enum(['experimental', 'candidate', 'promoted', 'archived']).optional(),
@@ -318,7 +318,7 @@ export const VariantRecordSchema = z.object({
     createdAt: z.string().datetime().optional(),
     updatedAt: z.string().datetime().optional(),
     template: z.string().optional(),
-    propsSchema: z.record(z.unknown()).optional(),
+    propsSchema: z.record(z.string(), z.unknown()).optional(),
     strategyOverrides: z.record(z.string(), z.string()).optional(),
     description: z.string().min(1),
     status: z.enum(['experimental', 'candidate', 'promoted', 'archived']),
@@ -384,7 +384,7 @@ export const MatrixCellResultSchema = z.object({
     durationMs: z.number().int().nonnegative(),
     runId: z.string(),
     assertions: z.array(z.unknown()),
-    metrics: z.record(z.number()),
+    metrics: z.record(z.string(), z.number()),
     screenshots: z.array(z.string()),
     bundlePath: z.string(),
     error: z.string().optional(),

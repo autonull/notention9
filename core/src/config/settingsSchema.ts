@@ -6,8 +6,8 @@ import type { AppSettings, Template, SeamRole } from '../types/index.js';
  * Used for validation, migration, and potential UI generation.
  */
 export const AppSettingsSchema = z.object({
-    theme: z.enum(['light', 'dark', 'system']).default('system'),
-    density: z.enum(['compact', 'comfortable']).default('comfortable'),
+    theme: z.enum(['light', 'dark', 'system'] as const).default('system'),
+    density: z.enum(['compact', 'comfortable'] as const).default('comfortable'),
     accentColor: z.string().default('#2563eb'),
     language: z.string().optional(),
     developerMode: z.boolean().default(false),
@@ -35,7 +35,7 @@ export const AppSettingsSchema = z.object({
     }),
     meshtastic: z.object({
         enabled: z.boolean().optional(),
-        connectionType: z.enum(['webserial', 'http', 'server-proxy']).optional(),
+        connectionType: z.enum(['webserial', 'http', 'server-proxy'] as const).optional(),
         port: z.string().optional(),
         saveReceivedNotes: z.boolean().optional(),
         publishEnabled: z.boolean().optional(),
@@ -48,7 +48,7 @@ export const AppSettingsSchema = z.object({
     }).optional(),
     matchDigest: z.object({
         enabled: z.boolean(),
-        frequency: z.enum(['daily', 'on-demand', 'disabled']),
+        frequency: z.enum(['daily', 'on-demand', 'disabled'] as const),
         quietHoursStart: z.number().int().min(0).max(23),
         quietHoursEnd: z.number().int().min(0).max(23),
         minMatchScore: z.number().min(0).max(1),
@@ -59,14 +59,14 @@ export const AppSettingsSchema = z.object({
     }).optional(),
     autoBackup: z.object({
         enabled: z.boolean(),
-        frequency: z.enum(['daily', 'weekly', 'monthly', 'disabled']),
+        frequency: z.enum(['daily', 'weekly', 'monthly', 'disabled'] as const),
         encrypt: z.boolean(),
         passphrase: z.string().optional(),
         rotationCount: z.number().int().positive(),
         lastBackupAt: z.string().optional(),
         nextBackupAt: z.string().optional(),
     }).optional(),
-    customCrossKeyMappings: z.record(z.array(z.string())).optional(),
+    customCrossKeyMappings: z.record(z.string(), z.array(z.string())).optional(),
     sync: z.object({
         wifiOnly: z.boolean().optional(),
         maxPayloadBytes: z.number().int().positive().optional(),
@@ -83,7 +83,7 @@ export const AppSettingsSchema = z.object({
     profile: z.object({
         activeProfileId: z.string().optional(),
         manualMode: z.boolean().optional(),
-        overrides: z.record(z.string()).optional(),
+        overrides: z.record(z.string(), z.string()).optional(),
     }).optional(),
 });
 

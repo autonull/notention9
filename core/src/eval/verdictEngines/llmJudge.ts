@@ -25,8 +25,8 @@ import { BaseVerdictEngine } from './baseVerdictEngine.js';
 
 export const llmJudgeConfigSchema = z.object({
     primaryMetric: z.string(),
-    mde: z.record(z.number()),
-    floors: z.record(z.number()),
+    mde: z.record(z.string(), z.number()),
+    floors: z.record(z.string(), z.number()),
     minSampleSize: z.number().int().positive().default(30),
     // LLM Judge specific
     modelId: z.string().default('gpt-4o'),
@@ -44,7 +44,7 @@ export class LLMJudgeVerdictEngine extends BaseVerdictEngine {
     readonly name = 'llm-judge';
     readonly description = 'LLM-as-judge for rapid candidate triage (hypothesized evidence)';
     readonly evidenceClass: EvidenceClass = 'hypothesized';
-    readonly configSchema = llmJudgeConfigSchema;
+    readonly configSchema: z.ZodSchema<VerdictEngineConfig> = llmJudgeConfigSchema;
     
     private modelProvider: (prompt: string) => Promise<string>;
     
@@ -80,7 +80,7 @@ export class LLMJudgeVerdictEngine extends BaseVerdictEngine {
     validateConfig(config: VerdictEngineConfig): { valid: boolean; errors: string[] } {
         const result = llmJudgeConfigSchema.safeParse(config);
         if (!result.success) {
-            return { valid: false, errors: result.error.errors.map(e => `${e.path.join('.')}: ${e.message}`) };
+            return { valid: false, errors: result.error.issues.map(e => `${e.path.join('.')}: ${e.message}`) };
         }
         return { valid: true, errors: [] };
     }

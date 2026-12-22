@@ -16,13 +16,13 @@ export const temporalSplitConfigSchema = z.object({
     validationRatio: z.number().min(0).max(1).default(0.2),
     holdoutRatio: z.number().min(0).max(1).default(0.2),
     // Sort by: 'createdAt' | 'updatedAt' | 'id' (fallback)
-    sortField: z.enum(['createdAt', 'updatedAt', 'id']).default('createdAt'),
+    sortField: z.enum(['createdAt', 'updatedAt', 'id'] as const).default('createdAt'),
 });
 
 export class TemporalSplitStrategy extends BaseSplitStrategy {
     override readonly name = 'temporal';
     override readonly description = 'Split cases chronologically: older -> search, newer -> validation, newest -> holdout';
-    override readonly configSchema = temporalSplitConfigSchema;
+    override readonly configSchema: z.ZodSchema<SplitStrategyConfig> = temporalSplitConfigSchema;
     
     override getName(): string {
         return this.name;
@@ -41,7 +41,7 @@ export class TemporalSplitStrategy extends BaseSplitStrategy {
     override validateConfig(config: SplitStrategyConfig): { valid: boolean; errors: string[] } {
         const result = temporalSplitConfigSchema.safeParse(config);
         if (!result.success) {
-            return { valid: false, errors: result.error.errors.map(e => `${e.path.join('.')}: ${e.message}`) };
+            return { valid: false, errors: result.error.issues.map(e => `${e.path.join('.')}: ${e.message}`) };
         }
         const cfg = result.data;
         return validateRatiosSumToOne(cfg.searchRatio, cfg.validationRatio, cfg.holdoutRatio);

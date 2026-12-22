@@ -35,7 +35,7 @@ export interface ResolutionStrategyConfig {
 export interface ResolutionStrategy {
     readonly name: string;
     readonly description: string;
-    readonly configSchema?: z.ZodSchema;
+    readonly configSchema?: z.ZodSchema<ResolutionStrategyConfig>;
     /** Optional: seam roles this strategy applies to (undefined = all) */
     readonly seamRoles?: SeamRole[];
     
@@ -333,7 +333,11 @@ export class FallbackResolutionStrategy extends BaseResolutionStrategyPlugin {
 }
 
 // --- ResolutionStrategy Registrable mixin ---
-type RegistrableResolutionStrategy = ResolutionStrategy & { getDefaultConfig(): ResolutionStrategyConfig; validateConfig(config: ResolutionStrategyConfig): { valid: boolean; errors: string[] } };
+type RegistrableResolutionStrategy = ResolutionStrategy & { 
+    getDefaultConfig(): ResolutionStrategyConfig; 
+    validateConfig(config: ResolutionStrategyConfig): { valid: boolean; errors: string[] };
+    configSchema?: z.ZodSchema<ResolutionStrategyConfig>;
+};
 
 // --- ResolutionStrategy Registry ---
 

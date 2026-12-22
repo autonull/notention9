@@ -17,7 +17,7 @@
   "dependencies": {
     "@notention/core": "workspace:*",
     "@notention/optimize": "workspace:*",
-    "zod": "^3.25.76"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",

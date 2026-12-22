@@ -56,12 +56,12 @@ export const surface_sharereviewmodal_PropsSchema = z.object({
     }),
     isLocal: z.boolean(),
     isContact: z.boolean().optional(),
-    onClick: z.function().optional(),
-    onConnect: z.function().optional(),
-    onChat: z.function().optional(),
-    onRespond: z.function().optional(),
-    onView: z.function().optional(),
-    onExplanation: z.function().args(z.union([z.literal('explained'), z.literal('dismissed')])).returns(z.void()).optional(),
+    onClick: z.function({ input: z.tuple([z.unknown()]), output: z.unknown() }).optional(),
+    onConnect: z.function({ input: z.tuple([z.unknown()]), output: z.unknown() }).optional(),
+    onChat: z.function({ input: z.tuple([z.unknown()]), output: z.unknown() }).optional(),
+    onRespond: z.function({ input: z.tuple([z.unknown()]), output: z.unknown() }).optional(),
+    onView: z.function({ input: z.tuple([z.unknown()]), output: z.unknown() }).optional(),
+    onExplanation: z.function({ input: z.tuple([z.union([z.literal('explained'), z.literal('dismissed')])]), output: z.void() }).optional(),
 });
 
 export type surface_sharereviewmodalProps = z.infer<typeof surface_sharereviewmodal_PropsSchema>;

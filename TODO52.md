@@ -9,6 +9,16 @@
 
 **Progress (2026-12-19, continued):** Phase 2.1 complete — Medium-risk upgrades applied: ai v7.1.15 (4.3.19→7.1.15), @ai-sdk/openai v4.0.141 (1.3.24→4.0.141), @ai-sdk/react v4.0.211 (1.2.12→4.0.211), glob v15.0.9 (13.0.6→15.0.9), @noble/hashes v2.5.0 (2.2.0→2.5.0), @noble/ciphers v2.5.0 added to core. CLI providers migrated to AI SDK v7 ModelMessage API (LanguageModelV4Message → ModelMessage from @ai-sdk/provider-utils). glob.sync() usage updated in scripts/test-ui-batched.ts and scripts/lint-copy.ts. All verify:all passes. zod v4 and marked 18 migrations remain for Phase 2.2-2.3 (high-risk).
 
+**Progress (2026-12-22):** Phase 2.2 complete — zod v4 migration (3.25.76→4.6.7) finished across all workspaces (core, ui, optimize, cli, agent, eval). Key changes:
+- Updated all `z.enum([...])` to `z.enum([...] as const)` for proper type inference
+- Fixed `z.function()` API: v4 uses `z.function({ input: z.tuple([...]), output: ... })` instead of `.args().returns()`
+- Fixed `z.record()` to require explicit key type: `z.record(z.string(), z.unknown())`
+- Updated ZodError access: `.errors` → `.issues`, `.path.join('.')` compatibility
+- Regenerated all uisg schemas and seamProps with new zod v4 API
+- All verify:all passes (lint:fabricated, lint:schemas, uisg check, typecheck:all, all test suites)
+- marked 18 already resolved (dead code removed)
+- Security audit clean: `pnpm audit --audit-level=high` passes (no high/critical vulnerabilities)
+
 ---
 
 ## 1. Mission
@@ -90,7 +100,7 @@ Key dependencies:
 | Task | Detail | Exit |
 |------|--------|------|
 | **2.1 Medium-risk upgrades** | `@noble/hashes` 2.5.0, `@noble/ciphers` 2.5.0 (test encryption), `ai` (ui/cli) 4.x→7.x + `@ai-sdk/openai` 1.x→4.x, `glob` 13→15 (remove `glob.sync` usage) | All typecheck/tests pass; streaming verified |
-| **2.2 High-risk: zod v4** | 3.25.76→4.6.7; migrate all schemas across core/optimize/cli; update validation logic | Schema migration complete; no runtime validation regressions |
+| **2.2 High-risk: zod v4** ✅ | 3.25.76→4.6.7; migrate all schemas across core/optimize/cli/agent/eval; update validation logic | Schema migration complete; no runtime validation regressions; all verify:all passes |
 | **2.3 High-risk: marked 18** ✅ (dead code) | 4.3.0→18.4.2; CLI preview rendering; verify markdown output | CLI preview parity; no XSS regressions — resolved by removal: `marked` was registered in `cli/src/llm.ts` but never parsed/rendered anywhere; dead setup + `marked`/`marked-terminal` deps removed (marked 18 runtime compatibility verified before removal) |
 
 ### Phase 3: Bundle Optimization (Week 4-5)

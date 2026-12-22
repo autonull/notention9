@@ -7,7 +7,7 @@ import { z } from 'zod';
 
 export const surface_describeitcomposer_PropsSchema = z.object({
     value: z.string().optional(),
-    onChange: z.function().args(z.string()).returns(z.void()).optional(),
+    onChange: z.function({ input: z.tuple([z.string()]), output: z.void() }).optional(),
     placeholder: z.string().optional(),
     readOnly: z.boolean().optional(),
     autoFocus: z.boolean().optional(),
@@ -30,23 +30,23 @@ export const surface_describeitcomposer_PropsSchema = z.object({
         confidence: z.number(),
         status: z.enum(['pending', 'accepted', 'rejected']),
     })).optional(),
-    onAcceptProposal: z.function().args(z.object({
+    onAcceptProposal: z.function({ input: z.tuple([z.object({
         key: z.string(),
         operator: z.string(),
         values: z.array(z.string()),
         role: z.string(),
         confidence: z.number(),
         provenance: z.string(),
-    })).returns(z.void()).optional(),
-    onRejectProposal: z.function().args(z.object({
+    })]), output: z.void() }).optional(),
+    onRejectProposal: z.function({ input: z.tuple([z.object({
         key: z.string(),
         operator: z.string(),
         values: z.array(z.string()),
         role: z.string(),
         confidence: z.number(),
         provenance: z.string(),
-    })).returns(z.void()).optional(),
-    onSuggest: z.function().args(z.string()).returns(z.void()).optional(),
+    })]), output: z.void() }).optional(),
+    onSuggest: z.function({ input: z.tuple([z.string()]), output: z.void() }).optional(),
     suggestStatus: z.enum(['idle', 'loading', 'error']).optional(),
     suggestError: z.string().nullable().optional(),
     providerKind: z.enum(['heuristic', 'local-model', 'remote']).optional(),

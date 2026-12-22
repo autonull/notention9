@@ -18,7 +18,7 @@ const ConfigSchema = z.object({
   temperature: z.number().min(0).max(2).default(0.7),
   maxTokens: z.number().positive().default(2000),
   // Add provider-specific fields as needed
-  additionalProperties: z.record(z.unknown()).optional(),
+  additionalProperties: z.record(z.string(), z.unknown()).optional(),
 });
 
 export type AppConfig = z.infer<typeof ConfigSchema>;
@@ -120,7 +120,7 @@ export class ConfigManager {
       return ConfigSchema.parse(config);
     } catch (error) {
       if (error instanceof z.ZodError) {
-        const messages = error.errors.map(e => `${e.path.join('.')}: ${e.message}`).join(', ');
+        const messages = error.issues.map(e => `${e.path.join('.')}: ${e.message}`).join(', ');
         throw new Error(`Configuration validation failed: ${messages}`);
       }
       throw error;

@@ -50,7 +50,7 @@ const TargetSchema = z.union([
     z.object({ label: z.string() }),
 ]);
 
-const SeedStepSchema = z.object({ kind: z.literal('seed'), notes: z.array(z.any()), settings: z.record(z.any()).optional() });
+const SeedStepSchema = z.object({ kind: z.literal('seed'), notes: z.array(z.any()), settings: z.record(z.string(), z.any()).optional() });
 const NavigateStepSchema = z.object({ kind: z.literal('navigate'), hash: z.string() });
 const ActStepSchema = z.object({ kind: z.literal('act'), target: TargetSchema, action: z.enum(['click', 'fill', 'press', 'select']), value: z.string().optional() });
 const ScriptStepSchema = z.object({ kind: z.literal('script'), code: z.string() });
@@ -89,7 +89,7 @@ export const JourneySpecSchema = z.object({
     version: z.number().int().positive(),
     intent: z.string(),
     journeysTouched: z.array(z.string()),
-    seed: z.object({ notes: z.array(z.any()), settings: z.record(z.any()) }),
+    seed: z.object({ notes: z.array(z.any()), settings: z.record(z.string(), z.any()) }),
     steps: z.array(StepSchema),
     teardown: z.array(StepSchema).optional(),
     status: z.enum(['draft', 'ready']),

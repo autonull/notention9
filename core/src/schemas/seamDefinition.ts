@@ -48,13 +48,13 @@ export interface EvaluatorConfig {
 }
 
 export const evaluatorConfigSchema = z.object({
-    type: z.enum(['extraction', 'match', 'custom']),
-    qualityFamily: z.enum(['extraction', 'match']).optional(),
+    type: z.enum(['extraction', 'match', 'custom'] as const),
+    qualityFamily: z.enum(['extraction', 'match'] as const).optional(),
     customEvaluator: z.string().optional(),
     metrics: z.array(z.string()),
     primaryMetric: z.string(),
-    mde: z.record(z.number()).optional(),
-    floors: z.record(z.number()).optional(),
+    mde: z.record(z.string(), z.number()).optional(),
+    floors: z.record(z.string(), z.number()).optional(),
 });
 
 // --- SeamDefinition ---
@@ -91,11 +91,11 @@ export const seamDefinitionSchema = z.object({
     id: z.string(),
     name: z.string(),
     description: z.string(),
-    role: z.enum(['capture', 'elicit', 'match', 'display', 'layout', 'explain', 'ontology', 'intent', 'render']),
-    propsShape: z.record(z.string()),
+    role: z.enum(['capture', 'elicit', 'match', 'display', 'layout', 'explain', 'ontology', 'intent', 'render'] as const),
+    propsShape: z.record(z.string(), z.string()),
     components: z.array(z.string()),
-    paramSpec: z.record(z.object({
-        type: z.enum(['string', 'number', 'boolean', 'enum', 'object', 'array']),
+    paramSpec: z.record(z.string(), z.object({
+        type: z.enum(['string', 'number', 'boolean', 'enum', 'object', 'array'] as const),
         description: z.string().optional(),
         required: z.boolean().optional(),
         default: z.unknown().optional(),

@@ -53,7 +53,7 @@ export interface ZodSchemaLike<T> {
 }
 
 export interface ZodErrorLike {
-    readonly errors: readonly { readonly path: readonly (string | number)[]; readonly message: string }[];
+    readonly issues: readonly { readonly path: readonly PropertyKey[]; readonly message: string }[];
 }
 
 export interface JsonSchema<T> {
