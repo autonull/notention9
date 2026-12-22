@@ -17,8 +17,8 @@
  */
 
 import { useSyncExternalStore, useMemo, useCallback, useEffect } from 'react';
-import { getReactiveStore, createReactiveStore, createReactiveDevTools, createSignal, createComputed, createEffect, batch } from '@notention/core';
-import type { ReactiveStore, ReactiveStoreState } from '@notention/core';
+import { getReactiveStore, createReactiveStore, createReactiveDevTools, createSignal, createComputed, createEffect, batch } from '@notention/core/utils';
+import type { ReactiveStore, ReactiveStoreState } from '@notention/core/utils';
 
 // ============================================================================
 // Types
@@ -400,4 +400,4 @@ export function createReactiveContextProviders() {
 }
 
 // Re-export types
-export type { ReactiveStore, ReactiveStoreState } from '@notention/core';
+export type { ReactiveStore, ReactiveStoreState } from '@notention/core/utils';

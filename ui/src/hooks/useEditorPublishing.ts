@@ -1,6 +1,7 @@
 import {useCallback, useState} from 'react';
-import type {Note, ShareDisclosure} from '@notention/core';
-import {buildDisclosure, createShareRequest, emitActionTrace, isNotentionError} from '@notention/core';
+import type {Note} from '@notention/core/notes';
+import type {ShareDisclosure} from '@notention/core/network/nostr';
+import {buildDisclosure, createShareRequest, emitActionTrace, isNotentionError} from '@notention/core/network/nostr';
 import {usePublish} from './usePublish';
 import {useToast} from './useToast';
 import {usePendingConfirmations} from './usePendingConfirmations';

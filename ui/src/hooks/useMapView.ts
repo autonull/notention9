@@ -3,7 +3,7 @@ import L from 'leaflet';
 import {useNotes} from './useNotes';
 import {useView} from './useViewContext';
 import {useToast} from './useToast';
-import {convertEventToNote, parseGeoFromValues} from '@notention/core';
+import {convertEventToNote, parseGeoFromValues} from '@notention/core/notes';
 import {eventBus} from '../utils/eventBus';
 
 interface GeoPoint {

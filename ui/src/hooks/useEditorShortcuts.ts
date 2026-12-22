@@ -1,5 +1,5 @@
 import {useEffect} from 'react';
-import type {Note} from '@notention/core';
+import type {Note} from '@notention/core/notes';
 
 interface UseEditorShortcutsProps {
     dirtyNote: Note;

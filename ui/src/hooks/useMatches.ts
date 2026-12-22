@@ -1,6 +1,7 @@
 import {useEffect, useMemo, useState} from 'react';
-import type {Note, ScoredMatch} from '@notention/core';
-import {findLocalMatches} from '../../../core/src/matching/bidirectional.js';
+import type {Note} from '@notention/core/notes';
+import type {ScoredMatch} from '@notention/core/matching';
+import {findLocalMatches} from '@notention/core/matching';
 import {useNotes} from './useNotes';
 import {useMatching} from '../components/contexts/MatchingContext';
 import {useRejectedMatches} from './useRejectedMatches';

@@ -1,6 +1,8 @@
 import {useCallback, useRef, useState} from 'react';
-import type {Note, ScoredMatch, ShareDisclosure} from '@notention/core';
-import {createResponseNote, isNotentionError, networkRegistry} from '@notention/core';
+import type {Note} from '@notention/core/notes';
+import type {ScoredMatch} from '@notention/core/matching';
+import type {ShareDisclosure} from '@notention/core/network/nostr';
+import {createResponseNote, isNotentionError, networkRegistry} from '@notention/core/network/nostr';
 import {appendReceipt} from '../services/matchReceipts';
 import {buildResponseShare} from '../services/matchResponseShare';
 import {useNotes} from './useNotes';

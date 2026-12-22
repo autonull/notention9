@@ -1,6 +1,7 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
-import type {NostrEvent, NostrProfile} from '@notention/core';
-import {Logger, pool, queryEventsWithTimeout, resolveRelays} from '@notention/core';
+import type {NostrEvent, NostrProfile} from '@notention/core/network/nostr';
+import {Logger} from '@notention/core/utils';
+import {pool, queryEventsWithTimeout, resolveRelays} from '@notention/core/network/nostr';
 import {useSettings} from './useSettingsContext';
 
 const profileCache = new Map<string, NostrProfile>();

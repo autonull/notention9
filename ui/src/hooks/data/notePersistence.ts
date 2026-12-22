@@ -1,5 +1,5 @@
-import type { Note, OntologyNode } from '@notention/core';
-import { publishDeletionRequest, networkRegistry, createShareRequest } from '@notention/core';
+import type { Note, OntologyNode } from '@notention/core/notes';
+import { publishDeletionRequest, networkRegistry, createShareRequest } from '@notention/core/network/nostr';
 import { agentService } from '../../services/AgentService';
 import { createScopedLogger } from '../logging.js';
 

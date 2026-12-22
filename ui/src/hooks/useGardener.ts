@@ -6,8 +6,9 @@ import {Gardener} from '../services/gardener';
 import {routerAdapter, RouterAdapter} from '../services/ai/RouterAdapter';
 import {initializeAI, getInferenceRouter} from '../services/ai/init';
 import {resolveAIProvider} from '../services/ai/models';
-import {EMERGENT_NODE_ID, EMERGENT_NODE_LABEL} from '@notention/core';
-import type {Note, OntologyAttribute, OntologyNode, Property} from '@notention/core';
+import {EMERGENT_NODE_ID, EMERGENT_NODE_LABEL} from '@notention/core/ontology';
+import type {Note} from '@notention/core/notes';
+import type {OntologyAttribute, OntologyNode, Property} from '@notention/core/ontology';
 import type {InferenceOptions} from '../services/ai/inference';
 
 // Helper to merge attributes into a target node (or "Emergent" if not found/specified)

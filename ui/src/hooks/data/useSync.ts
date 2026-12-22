@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSettings } from '../useSettingsContext';
 import { useNotesData } from './useNotesData';
 import { createNotePersistence } from './notePersistence';
-import type { Note } from '@notention/core';
+import type { Note } from '@notention/core/notes';
 import {
     createSyncEngine,
     type SyncEngine,
@@ -11,7 +11,7 @@ import {
     revisionToNote,
     createRevisionEvent,
     createHeadEvent,
-} from '@notention/core';
+} from '@notention/core/notes';
 
 interface UseSyncResult {
     isEnabled: boolean;

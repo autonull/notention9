@@ -1,5 +1,5 @@
 import {useCallback} from 'react';
-import type {Note} from '@notention/core';
+import type {Note} from '@notention/core/notes';
 import {useSettings} from './useSettingsContext';
 import {useToast} from './useToast';
 

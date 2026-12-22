@@ -10,7 +10,55 @@
     "./optimize": "./optimize/dist/index.js",
     "./simulator": "./simulator/dist/index.js",
     "./eval": "./ui/eval/dist/index.js",
-    "./conformance": "./packages/conformance/dist/index.js"
+    "./conformance": "./packages/conformance/dist/index.js",
+    "./network/nostr/nostr": {
+      "import": "./dist/network/nostr/nostr.js",
+      "node": "./dist/network/nostr/nostr.js",
+      "browser": "./dist/browser/network/nostr/nostr.js",
+      "types": "./dist/network/nostr/nostr.d.ts"
+    },
+    "./network/nostr/privacy": {
+      "import": "./dist/network/nostr/privacy.js",
+      "node": "./dist/network/nostr/privacy.js",
+      "browser": "./dist/browser/network/nostr/privacy.js",
+      "types": "./dist/network/nostr/privacy.d.ts"
+    },
+    "./network/nostr/discovery": {
+      "import": "./dist/network/nostr/discovery.js",
+      "node": "./dist/network/nostr/discovery.js",
+      "browser": "./dist/browser/network/nostr/discovery.js",
+      "types": "./dist/network/nostr/discovery.d.ts"
+    },
+    "./network/nostr/relay": {
+      "import": "./dist/network/nostr/relay.js",
+      "node": "./dist/network/nostr/relay.js",
+      "browser": "./dist/browser/network/nostr/relay.js",
+      "types": "./dist/network/nostr/relay.d.ts"
+    },
+    "./network/nostr/protocol": {
+      "import": "./dist/network/nostr/protocol.js",
+      "node": "./dist/network/nostr/protocol.js",
+      "browser": "./dist/browser/network/nostr/protocol.js",
+      "types": "./dist/network/nostr/protocol.d.ts"
+    },
+    "./network/nostr/syncProtocol": {
+      "import": "./dist/network/nostr/syncProtocol.js",
+      "node": "./dist/network/nostr/syncProtocol.js",
+      "browser": "./dist/browser/network/nostr/syncProtocol.js",
+      "types": "./dist/network/nostr/syncProtocol.d.ts"
+    },
+    "./network/nostr/relayDiscovery": {
+      "import": "./dist/network/nostr/relayDiscovery.js",
+      "node": "./dist/network/nostr/relayDiscovery.js",
+      "browser": "./dist/browser/network/nostr/relayDiscovery.js",
+      "types": "./dist/network/nostr/relayDiscovery.d.ts"
+    },
+    "./network/nostr/relayHealth": {
+      "import": "./dist/network/nostr/relayHealth.js",
+      "node": "./dist/network/nostr/relayHealth.js",
+      "browser": "./dist/browser/network/nostr/relayHealth.js",
+      "types": "./dist/network/nostr/relayHealth.d.ts"
+    }
   },
   "workspaces": [
     "ui",
@@ -36,7 +84,7 @@
     "lint:fabricated": "tsx scripts/grep-fabricated-paths.ts",
     "lint:copy": "tsx scripts/lint-copy.ts",
     "eval:update-manifest": "tsx scripts/update-case-manifest.ts",
-    "eval:verify-manifest": "tsx -e \"import {verifyManifest} from '@notention/core/eval/caseManifest'; const v=verifyManifest(); console.log(v.valid?'✅ OK':'❌ '+v.error); if(!v.valid)process.exit(1)\"",
+    "eval:verify-manifest": "tsx -e \"import {verifyManifest} from '@notention/core/eval/caseManifest'; const v=verifyManifest(); console.log(v.valid?'\u2705 OK':'\u274c '+v.error); if(!v.valid)process.exit(1)\"",
     "taxonomy:coverage": "tsx scripts/taxonomy-coverage.ts",
     "generate:definitions": "tsx scripts/generate-definitions.ts",
     "help:topics": "node scripts/generate-help-topics.mjs",

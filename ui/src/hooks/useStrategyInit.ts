@@ -1,6 +1,6 @@
 import {useEffect} from 'react';
 import {initializeStrategySystem} from './useStrategyResolver';
-import {Logger} from '@notention/core';
+import {Logger} from '@notention/core/utils';
 
 /**
  * Initialize the strategy system on app startup

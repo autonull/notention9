@@ -1,6 +1,7 @@
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {getPublicKey} from 'nostr-tools';
-import type {NostrEvent, Property} from '@notention/core';
+import type {NostrEvent} from '@notention/core/network/nostr';
+import type {Property} from '@notention/core/ontology';
 import {
     DEFAULT_RELAYS,
     extractPropertiesFromTags,
@@ -8,7 +9,7 @@ import {
     pool,
     queryEventsWithTimeout,
     SEMANTIC_NOTE_KIND
-} from '@notention/core';
+} from '@notention/core/network/nostr';
 
 export interface UseNostrEventsOptions {
     /** Relay URLs to connect to */

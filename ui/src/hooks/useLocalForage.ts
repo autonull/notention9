@@ -1,6 +1,6 @@
 import type {Dispatch, SetStateAction} from 'react';
 import {useCallback, useEffect, useRef, useState} from 'react';
-import type {KeyValueDriver} from '@notention/core';
+import type {KeyValueDriver} from '@notention/core/utils';
 import {getStorageDriver} from '../services/workspaceStorage';
 import {createScopedLogger} from './logging.js';
 import {eventBus} from '../utils/eventBus';

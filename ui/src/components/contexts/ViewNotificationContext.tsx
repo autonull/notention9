@@ -1,7 +1,7 @@
 import React, { createContext, type ReactNode, useState } from 'react';
 import type { NostrEvent, Property } from '@notention/core';
 import { useToast } from '../../hooks/useToast';
-import { Logger } from '@notention/core';
+import { Logger } from '@notention/core/utils';
 
 export interface MatchResult {
     localNoteId: string;

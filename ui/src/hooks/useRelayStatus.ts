@@ -1,5 +1,5 @@
 import {useCallback, useEffect, useMemo, useState} from 'react';
-import {resolveRelays} from '@notention/core';
+import {resolveRelays} from '@notention/core/network/nostr';
 
 const PROBE_TIMEOUT = 2500;
 

@@ -3,7 +3,8 @@ import React, {createContext, type ReactNode, useEffect} from 'react';
 import {useLocalForage} from '../../hooks/useLocalForage';
 import type {AppSettings} from '@notention/core';
 import {validateSettings, DEFAULT_APP_SETTINGS} from '@notention/core/config';
-import {DEFAULT_ONTOLOGY, DEFAULT_RELAYS} from '@notention/core';
+import {DEFAULT_ONTOLOGY} from '@notention/core/ontology';
+import {DEFAULT_RELAYS} from '@notention/core/network/nostr/relay';
 import {STORAGE_KEYS} from '../../config/storageKeys';
 
 interface SettingsContextType {

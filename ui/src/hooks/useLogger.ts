@@ -1,4 +1,4 @@
-import { Logger } from '@notention/core';
+import { Logger } from '@notention/core/utils';
 
 /**
  * Get the shared Logger instance

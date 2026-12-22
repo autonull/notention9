@@ -16,32 +16,38 @@
     "./constants/storageKeys": {
       "import": "./dist/constants/storageKeys.js",
       "node": "./dist/constants/storageKeys.js",
-      "browser": "./dist/browser/constants/storageKeys.js"
+      "browser": "./dist/browser/constants/storageKeys.js",
+      "types": "./dist/constants/storageKeys.d.ts"
     },
     "./constants/paths": {
       "import": "./dist/constants/paths.js",
       "node": "./dist/constants/paths.js",
-      "browser": "./dist/browser/constants/paths.js"
+      "browser": "./dist/browser/constants/paths.js",
+      "types": "./dist/constants/paths.d.ts"
     },
     "./constants/seams": {
       "import": "./dist/constants/seams.js",
       "node": "./dist/constants/seams.js",
-      "browser": "./dist/browser/constants/seams.js"
+      "browser": "./dist/browser/constants/seams.js",
+      "types": "./dist/constants/seams.d.ts"
     },
     "./constants/strategyParams": {
       "import": "./dist/constants/strategyParams.js",
       "node": "./dist/constants/strategyParams.js",
-      "browser": "./dist/browser/constants/strategyParams.js"
+      "browser": "./dist/browser/constants/strategyParams.js",
+      "types": "./dist/constants/strategyParams.d.ts"
     },
     "./storage": {
       "import": "./dist/storage/index.js",
       "node": "./dist/storage/index.js",
-      "browser": "./dist/browser/storage/index.js"
+      "browser": "./dist/browser/storage/index.js",
+      "types": "./dist/storage/index.d.ts"
     },
     "./storage/autoBackup": {
       "import": "./dist/storage/autoBackup.js",
       "node": "./dist/storage/autoBackup.js",
-      "browser": "./dist/browser/storage/autoBackup.js"
+      "browser": "./dist/browser/storage/autoBackup.js",
+      "types": "./dist/storage/autoBackup.d.ts"
     },
     "./storage/migrations": {
       "import": "./dist/storage/migrations.js",
@@ -52,37 +58,44 @@
     "./config": {
       "import": "./dist/config/index.js",
       "node": "./dist/config/index.js",
-      "browser": "./dist/browser/config.js"
+      "browser": "./dist/browser/config.js",
+      "types": "./dist/config/index.d.ts"
     },
     "./suggestions": {
       "import": "./dist/suggestions/note/index.js",
       "node": "./dist/suggestions/note/index.js",
-      "browser": "./dist/browser/suggestions/note/index.js"
+      "browser": "./dist/browser/suggestions/note/index.js",
+      "types": "./dist/suggestions/note/index.d.ts"
     },
     "./suggestions/note": {
       "import": "./dist/suggestions/note/index.js",
       "node": "./dist/suggestions/note/index.js",
-      "browser": "./dist/browser/suggestions/note/index.js"
+      "browser": "./dist/browser/suggestions/note/index.js",
+      "types": "./dist/suggestions/note/index.d.ts"
     },
     "./suggestions/note/signature": {
       "import": "./dist/suggestions/note/signature.js",
       "node": "./dist/suggestions/note/signature.js",
-      "browser": "./dist/browser/suggestions/note/signature.js"
+      "browser": "./dist/browser/suggestions/note/signature.js",
+      "types": "./dist/suggestions/note/signature.d.ts"
     },
     "./extraction": {
       "import": "./dist/extraction/index.js",
       "node": "./dist/extraction/index.js",
-      "browser": "./dist/browser/extraction/index.js"
+      "browser": "./dist/browser/extraction/index.js",
+      "types": "./dist/extraction/index.d.ts"
     },
     "./extraction/propertyGrounding": {
       "import": "./dist/extraction/propertyGrounding.js",
       "node": "./dist/extraction/propertyGrounding.js",
-      "browser": "./dist/browser/extraction/propertyGrounding.js"
+      "browser": "./dist/browser/extraction/propertyGrounding.js",
+      "types": "./dist/extraction/propertyGrounding.d.ts"
     },
     "./extraction/confidenceCalibration": {
       "import": "./dist/extraction/confidenceCalibration.js",
       "node": "./dist/extraction/confidenceCalibration.js",
-      "browser": "./dist/browser/extraction/confidenceCalibration.js"
+      "browser": "./dist/browser/extraction/confidenceCalibration.js",
+      "types": "./dist/extraction/confidenceCalibration.d.ts"
     },
     "./help": {
       "import": "./dist/browser/help/index.js",
@@ -141,250 +154,349 @@
     "./prompts": {
       "import": "./dist/prompts/index.js",
       "node": "./dist/prompts/index.js",
-      "browser": "./dist/browser/prompts/index.js"
+      "browser": "./dist/browser/prompts/index.js",
+      "types": "./dist/prompts/index.d.ts"
     },
     "./prompts/registry": {
       "import": "./dist/prompts/registry.js",
       "node": "./dist/prompts/registry.js",
-      "browser": "./dist/browser/prompts/registry.js"
+      "browser": "./dist/browser/prompts/registry.js",
+      "types": "./dist/prompts/registry.d.ts"
     },
     "./prompts/propertyExtraction": {
       "import": "./dist/prompts/propertyExtraction.js",
       "node": "./dist/prompts/propertyExtraction.js",
-      "browser": "./dist/browser/prompts/propertyExtraction.js"
+      "browser": "./dist/browser/prompts/propertyExtraction.js",
+      "types": "./dist/prompts/propertyExtraction.d.ts"
     },
     "./skills": {
       "import": "./dist/skills/index.js",
       "node": "./dist/skills/index.js",
-      "browser": "./dist/browser/skills/index.js"
+      "browser": "./dist/browser/skills/index.js",
+      "types": "./dist/skills/index.d.ts"
     },
     "./skills/metaphor": {
       "import": "./dist/skills/metaphor/MetaphorRegistry.js",
       "node": "./dist/skills/metaphor/MetaphorRegistry.js",
-      "browser": "./dist/browser/skills/metaphor/MetaphorRegistry.js"
+      "browser": "./dist/browser/skills/metaphor/MetaphorRegistry.js",
+      "types": "./dist/skills/metaphor/MetaphorRegistry.d.ts"
     },
     "./ontology/domains.facets": {
       "import": "./dist/ontology/domains.facets.js",
       "node": "./dist/ontology/domains.facets.js",
-      "browser": "./dist/browser/ontology/domains.facets.js"
+      "browser": "./dist/browser/ontology/domains.facets.js",
+      "types": "./dist/ontology/domains.facets.d.ts"
     },
     "./ontology/schema": {
       "import": "./dist/ontology/schema.js",
       "node": "./dist/ontology/schema.js",
-      "browser": "./dist/browser/ontology/schema.js"
+      "browser": "./dist/browser/ontology/schema.js",
+      "types": "./dist/ontology/schema.d.ts"
     },
     "./test-utils": {
       "import": "./dist/test-utils/index.js",
-      "node": "./dist/test-utils/index.js"
+      "node": "./dist/test-utils/index.js",
+      "types": "./dist/test-utils/index.d.ts"
     },
     "./validation": {
       "import": "./dist/validation/index.js",
       "node": "./dist/validation/index.js",
-      "browser": "./dist/browser/validation/index.js"
+      "browser": "./dist/browser/validation/index.js",
+      "types": "./dist/validation/index.d.ts"
     },
     "./ui": {
       "import": "./dist/ui/index.js",
       "node": "./dist/ui/index.js",
-      "browser": "./dist/browser/ui/index.js"
+      "browser": "./dist/browser/ui/index.js",
+      "types": "./dist/ui/index.d.ts"
     },
     "./ui/profile": {
       "import": "./dist/ui/profile.js",
       "node": "./dist/ui/profile.js",
-      "browser": "./dist/browser/ui/profile.js"
+      "browser": "./dist/browser/ui/profile.js",
+      "types": "./dist/ui/profile.d.ts"
     },
     "./ui/strategy": {
       "import": "./dist/ui/strategy.js",
       "node": "./dist/ui/strategy.js",
-      "browser": "./dist/browser/ui/strategy.js"
+      "browser": "./dist/browser/ui/strategy.js",
+      "types": "./dist/ui/strategy.d.ts"
     },
     "./ui/ProfileRegistry": {
       "import": "./dist/ui/ProfileRegistry.js",
       "node": "./dist/ui/ProfileRegistry.js",
-      "browser": "./dist/browser/ui/ProfileRegistry.js"
+      "browser": "./dist/browser/ui/ProfileRegistry.js",
+      "types": "./dist/ui/ProfileRegistry.d.ts"
     },
     "./ui/profileDefaults": {
       "import": "./dist/ui/profileDefaults.js",
       "node": "./dist/ui/profileDefaults.js",
-      "browser": "./dist/browser/ui/profileDefaults.js"
+      "browser": "./dist/browser/ui/profileDefaults.js",
+      "types": "./dist/ui/profileDefaults.d.ts"
     },
     "./eval/caseManifest": {
       "import": "./dist/eval/caseManifest.js",
       "node": "./dist/eval/caseManifest.js",
-      "browser": "./dist/browser/eval/caseManifest.js"
+      "browser": "./dist/browser/eval/caseManifest.js",
+      "types": "./dist/eval/caseManifest.d.ts"
     },
     "./eval/verdict": {
       "import": "./dist/eval/verdict.js",
       "node": "./dist/eval/verdict.js",
-      "browser": "./dist/browser/eval/verdict.js"
+      "browser": "./dist/browser/eval/verdict.js",
+      "types": "./dist/eval/verdict.d.ts"
     },
     "./eval/quality": {
       "import": "./dist/eval/quality.js",
       "node": "./dist/eval/quality.js",
-      "browser": "./dist/browser/eval/quality.js"
+      "browser": "./dist/browser/eval/quality.js",
+      "types": "./dist/eval/quality.d.ts"
     },
     "./matching": {
       "import": "./dist/matching/index.js",
       "node": "./dist/matching/index.js",
-      "browser": "./dist/browser/matching/index.js"
+      "browser": "./dist/browser/matching/index.js",
+      "types": "./dist/matching/index.d.ts"
     },
     "./ontology/ontologyService": {
       "import": "./dist/ontology/ontologyService.js",
       "node": "./dist/ontology/ontologyService.js",
-      "browser": "./dist/browser/ontology/ontologyService.js"
+      "browser": "./dist/browser/ontology/ontologyService.js",
+      "types": "./dist/ontology/ontologyService.d.ts"
     },
     "./ontology": {
       "import": "./dist/ontology/index.js",
       "node": "./dist/ontology/index.js",
-      "browser": "./dist/browser/ontology/index.js"
+      "browser": "./dist/browser/ontology/index.js",
+      "types": "./dist/ontology/index.d.ts"
     },
     "./types": {
       "import": "./dist/types/index.js",
       "node": "./dist/types/index.js",
-      "browser": "./dist/browser/types/index.js"
+      "browser": "./dist/browser/types/index.js",
+      "types": "./dist/types/index.d.ts"
     },
     "./telemetry/ledger": {
       "import": "./dist/telemetry/ledger.js",
       "node": "./dist/telemetry/ledger.js",
-      "browser": "./dist/browser/telemetry/ledger.js"
+      "browser": "./dist/browser/telemetry/ledger.js",
+      "types": "./dist/telemetry/ledger.d.ts"
     },
     "./telemetry/revisionStore": {
       "import": "./dist/telemetry/revisionStore.js",
       "node": "./dist/telemetry/revisionStore.js",
-      "browser": "./dist/browser/telemetry/revisionStore.js"
+      "browser": "./dist/browser/telemetry/revisionStore.js",
+      "types": "./dist/telemetry/revisionStore.d.ts"
     },
     "./telemetry/constants": {
       "import": "./dist/telemetry/constants.js",
       "node": "./dist/telemetry/constants.js",
-      "browser": "./dist/browser/telemetry/constants.js"
+      "browser": "./dist/browser/telemetry/constants.js",
+      "types": "./dist/telemetry/constants.d.ts"
     },
     "./optimizer": {
       "import": "./dist/optimizer/index.js",
-      "node": "./dist/optimizer/index.js"
+      "node": "./dist/optimizer/index.js",
+      "types": "./dist/optimizer/index.d.ts"
     },
     "./optimizer/candidateGenerators": {
       "import": "./dist/optimizer/candidateGenerators.js",
-      "node": "./dist/optimizer/candidateGenerators.js"
+      "node": "./dist/optimizer/candidateGenerators.js",
+      "types": "./dist/optimizer/candidateGenerators.d.ts"
     },
     "./optimizer/budgetAllocators": {
       "import": "./dist/optimizer/budgetAllocators.js",
-      "node": "./dist/optimizer/budgetAllocators.js"
+      "node": "./dist/optimizer/budgetAllocators.js",
+      "types": "./dist/optimizer/budgetAllocators.d.ts"
     },
     "./optimizer/strategyLoader": {
       "import": "./dist/optimizer/strategyLoader.js",
-      "node": "./dist/optimizer/strategyLoader.js"
+      "node": "./dist/optimizer/strategyLoader.js",
+      "types": "./dist/optimizer/strategyLoader.d.ts"
     },
     "./optimizer/declarativeConfig": {
       "import": "./dist/optimizer/declarativeConfig.js",
-      "node": "./dist/optimizer/declarativeConfig.js"
+      "node": "./dist/optimizer/declarativeConfig.js",
+      "types": "./dist/optimizer/declarativeConfig.d.ts"
     },
     "./schemas": {
       "import": "./dist/schemas/index.js",
       "node": "./dist/schemas/index.js",
-      "browser": "./dist/browser/schemas/index.js"
+      "browser": "./dist/browser/schemas/index.js",
+      "types": "./dist/schemas/index.d.ts"
     },
     "./utils": {
       "import": "./dist/utils/index.js",
       "node": "./dist/utils/index.js",
-      "browser": "./dist/browser/utils/index.js"
+      "browser": "./dist/browser/utils/index.js",
+      "types": "./dist/utils/index.d.ts"
     },
     "./utils/candidateValidation": {
       "import": "./dist/utils/candidateValidation.js",
       "node": "./dist/utils/candidateValidation.js",
-      "browser": "./dist/browser/utils/candidateValidation.js"
+      "browser": "./dist/browser/utils/candidateValidation.js",
+      "types": "./dist/utils/candidateValidation.d.ts"
     },
     "./utils/singleton": {
       "import": "./dist/utils/singleton.js",
       "node": "./dist/utils/singleton.js",
-      "browser": "./dist/browser/utils/singleton.js"
+      "browser": "./dist/browser/utils/singleton.js",
+      "types": "./dist/utils/singleton.d.ts"
     },
     "./utils/ObservabilityMixin": {
       "import": "./dist/utils/ObservabilityMixin.js",
       "node": "./dist/utils/ObservabilityMixin.js",
-      "browser": "./dist/browser/utils/ObservabilityMixin.js"
+      "browser": "./dist/browser/utils/ObservabilityMixin.js",
+      "types": "./dist/utils/ObservabilityMixin.d.ts"
     },
     "./utils/signals": {
       "import": "./dist/utils/signals.js",
       "node": "./dist/utils/signals.js",
-      "browser": "./dist/browser/utils/signals.js"
+      "browser": "./dist/browser/utils/signals.js",
+      "types": "./dist/utils/signals.d.ts"
     },
     "./optimizer/types": {
       "import": "./dist/optimizer/types.js",
-      "node": "./dist/optimizer/types.js"
+      "node": "./dist/optimizer/types.js",
+      "types": "./dist/optimizer/types.d.ts"
     },
     "./schemas/paramSpec": {
       "import": "./dist/schemas/paramSpec.js",
       "node": "./dist/schemas/paramSpec.js",
-      "browser": "./dist/browser/schemas/paramSpec.js"
+      "browser": "./dist/browser/schemas/paramSpec.js",
+      "types": "./dist/schemas/paramSpec.d.ts"
     },
     "./schemas/seamDefinition": {
       "import": "./dist/schemas/seamDefinition.js",
       "node": "./dist/schemas/seamDefinition.js",
-      "browser": "./dist/browser/schemas/seamDefinition.js"
+      "browser": "./dist/browser/schemas/seamDefinition.js",
+      "types": "./dist/schemas/seamDefinition.d.ts"
     },
     "./schemas/caseManifest": {
       "import": "./dist/schemas/caseManifest.js",
       "node": "./dist/schemas/caseManifest.js",
-      "browser": "./dist/browser/schemas/caseManifest.js"
+      "browser": "./dist/browser/schemas/caseManifest.js",
+      "types": "./dist/schemas/caseManifest.d.ts"
     },
     "./schemas/eventSchema": {
       "import": "./dist/schemas/eventSchema.js",
       "node": "./dist/schemas/eventSchema.js",
-      "browser": "./dist/browser/schemas/eventSchema.js"
+      "browser": "./dist/browser/schemas/eventSchema.js",
+      "types": "./dist/schemas/eventSchema.d.ts"
     },
     "./schemas/verdictResult": {
       "import": "./dist/schemas/verdictResult.js",
       "node": "./dist/schemas/verdictResult.js",
-      "browser": "./dist/browser/schemas/verdictResult.js"
+      "browser": "./dist/browser/schemas/verdictResult.js",
+      "types": "./dist/schemas/verdictResult.d.ts"
     },
     "./schemas/evidence": {
       "import": "./dist/schemas/evidence.js",
       "node": "./dist/schemas/evidence.js",
-      "browser": "./dist/browser/schemas/evidence.js"
+      "browser": "./dist/browser/schemas/evidence.js",
+      "types": "./dist/schemas/evidence.d.ts"
     },
     "./schemas/verdictTypes": {
       "import": "./dist/schemas/verdictTypes.js",
       "node": "./dist/schemas/verdictTypes.js",
-      "browser": "./dist/browser/schemas/verdictTypes.js"
+      "browser": "./dist/browser/schemas/verdictTypes.js",
+      "types": "./dist/schemas/verdictTypes.d.ts"
     },
     "./schemas/generated/seam-definitions": {
       "import": "./dist/schemas/generated/seam-definitions.js",
       "node": "./dist/schemas/generated/seam-definitions.js",
-      "browser": "./dist/browser/schemas/generated/seam-definitions.js"
+      "browser": "./dist/browser/schemas/generated/seam-definitions.js",
+      "types": "./dist/schemas/generated/seam-definitions.d.ts"
     },
     "./routing": {
       "import": "./dist/routing/index.js",
       "node": "./dist/routing/index.js",
-      "browser": "./dist/browser/routing/index.js"
+      "browser": "./dist/browser/routing/index.js",
+      "types": "./dist/routing/index.d.ts"
     },
     "./fixtures/qualityCaseNotes": {
       "import": "./dist/fixtures/qualityCaseNotes.js",
       "node": "./dist/fixtures/qualityCaseNotes.js",
-      "browser": "./dist/browser/fixtures/qualityCaseNotes.js"
+      "browser": "./dist/browser/fixtures/qualityCaseNotes.js",
+      "types": "./dist/fixtures/qualityCaseNotes.d.ts"
     },
     "./fixtures": {
       "import": "./dist/fixtures/index.js",
       "node": "./dist/fixtures/index.js",
-      "browser": "./dist/browser/fixtures/index.js"
+      "browser": "./dist/browser/fixtures/index.js",
+      "types": "./dist/fixtures/index.d.ts"
     },
     "./export": {
       "import": "./dist/export/index.js",
       "node": "./dist/export/index.js",
-      "browser": "./dist/browser/export/index.js"
+      "browser": "./dist/browser/export/index.js",
+      "types": "./dist/export/index.d.ts"
     },
     "./security": {
       "import": "./dist/security/index.js",
       "node": "./dist/security/index.js",
-      "browser": "./dist/browser/security/index.js"
+      "browser": "./dist/browser/security/index.js",
+      "types": "./dist/security/index.d.ts"
     },
     "./notes": {
       "import": "./dist/notes/index.js",
       "node": "./dist/notes/index.js",
-      "browser": "./dist/browser/notes/index.js"
+      "browser": "./dist/browser/notes/index.js",
+      "types": "./dist/notes/index.d.ts"
     },
     "./events": {
       "import": "./dist/events/index.js",
       "node": "./dist/events/index.js",
-      "browser": "./dist/browser/events/index.js"
+      "browser": "./dist/browser/events/index.js",
+      "types": "./dist/events/index.d.ts"
+    },
+    "./network/nostr/nostr": {
+      "import": "./dist/network/nostr/nostr.js",
+      "node": "./dist/network/nostr/nostr.js",
+      "browser": "./dist/browser/network/nostr/nostr.js",
+      "types": "./dist/network/nostr/nostr.d.ts"
+    },
+    "./network/nostr/privacy": {
+      "import": "./dist/network/nostr/privacy.js",
+      "node": "./dist/network/nostr/privacy.js",
+      "browser": "./dist/browser/network/nostr/privacy.js",
+      "types": "./dist/network/nostr/privacy.d.ts"
+    },
+    "./network/nostr/discovery": {
+      "import": "./dist/network/nostr/discovery.js",
+      "node": "./dist/network/nostr/discovery.js",
+      "browser": "./dist/browser/network/nostr/discovery.js",
+      "types": "./dist/network/nostr/discovery.d.ts"
+    },
+    "./network/nostr/relay": {
+      "import": "./dist/network/nostr/relay.js",
+      "node": "./dist/network/nostr/relay.js",
+      "browser": "./dist/browser/network/nostr/relay.js",
+      "types": "./dist/network/nostr/relay.d.ts"
+    },
+    "./network/nostr/protocol": {
+      "import": "./dist/network/nostr/protocol.js",
+      "node": "./dist/network/nostr/protocol.js",
+      "browser": "./dist/browser/network/nostr/protocol.js",
+      "types": "./dist/network/nostr/protocol.d.ts"
+    },
+    "./network/nostr/syncProtocol": {
+      "import": "./dist/network/nostr/syncProtocol.js",
+      "node": "./dist/network/nostr/syncProtocol.js",
+      "browser": "./dist/browser/network/nostr/syncProtocol.js",
+      "types": "./dist/network/nostr/syncProtocol.d.ts"
+    },
+    "./network/nostr/relayDiscovery": {
+      "import": "./dist/network/nostr/relayDiscovery.js",
+      "node": "./dist/network/nostr/relayDiscovery.js",
+      "browser": "./dist/browser/network/nostr/relayDiscovery.js",
+      "types": "./dist/network/nostr/relayDiscovery.d.ts"
+    },
+    "./network/nostr/relayHealth": {
+      "import": "./dist/network/nostr/relayHealth.js",
+      "node": "./dist/network/nostr/relayHealth.js",
+      "browser": "./dist/browser/network/nostr/relayHealth.js",
+      "types": "./dist/network/nostr/relayHealth.d.ts"
     }
   },
   "scripts": {

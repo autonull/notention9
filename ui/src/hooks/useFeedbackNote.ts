@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import { useNotes } from './useNotes';
 import { useLiveContext } from '../components/contexts/LiveContextContext';
-import type { Note } from '@notention/core';
+import type { Note } from '@notention/core/notes';
 
 export interface FeedbackNoteData {
     type: 'positive' | 'negative' | 'comment';

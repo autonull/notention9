@@ -1,6 +1,6 @@
 import {useCallback, useEffect} from 'react';
-import type {Note} from '@notention/core';
-import {Logger} from '@notention/core';
+import type {Note} from '@notention/core/notes';
+import {Logger} from '@notention/core/utils';
 import {agentService} from '../../services/AgentService';
 import {useEventSubscription} from '../useEventSubscription';
 

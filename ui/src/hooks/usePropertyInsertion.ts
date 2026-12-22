@@ -1,6 +1,7 @@
 import {useCallback, useState} from 'react';
 import type {Editor} from '@tiptap/react';
-import type {OntologyAttribute, OntologyNode, Property} from '@notention/core';
+import type {OntologyAttribute, OntologyNode} from '@notention/core/ontology';
+import type {Property} from '@notention/core/ontology';
 import {PROPERTY_NODE_NAME, findPropertyNode, generatePropertyId} from '../components/editor/PropertyNode';
 
 export function usePropertyInsertion() {

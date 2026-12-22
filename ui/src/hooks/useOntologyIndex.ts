@@ -1,6 +1,6 @@
 import {useMemo} from 'react';
-import type {OntologyNode} from '@notention/core';
-import {buildAttributeIndex} from '@notention/core';
+import type {OntologyNode} from '@notention/core/ontology';
+import {buildAttributeIndex} from '@notention/core/ontology';
 
 export function useOntologyIndex(ontology: OntologyNode[]) {
     return useMemo(() => {

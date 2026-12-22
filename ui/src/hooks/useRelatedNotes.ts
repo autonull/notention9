@@ -1,8 +1,8 @@
 import { useMemo, useEffect, useState } from 'react';
-import { OntologyService } from '@notention/core';
+import { OntologyService } from '@notention/core/ontology';
 import { useSettings } from './useSettingsContext';
 import { useNotes } from './useNotes';
-import type { RelatedNotesService, RelatedNotesOptions, RelatedNote } from '@notention/core';
+import type { RelatedNotesService, RelatedNotesOptions, RelatedNote } from '@notention/core/ontology';
 
 export function useRelatedNotes(currentNote: any | null, options: RelatedNotesOptions = {}) {
     const { settings } = useSettings();

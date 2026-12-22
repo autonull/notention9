@@ -1,6 +1,6 @@
 import {useCallback, useEffect, useMemo, useState} from 'react';
-import type {OntologyNode, Property} from '@notention/core';
-import {collectOntologyKeys, resolvePresentation, isHighRiskProperty} from '@notention/core';
+import type {OntologyNode, Property} from '@notention/core/ontology';
+import {collectOntologyKeys, resolvePresentation, isHighRiskProperty} from '@notention/core/ontology';
 import {useGardener} from './useGardener';
 import {getTextFromHtml} from '../utils/html';
 

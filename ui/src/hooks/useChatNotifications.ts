@@ -1,7 +1,9 @@
 import {useEffect, useRef} from 'react';
 import {useSettings} from './useSettingsContext';
 import {useView} from './useViewContext';
-import {DEFAULT_RELAYS, hexToBytes, Logger, pool} from '@notention/core';
+import {DEFAULT_RELAYS, hexToBytes} from '@notention/core/network/nostr';
+import {Logger} from '@notention/core/utils';
+import {pool} from '@notention/core/network/nostr';
 import {getPublicKey} from 'nostr-tools';
 
 export function useChatNotifications() {

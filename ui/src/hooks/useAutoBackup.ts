@@ -9,7 +9,7 @@ import {
     calculateNextBackup,
     type AppSettings,
     type Note,
-} from '@notention/core';
+} from '@notention/core/storage/autoBackup';
 
 /**
  * Hook to check and notify when auto-backup is due.

@@ -1,7 +1,7 @@
 import React, { createContext, type ReactNode, useState, useCallback } from 'react';
 import { useToast } from '../../hooks/useToast';
 import type { GeoCoords } from '@notention/core';
-import { Logger } from '@notention/core';
+import { Logger } from '@notention/core/utils';
 import { getCurrentPosition } from '../../utils/geolocation';
 
 export interface ViewLocationContextType {

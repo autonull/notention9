@@ -1,10 +1,9 @@
 import React, { createContext, type ReactNode, useState, useEffect, type SetStateAction, type Dispatch } from 'react';
 import { useLocalForage } from '../../hooks/useLocalForage';
-import type { NoteMode, NoteTab, NotesGroup, NotesSection, SettingsTab, SidebarViewMode, SortOrder, View } from '@notention/core';
+import type { NoteMode, NoteTab, NotesGroup, NotesSection, SettingsTab, SidebarViewMode, SortOrder, View, AppSettings } from '@notention/core';
 import { STORAGE_KEYS } from '../../config/storageKeys';
 import { getUrlRouter } from '../../utils/UrlRouter';
 import { getDefaultVariant, getSelectedVariants, hasExplicitVariant } from '../../dev/generatedMatchCard';
-import type { AppSettings } from '@notention/core';
 
 export type { NoteMode, NoteTab, NotesSection, SettingsTab };
 

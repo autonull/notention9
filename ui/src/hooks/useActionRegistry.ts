@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { actionRegistry, registerBuiltinActions } from '@notention/core';
+import { actionRegistry, registerBuiltinActions } from '@notention/core/ui';
 
 /**
  * Initialize the action registry with built-in actions.

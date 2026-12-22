@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { type Note, patternRecognitionService, PropertyExtractor, type OntologyNode, type Suggestion } from '@notention/core';
+import { type Note } from '@notention/core/notes';
+import { type OntologyNode, type Suggestion } from '@notention/core/ontology';
+import { patternRecognitionService, PropertyExtractor } from '@notention/core/patternRecognition';
 import { useSettings } from './useSettingsContext';
 import { getTextFromHtml } from '../utils/html';
 

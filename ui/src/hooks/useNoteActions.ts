@@ -1,8 +1,9 @@
 import {useCallback} from 'react';
 import {useNotes} from './useNotes';
 import {useView} from './useViewContext';
-import type {Note, Property} from '@notention/core';
-import {parseProperties, NotePipeline} from '@notention/core';
+import type {Note} from '@notention/core/notes';
+import type {Property} from '@notention/core/ontology';
+import {parseProperties, NotePipeline} from '@notention/core/notes';
 
 export function useNoteActions() {
     const {addNote, updateNote, notes} = useNotes();

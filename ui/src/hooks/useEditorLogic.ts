@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
-import { type Note, type OntologyNode } from '@notention/core';
+import { type Note } from '@notention/core/notes';
+import { type OntologyNode } from '@notention/core/ontology';
 import { useView } from './useViewContext';
 import { useOntologyMatching } from './useOntologyMatching';
 import { useEditorPublishing } from './useEditorPublishing';

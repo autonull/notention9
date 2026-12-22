@@ -1,6 +1,7 @@
 import { useMemo, useState, useEffect, useCallback } from 'react';
 import { getPublicKey } from 'nostr-tools';
-import { type Contact, hexToBytes, pool, queryEventsWithTimeout, resolveRelays } from '@notention/core';
+import { type Contact } from '@notention/core/network/nostr';
+import { hexToBytes, pool, queryEventsWithTimeout, resolveRelays } from '@notention/core/network/nostr';
 import { useSettings } from './useSettingsContext';
 import { addContact as addContactToNostr } from '../services/NostrService';
 

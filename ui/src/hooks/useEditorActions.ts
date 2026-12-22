@@ -1,6 +1,6 @@
 import {useCallback} from 'react';
 import {useToast} from './useToast';
-import type {Note} from '@notention/core';
+import type {Note} from '@notention/core/notes';
 
 export function useEditorActions(dirtyNote: Note) {
     const {addToast} = useToast();

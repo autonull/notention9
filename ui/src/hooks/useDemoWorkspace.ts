@@ -1,5 +1,5 @@
 import {useCallback} from 'react';
-import {buildDemoWorkspace, DEMO_NOTE_IDS} from '@notention/core';
+import {buildDemoWorkspace, DEMO_NOTE_IDS} from '@notention/core/fixtures';
 import {useNotes} from './useNotes';
 import {useToast} from './useToast';
 

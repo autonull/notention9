@@ -1,7 +1,7 @@
 import {useEffect, useMemo, useState} from 'react';
 import {getPublicKey} from 'nostr-tools';
-import type {Contact} from '@notention/core';
-import {hexToBytes} from '@notention/core';
+import type {Contact} from '@notention/core/network/nostr';
+import {hexToBytes} from '@notention/core/network/nostr';
 import {useSettings} from './useSettingsContext';
 import {useView} from './useViewContext';
 import {useChat} from './useChat';

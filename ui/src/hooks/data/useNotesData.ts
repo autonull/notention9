@@ -1,13 +1,13 @@
 import {useCallback, useEffect, useMemo, useRef} from 'react';
 import {useLocalForage} from '../useLocalForage';
-import type {GeoCoords, KeyValueDriver, Note, SortOrder, OntologyNode} from '@notention/core';
+import type {GeoCoords, KeyValueDriver, Note, SortOrder, OntologyNode} from '@notention/core/notes';
 import {
     createNote,
     normalizeNoteProperties,
     NoteFilter,
     type NoteMetadata,
     NotePipeline
-} from '@notention/core';
+} from '@notention/core/notes';
 import {recordFriction} from '@notention/core/telemetry/journal';
 import {useSettings} from '../useSettingsContext';
 import {useAgentSync} from './useAgentSync';

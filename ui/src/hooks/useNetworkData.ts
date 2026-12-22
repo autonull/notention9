@@ -1,6 +1,6 @@
 import {useMemo} from 'react';
 import {getPublicKey} from 'nostr-tools';
-import {hexToBytes, SEMANTIC_NOTE_KIND} from '@notention/core';
+import {hexToBytes, SEMANTIC_NOTE_KIND} from '@notention/core/network/nostr';
 import {useNostrProfile} from './useNostrProfile';
 import {useSettings} from './useSettingsContext';
 import {useGardener} from './useGardener';

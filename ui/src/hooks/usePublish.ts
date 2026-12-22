@@ -1,8 +1,9 @@
 import {useCallback, useState} from 'react';
 import {finalizeEvent} from 'nostr-tools';
 import {useSettings} from './useSettingsContext.js';
-import type {Note, ShareAudience} from '@notention/core';
-import {DEFAULT_RELAYS, NetworkError, ValidationError, createShareRequest, hexToBytes, networkRegistry, pool} from '@notention/core';
+import type {Note} from '@notention/core/notes';
+import type {ShareAudience} from '@notention/core/network/nostr';
+import {DEFAULT_RELAYS, NetworkError, ValidationError, createShareRequest, hexToBytes, networkRegistry, pool} from '@notention/core/network/nostr';
 import {getTextFromHtml} from '../utils/html.js';
 import {createScopedLogger} from './logging.js';
 

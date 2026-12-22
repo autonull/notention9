@@ -1,5 +1,5 @@
 import {useEffect} from 'react';
-import type {View} from '@notention/core';
+import type {View} from '@notention/core/ui';
 
 const VIEW_SHORTCUTS: Record<string, View> = {
     '1': 'notes',

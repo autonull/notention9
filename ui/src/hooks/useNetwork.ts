@@ -1,7 +1,8 @@
 import {useCallback, useMemo, useState} from 'react';
 import {getPublicKey} from 'nostr-tools';
-import type {NostrEvent, Note} from '@notention/core';
-import {hexToBytes, NotePipeline, extractPropertiesFromTags, formatPropertyTag, convertEventToNote, SEMANTIC_NOTE_KIND} from '@notention/core';
+import type {NostrEvent} from '@notention/core/network/nostr';
+import type {Note} from '@notention/core/notes';
+import {hexToBytes, NotePipeline, extractPropertiesFromTags, formatPropertyTag, convertEventToNote, SEMANTIC_NOTE_KIND} from '@notention/core/network/nostr';
 import {useNostrProfile} from './useNostrProfile';
 import {useSettings} from './useSettingsContext';
 import {useGardener} from './useGardener';

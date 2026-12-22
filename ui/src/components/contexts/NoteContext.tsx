@@ -1,10 +1,11 @@
 import React, { createContext, useContext, useMemo, useCallback, useState, useEffect, useRef, type ReactNode } from 'react';
-import { MatchEngine, DEFAULT_ONTOLOGY } from '@notention/core';
-import type { Property, OntologyNode, Note, GeoCoords, NostrEvent, OntologyAttribute, NoteSuggestion } from '@notention/core';
+import { MatchEngine, findLocalMatches } from '@notention/core/matching';
+import { DEFAULT_ONTOLOGY } from '@notention/core/ontology';
+import type { Property, OntologyNode, OntologyAttribute, Note, NoteSuggestion, GeoCoords, NostrEvent, MatchResult } from '@notention/core';
 import { useSettings } from '../../hooks/useSettingsContext';
 import { useLocalForage } from '../../hooks/useLocalForage';
 import { useToast } from '../../hooks/useToast';
-import { Logger } from '@notention/core';
+import { Logger } from '@notention/core/utils';
 import { getCurrentPosition } from '../../utils/geolocation';
 import { STORAGE_KEYS } from '../../config/storageKeys';
 import { useNotes } from '../../hooks/useNotes';
@@ -12,14 +13,13 @@ import { useOntologyMatching } from '../../hooks/useOntologyMatching';
 import { useFrictionRecorder } from '../../hooks/useFrictionRecorder';
 import { useDegradedMode } from '../../hooks/useDegradedMode';
 import { useAccessibility } from '../../hooks/useAccessibility';
-import { findLocalMatches } from '@notention/core';
 import type { PropertySelector } from '../properties/SelectorRegistry';
 import { useNoteSuggestions } from '../../hooks/useNoteSuggestions';
 import { eventBus } from '../../utils/eventBus';
 
 export interface ScoredMatch {
     note: Note;
-    result: import('@notention/core').MatchResult;
+    result: MatchResult;
     direction: 'outgoing' | 'incoming';
 }
 

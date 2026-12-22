@@ -1,6 +1,6 @@
 import {useMemo} from 'react';
-import type {NostrEvent} from '@notention/core';
-import {type Note, convertEventToNote, type Property} from '@notention/core';
+import type {NostrEvent} from '@notention/core/network/nostr';
+import {type Note, convertEventToNote, type Property} from '@notention/core/notes';
 import {useMatching} from '../components/contexts/MatchingContext';
 
 interface UseNetworkFiltersProps {

@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useMemo, type ReactNode } from 'react';
-import { MatchEngine, MatchingService, DEFAULT_ONTOLOGY } from '@notention/core';
+import { MatchEngine, MatchingService } from '@notention/core/matching';
+import { DEFAULT_ONTOLOGY } from '@notention/core/ontology';
 import { useSettings } from '../../hooks/useSettingsContext';
 
 interface MatchingContextType {
