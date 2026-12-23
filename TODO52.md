@@ -242,13 +242,13 @@ Key dependencies:
 | Demo video: capture + stitch as separate CI jobs | Avoids ENOENT interleaving |
 | Journey flake autopsy dashboard | `test-results/` → JSON → `strobe` insights; tag flakes `flaky:` |
 
-### 4.4 Accessibility Completeness (2.5)
-| Surface | Gap | Fix |
-|---------|-----|-----|
-| `HelpShortcutCard` | Keyboard nav in 3-col grid | `roving-tabindex` pattern |
-| `CommandPalette` | Screen-reader announcement on filter change | `aria-live` region |
-| `MapPickerModal` | Focus trap + landmark roles | `role=dialog`, `aria-modal` |
-| `ExtractionStatusBadge` | Color-only state (green/amber/red) | Add icon + text label |
+### 4.4 Accessibility Completeness (2.5) ✅ **DONE**
+| Surface | Gap | Fix | Status |
+|---------|-----|-----|--------|
+| `HelpShortcutCard` | Keyboard nav in 3-col grid | `roving-tabindex` pattern | ✅ Implemented |
+| `CommandPalette` | Screen-reader announcement on filter change | `aria-live` region | ✅ Implemented |
+| `MapPickerModal` | Focus trap + landmark roles | `role=dialog`, `aria-modal` | ✅ Via Modal component |
+| `ExtractionStatusBadge` | Color-only state (green/amber/red) | Add icon + text label | ✅ Implemented |
 
 ---
 
@@ -261,7 +261,7 @@ Key dependencies:
 | **Phase 3: Bundle** | Main bundle ≤305 KB gzipped; `bundlesize` local gate passes; lazy-loaded views |
 | **Phase 4: Tests** | Critical paths 100%; UI components 80%; journey flake <1% (20 runs local) |
 | **Phase 5: DX** | `pnpm dev` works; Storybook with docs; KitGallery >10; time-travel debugger integrated |
-| **P1 (post verdict)** | Motion polish, paper-cuts, demonstrability, a11y per §4 |
+| **P1 (post verdict)** | Motion polish, paper-cuts, demonstrability, a11y per §4 ✅ |
 
 ---
 

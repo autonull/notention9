@@ -30,9 +30,10 @@ export function ExtractionStatusBadge() {
     );
 
     return (
-        <span className={badgeClass} title={label}>
+        <span className={badgeClass} aria-label={label}>
             {icon}
-            {providerName}
+            <span className="hidden sm:inline">{label}</span>
+            <span className="sm:hidden">{providerName}</span>
         </span>
     );
 }
@@ -63,10 +64,10 @@ export function ExtractionStatusIndicator() {
         : 'Unknown';
 
     return (
-        <div className="flex items-center gap-1.5 px-2" title={label}>
-            <div className={`w-1.5 h-1.5 rounded-full ${colorClass}`}/>
- <span className="text-xs font-bold text-[var(--app-muted)] tracking-tighter hidden sm:inline">
-                {providerName}
+        <div className="flex items-center gap-1.5 px-2" aria-label={label}>
+            <div className={`w-1.5 h-1.5 rounded-full ${colorClass}`} aria-hidden="true"/>
+            <span className="text-xs font-bold text-[var(--app-muted)] tracking-tighter hidden sm:inline">
+                {label}
             </span>
         </div>
     );

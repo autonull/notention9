@@ -311,13 +311,16 @@ export function CommandPalette({ isOpen, onClose, onAction }: CommandPaletteProp
                     </div>
                 )}
 
-                <div className="flex h-10 items-center gap-1 border-b border-[var(--app-line)] px-3">
+                <div className="flex h-10 items-center gap-1 border-b border-[var(--app-line)] px-3" role="tablist" aria-label="Search scope">
                     {PALETTE_SCOPES.map(item => (
                         <button
                             key={item.id}
                             type="button"
+                            role="tab"
                             onClick={() => setScope(item.id)}
-                            aria-pressed={scope === item.id}
+                            aria-selected={scope === item.id}
+                            aria-controls={`panel-${item.id}`}
+                            id={`tab-${item.id}`}
                             className={cn(
                                 'h-7 rounded-md px-2.5 text-ui-sm font-medium transition-colors',
                                 scope === item.id
@@ -328,21 +331,26 @@ export function CommandPalette({ isOpen, onClose, onAction }: CommandPaletteProp
                             {item.label}
                         </button>
                     ))}
+                    <div id="scope-announcer" role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+                        {scope === 'search' && 'Search mode active'}
+                        {scope === 'explore' && 'Explore mode active'}
+                        {scope === 'chat' && 'Chat mode active'}
+                    </div>
                 </div>
 
                 {/* Results */}
                 {scope === 'explore' ? (
-                    <div className="h-[60vh] p-2">
+                    <div id="panel-explore" role="tabpanel" aria-labelledby="tab-explore" className="h-[60vh] p-2">
                         <React.Suspense fallback={<div className="flex h-full items-center justify-center text-[var(--app-muted)]">Loading network…</div>}>
                             <NetworkView/>
                         </React.Suspense>
                     </div>
                 ) : scope === 'chat' ? (
-                    <div className="h-[60vh] p-2">
+                    <div id="panel-chat" role="tabpanel" aria-labelledby="tab-chat" className="h-[60vh] p-2">
                         <ChatPanel className="h-full"/>
                     </div>
                 ) : (
-                <div className="flex max-h-[60vh] flex-col md:flex-row">
+                <div id="panel-search" role="tabpanel" aria-labelledby="tab-search" className="flex max-h-[60vh] flex-col md:flex-row">
                 <div
                     ref={listRef}
                     className="min-h-0 min-w-0 flex-1 overflow-y-auto p-1.5"
