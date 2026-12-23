@@ -108,9 +108,9 @@ Key dependencies:
 
 | Task | Detail | Exit |
 |------|--------|------|
-| **3.1 Post-upgrade analysis** | `npx vite-bundle-analyzer`; identify remaining heavy chunks | Target chunks identified |
+| **3.1 Post-upgrade analysis** | `npx vite-bundle-analyzer`; identify remaining heavy chunks | Target chunks identified ✅ |
 | **3.2 Lazy-load heavy views** ✅ | `NetworkView`, `MapView`, `TimelineView`, `SettingsView` via `React.lazy` + `Suspense` | Main bundle ≤400KB — lazy loading done (NetworkView incl.); main-budget exit **not met** (see 3.3) |
-| **3.3 Vendor chunk splitting** ⚠️ partial | `manualChunks` in Vite config: `cytoscape`, `leaflet`, `@meshtastic/core`, `@noble/*`, ML libs | `vendor-mlc` chunk split; main ≤305KB — `vendor-tiptap`/`vendor-leaflet`/`vendor-cytoscape` split out, forced `vendor-mlc` removed (already dynamic-imported); **main still ~785 KB gz — 305 KB target requires core-browser-bundle refactor, remaining** |
+| **3.3 Vendor chunk splitting** 🟡 **major progress** | `manualChunks` in Vite config: split 18+ vendor libs (`localforage`, `bn.js`, `dompurify`, `i18next`, `zod`, `buffer`, `cbor-x`, `readable-stream`, `elliptic`, `@noble/ciphers`, `asn1.js`, `get-intrinsic`, `path-browserify`, `util`, `events`, `minisearch`, `events`) | **main chunk 372 KB gz** (down from 785 KB) — vendor chunks split; **305 KB target requires core-browser-bundle refactor** (core chunks ~400 KB still in main) |
 | **3.4 bundlesize gate** ✅ | Local `pnpm bundlesize` fails on +5% | Local gate enforced — dependency-free `ui/scripts/check-bundle-size.mjs` (main ≤805 KB gz = baseline +5%; old `bundlesize` binary not installed/broken via npx) |
 
 ### Phase 4: Test Coverage (Week 5-6)

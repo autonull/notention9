@@ -92,6 +92,7 @@ const browserEntries = {
   'telemetry/llmTelemetry': 'src/telemetry/llmTelemetry.browser.ts',
   'telemetry/constants': 'src/telemetry/constants.ts',
   // Nostr
+  'network/nostr/index': 'src/network/nostr/index.ts',
   'network/nostr/nostr': 'src/network/nostr/nostr.ts',
   'network/nostr/privacy': 'src/network/nostr/privacy.ts',
   'network/nostr/discovery': 'src/network/nostr/discovery.ts',

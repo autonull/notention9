@@ -391,6 +391,23 @@ export default defineConfig(({mode}) => {
                         if (id.includes('date-fns')) return 'vendor-utils';
                         if (id.includes('react') || id.includes('react-dom') || id.includes('react/jsx-runtime')) return 'vendor-react';
                         if (id.includes('react-router-dom')) return 'vendor-router';
+                        // Additional vendor libs to split from main chunk
+                        if (id.includes('localforage')) return 'vendor-localforage';
+                        if (id.includes('bn.js')) return 'vendor-bn';
+                        if (id.includes('dompurify')) return 'vendor-dompurify';
+                        if (id.includes('i18next')) return 'vendor-i18next';
+                        if (id.includes('zod')) return 'vendor-zod';
+                        if (id.includes('/buffer/') || id.includes('buffer.js')) return 'vendor-buffer';
+                        if (id.includes('cbor-x')) return 'vendor-cbor';
+                        if (id.includes('readable-stream')) return 'vendor-streams';
+                        if (id.includes('elliptic')) return 'vendor-elliptic';
+                        if (id.includes('@noble/ciphers')) return 'vendor-ciphers';
+                        if (id.includes('asn1.js')) return 'vendor-asn1';
+                        if (id.includes('get-intrinsic')) return 'vendor-intrinsic';
+                        if (id.includes('path-browserify')) return 'vendor-path';
+                        if (id.includes('/util/') || id.includes('util.js')) return 'vendor-util';
+                        if (id.includes('minisearch')) return 'vendor-minisearch';
+                        if (id.includes('events') && id.includes('node_modules')) return 'vendor-events';
                     },
                 },
                 external: (id) => {
