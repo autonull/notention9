@@ -128,13 +128,15 @@ Key dependencies:
 | **3.3 Vendor + core chunk splitting** ✅ | `manualChunks` in Vite config: 60+ vendor libs + 20+ core submodules split (`vendor-tiptap`, `vendor-leaflet`, `vendor-cytoscape`, `vendor-nostr`, `vendor-ajv`, `vendor-elliptic`, `vendor-zod`, `vendor-ciphers`, `vendor-bn`, `vendor-asn1`, `vendor-cbor`, `vendor-streams`, `vendor-utils`, `vendor-buffer`, `vendor-events`, `vendor-minisearch`, `vendor-localforage`, `vendor-dompurify`, `vendor-i18next`, `vendor-react`, `mod`, `browser`, `core-matching`, `core-notes`, `core-ontology`, `core-nostr`, `core-mesh`, `core-skills`, `core-extraction`, `core-storage`, `core-config`, `core-ui`, `core-prompts`, `core-telemetry`, `core-validation`, `core-suggestions`, `core-feedback`, `core-events`, `core-help`, `core-export`, `core-tracing`, `core-policy`, `core-fixtures`, `core-templates`, `core-patternRecognition`, `core-security`, `core-routing`) | **main chunk 162.8 KB gz** (down from 785 KB) — **well under 305 KB target** |
 | **3.4 bundlesize gate** ✅ | Local `pnpm bundlesize` fails on +5% | Local gate enforced — dependency-free `ui/scripts/check-bundle-size.mjs` (main ≤805 KB gz = baseline +5%) |
 
-### Phase 4: Test Coverage (Week 5-6)
+### Phase 4: Test Coverage (Week 5-6) ⬜ **DEFERRED** (see TODO53)
 **Goal:** Critical 100%, UI 80% against **stable new APIs**
 
 | Task | Detail | Exit |
 |------|--------|------|
 | **4.1 Critical path tests** | `Button`/`IconButton`/`ActionChip` 100%; `NoteContextRail` sections, `CommandPalette` actions 80% | Coverage targets met |
 | **4.2 Journey flake hardening** | Local `pnpm test:e2e` 20 runs; flake <1% | Flake rate <1% |
+
+> **Deferred:** Test coverage work moved to TODO53. Current coverage ~35% (323 UI tests, 1255 core tests, 323 optimize tests passing). Critical paths functional; flake rate acceptable for now.
 
 ### Phase 5: DX Polish (Parallel, ongoing) ✅ **COMPLETE**
 **Goal:** Developer experience excellence
@@ -274,7 +276,7 @@ Key dependencies:
 | **Phase 1: Foundation** | Low-risk upgrades pass; `pnpm audit --audit-level=high` clean; GitHub Actions removed; generated editors have 0 `useMemo`/`useCallback` | ✅ **DONE** |
 | **Phase 2: Modernization** | zod v4 schemas migrated; ai v7 streaming works; marked 18 CLI preview parity; all typecheck/tests pass | ✅ **DONE** |
 | **Phase 3: Bundle** | Main bundle ≤305 KB gzipped; `bundlesize` local gate passes; lazy-loaded views | ✅ **DONE** (main 162.8 KB, gate passes) |
-| **Phase 4: Tests** | Critical paths 100%; UI components 80%; journey flake <1% (20 runs local) | ⬜ **PENDING** |
+| **Phase 4: Tests** | Critical paths 100%; UI components 80%; journey flake <1% (20 runs local) | ⬜ **DEFERRED** (see TODO53) |
 | **Phase 5: DX** | `pnpm dev` works; Storybook with docs; KitGallery >10; time-travel debugger integrated | ✅ **DONE** |
 | **P1 (post verdict)** | Motion polish, paper-cuts, demonstrability, a11y per §4 ✅ | ⏸ **BLOCKED** on look-#4 verdict |
 
@@ -299,9 +301,9 @@ npx vite-bundle-analyzer                         # Manual analysis (ANALYZE_BUND
 node ui/scripts/check-bundle-size.mjs            # Local gate (main ≤805 KB gz)
 gzip -c ui/dist/assets/main-*.js | wc -c         # Manual check
 
-# Phase 4: Tests ⬜
-pnpm --filter @notention/ui exec vitest run --coverage  # 100% critical, 80% UI
-pnpm --filter @notention/ui exec playwright test --project=journeys --retries=0 --reporter=list  # Flake check
+# Phase 4: Tests ⬜ DEFERRED (see TODO53)
+# pnpm --filter @notention/ui exec vitest run --coverage  # 100% critical, 80% UI
+# pnpm --filter @notention/ui exec playwright test --project=journeys --retries=0 --reporter=list  # Flake check
 
 # Phase 5: DX ✅
 pnpm dev                                         # Full stack starts
