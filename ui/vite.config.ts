@@ -226,6 +226,10 @@ export default defineConfig(({mode}) => {
                 { find: '@notention/core/telemetry/matchDigest', replacement: path.resolve(__dirname, isDev ? '../core/src/telemetry/matchDigest.browser.ts' : '../core/dist/browser/telemetry/matchDigest.js') },
                 { find: '@notention/core/telemetry/revisionStore', replacement: path.resolve(__dirname, isDev ? '../core/src/telemetry/revisionStore.browser.ts' : '../core/dist/browser/telemetry/revisionStore.js') },
                 { find: '@notention/core/validation', replacement: path.resolve(__dirname, isDev ? '../core/src/validation/index.ts' : '../core/dist/browser/validation/index.js') },
+                { find: '@notention/core/storage/autoBackup', replacement: path.resolve(__dirname, isDev ? '../core/src/storage/autoBackup.ts' : '../core/dist/browser/storage/autoBackup.js') },
+                { find: '@notention/core/storage/migrations', replacement: path.resolve(__dirname, isDev ? '../core/src/storage/migrations.ts' : '../core/dist/browser/storage/migrations.js') },
+                { find: '@notention/core/storage/recovery', replacement: path.resolve(__dirname, isDev ? '../core/src/storage/recovery.ts' : '../core/dist/browser/storage/recovery.js') },
+                { find: '@notention/core/storage/workspaceEncryption', replacement: path.resolve(__dirname, isDev ? '../core/src/storage/workspaceEncryption.ts' : '../core/dist/browser/storage/workspaceEncryption.js') },
                 { find: '@notention/core/storage', replacement: path.resolve(__dirname, isDev ? '../core/src/storage/index.ts' : '../core/dist/browser/storage/index.js') },
                 { find: '@notention/core/test-utils', replacement: path.resolve(__dirname, isDev ? '../core/src/test-utils/index.ts' : '../core/dist/browser/test-utils/index.js') },
                 // Additional subpaths for direct imports from @notention/core

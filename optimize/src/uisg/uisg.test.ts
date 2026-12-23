@@ -298,6 +298,10 @@ describe('real graph', () => {
 describe('collectMetrics', () => {
     const file = '/tmp/opencode/uisg-metrics.json';
 
+    beforeAll(() => {
+        mkdirSync(dirname(file), { recursive: true });
+    });
+
     it('collects metrics and writes to file', () => {
         const metrics = collectMetrics(7, file);
         expect(metrics.version).toBe(1);
@@ -360,6 +364,10 @@ describe('collectMetrics', () => {
 describe('rankItems', () => {
     const file = '/tmp/opencode/uisg-priority.json';
 
+    beforeAll(() => {
+        mkdirSync(dirname(file), { recursive: true });
+    });
+
     it('ranks items and writes priority.json', () => {
         const priority = rankItems('default', file);
         expect(priority.version).toBe(1);
@@ -404,6 +412,10 @@ describe('rankItems', () => {
 describe('selectFeature', () => {
     const file = '/tmp/opencode/uisg-selection.json';
 
+    beforeAll(() => {
+        mkdirSync(dirname(file), { recursive: true });
+    });
+
     it('selects a feature and writes selection.json', () => {
         const result = selectFeature({ feature: 'inline-detail' }, file);
         expect(result.request.feature).toBe('inline-detail');
@@ -431,7 +443,9 @@ describe('selectFeature', () => {
     it('allows selection of rejected nodes (soft lifecycle conflict)', () => {
         // cap.intent.recognize is rejected in the graph but can still be selected
         const fixture = validateGraph(JSON.parse(readFileSync(fileURLToPath(new URL('./__fixtures__/legacy-graph.json', import.meta.url)), 'utf8'))).graph!;
-        const result = selectFeature({ feature: 'intent.recognize' }, '/tmp/opencode/uisg-selection-soft.json', fixture);
+        const softFile = '/tmp/opencode/uisg-selection-soft.json';
+        mkdirSync(dirname(softFile), { recursive: true });
+        const result = selectFeature({ feature: 'intent.recognize' }, softFile, fixture);
         expect(result.satisfied).toBe(true);
         expect(result.selected).toContain('cap.intent.recognize');
         // Lifecycle conflicts for 'rejected' are soft (not blocking) - not in conflicts array

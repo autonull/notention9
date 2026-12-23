@@ -35,9 +35,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">6.25% </span>
+                <span class="strong">7.69% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>1/16</span>
+                <span class='fraction'>1/13</span>
             </div>
         
             
@@ -56,9 +56,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">7.69% </span>
+                <span class="strong">10% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>1/13</span>
+                <span class='fraction'>1/10</span>
             </div>
         
             
@@ -119,13 +119,7 @@
 <a name='L41'></a><a href='#L41'>41</a>
 <a name='L42'></a><a href='#L42'>42</a>
 <a name='L43'></a><a href='#L43'>43</a>
-<a name='L44'></a><a href='#L44'>44</a>
-<a name='L45'></a><a href='#L45'>45</a>
-<a name='L46'></a><a href='#L46'>46</a>
-<a name='L47'></a><a href='#L47'>47</a>
-<a name='L48'></a><a href='#L48'>48</a>
-<a name='L49'></a><a href='#L49'>49</a>
-<a name='L50'></a><a href='#L50'>50</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L44'></a><a href='#L44'>44</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -145,22 +139,16 @@
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -174,7 +162,7 @@
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { createContext, useContext, useState, useCallback, type ReactNode } from 'react';
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { createContext, useContext, useState, type ReactNode } from 'react';
 &nbsp;
 interface PendingConfirmation {
     action: string;
@@ -193,24 +181,18 @@ const PendingConfirmationsContext = createContext&lt;PendingConfirmationsContext
 export function <span class="fstat-no" title="function not covered" >PendingConfirmationsProvider(</span>{ children }: { children: ReactNode }) {
     const [pendingConfirmations, setPendingConfirmations<span class="cstat-no" title="statement not covered" >] = useState&lt;PendingConfirmation[]&gt;([]);</span>
 &nbsp;
-    const <span class="cstat-no" title="statement not covered" >addPendingConfirmation = useCallback(<span class="fstat-no" title="function not covered" >(c</span>onfirmation: PendingConfirmation) =&gt; {</span>
-<span class="cstat-no" title="statement not covered" >        setPendingConfirmations(<span class="fstat-no" title="function not covered" >prev =&gt; <span class="cstat-no" title="statement not covered" >[</span>...prev, confirmation])</span>;</span>
-    }, []);
-&nbsp;
-    const <span class="cstat-no" title="statement not covered" >removePendingConfirmation = useCallback(<span class="fstat-no" title="function not covered" >(a</span>ction: string) =&gt; {</span>
-<span class="cstat-no" title="statement not covered" >        setPendingConfirmations(<span class="fstat-no" title="function not covered" >prev =&gt; <span class="cstat-no" title="statement not covered" >p</span>rev.filter(<span class="fstat-no" title="function not covered" >c =&gt; <span class="cstat-no" title="statement not covered" >c</span>.action !== action)</span>)</span>;</span>
-    }, []);
-&nbsp;
-    const <span class="cstat-no" title="statement not covered" >clearPendingConfirmations = useCallback(<span class="fstat-no" title="function not covered" >()</span> =&gt; {</span>
-<span class="cstat-no" title="statement not covered" >        setPendingConfirmations([]);</span>
-    }, []);
-&nbsp;
 <span class="cstat-no" title="statement not covered" >    return (</span>
         &lt;PendingConfirmationsContext.Provider value={{
             pendingConfirmations,
-            addPendingConfirmation,
-            removePendingConfirmation,
-            clearPendingConfirmations,
+            addPendingConfirmation: <span class="fstat-no" title="function not covered" >(c</span>onfirmation: PendingConfirmation) =&gt; {
+<span class="cstat-no" title="statement not covered" >                setPendingConfirmations(<span class="fstat-no" title="function not covered" >prev =&gt; <span class="cstat-no" title="statement not covered" >[</span>...prev, confirmation])</span>;</span>
+            },
+            removePendingConfirmation: <span class="fstat-no" title="function not covered" >(a</span>ction: string) =&gt; {
+<span class="cstat-no" title="statement not covered" >                setPendingConfirmations(<span class="fstat-no" title="function not covered" >prev =&gt; <span class="cstat-no" title="statement not covered" >p</span>rev.filter(<span class="fstat-no" title="function not covered" >c =&gt; <span class="cstat-no" title="statement not covered" >c</span>.action !== action)</span>)</span>;</span>
+            },
+            clearPendingConfirmations: <span class="fstat-no" title="function not covered" >()</span> =&gt; {
+<span class="cstat-no" title="statement not covered" >                setPendingConfirmations([]);</span>
+            },
         }}&gt;
             {children}
         &lt;/PendingConfirmationsContext.Provider&gt;
@@ -230,7 +212,7 @@ export function <span class="fstat-no" title="function not covered" >usePendingC
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-19T08:55:32.271Z
+                at 2026-12-23T11:00:50.644Z
             </div>
         <script src="../../prettify.js"></script>
         <script src="../../sorter.js"></script>

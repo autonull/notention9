@@ -35,9 +35,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">48.71% </span>
+                <span class="strong">45.94% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>19/39</span>
+                <span class='fraction'>17/37</span>
             </div>
         
             
@@ -49,16 +49,16 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">32% </span>
+                <span class="strong">26.08% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>8/25</span>
+                <span class='fraction'>6/23</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">52.94% </span>
+                <span class="strong">50% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>18/34</span>
+                <span class='fraction'>16/32</span>
             </div>
         
             
@@ -275,13 +275,7 @@
 <a name='L197'></a><a href='#L197'>197</a>
 <a name='L198'></a><a href='#L198'>198</a>
 <a name='L199'></a><a href='#L199'>199</a>
-<a name='L200'></a><a href='#L200'>200</a>
-<a name='L201'></a><a href='#L201'>201</a>
-<a name='L202'></a><a href='#L202'>202</a>
-<a name='L203'></a><a href='#L203'>203</a>
-<a name='L204'></a><a href='#L204'>204</a>
-<a name='L205'></a><a href='#L205'>205</a>
-<a name='L206'></a><a href='#L206'>206</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L200'></a><a href='#L200'>200</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -310,14 +304,8 @@
 <span class="cline-any cline-yes">11x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">11x</span>
-<span class="cline-any cline-yes">5x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">11x</span>
-<span class="cline-any cline-yes">5x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -493,7 +481,7 @@ import { getStrategiesForSeam } from '@notention/core/ui/strategy';
 import { Button } from '../ui/Button';
 import { Select } from '../ui/Select';
 import { Toggle } from '../ui/Toggle';
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import { UserGroupIcon, ChevronDownIcon, ChevronUpIcon } from '../ui/icons';
 import {SectionHeader} from '../ui/kit';
 &nbsp;
@@ -514,20 +502,14 @@ export function ProfileSettings() {
     const [showOverrides, setShowOverrides] = useState(false);
     const [addingOverrideSeam, setAddingOverrideSeam] = useState&lt;SeamRole | null&gt;(null);
 &nbsp;
-    const getAvailableStrategies = useMemo(
-        () =&gt; <span class="fstat-no" title="function not covered" >(<span class="cstat-no" title="statement not covered" >s</span>eamRole: SeamRole) =&gt; getStrategiesForSeam(resolveSeamId(seamRole)).map(<span class="fstat-no" title="function not covered" >s =&gt; (<span class="cstat-no" title="statement not covered" >{</span> id: s.id, name: s.id })</span>),</span>
-        []
-    );
+    const getAvailableStrategies = <span class="fstat-no" title="function not covered" >(<span class="cstat-no" title="statement not covered" >s</span>eamRole: SeamRole) =&gt; getStrategiesForSeam(resolveSeamId(seamRole)).map(<span class="fstat-no" title="function not covered" >s =&gt; (<span class="cstat-no" title="statement not covered" >{</span> id: s.id, name: s.id })</span>);</span>
 &nbsp;
-    const seamOptions = useMemo(
-        () =&gt; [
-            { value: SEAM_ROLES.CAPTURE, label: 'Capture' },
-            { value: SEAM_ROLES.ELICIT, label: 'Elicit' },
-            { value: SEAM_ROLES.MATCH, label: 'Match Display' },
-            { value: SEAM_ROLES.LAYOUT, label: 'Layout' },
-        ],
-        []
-    );
+    const seamOptions = [
+        { value: SEAM_ROLES.CAPTURE, label: 'Capture' },
+        { value: SEAM_ROLES.ELICIT, label: 'Elicit' },
+        { value: SEAM_ROLES.MATCH, label: 'Match Display' },
+        { value: SEAM_ROLES.LAYOUT, label: 'Layout' },
+    ];
 &nbsp;
     const handleOverrideChange = <span class="fstat-no" title="function not covered" >(s</span>eamRole: SeamRole, strategyId: string) =&gt; {
 <span class="cstat-no" title="statement not covered" >        strategyId ? setOverride(seamRole, strategyId) : removeOverride(seamRole);</span>
@@ -698,7 +680,7 @@ export function ProfileSettings() {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-19T08:55:32.271Z
+                at 2026-12-23T11:00:50.644Z
             </div>
         <script src="../../../prettify.js"></script>
         <script src="../../../sorter.js"></script>

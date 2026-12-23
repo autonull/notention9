@@ -860,7 +860,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import React, {useRef, useState, useEffect, useCallback, useActionState, useOptimistic} from 'react';
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import React, {useRef, useState, useEffect, useActionState, useOptimistic} from 'react';
 import {useEditorLogic} from '../../hooks/useEditorLogic';
 import {useEditorModals} from '../../hooks/useEditorModals';
 import {useView} from '../../hooks/useViewContext';
@@ -960,33 +960,33 @@ export function <span class="fstat-no" title="function not covered" >EditorManag
     const hasPrevious = <span class="cstat-no" title="statement not covered" >currentIndex &gt; 0;</span>
     const hasNext = <span class="cstat-no" title="statement not covered" >currentIndex !== -1 &amp;&amp; currentIndex &lt; safeSortedNotes.length - 1;</span>
 &nbsp;
-    const <span class="cstat-no" title="statement not covered" >handlePrevious = useCallback(<span class="fstat-no" title="function not covered" >()</span> =&gt; {</span>
+    const handlePrevious = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >()</span> =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        if (hasPrevious &amp;&amp; sortedNotes) {</span>
 <span class="cstat-no" title="statement not covered" >            setSelectedNoteId(sortedNotes[currentIndex - 1]!.id);</span>
         }
-    }, [hasPrevious, sortedNotes, currentIndex, setSelectedNoteId]);
+    };
 &nbsp;
-    const <span class="cstat-no" title="statement not covered" >handleNext = useCallback(<span class="fstat-no" title="function not covered" >()</span> =&gt; {</span>
+    const handleNext = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >()</span> =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        if (hasNext &amp;&amp; sortedNotes) {</span>
 <span class="cstat-no" title="statement not covered" >            setSelectedNoteId(sortedNotes[currentIndex + 1]!.id);</span>
         }
-    }, [hasNext, sortedNotes, currentIndex, setSelectedNoteId]);
+    };
 &nbsp;
     const {handleExport, handleCopyContent<span class="cstat-no" title="statement not covered" >} = useEditorActions(dirtyNote);</span>
 &nbsp;
-    const <span class="cstat-no" title="statement not covered" >handleUndo = useCallback(<span class="fstat-no" title="function not covered" >()</span> =&gt; {</span>
+    const handleUndo = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >()</span> =&gt; {</span>
         const restored = <span class="cstat-no" title="statement not covered" >undo();</span>
 <span class="cstat-no" title="statement not covered" >        if (restored) {</span>
 <span class="cstat-no" title="statement not covered" >            handleNoteUpdate(restored);</span>
         }
-    }, [undo, handleNoteUpdate]);
+    };
 &nbsp;
-    const <span class="cstat-no" title="statement not covered" >handleRedo = useCallback(<span class="fstat-no" title="function not covered" >()</span> =&gt; {</span>
+    const handleRedo = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >()</span> =&gt; {</span>
         const restored = <span class="cstat-no" title="statement not covered" >redo();</span>
 <span class="cstat-no" title="statement not covered" >        if (restored) {</span>
 <span class="cstat-no" title="statement not covered" >            handleNoteUpdate(restored);</span>
         }
-    }, [redo, handleNoteUpdate]);
+    };
 &nbsp;
     // Listen for global undo/redo events
 <span class="cstat-no" title="statement not covered" >    useEffect(<span class="fstat-no" title="function not covered" >()</span> =&gt; {</span>
@@ -998,7 +998,7 @@ export function <span class="fstat-no" title="function not covered" >EditorManag
 <span class="cstat-no" title="statement not covered" >            window.removeEventListener('editor-undo', handleUndoEvent);</span>
 <span class="cstat-no" title="statement not covered" >            window.removeEventListener('editor-redo', handleRedoEvent);</span>
         };
-    }, [handleUndo, handleRedo]);
+    }, []);
 &nbsp;
 <span class="cstat-no" title="statement not covered" >    useEditorShortcuts({</span>
         dirtyNote,
@@ -1053,11 +1053,11 @@ export function <span class="fstat-no" title="function not covered" >EditorManag
 <span class="cstat-no" title="statement not covered" >        removeSuggestion(dirtyNote.id, property);</span>
     };
 &nbsp;
-    const <span class="cstat-no" title="statement not covered" >handleExecuteSkill = useCallback(<span class="fstat-no" title="function not covered" >as</span>ync (skillId: string, note: Note) =&gt; {</span>
+    const handleExecuteSkill = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >as</span>ync (skillId: string, note: Note) =&gt; {</span>
         // Execute the skill through the existing skill executor
         // This will be implemented when we have the skill executor integrated
 <span class="cstat-no" title="statement not covered" >        return { success: false, error: 'Skill execution not yet implemented' };</span>
-    }, []);
+    };
 &nbsp;
     const { matches, nextSteps, topNextStep, hasNextSteps, skillApproval, requestSkillApproval, closeSkillApproval <span class="cstat-no" title="statement not covered" >} = useNoteContext();</span>
     const replyCount = <span class="cstat-no" title="statement not covered" >notes.filter(<span class="fstat-no" title="function not covered" >candidate =&gt; <span class="cstat-no" title="statement not covered" >c</span>andidate.properties.some(<span class="fstat-no" title="function not covered" >p =&gt; <span class="cstat-no" title="statement not covered" >p</span>.key === 'inResponseTo' &amp;&amp; p.values.includes(note.id))</span>)</span>.length;</span>
@@ -1259,7 +1259,7 @@ export function <span class="fstat-no" title="function not covered" >EditorManag
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-19T08:55:32.271Z
+                at 2026-12-23T11:00:50.644Z
             </div>
         <script src="../../../prettify.js"></script>
         <script src="../../../sorter.js"></script>

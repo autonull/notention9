@@ -35,9 +35,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">8% </span>
+                <span class="strong">9.52% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>2/25</span>
+                <span class='fraction'>2/21</span>
             </div>
         
             
@@ -56,9 +56,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">10% </span>
+                <span class="strong">11.11% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>2/20</span>
+                <span class='fraction'>2/18</span>
             </div>
         
             
@@ -140,14 +140,7 @@
 <a name='L62'></a><a href='#L62'>62</a>
 <a name='L63'></a><a href='#L63'>63</a>
 <a name='L64'></a><a href='#L64'>64</a>
-<a name='L65'></a><a href='#L65'>65</a>
-<a name='L66'></a><a href='#L66'>66</a>
-<a name='L67'></a><a href='#L67'>67</a>
-<a name='L68'></a><a href='#L68'>68</a>
-<a name='L69'></a><a href='#L69'>69</a>
-<a name='L70'></a><a href='#L70'>70</a>
-<a name='L71'></a><a href='#L71'>71</a>
-<a name='L72'></a><a href='#L72'>72</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L65'></a><a href='#L65'>65</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -179,6 +172,12 @@
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -188,24 +187,11 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -218,10 +204,10 @@
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import React, { createContext, type ReactNode, useState, useCallback } from 'react';
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import React, { createContext, type ReactNode, useState } from 'react';
 import type { NostrEvent, Property } from '@notention/core';
 import { useToast } from '../../hooks/useToast';
-import { Logger } from '@notention/core';
+import { Logger } from '@notention/core/utils';
 &nbsp;
 export interface MatchResult {
     localNoteId: string;
@@ -249,34 +235,27 @@ export function <span class="fstat-no" title="function not covered" >ViewNotific
     const { addToast <span class="cstat-no" title="statement not covered" >} = useToast();</span>
     const logger = <span class="cstat-no" title="statement not covered" >Logger.getInstance();</span>
 &nbsp;
-    const <span class="cstat-no" title="statement not covered" >addMatch = useCallback(<span class="fstat-no" title="function not covered" >(m</span>atch: MatchResult) =&gt; {</span>
-<span class="cstat-no" title="statement not covered" >        setMatches(<span class="fstat-no" title="function not covered" >prev =&gt; {</span></span>
-<span class="cstat-no" title="statement not covered" >            if (prev.some(<span class="fstat-no" title="function not covered" >m =&gt; <span class="cstat-no" title="statement not covered" >m</span>.event.id === match.event.id &amp;&amp; m.localNoteId === match.localNoteId)</span>) {</span>
-<span class="cstat-no" title="statement not covered" >                return prev;</span>
-            }
-<span class="cstat-no" title="statement not covered" >            return [match, ...prev];</span>
-        });
-    }, []);
-&nbsp;
-    const <span class="cstat-no" title="statement not covered" >clearNotifications = useCallback(<span class="fstat-no" title="function not covered" >()</span> =&gt; {</span>
-<span class="cstat-no" title="statement not covered" >        setMatches([]);</span>
-    }, []);
-&nbsp;
-    const <span class="cstat-no" title="statement not covered" >incrementChatNotification = useCallback(<span class="fstat-no" title="function not covered" >()</span> =&gt; <span class="cstat-no" title="statement not covered" >setChatNotificationCount(<span class="fstat-no" title="function not covered" >c =&gt; <span class="cstat-no" title="statement not covered" >c</span> + 1)</span>,</span> []);</span>
-    const <span class="cstat-no" title="statement not covered" >resetChatNotification = useCallback(<span class="fstat-no" title="function not covered" >()</span> =&gt; <span class="cstat-no" title="statement not covered" >setChatNotificationCount(0),</span> []);</span>
-&nbsp;
     const notificationCount = <span class="cstat-no" title="statement not covered" >matches.length;</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >    return (</span>
         &lt;ViewNotificationContext.Provider
             value={{
                 matches,
-                addMatch,
-                clearNotifications,
+                addMatch: <span class="fstat-no" title="function not covered" >(m</span>atch: MatchResult) =&gt; {
+<span class="cstat-no" title="statement not covered" >                    setMatches(<span class="fstat-no" title="function not covered" >prev =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >                        if (prev.some(<span class="fstat-no" title="function not covered" >m =&gt; <span class="cstat-no" title="statement not covered" >m</span>.event.id === match.event.id &amp;&amp; m.localNoteId === match.localNoteId)</span>) {</span>
+<span class="cstat-no" title="statement not covered" >                            return prev;</span>
+                        }
+<span class="cstat-no" title="statement not covered" >                        return [match, ...prev];</span>
+                    });
+                },
+                clearNotifications: <span class="fstat-no" title="function not covered" >()</span> =&gt; {
+<span class="cstat-no" title="statement not covered" >                    setMatches([]);</span>
+                },
                 notificationCount,
                 chatNotificationCount,
-                incrementChatNotification,
-                resetChatNotification
+                incrementChatNotification: <span class="fstat-no" title="function not covered" >()</span> =&gt; <span class="cstat-no" title="statement not covered" >setChatNotificationCount(<span class="fstat-no" title="function not covered" >c =&gt; <span class="cstat-no" title="statement not covered" >c</span> + 1)</span>,</span>
+                resetChatNotification: <span class="fstat-no" title="function not covered" >()</span> =&gt; <span class="cstat-no" title="statement not covered" >setChatNotificationCount(0)</span>
             }}
         &gt;
             {children}
@@ -296,7 +275,7 @@ export const useViewNotification = <span class="fstat-no" title="function not co
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-19T08:55:32.271Z
+                at 2026-12-23T11:00:50.644Z
             </div>
         <script src="../../../prettify.js"></script>
         <script src="../../../sorter.js"></script>

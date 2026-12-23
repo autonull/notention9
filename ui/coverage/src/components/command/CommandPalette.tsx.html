@@ -35,30 +35,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">1.12% </span>
+                <span class="strong">1.7% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>2/177</span>
+                <span class='fraction'>3/176</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>0/116</span>
+                <span class='fraction'>0/122</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>0/43</span>
+                <span class='fraction'>0/42</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">1.36% </span>
+                <span class="strong">2.05% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>2/147</span>
+                <span class='fraction'>3/146</span>
             </div>
         
             
@@ -539,7 +539,12 @@
 <a name='L461'></a><a href='#L461'>461</a>
 <a name='L462'></a><a href='#L462'>462</a>
 <a name='L463'></a><a href='#L463'>463</a>
-<a name='L464'></a><a href='#L464'>464</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L464'></a><a href='#L464'>464</a>
+<a name='L465'></a><a href='#L465'>465</a>
+<a name='L466'></a><a href='#L466'>466</a>
+<a name='L467'></a><a href='#L467'>467</a>
+<a name='L468'></a><a href='#L468'>468</a>
+<a name='L469'></a><a href='#L469'>469</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -561,6 +566,8 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -650,13 +657,7 @@
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -677,7 +678,6 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -860,9 +860,19 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -1002,9 +1012,9 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import React, { useCallback, useEffect, useMemo, useRef, useState, useDeferredValue } from 'react';
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import React, { useEffect, useRef, useState, useDeferredValue } from 'react';
 import { actionRegistry } from '@notention/core/ui';
-import type { ActionContext, RegisteredAction } from '@notention/core/ui/actionRegistry';
+import type { RegisteredAction } from '@notention/core/ui/actionRegistry';
 import { useActionRegistry } from '../../hooks/useActionRegistry';
 import { Button } from '../ui/Button';
 import { BookOpenIcon, CheckCircleIcon, CheckIcon, DocumentDuplicateIcon, FolderIcon, HelpCircleIcon, InboxIcon, KeyboardIcon, MapIcon, MenuIcon, NetworkIcon, NoteIcon, PaletteIcon, PlusCircleIcon, SearchIcon, SearchSparkleIcon, SettingsIcon, TrashIcon, XMarkIcon, ZapIcon, type LucideIcon } from '../ui/icons';
@@ -1015,7 +1025,6 @@ import { getTextFromHtml } from '@notention/core';
 import {eventBus} from '../../utils/eventBus';
 import { sanitizeHTML } from '../../utils/sanitize';
 import { cn } from '../../utils/ui';
-import { NetworkView } from '../views/NetworkView';
 import { ChatPanel } from '../chat/ChatPanel';
 import { NotePreview } from './NotePreview';
 import { PALETTE_SCOPES } from '../../config/uiSurfaces';
@@ -1024,6 +1033,9 @@ import { scoreMatch } from '../../utils/searchScore';
 import { announceToScreenReader } from '../../utils/announce';
 import { useFocusTrap } from '../ui/Overlay';
 import { CommandPaletteErrorBoundary } from '../ui/ErrorBoundary';
+&nbsp;
+// Lazy load NetworkView - heavy component with cytoscape dependency
+const NetworkView = React.lazy(<span class="fstat-no" title="function not covered" >()</span> =&gt; <span class="cstat-no" title="statement not covered" >import('../views/NetworkView').then(m =&gt; ({ <span class="fstat-no" title="function not covered" >default: </span>m.<span class="cstat-no" title="statement not covered" >NetworkView })));</span></span>
 &nbsp;
 interface CommandPaletteProps {
     isOpen: boolean;
@@ -1112,33 +1124,26 @@ export function <span class="fstat-no" title="function not covered" >CommandPale
     const [scope, setScope<span class="cstat-no" title="statement not covered" >] = useState&lt;'search' | 'explore' | 'chat'&gt;('search');</span>
     const [isPreviewOpen, setIsPreviewOpen<span class="cstat-no" title="statement not covered" >] = useState(false);</span>
 &nbsp;
-    // Build context for action enabling
-    const <span class="cstat-no" title="statement not covered" >context = useMemo&lt;ActionContext&gt;(<span class="fstat-no" title="function not covered" >()</span> =&gt; (<span class="cstat-no" title="statement not covered" >{</span></span>
-        view: 'inbox', // TODO: get actual view
-    }), []);
-&nbsp;
     // Get actions and notes for search
     // Subscribe so actions registered after mount (App effect) show up here.
     const { version <span class="cstat-no" title="statement not covered" >} = useActionRegistry();</span>
-    const <span class="cstat-no" title="statement not covered" >paletteActions = useMemo(<span class="fstat-no" title="function not covered" >()</span> =&gt; <span class="cstat-no" title="statement not covered" >actionRegistry.getPaletteActions(context),</span> [context, version]);</span>
-    const <span class="cstat-no" title="statement not covered" >noteActions = useMemo(<span class="fstat-no" title="function not covered" >(): RegisteredAction[] =&gt; {</span></span>
-<span class="cstat-no" title="statement not covered" >        return notes.slice(0, 50).map(<span class="fstat-no" title="function not covered" >note =&gt; (<span class="cstat-no" title="statement not covered" >{</span></span></span>
-            id: `note:${note.id}`,
-            label: note.title || 'Untitled',
-            description: getTextFromHtml(note.content),
-            category: 'Notes',
-            run: <span class="fstat-no" title="function not covered" >()</span> =&gt; {
-<span class="cstat-no" title="statement not covered" >                eventBus.emit('nav:open-note', {noteId: note.id});</span>
-            },
-            priority: 10,
-            tags: [
-                'note',
-                ...note.tags,
-                ...note.properties.flatMap(<span class="fstat-no" title="function not covered" >property =&gt; <span class="cstat-no" title="statement not covered" >[</span>property.key, ...property.values])</span>,
-            ],
-            inPalette: true,
-        }));
-    }, [notes]);
+    const paletteActions = <span class="cstat-no" title="statement not covered" >actionRegistry.getPaletteActions({ view: 'inbox' });</span>
+    const noteActions: RegisteredAction[] = <span class="cstat-no" title="statement not covered" >notes.slice(0, 50).map(<span class="fstat-no" title="function not covered" >note =&gt; (<span class="cstat-no" title="statement not covered" >{</span></span></span>
+        id: `note:${note.id}`,
+        label: note.title || 'Untitled',
+        description: getTextFromHtml(note.content),
+        category: 'Notes',
+        run: <span class="fstat-no" title="function not covered" >()</span> =&gt; {
+<span class="cstat-no" title="statement not covered" >            eventBus.emit('nav:open-note', {noteId: note.id});</span>
+        },
+        priority: 10,
+        tags: [
+            'note',
+            ...note.tags,
+            ...note.properties.flatMap(<span class="fstat-no" title="function not covered" >property =&gt; <span class="cstat-no" title="statement not covered" >[</span>property.key, ...property.values])</span>,
+        ],
+        inPalette: true,
+    }));
 &nbsp;
     // Search and rank results (deferred for responsive input)
 <span class="cstat-no" title="statement not covered" >    useEffect(<span class="fstat-no" title="function not covered" >()</span> =&gt; {</span>
@@ -1261,20 +1266,20 @@ export function <span class="fstat-no" title="function not covered" >CommandPale
 <span class="cstat-no" title="statement not covered" >        return <span class="fstat-no" title="function not covered" >()</span> =&gt; <span class="cstat-no" title="statement not covered" >window.removeEventListener('keydown', handleKeyDown);</span></span>
     }, [isOpen, results, selectedIndex, onClose, scope, isPreviewOpen]);
 &nbsp;
-    const <span class="cstat-no" title="statement not covered" >executeAction = useCallback(<span class="fstat-no" title="function not covered" >(a</span>ction: RegisteredAction) =&gt; {</span>
+    const executeAction = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >(a</span>ction: RegisteredAction) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        try {</span>
-<span class="cstat-no" title="statement not covered" >            action.run(context);</span>
+<span class="cstat-no" title="statement not covered" >            action.run({ view: 'inbox' });</span>
 <span class="cstat-no" title="statement not covered" >            onAction?.(action.id);</span>
 <span class="cstat-no" title="statement not covered" >            onClose();</span>
         } catch (err) {
 <span class="cstat-no" title="statement not covered" >            console.error('[CommandPalette] Action failed:', err);</span>
         }
-    }, [context, onAction, onClose]);
+    };
 &nbsp;
-    const <span class="cstat-no" title="statement not covered" >handleInputChange = useCallback(<span class="fstat-no" title="function not covered" >(e</span>: React.ChangeEvent&lt;HTMLInputElement&gt;) =&gt; {</span>
+    const handleInputChange = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >(e</span>: React.ChangeEvent&lt;HTMLInputElement&gt;) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        setQuery(e.target.value);</span>
 <span class="cstat-no" title="statement not covered" >        setIsPreviewOpen(false);</span>
-    }, []);
+    };
 &nbsp;
 <span class="cstat-no" title="statement not covered" >    if (!isOpen) <span class="cstat-no" title="statement not covered" >return null;</span></span>
 &nbsp;
@@ -1320,13 +1325,16 @@ export function <span class="fstat-no" title="function not covered" >CommandPale
                     &lt;/div&gt;
                 )}
 &nbsp;
-                &lt;div className="flex h-10 items-center gap-1 border-b border-[var(--app-line)] px-3"&gt;
+                &lt;div className="flex h-10 items-center gap-1 border-b border-[var(--app-line)] px-3" role="tablist" aria-label="Search scope"&gt;
                     {PALETTE_SCOPES.map(<span class="fstat-no" title="function not covered" >item =&gt; (</span>
 <span class="cstat-no" title="statement not covered" >                        &lt;button</span>
                             key={item.id}
                             type="button"
+                            role="tab"
                             onClick={<span class="fstat-no" title="function not covered" >()</span> =&gt; <span class="cstat-no" title="statement not covered" >setScope(item.id)}</span>
-                            aria-pressed={scope === item.id}
+                            aria-selected={scope === item.id}
+                            aria-controls={`panel-${item.id}`}
+                            id={`tab-${item.id}`}
                             className={cn(
                                 'h-7 rounded-md px-2.5 text-ui-sm font-medium transition-colors',
                                 scope === item.id
@@ -1337,19 +1345,26 @@ export function <span class="fstat-no" title="function not covered" >CommandPale
                             {item.label}
                         &lt;/button&gt;
                     ))}
+                    &lt;div id="scope-announcer" role="status" aria-live="polite" aria-atomic="true" className="sr-only"&gt;
+                        {scope === 'search' &amp;&amp; 'Search mode active'}
+                        {scope === 'explore' &amp;&amp; 'Explore mode active'}
+                        {scope === 'chat' &amp;&amp; 'Chat mode active'}
+                    &lt;/div&gt;
                 &lt;/div&gt;
 &nbsp;
                 {/* Results */}
                 {scope === 'explore' ? (
-                    &lt;div className="h-[60vh] p-2"&gt;
-                        &lt;NetworkView/&gt;
+                    &lt;div id="panel-explore" role="tabpanel" aria-labelledby="tab-explore" className="h-[60vh] p-2"&gt;
+                        &lt;React.Suspense fallback={&lt;div className="flex h-full items-center justify-center text-[var(--app-muted)]"&gt;Loading network…&lt;/div&gt;}&gt;
+                            &lt;NetworkView/&gt;
+                        &lt;/React.Suspense&gt;
                     &lt;/div&gt;
                 ) : scope === 'chat' ? (
-                    &lt;div className="h-[60vh] p-2"&gt;
+                    &lt;div id="panel-chat" role="tabpanel" aria-labelledby="tab-chat" className="h-[60vh] p-2"&gt;
                         &lt;ChatPanel className="h-full"/&gt;
                     &lt;/div&gt;
                 ) : (
-                &lt;div className="flex max-h-[60vh] flex-col md:flex-row"&gt;
+                &lt;div id="panel-search" role="tabpanel" aria-labelledby="tab-search" className="flex max-h-[60vh] flex-col md:flex-row"&gt;
                 &lt;div
                     ref={listRef}
                     className="min-h-0 min-w-0 flex-1 overflow-y-auto p-1.5"
@@ -1472,7 +1487,7 @@ export function <span class="fstat-no" title="function not covered" >CommandPale
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-19T08:55:32.271Z
+                at 2026-12-23T11:00:50.644Z
             </div>
         <script src="../../../prettify.js"></script>
         <script src="../../../sorter.js"></script>

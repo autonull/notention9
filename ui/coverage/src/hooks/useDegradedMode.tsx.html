@@ -35,9 +35,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">4.54% </span>
+                <span class="strong">5.55% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>1/22</span>
+                <span class='fraction'>1/18</span>
             </div>
         
             
@@ -56,9 +56,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">5.88% </span>
+                <span class="strong">7.69% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>1/17</span>
+                <span class='fraction'>1/13</span>
             </div>
         
             
@@ -143,15 +143,7 @@
 <a name='L65'></a><a href='#L65'>65</a>
 <a name='L66'></a><a href='#L66'>66</a>
 <a name='L67'></a><a href='#L67'>67</a>
-<a name='L68'></a><a href='#L68'>68</a>
-<a name='L69'></a><a href='#L69'>69</a>
-<a name='L70'></a><a href='#L70'>70</a>
-<a name='L71'></a><a href='#L71'>71</a>
-<a name='L72'></a><a href='#L72'>72</a>
-<a name='L73'></a><a href='#L73'>73</a>
-<a name='L74'></a><a href='#L74'>74</a>
-<a name='L75'></a><a href='#L75'>75</a>
-<a name='L76'></a><a href='#L76'>76</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L68'></a><a href='#L68'>68</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -187,6 +179,10 @@
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -194,24 +190,12 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -226,7 +210,7 @@
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import {createContext, useContext, useState, useEffect, useCallback, type ReactNode} from 'react';
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import {createContext, useContext, useState, useEffect, type ReactNode} from 'react';
 &nbsp;
 export type DegradedModeType =
     | 'llm-timeout'
@@ -261,33 +245,25 @@ const DegradedModeContext = createContext&lt;DegradedModeContextType | undefined
 export function <span class="fstat-no" title="function not covered" >DegradedModeProvider(</span>{children}: {children: ReactNode}) {
     const [degradedModes, setDegradedModes<span class="cstat-no" title="statement not covered" >] = useState&lt;DegradedMode[]&gt;([]);</span>
 &nbsp;
-    const <span class="cstat-no" title="statement not covered" >addDegradedMode = useCallback(<span class="fstat-no" title="function not covered" >(m</span>ode: Omit&lt;DegradedMode, 'timestamp'&gt;) =&gt; {</span>
-<span class="cstat-no" title="statement not covered" >        setDegradedModes(<span class="fstat-no" title="function not covered" >prev =&gt; {</span></span>
-<span class="cstat-no" title="statement not covered" >            if (prev.some(<span class="fstat-no" title="function not covered" >m =&gt; <span class="cstat-no" title="statement not covered" >m</span>.type === mode.type)</span>) <span class="cstat-no" title="statement not covered" >return prev;</span></span>
-<span class="cstat-no" title="statement not covered" >            return [...prev, {...mode, timestamp: Date.now()}];</span>
-        });
-    }, []);
-&nbsp;
-    const <span class="cstat-no" title="statement not covered" >removeDegradedMode = useCallback(<span class="fstat-no" title="function not covered" >(t</span>ype: DegradedModeType) =&gt; {</span>
-<span class="cstat-no" title="statement not covered" >        setDegradedModes(<span class="fstat-no" title="function not covered" >prev =&gt; <span class="cstat-no" title="statement not covered" >p</span>rev.filter(<span class="fstat-no" title="function not covered" >m =&gt; <span class="cstat-no" title="statement not covered" >m</span>.type !== type)</span>)</span>;</span>
-    }, []);
-&nbsp;
-    const <span class="cstat-no" title="statement not covered" >clearDegradedModes = useCallback(<span class="fstat-no" title="function not covered" >()</span> =&gt; {</span>
-<span class="cstat-no" title="statement not covered" >        setDegradedModes([]);</span>
-    }, []);
-&nbsp;
-    const <span class="cstat-no" title="statement not covered" >isDegraded = useCallback(<span class="fstat-no" title="function not covered" >(t</span>ype: DegradedModeType) =&gt; {</span>
-<span class="cstat-no" title="statement not covered" >        return degradedModes.some(<span class="fstat-no" title="function not covered" >m =&gt; <span class="cstat-no" title="statement not covered" >m</span>.type === type)</span>;</span>
-    }, [degradedModes]);
-&nbsp;
 <span class="cstat-no" title="statement not covered" >    return (</span>
         &lt;DegradedModeContext.Provider
             value={{
                 degradedModes,
-                addDegradedMode,
-                removeDegradedMode,
-                clearDegradedModes,
-                isDegraded,
+                addDegradedMode: <span class="fstat-no" title="function not covered" >(m</span>ode: Omit&lt;DegradedMode, 'timestamp'&gt;) =&gt; {
+<span class="cstat-no" title="statement not covered" >                    setDegradedModes(<span class="fstat-no" title="function not covered" >prev =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >                        if (prev.some(<span class="fstat-no" title="function not covered" >m =&gt; <span class="cstat-no" title="statement not covered" >m</span>.type === mode.type)</span>) <span class="cstat-no" title="statement not covered" >return prev;</span></span>
+<span class="cstat-no" title="statement not covered" >                        return [...prev, {...mode, timestamp: Date.now()}];</span>
+                    });
+                },
+                removeDegradedMode: <span class="fstat-no" title="function not covered" >(t</span>ype: DegradedModeType) =&gt; {
+<span class="cstat-no" title="statement not covered" >                    setDegradedModes(<span class="fstat-no" title="function not covered" >prev =&gt; <span class="cstat-no" title="statement not covered" >p</span>rev.filter(<span class="fstat-no" title="function not covered" >m =&gt; <span class="cstat-no" title="statement not covered" >m</span>.type !== type)</span>)</span>;</span>
+                },
+                clearDegradedModes: <span class="fstat-no" title="function not covered" >()</span> =&gt; {
+<span class="cstat-no" title="statement not covered" >                    setDegradedModes([]);</span>
+                },
+                isDegraded: <span class="fstat-no" title="function not covered" >(t</span>ype: DegradedModeType) =&gt; {
+<span class="cstat-no" title="statement not covered" >                    return degradedModes.some(<span class="fstat-no" title="function not covered" >m =&gt; <span class="cstat-no" title="statement not covered" >m</span>.type === type)</span>;</span>
+                },
             }}
         &gt;
             {children}
@@ -308,7 +284,7 @@ export function <span class="fstat-no" title="function not covered" >useDegraded
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-19T08:55:32.271Z
+                at 2026-12-23T11:00:50.644Z
             </div>
         <script src="../../prettify.js"></script>
         <script src="../../sorter.js"></script>
