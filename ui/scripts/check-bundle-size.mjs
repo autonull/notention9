@@ -1,13 +1,12 @@
-// Local bundle regression gate (Phase 3.4): fails when the main chunk
-// grows >5% over the Phase 3.1 baseline (785 KB gzipped per vite;
-// 767 KB measured with node zlib here). The 305 KB target remains
-// tracked in TODO52.md; this gate only prevents regressions for now.
+// Local bundle regression gate: fails when the main chunk
+// exceeds the 305 KB gzipped ratchet budget (TODO53 WS-1.1).
+// Current baseline: ~163 KB gzipped, leaving ~47% headroom.
 import {readFileSync, readdirSync} from 'node:fs';
 import {gzipSync} from 'node:zlib';
 import {join} from 'node:path';
 
 const assetsDir = join(import.meta.dirname, '..', 'dist', 'assets');
-const MAIN_BUDGET_KB = 805;
+const MAIN_BUDGET_KB = 305;
 
 let files;
 try {
@@ -35,7 +34,7 @@ if (!main) {
     process.exit(1);
 }
 if (main.gzKb > MAIN_BUDGET_KB) {
-    console.error(`\nMain chunk ${main.gzKb.toFixed(1)} kB gz exceeds ${MAIN_BUDGET_KB} kB budget (+5% over baseline).`);
+    console.error(`\nMain chunk ${main.gzKb.toFixed(1)} kB gz exceeds ${MAIN_BUDGET_KB} kB budget.`);
     process.exit(1);
 }
 console.log(`\nMain chunk ${main.gzKb.toFixed(1)} kB gz within ${MAIN_BUDGET_KB} kB budget.`);

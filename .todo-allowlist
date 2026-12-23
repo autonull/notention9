@@ -1,7 +1,6 @@
 # Approved TODOs - these are tracked in TODO51 or are known deferred work
 # Format: filepath:line:description
 
-ui/src/components/command/CommandPalette.tsx:TODO: get actual view - deferred to P2 context consolidation
 ui/src/services/ai/WebLLMProvider.ts:TODO: Implement actual LLM logic to find synonyms in the ontology tree - deferred to P2 AI integration
 optimize/src/discovery/synthesizer/journeyGenerator.ts:TODO: Add conflict resolution steps - deferred to P2 journey synthesis
 optimize/src/synthesis/templateGenerator.ts:TODO: Implement strategy logic based on seam - deferred to P2 strategy generation

@@ -2,6 +2,7 @@
 import path from 'path';
 import {rmSync} from 'fs';
 import {defineConfig, loadEnv, type Plugin} from 'vite';
+import {createAliases} from './config/aliases.ts';
 import {helpTopicAssets, writeHelpTopics} from '../scripts/help-topics.mjs';
 import {configDefaults} from 'vitest/config';
 import react from '@vitejs/plugin-react';
@@ -208,95 +209,8 @@ export default defineConfig(({mode}) => {
             // Single React instance: a second copy (or an older major) makes the
             // renderer reject elements with React error #525.
             dedupe: ['react', 'react-dom'],
-            alias: [
-                { find: '@', replacement: path.resolve(__dirname, './src') },
-                // @notention/ui internal modules
-                { find: '@notention/ui/strategies/strategyConfigs', replacement: path.resolve(__dirname, './src/strategies/strategyConfigs.ts') },
-                { find: '@notention/ui/strategies/componentMap', replacement: path.resolve(__dirname, './src/strategies/componentMap.ts') },
-                // @notention/core - EXPLICIT subpath aliases MUST come before general @notention/core alias
-                // Explicit subpath aliases for imports used in UI codebase
-                { find: '@notention/core/ui', replacement: path.resolve(__dirname, isDev ? '../core/src/ui' : '../core/dist/browser/ui') },
-                { find: '@notention/core/ui/strategy', replacement: path.resolve(__dirname, isDev ? '../core/src/ui/strategy.ts' : '../core/dist/browser/ui/strategy.js') },
-                { find: '@notention/core/ui/ProfileRegistry', replacement: path.resolve(__dirname, isDev ? '../core/src/ui/ProfileRegistry.browser.ts' : '../core/dist/browser/ui/ProfileRegistry.js') },
-                { find: '@notention/core/ui/profile', replacement: path.resolve(__dirname, isDev ? '../core/src/ui/profile.ts' : '../core/dist/browser/ui/profile.js') },
-                { find: '@notention/core/ui/profileDefaults', replacement: path.resolve(__dirname, isDev ? '../core/src/ui/profileDefaults.ts' : '../core/dist/browser/ui/profileDefaults.js') },
-                { find: '@notention/core/schemas/generated/seam-definitions', replacement: path.resolve(__dirname, isDev ? '../core/src/schemas/generated/seam-definitions.ts' : '../core/dist/browser/schemas/generated/seam-definitions.js') },
-                { find: '@notention/core/constants/seams', replacement: path.resolve(__dirname, isDev ? '../core/src/constants/seams.ts' : '../core/dist/browser/constants/seams.js') },
-                { find: '@notention/core/telemetry/journal', replacement: path.resolve(__dirname, isDev ? '../core/src/telemetry/journal.browser.ts' : '../core/dist/browser/telemetry/journal.js') },
-                { find: '@notention/core/telemetry/matchDigest', replacement: path.resolve(__dirname, isDev ? '../core/src/telemetry/matchDigest.browser.ts' : '../core/dist/browser/telemetry/matchDigest.js') },
-                { find: '@notention/core/telemetry/revisionStore', replacement: path.resolve(__dirname, isDev ? '../core/src/telemetry/revisionStore.browser.ts' : '../core/dist/browser/telemetry/revisionStore.js') },
-                { find: '@notention/core/validation', replacement: path.resolve(__dirname, isDev ? '../core/src/validation/index.ts' : '../core/dist/browser/validation/index.js') },
-                { find: '@notention/core/storage/autoBackup', replacement: path.resolve(__dirname, isDev ? '../core/src/storage/autoBackup.ts' : '../core/dist/browser/storage/autoBackup.js') },
-                { find: '@notention/core/storage/migrations', replacement: path.resolve(__dirname, isDev ? '../core/src/storage/migrations.ts' : '../core/dist/browser/storage/migrations.js') },
-                { find: '@notention/core/storage/recovery', replacement: path.resolve(__dirname, isDev ? '../core/src/storage/recovery.ts' : '../core/dist/browser/storage/recovery.js') },
-                { find: '@notention/core/storage/workspaceEncryption', replacement: path.resolve(__dirname, isDev ? '../core/src/storage/workspaceEncryption.ts' : '../core/dist/browser/storage/workspaceEncryption.js') },
-                { find: '@notention/core/storage', replacement: path.resolve(__dirname, isDev ? '../core/src/storage/index.ts' : '../core/dist/browser/storage/index.js') },
-                { find: '@notention/core/test-utils', replacement: path.resolve(__dirname, isDev ? '../core/src/test-utils/index.ts' : '../core/dist/browser/test-utils/index.js') },
-                // Additional subpaths for direct imports from @notention/core
-                { find: '@notention/core/extraction', replacement: path.resolve(__dirname, isDev ? '../core/src/extraction/index.browser.ts' : '../core/dist/browser/extraction/index.js') },
-                { find: '@notention/core/notes', replacement: path.resolve(__dirname, isDev ? '../core/src/notes/index.ts' : '../core/dist/browser/notes/index.js') },
-                { find: '@notention/core/ontology', replacement: path.resolve(__dirname, isDev ? '../core/src/ontology/index.ts' : '../core/dist/browser/ontology/index.js') },
-                { find: '@notention/core/matching', replacement: path.resolve(__dirname, isDev ? '../core/src/matching/index.ts' : '../core/dist/browser/matching/index.js') },
-                { find: '@notention/core/network/nostr/syncProtocol', replacement: path.resolve(__dirname, isDev ? '../core/src/network/nostr/syncProtocol.ts' : '../core/dist/browser/network/nostr/syncProtocol.js') },
-                { find: '@notention/core/network/nostr/relayDiscovery', replacement: path.resolve(__dirname, isDev ? '../core/src/network/nostr/relayDiscovery.ts' : '../core/dist/browser/network/nostr/relayDiscovery.js') },
-                { find: '@notention/core/network/nostr', replacement: path.resolve(__dirname, isDev ? '../core/src/network/nostr/index.ts' : '../core/dist/browser/network/nostr/index.js') },
-                { find: '@notention/core/network', replacement: path.resolve(__dirname, isDev ? '../core/src/network/index.ts' : '../core/dist/browser/network/index.js') },
-                { find: '@notention/core/skills', replacement: path.resolve(__dirname, isDev ? '../core/src/skills/index.ts' : '../core/dist/browser/skills/index.js') },
-                { find: '@notention/core/prompts', replacement: path.resolve(__dirname, isDev ? '../core/src/prompts/index.ts' : '../core/dist/browser/prompts/index.js') },
-                { find: '@notention/core/export', replacement: path.resolve(__dirname, isDev ? '../core/src/export/index.ts' : '../core/dist/browser/export/index.js') },
-                { find: '@notention/core/config', replacement: path.resolve(__dirname, isDev ? '../core/src/config.browser.ts' : '../core/dist/browser/config.js') },
-                { find: '@notention/core/tracing', replacement: path.resolve(__dirname, isDev ? '../core/src/tracing/index.ts' : '../core/dist/browser/tracing/index.js') },
-                { find: '@notention/core/policy', replacement: path.resolve(__dirname, isDev ? '../core/src/policy/index.ts' : '../core/dist/browser/policy/index.js') },
-                { find: '@notention/core/fixtures', replacement: path.resolve(__dirname, isDev ? '../core/src/fixtures/index.ts' : '../core/dist/browser/fixtures/index.js') },
-                { find: '@notention/core/templates', replacement: path.resolve(__dirname, isDev ? '../core/src/templates/index.ts' : '../core/dist/browser/templates/index.js') },
-                { find: '@notention/core/patternRecognition', replacement: path.resolve(__dirname, isDev ? '../core/src/patternRecognition/index.ts' : '../core/dist/browser/patternRecognition/index.js') },
-                { find: '@notention/core/security', replacement: path.resolve(__dirname, isDev ? '../core/src/security/index.ts' : '../core/dist/browser/security/index.js') },
-                { find: '@notention/core/suggestions/note', replacement: path.resolve(__dirname, isDev ? '../core/src/suggestions/note/index.ts' : '../core/dist/browser/suggestions/note/index.js') },
-                { find: '@notention/core/feedback', replacement: path.resolve(__dirname, isDev ? '../core/src/feedback/index.ts' : '../core/dist/browser/feedback/index.js') },
-                { find: '@notention/core/events', replacement: path.resolve(__dirname, isDev ? '../core/src/events/index.ts' : '../core/dist/browser/events/index.js') },
-                { find: '@notention/core/help', replacement: path.resolve(__dirname, isDev ? '../core/src/help/index.ts' : '../core/dist/browser/help/index.js') },
-                { find: '@notention/core/utils/candidateValidation', replacement: path.resolve(__dirname, isDev ? '../core/src/utils/candidateValidation.ts' : '../core/dist/browser/utils/candidateValidation.js') },
-                { find: '@notention/core/utils', replacement: path.resolve(__dirname, isDev ? '../core/src/utils/index.browser.ts' : '../core/dist/browser/utils/index.js') },
-                { find: '@notention/core/constants', replacement: path.resolve(__dirname, isDev ? '../core/src/constants/index.ts' : '../core/dist/browser/constants/index.js') },
-                // @notention/core - directory-based resolution for main entry (MUST be LAST to not shadow subpath aliases)
-                // Dev: src/index.browser.ts (browser entry), Production: dist/browser/index.js
-                { find: '@notention/core', replacement: path.resolve(__dirname, isDev ? '../core/src/index.browser.ts' : '../core/dist/browser/index.js') },
-                // Node.js built-in polyfills - use direct file paths for packages without proper ESM exports
-                { find: 'crypto', replacement: path.resolve(__dirname, './node_modules/crypto-browserify/index.js') },
-                { find: 'stream', replacement: path.resolve(__dirname, './node_modules/stream-browserify/index.js') },
-                { find: 'assert', replacement: 'assert' },
-                { find: 'buffer', replacement: path.resolve(__dirname, './node_modules/buffer/index.js') },
-                { find: 'process', replacement: path.resolve(__dirname, './public/polyfills/process.js') },
-                { find: 'events', replacement: 'events' },
-                { find: 'string_decoder', replacement: path.resolve(__dirname, './node_modules/string_decoder/lib/string_decoder.js') },
-                { find: 'punycode', replacement: path.resolve(__dirname, './node_modules/punycode/punycode.js') },
-                { find: 'url', replacement: path.resolve(__dirname, './public/polyfills/url.js') },
-                { find: 'vm', replacement: path.resolve(__dirname, './node_modules/vm-browserify/index.js') },
-                { find: 'zlib', replacement: path.resolve(__dirname, './node_modules/zlib-browserify/index.js') },
-                { find: 'constants', replacement: path.resolve(__dirname, './node_modules/constants-browserify/constants.json') },
-                { find: 'path', replacement: path.resolve(__dirname, './node_modules/path-browserify/index.js') },
-                { find: 'os', replacement: path.resolve(__dirname, './node_modules/os-browserify/browser.js') },
-                { find: 'util', replacement: path.resolve(__dirname, './node_modules/util/util.js') },
-                // fs polyfill for browser - provides all required fs functions (directory-based)
-                { find: 'fs', replacement: path.resolve(__dirname, './public/polyfills/fs') },
-                // Redirect node:* protocol imports to polyfills
-                { find: /^node:crypto$/, replacement: path.resolve(__dirname, './node_modules/crypto-browserify/index.js') },
-                { find: /^node:path$/, replacement: path.resolve(__dirname, './node_modules/path-browserify/index.js') },
-                { find: /^node:url$/, replacement: path.resolve(__dirname, './public/polyfills/url.js') },
-                { find: /^node:fs$/, replacement: path.resolve(__dirname, './public/polyfills/fs.js') },
-                { find: /^node:buffer$/, replacement: path.resolve(__dirname, './node_modules/buffer/index.js') },
-                { find: /^node:util$/, replacement: path.resolve(__dirname, './node_modules/util/util.js') },
-                { find: /^node:stream$/, replacement: path.resolve(__dirname, './node_modules/stream-browserify/index.js') },
-                { find: /^node:events$/, replacement: 'events' },
-                { find: /^node:process$/, replacement: path.resolve(__dirname, './public/polyfills/process.js') },
-                { find: /^node:assert$/, replacement: 'assert' },
-                { find: /^node:constants$/, replacement: path.resolve(__dirname, './node_modules/constants-browserify/constants.js') },
-                { find: /^node:querystring$/, replacement: path.resolve(__dirname, './node_modules/querystring-es3/index.js') },
-                { find: /^node:string_decoder$/, replacement: path.resolve(__dirname, './node_modules/string_decoder/index.js') },
-                { find: /^node:punycode$/, replacement: path.resolve(__dirname, './node_modules/punycode/index.js') },
-                { find: /^node:vm$/, replacement: path.resolve(__dirname, './node_modules/vm-browserify/index.js') },
-                { find: /^node:zlib$/, replacement: path.resolve(__dirname, './node_modules/zlib-browserify/index.js') },
-            ],
+            alias: createAliases(isDev),
+
         },
         test: {
             globals: true,

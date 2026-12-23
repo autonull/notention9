@@ -8,7 +8,6 @@
   "ui/src/components/ui/Avatar.tsx": 5,
   "ui/src/components/ui/CollapsibleSection.tsx": 4,
   "ui/src/components/ui/CopyableField.tsx": 7,
-  "ui/src/components/ui/ErrorBoundary.tsx": 12,
   "ui/src/components/ui/ErrorHandler.tsx": 3,
   "ui/src/components/ui/ExtractionStatus.tsx": 12,
   "ui/src/components/ui/Skeleton.tsx": 5,

@@ -1,41 +1,233 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-24T00:22:52.097Z",
+  "generatedAt": "2026-12-23T18:35:24.663Z",
   "weightProfile": "default",
   "items": [
     {
-      "nodeId": "flow.inline-detail",
+      "nodeId": "flow.help-search",
       "type": "flow",
-      "name": "Inline detail entry",
+      "name": "Help Search",
       "score": 0,
       "impact": 0,
       "confidence": 0.1,
-      "effort": 5,
+      "effort": 4,
       "reasons": [
-        "status:candidate"
+        "status:planned"
       ],
       "evidence": []
     },
     {
-      "nodeId": "flow.gardener-merge",
+      "nodeId": "flow.help-video",
       "type": "flow",
-      "name": "Gardener: merge ontology classes",
+      "name": "Help Video Playback",
       "score": 0,
       "impact": 0,
-      "confidence": 3,
-      "effort": 6,
+      "confidence": 0.1,
+      "effort": 4,
       "reasons": [
         "status:planned"
       ],
-      "evidence": [
-        "ui/src/services/gardener.ts",
-        "ui/src/hooks/useGardener.ts"
-      ]
+      "evidence": []
     },
     {
-      "nodeId": "cap.property.inline",
-      "type": "capability",
-      "name": "Edit details inline",
+      "nodeId": "flow.help-video-captions",
+      "type": "flow",
+      "name": "Help Video Captions",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "flow.help-interactive",
+      "type": "flow",
+      "name": "Help Interactive Demo",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "flow.help-progress",
+      "type": "flow",
+      "name": "Help Progress Tracking",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "flow.help-contextual",
+      "type": "flow",
+      "name": "Contextual Help Trigger",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "flow.empty-state-notes-all",
+      "type": "flow",
+      "name": "Empty State Notes All",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "flow.empty-state-network",
+      "type": "flow",
+      "name": "Empty State Network",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "flow.empty-state-matches",
+      "type": "flow",
+      "name": "Empty State Matches",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "flow.mobile-property-editor",
+      "type": "flow",
+      "name": "Mobile Property Editor",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "flow.settings-task",
+      "type": "flow",
+      "name": "Settings Task Completion",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "flow.settings-wizard",
+      "type": "flow",
+      "name": "Settings Wizard Completion",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "surface.mobile-property-editor",
+      "type": "surface",
+      "name": "Mobile Property Editor",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "surface.mobile-arrange-menu",
+      "type": "surface",
+      "name": "Mobile Arrange Menu",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "surface.mobile-context-rail",
+      "type": "surface",
+      "name": "Mobile Context Rail",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "surface.mobile-map",
+      "type": "surface",
+      "name": "Mobile Map View",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "surface.mobile-header",
+      "type": "surface",
+      "name": "Mobile Header",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "surface.match-card",
+      "type": "surface",
+      "name": "Match Card",
       "score": 0,
       "impact": 0,
       "confidence": 1,
@@ -44,353 +236,648 @@
         "status:planned"
       ],
       "evidence": [
-        "ui/src/strategies/InlineDetailStrategy.tsx"
+        "ui/src/components/match/MatchItem.tsx"
       ]
     },
     {
-      "nodeId": "cap.network.reply",
-      "type": "capability",
-      "name": "Reply to note via relay",
-      "score": 0,
-      "impact": 0,
-      "confidence": 0.1,
-      "effort": 4,
-      "reasons": [
-        "status:planned"
-      ],
-      "evidence": []
-    },
-    {
-      "nodeId": "cap.network.explore-feed",
-      "type": "capability",
-      "name": "Explore feed",
-      "score": 0,
-      "impact": 0,
-      "confidence": 0.1,
-      "effort": 4,
-      "reasons": [
-        "status:planned"
-      ],
-      "evidence": []
-    },
-    {
-      "nodeId": "cap.network.chat",
-      "type": "capability",
-      "name": "Chat/DM",
-      "score": 0,
-      "impact": 0,
-      "confidence": 0.1,
-      "effort": 4,
-      "reasons": [
-        "status:planned"
-      ],
-      "evidence": []
-    },
-    {
-      "nodeId": "cap.network.relay-status",
-      "type": "capability",
-      "name": "Relay status monitor",
-      "score": 0,
-      "impact": 0,
-      "confidence": 0.1,
-      "effort": 4,
-      "reasons": [
-        "status:planned"
-      ],
-      "evidence": []
-    },
-    {
-      "nodeId": "cap.data.import",
-      "type": "capability",
-      "name": "Import notes",
-      "score": 0,
-      "impact": 0,
-      "confidence": 0.1,
-      "effort": 4,
-      "reasons": [
-        "status:planned"
-      ],
-      "evidence": []
-    },
-    {
-      "nodeId": "cap.data.export",
-      "type": "capability",
-      "name": "Export notes",
-      "score": 0,
-      "impact": 0,
-      "confidence": 0.1,
-      "effort": 4,
-      "reasons": [
-        "status:planned"
-      ],
-      "evidence": []
-    },
-    {
-      "nodeId": "cap.config.profile",
-      "type": "capability",
-      "name": "Capability profile selection",
-      "score": 0,
-      "impact": 0,
-      "confidence": 0.1,
-      "effort": 4,
-      "reasons": [
-        "status:planned"
-      ],
-      "evidence": []
-    },
-    {
-      "nodeId": "cap.automation.rule",
-      "type": "capability",
-      "name": "Automation rule",
-      "score": 0,
-      "impact": 0,
-      "confidence": 0.1,
-      "effort": 4,
-      "reasons": [
-        "status:planned"
-      ],
-      "evidence": []
-    },
-    {
-      "nodeId": "cap.automation.scheduled",
-      "type": "capability",
-      "name": "Scheduled task",
-      "score": 0,
-      "impact": 0,
-      "confidence": 0.1,
-      "effort": 4,
-      "reasons": [
-        "status:planned"
-      ],
-      "evidence": []
-    },
-    {
-      "nodeId": "cap.automation.monitor",
-      "type": "capability",
-      "name": "Monitoring agent",
-      "score": 0,
-      "impact": 0,
-      "confidence": 0.1,
-      "effort": 4,
-      "reasons": [
-        "status:planned"
-      ],
-      "evidence": []
-    },
-    {
-      "nodeId": "cap.intent.recognize",
-      "type": "capability",
-      "name": "Recognize user intent",
-      "score": 0,
-      "impact": 0,
-      "confidence": 2,
-      "effort": 3,
-      "reasons": [],
-      "evidence": [
-        "core/src/patternRecognition",
-        "optimize/src/optimizer/evaluation/intentCaseRunner.ts"
-      ]
-    },
-    {
-      "nodeId": "cap.elicit.inline-detail",
-      "type": "capability",
-      "name": "Inline detail entry",
+      "nodeId": "surface.arrange-menu",
+      "type": "surface",
+      "name": "ArrangeMenu",
       "score": 0,
       "impact": 0,
       "confidence": 1,
       "effort": 5,
       "reasons": [
-        "status:candidate"
+        "status:planned"
       ],
       "evidence": [
-        "ui/src/strategies/InlineDetailStrategy.tsx"
+        "ui/src/components/patterns/ArrangeMenu.tsx"
       ]
     },
     {
-      "nodeId": "surface.loadingspinner",
+      "nodeId": "surface.metaphor-renderer",
       "type": "surface",
-      "name": "Loading state",
-      "score": 0,
-      "impact": 0,
-      "confidence": 0.1,
-      "effort": 4,
-      "reasons": [
-        "status:planned"
-      ],
-      "evidence": []
-    },
-    {
-      "nodeId": "surface.errordisplay",
-      "type": "surface",
-      "name": "Error state",
-      "score": 0,
-      "impact": 0,
-      "confidence": 0.1,
-      "effort": 4,
-      "reasons": [
-        "status:planned"
-      ],
-      "evidence": []
-    },
-    {
-      "nodeId": "surface.permissiondenied",
-      "type": "surface",
-      "name": "Denied/permission state",
-      "score": 0,
-      "impact": 0,
-      "confidence": 0.1,
-      "effort": 4,
-      "reasons": [
-        "status:planned"
-      ],
-      "evidence": []
-    },
-    {
-      "nodeId": "surface.offlinebanner",
-      "type": "surface",
-      "name": "Offline state",
-      "score": 0,
-      "impact": 0,
-      "confidence": 0.1,
-      "effort": 4,
-      "reasons": [
-        "status:planned"
-      ],
-      "evidence": []
-    },
-    {
-      "nodeId": "surface.degradedbanner",
-      "type": "surface",
-      "name": "Degraded connectivity state",
-      "score": 0,
-      "impact": 0,
-      "confidence": 0.1,
-      "effort": 4,
-      "reasons": [
-        "status:planned"
-      ],
-      "evidence": []
-    },
-    {
-      "nodeId": "surface.publishready",
-      "type": "surface",
-      "name": "Publish ready state",
-      "score": 0,
-      "impact": 0,
-      "confidence": 0.1,
-      "effort": 4,
-      "reasons": [
-        "status:planned"
-      ],
-      "evidence": []
-    },
-    {
-      "nodeId": "surface.nomatch",
-      "type": "surface",
-      "name": "No match state",
-      "score": 0,
-      "impact": 0,
-      "confidence": 0.1,
-      "effort": 4,
-      "reasons": [
-        "status:planned"
-      ],
-      "evidence": []
-    },
-    {
-      "nodeId": "surface.rejecteddisplay",
-      "type": "surface",
-      "name": "Rejected state",
-      "score": 0,
-      "impact": 0,
-      "confidence": 0.1,
-      "effort": 4,
-      "reasons": [
-        "status:planned"
-      ],
-      "evidence": []
-    },
-    {
-      "nodeId": "surface.mobilecapture",
-      "type": "surface",
-      "name": "Mobile capture view",
-      "score": 0,
-      "impact": 0,
-      "confidence": 0.1,
-      "effort": 4,
-      "reasons": [
-        "status:planned"
-      ],
-      "evidence": []
-    },
-    {
-      "nodeId": "surface.mobilematchrail",
-      "type": "surface",
-      "name": "Mobile match view",
-      "score": 0,
-      "impact": 0,
-      "confidence": 0.1,
-      "effort": 4,
-      "reasons": [
-        "status:planned"
-      ],
-      "evidence": []
-    },
-    {
-      "nodeId": "surface.pagesurface",
-      "type": "surface",
-      "name": "PageSurface",
-      "score": 0,
-      "impact": 0,
-      "confidence": 0.1,
-      "effort": 4,
-      "reasons": [
-        "status:planned"
-      ],
-      "evidence": []
-    },
-    {
-      "nodeId": "surface.inlinedetailstrategy",
-      "type": "surface",
-      "name": "InlineDetailStrategy",
+      "name": "MetaphorRenderer",
       "score": 0,
       "impact": 0,
       "confidence": 1,
       "effort": 5,
       "reasons": [
-        "status:candidate"
+        "status:planned"
       ],
       "evidence": [
-        "ui/src/strategies/InlineDetailStrategy.tsx"
+        "ui/src/components/metaphor/MetaphorRenderer.tsx"
       ]
     },
     {
-      "nodeId": "step.inline.write",
+      "nodeId": "step.help-search.0",
       "type": "step",
-      "name": "Type property syntax inline",
+      "name": "open-help-system",
       "score": 0,
       "impact": 0,
       "confidence": 0.1,
       "effort": 4,
       "reasons": [
-        "status:candidate"
+        "status:planned"
       ],
       "evidence": []
     },
     {
-      "nodeId": "step.pub.published",
+      "nodeId": "step.help-search.1",
       "type": "step",
-      "name": "Note published",
+      "name": "enter-search-query",
       "score": 0,
       "impact": 0,
       "confidence": 0.1,
-      "effort": 3,
-      "reasons": [],
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.help-search.2",
+      "type": "step",
+      "name": "select-result",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.help-search.3",
+      "type": "step",
+      "name": "view-topic",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.help-video.0",
+      "type": "step",
+      "name": "open-help-topic",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.help-video.1",
+      "type": "step",
+      "name": "play-video",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.help-video.2",
+      "type": "step",
+      "name": "complete-video",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.help-video-captions.0",
+      "type": "step",
+      "name": "open-help-topic",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.help-video-captions.1",
+      "type": "step",
+      "name": "play-video",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.help-video-captions.2",
+      "type": "step",
+      "name": "toggle-captions",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.help-video-captions.3",
+      "type": "step",
+      "name": "verify-caption-visible",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.help-interactive.0",
+      "type": "step",
+      "name": "open-help-topic",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.help-interactive.1",
+      "type": "step",
+      "name": "start-demo",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.help-interactive.2",
+      "type": "step",
+      "name": "complete-demo-steps",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.help-interactive.3",
+      "type": "step",
+      "name": "finish-demo",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.help-progress.0",
+      "type": "step",
+      "name": "open-help-system",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.help-progress.1",
+      "type": "step",
+      "name": "view-progress",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.help-progress.2",
+      "type": "step",
+      "name": "resume-topic",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.help-contextual.0",
+      "type": "step",
+      "name": "trigger-condition-met",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.help-contextual.1",
+      "type": "step",
+      "name": "help-prompt-shown",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.help-contextual.2",
+      "type": "step",
+      "name": "user-accepts-help",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.help-contextual.3",
+      "type": "step",
+      "name": "help-topic-opened",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.empty-state-notes-all.0",
+      "type": "step",
+      "name": "view-empty-state",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.empty-state-notes-all.1",
+      "type": "step",
+      "name": "click-primary-cta",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.empty-state-notes-all.2",
+      "type": "step",
+      "name": "create-first-note",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.empty-state-network.0",
+      "type": "step",
+      "name": "view-empty-state",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.empty-state-network.1",
+      "type": "step",
+      "name": "click-primary-cta",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.empty-state-network.2",
+      "type": "step",
+      "name": "connect-identity",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.empty-state-matches.0",
+      "type": "step",
+      "name": "view-empty-state",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.empty-state-matches.1",
+      "type": "step",
+      "name": "click-primary-cta",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.empty-state-matches.2",
+      "type": "step",
+      "name": "describe-need",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.mobile-property-editor.0",
+      "type": "step",
+      "name": "open-property-editor",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.mobile-property-editor.1",
+      "type": "step",
+      "name": "fill-fields",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.mobile-property-editor.2",
+      "type": "step",
+      "name": "handle-virtual-keyboard",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.mobile-property-editor.3",
+      "type": "step",
+      "name": "confirm-changes",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.settings-task.0",
+      "type": "step",
+      "name": "open-settings",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.settings-task.1",
+      "type": "step",
+      "name": "search-or-browse",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.settings-task.2",
+      "type": "step",
+      "name": "modify-setting",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.settings-task.3",
+      "type": "step",
+      "name": "verify-change",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.settings-wizard.0",
+      "type": "step",
+      "name": "open-settings-first-run",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.settings-wizard.1",
+      "type": "step",
+      "name": "complete-wizard-steps",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
+      "evidence": []
+    },
+    {
+      "nodeId": "step.settings-wizard.2",
+      "type": "step",
+      "name": "finish-wizard",
+      "score": 0,
+      "impact": 0,
+      "confidence": 0.1,
+      "effort": 4,
+      "reasons": [
+        "status:planned"
+      ],
       "evidence": []
     }
   ],
   "paretoFrontier": [
-    "flow.gardener-merge",
-    "cap.intent.recognize"
+    "flow.help-search",
+    "flow.help-video",
+    "flow.help-video-captions",
+    "flow.help-interactive",
+    "flow.help-progress",
+    "flow.help-contextual",
+    "flow.empty-state-notes-all",
+    "flow.empty-state-network",
+    "flow.empty-state-matches",
+    "flow.mobile-property-editor",
+    "flow.settings-task",
+    "flow.settings-wizard",
+    "surface.mobile-property-editor",
+    "surface.mobile-arrange-menu",
+    "surface.mobile-context-rail",
+    "surface.mobile-map",
+    "surface.mobile-header",
+    "surface.match-card",
+    "surface.arrange-menu",
+    "surface.metaphor-renderer",
+    "step.help-search.0",
+    "step.help-search.1",
+    "step.help-search.2",
+    "step.help-search.3",
+    "step.help-video.0",
+    "step.help-video.1",
+    "step.help-video.2",
+    "step.help-video-captions.0",
+    "step.help-video-captions.1",
+    "step.help-video-captions.2",
+    "step.help-video-captions.3",
+    "step.help-interactive.0",
+    "step.help-interactive.1",
+    "step.help-interactive.2",
+    "step.help-interactive.3",
+    "step.help-progress.0",
+    "step.help-progress.1",
+    "step.help-progress.2",
+    "step.help-contextual.0",
+    "step.help-contextual.1",
+    "step.help-contextual.2",
+    "step.help-contextual.3",
+    "step.empty-state-notes-all.0",
+    "step.empty-state-notes-all.1",
+    "step.empty-state-notes-all.2",
+    "step.empty-state-network.0",
+    "step.empty-state-network.1",
+    "step.empty-state-network.2",
+    "step.empty-state-matches.0",
+    "step.empty-state-matches.1",
+    "step.empty-state-matches.2",
+    "step.mobile-property-editor.0",
+    "step.mobile-property-editor.1",
+    "step.mobile-property-editor.2",
+    "step.mobile-property-editor.3",
+    "step.settings-task.0",
+    "step.settings-task.1",
+    "step.settings-task.2",
+    "step.settings-task.3",
+    "step.settings-wizard.0",
+    "step.settings-wizard.1",
+    "step.settings-wizard.2"
   ]
 }

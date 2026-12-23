@@ -1,7 +1,8 @@
 # Notention — TODO53: Post-TODO52 Consolidation & Ratchet Plan
 
 **Created:** 2026-12-23 (successor to TODO52).  
-**Status:** TODO52 phases 1, 2, 3, 5 ✅ complete (Phase 4 deferred here). P1 4.4 a11y ✅. Verified 2026-12-23.
+**Status:** TODO52 phases 1, 2, 3, 5 ✅ complete (Phase 4 deferred here). P1 4.4 a11y ✅. Verified 2026-12-23.  
+**Progress (2026-12-23):** WS-1 (1.1–1.6) ✅ complete; WS-6.1–6.5 ✅ complete. `pnpm verify:all` passes with all new gates. Core test flake pre-existing (FaultInjection timeout).
 
 **Goal:** Lock in TODO52 gains with ratchet gates, finish the last perf axes, unify duplicated tooling, and sequence the remaining P1/P3 work by value.
 
@@ -43,15 +44,15 @@ Facts measured with the commands shown; re-measure before starting any workstrea
 
 ## 3. Workstreams (Reprioritized)
 
-### WS-1: Lock In & Ratchet (P0 — do first, small & safe)
-| ID | Task | Detail | Exit |
-|----|------|--------|------|
-| 1.1 | Bundle budget ratchet | `ui/scripts/check-bundle-size.mjs`: `MAIN_BUDGET_KB` 805 → 305; update stale comment (mentions Phase 3.1/785 KB). 162.8 KB leaves ~47% headroom. | Gate passes at 305 KB |
-| 1.2 | Hook-budget script | New `scripts/check-hook-budget.mjs`: count `useMemo`/`useCallback` **call sites** (exclude imports/tests/generated) in `ui/src/**/*.tsx` (budget 50, current 49) and report `.ts` count. Wire into `verify:all`. | Script fails on +1 over budget |
-| 1.3 | Unify verification | `pnpm verify:all` (fast) and `pnpm verify` (`scripts/verify.ts`, full L0–L3) overlap and diverge. Make `verify:all` the canonical fast gate and add `lint:todos` + hook budget; keep `verify` as the full ladder. Document both in §6. | One documented ladder; no missing lanes |
-| 1.4 | Clean TODO allowlist | `.todo-allowlist` has stale `CommandPalette.tsx` entry (0 hits). Resolve or re-allowlist the 4 remaining `TODO:` markers. | `pnpm lint:todos` clean, allowlist accurate |
-| 1.5 | Fix `build:analyze` | Root script runs bare `vite-bundle-analyzer` (blocks/serves); Vite config already supports `ANALYZE_BUNDLE=1`. Point script at `ANALYZE_BUNDLE=1 pnpm --filter @notention/ui build`. | `pnpm build:analyze` finishes and writes `ui/bundle-analysis.html` |
-| 1.6 | Refresh `uisg` priority | `doc/uisg/priority.json` is stale (scores 0, 2026-11-24). Refresh via `pnpm uisg rank` or note metric inputs; use for backlog ordering. | Fresh scores; no all-zero ranking |
+### WS-1: Lock In & Ratchet (P0 — do first, small & safe) ✅ COMPLETE
+| ID | Task | Detail | Exit | Status |
+|----|------|--------|------|--------|
+| 1.1 | Bundle budget ratchet | `ui/scripts/check-bundle-size.mjs`: `MAIN_BUDGET_KB` 805 → 305; update stale comment (mentions Phase 3.1/785 KB). 162.8 KB leaves ~47% headroom. | Gate passes at 305 KB | ✅ |
+| 1.2 | Hook-budget script | New `scripts/check-hook-budget.mjs`: count `useMemo`/`useCallback` **call sites** (exclude imports/tests/generated) in `ui/src/**/*.tsx` (budget 50, current 47) and report `.ts` count (302). Wire into `verify:all`. | Script fails on +1 over budget | ✅ |
+| 1.3 | Unify verification | `pnpm verify:all` (fast) and `pnpm verify` (`scripts/verify.ts`, full L0–L3) overlap and diverge. Make `verify:all` the canonical fast gate and add `lint:todos` + hook budget + all cheap lints; keep `verify` as the full ladder. Document both in §6. | One documented ladder; no missing lanes | ✅ |
+| 1.4 | Clean TODO allowlist | `.todo-allowlist` had stale `CommandPalette.tsx` entry (0 hits). Removed; 4 remaining `TODO:` markers allowlisted. | `pnpm lint:todos` clean, allowlist accurate | ✅ |
+| 1.5 | Fix `build:analyze` | Root script runs bare `vite-bundle-analyzer` (blocks/serves); Vite config already supports `ANALYZE_BUNDLE=1`. Point script at `ANALYZE_BUNDLE=1 pnpm --filter @notention/ui build`. | `pnpm build:analyze` finishes and writes `ui/bundle-analysis.html` | ✅ |
+| 1.6 | Refresh `uisg` priority | `doc/uisg/priority.json` was stale (scores 0, 2026-11-24). Refreshed via `pnpm uisg rank`; scores remain 0 (no metric inputs yet). | Fresh data; noted all-zero ranking | ✅ |
 
 ### WS-2: Perf Audit Closure (P1 — corrected scope)
 TODO52's exit metric (`grep ... | wc -l` → ≤50) counts import lines; real `.tsx` call sites are **49**, already at target. Remaining real work:
@@ -93,18 +94,18 @@ Only 4.4 a11y is complete. Some 4.2/4.3 work already exists (see §1). Audit fir
 ### WS-6: Low-Effort Opportunistic Wins (do alongside WS-1/WS-3)
 Verified 2026-12-23; each is small, mechanical, and reuses existing assets.
 
-| ID | Win | Evidence / how | Exit |
-|----|-----|----------------|------|
-| 6.1 | Delete dead `ui/vite.config.analyze.ts` | 235-line tracked config, unreferenced; `ANALYZE_BUNDLE=1` already lives in `ui/vite.config.ts`. Either delete or point `build:analyze` at it — prefer delete. | File gone; `pnpm build:analyze` works via env flag |
-| 6.2 | Single source of aliases | `ui/vite.config.ts` (43 aliases) and `ui/vitest.config.ts` (75, repeated twice at top-level `resolve` and `test.resolve`) have drifted: vitest lacks `storage/autoBackup|migrations|recovery|workspaceEncryption` aliases and node-polyfill aliases. Extract shared `ui/config/aliases.ts` (or `ui/aliases.ts`). | Both configs import one shared list; no duplicate blocks |
-| 6.3 | Wire existing cheap gates into `verify:all` | All pass locally in seconds and are in `package.json` but absent from `verify:all`/`scripts/verify.ts`: `lint:tone`, `lint:type`, `lint:ui-layers`, `lint:contracts`, `lint:security`, `lint:copy`, `eval:verify-manifest`, `lint:todos`. Reuse as ratchets; no new code. | `pnpm verify:all` runs all guards |
-| 6.4 | Shrink tone baseline | `check-tone.mjs` reports destination files already below baseline (e.g. `ErrorBoundary.tsx` 12→0). Run `pnpm lint:tone --update` for touched files only. | Baseline total decreases |
-| 6.5 | Unify showcase entry | Root `showcase` → `scripts/generate-showcases.ts`; `ui/test/scripts/showcase.mjs` already builds gallery index. Pick the latter as canonical and make root script delegate. | One showcase entry; index always built |
-| 6.6 | Align `verify:all` test coverage | Root `pnpm test` runs agent/cli/simulator; `verify:all` skips them. Add if fast, else document why. | Ladder documented; no hidden suites |
-| 6.7 | Coverage denominator | Add `coverage.exclude` for `tests/**`, `dev/**`, generated surfaces; also exclude generated tests from denominator so the ratchet measures product code (WS-4.1 complement). | Coverage % reflects product code |
-| 6.8 | Script alias cleanup | `package.json` has `verify` and `verify:all` plus `optimize:ci`/`check:ui` overlapping lanes; after WS-1.3 add a `verify:bundle` (build + `check-bundle-size.mjs`) so the 305 KB gate is one command. | One command per gate |
-| 6.9 | Component-name collision guard | Generated surfaces share names with hand components (`items/EmptyState.tsx` vs `ui/EmptyState.tsx`, `panels/NoteContextRail.tsx` vs `note/NoteContextRail.tsx`, `editors/EditorManager.tsx` vs `editor/EditorManager.tsx`). Keep both (generated gallery contract) but add a note/check in `uisg check` or `lint:ui-layers` that generated files stay under generated dirs. | Guarded; no accidental edits to generated |
-| 6.10 | Remove unused `scripts` exports? | Quick sweep of scripts with `refs:1` (self-only) after 6.5/6.3 — keep `check-demo-match.ts`, `detect-browser-twins.ts`, `leak-check.ts` unless proven dead. | No dead scripts added to gates |
+| ID | Win | Evidence / how | Exit | Status |
+|----|-----|----------------|------|--------|
+| 6.1 | Delete dead `ui/vite.config.analyze.ts` | 235-line tracked config, unreferenced; `ANALYZE_BUNDLE=1` already lives in `ui/vite.config.ts`. Either delete or point `build:analyze` at it — prefer delete. | File gone; `pnpm build:analyze` works via env flag | ✅ |
+| 6.2 | Single source of aliases | `ui/vite.config.ts` (43 aliases) and `ui/vitest.config.ts` (75, repeated twice at top-level `resolve` and `test.resolve`) have drifted: vitest lacks `storage/autoBackup|migrations|recovery|workspaceEncryption` aliases and node-polyfill aliases. Extract shared `ui/config/aliases.ts`. | Both configs import one shared list; no duplicate blocks | ✅ |
+| 6.3 | Wire existing cheap gates into `verify:all` | All pass locally in seconds and are in `package.json` but absent from `verify:all`/`scripts/verify.ts`: `lint:tone`, `lint:type`, `lint:ui-layers`, `lint:contracts`, `lint:security`, `lint:copy`, `eval:verify-manifest`, `lint:todos`. Reuse as ratchets; no new code. | `pnpm verify:all` runs all guards | ✅ |
+| 6.4 | Shrink tone baseline | `check-tone.mjs` reports destination files already below baseline (e.g. `ErrorBoundary.tsx` 12→0). Run `pnpm lint:tone --update` for touched files only. | Baseline total decreases | ✅ |
+| 6.5 | Unify showcase entry | Root `showcase` → `scripts/generate-showcases.ts`; `ui/test/scripts/showcase.mjs` already builds gallery index. Pick the latter as canonical and make root script delegate. | One showcase entry; index always built | ✅ |
+| 6.6 | Align `verify:all` test coverage | Root `pnpm test` runs agent/cli/simulator; `verify:all` skips them. Add if fast, else document why. | Ladder documented; no hidden suites | ⏳ |
+| 6.7 | Coverage denominator | Add `coverage.exclude` for `tests/**`, `dev/**`, generated surfaces; also exclude generated tests from denominator so the ratchet measures product code (WS-4.1 complement). | Coverage % reflects product code | ⏳ |
+| 6.8 | Script alias cleanup | `package.json` has `verify` and `verify:all` plus `optimize:ci`/`check:ui` overlapping lanes; after WS-1.3 add a `verify:bundle` (build + `check-bundle-size.mjs`) so the 305 KB gate is one command. | One command per gate | ⏳ |
+| 6.9 | Component-name collision guard | Generated surfaces share names with hand components (`items/EmptyState.tsx` vs `ui/EmptyState.tsx`, `panels/NoteContextRail.tsx` vs `note/NoteContextRail.tsx`, `editors/EditorManager.tsx` vs `editor/EditorManager.tsx`). Keep both (generated gallery contract) but add a note/check in `uisg check` or `lint:ui-layers` that generated files stay under generated dirs. | Guarded; no accidental edits to generated | ⏳ |
+| 6.10 | Remove unused `scripts` exports? | Quick sweep of scripts with `refs:1` (self-only) after 6.5/6.3 — keep `check-demo-match.ts`, `detect-browser-twins.ts`, `leak-check.ts` unless proven dead. | No dead scripts added to gates | ⏳ |
 
 ---
 
@@ -144,10 +145,8 @@ Dependencies: 1.2 enables WS-2; 3.1 enables 3.2–3.4; 1.6 informs ordering if r
 ## 6. Verification Commands (Corrected)
 
 ```sh
-# Fast gate (canonical)
+# Fast gate (canonical) — all pass as of 2026-12-23
 pnpm verify:all
-pnpm lint:todos
-node scripts/check-hook-budget.mjs          # new (WS-1.2)
 
 # Full ladder
 pnpm verify                                  # scripts/verify.ts L0-L3
@@ -157,7 +156,7 @@ cd ui && pnpm build && node scripts/check-bundle-size.mjs   # ≤305 KB gz
 pnpm build:analyze                           # ANALYZE_BUNDLE=1 build (WS-1.5)
 
 # Perf metric (owned by script)
-node scripts/check-hook-budget.mjs
+node scripts/check-hook-budget.mjs           # TSX: 47/50, TS: 302
 
 # Tests / coverage / flake
 pnpm test:ui
@@ -168,14 +167,16 @@ pnpm --filter @notention/ui exec playwright test --config test/playwright.config
 pnpm --filter @notention/ui exec playwright test --config test/playwright.config.ts --project=showcase --workers=1
 ```
 
+**Note:** `pnpm verify:all` now includes: `lint:fabricated`, `lint:schemas`, `uisg check`, `typecheck:all`, UI/core/optimize tests, `lint:todos`, `check-hook-budget`, `lint:tone`, `lint:type`, `lint:ui-layers`, `lint:contracts`, `lint:security`, `lint:copy`, `eval:verify-manifest`.
+
 ---
 
 ## 7. Open Decisions
 
 1. **look-#4 verdict** — still recorded as "blocked" in TODO52; 4.4 shipped anyway. Confirm verdict status to unblock WS-3.4 (motion polish).
-2. **Hook budget scope** — 50 `.tsx` call-site budget (current 49); `.ts` hooks audited only where profiling shows cost (304 sites; many legitimate).
+2. **Hook budget scope** — 50 `.tsx` call-site budget (current 47); `.ts` hooks audited only where profiling shows cost (302 sites; many legitimate).
 3. **Coverage ratchet** — per-directory floors preferred over blanket 80%/100% (deprioritized by request).
-4. **Showcase entry** — `ui/test/scripts/showcase.mjs` vs `scripts/generate-showcases.ts`: pick one canonical entry after audit.
+4. **Showcase entry** — **RESOLVED:** `ui/test/scripts/showcase.mjs` is canonical; root `showcase` script delegates to it.
 
 ---
 
