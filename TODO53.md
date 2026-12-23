@@ -90,6 +90,22 @@ Only 4.4 a11y is complete. Some 4.2/4.3 work already exists (see §1). Audit fir
 | 10.5 Architecture hardening | Plugin sandbox, strategy serialization, offline-first, multi-device sync, E2E encryption, capability security |
 | 10.6 Package publishing | `@notention/core` npm, `@notention/ui` lib build, CLI binary, Docker, Homebrew |
 
+### WS-6: Low-Effort Opportunistic Wins (do alongside WS-1/WS-3)
+Verified 2026-12-23; each is small, mechanical, and reuses existing assets.
+
+| ID | Win | Evidence / how | Exit |
+|----|-----|----------------|------|
+| 6.1 | Delete dead `ui/vite.config.analyze.ts` | 235-line tracked config, unreferenced; `ANALYZE_BUNDLE=1` already lives in `ui/vite.config.ts`. Either delete or point `build:analyze` at it — prefer delete. | File gone; `pnpm build:analyze` works via env flag |
+| 6.2 | Single source of aliases | `ui/vite.config.ts` (43 aliases) and `ui/vitest.config.ts` (75, repeated twice at top-level `resolve` and `test.resolve`) have drifted: vitest lacks `storage/autoBackup|migrations|recovery|workspaceEncryption` aliases and node-polyfill aliases. Extract shared `ui/config/aliases.ts` (or `ui/aliases.ts`). | Both configs import one shared list; no duplicate blocks |
+| 6.3 | Wire existing cheap gates into `verify:all` | All pass locally in seconds and are in `package.json` but absent from `verify:all`/`scripts/verify.ts`: `lint:tone`, `lint:type`, `lint:ui-layers`, `lint:contracts`, `lint:security`, `lint:copy`, `eval:verify-manifest`, `lint:todos`. Reuse as ratchets; no new code. | `pnpm verify:all` runs all guards |
+| 6.4 | Shrink tone baseline | `check-tone.mjs` reports destination files already below baseline (e.g. `ErrorBoundary.tsx` 12→0). Run `pnpm lint:tone --update` for touched files only. | Baseline total decreases |
+| 6.5 | Unify showcase entry | Root `showcase` → `scripts/generate-showcases.ts`; `ui/test/scripts/showcase.mjs` already builds gallery index. Pick the latter as canonical and make root script delegate. | One showcase entry; index always built |
+| 6.6 | Align `verify:all` test coverage | Root `pnpm test` runs agent/cli/simulator; `verify:all` skips them. Add if fast, else document why. | Ladder documented; no hidden suites |
+| 6.7 | Coverage denominator | Add `coverage.exclude` for `tests/**`, `dev/**`, generated surfaces; also exclude generated tests from denominator so the ratchet measures product code (WS-4.1 complement). | Coverage % reflects product code |
+| 6.8 | Script alias cleanup | `package.json` has `verify` and `verify:all` plus `optimize:ci`/`check:ui` overlapping lanes; after WS-1.3 add a `verify:bundle` (build + `check-bundle-size.mjs`) so the 305 KB gate is one command. | One command per gate |
+| 6.9 | Component-name collision guard | Generated surfaces share names with hand components (`items/EmptyState.tsx` vs `ui/EmptyState.tsx`, `panels/NoteContextRail.tsx` vs `note/NoteContextRail.tsx`, `editors/EditorManager.tsx` vs `editor/EditorManager.tsx`). Keep both (generated gallery contract) but add a note/check in `uisg check` or `lint:ui-layers` that generated files stay under generated dirs. | Guarded; no accidental edits to generated |
+| 6.10 | Remove unused `scripts` exports? | Quick sweep of scripts with `refs:1` (self-only) after 6.5/6.3 — keep `check-demo-match.ts`, `detect-browser-twins.ts`, `leak-check.ts` unless proven dead. | No dead scripts added to gates |
+
 ---
 
 ## 4. Sequencing
@@ -178,3 +194,4 @@ pnpm --filter @notention/ui exec playwright test --config test/playwright.config
 
 - #43 (2026-12-23): **TODO52 Phase 4 deferred to TODO53** — test coverage moved here; P2b highest priority.
 - #44 (2026-12-23): **Plan revised** — corrected P2b metric (49 `.tsx` call sites, not 88 grep lines; 304 `.ts` sites to audit), added WS-1 ratchet gates (bundle 805→305, hook-budget script, verify unification, TODO allowlist cleanup, `build:analyze` fix, uisg priority refresh), split P1 by verdict dependency, marked partially-done items (a11y, demo video projects, build-index), reprioritized with sequencing and repurpose map, coverage made a budgeted ratchet.
+- #45 (2026-12-23): **Added WS-6 low-effort wins** — dead `vite.config.analyze.ts`, shared alias source (vite/vitest drift), wire 7 already-passing lint gates into `verify:all`, tone baseline shrink, showcase entry unification, coverage denominator exclusion, `verify:bundle` script, generated/hand component-name guard.
