@@ -1,84 +1,169 @@
-# Notention — TODO53: Post-TODO52 Remaining Work Consolidation
+# Notention — TODO53: Post-TODO52 Consolidation & Ratchet Plan
 
 **Created:** 2026-12-23 (successor to TODO52).  
-**Status:** TODO52 Phases 1, 2, 3, 5 ✅ COMPLETE. Phase 4 (Test Coverage) deferred here. P1 (Motion/Polish) blocked on look-#4 verdict.
+**Status:** TODO52 phases 1, 2, 3, 5 ✅ complete (Phase 4 deferred here). P1 4.4 a11y ✅. Verified 2026-12-23.
+
+**Goal:** Lock in TODO52 gains with ratchet gates, finish the last perf axes, unify duplicated tooling, and sequence the remaining P1/P3 work by value.
 
 ---
 
-## 1. Mission (Carried from TODO52)
+## 1. Verified Baseline (2026-12-23)
 
-Ship a performant, well-tested, demonstrable notebook-parity experience.
+Facts measured with the commands shown; re-measure before starting any workstream.
 
-- **Performance**: ≤50 useMemo/useCallback; bundle ≤305 KB gzipped (✅ 162.8 KB); CI-gated budgets.
-- **Testing**: `pnpm verify:all` single command; critical paths 100%; UI components 80%; flake <1%.
-- **Demonstrability**: Showcase gallery auto-current; demo video reliable; journeys trustworthy.
-- **Architecture**: Single `useNoteContext` for all note-scoped state; property editors migrated; no duplicate tokens.
+| Metric | Current | Target | Command |
+|--------|---------|--------|---------|
+| Main bundle gz | **162.8 KB** | ≤305 KB ✅ | `cd ui && pnpm build && node scripts/check-bundle-size.mjs` |
+| Bundle gate budget | 805 KB (stale) | 305 KB ratchet | `ui/scripts/check-bundle-size.mjs` |
+| `useMemo`/`useCallback` call sites (`*.tsx`, non-test) | **49** (35 files; 6 dev) | ≤50 ✅ (TODO52 grep counted import lines) | new script (§3.1) |
+| `useMemo`/`useCallback` call sites (`*.ts`, non-test) | **304** (hooks heavy) | audit top offenders only | new script (§3.1) |
+| `TODO:`/`FIXME:`/`HACK:` markers (non-test) | 4 | 0 or allowlisted | `pnpm lint:todos` |
+| UI unit tests | 121 files / 323 tests (46 generated) | keep green | `pnpm test:ui` |
+| UI coverage | 35.4% stmts | ratchet (§4) | `pnpm test:coverage` |
+| Core / optimize tests | 1255 / 319 | keep green | `pnpm --filter @notention/core test` etc. |
+| Journey specs | 37 (`workers: 1` serial) | flake <1% | `pnpm test:e2e --project=journeys` |
+| Showcase scenes | 10, `build-index.mjs` wired to `showcase.mjs` only | wired to `verify` | `ui/test/scripts/showcase.mjs` |
+| Demo video projects | `demo-video-capture`, `demo-video-stitch` exist | keep | `ui/test/playwright.config.ts` |
+| Storybook stories | 11 | expand (§4) | `pnpm --filter @notention/ui build-storybook` |
+| `uisg` priority data | `doc/uisg/priority.json` stale (2026-11-24, scores 0) | refresh | `pnpm uisg rank` |
 
----
-
-## 2. Remaining Work (Prioritized)
-
-### 2.1 P2b: Perf Audit Finish — useMemo/useCallback ≤50 🟡 **HIGH PRIORITY**
-**Current:** 88 across components (down from 257→179→107→93→88).  
-**Target:** ≤50 with measurable benefit each (hot-path production code only).
-
-| Area | Count | Action |
-|------|-------|--------|
-| `contexts/` | 9 | `NoteContext` 9 — consolidated value memo (verify each needed) |
-| `hooks/` | 4 | `useStrategyResolver` 2, `useAIAlign` 2 — audit |
-| `editor/` | 11 | `HybridEditor` 3, `TiptapEditor` 2, `TemplateSelector` 1, `PropertyChip` 1 — profile |
-| `settings/` | 14 | `SettingsWizard` 5, `LabelsTab` 5, `ShortcutsTab` 2, `RelayManagementSection` 2, `NostrTab` 2 — audit |
-| `editors/` (generated) | 15 | `PropertyEditorMobile` 5, `DescribeItComposer` 5, `EditorManager` 5 — **low priority** |
-| `help/` | 7 | `HelpSearch` 5, `HelpInteractiveDemo` 5 (static) — keep only search debounce |
-| `views/` | 2 | `SettingsView` 2 — profile |
-| `note/` | 3 | `NoteContextRail` 3 — verify `receiptTimelineFor` memo needed |
-| `next-steps/` | 2 | `NextStepsDrawer` 2 — audit |
-| `dev/` | 10 | `GraphEditor` 5, `SkeletonRenderer` 2, `FlagsPanel` 2 — **dev only, lowest priority** |
-| `properties/` | 6 | `BasePropertyWidget` 3, `UnifiedSelector` 3 — audit |
-| `ui/` | 4 | `ResizablePane` 3, `BasePanel` 0 — audit |
-| `plugins/` | 0 | `PluginSystemProvider` — audit |
-
-**Method:** Remove memo, measure render count in dev; restore only where measurable benefit.  
-**Exit:** `grep -r "useMemo\|useCallback" ui/src --include="*.tsx" | grep -v test | wc -l` → ≤50 (hot-path only).
+`pnpm verify:all` passes (lint:fabricated, lint:schemas, uisg check, typecheck:all, UI/core/optimize tests).
 
 ---
 
-### 2.2 Phase 4: Test Coverage & Flake Hardening 🟡 **MEDIUM PRIORITY**
-**Current:** ~35% coverage (323 UI tests, 1255 core tests, 323 optimize tests passing).  
-**Target:** Critical paths 100%, UI components 80%, journey flake <1% (20 runs local).
+## 2. Improvement Principles
 
-| Task | Detail | Exit |
-|------|--------|------|
-| **4.1 Critical path unit tests** | `Button`/`IconButton`/`ActionChip` 100%; `NoteContextRail` sections, `CommandPalette` actions 80% | Coverage targets met |
-| **4.2 Integration tests** | Editor flows, property extraction, sync, Nostr round-trips | Key flows covered |
-| **4.3 Journey flake hardening** | Local `pnpm test:e2e` 20 runs; flake <1% | Flake rate <1% |
-| **4.4 Coverage reporting** | `pnpm --filter @notention/ui exec vitest run --coverage` with thresholds | CI-gated minimums |
+1. **Ratchet, don't regress** — every completed target becomes a scripted gate.
+2. **Count what you mean** — a grep line count is not a call-site count (TODO52 P2b proved this); define exact metrics.
+3. **Unify duplicated tooling** — one verify ladder, one showcase entry, shared scene helper.
+4. **Audit before editing** — P1 items 4.1–4.3 are partly done; check before rewriting.
+5. **Deprioritized work stays tracked** — test coverage is a budgeted ratchet, not a headline.
 
 ---
 
-### 2.3 P1 (Post look-#4 Verdict) ⏸ **BLOCKED**
-| Slice | Scope |
-|-------|-------|
-| **4.1 Motion polish** | Micro-interactions, stagger, scroll parallax |
-| **4.2 Paper-cuts** | Bare glyphs→chips, HelpSearch 3-col, Settings hover, Empty CTAs, Toast gap |
-| **4.3 Demonstrability** | `scene()` helper, gallery auto-build, demo video capture/stitch, flake dashboard |
-| **4.4 A11y** | HelpSearch roving tabindex, CommandPalette aria-live, MapPicker focus trap, ExtractionStatusBadge icon+text |
+## 3. Workstreams (Reprioritized)
+
+### WS-1: Lock In & Ratchet (P0 — do first, small & safe)
+| ID | Task | Detail | Exit |
+|----|------|--------|------|
+| 1.1 | Bundle budget ratchet | `ui/scripts/check-bundle-size.mjs`: `MAIN_BUDGET_KB` 805 → 305; update stale comment (mentions Phase 3.1/785 KB). 162.8 KB leaves ~47% headroom. | Gate passes at 305 KB |
+| 1.2 | Hook-budget script | New `scripts/check-hook-budget.mjs`: count `useMemo`/`useCallback` **call sites** (exclude imports/tests/generated) in `ui/src/**/*.tsx` (budget 50, current 49) and report `.ts` count. Wire into `verify:all`. | Script fails on +1 over budget |
+| 1.3 | Unify verification | `pnpm verify:all` (fast) and `pnpm verify` (`scripts/verify.ts`, full L0–L3) overlap and diverge. Make `verify:all` the canonical fast gate and add `lint:todos` + hook budget; keep `verify` as the full ladder. Document both in §6. | One documented ladder; no missing lanes |
+| 1.4 | Clean TODO allowlist | `.todo-allowlist` has stale `CommandPalette.tsx` entry (0 hits). Resolve or re-allowlist the 4 remaining `TODO:` markers. | `pnpm lint:todos` clean, allowlist accurate |
+| 1.5 | Fix `build:analyze` | Root script runs bare `vite-bundle-analyzer` (blocks/serves); Vite config already supports `ANALYZE_BUNDLE=1`. Point script at `ANALYZE_BUNDLE=1 pnpm --filter @notention/ui build`. | `pnpm build:analyze` finishes and writes `ui/bundle-analysis.html` |
+| 1.6 | Refresh `uisg` priority | `doc/uisg/priority.json` is stale (scores 0, 2026-11-24). Refresh via `pnpm uisg rank` or note metric inputs; use for backlog ordering. | Fresh scores; no all-zero ranking |
+
+### WS-2: Perf Audit Closure (P1 — corrected scope)
+TODO52's exit metric (`grep ... | wc -l` → ≤50) counts import lines; real `.tsx` call sites are **49**, already at target. Remaining real work:
+
+| ID | Task | Detail | Exit |
+|----|------|--------|------|
+| 2.1 | Adopt call-site metric | Record 49 `.tsx` / 304 `.ts` in §1; no blind memo deletion. | Baseline pinned by script (§3.1) |
+| 2.2 | Audit top `.ts` hook offenders | `useFrictionRecorder` 23, `useHelp` 18, `useHelpAnalytics` 15, `useNoteSuggestions` 11, `useTouchGestures` 10, `useNetworkManagement` 10, `useNotesData` 10, `useNostrEvents` 8. Measure render impact; keep legitimate stable callbacks (`useDebouncedCallback`, listeners). | Documented keep/remove per file; no INP regression |
+| 2.3 | Context/editor spot-check | `NoteContext` 8 sites, `GraphEditor` 4 (dev). Verify value memo correctness; leave dev-only unless trivial. | Notes in continuation log |
+
+### WS-3: P1 UX — Split by Verdict Dependency (P1/P2)
+Only 4.4 a11y is complete. Some 4.2/4.3 work already exists (see §1). Audit first, then finish.
+
+| ID | Task | Detail | Exit |
+|----|------|--------|------|
+| 3.1 | P1 status audit | Walk TODO52 §4.1–4.3 against code: HelpShortcutCard already has 3-col grid + roving tabindex + hover; reduced-motion CSS exists; demo capture/stitch projects exist; `build-index.mjs` exists. Mark each item done/partial/not-started. | Audit table in this file |
+| 3.2 | Demonstrability (unblocked) | Extract shared `scene()` helper (`ui/test/support/scene.ts`) from `gallery.scene.ts` boilerplate (6 scenes repeat `seed`+`snap`, 8 in `next-steps`); wire `build-index.mjs` into `pnpm verify`; add flake autopsy script (`test-results/` → JSON summary, reuse Playwright JSON reporter / `strobe`). | New scene ≤20 lines; verify builds gallery index; flake summary artifact |
+| 3.3 | Paper-cuts (verdict-independent) | Audit before editing: HelpShortcutCard icon column, Settings tab hover, EmptyState CTA hierarchy, top-bar glyph chips, Toast gap rem. Fix only confirmed gaps. | Showcase/journey gates green |
+| 3.4 | Motion polish (verdict-gated) | TODO52 §4.1.1–4.1.4. Confirm look-#4 verdict status before starting; reduced-motion already supported. | `uisg check` OK; showcase green; TTI/INP budgets hold |
+
+### WS-4: Test Coverage & Flake (P2 — deprioritized, budgeted)
+| ID | Task | Detail | Exit |
+|----|------|--------|------|
+| 4.1 | Coverage thresholds | Add `coverage.thresholds` in `ui/vitest.config.ts` at current floor, then ratchet by slice (+5% per slice). Use per-directory floors for critical paths, not a global 80%. | `pnpm test:coverage` fails below floor |
+| 4.2 | Critical-path check | Verify existing tests cover `Button`, `ActionChip`, `NoteContextRail` (hand + generated exist), `CommandPalette` (generated exists). Add gaps only. Avoid duplicate generated/hand coverage. | Critical components ≥ targeted floor |
+| 4.3 | Flake harness | Script runs journeys N times (20), aggregates failures from `test-results/`, outputs JSON; tag flakes `flaky:`. Reuse `strobe` skill where useful. | Flake rate reported; <1% goal tracked option |
+| 4.4 | Generated-test health | 46 generated tests in `ui/src/tests/generated/`; ensure they pass and are not tautological (template quality). | No generated test drift |
+
+### WS-5: P3 Backlog (P3 — keep, add concrete first slices)
+| Area | First slice |
+|------|-------------|
+| 10.1 Code quality | Wire `lint:todos` into verify; import sorting; resolve the 4 TODOs; React 19 lint rules |
+| 10.2 Testing infra | Visual regression via existing `scripts/visual-diff.ts`; a11y via existing `ui/test/audit/axe-audit.spec.ts`; contract/mutation/load later |
+| 10.3 Documentation | Storybook docs build (11 stories); typedoc; ADR index; changelog automation |
+| 10.4 Observability | Reuse `scripts/perfBudgetLane.ts` + perf marks; add web-vitals, structured logging, error tracking |
+| 10.5 Architecture hardening | Plugin sandbox, strategy serialization, offline-first, multi-device sync, E2E encryption, capability security |
+| 10.6 Package publishing | `@notention/core` npm, `@notention/ui` lib build, CLI binary, Docker, Homebrew |
 
 ---
 
-### 2.4 P3 (Nice to Have) 🔵 **BACKLOG**
-| Area | Items |
-|------|-------|
-| **Code quality** | ESLint React 19 rules, import sorting, unused imports, naming, JSDoc |
-| **Testing infra** | Visual regression, a11y CI, mutation testing, contract testing, load/chaos |
-| **Documentation** | API docs (typedoc), ADRs, component catalog, changelog automation, releases |
-| **Observability** | Structured logging (pino), error tracking (Sentry), perf marks, bundle timeline, dep graph, web-vitals |
-| **Architecture hardening** | Plugin sandbox, strategy serialization, offline-first, multi-device sync, E2E encryption, capability security |
-| **Package publishing** | @notention/core npm, @notention/ui lib build, CLI binary (npm/GH releases), Docker, Homebrew |
+## 4. Sequencing
+
+```
+Wave 0 (now):    WS-1 (1.1–1.6)                — small, safe, locks gains
+Wave 1:          WS-3.1 audit → WS-2.2/2.3      — perf closure + P1 audit
+Wave 2:          WS-3.2/3.3 (unblocked UX)      — demonstrability + confirmed paper-cuts
+Wave 3:          WS-4 (coverage/flake ratchets)  — option, deprioritized
+Blocked/verdict: WS-3.4 motion polish            — needs look-#4 verdict confirmation
+Backlog:         WS-5 slices as capacity allows
+```
+Dependencies: 1.2 enables WS-2; 3.1 enables 3.2–3.4; 1.6 informs ordering if refreshed.
 
 ---
 
-## 3. Carried Context (from TODO50/TODO51/TODO52)
+## 5. Unify / Repurpose Map
+
+| Existing asset | Reuse for |
+|----------------|-----------|
+| `scripts/verify.ts` | Full L0–L3 ladder; extend with new gates |
+| `ui/scripts/check-bundle-size.mjs` | Ratchet gate (lower budget 805→305) |
+| `scripts/test-ui-batched.ts` | Keep as UI test runner (`pnpm test:ui`) |
+| `ui/test/scripts/build-index.mjs` | Wire into `verify` (currently only `showcase.mjs`) |
+| `ui/test/scripts/showcase.mjs` + `scripts/generate-showcases.ts` | Audit overlap; keep one canonical showcase path |
+| `ui/test/showcase/gallery.scene.ts` helper | Extract shared `scene()` helper for all scenes |
+| `ui/test/playwright.config.ts` projects | Already separates `demo-video-capture`/`demo-video-stitch`; reuse for flake/audit |
+| `ui/test/support/bundleReporter.ts` / JSON reporter | Flake autopsy artifact |
+| `scripts/visual-diff.ts`, `ui/test/audit/axe-audit.spec.ts`, `scripts/perfBudgetLane.ts` | P3 slices without new tooling |
+| `.todo-allowlist` + `pnpm lint:todos` | Add to fast verify; clean stale entries |
+| `optimize/src/uisg` codegen + generated tests | Coverage expansion / drift checks |
+| `strobe` skill | Flake/matrix performance insights |
+
+---
+
+## 6. Verification Commands (Corrected)
+
+```sh
+# Fast gate (canonical)
+pnpm verify:all
+pnpm lint:todos
+node scripts/check-hook-budget.mjs          # new (WS-1.2)
+
+# Full ladder
+pnpm verify                                  # scripts/verify.ts L0-L3
+
+# Bundle
+cd ui && pnpm build && node scripts/check-bundle-size.mjs   # ≤305 KB gz
+pnpm build:analyze                           # ANALYZE_BUNDLE=1 build (WS-1.5)
+
+# Perf metric (owned by script)
+node scripts/check-hook-budget.mjs
+
+# Tests / coverage / flake
+pnpm test:ui
+pnpm test:coverage                           # thresholds in ui/vitest.config.ts
+pnpm --filter @notention/ui exec playwright test --config test/playwright.config.ts --project=journeys --retries=0 --reporter=list
+
+# P1 (after verdict confirmation)
+pnpm --filter @notention/ui exec playwright test --config test/playwright.config.ts --project=showcase --workers=1
+```
+
+---
+
+## 7. Open Decisions
+
+1. **look-#4 verdict** — still recorded as "blocked" in TODO52; 4.4 shipped anyway. Confirm verdict status to unblock WS-3.4 (motion polish).
+2. **Hook budget scope** — 50 `.tsx` call-site budget (current 49); `.ts` hooks audited only where profiling shows cost (304 sites; many legitimate).
+3. **Coverage ratchet** — per-directory floors preferred over blanket 80%/100% (deprioritized by request).
+4. **Showcase entry** — `ui/test/scripts/showcase.mjs` vs `scripts/generate-showcases.ts`: pick one canonical entry after audit.
+
+---
+
+## 8. Carried Context (from TODO50/51/52)
 
 - **Provider preference**: smallest model first, Gemini opt-in only (TODO49 #101).
 - **Gate-3 items** (§4 TODO50): unchanged — P2.3 skeleton-fallback import, TODO41 waiver accelerants, 864-note corpus, README2, Tier 0–3 kernel gaps (graph modelling allowed).
@@ -89,23 +174,7 @@ Ship a performant, well-tested, demonstrable notebook-parity experience.
 
 ---
 
-## 4. Verification Commands
+## 9. Continuation Log
 
-```sh
-# P2b: Perf audit (≤50 useMemo/useCallback)
-grep -r "useMemo\|useCallback" ui/src --include="*.tsx" | grep -v test | wc -l
-
-# Phase 4: Tests
-pnpm --filter @notention/ui exec vitest run --coverage  # 100% critical, 80% UI
-pnpm --filter @notention/ui exec playwright test --project=journeys --retries=0 --reporter=list  # Flake check
-
-# P1 (post verdict)
-grep -r "useTransition\|useDeferredValue\|useOptimistic\|useActionState" ui/src --include="*.tsx"
-pnpm --filter @notention/ui exec playwright test --config test/playwright.config.ts --project=showcase --workers=1
-```
-
----
-
-## 5. Continuation Log
-
-- #43 (2026-12-23): **TODO52 Phase 4 deferred to TODO53** — Test coverage work moved here. P2b perf audit (88→≤50) is now highest priority. TODO52 Phases 1, 2, 3, 5 complete.
+- #43 (2026-12-23): **TODO52 Phase 4 deferred to TODO53** — test coverage moved here; P2b highest priority.
+- #44 (2026-12-23): **Plan revised** — corrected P2b metric (49 `.tsx` call sites, not 88 grep lines; 304 `.ts` sites to audit), added WS-1 ratchet gates (bundle 805→305, hook-budget script, verify unification, TODO allowlist cleanup, `build:analyze` fix, uisg priority refresh), split P1 by verdict dependency, marked partially-done items (a11y, demo video projects, build-index), reprioritized with sequencing and repurpose map, coverage made a budgeted ratchet.
