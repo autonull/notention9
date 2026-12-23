@@ -373,7 +373,9 @@ export default defineConfig(({mode}) => {
                 output: {
                     manualChunks: (id) => {
                         // Core submodules: split heavy domains into separate chunks
-                        if (id.includes('@notention/core')) {
+                        // Match both original import specifiers (@notention/core/...) and resolved paths (.../core/dist/browser/... or .../core/src/...)
+                        const isCore = id.includes('@notention/core') || id.includes('/core/dist/browser/') || id.includes('/core/src/');
+                        if (isCore) {
                             if (id.includes('/matching/') || id.includes('/matching.js')) return 'core-matching';
                             if (id.includes('/notes/') || id.includes('/notes.js')) return 'core-notes';
                             if (id.includes('/ontology/') || id.includes('/ontology.js')) return 'core-ontology';
@@ -385,6 +387,20 @@ export default defineConfig(({mode}) => {
                             if (id.includes('/config/') || id.includes('/config.js')) return 'core-config';
                             if (id.includes('/ui/') || id.includes('/ui.js')) return 'core-ui';
                             if (id.includes('/prompts/') || id.includes('/prompts.js')) return 'core-prompts';
+                            if (id.includes('/telemetry/') || id.includes('/telemetry.js')) return 'core-telemetry';
+                            if (id.includes('/validation/') || id.includes('/validation.js')) return 'core-validation';
+                            if (id.includes('/suggestions/') || id.includes('/suggestions.js')) return 'core-suggestions';
+                            if (id.includes('/feedback/') || id.includes('/feedback.js')) return 'core-feedback';
+                            if (id.includes('/events/') || id.includes('/events.js')) return 'core-events';
+                            if (id.includes('/help/') || id.includes('/help.js')) return 'core-help';
+                            if (id.includes('/export/') || id.includes('/export.js')) return 'core-export';
+                            if (id.includes('/tracing/') || id.includes('/tracing.js')) return 'core-tracing';
+                            if (id.includes('/policy/') || id.includes('/policy.js')) return 'core-policy';
+                            if (id.includes('/fixtures/') || id.includes('/fixtures.js')) return 'core-fixtures';
+                            if (id.includes('/templates/') || id.includes('/templates.js')) return 'core-templates';
+                            if (id.includes('/patternRecognition/') || id.includes('/patternRecognition.js')) return 'core-patternRecognition';
+                            if (id.includes('/security/') || id.includes('/security.js')) return 'core-security';
+                            if (id.includes('/routing/') || id.includes('/routing.js')) return 'core-routing';
                         }
                         // Heavy libs: separate chunks for lazy-loaded features
                         if (id.includes('@tiptap/')) return 'vendor-tiptap';
