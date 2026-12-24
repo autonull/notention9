@@ -26,6 +26,10 @@ const main = async () => {
     }
 
     const sidecars = scopes.filter(file => file.endsWith('.json') && !file.endsWith('manifest.json'));
+    if (sidecars.length === 0) {
+        console.log('No screenshot sidecars; gallery index unchanged');
+        return;
+    }
     const freshManifests = [];
     for (const sidecar of sidecars) {
         const parsed = JSON.parse(await fs.readFile(sidecar, 'utf8'));

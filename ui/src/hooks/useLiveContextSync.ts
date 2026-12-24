@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { profileRegistry } from '@notention/core/ui/ProfileRegistry';
-import { useNoteContext } from '../components/contexts/NoteContext';
+import { useLiveContext } from '../components/contexts/LiveContextContext';
 
 /**
  * Hook to synchronize the live context from UI to the core ProfileRegistry.
@@ -8,7 +8,7 @@ import { useNoteContext } from '../components/contexts/NoteContext';
  * (viewport, connectivity, settings, modality, etc.).
  */
 export function useLiveContextSync(): void {
-    const { liveContext } = useNoteContext();
+    const { liveContext } = useLiveContext();
 
     useEffect(() => {
         profileRegistry.setLiveContext(liveContext);
@@ -16,7 +16,7 @@ export function useLiveContextSync(): void {
 }
 
 export function useLiveContextSyncOnce(): void {
-    const { liveContext } = useNoteContext();
+    const { liveContext } = useLiveContext();
 
     useEffect(() => {
         profileRegistry.setLiveContext(liveContext);

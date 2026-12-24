@@ -86,6 +86,9 @@ export function ViewNavigationProvider({ children }: { children: ReactNode }) {
     // (its default never changes the initial mode). The density dimension
     // was archived in §3.4 (all four variants mapped to the same density).
     useEffect(() => {
+        // URL-driven mode (?mode=...) is owned by useUrlRouting; do not override it.
+        const params = new URLSearchParams(window.location.hash.split('?')[1] ?? '');
+        if (params.has('mode')) return;
         const dims = getSelectedVariants('surface.notesview');
         const explicit = dims && Object.keys(dims).length
             ? Object.keys(dims).some(d => hasExplicitVariant('surface.notesview', d))

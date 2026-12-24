@@ -2,7 +2,7 @@
 
 **Created:** 2026-12-23 (successor to TODO52).  
 **Status:** TODO52 phases 1, 2, 3, 5 ✅ complete (Phase 4 deferred here). P1 4.4 a11y ✅. Verified 2026-12-23.  
-**Progress (2026-12-23):** WS-1 (1.1–1.6) ✅ complete; WS-6.1–6.5 ✅ complete. `pnpm verify:all` passes with all new gates. Core test flake pre-existing (FaultInjection timeout).
+**Progress (2026-12-24):** WS-1 (1.1–1.6) ✅; WS-2 (2.1–2.3) ✅; WS-3.1 audit ✅; WS-3.2 ✅; WS-3.3 ✅; WS-6.1–6.5 ✅; WS-6.8–6.9 ✅. `pnpm verify:all` passes; showcase 48/48 green. Fixed critical UI boot regression from prior context migration (unmounted view providers + wrong hooks in `ErrorDisplay`/`useLiveContextSync`), stale event names (`nav:open-*`, `editor:*`) in palette/editor listeners, and Settings lazy/Suspense deep-link race. Core FaultInjection timeout flake pre-existing.
 
 **Goal:** Lock in TODO52 gains with ratchet gates, finish the last perf axes, unify duplicated tooling, and sequence the remaining P1/P3 work by value.
 
@@ -15,10 +15,10 @@ Facts measured with the commands shown; re-measure before starting any workstrea
 | Metric | Current | Target | Command |
 |--------|---------|--------|---------|
 | Main bundle gz | **162.8 KB** | ≤305 KB ✅ | `cd ui && pnpm build && node scripts/check-bundle-size.mjs` |
-| Bundle gate budget | 805 KB (stale) | 305 KB ratchet | `ui/scripts/check-bundle-size.mjs` |
-| `useMemo`/`useCallback` call sites (`*.tsx`, non-test) | **49** (35 files; 6 dev) | ≤50 ✅ (TODO52 grep counted import lines) | new script (§3.1) |
-| `useMemo`/`useCallback` call sites (`*.ts`, non-test) | **304** (hooks heavy) | audit top offenders only | new script (§3.1) |
-| `TODO:`/`FIXME:`/`HACK:` markers (non-test) | 4 | 0 or allowlisted | `pnpm lint:todos` |
+| Bundle gate budget | **305 KB** ratchet (was 805 KB stale) | 305 KB ✅ | `ui/scripts/check-bundle-size.mjs` |
+| `useMemo`/`useCallback` call sites (`*.tsx`, non-test) | **47** (34 files; 6 dev) | ≤50 ✅ (TODO52 grep counted import lines) | `scripts/check-hook-budget.mjs` |
+| `useMemo`/`useCallback` call sites (`*.ts`, non-test) | **301** (hooks heavy) | audit top offenders only | `scripts/check-hook-budget.mjs` |
+| `TODO:`/`FIXME:`/`HACK:` markers (non-test) | 3 (allowlisted; 4 + 1 stale removed) | 0 or allowlisted ✅ | `pnpm lint:todos` |
 | UI unit tests | 121 files / 323 tests (46 generated) | keep green | `pnpm test:ui` |
 | UI coverage | 35.4% stmts | ratchet (§4) | `pnpm test:coverage` |
 | Core / optimize tests | 1255 / 319 | keep green | `pnpm --filter @notention/core test` etc. |
@@ -54,24 +54,42 @@ Facts measured with the commands shown; re-measure before starting any workstrea
 | 1.5 | Fix `build:analyze` | Root script runs bare `vite-bundle-analyzer` (blocks/serves); Vite config already supports `ANALYZE_BUNDLE=1`. Point script at `ANALYZE_BUNDLE=1 pnpm --filter @notention/ui build`. | `pnpm build:analyze` finishes and writes `ui/bundle-analysis.html` | ✅ |
 | 1.6 | Refresh `uisg` priority | `doc/uisg/priority.json` was stale (scores 0, 2026-11-24). Refreshed via `pnpm uisg rank`; scores remain 0 (no metric inputs yet). | Fresh data; noted all-zero ranking | ✅ |
 
-### WS-2: Perf Audit Closure (P1 — corrected scope)
-TODO52's exit metric (`grep ... | wc -l` → ≤50) counts import lines; real `.tsx` call sites are **49**, already at target. Remaining real work:
+### WS-2: Perf Audit Closure (P1 — corrected scope) ✅ COMPLETE
+TODO52's exit metric (`grep ... | wc -l` → ≤50) counts import lines; real `.tsx` call sites are **47**, already at target. Script measures 47 `.tsx` / 301 `.ts`.
 
-| ID | Task | Detail | Exit |
-|----|------|--------|------|
-| 2.1 | Adopt call-site metric | Record 49 `.tsx` / 304 `.ts` in §1; no blind memo deletion. | Baseline pinned by script (§3.1) |
-| 2.2 | Audit top `.ts` hook offenders | `useFrictionRecorder` 23, `useHelp` 18, `useHelpAnalytics` 15, `useNoteSuggestions` 11, `useTouchGestures` 10, `useNetworkManagement` 10, `useNotesData` 10, `useNostrEvents` 8. Measure render impact; keep legitimate stable callbacks (`useDebouncedCallback`, listeners). | Documented keep/remove per file; no INP regression |
-| 2.3 | Context/editor spot-check | `NoteContext` 8 sites, `GraphEditor` 4 (dev). Verify value memo correctness; leave dev-only unless trivial. | Notes in continuation log |
+| ID | Task | Detail | Exit | Status |
+|----|------|--------|------|--------|
+| 2.1 | Adopt call-site metric | Record 47 `.tsx` / 301 `.ts` in §1; no blind memo deletion. | Baseline pinned by script (§3.1) | ✅ |
+| 2.2 | Audit top `.ts` hook offenders | All 8 top offenders audited: `useFrictionRecorder` 23, `useHelp` 18, `useHelpAnalytics` 15, `useNoteSuggestions` 11→10, `useTouchGestures` 10, `useNetworkManagement` 10, `useNotesData` 10, `useNostrEvents` 8. All `useCallback` sites are stable event/listener handlers (keep); all `useMemo` sites are legitimate except `useNoteSuggestions.ts:49` redundant singleton memo (`useMemo(() => suggestionOrchestrator, [])` → direct module ref). | Documented keep/remove per file; no INP regression | ✅ |
+| 2.3 | Context/editor spot-check | `NoteContext` 7 sites (`refreshMatches`, `refreshLiveContext`, `nextSteps`, `topNextStep`, `requestSkillApproval`, `closeSkillApproval`, `refreshNextSteps`, provider `value`) — all correct, keep. `GraphEditor` 4 (dev-only `surfaceId` lookups) — keep. | Notes in continuation log | ✅ |
 
 ### WS-3: P1 UX — Split by Verdict Dependency (P1/P2)
 Only 4.4 a11y is complete. Some 4.2/4.3 work already exists (see §1). Audit first, then finish.
 
-| ID | Task | Detail | Exit |
-|----|------|--------|------|
-| 3.1 | P1 status audit | Walk TODO52 §4.1–4.3 against code: HelpShortcutCard already has 3-col grid + roving tabindex + hover; reduced-motion CSS exists; demo capture/stitch projects exist; `build-index.mjs` exists. Mark each item done/partial/not-started. | Audit table in this file |
-| 3.2 | Demonstrability (unblocked) | Extract shared `scene()` helper (`ui/test/support/scene.ts`) from `gallery.scene.ts` boilerplate (6 scenes repeat `seed`+`snap`, 8 in `next-steps`); wire `build-index.mjs` into `pnpm verify`; add flake autopsy script (`test-results/` → JSON summary, reuse Playwright JSON reporter / `strobe`). | New scene ≤20 lines; verify builds gallery index; flake summary artifact |
-| 3.3 | Paper-cuts (verdict-independent) | Audit before editing: HelpShortcutCard icon column, Settings tab hover, EmptyState CTA hierarchy, top-bar glyph chips, Toast gap rem. Fix only confirmed gaps. | Showcase/journey gates green |
-| 3.4 | Motion polish (verdict-gated) | TODO52 §4.1.1–4.1.4. Confirm look-#4 verdict status before starting; reduced-motion already supported. | `uisg check` OK; showcase green; TTI/INP budgets hold |
+**WS-3.1 Audit (2026-12-24, against TODO52 §4.1–4.3):**
+
+| Item | Verdict | Evidence |
+|------|---------|----------|
+| 4.1.1 Micro-interactions / 150ms / reduced-motion | Partial (verdict-gated) | `ui/src/index.css:162`, `ui/src/styles/theme.css:546` reduced-motion; `ui/src/hooks/useMotion.ts`; no ripple/focus-ring parity work |
+| 4.1.2 Staggered list / FLIP / spring | Not started (verdict-gated) | No FLIP/spring implementation found |
+| 4.1.3 Scroll-linked parallax / scrub | Not started (verdict-gated) | No setting or implementation found |
+| 4.1.4 Demo recapture + stitch | Done | `demo-video-capture`, `demo-video-stitch` projects in `ui/test/playwright.config.ts:112,125` |
+| 4.2 App top-bar bare h-8 glyphs | N/A | `Header.tsx` uses `IconButton variant="ghost"` with tooltips (`h-8` absent) |
+| 4.2 HelpShortcutCard icon column | Fixed (WS-3.3) | 3-col grid + roving tabindex + hover existed; added fixed `h-7 w-7` icon chip column |
+| 4.2 Settings tabs hover | Done | `SettingsDirectory.tsx:80` `hover:bg-[var(--app-hover)]` |
+| 4.2 Empty-state CTA hierarchy | Done | `ActionableEmptyState.tsx` `btn-primary` / `btn-secondary`; hand `SharedEmptyState` caller-driven |
+| 4.2 Toast gap rem | Fixed (WS-3.3) | `ToastProvider` used `gap-2`; `ToastContainer.tsx:174` px runtime gap → rem |
+| 4.3 `scene()` helper | Done (WS-3.2) | `ui/test/support/scene.ts` + `gallery.scene.ts` refactored |
+| 4.3 `build-index.mjs` in verify | Done (WS-3.2) | Wired into `scripts/verify.ts` L1 (`--merge`), empty-tmp guard added |
+| 4.3 Demo capture/stitch CI jobs | Done | Separate Playwright projects exist |
+| 4.3 Flake autopsy dashboard | Done (WS-3.2) | `scripts/flake-autopsy.mjs` / `pnpm flake:autopsy` (single-run + N-run JSON aggregation) |
+
+| ID | Task | Detail | Exit | Status |
+|----|------|--------|------|--------|
+| 3.1 | P1 status audit | Audit table above | Audit table in this file | ✅ |
+| 3.2 | Demonstrability (unblocked) | `ui/test/support/scene.ts` shared helper; `build-index.mjs` wired into `pnpm verify` with empty-tmp guard; `scripts/flake-autopsy.mjs` + `pnpm flake:autopsy`. | New scene ≤20 lines; verify builds gallery index; flake summary artifact | ✅ |
+| 3.3 | Paper-cuts (verdict-independent) | Confirmed gaps fixed: HelpShortcutCard fixed-width icon chip column, `ToastContainer` px→rem gap. Other items already done/N/A. | Showcase/journey gates green | ✅ |
+| 3.4 | Motion polish (verdict-gated) | TODO52 §4.1.1–4.1.4. Confirm look-#4 verdict status before starting; reduced-motion already supported. | `uisg check` OK; showcase green; TTI/INP budgets hold | ⏸ verdict-gated |
 
 ### WS-4: Test Coverage & Flake (P2 — deprioritized, budgeted)
 | ID | Task | Detail | Exit |
@@ -103,8 +121,8 @@ Verified 2026-12-23; each is small, mechanical, and reuses existing assets.
 | 6.5 | Unify showcase entry | Root `showcase` → `scripts/generate-showcases.ts`; `ui/test/scripts/showcase.mjs` already builds gallery index. Pick the latter as canonical and make root script delegate. | One showcase entry; index always built | ✅ |
 | 6.6 | Align `verify:all` test coverage | Root `pnpm test` runs agent/cli/simulator; `verify:all` skips them. Add if fast, else document why. | Ladder documented; no hidden suites | ⏳ |
 | 6.7 | Coverage denominator | Add `coverage.exclude` for `tests/**`, `dev/**`, generated surfaces; also exclude generated tests from denominator so the ratchet measures product code (WS-4.1 complement). | Coverage % reflects product code | ⏳ |
-| 6.8 | Script alias cleanup | `package.json` has `verify` and `verify:all` plus `optimize:ci`/`check:ui` overlapping lanes; after WS-1.3 add a `verify:bundle` (build + `check-bundle-size.mjs`) so the 305 KB gate is one command. | One command per gate | ⏳ |
-| 6.9 | Component-name collision guard | Generated surfaces share names with hand components (`items/EmptyState.tsx` vs `ui/EmptyState.tsx`, `panels/NoteContextRail.tsx` vs `note/NoteContextRail.tsx`, `editors/EditorManager.tsx` vs `editor/EditorManager.tsx`). Keep both (generated gallery contract) but add a note/check in `uisg check` or `lint:ui-layers` that generated files stay under generated dirs. | Guarded; no accidental edits to generated | ⏳ |
+| 6.8 | Script alias cleanup | Added `pnpm verify:bundle` (build + `check-bundle-size.mjs`); `pnpm flake:autopsy` for flake summary. | One command per gate | ✅ |
+| 6.9 | Component-name collision guard | `lint:ui-layers` now warns about UISG-generated files living outside `generated/` (`do not hand-edit`), preserving generated marker check. | Guarded; no accidental edits to generated | ✅ |
 | 6.10 | Remove unused `scripts` exports? | Quick sweep of scripts with `refs:1` (self-only) after 6.5/6.3 — keep `check-demo-match.ts`, `detect-browser-twins.ts`, `leak-check.ts` unless proven dead. | No dead scripts added to gates | ⏳ |
 
 ---
@@ -112,12 +130,12 @@ Verified 2026-12-23; each is small, mechanical, and reuses existing assets.
 ## 4. Sequencing
 
 ```
-Wave 0 (now):    WS-1 (1.1–1.6)                — small, safe, locks gains
-Wave 1:          WS-3.1 audit → WS-2.2/2.3      — perf closure + P1 audit
-Wave 2:          WS-3.2/3.3 (unblocked UX)      — demonstrability + confirmed paper-cuts
-Wave 3:          WS-4 (coverage/flake ratchets)  — option, deprioritized
+Wave 0 (now):    WS-1 (1.1–1.6)                — ✅ complete
+Wave 1:          WS-3.1 audit → WS-2.2/2.3      — ✅ complete (perf closure + P1 audit)
+Wave 2:          WS-3.2/3.3 (unblocked UX)      — ✅ complete (demonstrability + confirmed paper-cuts)
+Wave 3:          WS-4 (coverage/flake ratchets)  — option, deprioritized (next)
 Blocked/verdict: WS-3.4 motion polish            — needs look-#4 verdict confirmation
-Backlog:         WS-5 slices as capacity allows
+Backlog:         WS-5 slices, WS-6.6/6.7/6.10   — as capacity allows
 ```
 Dependencies: 1.2 enables WS-2; 3.1 enables 3.2–3.4; 1.6 informs ordering if refreshed.
 
@@ -152,15 +170,17 @@ pnpm verify:all
 pnpm verify                                  # scripts/verify.ts L0-L3
 
 # Bundle
-cd ui && pnpm build && node scripts/check-bundle-size.mjs   # ≤305 KB gz
+pnpm verify:bundle                           # build + ≤305 KB gz gate
 pnpm build:analyze                           # ANALYZE_BUNDLE=1 build (WS-1.5)
 
-# Perf metric (owned by script)
-node scripts/check-hook-budget.mjs           # TSX: 47/50, TS: 302
+# Perf metric / flake autopsy
+node scripts/check-hook-budget.mjs           # TSX: 47/50, TS: 301
+pnpm flake:autopsy [--runs <dir>] [--out <file>]
 
 # Tests / coverage / flake
 pnpm test:ui
 pnpm test:coverage                           # thresholds in ui/vitest.config.ts
+CI=1 pnpm --filter @notention/ui exec playwright test --config test/playwright.config.ts --project=showcase --workers=1
 pnpm --filter @notention/ui exec playwright test --config test/playwright.config.ts --project=journeys --retries=0 --reporter=list
 
 # P1 (after verdict confirmation)

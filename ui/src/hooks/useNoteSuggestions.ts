@@ -46,7 +46,6 @@ export function useNoteSuggestions(options: UseNoteSuggestionsOptions): UseNoteS
   const [error, setError] = useState<Error | null>(null);
   const [hydrated, setHydrated] = useState(false);
 
-  const orchestrator = useMemo(() => suggestionOrchestrator, []);
   const noteRef = useRef<Note | null>(note);
   const contentHashRef = useRef<string>('');
   const debounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -81,16 +80,16 @@ export function useNoteSuggestions(options: UseNoteSuggestionsOptions): UseNoteS
       let result;
       switch (trigger) {
         case 'publish':
-          result = await orchestrator.onNotePublished(currentNote);
+          result = await suggestionOrchestrator.onNotePublished(currentNote);
           break;
         case 'edit':
-          result = await orchestrator.onNoteEdited(currentNote);
+          result = await suggestionOrchestrator.onNoteEdited(currentNote);
           break;
         case 'match-arrival':
-          result = await orchestrator.onMatchArrival(currentNote);
+          result = await suggestionOrchestrator.onMatchArrival(currentNote);
           break;
         default:
-          result = await orchestrator.refreshNote(currentNote);
+          result = await suggestionOrchestrator.refreshNote(currentNote);
       }
       
       if (isMountedRef.current) {
@@ -107,7 +106,7 @@ export function useNoteSuggestions(options: UseNoteSuggestionsOptions): UseNoteS
         setIsGenerating(false);
       }
     }
-  }, [orchestrator, suggestions.length, computeContentHash]);
+  }, [suggestions.length, computeContentHash]);
 
   const handleEvent = useCallback((event: SuggestionEvent) => {
     if (event.noteId !== noteRef.current?.id) return;
@@ -172,7 +171,7 @@ export function useNoteSuggestions(options: UseNoteSuggestionsOptions): UseNoteS
 
     let cancelled = false;
 
-    orchestrator.hydrate(currentNote.id).then(state => {
+    suggestionOrchestrator.hydrate(currentNote.id).then(state => {
       if (!cancelled && isMountedRef.current) {
         if (state) {
           const allSuggestions = [
@@ -202,13 +201,13 @@ export function useNoteSuggestions(options: UseNoteSuggestionsOptions): UseNoteS
     return () => {
       cancelled = true;
     };
-  }, [orchestrator, loadSuggestions, computeContentHash]);
+  }, [loadSuggestions, computeContentHash]);
 
   // Subscribe to orchestrator events
   useEffect(() => {
-    const unsubscribe = orchestrator.onAll(handleEvent);
+    const unsubscribe = suggestionOrchestrator.onAll(handleEvent);
     return unsubscribe;
-  }, [orchestrator, handleEvent]);
+  }, [handleEvent]);
 
   // Debounced regeneration on content change (2s)
   useEffect(() => {
@@ -250,29 +249,29 @@ export function useNoteSuggestions(options: UseNoteSuggestionsOptions): UseNoteS
     if (!note) return;
 
     return () => {
-      orchestrator.cancelGeneration(note.id);
+      suggestionOrchestrator.cancelGeneration(note.id);
     };
-  }, [note?.id, orchestrator]);
+  }, [note?.id]);
 
   const refresh = useCallback(async () => {
     await loadSuggestions('refresh');
   }, [loadSuggestions]);
 
   const applySuggestion = useCallback((suggestionId: string, resultNoteIds: string[] = [], fitCount?: number) => {
-    return orchestrator.applySuggestion(suggestionId, resultNoteIds, fitCount);
-  }, [orchestrator]);
+    return suggestionOrchestrator.applySuggestion(suggestionId, resultNoteIds, fitCount);
+  }, []);
 
   const dismissSuggestion = useCallback((suggestionId: string) => {
-    return orchestrator.dismissSuggestion(suggestionId);
-  }, [orchestrator]);
+    return suggestionOrchestrator.dismissSuggestion(suggestionId);
+  }, []);
 
   const undoApply = useCallback((suggestionId: string) => {
-    return orchestrator.undoApply(suggestionId);
-  }, [orchestrator]);
+    return suggestionOrchestrator.undoApply(suggestionId);
+  }, []);
 
   const undoDismiss = useCallback((suggestionId: string) => {
-    return orchestrator.undoDismiss(suggestionId);
-  }, [orchestrator]);
+    return suggestionOrchestrator.undoDismiss(suggestionId);
+  }, []);
 
   const activeSuggestions = useMemo(
     () => suggestions.filter(s => s.status === 'active'),

@@ -15,6 +15,28 @@ import {DegradedModeProvider} from './hooks/useDegradedMode';
 import {WorkspaceLockGate} from './components/WorkspaceLockGate';
 import {LiveContextProvider} from './components/contexts/LiveContextContext';
 import {useLiveContextSync} from './hooks/useLiveContextSync';
+import {ViewNavigationProvider} from './components/contexts/ViewNavigationContext';
+import {ViewSelectionProvider} from './components/contexts/ViewSelectionContext';
+import {ViewNotificationProvider} from './components/contexts/ViewNotificationContext';
+import {ViewUIStateProvider} from './components/contexts/ViewUIStateContext';
+import {ViewLocationProvider} from './components/contexts/ViewLocationContext';
+import {SuggestionProvider} from './components/contexts/SuggestionContext';
+
+function ViewProviders({children}: {children: React.ReactNode}) {
+    return (
+        <ViewNavigationProvider>
+            <ViewSelectionProvider>
+                <ViewNotificationProvider>
+                    <ViewUIStateProvider>
+                        <ViewLocationProvider>
+                            <SuggestionProvider>{children}</SuggestionProvider>
+                        </ViewLocationProvider>
+                    </ViewUIStateProvider>
+                </ViewNotificationProvider>
+            </ViewSelectionProvider>
+        </ViewNavigationProvider>
+    );
+}
 
 function App() {
     useStrategyInit();
@@ -22,18 +44,20 @@ function App() {
     
     return (
         <I18nProvider>
-            <WorkspaceLockGate>
-                <AccessibilityProvider>
-                    <DegradedModeProvider>
-                        <ErrorHandlingProvider>
-                            <ErrorBoundary>
-                                <AppContent/>
-                            </ErrorBoundary>
-                            <ErrorDisplay/>
-                        </ErrorHandlingProvider>
-                    </DegradedModeProvider>
-                </AccessibilityProvider>
-            </WorkspaceLockGate>
+            <ViewProviders>
+                <WorkspaceLockGate>
+                    <AccessibilityProvider>
+                        <DegradedModeProvider>
+                            <ErrorHandlingProvider>
+                                <ErrorBoundary>
+                                    <AppContent/>
+                                </ErrorBoundary>
+                                <ErrorDisplay/>
+                            </ErrorHandlingProvider>
+                        </DegradedModeProvider>
+                    </AccessibilityProvider>
+                </WorkspaceLockGate>
+            </ViewProviders>
         </I18nProvider>
     );
 }

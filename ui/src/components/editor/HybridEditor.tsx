@@ -30,8 +30,8 @@ export const HybridEditor = forwardRef<TiptapEditorRef, HybridEditorProps>((prop
     // Listen for custom events
     useEffect(() => {
         const handleOpenPalette = () => setIsPropertyPaletteOpen(true);
-        window.addEventListener('open-property-palette', handleOpenPalette);
-        return () => window.removeEventListener('open-property-palette', handleOpenPalette);
+        window.addEventListener('editor:open-property-palette', handleOpenPalette);
+        return () => window.removeEventListener('editor:open-property-palette', handleOpenPalette);
     }, []);
 
     const handleInsertProperty = (key: string) => {

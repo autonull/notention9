@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 
 import {useSettings} from '../hooks/useSettingsContext';
 import {useView} from '../hooks/useViewContext';
@@ -44,11 +44,19 @@ export function MainView({loading = false}: MainViewProps) {
     useChatNotifications();
     useMetaprogramming();
 
-    // Warm the lazy settings chunk on help entry, before any topic is
-    // picked: executor steps act on the embedded view immediately, and
-    // a cold Suspense fallback turns its first clicks into no-ops (#99).
+    const [, bumpSettingsReady] = useState(0);
+
+    // Warm the lazy settings chunk on help/settings entry and re-render once
+    // loaded: executor steps act on the embedded view immediately, and a cold
+    // Suspense fallback turns its first clicks into no-ops (#99). The bump
+    // also resolves the React.lazy/Suspense race on initial deep links.
     useEffect(() => {
-        if (activeView === 'help') void loadSettingsView();
+        if (activeView !== 'help' && activeView !== 'settings') return;
+        let active = true;
+        loadSettingsView().then(() => {
+            if (active) bumpSettingsReady(n => n + 1);
+        });
+        return () => { active = false; };
     }, [activeView]);
 
     if (loading || settingsLoading) {

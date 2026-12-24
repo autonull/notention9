@@ -138,8 +138,8 @@ export const TiptapEditor = forwardRef<TiptapEditorRef, TiptapEditorProps>(({
 
     useEffect(() => {
         const openDescribe = () => setIsDescribeOpen(true);
-        window.addEventListener('open-describe-it', openDescribe);
-        return () => window.removeEventListener('open-describe-it', openDescribe);
+        window.addEventListener('editor:open-describe-it', openDescribe);
+        return () => window.removeEventListener('editor:open-describe-it', openDescribe);
     }, []);
 
     useEffect(() => {
@@ -147,8 +147,8 @@ export const TiptapEditor = forwardRef<TiptapEditorRef, TiptapEditorProps>(({
             const detail = (event as CustomEvent<{propertyId?: string; key: string; operator: string; value: string}>).detail;
             handleOpenPropertyModal(detail.key, detail.propertyId, {operator: detail.operator, value: detail.value});
         };
-        window.addEventListener('edit-property', editProperty);
-        return () => window.removeEventListener('edit-property', editProperty);
+        window.addEventListener('editor:edit-property', editProperty);
+        return () => window.removeEventListener('editor:edit-property', editProperty);
     }, [handleOpenPropertyModal]);
 
     useEffect(() => {
@@ -158,8 +158,8 @@ export const TiptapEditor = forwardRef<TiptapEditorRef, TiptapEditorProps>(({
                 addToast('Note saved', 'success');
             }
         };
-        window.addEventListener('save-note', handleSaveEvent);
-        return () => window.removeEventListener('save-note', handleSaveEvent);
+        window.addEventListener('editor:save-note', handleSaveEvent);
+        return () => window.removeEventListener('editor:save-note', handleSaveEvent);
     }, [editor, onSave, addToast]);
 
     // Listen for focus-property-source event from PropertyBlock
@@ -175,8 +175,8 @@ export const TiptapEditor = forwardRef<TiptapEditorRef, TiptapEditorProps>(({
                 editor.view.dom.scrollTop = coords.top - editor.view.dom.clientHeight / 2;
             }
         };
-        window.addEventListener('focus-property-source', handleFocusSource as EventListener);
-        return () => window.removeEventListener('focus-property-source', handleFocusSource as EventListener);
+        window.addEventListener('editor:focus-property-source', handleFocusSource as EventListener);
+        return () => window.removeEventListener('editor:focus-property-source', handleFocusSource as EventListener);
     }, [editor]);
 
     // Sync content from parent

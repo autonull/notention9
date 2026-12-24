@@ -46,7 +46,7 @@ test('chat thread', async ({page}) => {
     });
     await page.evaluate(() => { window.location.hash = '#chat'; window.dispatchEvent(new PopStateEvent('popstate')); });
     await page.waitForSelector('main', {timeout: 15_000});
-    await page.getByRole('button', {name: 'Chat', exact: true}).click();
+    await page.getByRole('tab', {name: 'Chat', exact: true}).click();
     await page.getByText('John', {exact: true}).first().click({timeout: 15_000});
     await page.waitForSelector('text=I can bring the long ladder', {timeout: 15_000});
     await snap(page, {

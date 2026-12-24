@@ -188,13 +188,13 @@ export function CommandPalette({ isOpen, onClose, onAction }: CommandPaletteProp
         const openSearch = () => setScope('search');
         const openExplore = () => setScope('explore');
         const openChat = () => setScope('chat');
-        window.addEventListener('open-search', openSearch);
-        window.addEventListener('open-explore', openExplore);
-        window.addEventListener('open-chat', openChat);
+        window.addEventListener('nav:open-search', openSearch);
+        window.addEventListener('nav:open-explore', openExplore);
+        window.addEventListener('nav:open-chat', openChat);
         return () => {
-            window.removeEventListener('open-search', openSearch);
-            window.removeEventListener('open-explore', openExplore);
-            window.removeEventListener('open-chat', openChat);
+            window.removeEventListener('nav:open-search', openSearch);
+            window.removeEventListener('nav:open-explore', openExplore);
+            window.removeEventListener('nav:open-chat', openChat);
         };
     }, []);
 

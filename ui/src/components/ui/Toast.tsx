@@ -171,7 +171,7 @@ export function ToastContainer({ toasts, onClose, position = 'top-right', maxToa
                 'fixed z-[600] flex flex-col pointer-events-none',
                 positionStyles[position]
             )}
-            style={{ gap: `${gap}px` }}
+            style={{ gap: `${gap / 16}rem` }}
             aria-live="polite"
             aria-atomic="true"
         >

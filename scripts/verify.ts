@@ -55,6 +55,9 @@ async function main(): Promise<void> {
     // L1: UISG graph gate (validate, analyze, sync, seeded regressions, round-trip, schemas, compile)
     run('pnpm uisg check --compile', 'L1: UISG graph gate');
 
+    // L1: Gallery showcase index (no-op when no fresh screenshots in .tmp)
+    run('node ui/test/scripts/build-index.mjs --merge', 'L1: Showcase gallery index');
+
     // L1: UISG optimize pipeline (types, scan, generate, check)
     run('pnpm uisg optimize', 'L1: UISG optimize pipeline');
 

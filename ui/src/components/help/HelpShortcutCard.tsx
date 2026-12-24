@@ -139,8 +139,10 @@ export function HelpShortcutCard({ view, className }: HelpShortcutCardProps) {
                             )}
                             data-testid={`shortcut-${view}-${index}`}
                         >
-                            <Icon className="h-4 w-4 shrink-0 text-[var(--app-accent-text)]" aria-hidden="true" />
-                            <div className="flex-1 min-w-0">
+                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[var(--app-line)] bg-[var(--app-raised)]">
+                                <Icon className="h-4 w-4 text-[var(--app-accent-text)]" aria-hidden="true" />
+                            </span>
+                            <div className="min-w-0 flex-1">
                                 <div className="text-sm font-medium leading-4 text-[var(--app-text)]">{label}</div>
                                 <kbd className="mt-0.5 shrink-0 rounded border border-[var(--app-line)] bg-[var(--app-raised)] px-1.5 py-0.5 font-mono text-ui-xs text-[var(--app-text-secondary)]">
                                     {keys}

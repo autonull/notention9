@@ -94,6 +94,7 @@
     "screenshots": "pnpm --filter @notention/ui screenshots",
     "screenshot": "tsx scripts/screenshot.ts",
     "test:e2e": "pnpm --filter @notention/ui test:e2e",
+    "flake:autopsy": "node scripts/flake-autopsy.mjs",
     "relay": "pnpm --filter @notention/agent relay --",
     "dev": "node scripts/dev-runner.js",
     "dev:demo": "node scripts/dev-demo.mjs",
@@ -132,6 +133,7 @@
     "lint:security": "tsx scripts/lint-security.ts",
     "security:audit": "pnpm audit --audit-level=high && pnpm lint:security",
     "test:coverage": "pnpm --filter @notention/ui exec vitest run --coverage",
+    "verify:bundle": "pnpm --filter @notention/ui build && node ui/scripts/check-bundle-size.mjs",
     "verify:all": "pnpm lint:fabricated && pnpm lint:schemas && pnpm uisg check && pnpm typecheck:all && pnpm --filter @notention/ui test && pnpm --filter @notention/core test && pnpm --filter @notention/optimize test && pnpm lint:todos && node scripts/check-hook-budget.mjs && pnpm lint:tone && pnpm lint:type && pnpm lint:ui-layers && pnpm lint:contracts && pnpm lint:security && pnpm lint:copy && pnpm eval:verify-manifest",
     "typecheck:all": "pnpm --filter @notention/ui typecheck && pnpm --filter @notention/core typecheck && pnpm --filter @notention/optimize typecheck && pnpm --filter @notention/cli typecheck",
     "deps:check": "pnpm outdated --recursive --filter=\"!*/node_modules/*\" --long 2>&1 | grep -v \"major\" || true && pnpm lint:todos"

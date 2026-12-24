@@ -130,11 +130,11 @@ export function EditorManager({note, onSave, sortedNotes}: EditorManagerProps) {
     useEffect(() => {
         const handleUndoEvent = () => handleUndo();
         const handleRedoEvent = () => handleRedo();
-        window.addEventListener('editor-undo', handleUndoEvent);
-        window.addEventListener('editor-redo', handleRedoEvent);
+        window.addEventListener('editor:undo', handleUndoEvent);
+        window.addEventListener('editor:redo', handleRedoEvent);
         return () => {
-            window.removeEventListener('editor-undo', handleUndoEvent);
-            window.removeEventListener('editor-redo', handleRedoEvent);
+            window.removeEventListener('editor:undo', handleUndoEvent);
+            window.removeEventListener('editor:redo', handleRedoEvent);
         };
     }, []);
 

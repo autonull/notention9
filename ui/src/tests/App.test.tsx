@@ -157,6 +157,10 @@ vi.mock('../hooks/useLiveContextSync', () => ({
     useLiveContextSync: vi.fn(),
 }));
 
+vi.mock('../hooks/useToast', () => ({
+    useToast: () => ({addToast: vi.fn(), removeToast: vi.fn()}),
+}));
+
 vi.mock('../components/contexts/NoteContext', () => ({
     NoteProvider: ({ children }: { children: React.ReactNode }) => <>{children}</>,
     useNoteContext: () => ({

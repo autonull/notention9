@@ -1,5 +1,4 @@
 import {createContext, type ReactNode, useContext, useEffect, useState} from 'react';
-import {useNoteContext} from '../contexts/NoteContext';
 
 export interface ErrorMessage {
     id: string;
@@ -97,7 +96,7 @@ export function useErrorHandler() : ErrorHandlerContextType {
 
 // Component to display errors
 export function ErrorDisplay() {
-    const {errors, dismissError} = useNoteContext();
+    const {errors, dismissError} = useErrorHandler();
 
     return (
         <div className="fixed bottom-4 right-4 z-50 space-y-2">
